@@ -1,0 +1,5054 @@
+{
+ "repairs": {
+  "adult_exact_duplicates_dropped": 12,
+  "paediatrics_json": {
+   "quote_fix": 0,
+   "brace_fix": 37,
+   "etiology_key": 3,
+   "filters_etiology": 1,
+   "salvaged": 4,
+   "unparseable": 0,
+   "records": 407
+  },
+  "pharma_sql": {
+   "statements_by_kind": {
+    "drug": 979,
+    "pk": 953,
+    "targets": 966,
+    "indications": 951,
+    "formulations": 166,
+    "dosing": 921,
+    "adverse": 1004,
+    "contra": 937,
+    "interactions": 1001,
+    "monitoring": 1018,
+    "pregnancy": 955,
+    "cross_ref": 744
+   },
+   "stray_groups": 229,
+   "note": "INSERT headers were missing from ~99% of statements; table kinds and PK columns were re-inferred (validated 41/41 on statements that kept headers)."
+  }
+ },
+ "counts": {
+  "organisms": 293,
+  "adult_records": 687,
+  "paediatric_records": 407,
+  "paediatric_matched_to_adult": 117,
+  "drugs": 934,
+  "drug_classes": 492,
+  "structured_paeds_drug_edges": 411,
+  "structured_organism_condition_edges": 47,
+  "inline_links": 17671,
+  "ambiguous_aliases_dropped": 55,
+  "paths": {
+   "phases": 4231,
+   "attrs": 18116,
+   "summaries": 18115,
+   "steps": 13884,
+   "sources": 17457,
+   "doses": 1851,
+   "child_steps": 2442,
+   "findings": 257
+  }
+ },
+ "matches": [
+  {
+   "paediatric": [
+    "Cardio1 Ventricular Septal Defect (VSD)"
+   ],
+   "adult": "Ventricular Septal Defect (VSD)",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "Cardio2 Atrial Septal Defect (ASD)"
+   ],
+   "adult": "Atrial Septal Defect (ASD)",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "Cardio3 Coarctation of the Aorta (CoA)"
+   ],
+   "adult": "Coarctation of the Aorta",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "Cardio4 Tetralogy of Fallot (TOF)"
+   ],
+   "adult": "Tetralogy of Fallot",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "Cardio5 Kawasaki Disease",
+    "RHEUM26 Kawasaki Disease"
+   ],
+   "adult": "Kawasaki Disease",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "Cardio7 Myocarditis"
+   ],
+   "adult": "Myocarditis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "Cardio8 Pericarditis"
+   ],
+   "adult": "Pericarditis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "Cardio9 Infective Endocarditis"
+   ],
+   "adult": "Infective Endocarditis (IE)",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "Cardio10 Dilated Cardiomyopathy (DCM)"
+   ],
+   "adult": "Dilated Cardiomyopathy (DCM)",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "Cardio11 Hypertrophic Cardiomyopathy (HCM)"
+   ],
+   "adult": "Hypertrophic Cardiomyopathy (HCM)",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "Cardio19 Patent Ductus Arteriosus (PDA)"
+   ],
+   "adult": "Patent Ductus Arteriosus (PDA)",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "Cardio20 Aortic Stenosis (AS)"
+   ],
+   "adult": "Aortic Stenosis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "Cardio22 Transposition of the Great Arteries (TGA)"
+   ],
+   "adult": "Transposition of the Great Arteries (TGA)",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "Cardio23 Tricuspid Atresia"
+   ],
+   "adult": "Tricuspid Atresia",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "Cardio24 Truncus Arteriosus"
+   ],
+   "adult": "Truncus Arteriosus",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "Cardio28 Restrictive Cardiomyopathy (RCM)",
+    "Cardio32 Restrictive Cardiomyopathy (RCM)"
+   ],
+   "adult": "Restrictive Cardiomyopathy",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "CNS7 Status Epilepticus"
+   ],
+   "adult": "Status Epilepticus",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "CNS8 Spina Bifida"
+   ],
+   "adult": "Spina Bifida (Occulta, Meningocele, Myelomeningocele)",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "CNS9 Anencephaly"
+   ],
+   "adult": "Anencephaly",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "CNS13 Cerebral Palsy (CP)"
+   ],
+   "adult": "Cerebral Palsy",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "CNS21 Duchenne Muscular Dystrophy (DMD)",
+    "GEN8 Duchenne Muscular Dystrophy"
+   ],
+   "adult": "Duchenne Muscular Dystrophy",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "CNS22 Becker Muscular Dystrophy (BMD)"
+   ],
+   "adult": "Becker Muscular Dystrophy",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "CNS25 Arteriovenous Malformation (AVM)"
+   ],
+   "adult": "Arteriovenous Malformation (AVM)",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "CNS31 Migraine (with and without Aura)"
+   ],
+   "adult": "Migraine",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "ENDO2 Diabetes Insipidus"
+   ],
+   "adult": "Diabetes Insipidus (Central)",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "ENDO6 Hypopituitarism"
+   ],
+   "adult": "Hypopituitarism",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "ENDO8 Congenital Hypothyroidism"
+   ],
+   "adult": "Cretinism (Congenital Hypothyroidism)",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "ENDO10 Hashimoto's Thyroiditis"
+   ],
+   "adult": "Hashimoto's Thyroiditis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "ENDO12 Graves' Disease"
+   ],
+   "adult": "Graves Disease",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "ENDO15 Subacute Thyroiditis"
+   ],
+   "adult": "Subacute (Granulomatous) Thyroiditis (de Quervain)",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "ENDO18 Congenital Adrenal Hyperplasia"
+   ],
+   "adult": "Congenital Adrenal Hyperplasia (CAH)",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "ENDO19 Cushing's Syndrome"
+   ],
+   "adult": "Cushing Syndrome",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "ENDO20 Addison's Disease"
+   ],
+   "adult": "Addison Disease (Primary Adrenal Insufficiency)",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "ENDO21 Primary Adrenal Insufficiency"
+   ],
+   "adult": "Addison Disease (Primary Adrenal Insufficiency)",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "ENDO22 Pheochromocytoma"
+   ],
+   "adult": "Pheochromocytoma",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "ENDO23 Hyperaldosteronism"
+   ],
+   "adult": "Hyperaldosteronism (Conn Syndrome)",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "ENDO28 Hypoparathyroidism"
+   ],
+   "adult": "Hypoparathyroidism",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "ENDO31 Turner Syndrome",
+    "GEN2 Turner Syndrome"
+   ],
+   "adult": "Turner Syndrome",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "ENDO32 Klinefelter Syndrome",
+    "GEN3 Klinefelter Syndrome"
+   ],
+   "adult": "Klinefelter Syndrome",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "ENDO36 Type 1 Diabetes Mellitus"
+   ],
+   "adult": "Type 1 Diabetes Mellitus",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "ENDO37 Type 2 Diabetes Mellitus"
+   ],
+   "adult": "Type 2 Diabetes Mellitus",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "NUT5 Iron Deficiency Anemia",
+    "HEME17 Iron Deficiency Anemia"
+   ],
+   "adult": "Iron Deficiency Anemia",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "GEN1 Down Syndrome"
+   ],
+   "adult": "Trisomy 21 (Down Syndrome)",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "GEN4 Cri-du-Chat Syndrome"
+   ],
+   "adult": "Cri-du-chat Syndrome",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "GEN5 Cystic Fibrosis",
+    "RESPA23 Cystic Fibrosis (CF)"
+   ],
+   "adult": "Cystic Fibrosis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "GEN6 Sickle Cell Disease",
+    "HEME7 Sickle Cell Disease (SCD)"
+   ],
+   "adult": "Sickle Cell Disease",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "GEN9 Neurofibromatosis Type 1"
+   ],
+   "adult": "Neurofibromatosis Type 1 (NF1)",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "GEN11 Tuberous Sclerosis"
+   ],
+   "adult": "Tuberous Sclerosis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "INF6 Tuberculosis"
+   ],
+   "adult": "Tuberculosis (TB)",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "INF26 Scabies"
+   ],
+   "adult": "Scabies",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "INF27 Candidiasis"
+   ],
+   "adult": "Candidiasis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "INF30 Coccidioidomycosis"
+   ],
+   "adult": "Coccidioidomycosis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "INF31 Pneumocystis jirovecii Pneumonia"
+   ],
+   "adult": "Pneumocystis jirovecii Pneumonia (PCP)",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "GIT1 Gastroesophageal Reflux Disease (GERD)"
+   ],
+   "adult": "Gastroesophageal Reflux Disease (GERD) / Reflux Esophagitis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "GIT4 Eosinophilic Esophagitis (EoE)"
+   ],
+   "adult": "Eosinophilic Esophagitis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "GIT11 Hirschsprung Disease (Congenital Aganglionic Megacolon)"
+   ],
+   "adult": "Hirschsprung Disease",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "GIT18 Peptic Ulcer Disease (PUD)"
+   ],
+   "adult": "Peptic Ulcer Disease (PUD)",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "GIT25 Wilson Disease"
+   ],
+   "adult": "Wilson Disease",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "GIT26 Alpha-1 Antitrypsin Deficiency"
+   ],
+   "adult": "Alpha-1 Antitrypsin Deficiency",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "GIT29 Acute Pancreatitis"
+   ],
+   "adult": "Acute Pancreatitis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "GIT31 Celiac Disease (Celiac Sprue)"
+   ],
+   "adult": "Celiac Disease",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "GIT32 Inflammatory Bowel Disease (IBD)"
+   ],
+   "adult": "Inflammatory Bowel Disease (IBD)",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "GIT33 Crohn's Disease"
+   ],
+   "adult": "Crohn Disease",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "GIT34 Ulcerative Colitis"
+   ],
+   "adult": "Ulcerative Colitis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "GIT35 Lactose Intolerance"
+   ],
+   "adult": "Lactose Intolerance",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "GIT48 Ascites"
+   ],
+   "adult": "Ascites",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "HEME1 Hereditary Spherocytosis"
+   ],
+   "adult": "Hereditary Spherocytosis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "HEME2 Hereditary Elliptocytosis"
+   ],
+   "adult": "Hereditary Elliptocytosis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "HEME3 Glucose-6-Phosphate Dehydrogenase (G6PD) Deficiency"
+   ],
+   "adult": "Glucose-6-Phosphate Dehydrogenase (G6PD) Deficiency",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "HEME4 Pyruvate Kinase Deficiency"
+   ],
+   "adult": "Pyruvate Kinase Deficiency",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "HEME5 Autoimmune Hemolytic Anemia (AIHA)"
+   ],
+   "adult": "Autoimmune Hemolytic Anemia (AIHA)",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "HEME12 Alpha-Thalassemia"
+   ],
+   "adult": "Alpha-Thalassemia",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "HEME13 Beta-Thalassemia"
+   ],
+   "adult": "Beta-Thalassemia",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "HEME18 Megaloblastic Anemia"
+   ],
+   "adult": "Megaloblastic Anemia (B12 Deficiency)",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "HEME21 Aplastic Anemia"
+   ],
+   "adult": "Aplastic Anemia",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "HEME25 Anemia of Chronic Disease/Inflammation"
+   ],
+   "adult": "Anemia of Chronic Disease",
+   "by": "token-overlap 0.80"
+  },
+  {
+   "paediatric": [
+    "HEME33 Leukocyte Adhesion Deficiency (LAD)"
+   ],
+   "adult": "Leukocyte Adhesion Deficiency (LAD)",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "HEME34 Chronic Granulomatous Disease (CGD)"
+   ],
+   "adult": "Chronic Granulomatous Disease (CGD)",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "HEME38 Thrombotic Thrombocytopenic Purpura (TTP)"
+   ],
+   "adult": "Thrombotic Thrombocytopenic Purpura (TTP)",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "HEME39 Hemolytic Uremic Syndrome (HUS)"
+   ],
+   "adult": "Hemolytic Uremic Syndrome (HUS)",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "HEME40 Bernard-Soulier Syndrome"
+   ],
+   "adult": "Bernard-Soulier Syndrome",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "HEME41 Glanzmann's Thrombasthenia"
+   ],
+   "adult": "Glanzmann Thrombasthenia",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "HEME42 Wiskott-Aldrich Syndrome"
+   ],
+   "adult": "Wiskott-Aldrich Syndrome (WAS)",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "HEME43 Hemophilia A (Factor VIII Deficiency)"
+   ],
+   "adult": "Hemophilia A",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "HEME44 Hemophilia B (Factor IX Deficiency / Christmas Disease)"
+   ],
+   "adult": "Hemophilia B (Christmas Disease)",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "HEME45 Von Willebrand Disease (VWD)"
+   ],
+   "adult": "von Willebrand Disease (vWD)",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "HEME46 Disseminated Intravascular Coagulation (DIC)"
+   ],
+   "adult": "Disseminated Intravascular Coagulation (DIC)",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "HEME52 Factor V Leiden Mutation"
+   ],
+   "adult": "Factor V Leiden Mutation",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "HEME54 Protein C Deficiency"
+   ],
+   "adult": "Protein C Deficiency",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "HEME55 Protein S Deficiency"
+   ],
+   "adult": "Protein S Deficiency",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "HEME56 Antithrombin III Deficiency"
+   ],
+   "adult": "Antithrombin III Deficiency",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "HEME57 Antiphospholipid Syndrome",
+    "RHEUM43 Antiphospholipid Syndrome (APS)"
+   ],
+   "adult": "Antiphospholipid Syndrome (APS)",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "HEME63 Lymphoma"
+   ],
+   "adult": "Lymphoma",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "HEME66 Myelodysplastic Syndromes (MDS)"
+   ],
+   "adult": "Myelodysplastic Syndromes (MDS)",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "RESPA1 Allergic Rhinitis"
+   ],
+   "adult": "Allergic Rhinitis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "RESPA20 Asthma"
+   ],
+   "adult": "Asthma",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "RESPA27 Atelectasis"
+   ],
+   "adult": "Atelectasis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "RESPA29 Pneumothorax"
+   ],
+   "adult": "Pneumothorax",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "RESPA38 Pulmonary Hypertension"
+   ],
+   "adult": "Pulmonary Hypertension (PH)",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "RESPA40 Respiratory Distress Syndrome (RDS) of the Newborn"
+   ],
+   "adult": "Respiratory Distress Syndrome of the Newborn (RDS)",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "RHEUM1 Juvenile Idiopathic Arthritis (JIA) - Oligoarticular"
+   ],
+   "adult": "Juvenile Idiopathic Arthritis",
+   "by": "token-overlap 0.75"
+  },
+  {
+   "paediatric": [
+    "RHEUM2 Juvenile Idiopathic Arthritis (JIA) - Polyarticular (Rheumatoid Factor Negative)",
+    "RHEUM3 Juvenile Idiopathic Arthritis (JIA) - Polyarticular (Rheumatoid Factor Positive)"
+   ],
+   "adult": "Juvenile Idiopathic Arthritis",
+   "by": "token-overlap 0.75"
+  },
+  {
+   "paediatric": [
+    "RHEUM6 Juvenile Idiopathic Arthritis (JIA) - Psoriatic Arthritis"
+   ],
+   "adult": "Juvenile Idiopathic Arthritis",
+   "by": "token-overlap 0.75"
+  },
+  {
+   "paediatric": [
+    "RHEUM7 Juvenile Idiopathic Arthritis (JIA) - Undifferentiated Arthritis"
+   ],
+   "adult": "Juvenile Idiopathic Arthritis",
+   "by": "token-overlap 0.75"
+  },
+  {
+   "paediatric": [
+    "RHEUM8 Systemic Lupus Erythematosus (SLE)"
+   ],
+   "adult": "Systemic Lupus Erythematosus (SLE)",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "RHEUM11 Scleroderma (Systemic Sclerosis)"
+   ],
+   "adult": "Systemic Sclerosis (Scleroderma)",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "RHEUM12 Localized Scleroderma (Morphea)",
+    "RHEUM13 Localized Scleroderma (Linear Scleroderma)"
+   ],
+   "adult": "Scleroderma / Systemic Sclerosis (Morphea)",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "RHEUM14 Mixed Connective Tissue Disease (MCTD)"
+   ],
+   "adult": "Mixed Connective Tissue Disease (MCTD)",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "RHEUM15 Sjögren's Syndrome"
+   ],
+   "adult": "Sjögren Syndrome",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "RHEUM16 IgG4-Related Disease"
+   ],
+   "adult": "IgG4-Related Disease",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "RHEUM25 IgA Vasculitis (Henoch-Schönlein Purpura - HSP)"
+   ],
+   "adult": "Henoch-Schönlein Purpura (HSP)",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "RHEUM28 Granulomatosis with Polyangiitis (GPA, formerly Wegener's)"
+   ],
+   "adult": "Granulomatosis with Polyangiitis (Wegener's)",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "RHEUM29 Eosinophilic Granulomatosis with Polyangiitis (EGPA, formerly Churg-Strauss)"
+   ],
+   "adult": "Eosinophilic Granulomatosis with Polyangiitis (EGPA)",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "RHEUM30 Takayasu Arteritis"
+   ],
+   "adult": "Takayasu Arteritis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "RHEUM42 Raynaud Phenomenon"
+   ],
+   "adult": "Raynaud Phenomenon",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "RHEUM44 Osteoporosis"
+   ],
+   "adult": "Osteoporosis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "RHEUM45 Osteogenesis Imperfecta (OI)"
+   ],
+   "adult": "Osteogenesis Imperfecta",
+   "by": "name/abbreviation"
+  }
+ ],
+ "warnings": [
+  "Ignored generated_common_organisms.json: placeholder bacteria-only extension removed from the clinical build.",
+  "Ignored generated_conditions.json and generated_common_conditions.json: synthetic placeholder conditions removed from the clinical build.",
+  "paediatric record RHEUM42: id and name were missing in the source; restored as \"Raynaud Phenomenon\" from its text (verify).",
+  "Ignored generated_drugs.sql and generated_common_drugs.sql: fabricated placeholder medicines removed from the clinical build.",
+  "Pharmacology import contains 229 unreviewed stray statement groups; clinical/editorial reconciliation required before a production data release."
+ ],
+ "paediatric_near_matches_not_merged": [
+  {
+   "paediatric": "Cardio18 Atrioventricular Septal Defect (AVSD)",
+   "adult": "Atrial Septal Defect (ASD)",
+   "overlap": 0.5
+  },
+  {
+   "paediatric": "CNS24 Juvenile Myasthenia Gravis",
+   "adult": "Myasthenia Gravis",
+   "overlap": 0.67
+  },
+  {
+   "paediatric": "CNS27 Bacterial Meningitis",
+   "adult": "Acute Bacterial Meningitis",
+   "overlap": 0.67
+  },
+  {
+   "paediatric": "CNS32 Tension-Type Headache",
+   "adult": "Tension Headache",
+   "overlap": 0.67
+  },
+  {
+   "paediatric": "CNS41 Mitochondrial Disorders",
+   "adult": "Mitochondrial Inheritance Disorders",
+   "overlap": 0.67
+  },
+  {
+   "paediatric": "ENDO3 Syndrome of Inappropriate Antidiuretic Hormone",
+   "adult": "Syndrome of Inappropriate ADH (SIADH)",
+   "overlap": 0.5
+  },
+  {
+   "paediatric": "ENDO17 Thyroid Carcinoma",
+   "adult": "Papillary Thyroid Carcinoma",
+   "overlap": 0.67
+  },
+  {
+   "paediatric": "ENDO25 Vitamin D Deficiency",
+   "adult": "Vitamin K Deficiency",
+   "overlap": 0.5
+  },
+  {
+   "paediatric": "ENDO46 Von Gierke Disease",
+   "adult": "von Willebrand Disease (vWD)",
+   "overlap": 0.5
+  },
+  {
+   "paediatric": "ENDO54 Autoimmune Polyglandular Syndromes",
+   "adult": "Autoimmune Polyendocrine Syndromes (APS)",
+   "overlap": 0.5
+  },
+  {
+   "paediatric": "NUT7 Vitamin C Deficiency",
+   "adult": "Vitamin K Deficiency",
+   "overlap": 0.5
+  },
+  {
+   "paediatric": "NUT8 Vitamin A Deficiency",
+   "adult": "Vitamin K Deficiency",
+   "overlap": 0.5
+  },
+  {
+   "paediatric": "NUT9 Vitamin B1 Deficiency",
+   "adult": "Vitamin K Deficiency",
+   "overlap": 0.5
+  },
+  {
+   "paediatric": "NUT10 Vitamin B3 Deficiency",
+   "adult": "Vitamin K Deficiency",
+   "overlap": 0.5
+  },
+  {
+   "paediatric": "INF4 Bacterial Pneumonia",
+   "adult": "Community-Acquired Bacterial Pneumonia (Streptococcus pneumoniae)",
+   "overlap": 0.5
+  },
+  {
+   "paediatric": "INF10 Mycoplasma pneumoniae Infection",
+   "adult": "Mycoplasma pneumoniae Pneumonia",
+   "overlap": 0.5
+  },
+  {
+   "paediatric": "INF12 Respiratory Syncytial Virus Bronchiolitis",
+   "adult": "Respiratory Syncytial Virus (RSV) Pneumonia",
+   "overlap": 0.6
+  },
+  {
+   "paediatric": "HEME8 Sickle Cell Anemia (HbSS)",
+   "adult": "Sickle Cell Disease",
+   "overlap": 0.5
+  },
+  {
+   "paediatric": "HEME9 Sickle Cell Trait",
+   "adult": "Sickle Cell Disease",
+   "overlap": 0.5
+  },
+  {
+   "paediatric": "HEME11 Sickle Beta-Thalassemia",
+   "adult": "Beta-Thalassemia",
+   "overlap": 0.67
+  },
+  {
+   "paediatric": "HEME14 Beta-Thalassemia Major (Cooley's Anemia)",
+   "adult": "Beta-Thalassemia",
+   "overlap": 0.67
+  },
+  {
+   "paediatric": "HEME15 Beta-Thalassemia Intermedia",
+   "adult": "Beta-Thalassemia",
+   "overlap": 0.67
+  },
+  {
+   "paediatric": "HEME16 Beta-Thalassemia Trait/Minor",
+   "adult": "Beta-Thalassemia",
+   "overlap": 0.5
+  },
+  {
+   "paediatric": "HEME19 Vitamin B12 Deficiency",
+   "adult": "Vitamin K Deficiency",
+   "overlap": 0.5
+  },
+  {
+   "paediatric": "HEME53 Prothrombin Gene Mutation (G20210A)",
+   "adult": "Prothrombin G20210A Mutation",
+   "overlap": 0.5
+  },
+  {
+   "paediatric": "HEME67 Transfusion Reactions",
+   "adult": "Hemolytic Transfusion Reactions",
+   "overlap": 0.67
+  },
+  {
+   "paediatric": "RESPA28 Chronic Lung Disease of Infancy (CLD)",
+   "adult": "Anemia of Chronic Disease",
+   "overlap": 0.5
+  },
+  {
+   "paediatric": "RESPA30 Pleural Effusion/Empyema",
+   "adult": "Pleural Effusion",
+   "overlap": 0.67
+  },
+  {
+   "paediatric": "RHEUM4 Juvenile Idiopathic Arthritis (JIA) - Systemic-Onset",
+   "adult": "Juvenile Idiopathic Arthritis",
+   "overlap": 0.6
+  },
+  {
+   "paediatric": "RHEUM5 Juvenile Idiopathic Arthritis (JIA) - Enthesitis-Related Arthritis (ERA)",
+   "adult": "Juvenile Idiopathic Arthritis",
+   "overlap": 0.6
+  },
+  {
+   "paediatric": "RHEUM18 Mevalonate Kinase Deficiency (MKD / Hyper-IgD Syndrome)",
+   "adult": "Pyruvate Kinase Deficiency",
+   "overlap": 0.5
+  },
+  {
+   "paediatric": "RHEUM27 Childhood Polyarteritis Nodosa (PAN)",
+   "adult": "Polyarteritis Nodosa (PAN)",
+   "overlap": 0.67
+  },
+  {
+   "paediatric": "RHEUM38 Post-infectious / Reactive Arthritis",
+   "adult": "Reactive Arthritis (Reiter Syndrome)",
+   "overlap": 0.5
+  }
+ ],
+ "paediatric_ambiguous_matches": [
+  {
+   "paediatric": "RHEUM25 IgA Vasculitis (Henoch-Schönlein Purpura - HSP)",
+   "candidates": [
+    "CON:henoch-schonlein-purpura",
+    "CON:iga-vasculitis"
+   ],
+   "chosen": "CON:henoch-schonlein-purpura"
+  }
+ ],
+ "pharma_stray_rows": [
+  {
+   "source_block": "Mesalazine",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Modified-release tablet",
+     "Oral",
+     "Variable",
+     "0.5-1.5 hours"
+    ],
+    [
+     "Gastro-resistant tablet",
+     "Oral",
+     "Variable",
+     "0.5-1.5 hours"
+    ],
+    [
+     "Modified-release granules",
+     "Oral",
+     "Variable",
+     "0.5-1.5 hours"
+    ],
+    [
+     "Suppository",
+     "Rectal",
+     "Low systemic",
+     "Not applicable"
+    ],
+    [
+     "Retention Enema",
+     "Rectal",
+     "Low systemic",
+     "Not applicable"
+    ],
+    [
+     "Foam Enema",
+     "Rectal",
+     "Low systemic",
+     "Not applicable"
+    ]
+   ],
+   "inferred_drug": "Mesalazine",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Balsalazide",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Capsule",
+     "Oral",
+     "<1%",
+     "0.9 hours"
+    ]
+   ],
+   "inferred_drug": "Balsalazide",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Olsalazine",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Capsule",
+     "Oral",
+     "~2.4%",
+     "0.9 hours"
+    ]
+   ],
+   "inferred_drug": "Olsalazine",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Sulfasalazine",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Gastro-resistant tablet",
+     "Oral"
+    ],
+    [
+     "Tablet",
+     "Oral"
+    ],
+    [
+     "Suppository",
+     "Rectal"
+    ]
+   ],
+   "inferred_drug": "Sulfasalazine",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Budesonide",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Gastro-resistant capsule",
+     "Oral"
+    ],
+    [
+     "Modified-release tablet",
+     "Oral"
+    ],
+    [
+     "Gastro-resistant granules",
+     "Oral"
+    ],
+    [
+     "Orodispersible tablet",
+     "Oral"
+    ],
+    [
+     "Rectal foam",
+     "Rectal"
+    ],
+    [
+     "Enema",
+     "Rectal"
+    ]
+   ],
+   "inferred_drug": "Budesonide",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Beclometasone Dipropionate",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Modified-release tablet",
+     "Oral"
+    ]
+   ],
+   "inferred_drug": "Beclometasone Dipropionate",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Vedolizumab",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Powder for solution for infusion",
+     "Intravenous infusion"
+    ]
+   ],
+   "inferred_drug": "Vedolizumab",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Methylnaltrexone Bromide",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Solution for injection",
+     "Subcutaneous injection"
+    ]
+   ],
+   "inferred_drug": "Methylnaltrexone Bromide",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Loperamide",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Capsule",
+     "Oral"
+    ],
+    [
+     "Oral solution",
+     "Oral"
+    ]
+   ],
+   "inferred_drug": "Loperamide",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Co-phenotrope",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Tablet",
+     "Oral"
+    ]
+   ],
+   "inferred_drug": "Co-phenotrope",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Hyoscine Butylbromide",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Tablet",
+     "Oral"
+    ],
+    [
+     "Solution for injection",
+     "IV/IM"
+    ]
+   ],
+   "inferred_drug": "Hyoscine Butylbromide",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Alverine Citrate",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Capsule",
+     "Oral"
+    ]
+   ],
+   "inferred_drug": "Alverine Citrate",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Macrogol 3350 combinations",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Oral powder",
+     "Oral"
+    ]
+   ],
+   "inferred_drug": "Macrogol 3350 combinations",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Rabeprazole Sodium",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Gastro-resistant tablet",
+     "Oral"
+    ]
+   ],
+   "inferred_drug": "Rabeprazole Sodium",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Citric acid with magnesium carbonate",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Effervescent powder",
+     "Oral"
+    ]
+   ],
+   "inferred_drug": "Citric acid with magnesium carbonate",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Magnesium citrate with sodium picosulfate",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Powder",
+     "Oral"
+    ]
+   ],
+   "inferred_drug": "Magnesium citrate with sodium picosulfate",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Glyceryl trinitrate (for anal fissure)",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Rectal ointment",
+     "Rectal"
+    ]
+   ],
+   "inferred_drug": "Glyceryl trinitrate (for anal fissure)",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Sodium Alginate with Potassium Bicarbonate",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Oral suspension",
+     "Oral"
+    ],
+    [
+     "Chewable tablet",
+     "Oral"
+    ]
+   ],
+   "inferred_drug": "Sodium Alginate with Potassium Bicarbonate",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Co-magaldrox",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Oral suspension",
+     "Oral"
+    ]
+   ],
+   "inferred_drug": "Co-magaldrox",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Arachis Oil",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Enema",
+     "Rectal"
+    ]
+   ],
+   "inferred_drug": "Arachis Oil",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Liquid Paraffin",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Liquid",
+     "Oral"
+    ]
+   ],
+   "inferred_drug": "Liquid Paraffin",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Glycerol (Glycerin)",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Suppository",
+     "Rectal"
+    ]
+   ],
+   "inferred_drug": "Glycerol (Glycerin)",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Senna with Ispaghula husk",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Granules",
+     "Oral"
+    ]
+   ],
+   "inferred_drug": "Senna with Ispaghula husk",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Cinchocaine with Hydrocortisone",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Ointment",
+     "Rectal/Topical"
+    ]
+   ],
+   "inferred_drug": "Cinchocaine with Hydrocortisone",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Cinchocaine with Prednisolone",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Ointment",
+     "Rectal"
+    ]
+   ],
+   "inferred_drug": "Cinchocaine with Prednisolone",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Phenol",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Solution for injection",
+     "Submucosal injection"
+    ]
+   ],
+   "inferred_drug": "Phenol",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Teduglutide",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Powder and solvent for solution for injection",
+     "Subcutaneous injection"
+    ]
+   ],
+   "inferred_drug": "Teduglutide",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Terlipressin Acetate",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Solution for injection",
+     "Intravenous injection"
+    ]
+   ],
+   "inferred_drug": "Terlipressin Acetate",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Vasopressin",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Solution for injection",
+     "Continuous intravenous infusion"
+    ]
+   ],
+   "inferred_drug": "Vasopressin",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Borneol with camphene, cineole, menthol, menthone and pinene",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Gastro-resistant capsule",
+     "Oral"
+    ]
+   ],
+   "inferred_drug": "Borneol with camphene, cineole, menthol, menthone and pinene",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Magnesium Trisilicate",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Chewable tablet",
+     "Oral"
+    ]
+   ],
+   "inferred_drug": "Magnesium Trisilicate",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Lidocaine Hydrochloride (for arrhythmias)",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Solution for injection",
+     "Intravenous injection / Intravenous infusion / Intraosseous injection"
+    ]
+   ],
+   "inferred_drug": "Lidocaine Hydrochloride (for arrhythmias)",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Disopyramide",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Immediate-release capsule",
+     "Oral"
+    ],
+    [
+     "Modified-release tablet",
+     "Oral"
+    ]
+   ],
+   "inferred_drug": "Disopyramide",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Adenosine",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Solution for injection",
+     "Rapid intravenous injection"
+    ]
+   ],
+   "inferred_drug": "Adenosine",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Vernakalant",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Solution for infusion",
+     "Intravenous infusion"
+    ]
+   ],
+   "inferred_drug": "Vernakalant",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Dried prothrombin complex",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Powder and solvent for solution for injection",
+     "Intravenous infusion"
+    ]
+   ],
+   "inferred_drug": "Dried prothrombin complex",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Factor VIIa (recombinant)",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Powder and solvent for solution for injection",
+     "Intravenous injection"
+    ]
+   ],
+   "inferred_drug": "Factor VIIa (recombinant)",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Factor VIII fraction, dried",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Powder and solvent for solution for injection",
+     "Intravenous injection / Intravenous infusion"
+    ]
+   ],
+   "inferred_drug": "Factor VIII fraction, dried",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Fibrinogen, dried",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Powder for solution for infusion",
+     "Intravenous injection / Intravenous infusion"
+    ]
+   ],
+   "inferred_drug": "Fibrinogen, dried",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Factor VIII inhibitor bypassing fraction",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Powder and solvent for solution for injection",
+     "Intravenous infusion / Intravenous injection"
+    ]
+   ],
+   "inferred_drug": "Factor VIII inhibitor bypassing fraction",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Fresh frozen plasma",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Infusion",
+     "Intravenous infusion"
+    ]
+   ],
+   "inferred_drug": "Fresh frozen plasma",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Epoprostenol",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Powder for solution for infusion",
+     "Continuous intravenous infusion"
+    ]
+   ],
+   "inferred_drug": "Epoprostenol",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Isosorbide Dinitrate",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Immediate-release tablet",
+     "Oral"
+    ],
+    [
+     "Solution for injection",
+     "Intravenous infusion"
+    ],
+    [
+     "Sublingual spray",
+     "Sublingual"
+    ]
+   ],
+   "inferred_drug": "Isosorbide Dinitrate",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Dopamine Hydrochloride",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Solution for infusion",
+     "Continuous intravenous infusion"
+    ]
+   ],
+   "inferred_drug": "Dopamine Hydrochloride",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Metaraminol",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Solution for injection",
+     "Intravenous injection / Intravenous infusion"
+    ]
+   ],
+   "inferred_drug": "Metaraminol",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Phenylephrine Hydrochloride",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Solution for injection",
+     "Subcutaneous injection / Intramuscular injection / Slow intravenous injection / Intravenous infusion"
+    ]
+   ],
+   "inferred_drug": "Phenylephrine Hydrochloride",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Iloprost",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Nebuliser liquid",
+     "Inhalation"
+    ]
+   ],
+   "inferred_drug": "Iloprost",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Adrenaline/epinephrine",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Solution for injection",
+     "Intravenous injection / Intramuscular injection"
+    ],
+    [
+     "Auto-injector",
+     "Intramuscular injection"
+    ],
+    [
+     "Nebulised solution",
+     "Inhalation"
+    ]
+   ],
+   "inferred_drug": "Adrenaline/epinephrine",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Sodium Nitroprusside",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Powder and solvent for solution for infusion",
+     "Intravenous infusion"
+    ]
+   ],
+   "inferred_drug": "Sodium Nitroprusside",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Cangrelor",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Powder for solution for injection",
+     "Intravenous injection / Intravenous infusion"
+    ]
+   ],
+   "inferred_drug": "Cangrelor",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Dipyridamole with Aspirin",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Modified-release capsule",
+     "Oral"
+    ]
+   ],
+   "inferred_drug": "Dipyridamole with Aspirin",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Bivalirudin",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Powder for solution for infusion",
+     "Intravenous injection and infusion"
+    ]
+   ],
+   "inferred_drug": "Bivalirudin",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Danaparoid Sodium",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Solution for injection",
+     "Subcutaneous or Intravenous"
+    ]
+   ],
+   "inferred_drug": "Danaparoid Sodium",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Heparin (unfractionated)",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Solution for injection",
+     "Intravenous or Subcutaneous"
+    ],
+    [
+     "Infusion",
+     "Intravenous"
+    ]
+   ],
+   "inferred_drug": "Heparin (unfractionated)",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Tinzaparin Sodium",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Solution for injection",
+     "Subcutaneous"
+    ]
+   ],
+   "inferred_drug": "Tinzaparin Sodium",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Sodium Tetradecyl Sulfate",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Solution for injection",
+     "Intravenous"
+    ]
+   ],
+   "inferred_drug": "Sodium Tetradecyl Sulfate",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Aclidinium Bromide",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Inhaler (dry powder)",
+     "Inhalation"
+    ]
+   ],
+   "inferred_drug": "Aclidinium Bromide",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Ipratropium Bromide",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Inhaler (pressurised metered-dose)",
+     "Inhalation"
+    ],
+    [
+     "Nebuliser solution",
+     "Inhalation"
+    ]
+   ],
+   "inferred_drug": "Ipratropium Bromide",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Tiotropium",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Inhaler (dry powder)",
+     "Inhalation"
+    ],
+    [
+     "Inhaler (soft mist)",
+     "Inhalation"
+    ]
+   ],
+   "inferred_drug": "Tiotropium",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Tiotropium with Olodaterol",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Inhaler (soft mist)",
+     "Inhalation"
+    ]
+   ],
+   "inferred_drug": "Tiotropium with Olodaterol",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Beclometasone with Formoterol",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Inhaler (pressurised metered-dose)",
+     "Inhalation"
+    ]
+   ],
+   "inferred_drug": "Beclometasone with Formoterol",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Reslizumab",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Solution for injection",
+     "Intravenous infusion"
+    ]
+   ],
+   "inferred_drug": "Reslizumab",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Aminophylline",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Tablet (immediate-release)",
+     "Oral"
+    ],
+    [
+     "Tablet (modified-release)",
+     "Oral"
+    ],
+    [
+     "Solution for injection",
+     "Intravenous infusion"
+    ]
+   ],
+   "inferred_drug": "Aminophylline",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Pholcodine",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Linctus",
+     "Oral"
+    ],
+    [
+     "Tablet",
+     "Oral"
+    ]
+   ],
+   "inferred_drug": "Pholcodine",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Citric Acid (as Simple Linctus)",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Linctus",
+     "Oral"
+    ]
+   ],
+   "inferred_drug": "Citric Acid (as Simple Linctus)",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Eucalyptus with Menthol",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Ointment",
+     "Topical"
+    ],
+    [
+     "Inhalant",
+     "Inhalation"
+    ]
+   ],
+   "inferred_drug": "Eucalyptus with Menthol",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Benzoin Tincture, Compound (Friars' Balsam)",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Tincture",
+     "Inhalation"
+    ]
+   ],
+   "inferred_drug": "Benzoin Tincture, Compound (Friars' Balsam)",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Beractant",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Suspension for intratracheal instillation",
+     "Intratracheal"
+    ]
+   ],
+   "inferred_drug": "Beractant",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Caffeine Citrate",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Solution for injection",
+     "Intravenous injection"
+    ]
+   ],
+   "inferred_drug": "Caffeine Citrate",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Bee Venom Extract",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Injection",
+     "Subcutaneous"
+    ]
+   ],
+   "inferred_drug": "Bee Venom Extract",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Grass Pollen Extract",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Tablet",
+     "Sublingual"
+    ],
+    [
+     "Injection",
+     "Subcutaneous"
+    ]
+   ],
+   "inferred_drug": "Grass Pollen Extract",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "C1-esterase Inhibitor",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Injection",
+     "Intravenous"
+    ]
+   ],
+   "inferred_drug": "C1-esterase Inhibitor",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Conestat Alfa",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Injection",
+     "Intravenous"
+    ]
+   ],
+   "inferred_drug": "Conestat Alfa",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Acetylcysteine",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Effervescent tablet",
+     "Oral"
+    ],
+    [
+     "Granules",
+     "Oral"
+    ],
+    [
+     "Solution for inhalation",
+     "Inhalation"
+    ]
+   ],
+   "inferred_drug": "Acetylcysteine",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Dornase Alfa",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Solution for nebulisation",
+     "Inhalation"
+    ]
+   ],
+   "inferred_drug": "Dornase Alfa",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Hypertonic Saline Solutions",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Solution for nebulisation (3%)",
+     "Inhalation"
+    ],
+    [
+     "Solution for nebulisation (6%)",
+     "Inhalation"
+    ],
+    [
+     "Solution for nebulisation (7%)",
+     "Inhalation"
+    ]
+   ],
+   "inferred_drug": "Hypertonic Saline Solutions",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Cannabidiol",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Oral solution",
+     "Oral"
+    ]
+   ],
+   "inferred_drug": "Cannabidiol",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Paraldehyde",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Solution for injection",
+     "Intramuscular injection"
+    ],
+    [
+     "Rectal solution",
+     "Rectal"
+    ]
+   ],
+   "inferred_drug": "Paraldehyde",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Tetracosactide",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Solution for injection",
+     "Intramuscular injection"
+    ]
+   ],
+   "inferred_drug": "Tetracosactide",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Asenapine",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Sublingual tablet",
+     "Sublingual"
+    ]
+   ],
+   "inferred_drug": "Asenapine",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Paliperidone",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Modified-release tablet",
+     "Oral"
+    ]
+   ],
+   "inferred_drug": "Paliperidone",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Apomorphine",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Solution for injection",
+     "Subcutaneous injection"
+    ],
+    [
+     "Solution for injection",
+     "Subcutaneous infusion"
+    ]
+   ],
+   "inferred_drug": "Apomorphine",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Rotigotine",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Transdermal patch",
+     "Transdermal"
+    ]
+   ],
+   "inferred_drug": "Rotigotine",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Fosaprepitant",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Powder for solution for injection",
+     "Intravenous injection"
+    ]
+   ],
+   "inferred_drug": "Fosaprepitant",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Capsaicin",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Cream",
+     "Topical"
+    ],
+    [
+     "Patch",
+     "Topical"
+    ]
+   ],
+   "inferred_drug": "Capsaicin",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Lidocaine patches",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Medicated patch",
+     "Topical"
+    ]
+   ],
+   "inferred_drug": "Lidocaine patches",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Nicotine replacement therapy (lozenges)",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Lozenge",
+     "Oral"
+    ]
+   ],
+   "inferred_drug": "Nicotine replacement therapy (lozenges)",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Nicotine replacement therapy (inhalator)",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Inhalator",
+     "Oral"
+    ]
+   ],
+   "inferred_drug": "Nicotine replacement therapy (inhalator)",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Nicotine replacement therapy (nasal spray)",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Nasal spray",
+     "Nasal"
+    ]
+   ],
+   "inferred_drug": "Nicotine replacement therapy (nasal spray)",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Methadone",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Oral solution",
+     "Oral"
+    ]
+   ],
+   "inferred_drug": "Methadone",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Buprenorphine",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Sublingual tablet",
+     "Sublingual"
+    ],
+    [
+     "Sublingual film",
+     "Sublingual"
+    ],
+    [
+     "Transdermal patch",
+     "Transdermal"
+    ]
+   ],
+   "inferred_drug": "Buprenorphine",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Benzylpenicillin (Penicillin G)",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Powder for solution for injection",
+     "Intravenous injection / Intramuscular injection"
+    ]
+   ],
+   "inferred_drug": "Benzylpenicillin (Penicillin G)",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Amikacin",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Solution for injection",
+     "Intravenous injection / Intramuscular injection"
+    ]
+   ],
+   "inferred_drug": "Amikacin",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Fosfomycin",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Granules for oral solution",
+     "Oral"
+    ]
+   ],
+   "inferred_drug": "Fosfomycin",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Amphotericin",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Powder for solution for injection",
+     "Intravenous injection"
+    ],
+    [
+     "Vaginal pessary",
+     "Vaginal"
+    ]
+   ],
+   "inferred_drug": "Amphotericin",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Amorolfine",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Nail lacquer",
+     "Topical"
+    ]
+   ],
+   "inferred_drug": "Amorolfine",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Zanamivir",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Powder for inhalation",
+     "Inhalation"
+    ]
+   ],
+   "inferred_drug": "Zanamivir",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Abacavir",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Abacavir",
+     "Ziagen",
+     "Antiviral",
+     "Antiretroviral Drugs",
+     "NRTIs",
+     "Inhibits HIV reverse transcriptase by competing with deoxyguanosine triphosphate and incorporation into viral DNA, causing chain termination.",
+     "Nucleoside reverse transcriptase inhibitor used in combination with other antiretroviral agents for the treatment of HIV infection. [1]"
+    ]
+   ],
+   "inferred_drug": "Abacavir",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Abacavir",
+   "statement_kind": "pk",
+   "rows": [
+    [
+     [
+      "REF",
+      "SELECT drug_id FROM drugs WHERE generic_name = 'Abacavir'"
+     ],
+     "Well absorbed orally.",
+     "Widely distributed to most tissues and fluids.",
+     "Metabolized by alcohol dehydrogenase and glucuronosyltransferase.",
+     "Primarily excreted in urine as metabolites and unchanged drug.",
+     "Approximately 1.5 hours."
+    ]
+   ],
+   "inferred_drug": "Abacavir",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Abacavir",
+   "statement_kind": "targets",
+   "rows": [
+    [
+     [
+      "REF",
+      "SELECT drug_id FROM drugs WHERE generic_name = 'Abacavir'"
+     ],
+     "Enzyme",
+     "HIV reverse transcriptase"
+    ]
+   ],
+   "inferred_drug": "Abacavir",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Abacavir",
+   "statement_kind": "targets",
+   "rows": [
+    [
+     [
+      "REF",
+      "SELECT drug_id FROM drugs WHERE generic_name = 'Abacavir'"
+     ],
+     "DNA",
+     "Viral DNA"
+    ]
+   ],
+   "inferred_drug": "Abacavir",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Abacavir",
+   "statement_kind": "indications",
+   "rows": [
+    [
+     [
+      "REF",
+      "SELECT drug_id FROM drugs WHERE generic_name = 'Abacavir'"
+     ],
+     "HIV infection",
+     "Adult/Child/Neonate",
+     "BNF 80, BNFC 2022-2023"
+    ]
+   ],
+   "inferred_drug": "Abacavir",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Abacavir",
+   "statement_kind": "dosing",
+   "rows": [
+    [
+     [
+      "REF",
+      "SELECT drug_id FROM drugs WHERE generic_name = 'Abacavir'"
+     ],
+     "Adult",
+     [
+      "REF",
+      "SELECT formulation_id FROM formulations WHERE formula = 'Tablet'"
+     ],
+     "600mg",
+     null,
+     "every 24 hours",
+     null,
+     "BNF 80"
+    ]
+   ],
+   "inferred_drug": "Abacavir",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Abacavir",
+   "statement_kind": "dosing",
+   "rows": [
+    [
+     [
+      "REF",
+      "SELECT drug_id FROM drugs WHERE generic_name = 'Abacavir'"
+     ],
+     "Child",
+     [
+      "REF",
+      "SELECT formulation_id FROM formulations WHERE formula = 'Oral solution'"
+     ],
+     null,
+     "8mg/kg",
+     "every 12 hours",
+     "600mg daily",
+     "BNFC 2022-2023"
+    ]
+   ],
+   "inferred_drug": "Abacavir",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Abacavir",
+   "statement_kind": "dosing",
+   "rows": [
+    [
+     [
+      "REF",
+      "SELECT drug_id FROM drugs WHERE generic_name = 'Abacavir'"
+     ],
+     "Neonate",
+     [
+      "REF",
+      "SELECT formulation_id FROM formulations WHERE formula = 'Oral solution'"
+     ],
+     null,
+     "2mg/kg",
+     "every 12 hours",
+     null,
+     "BNFC 2022-2023"
+    ]
+   ],
+   "inferred_drug": "Abacavir",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Abacavir",
+   "statement_kind": "adverse",
+   "rows": [
+    [
+     [
+      "REF",
+      "SELECT drug_id FROM drugs WHERE generic_name = 'Abacavir'"
+     ],
+     "Common",
+     "Nausea, vomiting, diarrhoea, headache, rash. [1]",
+     "Gastrointestinal irritation, central nervous system effects, and hypersensitivity reactions."
+    ]
+   ],
+   "inferred_drug": "Abacavir",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Abacavir",
+   "statement_kind": "adverse",
+   "rows": [
+    [
+     [
+      "REF",
+      "SELECT drug_id FROM drugs WHERE generic_name = 'Abacavir'"
+     ],
+     "Uncommon",
+     "Fever, fatigue, insomnia, abdominal pain. [1]",
+     "Inflammatory response, general malaise, sleep disturbances, and gastrointestinal irritation."
+    ]
+   ],
+   "inferred_drug": "Abacavir",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Abacavir",
+   "statement_kind": "adverse",
+   "rows": [
+    [
+     [
+      "REF",
+      "SELECT drug_id FROM drugs WHERE generic_name = 'Abacavir'"
+     ],
+     "Red_flag",
+     "Hypersensitivity reaction (fever, rash, gastrointestinal symptoms, respiratory symptoms, constitutional symptoms), lactic acidosis, hepatomegaly with steatosis. [1]",
+     "Severe hypersensitivity reaction and metabolic complications."
+    ]
+   ],
+   "inferred_drug": "Abacavir",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Abacavir",
+   "statement_kind": "contra",
+   "rows": [
+    [
+     [
+      "REF",
+      "SELECT drug_id FROM drugs WHERE generic_name = 'Abacavir'"
+     ],
+     "History of abacavir hypersensitivity reaction. [1]"
+    ]
+   ],
+   "inferred_drug": "Abacavir",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Abacavir",
+   "statement_kind": "contra",
+   "rows": [
+    [
+     [
+      "REF",
+      "SELECT drug_id FROM drugs WHERE generic_name = 'Abacavir'"
+     ],
+     "Positive HLA-B*5701 allele. [1]"
+    ]
+   ],
+   "inferred_drug": "Abacavir",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Abacavir",
+   "statement_kind": "contra",
+   "rows": [
+    [
+     [
+      "REF",
+      "SELECT drug_id FROM drugs WHERE generic_name = 'Abacavir'"
+     ],
+     "Moderate to severe hepatic impairment. [1]"
+    ]
+   ],
+   "inferred_drug": "Abacavir",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Abacavir",
+   "statement_kind": "interactions",
+   "rows": [
+    [
+     [
+      "REF",
+      "SELECT drug_id FROM drugs WHERE generic_name = 'Abacavir'"
+     ],
+     "Alcohol",
+     "Moderate",
+     "May increase abacavir concentrations.",
+     "Monitor for increased adverse effects and adjust dose as needed."
+    ]
+   ],
+   "inferred_drug": "Abacavir",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Abacavir",
+   "statement_kind": "interactions",
+   "rows": [
+    [
+     [
+      "REF",
+      "SELECT drug_id FROM drugs WHERE generic_name = 'Abacavir'"
+     ],
+     "Methadone",
+     "Moderate",
+     "May decrease methadone concentrations.",
+     "Monitor for opioid withdrawal symptoms and adjust methadone dose as needed."
+    ]
+   ],
+   "inferred_drug": "Abacavir",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Abacavir",
+   "statement_kind": "interactions",
+   "rows": [
+    [
+     [
+      "REF",
+      "SELECT drug_id FROM drugs WHERE generic_name = 'Abacavir'"
+     ],
+     "Ribavirin",
+     "Moderate",
+     "May decrease abacavir concentrations.",
+     "Monitor for reduced efficacy and adjust dose as needed."
+    ]
+   ],
+   "inferred_drug": "Abacavir",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Abacavir",
+   "statement_kind": "monitoring",
+   "rows": [
+    [
+     [
+      "REF",
+      "SELECT drug_id FROM drugs WHERE generic_name = 'Abacavir'"
+     ],
+     "Screen for HLA-B*5701 allele before starting treatment. [1]"
+    ]
+   ],
+   "inferred_drug": "Abacavir",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Abacavir",
+   "statement_kind": "monitoring",
+   "rows": [
+    [
+     [
+      "REF",
+      "SELECT drug_id FROM drugs WHERE generic_name = 'Abacavir'"
+     ],
+     "Monitor for hypersensitivity reaction, especially during first 6 weeks of treatment. [1]"
+    ]
+   ],
+   "inferred_drug": "Abacavir",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Abacavir",
+   "statement_kind": "monitoring",
+   "rows": [
+    [
+     [
+      "REF",
+      "SELECT drug_id FROM drugs WHERE generic_name = 'Abacavir'"
+     ],
+     "Monitor liver function before and during treatment. [1]"
+    ]
+   ],
+   "inferred_drug": "Abacavir",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Abacavir",
+   "statement_kind": "monitoring",
+   "rows": [
+    [
+     [
+      "REF",
+      "SELECT drug_id FROM drugs WHERE generic_name = 'Abacavir'"
+     ],
+     "Monitor for signs of lactic acidosis (fatigue, nausea, vomiting, abdominal pain, dyspnoea). [1]"
+    ]
+   ],
+   "inferred_drug": "Abacavir",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Abacavir",
+   "statement_kind": "pregnancy",
+   "rows": [
+    [
+     [
+      "REF",
+      "SELECT drug_id FROM drugs WHERE generic_name = 'Abacavir'"
+     ],
+     "C",
+     "Use only if potential benefit outweighs risk; may cause fetal harm. [1]",
+     "C",
+     "Unknown if excreted in milk; avoid breastfeeding during treatment. [1]",
+     "BNF 80"
+    ]
+   ],
+   "inferred_drug": "Abacavir",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Emtricitabine",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Emtricitabine",
+     "Emtriva",
+     "Antiviral",
+     "Antiretroviral Drugs",
+     "NRTIs",
+     "Inhibits HIV reverse transcriptase by competing with deoxycytidine triphosphate and incorporation into viral DNA, causing chain termination.",
+     "Nucleoside reverse transcriptase inhibitor used in combination with other antiretroviral agents for the treatment and prevention of HIV infection. [1]"
+    ]
+   ],
+   "inferred_drug": "Emtricitabine",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Emtricitabine",
+   "statement_kind": "pk",
+   "rows": [
+    [
+     [
+      "REF",
+      "SELECT drug_id FROM drugs WHERE generic_name = 'Emtricitabine'"
+     ],
+     "Well absorbed orally.",
+     "Widely distributed to most tissues and fluids.",
+     "Minimal metabolism.",
+     "Primarily excreted unchanged in urine.",
+     "Approximately 10 hours."
+    ]
+   ],
+   "inferred_drug": "Emtricitabine",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Emtricitabine",
+   "statement_kind": "targets",
+   "rows": [
+    [
+     [
+      "REF",
+      "SELECT drug_id FROM drugs WHERE generic_name = 'Emtricitabine'"
+     ],
+     "Enzyme",
+     "HIV reverse transcriptase"
+    ]
+   ],
+   "inferred_drug": "Emtricitabine",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Emtricitabine",
+   "statement_kind": "targets",
+   "rows": [
+    [
+     [
+      "REF",
+      "SELECT drug_id FROM drugs WHERE generic_name = 'Emtricitabine'"
+     ],
+     "DNA",
+     "Viral DNA"
+    ]
+   ],
+   "inferred_drug": "Emtricitabine",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Emtricitabine",
+   "statement_kind": "indications",
+   "rows": [
+    [
+     [
+      "REF",
+      "SELECT drug_id FROM drugs WHERE generic_name = 'Emtricitabine'"
+     ],
+     "HIV infection",
+     "Adult/Child/Neonate",
+     "BNF 80, BNFC 2022-2023"
+    ]
+   ],
+   "inferred_drug": "Emtricitabine",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Emtricitabine",
+   "statement_kind": "indications",
+   "rows": [
+    [
+     [
+      "REF",
+      "SELECT drug_id FROM drugs WHERE generic_name = 'Emtricitabine'"
+     ],
+     "HIV pre-exposure prophylaxis",
+     "Adult/Child/Neonate",
+     "BNF 80, BNFC 2022-2023"
+    ]
+   ],
+   "inferred_drug": "Emtricitabine",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Emtricitabine",
+   "statement_kind": "dosing",
+   "rows": [
+    [
+     [
+      "REF",
+      "SELECT drug_id FROM drugs WHERE generic_name = 'Emtricitabine'"
+     ],
+     "Adult",
+     [
+      "REF",
+      "SELECT formulation_id FROM formulations WHERE formula = 'Capsule'"
+     ],
+     "200mg",
+     null,
+     "every 24 hours",
+     null,
+     "BNF 80"
+    ]
+   ],
+   "inferred_drug": "Emtricitabine",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Emtricitabine",
+   "statement_kind": "dosing",
+   "rows": [
+    [
+     [
+      "REF",
+      "SELECT drug_id FROM drugs WHERE generic_name = 'Emtricitabine'"
+     ],
+     "Child",
+     [
+      "REF",
+      "SELECT formulation_id FROM formulations WHERE formula = 'Oral solution'"
+     ],
+     null,
+     "6mg/kg",
+     "every 24 hours",
+     "240mg daily",
+     "BNFC 2022-2023"
+    ]
+   ],
+   "inferred_drug": "Emtricitabine",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Emtricitabine",
+   "statement_kind": "dosing",
+   "rows": [
+    [
+     [
+      "REF",
+      "SELECT drug_id FROM drugs WHERE generic_name = 'Emtricitabine'"
+     ],
+     "Neonate",
+     [
+      "REF",
+      "SELECT formulation_id FROM formulations WHERE formula = 'Oral solution'"
+     ],
+     null,
+     "3mg/kg",
+     "every 24 hours",
+     null,
+     "BNFC 2022-2023"
+    ]
+   ],
+   "inferred_drug": "Emtricitabine",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Emtricitabine",
+   "statement_kind": "adverse",
+   "rows": [
+    [
+     [
+      "REF",
+      "SELECT drug_id FROM drugs WHERE generic_name = 'Emtricitabine'"
+     ],
+     "Common",
+     "Headache, diarrhoea, nausea, rash. [1]",
+     "Central nervous system effects, gastrointestinal irritation, and hypersensitivity reactions."
+    ]
+   ],
+   "inferred_drug": "Emtricitabine",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Emtricitabine",
+   "statement_kind": "adverse",
+   "rows": [
+    [
+     [
+      "REF",
+      "SELECT drug_id FROM drugs WHERE generic_name = 'Emtricitabine'"
+     ],
+     "Uncommon",
+     "Abdominal pain, dyspepsia, abnormal dreams. [1]",
+     "Gastrointestinal irritation and sleep disturbances."
+    ]
+   ],
+   "inferred_drug": "Emtricitabine",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Emtricitabine",
+   "statement_kind": "adverse",
+   "rows": [
+    [
+     [
+      "REF",
+      "SELECT drug_id FROM drugs WHERE generic_name = 'Emtricitabine'"
+     ],
+     "Red_flag",
+     "Severe skin reactions, lactic acidosis, hepatomegaly with steatosis. [1]",
+     "Severe hypersensitivity reactions and metabolic complications."
+    ]
+   ],
+   "inferred_drug": "Emtricitabine",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Emtricitabine",
+   "statement_kind": "contra",
+   "rows": [
+    [
+     [
+      "REF",
+      "SELECT drug_id FROM drugs WHERE generic_name = 'Emtricitabine'"
+     ],
+     "History of emtricitabine hypersensitivity. [1]"
+    ]
+   ],
+   "inferred_drug": "Emtricitabine",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Emtricitabine",
+   "statement_kind": "contra",
+   "rows": [
+    [
+     [
+      "REF",
+      "SELECT drug_id FROM drugs WHERE generic_name = 'Emtricitabine'"
+     ],
+     "History of lamivudine hypersensitivity (due to cross-resistance). [1]"
+    ]
+   ],
+   "inferred_drug": "Emtricitabine",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Emtricitabine",
+   "statement_kind": "interactions",
+   "rows": [
+    [
+     [
+      "REF",
+      "SELECT drug_id FROM drugs WHERE generic_name = 'Emtricitabine'"
+     ],
+     "Drugs that are nephrotoxic or compete for renal tubular secretion",
+     "Moderate",
+     "May increase emtricitabine concentrations.",
+     "Monitor for increased adverse effects and adjust dose as needed."
+    ]
+   ],
+   "inferred_drug": "Emtricitabine",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Emtricitabine",
+   "statement_kind": "interactions",
+   "rows": [
+    [
+     [
+      "REF",
+      "SELECT drug_id FROM drugs WHERE generic_name = 'Emtricitabine'"
+     ],
+     "Lamivudine",
+     "High",
+     "Should not be used concomitantly due to similar resistance profiles.",
+     "Avoid concomitant use."
+    ]
+   ],
+   "inferred_drug": "Emtricitabine",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Emtricitabine",
+   "statement_kind": "monitoring",
+   "rows": [
+    [
+     [
+      "REF",
+      "SELECT drug_id FROM drugs WHERE generic_name = 'Emtricitabine'"
+     ],
+     "Monitor for allergic reactions, especially during first dose. [1]"
+    ]
+   ],
+   "inferred_drug": "Emtricitabine",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Emtricitabine",
+   "statement_kind": "monitoring",
+   "rows": [
+    [
+     [
+      "REF",
+      "SELECT drug_id FROM drugs WHERE generic_name = 'Emtricitabine'"
+     ],
+     "Monitor renal function before and during treatment. [1]"
+    ]
+   ],
+   "inferred_drug": "Emtricitabine",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Emtricitabine",
+   "statement_kind": "monitoring",
+   "rows": [
+    [
+     [
+      "REF",
+      "SELECT drug_id FROM drugs WHERE generic_name = 'Emtricitabine'"
+     ],
+     "Monitor for signs of lactic acidosis (fatigue, nausea, vomiting, abdominal pain, dyspnoea). [1]"
+    ]
+   ],
+   "inferred_drug": "Emtricitabine",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Emtricitabine",
+   "statement_kind": "pregnancy",
+   "rows": [
+    [
+     [
+      "REF",
+      "SELECT drug_id FROM drugs WHERE generic_name = 'Emtricitabine'"
+     ],
+     "B",
+     "Use only if potential benefit outweighs risk; limited data on safety in pregnancy. [1]",
+     "B",
+     "Small amounts in milk; avoid breastfeeding during treatment. [1]",
+     "BNF 80"
+    ]
+   ],
+   "inferred_drug": "Emtricitabine",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Lamivudine",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Lamivudine",
+     "Epivir",
+     "Antiviral",
+     "Antiretroviral Drugs",
+     "NRTIs",
+     "Inhibits HIV reverse transcriptase by competing with deoxycytidine triphosphate and incorporation into viral DNA, causing chain termination.",
+     "Nucleoside reverse transcriptase inhibitor used in combination with other antiretroviral agents for the treatment of HIV infection and hepatitis B. [1]"
+    ]
+   ],
+   "inferred_drug": "Lamivudine",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Lamivudine",
+   "statement_kind": "pk",
+   "rows": [
+    [
+     [
+      "REF",
+      "SELECT drug_id FROM drugs WHERE generic_name = 'Lamivudine'"
+     ],
+     "Well absorbed orally.",
+     "Widely distributed to most tissues and fluids.",
+     "Minimal metabolism.",
+     "Primarily excreted unchanged in urine.",
+     "Approximately 5-7 hours."
+    ]
+   ],
+   "inferred_drug": "Lamivudine",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Lamivudine",
+   "statement_kind": "targets",
+   "rows": [
+    [
+     [
+      "REF",
+      "SELECT drug_id FROM drugs WHERE generic_name = 'Lamivudine'"
+     ],
+     "Enzyme",
+     "HIV reverse transcriptase"
+    ]
+   ],
+   "inferred_drug": "Lamivudine",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Lamivudine",
+   "statement_kind": "targets",
+   "rows": [
+    [
+     [
+      "REF",
+      "SELECT drug_id FROM drugs WHERE generic_name = 'Lamivudine'"
+     ],
+     "Enzyme",
+     "Hepatitis B virus polymerase"
+    ]
+   ],
+   "inferred_drug": "Lamivudine",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Lamivudine",
+   "statement_kind": "targets",
+   "rows": [
+    [
+     [
+      "REF",
+      "SELECT drug_id FROM drugs WHERE generic_name = 'Lamivudine'"
+     ],
+     "DNA",
+     "Viral DNA"
+    ]
+   ],
+   "inferred_drug": "Lamivudine",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Lamivudine",
+   "statement_kind": "indications",
+   "rows": [
+    [
+     [
+      "REF",
+      "SELECT drug_id FROM drugs WHERE generic_name = 'Lamivudine'"
+     ],
+     "HIV infection",
+     "Adult/Child/Neonate",
+     "BNF 80, BNFC 2022-2023"
+    ]
+   ],
+   "inferred_drug": "Lamivudine",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Lamivudine",
+   "statement_kind": "indications",
+   "rows": [
+    [
+     [
+      "REF",
+      "SELECT drug_id FROM drugs WHERE generic_name = 'Lamivudine'"
+     ],
+     "Chronic hepatitis B",
+     "Adult/Child/Neonate",
+     "BNF 80, BNFC 2022-2023"
+    ]
+   ],
+   "inferred_drug": "Lamivudine",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Lamivudine",
+   "statement_kind": "dosing",
+   "rows": [
+    [
+     [
+      "REF",
+      "SELECT drug_id FROM drugs WHERE generic_name = 'Lamivudine'"
+     ],
+     "Adult",
+     [
+      "REF",
+      "SELECT formulation_id FROM formulations WHERE formula = 'Tablet'"
+     ],
+     "150mg",
+     null,
+     "every 12 hours",
+     null,
+     "BNF 80"
+    ]
+   ],
+   "inferred_drug": "Lamivudine",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Lamivudine",
+   "statement_kind": "dosing",
+   "rows": [
+    [
+     [
+      "REF",
+      "SELECT drug_id FROM drugs WHERE generic_name = 'Lamivudine'"
+     ],
+     "Child",
+     [
+      "REF",
+      "SELECT formulation_id FROM formulations WHERE formula = 'Oral solution'"
+     ],
+     null,
+     "4mg/kg",
+     "every 12 hours",
+     "300mg daily",
+     "BNFC 2022-2023"
+    ]
+   ],
+   "inferred_drug": "Lamivudine",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Lamivudine",
+   "statement_kind": "dosing",
+   "rows": [
+    [
+     [
+      "REF",
+      "SELECT drug_id FROM drugs WHERE generic_name = 'Lamivudine'"
+     ],
+     "Neonate",
+     [
+      "REF",
+      "SELECT formulation_id FROM formulations WHERE formula = 'Oral solution'"
+     ],
+     null,
+     "2mg/kg",
+     "every 12 hours",
+     null,
+     "BNFC 2022-2023"
+    ]
+   ],
+   "inferred_drug": "Lamivudine",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Lamivudine",
+   "statement_kind": "adverse",
+   "rows": [
+    [
+     [
+      "REF",
+      "SELECT drug_id FROM drugs WHERE generic_name = 'Lamivudine'"
+     ],
+     "Common",
+     "Headache, fatigue, nausea, diarrhoea, nasal symptoms. [1]",
+     "Central nervous system effects, general malaise, gastrointestinal irritation, and respiratory effects."
+    ]
+   ],
+   "inferred_drug": "Lamivudine",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Lamivudine",
+   "statement_kind": "adverse",
+   "rows": [
+    [
+     [
+      "REF",
+      "SELECT drug_id FROM drugs WHERE generic_name = 'Lamivudine'"
+     ],
+     "Uncommon",
+     "Rash, abdominal pain, insomnia, arthralgia. [1]",
+     "Hypersensitivity reactions, gastrointestinal irritation, sleep disturbances, and inflammatory response."
+    ]
+   ],
+   "inferred_drug": "Lamivudine",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Lamivudine",
+   "statement_kind": "adverse",
+   "rows": [
+    [
+     [
+      "REF",
+      "SELECT drug_id FROM drugs WHERE generic_name = 'Lamivudine'"
+     ],
+     "Red_flag",
+     "Severe skin reactions, lactic acidosis, hepatomegaly with steatosis, pancreatitis (in children with HIV infection). [1]",
+     "Severe hypersensitivity reactions, metabolic complications, and pancreatic inflammation."
+    ]
+   ],
+   "inferred_drug": "Lamivudine",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Lamivudine",
+   "statement_kind": "contra",
+   "rows": [
+    [
+     [
+      "REF",
+      "SELECT drug_id FROM drugs WHERE generic_name = 'Lamivudine'"
+     ],
+     "History of lamivudine hypersensitivity. [1]"
+    ]
+   ],
+   "inferred_drug": "Lamivudine",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Lamivudine",
+   "statement_kind": "contra",
+   "rows": [
+    [
+     [
+      "REF",
+      "SELECT drug_id FROM drugs WHERE generic_name = 'Lamivudine'"
+     ],
+     "History of emtricitabine hypersensitivity (due to cross-resistance). [1]"
+    ]
+   ],
+   "inferred_drug": "Lamivudine",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Lamivudine",
+   "statement_kind": "interactions",
+   "rows": [
+    [
+     [
+      "REF",
+      "SELECT drug_id FROM drugs WHERE generic_name = 'Lamivudine'"
+     ],
+     "Drugs that are nephrotoxic or compete for renal tubular secretion",
+     "Moderate",
+     "May increase lamivudine concentrations.",
+     "Monitor for increased adverse effects and adjust dose as needed."
+    ]
+   ],
+   "inferred_drug": "Lamivudine",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Lamivudine",
+   "statement_kind": "interactions",
+   "rows": [
+    [
+     [
+      "REF",
+      "SELECT drug_id FROM drugs WHERE generic_name = 'Lamivudine'"
+     ],
+     "Emtricitabine",
+     "High",
+     "Should not be used concomitantly due to similar resistance profiles.",
+     "Avoid concomitant use."
+    ]
+   ],
+   "inferred_drug": "Lamivudine",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Lamivudine",
+   "statement_kind": "interactions",
+   "rows": [
+    [
+     [
+      "REF",
+      "SELECT drug_id FROM drugs WHERE generic_name = 'Lamivudine'"
+     ],
+     "Cladribine",
+     "High",
+     "May increase risk of haematological toxicity.",
+     "Avoid concomitant use."
+    ]
+   ],
+   "inferred_drug": "Lamivudine",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Lamivudine",
+   "statement_kind": "interactions",
+   "rows": [
+    [
+     [
+      "REF",
+      "SELECT drug_id FROM drugs WHERE generic_name = 'Lamivudine'"
+     ],
+     "Zalcitabine",
+     "High",
+     "May increase risk of peripheral neuropathy.",
+     "Avoid concomitant use."
+    ]
+   ],
+   "inferred_drug": "Lamivudine",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Lamivudine",
+   "statement_kind": "monitoring",
+   "rows": [
+    [
+     [
+      "REF",
+      "SELECT drug_id FROM drugs WHERE generic_name = 'Lamivudine'"
+     ],
+     "Monitor for allergic reactions, especially during first dose. [1]"
+    ]
+   ],
+   "inferred_drug": "Lamivudine",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Lamivudine",
+   "statement_kind": "monitoring",
+   "rows": [
+    [
+     [
+      "REF",
+      "SELECT drug_id FROM drugs WHERE generic_name = 'Lamivudine'"
+     ],
+     "Monitor renal function before and during treatment. [1]"
+    ]
+   ],
+   "inferred_drug": "Lamivudine",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Lamivudine",
+   "statement_kind": "monitoring",
+   "rows": [
+    [
+     [
+      "REF",
+      "SELECT drug_id FROM drugs WHERE generic_name = 'Lamivudine'"
+     ],
+     "Monitor for signs of lactic acidosis (fatigue, nausea, vomiting, abdominal pain, dyspnoea). [1]"
+    ]
+   ],
+   "inferred_drug": "Lamivudine",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Lamivudine",
+   "statement_kind": "monitoring",
+   "rows": [
+    [
+     [
+      "REF",
+      "SELECT drug_id FROM drugs WHERE generic_name = 'Lamivudine'"
+     ],
+     "Monitor for signs of pancreatitis in children with HIV infection (abdominal pain, nausea, vomiting). [1]"
+    ]
+   ],
+   "inferred_drug": "Lamivudine",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Lamivudine",
+   "statement_kind": "pregnancy",
+   "rows": [
+    [
+     [
+      "REF",
+      "SELECT drug_id FROM drugs WHERE generic_name = 'Lamivudine'"
+     ],
+     "C",
+     "Use only if potential benefit outweighs risk; limited data on safety in pregnancy. [1]",
+     "C",
+     "Small amounts in milk; avoid breastfeeding during treatment. [1]",
+     "BNF 80"
+    ]
+   ],
+   "inferred_drug": "Lamivudine",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Bictegravir",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Tablet (in combination with emtricitabine and tenofovir alafenamide)",
+     "Oral"
+    ]
+   ],
+   "inferred_drug": "Bictegravir",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Enfuvirtide",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Powder for solution for injection",
+     "Subcutaneous injection"
+    ]
+   ],
+   "inferred_drug": "Enfuvirtide",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Cetrimide",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Solution",
+     "Topical"
+    ],
+    [
+     "Shampoo",
+     "Topical"
+    ]
+   ],
+   "inferred_drug": "Cetrimide",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "BCG",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Powder for solution for injection",
+     "Intradermal injection"
+    ]
+   ],
+   "inferred_drug": "BCG",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Diphtheria",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Suspension for injection",
+     "Intramuscular injection"
+    ]
+   ],
+   "inferred_drug": "Diphtheria",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Influenza",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Suspension for injection",
+     "Intramuscular injection"
+    ],
+    [
+     "Nasal spray",
+     "Intranasal"
+    ]
+   ],
+   "inferred_drug": "Influenza",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Rabies immunoglobulin",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Solution for injection",
+     "Intramuscular injection / Infiltration around wound site"
+    ]
+   ],
+   "inferred_drug": "Rabies immunoglobulin",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Insulin soluble (human)",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Solution for injection",
+     "Subcutaneous injection / Intravenous infusion"
+    ]
+   ],
+   "inferred_drug": "Insulin soluble (human)",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Insulin isophane (human)",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Suspension for injection",
+     "Subcutaneous injection"
+    ]
+   ],
+   "inferred_drug": "Insulin isophane (human)",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Fludrocortisone acetate",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Inhaler",
+     "Inhalation"
+    ],
+    [
+     "Foam",
+     "Rectal"
+    ]
+   ],
+   "inferred_drug": "Fludrocortisone acetate",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Fluticasone furoate",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Nasal spray",
+     "Nasal"
+    ],
+    [
+     "Inhaler",
+     "Inhalation"
+    ]
+   ],
+   "inferred_drug": "Fluticasone furoate",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Etonogestrel",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Vaginal ring",
+     "Vaginal"
+    ],
+    [
+     "Implant",
+     "Subcutaneous"
+    ]
+   ],
+   "inferred_drug": "Etonogestrel",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Testosterone",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Gel",
+     "Transdermal"
+    ],
+    [
+     "Buccal tablet",
+     "Buccal"
+    ]
+   ],
+   "inferred_drug": "Testosterone",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Octreotide acetate",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Solution for injection",
+     "Subcutaneous injection / Intravenous injection"
+    ],
+    [
+     "Suspension for injection (depot)",
+     "Intramuscular injection"
+    ]
+   ],
+   "inferred_drug": "Octreotide acetate",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Gonadorelin acetate",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Solution for injection",
+     "Intravenous injection / Subcutaneous injection"
+    ]
+   ],
+   "inferred_drug": "Gonadorelin acetate",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Goserelin acetate",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Implant",
+     "Subcutaneous injection"
+    ]
+   ],
+   "inferred_drug": "Goserelin acetate",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Cosyntropin (tetracosactide)",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Solution for injection",
+     "Intramuscular injection / Intravenous injection"
+    ]
+   ],
+   "inferred_drug": "Cosyntropin (tetracosactide)",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Calcitonin",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Solution for injection",
+     "Subcutaneous injection / Intramuscular injection / Intravenous injection"
+    ]
+   ],
+   "inferred_drug": "Calcitonin",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Ganirelix acetate",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Intrauterine system (IUS)",
+     "Intrauterine"
+    ]
+   ],
+   "inferred_drug": "Ganirelix acetate",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Dydrogesterone",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Film-coated tablet",
+     "Oral"
+    ]
+   ],
+   "inferred_drug": "Dydrogesterone",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Dutasteride",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Soft capsule",
+     "Oral"
+    ]
+   ],
+   "inferred_drug": "Dutasteride",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Alprostadil",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Solution for injection",
+     "Intracavernosal injection"
+    ],
+    [
+     "Urethral cream",
+     "Intraurethral"
+    ]
+   ],
+   "inferred_drug": "Alprostadil",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Sodium hyaluronate",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Solution for bladder instillation",
+     "Intravesical instillation"
+    ]
+   ],
+   "inferred_drug": "Sodium hyaluronate",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Estradiol (intravaginal)",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Pessary",
+     "Intravaginal"
+    ],
+    [
+     "Cream",
+     "Intravaginal"
+    ],
+    [
+     "Tablet",
+     "Intravaginal"
+    ]
+   ],
+   "inferred_drug": "Estradiol (intravaginal)",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Prasterone (intravaginal)",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Pessary",
+     "Intravaginal"
+    ]
+   ],
+   "inferred_drug": "Prasterone (intravaginal)",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Lactic acid",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Gel",
+     "Intravaginal"
+    ],
+    [
+     "Pessary",
+     "Intravaginal"
+    ]
+   ],
+   "inferred_drug": "Lactic acid",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Ciclosporin (Cyclosporine)",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Capsule (microemulsion)",
+     "Oral"
+    ],
+    [
+     "Oral solution (microemulsion)",
+     "Oral"
+    ]
+   ],
+   "inferred_drug": "Ciclosporin (Cyclosporine)",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Mycophenolic Acid",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Delayed-release tablet",
+     "Oral"
+    ]
+   ],
+   "inferred_drug": "Mycophenolic Acid",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Aldesleukin (Interleukin-2)",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Powder for solution for injection",
+     "Intravenous infusion"
+    ]
+   ],
+   "inferred_drug": "Aldesleukin (Interleukin-2)",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Carmustine",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Powder for solution for injection",
+     "Intravenous infusion"
+    ],
+    [
+     "Implant",
+     "Intracranial"
+    ]
+   ],
+   "inferred_drug": "Carmustine",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Thiotepa",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Powder for solution for injection",
+     "Intravenous injection / Intravesical instillation"
+    ]
+   ],
+   "inferred_drug": "Thiotepa",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Bleomycin",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Powder for solution for injection",
+     "Intravenous injection / Intramuscular injection / Subcutaneous injection"
+    ]
+   ],
+   "inferred_drug": "Bleomycin",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Pixantrone",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Powder for concentrate for solution for infusion",
+     "Intravenous infusion"
+    ]
+   ],
+   "inferred_drug": "Pixantrone",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Cytarabine",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Powder for solution for injection",
+     "Intravenous injection / Intravenous infusion / Subcutaneous injection / Intrathecal injection"
+    ]
+   ],
+   "inferred_drug": "Cytarabine",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Fluorouracil (5-FU)",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Solution for injection",
+     "Intravenous injection / Intravenous infusion"
+    ]
+   ],
+   "inferred_drug": "Fluorouracil (5-FU)",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Paclitaxel",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Solution for infusion",
+     "Intravenous infusion"
+    ],
+    [
+     "Powder for suspension for infusion (albumin-bound)",
+     "Intravenous infusion"
+    ]
+   ],
+   "inferred_drug": "Paclitaxel",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Asparaginase / Crisantaspase",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Powder for solution for injection",
+     "Intramuscular injection / Intravenous infusion"
+    ]
+   ],
+   "inferred_drug": "Asparaginase / Crisantaspase",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Bortezomib",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Powder for solution for injection",
+     "Subcutaneous injection / Intravenous injection"
+    ]
+   ],
+   "inferred_drug": "Bortezomib",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Temsirolimus",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Concentrate for solution for infusion",
+     "Intravenous infusion"
+    ]
+   ],
+   "inferred_drug": "Temsirolimus",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Alemtuzumab",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Solution for injection",
+     "Intravenous infusion"
+    ]
+   ],
+   "inferred_drug": "Alemtuzumab",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Trastuzumab",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Powder for concentrate for solution for infusion",
+     "Intravenous infusion"
+    ]
+   ],
+   "inferred_drug": "Trastuzumab",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Lenograstim",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Powder for solution for injection",
+     "Subcutaneous injection"
+    ]
+   ],
+   "inferred_drug": "Lenograstim",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Epoetin Alfa",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Solution for injection",
+     "Subcutaneous injection / Intravenous injection"
+    ]
+   ],
+   "inferred_drug": "Epoetin Alfa",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Deferasirox",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Tablet for oral suspension",
+     "Oral"
+    ]
+   ],
+   "inferred_drug": "Deferasirox",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Desferrioxamine Mesilate",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Powder for solution for injection",
+     "Subcutaneous infusion / Intravenous infusion / Intramuscular injection"
+    ]
+   ],
+   "inferred_drug": "Desferrioxamine Mesilate",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Oral Rehydration Salts",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Powder for oral solution",
+     "Oral"
+    ]
+   ],
+   "inferred_drug": "Oral Rehydration Salts",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Lanthanum Carbonate",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Chewable tablet",
+     "Oral"
+    ]
+   ],
+   "inferred_drug": "Lanthanum Carbonate",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Ensure",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Liquid",
+     "Oral"
+    ],
+    [
+     "Liquid",
+     "Enteral tube feeding"
+    ]
+   ],
+   "inferred_drug": "Ensure",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Kabiven",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Emulsion for infusion",
+     "Intravenous infusion"
+    ]
+   ],
+   "inferred_drug": "Kabiven",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Medium-chain Triglycerides",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Oil",
+     "Oral"
+    ]
+   ],
+   "inferred_drug": "Medium-chain Triglycerides",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Diclofenac",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Tablet (enteric-coated)",
+     "Oral"
+    ],
+    [
+     "Capsule (modified-release)",
+     "Oral"
+    ],
+    [
+     "Gel/Cream/Patch",
+     "Topical"
+    ],
+    [
+     "Solution for injection",
+     "Intramuscular/Intravenous"
+    ]
+   ],
+   "inferred_drug": "Diclofenac",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Indometacin (Indomethacin)",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Capsule/Tablet",
+     "Oral"
+    ]
+   ],
+   "inferred_drug": "Indometacin (Indomethacin)",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Gold salts (Sodium aurothiomalate)",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Solution for injection",
+     "Intramuscular"
+    ]
+   ],
+   "inferred_drug": "Gold salts (Sodium aurothiomalate)",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Penicillamine",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Tablet/Capsule",
+     "Oral"
+    ]
+   ],
+   "inferred_drug": "Penicillamine",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Adalimumab",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Solution for injection in pre-filled pen/syringe",
+     "Subcutaneous"
+    ]
+   ],
+   "inferred_drug": "Adalimumab",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Etanercept",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Powder for solution for injection",
+     "Subcutaneous"
+    ],
+    [
+     "Solution for injection in pre-filled pen/syringe",
+     "Subcutaneous"
+    ]
+   ],
+   "inferred_drug": "Etanercept",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Infliximab",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Powder for concentrate for solution for infusion",
+     "Intravenous"
+    ]
+   ],
+   "inferred_drug": "Infliximab",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Golimumab",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Solution for injection in pre-filled pen/syringe",
+     "Subcutaneous"
+    ],
+    [
+     "Concentrate for solution for infusion",
+     "Intravenous"
+    ]
+   ],
+   "inferred_drug": "Golimumab",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Certolizumab pegol",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Solution for injection in pre-filled syringe",
+     "Subcutaneous"
+    ]
+   ],
+   "inferred_drug": "Certolizumab pegol",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Tocilizumab",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Concentrate for solution for infusion",
+     "Intravenous"
+    ]
+   ],
+   "inferred_drug": "Tocilizumab",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Abatacept",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Powder for concentrate for solution for infusion",
+     "Intravenous"
+    ]
+   ],
+   "inferred_drug": "Abatacept",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Nusinersen",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Solution for injection",
+     "Intrathecal"
+    ]
+   ],
+   "inferred_drug": "Nusinersen",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Onasemnogene abeparvovec",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Solution for infusion",
+     "Intravenous"
+    ]
+   ],
+   "inferred_drug": "Onasemnogene abeparvovec",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Ataluren",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Granules for oral suspension",
+     "Oral"
+    ]
+   ],
+   "inferred_drug": "Ataluren",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Topical NSAIDs",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Gel/Cream/Ointment",
+     "Topical"
+    ]
+   ],
+   "inferred_drug": "Topical NSAIDs",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  },
+  {
+   "source_block": "Preparations containing methyl salicylate, camphor, or menthol",
+   "statement_kind": "formulations",
+   "rows": [
+    [
+     "Cream/Ointment/Gel",
+     "Topical"
+    ],
+    [
+     "Patch",
+     "Topical"
+    ]
+   ],
+   "inferred_drug": "Preparations containing methyl salicylate, camphor, or menthol",
+   "reason": "Not mapped to a structured drug field by the recovery parser",
+   "disposition": "UNREVIEWED"
+  }
+ ],
+ "paths": {
+  "engine": "carepath-2.0 (in-pipeline; facts quote the bundled sources)",
+  "conditions": 918,
+  "coverage": {
+   "complication": 609,
+   "diagnosis": 918,
+   "etiology": 869,
+   "followup": 819,
+   "note": 63,
+   "pathogenesis": 918,
+   "treatment": 918
+  },
+  "truncated": [],
+  "warnings": [],
+  "phases": 4231,
+  "steps": 0,
+  "child_steps": 0,
+  "findings": 257,
+  "doses": 1851,
+  "complications": 1973,
+  "notes": 107,
+  "attrs": 1,
+  "sources": 17457,
+  "summaries": 18115
+ },
+ "ambiguous_alias_sample": [
+  [
+   "ASD",
+   [
+    "CON:atrial-septal-defect",
+    "CON:autism-spectrum-disorder"
+   ]
+  ],
+  [
+   "PAN",
+   [
+    "CON:childhood-polyarteritis-nodosa",
+    "CON:polyarteritis-nodosa"
+   ]
+  ],
+  [
+   "APS",
+   [
+    "CON:antiphospholipid-syndrome",
+    "CON:autoimmune-polyendocrine-syndromes"
+   ]
+  ],
+  [
+   "FAP",
+   [
+    "CON:familial-adenomatous-polyposis",
+    "CON:functional-abdominal-pain"
+   ]
+  ],
+  [
+   "ITP",
+   [
+    "CON:immune-thrombocytopenia",
+    "CON:immune-thrombocytopenic-purpura"
+   ]
+  ],
+  [
+   "scleroderma systemic sclerosis",
+   [
+    "CON:scleroderma-systemic-sclerosis",
+    "CON:systemic-sclerosis"
+   ]
+  ],
+  [
+   "iga vasculitis",
+   [
+    "CON:henoch-schonlein-purpura",
+    "CON:iga-vasculitis"
+   ]
+  ],
+  [
+   "henoch sch nlein purpura",
+   [
+    "CON:henoch-schonlein-purpura",
+    "CON:iga-vasculitis"
+   ]
+  ],
+  [
+   "henoch sch nlein purpuras",
+   [
+    "CON:henoch-schonlein-purpura",
+    "CON:iga-vasculitis"
+   ]
+  ],
+  [
+   "JIA",
+   [
+    "CON:juvenile-idiopathic-arthritis",
+    "CON:juvenile-idiopathic-arthritis-enthesitis-related-arthritis",
+    "CON:juvenile-idiopathic-arthritis-systemic-onset"
+   ]
+  ],
+  [
+   "AML",
+   [
+    "CON:acute-myeloid-leukemia",
+    "CON:angiomyolipoma"
+   ]
+  ],
+  [
+   "beclometasone dipropionate",
+   [
+    "DRG:beclometasone-dipropionate",
+    "DRG:beclometasone-dipropionate-2"
+   ]
+  ],
+  [
+   "antipropulsive",
+   [
+    "CLS:antipropulsive",
+    "CLS:antipropulsive-diphenoxylate-atropine"
+   ]
+  ],
+  [
+   "antipropulsives",
+   [
+    "CLS:antipropulsive",
+    "CLS:antipropulsive-diphenoxylate-atropine"
+   ]
+  ],
+  [
+   "antimuscarinic",
+   [
+    "CLS:antimuscarinic",
+    "CLS:antimuscarinic-quaternary-ammonium-compound"
+   ]
+  ],
+  [
+   "antimuscarinics",
+   [
+    "CLS:antimuscarinic",
+    "CLS:antimuscarinic-quaternary-ammonium-compound"
+   ]
+  ],
+  [
+   "osmotic laxative",
+   [
+    "CLS:osmotic-laxative",
+    "CLS:osmotic-laxative-bowel-cleansing"
+   ]
+  ],
+  [
+   "osmotic laxatives",
+   [
+    "CLS:osmotic-laxative",
+    "CLS:osmotic-laxative-bowel-cleansing"
+   ]
+  ],
+  [
+   "lidocaine hydrochloride",
+   [
+    "DRG:lidocaine-hydrochloride",
+    "DRG:lidocaine-hydrochloride-2"
+   ]
+  ],
+  [
+   "tissue plasminogen activator",
+   [
+    "CLS:tissue-plasminogen-activator",
+    "CLS:tissue-plasminogen-activator-rt-pa"
+   ]
+  ],
+  [
+   "tissue plasminogen activators",
+   [
+    "CLS:tissue-plasminogen-activator",
+    "CLS:tissue-plasminogen-activator-rt-pa"
+   ]
+  ],
+  [
+   "inositol nicotinate",
+   [
+    "DRG:inositol-nicotinate",
+    "DRG:inositol-nicotinate-2"
+   ]
+  ],
+  [
+   "solgar no flush niacin",
+   [
+    "DRG:inositol-nicotinate",
+    "DRG:inositol-nicotinate-2"
+   ]
+  ],
+  [
+   "betaloc",
+   [
+    "DRG:metoprolol",
+    "DRG:metoprolol-tartrate"
+   ]
+  ],
+  [
+   "lopresor",
+   [
+    "DRG:metoprolol",
+    "DRG:metoprolol-tartrate"
+   ]
+  ],
+  [
+   "flixotide",
+   [
+    "DRG:fluticasone",
+    "DRG:fluticasone-propionate"
+   ]
+  ],
+  [
+   "seretide",
+   [
+    "DRG:fluticasone-propionate",
+    "DRG:fluticasone-with-salmeterol"
+   ]
+  ],
+  [
+   "mometasone furoate",
+   [
+    "DRG:mometasone-furoate",
+    "DRG:mometasone-furoate-2"
+   ]
+  ],
+  [
+   "asmanex",
+   [
+    "DRG:mometasone-furoate",
+    "DRG:mometasone-furoate-2"
+   ]
+  ],
+  [
+   "atarax",
+   [
+    "DRG:hydroxyzine",
+    "DRG:hydroxyzine-hydrochloride"
+   ]
+  ],
+  [
+   "phenergan",
+   [
+    "DRG:promethazine",
+    "DRG:promethazine-hydrochloride"
+   ]
+  ],
+  [
+   "venomil",
+   [
+    "DRG:bee-venom-extract",
+    "DRG:wasp-venom-extract"
+   ]
+  ],
+  [
+   "pharmalgen",
+   [
+    "DRG:bee-venom-extract",
+    "DRG:wasp-venom-extract"
+   ]
+  ],
+  [
+   "synacthen",
+   [
+    "DRG:cosyntropin",
+    "DRG:tetracosactide"
+   ]
+  ],
+  [
+   "dantrium",
+   [
+    "DRG:dantrolene",
+    "DRG:dantrolene-sodium"
+   ]
+  ],
+  [
+   "sinemet",
+   [
+    "DRG:co-beneldopa",
+    "DRG:co-careldopa"
+   ]
+  ],
+  [
+   "emend",
+   [
+    "DRG:aprepitant",
+    "DRG:fosaprepitant"
+   ]
+  ],
+  [
+   "axsain",
+   [
+    "DRG:capsaicin",
+    "DRG:capsaicin-cream"
+   ]
+  ],
+  [
+   "zostrix",
+   [
+    "DRG:capsaicin",
+    "DRG:capsaicin-cream"
+   ]
+  ],
+  [
+   "nicotine replacement therapy",
+   [
+    "DRG:nicotine-replacement-therapy",
+    "DRG:nicotine-replacement-therapy-2",
+    "DRG:nicotine-replacement-therapy-3",
+    "DRG:nicotine-replacement-therapy-4"
+   ]
+  ]
+ ],
+ "build_id": "s7-f050ed26ff9f53444ace209b",
+ "validation": {
+  "dangling_edges": 0,
+  "edges_missing_inverse": 0,
+  "link_rows": 30646,
+  "stored_edge_rows": 15323,
+  "link_rows_expected": 30646,
+  "dangling_inline_links": 0,
+  "orphans_no_edges": {
+   "CON": 42
+  },
+  "entities_without_sections": 0,
+  "edges_by_rel_how": {
+   "MENTIONED_IN/mention": 8462,
+   "MENTIONS/mention": 8462,
+   "HAS_MEMBER/structured": 2147,
+   "MEMBER_OF/structured": 2147,
+   "INTERACTS_WITH/mention": 1920,
+   "TREATED_BY/mention": 1179,
+   "TREATS/mention": 1179,
+   "ACTIVE_AGAINST/mention": 1013,
+   "TREATED_WITH/mention": 1013,
+   "TREATED_BY/indication": 641,
+   "TREATS/indication": 641,
+   "CAUSED_BY/mention": 490,
+   "CAUSES/mention": 490,
+   "TREATED_BY/structured": 384,
+   "TREATS/structured": 384,
+   "CAUSED_BY/structured": 47,
+   "CAUSES/structured": 47
+  },
+  "entities_by_type": {
+   "CLS": 492,
+   "CON": 918,
+   "DRG": 934,
+   "ORG": 293
+  },
+  "fts_rows_without_entity": 0,
+  "organisms_without_doc": 0,
+  "organisms_without_deep_text": 0,
+  "entities_without_fts_row": 0,
+  "path_step_rows": 18115,
+  "path_conditions": 918,
+  "path_steps_unknown_entity": 0,
+  "path_steps_bad_ref": 0,
+  "path_steps_orphan_parent": 0,
+  "path_steps_missing_provenance": 0,
+  "path_steps_missing_summary": 0,
+  "path_child_rows": {
+   "finding": 257,
+   "dose": 1851,
+   "source": 17457,
+   "attr": 18116
+  },
+  "path_pack": [
+   "paths-v3",
+   3,
+   "f8a3ab28002d297c3938ce540fd68a02"
+  ],
+  "path_domain_coverage": {
+   "treatment": 4616,
+   "diagnosis": 3352,
+   "complication": 1973,
+   "etiology": 1213,
+   "pathogenesis": 1092,
+   "followup": 961,
+   "management": 570,
+   "note": 107
+  },
+  "scans": {},
+  "db_bytes": 29868032
+ }
+}

@@ -1,0 +1,178 @@
+# Changelog
+
+## v34 (app 8.9.6) — one database, packed text, condition severity and timing
+
+### Database (schema v11 is now the shipped asset)
+- **29.7 MB to 23.5 MB** while adding data. The layered v10 model is the shipped schema; `tools/build_v11.py` packages the intermediate v7 database that `tools/build_knowledge.py` still builds from `data-src/`.
+- **Section text is packed**: one zlib stream per entity with a shared preset dictionary (`section_pack`, `text_dict`; format documented once in `tools/textpack.py`), 4.8 MB down to 2.6 MB. Blob tables are rowid tables (WITHOUT ROWID spilled every blob over 1 KB to overflow pages, about 35% waste).
+- **Care paths drop stored duplicates**: 18,115 per-step `summary` rows and the 17,457 verbatim source quotes are gone; the app derives the summary line and `path_source` keeps only source and locator.
+- **New per-condition profile** (`data-src/condition_profile.txt`, written fresh, not recalled from the database): severity (mild, moderate, severe, life-threatening), onset (hyperacute to congenital), treatment urgency (immediate, urgent, soon, routine), course, and a short time target for time-critical conditions. 863 conditions are graded; 55 pure concepts (apoptosis, tumour markers, hypersensitivity types) are marked ungraded on purpose. A life-threatening condition must be immediate or urgent (build gate). **AI-drafted and not clinically reviewed.**
+- Build gates: every condition is graded or ungraded, the fixed app-query suite replays, text packs round-trip. `tools/verify_release.py` and `tests/test_paths.py` were updated for v11.
+
+### App
+- `TextPack.kt` reads the packed text; `KnowledgeDb` loads sections through one function (two near-identical queries merged).
+- Condition page: a **Severity and timing** card; Conditions list: new filters for severity, urgency, onset and course.
+- Removed about 100 lines of runtime DDL from `KnowledgeDb` (the v11 asset already carries every path table).
+- Duplicate code removed: calculator and score cards share one card and list builder (`ClinicalLists.kt`); organism and entity result cards share one shell; the care-path loader exists once (`loadPathModel`); the category label map, `savedRow`, the scroll-rail container, the file-picker launch and the filter search box each exist once; the unused `ClinicalScores.kt` library was folded into the two local-chart references it still fed.
+
+### Pipeline
+- `build_knowledge.py` writes `data-build/knowledge.db`; `build_v11.py` writes the asset and `knowledge.version`; CI runs both, the verifier and the Python tests.
+- v10 files moved to `docs/archive/v10/`.
+- Not compiled here: build the APK and send any compiler output.
+
+# CHANGELOG — Omni Path (Kotlin)
+
+One changelog for the whole project. Recent releases are summarized in place; older per-version
+files live in `docs/archive/changelog/` and are listed only by version, date and headline —
+read them only when you need the full text of a historical release. **New entries go in this
+file, under a new version heading — never as a new `CHANGES-vNN.md` file.**
+
+## v33.1 — data-layer release (database schema v10, app 8.9.5)
+
+**Theme: a layered, continuously updatable database. The v9 base is frozen; all growth —
+layers, corrections, new fields, new orderings, whole new domains, delta shipping — is
+now rows, never migrations.**
+
+### Database
+- **`docs/schema_v10.sql` is now THE canonical schema.** §0–§8 carry the v9 physical model
+  and the v7 reader surface verbatim (frozen surface, rule R8); §10–§17 add the layered
+  extensibility superstructure: `k_layer` precedence registry, typed overlay tables
+  (`o_entity`, `o_section`, `o_facet`, `o_edge`, `o_path_node`, `o_organism_doc` — NULL
+  column = keep base, `deleted = 1` = tombstone), resolution views (`v_*_resolved`, the
+  merged current-truth surface), the entity-kind registry + JSON document store
+  (`k_entity_type`, `k_document`), orders as data (`k_order_system` + `k_entity_order`),
+  the delta ledger (`k_change_log`) and the self-documenting field registry
+  (`k_field_registry`). Table classes are documented in the schema header: REGISTRY /
+  CONTENT / OVERLAY / LEDGER.
+- New target database **`docs/knowledge_v10.db`** (build id `s10-3baaeeed7f3c6dd3b000248b`),
+  built by **`tools/build_v10.py`** from the same shipped v7 asset. Gate results: 0
+  foreign-key violations; path forest clean (0 cycles, 0 steps without summary or
+  provenance); frozen-surface row counts identical to the shipped asset (2,637 entities /
+  22,144 sections / 26,081 facets / 30,646 links / 18,115 steps / `path_link` and
+  `path_meta` still empty); 0 full-scan plans on the frozen hot queries; deterministic
+  rebuild verified (identical build id and row-for-row equality across two builds).
+- **Compatibility suite against the real app reader.** The builder extracts the reader SQL
+  from `KnowledgeDb.kt` and replays every extractable query against the v10 build and the
+  v7 asset: 22/22 portable queries return identical row counts; the 13 Kotlin-templated
+  variants cannot be instantiated outside the app and fail identically on v7, and every
+  table/view they touch is covered by the frozen-surface checks. **The suite caught a
+  latent v9 break**: the app reads `SELECT id, name FROM system ORDER BY ord` while the
+  v9 physical table had renamed the column to `system_id`; v10 restores the exact column
+  through a `system` compatibility view over physical `k_system`. The empty v7
+  `path_link` table is likewise exposed as a compatibility view over `path_node_link`.
+- **Deterministic step identity**: every care-path node gains a content-derived `node_key`
+  (sha1 of path|timing|title|detail), so overlay edits address steps stably across
+  rebuilds; the legacy integer id stays for the frozen surface. `path_node` and `k_entity`
+  also gain an `attrs` JSON sidecar (CHECK json_valid) for future fields without DDL.
+- **`docs/EXTENDING.md`** — the extension playbook: six tiers (new rows → overlay
+  corrections/tombstones → attrs JSON fields → orders as data → JSON document domains →
+  full/delta/overlay packs), each with the exact SQL, none requiring a schema change.
+- The builder proves all of this at build time by replaying six extension scenarios
+  (new condition in a layer, field override + new field, safety tombstone, new order
+  system, new LAB domain, delta emission = 15 changed rows vs a ~35.5 MB full pack) on a
+  throwaway copy and asserting the frozen surface and DDL digest never move.
+- v9 artifacts archived to `docs/archive/schema-v9/` (`schema_v9.sql`, `build_v9.py`,
+  `build_report_v9.json`, `knowledge_v9.db`).
+
+## v33 — structure release (this release, app 8.9.5)
+
+**Theme: remove the patch-on-patch structure. One canonical schema, one changelog, one file
+per clinical library, one slider. No content changes; `knowledge.db` (schema v7) is untouched.**
+
+### Database
+- **`docs/schema_v9.sql` is now THE canonical schema** (single source of truth). It replaces
+  `schema_v4_additions.sql`, `schema_v5_additions.sql`, `schema_v6_additions.sql`,
+  `schema_v7_additions.sql` and `schema_v8_target.sql` (all moved to `docs/archive/schema/`).
+- New target database **`docs/knowledge_v9.db`**, built by **`tools/build_v9.py`** from the
+  shipped v7 asset: foreign keys on every reference, provenance-first (`source`, `assertion`
+  fact ledger), stable identity (`entity_redirect`, `external_identity`), content-addressed
+  section bodies (`content_blob`, 334 KB deduped on the shipped content), controlled
+  vocabulary (`term`, seeded from facet values), pack-versioned content (`content_pack`),
+  care paths owned by pack vs user (`care_path`/`path_node`), and a migration ledger
+  (`schema_migration`).
+- The v32 app runs against v9 **unchanged**: §8 of the schema exposes the v7 reader surface
+  (entity, section, alias, link, facet, edge, path_step family, path_pack) as compatibility
+  views with the exact v7 columns. 21/21 of the app's hot queries verified on the built v9
+  database; build self-validates (FK check, cycles, provenance coverage, plan scans).
+- Rebuild reproducibility fixed at the model level: `content_hash`/`build_id` no longer absorb
+  the build date or row-allocation order (v7's `path_pack.built` leaked into the hashed table,
+  so the same content produced a different build id every day).
+
+### Code structure
+- `ClinicalScoresA.kt`–`ClinicalScoresD.kt` merged into **`ClinicalScoreLibrary.kt`** (one
+  reviewed file, sectioned by release; property names preserved, so `ClinicalScoreCards.kt`
+  compiles unchanged).
+- `ClinicalCalcLib.kt` + `ClinicalCalcLibExtra.kt` merged into **`ClinicalCalculators.kt`**
+  (base + extension in one file; registry names preserved).
+- Rule recorded in both files: new scores/calculators go inside the matching section — no more
+  letter/patch files.
+
+### UI
+- **Fast-scroll rail reworked** (`Ui.kt`): the ↑/↓ end buttons are gone; one track, two
+  gestures — **tap any point to glide there with quick motion**, drag to scrub directly; the
+  rail hides itself when the page fits the viewport.
+- **The rail is now also on the main page** (Explore tab home list, `MainActivity.kt` +
+  `scrollRail(RecyclerView)` overload): tap-to-glide with a fast smooth scroller, drag-scrub
+  by item position, hidden with the list when a tab panel covers it.
+- Comments and README updated to match the new gesture model.
+
+### Docs
+- This `CHANGELOG.md` replaces the eleven `CHANGES-v21…v32.md` files (archived under
+  `docs/archive/changelog/`); `README.md` updated (code layout, database section, rail).
+
+## v32 (app 8.9.4, 2026-11-27) — the condition page opens up, the tree is fully timed
+
+- Condition page: the care path renders **unboxed** (no outer card) and leads the page; the
+  prose section cards (clinical features … morphology) are restored **with their inline hot
+  links** (v31 had replaced prose with the path and dropped the 17,671 links); top navigation
+  chips jump to the care path and to each section; Connections stays last.
+- Timing on every step (`effectiveTiming`: own label → structured onset → nearest ancestor);
+  the **Summary view groups steps by time window** (chronological, phases sharing a window
+  merge) instead of mirroring the tree order.
+- Organism chips keep the **full universe** visible under any selection (counts follow the
+  live filters; zero-count chips stay tappable).
+- `TreeNetworkIconView` redrawn as a downward trident; fast-scroll rail added to entity pages
+  and the path workbench (slider + jump buttons — superseded in v33).
+- No schema change, no data rebuild. Details: `docs/archive/changelog/CHANGES-v32.md`.
+
+## v31 (app 8.9.3) — the condition page IS the care path; "Compare" becomes "Omni path"
+
+- Tapping a condition card lands on the care path itself (embedded dual-view block);
+  the Compare tab is renamed **Omni path** with the drawn trident icon.
+- `carePathContent` becomes the single shared renderer for the workbench and the condition
+  page; the view choice (Summary ↔ Full) is shared across all hosts.
+- Details: `docs/archive/changelog/CHANGES-v31.md`.
+
+## v30 (app 8.9.2) — per-step summaries in the path
+
+- Every step and phase ships a one-line `summary` attribute (`path_attr` key `summary`,
+  derived from the same grounded content — dosing rows for treatment steps, lead sentence
+  otherwise); the Omni path view becomes **per-step summaries ↔ full tree**.
+- Multi-condition comparison switches to one row per timed phase, one column per condition.
+- Details: `docs/archive/changelog/CHANGES-v30.md`.
+
+## v21–v29 (app 8.0.0 – 8.9.0, 2025–2026) — archive
+
+| Version | Headline |
+| --- | --- |
+| v29 | Care paths derived in the build pipeline and compiled into `knowledge.db` (`path_*` tables, schema v5–v7); the 918 per-condition JSON snapshots are removed |
+| v28.2 | Performance/threading/accessibility patch set (card view cache, off-main-thread chip counts, debounce) |
+| v28 | Animated splash; +20 scores, +20 calculators |
+| v27 | 135-score library (110 new) with search and specialty chips |
+| v26 | Clinical tools reorder: Scores → Calculators → Dose → Infusion → Procedures; 25 interactive scores |
+| v25 | Dynamic multi-select filters with live counts; compare-everything scope chips |
+| v23 | Bottom-tab reorder; Compare rebuilt as inline search-and-select |
+| v22 | Five bottom tabs (no side menu); search moved to its own tab |
+| v21 | Scaling release: one reproducible database (`link` view, FTS4, compressed text), paged home list, background load |
+
+Full text of each: `docs/archive/changelog/CHANGES-v<version>.md`.
+
+## House rules for future releases
+
+1. Record changes under a new heading **in this file** — one entry per release, no new
+   per-version documents.
+2. Schema changes happen **only in `docs/schema_v9.sql`**, once, with a `schema_migration`
+   row and a rebuilt target database — never as additive SQL side files.
+3. New clinical scores/calculators go **inside** `ClinicalScoreLibrary.kt` /
+   `ClinicalCalculators.kt`, in the matching section.
+4. UI behaviour that lives in `Ui.kt` stays there; screens host state, `Ui.kt` hosts widgets.

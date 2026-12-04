@@ -1,0 +1,74 @@
+package com.pathogenguide.app
+
+import android.app.Dialog
+import android.content.ActivityNotFoundException
+import android.content.Intent
+import android.graphics.Canvas
+import android.graphics.Color
+import android.graphics.Paint
+import android.graphics.Typeface
+import android.graphics.pdf.PdfDocument
+import android.os.Bundle
+import android.os.CancellationSignal
+import android.os.ParcelFileDescriptor
+import android.print.PrintAttributes
+import android.print.PrintDocumentAdapter
+import android.print.PrintDocumentInfo
+import android.print.PrintManager
+import android.text.Html
+import android.text.InputType
+import android.view.Gravity
+import android.view.KeyEvent
+import android.view.View
+import android.view.ViewGroup
+import android.view.Window
+import android.view.WindowManager
+import android.view.inputmethod.InputMethodManager
+import android.content.Context
+import android.content.res.ColorStateList
+import android.view.MotionEvent
+import android.graphics.drawable.GradientDrawable
+import android.graphics.drawable.StateListDrawable
+import android.widget.*
+import androidx.activity.viewModels
+import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.lifecycleScope
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
+import androidx.recyclerview.widget.GridLayoutManager
+import androidx.recyclerview.widget.RecyclerView
+import org.json.JSONArray
+import org.json.JSONObject
+import java.io.FileOutputStream
+import java.util.ArrayDeque
+import java.util.Locale
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import kotlin.math.ceil
+import kotlin.math.max
+import kotlin.math.min
+
+// ── Theme state (persisted in "theme_prefs") ──
+internal data class Pal(val bg: Int, val card: Int, val fg: Int, val primary: Int, val accent: Int)
+
+internal data class Preset(val id: String, val name: String, val light: Pal, val dark: Pal)
+
+internal class DetailCard(context: Context) : LinearLayout(context) {
+    lateinit var content: LinearLayout
+}
+
+// ── shared comparison screen (organisms, conditions, drugs) ──
+// Laid out like the detail screens (one vertical scroller, weighted columns). The old table used a
+// horizontal scroller nested inside the vertical one and rendered blank.
+internal class CmpColumn(val id: String, val name: String, val sub: String, val color: Int, val onOpen: () -> Unit)
+
+internal class HomeHolder(val container: FrameLayout) : RecyclerView.ViewHolder(container)
+
+// ═══════════════ Omni Path: main categories, per-category sections/filters, entity cards, compare ═══════════════
+internal data class HomeItem(val org: JSONObject?, val row: KnowledgeDb.Row?)

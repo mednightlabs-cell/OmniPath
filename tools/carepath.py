@@ -1,0 +1,745 @@
+#!/usr/bin/env python3
+"""In-memory care-path derivation for every condition (schema v6 content + v7 attrs).
+
+This module is PART OF THE BUILD PIPELINE: tools/build_knowledge.py calls derive_all() after the
+auto-linker has run and the resulting trees are written straight into knowledge.db (path_step +
+child tables). There are no intermediate files — data-src/ keeps only real source content, and a
+condition's care path is always recomputed from the entities it ships with, so it can never go
+stale the way exported snapshots would.
+
+For each CON entity the bundled sections are converted into a time-ordered tree of phases and
+steps covering
+
+  1. Recognise   — aetiology (causative organisms as entity chips) + pathogenesis
+  2. Diagnose    — investigation steps, gold standard first, with expected findings
+  3. Treat       — category buckets (antibiotic, corticosteroid, ...) with one child step per
+                   resolved drug and structured dose rows (population / dose / frequency /
+                   max / duration / source) pulled from the drug entities' dosing data
+  4. Complications — mined outcome clauses, ordered by onset (structured onset_min/max +
+                   time_unit), each with its management sentence as a child step
+  5. Follow-up   — prognosis (+ high-yield notes as kind='note')
+
+Fidelity rule: nothing is invented. Every step carries provenance with the verbatim source quote;
+every dose row carries its BNF/BNFC source tag. Titles and groupings are derived labels backed by
+those quotes; anything the engine cannot ground stays in the step detail text. Derived rows have
+no independent clinical sign-off, so build_knowledge compiles them all as review_status = 0
+(drafts) regardless of provenance; the app shows them with a draft badge until reviewed.
+
+v7 extension: diagnosis steps may carry generic attributes in step['attrs'] (key/value pairs, e.g.
+an accuracy figure quoted from the source sentence). Any future information fits the same way —
+the path_attr table takes new keys with no schema change.
+
+Usage: imported by build_knowledge.py; can also be smoke-tested directly:
+    python3 tools/carepath.py [data-src-dir]   (runs the pipeline and prints a coverage summary)
+"""
+import os, re, sys, collections
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+from kb_common import norm   # noqa: E402  (matching normalisation shared by the pipeline)
+
+ENGINE_VERSION = 'carepath-2.0 (in-pipeline; facts quote the bundled sources)'
+
+# Injected by derive_all(); the pipeline's entity graph (kb_common.norm is used throughout).
+ENT = {}
+REPORT = None
+
+# ───────────────────────── text helpers ─────────────────────────
+MARK = re.compile(r'\u27e6([A-Za-z]+:[^\u27e7|]+)\|([^\u27e7]*)\u27e7')
+ABBR = {'e.g', 'i.e', 'etc', 'vs', 'approx', 'no', 'dr', 'st', 'al', 'ref', 'mr', 'mrs', 'fig'}
+
+def plain(t):
+    """Inline link markers ⟨id|text⟩ -> visible text."""
+    return re.sub(r'\s+', ' ', MARK.sub(lambda m: m.group(2) or m.group(1), t or '').strip())
+
+def refs(t):
+    out = []
+    for m in MARK.finditer(t or ''):
+        if m.group(1) not in out: out.append(m.group(1))
+    return out
+
+def protect(t):
+    """Replace inline markers with placeholder tokens so splitting never cuts inside them."""
+    stash = []
+    def keep(m):
+        stash.append(m.group(0)); return '\u0001%d\u0001' % (len(stash) - 1)
+    return MARK.sub(keep, t or ''), stash
+
+def restore(t, stash):
+    return re.sub(r'\u0001(\d+)\u0001', lambda m: stash[int(m.group(1))], t)
+
+def split_sentences(line):
+    """Split one paragraph line into sentences without cutting abbreviations / initials."""
+    out, buf = [], ''
+    for part in re.split(r'(?<=[.!?])\s+', line.strip()):
+        buf = (buf + ' ' + part).strip() if buf else part
+        if not re.search(r'[.!?]$', buf): continue
+        tok = (re.findall(r'[\w.]+\.$', buf) or [''])[0]     # token right before the final full stop
+        core = tok[:-1].lower() if tok else ''
+        if tok and (core in ABBR or re.fullmatch(r'[A-Za-z]', tok)): continue   # 'e.g.', 'St.', 'J. Smith'
+        if len(buf.strip()) < 20: continue                   # fragment too short — merge forward
+        out.append(buf.strip()); buf = ''
+    tail = buf.strip()
+    if tail:
+        if out and len(tail) < 20: out[-1] += ' ' + tail
+        else: out.append(tail)
+    return out
+
+def segments(body):
+    """Split a section body into segments: bullets (with indented sub-lines) and sentences.
+    Markers survive intact in `raw`; `text` carries the visible plain form."""
+    prot, stash = protect(body or '')
+    segs = []
+    for raw_line in prot.split('\n'):
+        ln = raw_line.rstrip()
+        if not ln.strip(): continue
+        indented = ln[:1] in (' ', '\t')
+        if ln.strip().startswith('\u2022'):
+            content = ln.strip()[1:].strip()
+            if indented and segs:
+                segs[-1]['sub'].append({'text': plain(restore(content, stash)), 'raw': restore(content, stash)})
+            else:
+                segs.append({'text': plain(restore(content, stash)), 'sub': [], 'bullet': True,
+                             'raw': restore(content, stash)})
+        elif indented and segs and segs[-1]['bullet']:
+            segs[-1]['sub'].append({'text': plain(restore(ln.strip(), stash)), 'raw': restore(ln.strip(), stash)})
+        else:
+            for s in split_sentences(ln.strip()):
+                segs.append({'text': plain(restore(s, stash)), 'sub': [], 'bullet': False,
+                             'raw': restore(s, stash)})
+    return segs
+
+def trim_item(x):
+    """Trim a mined list item to the complication noun phrase: drop leading conjunctions / verbs and
+    everything after the next finite verb / subordinator ('... and septic shock must be managed')."""
+    x = re.sub(r'^(?:and|or|then|include[ds]?|are|is|was|were|of|like|such as)\s+', '', x.strip(), flags=re.I).strip(' ,;:.')
+    x = re.split(r'\s+(?:must|should|will|can|may|are|is|was|were|occurs?|require[ds]?|needs?|which|that|unless|if|when|carrying|with)\b',
+                 x, maxsplit=1, flags=re.I)[0]
+    return x.strip(' ,;:.')
+
+# Mined "complications" that are really editorial phrases, not outcome entities.
+JUNK_ITEM = re.compile(r'\b(common|uncommon|rare|rarely|frequent|survivor|survivors|patient|patients|majority|'
+                       r'several|variable|often|usually|prognosis|treatment|management|others?)\b', re.I)
+
+def classify_drug(did, fallback):
+    """Category of a single drug/class entity from its own name and class metadata."""
+    d = ENT.get(did) or {}
+    raw = d.get('drug_raw') or {}
+    hint = ' '.join([d.get('name', ''), raw.get('class') or '', raw.get('subclass') or '', d.get('subtitle') or ''])
+    for c, rx in CLASS_HINTS:
+        if re.search(rx, hint, re.I): return c
+    if did.startswith('DRG:'):
+        for c, rx in CATEGORIES:
+            if re.search(rx, d.get('name', ''), re.I): return c
+    return fallback
+
+def clause_after(text, cue_regex):
+    """The outcome/object clause following a cue, cut at clause boundaries; '' when absent."""
+    m = cue_regex.search(text) if hasattr(cue_regex, 'search') else re.search(cue_regex, text, re.I)
+    if not m: return ''
+    rest = text[m.end():].strip()
+    rest = re.split(r',?\s+(?:unless|if|when|and (?:then )?(?:may|can|should|must)\b|which|that\b)', rest, maxsplit=1, flags=re.I)[0]
+    rest = rest.strip(' ,;:.')
+    return rest
+
+def short_title(t, cap=70):
+    t = t.strip()
+    if len(t) <= cap: return t
+    cut = t[:cap]
+    sp = cut.rfind(' ')
+    return (cut[:sp] if sp > cap * 0.5 else cut).rstrip(' ,;:.-') + '\u2026'
+
+def titlecase(t):
+    return t[:1].upper() + t[1:] if t else t
+
+# ───────────────────────── classification tables ─────────────────────────
+GOLD_RE = re.compile(r'gold\s*standard|confirm|definitive|diagnosis is (?:made|confirmed|established|based)|'
+                     r'diagnostic (?:test|method|procedure|feature|of choice)|histopatholog|biopsy|autopsy|'
+                     r'\bPCR\b|polymerase chain', re.I)
+GOLD_TITLE_CUE = r'(?:confirmed|made|established|diagnosed|demonstrated|detected|identified|achieved|is)\s+(?:by|via|with|on|using|through)\s+'
+EMERG_RE = re.compile(r'meningitis|sepsis|septicaemia|septicemia|shock|peritonitis|torsion|ectopic|anaphyla|'
+                      r'thrombosis|infarction|haemorrhage|hemorrhage|status epilepticus|strangulated|perforation|'
+                      r'airway|emergency|acute abdomen|dka|diabetic ketoacidosis|addisonian|tetanus|rabies|'
+                      r'malaria|overdose|poisoning|embolism|tamponade', re.I)
+
+# Treatment categories: checked in order, first hit wins. Adding a category needs no schema change.
+CATEGORIES = [
+    ('surgical',        r'surgery|surgical|resection|excision|debridement|drainage|amputation|transplant|endoscop|catheter|stent|operat|incision|lobectomy|cholecystectomy|appendicectomy|appendectomy|hysterectomy|bypass graft|anastomosis|curettage|cerclage|craniotomy|thoracentesis|paracentesis|bronchoscopy|dilatation|enucleation|laser'),
+    ('antibiotic',      r'antibiotic|antibacterial|penicillin|cephalosporin|macrolide|quinolone|fluoroquinolone|metronidazole|vancomycin|aminoglycoside|carbapenem|tetracycline|doxycycline|azithromycin|amoxicillin|co-amoxiclav|clindamycin|gentamicin|meropenem|ceftriaxone|cefotaxime|cefixime|linezolid|nitrofurantoin|trimethoprim|fusidic|mupirocin|rifampicin|isoniazid|pyrazinamide|ethambutol|clarithromycin|erythromycin|cotrimoxazole|co-trimoxazole|aminopenicillin|anti-?tuberculous|antileprosy|dapsone|benzylpenicillin|flucloxacillin|piperacillin|ticarcillin|ceftazidime|cefuroxime|levofloxacin|ciprofloxacin|ofloxacin|aztreonam|fidaxomicin|fosfomycin'),
+    ('antiviral',       r'antiviral|acyclovir|aciclovir|ganciclovir|valganciclovir|oseltamivir|zanamivir|antiretroviral|zidovudine|tenofovir|lamivudine|efavirenz|ribavirin|interferon|sofosbuvir|ledipasvir|remdesivir|famciclovir|penciclovir|nucleoside analogue'),
+    ('antifungal',      r'antifungal|amphotericin|fluconazole|itraconazole|voriconazole|posaconazole|isavuconazole|echinocandin|caspofungin|micafungin|anidulafungin|terbinafine|griseofulvin|nystatin|ketoconazole|clotrimazole|miconazole'),
+    ('antiparasitic',   r'antiparasitic|antimalarial|artemisinin|artemether|artesunate|quinine|mefloquine|lumefantrine|chloroquine|primaquine|praziquantel|albendazole|mebendazole|ivermectin|pyrantel|pentamidine|suramin|antiprotozoal|anthelmintic'),
+    ('corticosteroid',  r'steroid|corticosteroid|prednisol|dexamethasone|hydrocortisone|betamethasone|beclometasone|budesonide|fluticasone|methylprednisolone|deflazacort'),
+    ('anticonvulsant',  r'anticonvulsant|antiepileptic|phenytoin|carbamazepine|valproate|levetiracetam|phenobarbital|lamotrigine|topiramate|gabapentin|pregabalin|lorazepam|diazepam|midazolam|clonazepam|ethosuximide|brivaracetam'),
+    ('immunosuppressant', r'immunosuppress|methotrexate|azathioprine|cyclophosphamide|mycophenolate|ciclosporin|cyclosporin|tacrolimus|biologic|rituximab|infliximab|adalimumab|etanercept|ustekinumab|vedolizumab|tocilizumab|leflunomide|hydroxychloroquine'),
+    ('immunoglobulin',  r'immunoglobulin|\bIVIG\b|hyperimmune|anti-?d immunoglobulin'),
+    ('anticoagulant',   r'anticoagulant|heparin|warfarin|rivaroxaban|apixaban|dabigatran|edoxaban|thrombolys|alteplase|streptokinase|tissue plasminogen|fibrinolytic|fondaparinux|danaparoid'),
+    ('antiplatelet',    r'antiplatelet|aspirin|clopidogrel|prasugrel|ticagrelor|dipyridamole|glycoprotein ii'),
+    ('cardiovascular',  r'antihypertensive|ace inhibitor|\bACEI\b|\bARB\b|angiotensin|beta[ -]?blocker|calcium channel|diuretic|furosemide|frusemide|thiazide|spironolactone|statin|simvastatin|atorvastatin|rosuvastatin|antiarrhythmic|amiodarone|digoxin|nitrate|glyceryl trinitrate|isosorbide|ivabradine|ranolazine|dobutamine|dopamine|noradrenaline|adrenaline|vasopressor|inotrope|sildenafil|bosentan|epoprostenol'),
+    ('bronchodilator',  r'bronchodilator|salbutamol|albuterol|ipratropium|tiotropium|beta2? agonist|theophylline|aminophylline'),
+    ('analgesic',       r'analgesi|paracetamol|acetaminophen|nsaid|ibuprofen|diclofenac|naproxen|indometacin|ketorolac|celecoxib|opioid|morphine|codeine|tramadol|fentanyl|oxycodone|hydromorphone|pethidine|methadone|topical (?:lidocaine|lignocaine)'),
+    ('transfusion',     r'transfusion|blood product|packed (?:red )?cells|platelet concentrate|fresh frozen plasma|\bFFP\b|cryoprecipitate|exchange transfusion|phototherapy'),
+    ('haematinic',      r'\biron\b|ferrous|ferric|folic acid|folate|vitamin b12|hydroxocobalamin|erythropoietin|desferrioxamine|deferiprone|deferasirox|haematinic'),
+    ('vitamin',         r'\bvitamin|retinol|thiamine|nicotinamide|pyridoxine|cholecalciferol|ergocalciferol|calcium supplement|vitamin d|multivitamin'),
+    ('hormone',         r'hormone replacement|thyroxine|levothyroxine|carbimazole|propylthiouracil|insulin|metformin|sulfonylurea|gliclazide|gliptin|sglt2|glp-?1|hormone therapy|testosterone|oestrogen|progesterone|combined oral contraceptive|progestogen|octreotide|desmopressin|cabergoline|bromocriptine|somatostatin analogue'),
+    ('fluid',           r'\bfluid|saline|rehydration|\bORS\b|crystalloid|colloid|dextrose|electrolyte (?:replacement|balance)|potassium (?:replacement|chloride (?:supplement|infusion))|iv fluids|intravenous fluids|fluid resuscitation|nasogastric rehydration'),
+    ('nutrition',       r'nutrition|diet(?:ary)? (?:support|counselling|advice| modification)|enteral|parenteral|supplementary feeding|calorie|protein supplement|breastfeeding support|feeding support|exclusive breastfeeding|zinc supplement|nutritional'),
+    ('vaccine',         r'vaccin|immunis|immuniz|post-?exposure prophyla|chemoprophyla'),
+    ('supportive',      r'\brest\b|elevation\b|splint|physiotherapy|smoking cessation|rehabilitation|lifestyle|emollient|supportive|avoid(?:ing)? (?:the )?(?:trigger|allergen|exposure)|positioning|warm compress|salt water|good hygiene|hydration\b|psycholog|counselling|counseling|education\b|compression (?:stocking|bandage)|brace|crutch|walking aid|occupational therapy|speech therapy|hearing aid|contact lens|warm bath|sitz bath|\bdiet\b'),
+]
+CLASS_HINTS = [
+    ('antibiotic',     r'antibacterial|penicillin|beta-?lactam|cephalosporin|macrolide|tetracycline|quinolone|aminoglycoside|carbapenem|nitroimidazole|glycopeptide|oxazolidinone|sulfonamide|antitubercular|antileprotic|lincosamide|streptogramin'),
+    ('antiviral',      r'antiviral|antiretroviral|nucleoside analogue|neuraminidase inhibitor'),
+    ('antifungal',     r'antifungal|polyene|azole antifungal|echinocandin'),
+    ('antiparasitic',  r'antimalarial|antiprotozoal|anthelmintic|antiparasitic'),
+    ('corticosteroid', r'corticosteroid|glucocorticoid|steroid'),
+    ('anticonvulsant', r'anticonvulsant|antiepileptic|hypnotic|benzodiazepine'),
+    ('immunosuppressant', r'immunosuppressant|antirheumatic|\bDMARD\b|biologic|monoclonal antibody|tnf inhibitor|interleukin'),
+    ('anticoagulant',  r'anticoagulant|thrombolytic|fibrinolytic|heparin'),
+    ('antiplatelet',   r'antiplatelet'),
+    ('cardiovascular', r'antihypertensive|antianginal|antiarrhythmic|cardiac glycoside|diuretic|statin|lipid-?lowering|vasodilator|inotrope|vasopressor|beta blocker|calcium channel blocker|ace inhibitor|angiotensin'),
+    ('bronchodilator', r'bronchodilator|beta2? agonist|antimuscarinic|xanthine'),
+    ('analgesic',      r'analgesic|nsaid|opioid|antipyretic'),
+    ('haematinic',     r'\biron\b|haematinic|erythropoietin|chelating'),
+    ('vitamin',        r'vitamin|mineral supplement'),
+    ('hormone',        r'antidiabetic|thyroid|contraceptive|sex hormone|pituitary|insulin|hypothalamic'),
+    ('immunoglobulin', r'immunoglobulin'),
+    ('vaccine',        r'vaccine'),
+]
+SEV_LIFE = re.compile(r'shock|death|fatal|mortality|rupture|perforation|tamponade|arrest|respiratory failure|'
+                      r'renal failure|liver failure|heart failure|coma|necrosis|gangrene|paralysis|'
+                      r'status epilepticus|haemorrhage|hemorrhage|tetany|airway obstruction|stroke|infarction|'
+                      r'ischaemia|ischemia|anaphyla|eclampsia|brain damage', re.I)
+SEV_SEVERE = re.compile(r'failure|sepsis|abscess|empyema|hydrocephalus|stricture|stenosis|blindness|deaf|'
+                        r'hearing loss|infertility|fibrosis|cirrhosis|encephalopathy|thrombosis|embolism|'
+                        r'obstruction|paresis|deficit|impairment|retinopathy|nephropathy|neuropathy|'
+                        r'osteomyelitis|septic arthritis|peritonitis|ulcer|carcinoma|metasta|'
+                        r'transformation|progression to|retarded growth|mental retardation', re.I)
+COMP_CUE = re.compile(r'\b(complications?|complicated by|sequelae|can lead to|may lead to|leads to|leading to|'
+                      r'result(?:s|ing)? in|risk of|predispos\w* to|progress(?:es|ing)? to|may cause|can cause)\b', re.I)
+TIMED_RANGE = re.compile(r'(\d+(?:\.\d+)?)\s*(?:[-\u2013to]{1,3}\s*(\d+(?:\.\d+)?))?\s*(hour|day|week|month|year)', re.I)
+UNIT_HOURS = {'hour': 1.0, 'day': 24.0, 'week': 168.0, 'month': 720.0, 'year': 8760.0}
+
+# v7 path_attr demonstration: an explicit accuracy/performance figure quoted from a diagnosis
+# sentence becomes a generic attribute (path_attr key 'accuracy') instead of a new column.
+ACCURACY_RE = re.compile(r'(sensitivity|specificity|accuracy|positive predictive value|negative predictive value)'
+                         r'\s*(?:of|is|are|:)?\s*(\d{1,3}(?:\.\d+)?)\s*%', re.I)
+
+def classify_segment(text, drug_ids):
+    """Treatment category for a segment; falls back to the resolved drugs' classes, then 'general'."""
+    for cat, rx in CATEGORIES:
+        if re.search(rx, text, re.I): return cat
+    for did in drug_ids:
+        d = ENT.get(did) or {}
+        raw = d.get('drug_raw') or {}
+        hint = ' '.join([raw.get('class') or '', raw.get('subclass') or '', d.get('subtitle') or ''])
+        for cat, rx in CLASS_HINTS:
+            if re.search(rx, hint, re.I): return cat
+        if did.startswith('DRG:'):
+            for cat, rx in CATEGORIES:
+                if re.search(rx, d.get('name', ''), re.I): return cat
+    return 'general'
+
+CAT_LABEL = {
+    'surgical': 'Surgery & procedures', 'antibiotic': 'Antibiotics', 'antiviral': 'Antivirals',
+    'antifungal': 'Antifungals', 'antiparasitic': 'Antiparasitics', 'corticosteroid': 'Corticosteroids',
+    'anticonvulsant': 'Anticonvulsants', 'immunosuppressant': 'Immunosuppressants',
+    'immunoglobulin': 'Immunoglobulins', 'anticoagulant': 'Anticoagulants & thrombolysis',
+    'antiplatelet': 'Antiplatelets', 'cardiovascular': 'Cardiovascular drugs', 'bronchodilator': 'Bronchodilators',
+    'analgesic': 'Analgesia', 'transfusion': 'Blood products & phototherapy', 'haematinic': 'Iron & haematinics',
+    'vitamin': 'Vitamins & minerals', 'hormone': 'Hormonal therapy', 'fluid': 'Fluids & electrolytes',
+    'nutrition': 'Nutrition', 'vaccine': 'Vaccination & prophylaxis', 'supportive': 'Supportive care',
+    'general': 'General measures',
+}
+
+def therapy_line(text):
+    if re.search(r'first[- ]line|first[- ]choice|initial (?:therapy|treatment|choice)', text, re.I): return 'first'
+    if re.search(r'second[- ]line|refractory|resistant to|failed (?:first|initial)', text, re.I): return 'second'
+    if re.search(r'supportive|adjunct|adjunctive', text, re.I): return 'supportive'
+    return ''
+
+POP_RX = [(re.compile(r'neonat|preterm|premature|newborn', re.I), 'neonate'),
+          (re.compile(r'child|infant|paediatric|pediatric|adolescent|\d+\s*(?:month|year)s?\s*[-to]+\s*\d+', re.I), 'child'),
+          (re.compile(r'pregnan|breastfeed|lactat', re.I), 'pregnancy'),
+          (re.compile(r'adult|elderly', re.I), 'adult')]
+
+def pop_of(text):
+    for rx, pop in POP_RX:
+        if rx.search(text): return pop
+    return 'any'
+
+NUM_RANGE = re.compile(r'^(\d+(?:\.\d+)?)\s*[-\u2013]\s*(\d+(?:\.\d+)?)\s*([a-z\u00b5%]+(?:/[a-z0-9\u00b2]+)*)$', re.I)
+NUM_SINGLE = re.compile(r'^(\d+(?:\.\d+)?)\s*([a-z\u00b5%]+(?:/[a-z0-9\u00b2]+)*)$', re.I)
+FREQ_RX = re.compile(r'every|daily|twice|three times|four times|hourly|weekly|monthly|per day|per week|once |twice ', re.I)
+DUR_RX = re.compile(r'^(for\s|up to\s|until\s|then\s|followed by\s|\d+\s*(?:day|week|month|hour)s?\b)|(?:(?:day|week|month)s?\s+\d+)', re.I)
+MAXPART = re.compile(r'^max(?:imum)?\s*:?\s*(\d+(?:\.\d+)?)\s*([a-z\u00b5%]+)', re.I)
+MAX_DAILY_RX = re.compile(r'^(\d+(?:\.\d+)?)([a-z\u00b5%]+)\s*(?:daily|per day|in 24 hours|/ ?day|in divided doses)', re.I)
+
+def dose_rows_for(did, cap=6):
+    """Structured dose rows of a drug entity, path_step_dose shape (schema v6)."""
+    d = ENT.get(did)
+    if not d or did.split(':')[0] != 'DRG': return []
+    raw = d.get('drug_raw') or {}
+    rows = []
+    for r in raw.get('dosing') or []:
+        parts = [p.strip() for p in (r.get('parts') or []) if p and p.strip()]
+        if not parts: continue
+        dose_text = ' \u00b7 '.join(parts)
+        pop = pop_of(r.get('population') or '')
+        dose_min = dose_max = None; dose_unit = ''
+        freq = dur = ''; mx = None; mxu = ''
+        for p in parts:
+            pm = MAXPART.match(p)
+            if pm: mx, mxu = float(pm.group(1)), pm.group(2); continue
+            mdm = MAX_DAILY_RX.match(p)
+            if mdm and mx is None: mx, mxu = float(mdm.group(1)), mdm.group(2); continue
+            if FREQ_RX.search(p) and not freq: freq = p
+            elif DUR_RX.search(p) and not dur: dur = p
+            else:
+                nm = NUM_RANGE.match(p)
+                if nm and dose_min is None:
+                    dose_min, dose_max, dose_unit = float(nm.group(1)), float(nm.group(2)), nm.group(3)
+                else:
+                    ns = NUM_SINGLE.match(p)
+                    if ns and dose_min is None:
+                        dose_min = dose_max = float(ns.group(1)); dose_unit = ns.group(2)
+        if dose_min is None:
+            # range embedded in a longer part ('0.5-10mg daily depending on condition')
+            for p in parts:
+                nm = re.search(r'(\d+(?:\.\d+)?)\s*[-\u2013]\s*(\d+(?:\.\d+)?)\s*([a-z\u00b5%]+(?:/[a-z0-9\u00b2]+)*)', p)
+                if nm:
+                    dose_min, dose_max, dose_unit = float(nm.group(1)), float(nm.group(2)), nm.group(3); break
+                ns = re.match(r'(\d+(?:\.\d+)?)\s*([a-z\u00b5%]+(?:/[a-z0-9\u00b2]+)*)\b', p)
+                if ns:
+                    dose_min = dose_max = float(ns.group(1)); dose_unit = ns.group(2); break
+        rows.append({'agent_ref': did, 'population': pop, 'route': (r.get('route') or '').strip(),
+                     'dose_text': dose_text, 'dose_min': dose_min, 'dose_max': dose_max, 'dose_unit': dose_unit,
+                     'frequency_text': freq, 'duration_text': dur,
+                     'max_single': None, 'max_daily': mx, 'max_unit': mxu,
+                     'source_tag': (r.get('source') or '').strip()})
+        if len(rows) >= cap: break
+    return rows
+
+# ───────────────────────── phase builders ─────────────────────────
+def prov(source, locator, quote, cap=600):
+    q = re.sub(r'\s+', ' ', plain(quote) or '').strip()
+    return {'source': source, 'locator': locator, 'quote': q[:cap]}
+
+def seg_prov(ent_id, persp, heading, seg):
+    src = 'paediatrics notes' if persp.startswith('paeds') else 'pathology notes'
+    return prov(src, f'{ent_id} [{persp}] {heading}', seg['raw'])
+
+def section_bodies(ent, heading):
+    """[(persp, body), ...] in perspective order, deduped by normalised body text."""
+    out, seen = [], set()
+    for persp, h, body in ent['sections']:
+        if h != heading or not (body or '').strip(): continue
+        key = norm(plain(body))[:400]
+        if key in seen: continue
+        seen.add(key)
+        out.append((persp, body))
+    return out
+
+def is_emergency(ent, secs):
+    cf = ' '.join(seg['text'] for _, seg in secs.get('Clinical features', [])[:3])
+    return bool(EMERG_RE.search(ent['name']) or EMERG_RE.search(cf))
+
+def perspective_segments(ent):
+    """heading -> [(persp, seg), ...] in perspective order, deduped by normalised text."""
+    out = collections.OrderedDict()
+    seen = set()
+    for persp, heading, body in ent['sections']:
+        for seg in segments(body):
+            key = norm(seg['text'])
+            if not key or key in seen: continue
+            seen.add(key)
+            out.setdefault(heading, []).append((persp, seg))
+    return out
+
+def recognise_phase(ent, secs, is_multi):
+    eid = ent['id']; steps = []
+    for heading, domain in (('Aetiology', 'etiology'), ('Pathogenesis', 'pathogenesis')):
+        for persp, body in section_bodies(ent, heading):
+            title = ('Aetiology' if domain == 'etiology' else 'Pathogenesis') + \
+                    (' \u00b7 paediatric' if is_multi and persp.startswith('paeds') else '')
+            r = [x for x in refs(body) if x.startswith('ORG:')]
+            st = {'domain': domain, 'title': title, 'detail': plain(body)[:900],
+                  'provenance': [prov('paediatrics notes' if persp.startswith('paeds') else 'pathology notes',
+                                      f'{eid} [{persp}] {heading}', plain(body))]}
+            if domain == 'pathogenesis' and r: st['ref_entity'] = r[:4]
+            children = []
+            if domain == 'etiology' and r:
+                lines = body.split('\n')
+                src = 'paediatrics notes' if persp.startswith('paeds') else 'pathology notes'
+                for org in r[:8]:
+                    # Each organism chip cites its own aetiology line (the verbatim bullet), so the
+                    # child carries its own provenance instead of leaning on the parent step.
+                    line = next((ln for ln in lines if f'\u27e6{org}|' in ln or f'\u27e6{org}\u27e7' in ln), '')
+                    ch = {'domain': 'etiology', 'title': ENT.get(org, {}).get('name', org),
+                          'ref_entity': [org], 'population': 'child' if persp.startswith('paeds') else 'any'}
+                    if line:
+                        ch['provenance'] = [prov(src, f'{eid} [{persp}] {heading}', plain(line))]
+                    children.append(ch)
+            if children: st['steps'] = children
+            steps.append(st)
+    if not steps: return None
+    return {'kind': 'phase', 'title': 'Recognise \u00b7 at presentation',
+            'timing': {'onset_min': 0, 'onset_max': 1, 'unit': 'hour', 'label': 'At presentation to within 1 hour'}, 'steps': steps}
+
+def diagnosis_steps(ent, secs, is_multi):
+    eid = ent['id']
+    gold, rest = [], []
+    for persp, seg in secs.get('Diagnosis', []):
+        paeds = persp.startswith('paeds')
+        segs4 = [seg] + [{'text': t['text'], 'sub': [], 'bullet': True, 'raw': t['raw']} for t in seg.get('sub', [])]
+        for s in segs4:
+            bucket = gold if GOLD_RE.search(s['text']) else rest
+            title = ''
+            bm = re.match(r'^([^:\u2013-]{4,60}):\s*(.+)$', s['text'])
+            if bm and s['bullet']: title = titlecase(bm.group(1).strip())
+            if not title:
+                cm = re.search(GOLD_TITLE_CUE + r'([^.,;]{4,60})', s['text'], re.I)
+                if cm: title = titlecase(cm.group(1).strip())
+            if not title:
+                first = re.split(r'[,;:]', s['text'], maxsplit=1)[0]
+                title = short_title(titlecase(first), 60)
+            st = {'domain': 'diagnosis', 'title': title, 'detail': s['text'],
+                  'population': 'child' if paeds else 'any'}
+            if is_multi and paeds and '(paediatric)' not in st['title']:
+                st['title'] += ' (paediatric)'
+            findings = []
+            if s.get('sub'):
+                findings = [{'text': t['text'][:160]} for t in s['sub'][:8]]
+            elif ':' in s['text'] and s['text'].count(',') >= 2:
+                tail = s['text'].split(':', 1)[1]
+                items = [x.strip(' .') for x in re.split(r',| and ', tail) if len(x.strip(' .')) >= 3]
+                if 2 <= len(items) <= 8: findings = [{'text': i[:160]} for i in items]
+            if findings: st['findings'] = findings
+            # v7: explicit accuracy figures quoted from the sentence become generic attributes.
+            acc = ACCURACY_RE.search(s['text'])
+            if acc:
+                st['attrs'] = {'accuracy': f'{acc.group(1).lower()} {acc.group(2)}% (quoted)'}
+            st['_prov'] = seg_prov(eid, persp, 'Diagnosis', s)
+            bucket.append(st)
+    ordered = gold + rest
+    for st in ordered:
+        st['category'] = 'gold_standard' if st in gold else ''
+        st['provenance'] = [st.pop('_prov')]
+    return ordered[:7]
+
+def treat_phase(ent, secs, is_multi):
+    eid = ent['id']
+    buckets = collections.OrderedDict()   # category -> {'items': [...], 'drugs': [...], ...}
+    for heading in ('Treatment', 'Management', 'Non-pharmacological treatment', 'Pharmacological treatment'):
+        for persp, seg in secs.get(heading, []):
+            for s in [seg] + [{'text': t['text'], 'raw': t['raw']} for t in seg.get('sub', [])]:
+                if not s['text']: continue
+                r = [x for x in refs(s['raw']) if x.startswith(('DRG:', 'CLS:'))]
+                cat = classify_segment(s['text'], r)
+                b = buckets.setdefault(cat, {'items': [], 'drugs': [], 'persps': set(), 'lines': set()})
+                b['items'].append((persp, heading, s, r))
+                for d in r:
+                    if d not in b['drugs']: b['drugs'].append(d)
+                b['persps'].add('paeds' if persp.startswith('paeds') else 'adult')
+                ln = therapy_line(s['text'])
+                if ln == 'supportive' and cat not in ('supportive', 'general', 'nutrition', 'fluid'): ln = ''
+                if ln: b['lines'].add(ln)
+    if not buckets: return None
+    # A sentence can name drugs of several categories (ceftriaxone AND dexamethasone). Re-home each
+    # drug into its own category bucket and carry the mentioning sentence over, so the
+    # 'Corticosteroids' step shows the dexamethasone sentence and dose, not the antibiotics'.
+    for cat, b in list(buckets.items()):
+        for did in list(b['drugs']):
+            dcat = classify_drug(did, cat)
+            if dcat == cat: continue
+            tgt = buckets.setdefault(dcat, {'items': [], 'drugs': [], 'persps': set(), 'lines': set()})
+            if did not in tgt['drugs']: tgt['drugs'].append(did)
+            b['drugs'].remove(did)
+            for item in b['items']:
+                if did in item[3]: tgt['items'].append(item)
+            tgt['persps'] |= b['persps']
+    steps = []
+    emergency = is_emergency(ent, secs)
+    for cat, b in buckets.items():
+        if not b['items'] and not b['drugs']: continue
+        detail_parts, provs, seen_text = [], [], set()
+        for persp, heading, s, _r in b['items'][:4]:
+            if norm(s['text'])[:120] in seen_text: continue
+            seen_text.add(norm(s['text'])[:120])
+            detail_parts.append(s['text'])
+            provs.append(seg_prov(eid, persp, heading, s))
+        line = 'first' if 'first' in b['lines'] else ('second' if 'second' in b['lines'] else
+               ('supportive' if 'supportive' in b['lines'] else ''))
+        population = 'child' if b['persps'] == {'paeds'} else 'any'
+        st = {'domain': 'treatment', 'category': cat, 'title': CAT_LABEL.get(cat, cat),
+              'detail': ' \u00b7 '.join(detail_parts)[:900], 'population': population}
+        if line: st['line'] = line
+        st['provenance'] = provs
+        if b['drugs']: st['ref_entity'] = b['drugs'][:1]
+        children = []
+        for did in b['drugs'][:8]:
+            doses = dose_rows_for(did)
+            name = ENT.get(did, {}).get('name', did)
+            ch = {'domain': 'treatment', 'category': cat, 'title': name, 'ref_entity': [did], 'population': 'any'}
+            if doses:
+                ch['doses'] = doses
+                srcs = sorted({d['source_tag'] for d in doses if d['source_tag']})
+                ch['provenance'] = [prov(' / '.join(srcs) or 'BNF / BNFC', f'{did} [main] Dosing (reference)',
+                                         f'{name}: ' + doses[0]['dose_text'])]
+            else:
+                ch['detail'] = 'Listed as used for this condition; structured dosing rows are not available in the bundled drug data (gap).'
+                ch['provenance'] = [prov('pathology notes', f'{eid} [treatment text]', name)]
+            children.append(ch)
+        if children: st['steps'] = children
+        steps.append(st)
+    if not steps: return None
+    label = 'Immediately to within 1 hour' if emergency else 'Start on diagnosis; within 24 hours'
+    unit = 'hour'
+    maximum = 1 if emergency else 24
+    return {'kind': 'phase', 'title': 'Treat', 'timing': {'onset_min': 0, 'onset_max': maximum, 'unit': unit, 'label': label},
+            'steps': steps[:9]}
+
+def complication_steps(ent, secs, is_multi):
+    eid = ent['id']
+    comp_secs = ['Morphology', 'Clinical features', 'Prognosis', 'Notes', 'High-yield note', 'Management', 'Treatment']
+    found = collections.OrderedDict()
+    stop_scan = False
+    for heading in comp_secs:
+        if stop_scan: break
+        for persp, seg in secs.get(heading, []):
+            if stop_scan: break
+            for s in [seg] + [{'text': t['text'], 'raw': t['raw']} for t in seg.get('sub', [])]:
+                t = s['text']
+                if not COMP_CUE.search(t): continue
+                m = re.search(r'complications?\s+(?:of|such as|include|including|are|is)\s+(.+)', t, re.I)
+                obj = ''
+                if m: obj = m.group(1)
+                elif re.search(r'complicated by', t, re.I): obj = clause_after(t, r'complicated by')
+                elif re.search(r'sequelae', t, re.I): obj = clause_after(t, r'sequelae (?:include|are|of|:)?')
+                else: obj = clause_after(t, COMP_CUE)
+                candidates = []
+                if obj and re.search(r'such as|including|,| and | or ', obj) and len(obj) > 40:
+                    parts = [x.strip(' .') for x in re.split(r',| and | or | such as | including ', obj) if len(x.strip(' .')) >= 4]
+                    candidates = parts[:4]
+                elif obj:
+                    candidates = [obj]
+                if not candidates:
+                    candidates = ['Complications']
+                for cand in candidates:
+                    cand = trim_item(cand)
+                    cand = re.sub(r'^(?:the|a|an)\s+', '', cand, flags=re.I)
+                    if len(norm(cand)) < 3 or JUNK_ITEM.search(cand): continue
+                    title = short_title(titlecase(cand), 80)
+                    key = norm(title)
+                    if key in found: continue
+                    # containment dedupe across perspectives: 'arrhythmias in mid-adulthood' is
+                    # already covered once 'atrial arrhythmias in mid-adulthood' exists (or vice versa)
+                    if any(key in k or k in key for k in found): continue
+                    tr = TIMED_RANGE.search(t)
+                    if tr:
+                        lo = float(tr.group(1)); hi = float(tr.group(2)) if tr.group(2) else lo
+                        unit = tr.group(3).lower()
+                        if unit == 'year': unit, lo, hi = 'month', lo * 12, hi * 12
+                        label = f'{tr.group(1)}{("-" + tr.group(2)) if tr.group(2) else ""} {unit}{"s" if hi != 1 else ""}'
+                        tim = {'onset_min': lo, 'onset_max': hi, 'unit': unit, 'label': label}
+                    elif re.search(r'immediate|within (?:the )?(?:first )?(?:few )?hours|\bhours?\b', t, re.I):
+                        tim = {'onset_min': 0, 'onset_max': 72, 'unit': 'hour', 'label': 'Early (hours)'}
+                    elif re.search(r'\bdays?\b|within a week', t, re.I):
+                        tim = {'onset_min': 0, 'onset_max': 7, 'unit': 'day', 'label': 'Acute (days)'}
+                    elif re.search(r'\bweeks?\b', t, re.I):
+                        tim = {'onset_min': 1, 'onset_max': 6, 'unit': 'week', 'label': 'Subacute (weeks)'}
+                    elif re.search(r'\bmonths?\b|\byears?\b|late\b|chronic\b', t, re.I):
+                        tim = {'onset_min': 1, 'onset_max': 12, 'unit': 'month', 'label': 'Late'}
+                    else:
+                        tim = {'onset_min': 0, 'onset_max': 168, 'unit': 'hour', 'label': 'Course of illness'}
+                    sev = 'life_threatening' if SEV_LIFE.search(t) else ('severe' if SEV_SEVERE.search(t) else '')
+                    st = {'domain': 'complication', 'title': title, 'detail': t[:500], 'timing': tim,
+                          'severity': sev, 'population': 'child' if persp.startswith('paeds') else 'any',
+                          'provenance': [seg_prov(eid, persp, heading, s)]}
+                    st['_hours'] = (tim.get('onset_min') or 0) * UNIT_HOURS.get(tim.get('unit', 'hour'), 1.0)
+                    found[key] = st
+                    if len(found) >= 9: stop_scan = True; break
+                if stop_scan: break
+            if stop_scan: break
+    if not found: return None
+    steps = list(found.values())
+    # attach management sentences that share distinctive tokens with the complication
+    mgmt_cache = []
+    used = set()
+    for h in ('Management', 'Treatment'):
+        for p, s in secs.get(h, []):
+            toks = {w for w in re.findall(r'[a-z]{5,}', norm(s['text'])) if w not in
+                    ('acute', 'chronic', 'severe', 'patient', 'patients', 'common', 'include', 'includes',
+                     'including', 'required', 'requires', 'treatment', 'management', 'supportive', 'should', 'which')}
+            mgmt_cache.append((p, h, s, toks))
+    for st in steps:
+        ttoks = {w for w in re.findall(r'[a-z]{5,}', norm(st['title']))} | \
+                {w for w in re.findall(r'[a-z]{5,}', norm(st['detail'][:200]))}
+        ttoks -= {'acute', 'chronic', 'severe', 'patient', 'patients', 'course', 'illness', 'complication'}
+        best = None
+        for p, h, s, toks in mgmt_cache:
+            if norm(s['text']) in used: continue
+            if st['title'].lower()[:20] in s['text'].lower() or (len(ttoks & toks) >= 2):
+                best = (p, h, s); break
+        if best:
+            p, h, s = best
+            used.add(norm(s['text']))
+            st.setdefault('steps', []).append({
+                'domain': 'management', 'title': f'Management of {st["title"].lower()[:60]}',
+                'detail': s['text'][:400], 'provenance': [seg_prov(eid, p, h, s)]})
+    steps.sort(key=lambda x: (x.pop('_hours', 504), x['title']))
+    return {'kind': 'phase', 'title': 'Complications (ordered by onset)',
+            'timing': {'onset_min': 0, 'onset_max': 168, 'unit': 'hour', 'label': 'During illness: hours to 7 days unless a later interval is stated'},
+            'steps': steps}
+
+def followup_phase(ent, secs, is_multi):
+    eid = ent['id']; steps = []
+    for persp, body in section_bodies(ent, 'Prognosis'):
+        title = 'Prognosis' + (' \u00b7 paediatric' if is_multi and persp.startswith('paeds') else '')
+        steps.append({'domain': 'followup', 'title': title, 'detail': plain(body)[:700],
+                      'provenance': [prov('paediatrics notes' if persp.startswith('paeds') else 'pathology notes',
+                                          f'{eid} [{persp}] Prognosis', plain(body))]})
+    for persp, seg in secs.get('High-yield note', []):
+        steps.append({'kind': 'note', 'domain': 'note', 'title': 'High-yield note',
+                      'detail': seg['text'][:500], 'provenance': [seg_prov(eid, persp, 'High-yield note', seg)]})
+    if not steps: return None
+    return {'kind': 'phase', 'title': 'Follow-up & prognosis',
+            'timing': {'onset_min': 7, 'onset_max': 30, 'unit': 'day', 'label': 'Review at 7–30 days; earlier if deterioration'}, 'steps': steps}
+
+# ───────────────────────── per-step summaries ─────────────────────────
+# Every node gets a one-line plain-language summary, shipped as path_attr key 'summary' (schema v7
+# extension table — no schema change). The Compare tab renders these summaries as the MAIN care-path
+# view ("Summary"), with the full structured tree one toggle away ("Full detail"); exports and the
+# condition-page preview reuse them. Like everything else in this engine, a summary is derived from
+# the same grounded content — never invented: dosing rows win (they are the structured payload of a
+# treatment step), otherwise the lead sentence of the grounded detail, otherwise the title
+# (organism chips carry no detail of their own).
+SUMMARY_CAP = 170
+
+def _lead(text, cap=150):
+    """Lead sentence of a grounded detail block: plain text, one line, word-boundary cap."""
+    t = re.sub(r'\s+', ' ', plain(text or '')).strip()
+    if not t: return ''
+    sents = split_sentences(t)
+    s = re.sub(r'\s+', ' ', sents[0] if sents else t).strip(' ;,')
+    if len(s) > cap:
+        cut = s[:cap]
+        sp = cut.rfind(' ')
+        s = (cut[:sp] if sp > cap * 0.55 else cut).rstrip(' ,;:.-') + '\u2026'
+    return s
+
+def step_summary(st):
+    """One-line summary for one step node (dose rows > lead sentence > title)."""
+    doses = st.get('doses') or []
+    name = (st.get('title') or '').strip()
+    if doses:
+        d = doses[0]
+        body = ' '.join(p for p in [(d.get('route') or '').strip(), (d.get('dose_text') or '').strip()] if p)
+        s = f'{name}: {body}' if name and name.lower() not in body.lower() else (body or name)
+        extra = len(doses) - 1
+        if extra > 0: s += f' (+{extra} more dose row{"s" if extra != 1 else ""})'
+        return s
+    return _lead(st.get('detail')) or name
+
+def set_summaries(phases):
+    """Attach 'summary' to every step and phase node, in place (deterministic)."""
+    def total(st):
+        return 1 + sum(total(ch) for ch in st.get('steps') or [])
+    def walk(st):
+        for ch in st.get('steps') or []: walk(ch)
+        s = re.sub(r'\s+', ' ', step_summary(st)).strip()
+        if len(s) > SUMMARY_CAP:
+            cut = s[:SUMMARY_CAP]
+            sp = cut.rfind(' ')
+            s = (cut[:sp] if sp > SUMMARY_CAP * 0.55 else cut).rstrip(' ,;:.-') + '\u2026'
+        st['summary'] = s
+    for ph in phases:
+        steps = ph.get('steps') or []
+        for st in steps: walk(st)
+        n = sum(total(st) for st in steps)
+        titles = ' \u00b7 '.join((st.get('title') or '') for st in steps[:5])
+        ph['summary'] = re.sub(r'\s+', ' ', f'{n} step{"s" if n != 1 else ""}: {titles}').strip() if steps else ''
+
+# ───────────────────────── per-condition assembly ─────────────────────────
+def build_path(ent):
+    """The time-ordered phase list of one condition; [] when nothing could be grounded."""
+    secs = perspective_segments(ent)
+    is_multi = len(ent['persp']) > 1
+    phases = []
+    diag_steps = diagnosis_steps(ent, secs, is_multi)
+    if diag_steps:
+        emergency = is_emergency(ent, secs)
+        label = 'Diagnostic confirmation within 1 hour' if emergency else 'Diagnostic confirmation within 24 hours'
+        unit = 'hour'
+        maximum = 1 if emergency else 24
+        phases.append({'kind': 'phase', 'title': 'Diagnose',
+                       'timing': {'onset_min': 0, 'onset_max': maximum, 'unit': unit, 'label': label},
+                       'steps': diag_steps})
+    for ph in (recognise_phase(ent, secs, is_multi), treat_phase(ent, secs, is_multi),
+               complication_steps(ent, secs, is_multi), followup_phase(ent, secs, is_multi)):
+        if ph: phases.append(ph)
+    # order: recognise, diagnose, treat, complications, follow-up
+    order = {'Recognise \u00b7 at presentation': 0, 'Diagnose': 1, 'Treat': 2, 'Complications (ordered by onset)': 3,
+             'Follow-up & prognosis': 4}
+    phases.sort(key=lambda p: order.get(p['title'], 9))
+    set_summaries(phases)
+    return phases
+
+def count_nodes(phases):
+    out = {'phases': 0, 'steps': 0, 'child_steps': 0, 'findings': 0, 'doses': 0, 'complications': 0,
+           'notes': 0, 'attrs': 0, 'sources': 0, 'summaries': 0}
+    def walk_step(st):
+        out['findings'] += len(st.get('findings') or [])
+        out['doses'] += len(st.get('doses') or [])
+        out['attrs'] += len(st.get('attrs') or {})
+        out['sources'] += len(st.get('provenance') or [])
+        if st.get('summary'): out['summaries'] += 1
+        if st.get('domain') == 'complication': out['complications'] += 1
+        if st.get('kind') == 'note': out['notes'] += 1
+        for ch in st.get('steps') or []: walk_step(ch)
+    for ph in phases:
+        out['phases'] += 1
+        if ph.get('summary'): out['summaries'] += 1
+        for st in ph.get('steps') or []: walk_step(st)
+    return out
+
+def derive_all(ents, report):
+    """Derive the care path of every CON entity, in memory.
+
+    Returns an OrderedDict entity_id -> phase list (same shapes write_paths() consumes). Sets
+    module ENT so the classifier helpers see the graph; appends a 'paths' block to report.
+    """
+    global ENT
+    ENT = ents
+    trees = collections.OrderedDict()
+    rep = {'engine': ENGINE_VERSION, 'conditions': 0, 'coverage': collections.OrderedDict(),
+           'truncated': [], 'warnings': []}
+    for k in ('phases', 'steps', 'child_steps', 'findings', 'doses', 'complications', 'notes', 'attrs', 'sources', 'summaries'):
+        rep[k] = 0
+    con_entities = sorted((e for e in ents.values() if e['type'] == 'CON'), key=lambda e: e['id'])
+    for e in con_entities:
+        phases = build_path(e)
+        if not phases:
+            rep['warnings'].append(f'{e["id"]}: no sections could be grounded into steps'); continue
+        trees[e['id']] = phases
+        rep['conditions'] += 1
+        c = count_nodes(phases)
+        for k, v in c.items(): rep[k] += v
+        doms = sorted({st.get('domain') for ph in phases for st in ph.get('steps') or []})
+        for d in doms: rep['coverage'][d] = rep['coverage'].get(d, 0) + 1
+        if len(phases) > 5: rep['truncated'].append(e['id'])
+    rep['coverage'] = collections.OrderedDict(sorted(rep['coverage'].items()))
+    if report is not None: report['paths'] = rep
+    return trees
+
+# ───────────────────────── smoke test ─────────────────────────
+if __name__ == '__main__':
+    import json
+    import build_knowledge as bk
+    bk.SRC = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else bk.SRC
+    bk.load_organisms(); bk.load_conditions(); bk.load_drugs()
+    bk.build_linker(); bk.structured_edges(); bk.link_everything()
+    trees = derive_all(bk.ENT, bk.REPORT)
+    print(json.dumps({'conditions': len(trees), **{k: bk.REPORT['paths'][k] for k in
+        ('phases', 'steps', 'child_steps', 'findings', 'doses', 'complications', 'notes', 'attrs', 'sources', 'summaries')}},
+        indent=1))

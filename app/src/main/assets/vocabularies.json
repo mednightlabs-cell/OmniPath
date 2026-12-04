@@ -1,0 +1,1109 @@
+{
+  "version": "1.0",
+  "facets": {
+    "transmission": {
+      "label": "Transmission",
+      "groups": [
+        {
+          "group": "Respiratory",
+          "options": [
+            {
+              "id": "respiratory_droplet",
+              "label": "Respiratory droplets"
+            },
+            {
+              "id": "airborne_aerosol",
+              "label": "Airborne / aerosol"
+            }
+          ]
+        },
+        {
+          "group": "Contact",
+          "options": [
+            {
+              "id": "direct_contact",
+              "label": "Direct contact"
+            },
+            {
+              "id": "indirect_fomite",
+              "label": "Indirect contact / fomites"
+            }
+          ]
+        },
+        {
+          "group": "Enteric",
+          "options": [
+            {
+              "id": "fecal_oral",
+              "label": "Fecal–oral"
+            },
+            {
+              "id": "foodborne",
+              "label": "Foodborne"
+            },
+            {
+              "id": "waterborne",
+              "label": "Waterborne"
+            }
+          ]
+        },
+        {
+          "group": "Blood / sexual",
+          "options": [
+            {
+              "id": "blood_percutaneous",
+              "label": "Blood / percutaneous"
+            },
+            {
+              "id": "sexual",
+              "label": "Sexual"
+            },
+            {
+              "id": "vertical",
+              "label": "Vertical"
+            }
+          ]
+        },
+        {
+          "group": "Vector / zoonotic",
+          "options": [
+            {
+              "id": "vector_borne",
+              "label": "Vector-borne"
+            },
+            {
+              "id": "zoonotic",
+              "label": "Zoonotic"
+            }
+          ]
+        },
+        {
+          "group": "Environmental",
+          "options": [
+            {
+              "id": "environmental_soil",
+              "label": "Environmental / soil"
+            },
+            {
+              "id": "environmental_water",
+              "label": "Environmental / water"
+            },
+            {
+              "id": "occupational",
+              "label": "Occupational exposure"
+            }
+          ]
+        },
+        {
+          "group": "Other",
+          "options": [
+            {
+              "id": "iatrogenic",
+              "label": "Iatrogenic"
+            },
+            {
+              "id": "endogenous",
+              "label": "Endogenous"
+            },
+            {
+              "id": "healthcare_associated",
+              "label": "Healthcare-associated"
+            }
+          ]
+        }
+      ]
+    },
+    "conditions": {
+      "label": "Clinical syndromes",
+      "groups": [
+        {
+          "group": "Respiratory",
+          "options": [
+            {
+              "id": "pneumonia",
+              "label": "Pneumonia"
+            },
+            {
+              "id": "bronchitis_bronchiolitis",
+              "label": "Bronchitis / bronchiolitis"
+            },
+            {
+              "id": "upper_respiratory_infection",
+              "label": "Upper respiratory infection"
+            },
+            {
+              "id": "pharyngitis_tonsillitis",
+              "label": "Pharyngitis / tonsillitis"
+            },
+            {
+              "id": "sinusitis",
+              "label": "Sinusitis"
+            }
+          ]
+        },
+        {
+          "group": "Neurologic",
+          "options": [
+            {
+              "id": "meningitis",
+              "label": "Meningitis"
+            },
+            {
+              "id": "encephalitis",
+              "label": "Encephalitis"
+            },
+            {
+              "id": "brain_abscess",
+              "label": "Brain abscess"
+            },
+            {
+              "id": "myelitis",
+              "label": "Myelitis"
+            }
+          ]
+        },
+        {
+          "group": "Skin / soft tissue",
+          "options": [
+            {
+              "id": "skin_soft_tissue_infection",
+              "label": "Skin / soft-tissue infection"
+            },
+            {
+              "id": "cellulitis",
+              "label": "Cellulitis"
+            },
+            {
+              "id": "abscess",
+              "label": "Abscess"
+            },
+            {
+              "id": "vesicular_rash",
+              "label": "Vesicular rash"
+            },
+            {
+              "id": "ulcerative_lesion",
+              "label": "Ulcerative lesion"
+            }
+          ]
+        },
+        {
+          "group": "Gastrointestinal",
+          "options": [
+            {
+              "id": "gastroenteritis",
+              "label": "Gastroenteritis"
+            },
+            {
+              "id": "diarrhea",
+              "label": "Diarrhea"
+            },
+            {
+              "id": "colitis",
+              "label": "Colitis"
+            },
+            {
+              "id": "hepatitis",
+              "label": "Hepatitis"
+            }
+          ]
+        },
+        {
+          "group": "Genitourinary / reproductive",
+          "options": [
+            {
+              "id": "urethritis",
+              "label": "Urethritis"
+            },
+            {
+              "id": "genital_ulcer_disease",
+              "label": "Genital ulcer disease"
+            },
+            {
+              "id": "pelvic_infection",
+              "label": "Pelvic infection"
+            },
+            {
+              "id": "vaginitis",
+              "label": "Vaginitis"
+            }
+          ]
+        },
+        {
+          "group": "Systemic",
+          "options": [
+            {
+              "id": "bacteremia_viremia",
+              "label": "Bacteremia / viremia"
+            },
+            {
+              "id": "sepsis",
+              "label": "Sepsis"
+            },
+            {
+              "id": "endocarditis",
+              "label": "Endocarditis"
+            },
+            {
+              "id": "disseminated_infection",
+              "label": "Disseminated infection"
+            }
+          ]
+        },
+        {
+          "group": "Eye",
+          "options": [
+            {
+              "id": "keratitis",
+              "label": "Keratitis"
+            },
+            {
+              "id": "conjunctivitis",
+              "label": "Conjunctivitis"
+            },
+            {
+              "id": "chorioretinitis",
+              "label": "Chorioretinitis"
+            }
+          ]
+        },
+        {
+          "group": "Other",
+          "options": [
+            {
+              "id": "osteomyelitis",
+              "label": "Osteomyelitis"
+            },
+            {
+              "id": "arthritis",
+              "label": "Arthritis"
+            },
+            {
+              "id": "myositis",
+              "label": "Myositis"
+            },
+            {
+              "id": "nephritis",
+              "label": "Nephritis"
+            },
+            {
+              "id": "hepatosplenic_disease",
+              "label": "Hepatosplenic disease"
+            }
+          ]
+        }
+      ]
+    },
+    "diagnostic": {
+      "label": "Diagnostic methods",
+      "groups": [
+        {
+          "group": "Molecular",
+          "options": [
+            {
+              "id": "pcr",
+              "label": "PCR"
+            },
+            {
+              "id": "naat",
+              "label": "NAAT"
+            },
+            {
+              "id": "molecular_testing",
+              "label": "Molecular testing"
+            },
+            {
+              "id": "rt_pcr",
+              "label": "RT-PCR"
+            }
+          ]
+        },
+        {
+          "group": "Culture / isolation",
+          "options": [
+            {
+              "id": "culture",
+              "label": "Culture"
+            },
+            {
+              "id": "isolation",
+              "label": "Isolation"
+            }
+          ]
+        },
+        {
+          "group": "Microscopy",
+          "options": [
+            {
+              "id": "microscopy",
+              "label": "Microscopy"
+            },
+            {
+              "id": "stain",
+              "label": "Staining"
+            },
+            {
+              "id": "wet_mount",
+              "label": "Wet mount"
+            }
+          ]
+        },
+        {
+          "group": "Antigen / toxin",
+          "options": [
+            {
+              "id": "antigen_testing",
+              "label": "Antigen testing"
+            },
+            {
+              "id": "toxin_testing",
+              "label": "Toxin testing"
+            }
+          ]
+        },
+        {
+          "group": "Serology",
+          "options": [
+            {
+              "id": "serology",
+              "label": "Serology"
+            },
+            {
+              "id": "antibody_testing",
+              "label": "Antibody testing"
+            },
+            {
+              "id": "antigen_antibody_testing",
+              "label": "Antigen / antibody testing"
+            }
+          ]
+        },
+        {
+          "group": "Histopathology",
+          "options": [
+            {
+              "id": "histopathology",
+              "label": "Histopathology / biopsy"
+            },
+            {
+              "id": "biopsy",
+              "label": "Biopsy"
+            }
+          ]
+        },
+        {
+          "group": "Clinical",
+          "options": [
+            {
+              "id": "clinical_diagnosis",
+              "label": "Clinical diagnosis"
+            }
+          ]
+        },
+        {
+          "group": "Susceptibility",
+          "options": [
+            {
+              "id": "susceptibility_testing",
+              "label": "Susceptibility testing"
+            }
+          ]
+        }
+      ]
+    },
+    "treatment": {
+      "label": "Treatment modalities",
+      "groups": [
+        {
+          "group": "Antimicrobial therapy",
+          "options": [
+            {
+              "id": "antiviral",
+              "label": "Antiviral therapy"
+            },
+            {
+              "id": "antibacterial",
+              "label": "Antibacterial therapy"
+            },
+            {
+              "id": "antifungal",
+              "label": "Antifungal therapy"
+            },
+            {
+              "id": "antiparasitic",
+              "label": "Antiparasitic therapy"
+            },
+            {
+              "id": "antimicrobial",
+              "label": "Antimicrobial therapy"
+            }
+          ]
+        },
+        {
+          "group": "Supportive care",
+          "options": [
+            {
+              "id": "supportive_care",
+              "label": "Supportive care"
+            },
+            {
+              "id": "fluid_resuscitation",
+              "label": "Fluid / electrolyte management"
+            },
+            {
+              "id": "electrolyte_management",
+              "label": "Fluid / electrolyte management"
+            }
+          ]
+        },
+        {
+          "group": "Procedural / surgical",
+          "options": [
+            {
+              "id": "drainage",
+              "label": "Drainage"
+            },
+            {
+              "id": "debridement",
+              "label": "Debridement"
+            },
+            {
+              "id": "surgery",
+              "label": "Surgery / procedure"
+            },
+            {
+              "id": "device_removal",
+              "label": "Device removal"
+            }
+          ]
+        },
+        {
+          "group": "Immune-directed",
+          "options": [
+            {
+              "id": "immune_reconstitution",
+              "label": "Immune reconstitution"
+            },
+            {
+              "id": "immunotherapy",
+              "label": "Immunotherapy"
+            }
+          ]
+        }
+      ]
+    },
+    "resistance": {
+      "label": "Resistance concepts",
+      "groups": [
+        {
+          "group": "Antimicrobial resistance",
+          "options": [
+            {
+              "id": "antimicrobial_resistance",
+              "label": "Antimicrobial resistance"
+            },
+            {
+              "id": "antiviral_resistance",
+              "label": "Antiviral resistance"
+            },
+            {
+              "id": "antifungal_resistance",
+              "label": "Antifungal resistance"
+            },
+            {
+              "id": "antiparasitic_resistance",
+              "label": "Antiparasitic resistance"
+            }
+          ]
+        },
+        {
+          "group": "Target alteration",
+          "options": [
+            {
+              "id": "target_mutation",
+              "label": "Target mutation / alteration"
+            },
+            {
+              "id": "target_alteration",
+              "label": "Target alteration"
+            }
+          ]
+        },
+        {
+          "group": "Drug inactivation",
+          "options": [
+            {
+              "id": "drug_inactivation",
+              "label": "Drug inactivation"
+            },
+            {
+              "id": "enzymatic_inactivation",
+              "label": "Enzymatic inactivation"
+            }
+          ]
+        },
+        {
+          "group": "Efflux / permeability",
+          "options": [
+            {
+              "id": "efflux",
+              "label": "Efflux"
+            },
+            {
+              "id": "reduced_permeability",
+              "label": "Reduced permeability"
+            }
+          ]
+        }
+      ]
+    },
+    "prevention": {
+      "label": "Prevention",
+      "groups": [
+        {
+          "group": "Vaccination",
+          "options": [
+            {
+              "id": "vaccination",
+              "label": "Vaccination"
+            }
+          ]
+        },
+        {
+          "group": "Barrier / exposure reduction",
+          "options": [
+            {
+              "id": "barrier_precautions",
+              "label": "Barrier precautions"
+            },
+            {
+              "id": "safe_sex",
+              "label": "Safer sex"
+            },
+            {
+              "id": "hand_hygiene",
+              "label": "Hand hygiene"
+            },
+            {
+              "id": "respiratory_hygiene",
+              "label": "Respiratory hygiene"
+            }
+          ]
+        },
+        {
+          "group": "Vector control",
+          "options": [
+            {
+              "id": "vector_control",
+              "label": "Vector control"
+            }
+          ]
+        },
+        {
+          "group": "Food / water safety",
+          "options": [
+            {
+              "id": "food_water_safety",
+              "label": "Food / water safety"
+            }
+          ]
+        },
+        {
+          "group": "Chemoprophylaxis",
+          "options": [
+            {
+              "id": "chemoprophylaxis",
+              "label": "Chemoprophylaxis"
+            }
+          ]
+        },
+        {
+          "group": "Screening / public health",
+          "options": [
+            {
+              "id": "screening",
+              "label": "Screening"
+            },
+            {
+              "id": "contact_tracing",
+              "label": "Contact tracing"
+            },
+            {
+              "id": "isolation",
+              "label": "Isolation"
+            }
+          ]
+        }
+      ]
+    },
+    "morphology": {
+      "label": "Morphology",
+      "groups": [
+        {
+          "group": "Cellular / structural",
+          "options": [
+            {
+              "id": "coccus",
+              "label": "Cocci"
+            },
+            {
+              "id": "bacillus",
+              "label": "Bacilli"
+            },
+            {
+              "id": "coccobacillus",
+              "label": "Coccobacilli"
+            },
+            {
+              "id": "spiral",
+              "label": "Spiral / curved forms"
+            },
+            {
+              "id": "spore_forming",
+              "label": "Spore-forming"
+            },
+            {
+              "id": "capsulated",
+              "label": "Capsulated"
+            },
+            {
+              "id": "intracellular",
+              "label": "Intracellular"
+            }
+          ]
+        },
+        {
+          "group": "Viral structure",
+          "options": [
+            {
+              "id": "enveloped",
+              "label": "Enveloped"
+            },
+            {
+              "id": "non_enveloped",
+              "label": "Non-enveloped"
+            },
+            {
+              "id": "dna_virus",
+              "label": "DNA virus"
+            },
+            {
+              "id": "rna_virus",
+              "label": "RNA virus"
+            }
+          ]
+        },
+        {
+          "group": "Fungal structure",
+          "options": [
+            {
+              "id": "yeast",
+              "label": "Yeast"
+            },
+            {
+              "id": "mold",
+              "label": "Mold"
+            },
+            {
+              "id": "hyphae",
+              "label": "Hyphae"
+            },
+            {
+              "id": "dimorphic",
+              "label": "Dimorphic"
+            }
+          ]
+        },
+        {
+          "group": "Parasitic forms",
+          "options": [
+            {
+              "id": "protozoa",
+              "label": "Protozoa"
+            },
+            {
+              "id": "helminth",
+              "label": "Helminth"
+            },
+            {
+              "id": "ectoparasite",
+              "label": "Ectoparasite"
+            },
+            {
+              "id": "cyst",
+              "label": "Cyst"
+            },
+            {
+              "id": "trophozoite",
+              "label": "Trophozoite"
+            },
+            {
+              "id": "larva",
+              "label": "Larval stage"
+            },
+            {
+              "id": "egg",
+              "label": "Egg"
+            }
+          ]
+        }
+      ]
+    },
+    "replication": {
+      "label": "Replication / life-cycle concepts",
+      "groups": [
+        {
+          "group": "Intracellular replication",
+          "options": [
+            {
+              "id": "obligate_intracellular",
+              "label": "Obligate intracellular replication"
+            }
+          ]
+        },
+        {
+          "group": "Spore / fungal cycle",
+          "options": [
+            {
+              "id": "spore_cycle",
+              "label": "Spore / fungal cycle"
+            },
+            {
+              "id": "dimorphic_cycle",
+              "label": "Dimorphic cycle"
+            }
+          ]
+        },
+        {
+          "group": "Complex life cycle",
+          "options": [
+            {
+              "id": "vector_host_cycle",
+              "label": "Vector–host life cycle"
+            },
+            {
+              "id": "intermediate_host",
+              "label": "Intermediate host"
+            },
+            {
+              "id": "definitive_host",
+              "label": "Definitive host"
+            }
+          ]
+        },
+        {
+          "group": "Latent / persistent infection",
+          "options": [
+            {
+              "id": "latency",
+              "label": "Latency"
+            },
+            {
+              "id": "persistence",
+              "label": "Persistence"
+            },
+            {
+              "id": "reactivation",
+              "label": "Reactivation"
+            }
+          ]
+        }
+      ]
+    },
+    "pathogenesis": {
+      "label": "Pathogenesis",
+      "groups": [
+        {
+          "group": "Mechanisms",
+          "options": [
+            {
+              "id": "invasion",
+              "label": "Invasion / tissue damage"
+            },
+            {
+              "id": "toxin_mediated",
+              "label": "Toxin-mediated"
+            },
+            {
+              "id": "cytopathic",
+              "label": "Cytopathic injury"
+            },
+            {
+              "id": "immune_mediated",
+              "label": "Immune-mediated injury"
+            },
+            {
+              "id": "granulomatous",
+              "label": "Granulomatous inflammation"
+            },
+            {
+              "id": "intracellular_survival",
+              "label": "Intracellular survival"
+            },
+            {
+              "id": "biofilm",
+              "label": "Biofilm formation"
+            }
+          ]
+        }
+      ]
+    },
+    "infectionControl": {
+      "label": "Infection control",
+      "groups": [
+        {
+          "group": "Precautions",
+          "options": [
+            {
+              "id": "standard_precautions",
+              "label": "Standard precautions"
+            },
+            {
+              "id": "contact_precautions",
+              "label": "Contact precautions"
+            },
+            {
+              "id": "droplet_precautions",
+              "label": "Droplet precautions"
+            },
+            {
+              "id": "airborne_precautions",
+              "label": "Airborne precautions"
+            },
+            {
+              "id": "pup_ppe",
+              "label": "PPE"
+            },
+            {
+              "id": "isolation",
+              "label": "Isolation"
+            }
+          ]
+        }
+      ]
+    },
+    "epidemiology": {
+      "label": "Epidemiology",
+      "groups": [
+        {
+          "group": "Reservoir / host",
+          "options": [
+            {
+              "id": "human_reservoir",
+              "label": "Human reservoir"
+            },
+            {
+              "id": "animal_reservoir",
+              "label": "Animal reservoir"
+            },
+            {
+              "id": "environmental_reservoir",
+              "label": "Environmental reservoir"
+            }
+          ]
+        },
+        {
+          "group": "Risk context",
+          "options": [
+            {
+              "id": "healthcare_associated",
+              "label": "Healthcare-associated"
+            },
+            {
+              "id": "immunocompromised_risk",
+              "label": "Immunocompromised host risk"
+            }
+          ]
+        }
+      ]
+    },
+    "prevalence": {
+      "label": "Prevalence / distribution",
+      "groups": [
+        {
+          "group": "Distribution",
+          "options": [
+            {
+              "id": "common",
+              "label": "Common"
+            },
+            {
+              "id": "endemic",
+              "label": "Endemic"
+            },
+            {
+              "id": "outbreak_prone",
+              "label": "Outbreak-prone"
+            },
+            {
+              "id": "rare",
+              "label": "Rare / uncommon"
+            },
+            {
+              "id": "global_distribution",
+              "label": "Global / widespread"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "labels": {
+    "airborne_aerosol": "Airborne / aerosol",
+    "respiratory_droplet": "Respiratory droplets",
+    "direct_contact": "Direct contact",
+    "indirect_fomite": "Indirect contact / fomites",
+    "fecal_oral": "Fecal–oral",
+    "foodborne": "Foodborne",
+    "waterborne": "Waterborne",
+    "blood_percutaneous": "Blood / percutaneous",
+    "sexual": "Sexual",
+    "vertical": "Vertical",
+    "vector_borne": "Vector-borne",
+    "zoonotic": "Zoonotic",
+    "environmental_soil": "Environmental / soil",
+    "environmental_water": "Environmental / water",
+    "occupational": "Occupational exposure",
+    "iatrogenic": "Iatrogenic",
+    "endogenous": "Endogenous",
+    "healthcare_associated": "Healthcare-associated",
+    "pneumonia": "Pneumonia",
+    "bronchitis_bronchiolitis": "Bronchitis / bronchiolitis",
+    "upper_respiratory_infection": "Upper respiratory infection",
+    "pharyngitis_tonsillitis": "Pharyngitis / tonsillitis",
+    "sinusitis": "Sinusitis",
+    "meningitis": "Meningitis",
+    "encephalitis": "Encephalitis",
+    "brain_abscess": "Brain abscess",
+    "myelitis": "Myelitis",
+    "skin_soft_tissue_infection": "Skin / soft-tissue infection",
+    "cellulitis": "Cellulitis",
+    "abscess": "Abscess",
+    "vesicular_rash": "Vesicular rash",
+    "ulcerative_lesion": "Ulcerative lesion",
+    "gastroenteritis": "Gastroenteritis",
+    "diarrhea": "Diarrhea",
+    "colitis": "Colitis",
+    "hepatitis": "Hepatitis",
+    "urethritis": "Urethritis",
+    "genital_ulcer_disease": "Genital ulcer disease",
+    "pelvic_infection": "Pelvic infection",
+    "vaginitis": "Vaginitis",
+    "bacteremia_viremia": "Bacteremia / viremia",
+    "sepsis": "Sepsis",
+    "endocarditis": "Endocarditis",
+    "disseminated_infection": "Disseminated infection",
+    "keratitis": "Keratitis",
+    "conjunctivitis": "Conjunctivitis",
+    "chorioretinitis": "Chorioretinitis",
+    "osteomyelitis": "Osteomyelitis",
+    "arthritis": "Arthritis",
+    "myositis": "Myositis",
+    "nephritis": "Nephritis",
+    "hepatosplenic_disease": "Hepatosplenic disease",
+    "pcr": "PCR",
+    "naat": "NAAT",
+    "molecular_testing": "Molecular testing",
+    "rt_pcr": "RT-PCR",
+    "culture": "Culture",
+    "isolation": "Isolation",
+    "microscopy": "Microscopy",
+    "stain": "Staining",
+    "wet_mount": "Wet mount",
+    "antigen_testing": "Antigen testing",
+    "toxin_testing": "Toxin testing",
+    "serology": "Serology",
+    "antibody_testing": "Antibody testing",
+    "antigen_antibody_testing": "Antigen / antibody testing",
+    "histopathology": "Histopathology / biopsy",
+    "biopsy": "Biopsy",
+    "clinical_diagnosis": "Clinical diagnosis",
+    "susceptibility_testing": "Susceptibility testing",
+    "antiviral": "Antiviral therapy",
+    "antibacterial": "Antibacterial therapy",
+    "antifungal": "Antifungal therapy",
+    "antiparasitic": "Antiparasitic therapy",
+    "antimicrobial": "Antimicrobial therapy",
+    "supportive_care": "Supportive care",
+    "fluid_resuscitation": "Fluid / electrolyte management",
+    "electrolyte_management": "Fluid / electrolyte management",
+    "drainage": "Drainage",
+    "debridement": "Debridement",
+    "surgery": "Surgery / procedure",
+    "device_removal": "Device removal",
+    "immune_reconstitution": "Immune reconstitution",
+    "immunotherapy": "Immunotherapy",
+    "antimicrobial_resistance": "Antimicrobial resistance",
+    "antiviral_resistance": "Antiviral resistance",
+    "antifungal_resistance": "Antifungal resistance",
+    "antiparasitic_resistance": "Antiparasitic resistance",
+    "target_mutation": "Target mutation / alteration",
+    "target_alteration": "Target alteration",
+    "drug_inactivation": "Drug inactivation",
+    "enzymatic_inactivation": "Enzymatic inactivation",
+    "efflux": "Efflux",
+    "reduced_permeability": "Reduced permeability",
+    "vaccination": "Vaccination",
+    "barrier_precautions": "Barrier precautions",
+    "safe_sex": "Safer sex",
+    "hand_hygiene": "Hand hygiene",
+    "respiratory_hygiene": "Respiratory hygiene",
+    "vector_control": "Vector control",
+    "food_water_safety": "Food / water safety",
+    "chemoprophylaxis": "Chemoprophylaxis",
+    "screening": "Screening",
+    "contact_tracing": "Contact tracing",
+    "coccus": "Cocci",
+    "bacillus": "Bacilli",
+    "coccobacillus": "Coccobacilli",
+    "spiral": "Spiral / curved forms",
+    "spore_forming": "Spore-forming",
+    "capsulated": "Capsulated",
+    "intracellular": "Intracellular",
+    "enveloped": "Enveloped",
+    "non_enveloped": "Non-enveloped",
+    "dna_virus": "DNA virus",
+    "rna_virus": "RNA virus",
+    "yeast": "Yeast",
+    "mold": "Mold",
+    "hyphae": "Hyphae",
+    "dimorphic": "Dimorphic",
+    "protozoa": "Protozoa",
+    "helminth": "Helminth",
+    "ectoparasite": "Ectoparasite",
+    "cyst": "Cyst",
+    "trophozoite": "Trophozoite",
+    "larva": "Larval stage",
+    "egg": "Egg",
+    "obligate_intracellular": "Obligate intracellular replication",
+    "spore_cycle": "Spore / fungal cycle",
+    "dimorphic_cycle": "Dimorphic cycle",
+    "vector_host_cycle": "Vector–host life cycle",
+    "intermediate_host": "Intermediate host",
+    "definitive_host": "Definitive host",
+    "latency": "Latency",
+    "persistence": "Persistence",
+    "reactivation": "Reactivation",
+    "invasion": "Invasion / tissue damage",
+    "toxin_mediated": "Toxin-mediated",
+    "cytopathic": "Cytopathic injury",
+    "immune_mediated": "Immune-mediated injury",
+    "granulomatous": "Granulomatous inflammation",
+    "intracellular_survival": "Intracellular survival",
+    "biofilm": "Biofilm formation",
+    "standard_precautions": "Standard precautions",
+    "contact_precautions": "Contact precautions",
+    "droplet_precautions": "Droplet precautions",
+    "airborne_precautions": "Airborne precautions",
+    "pup_ppe": "PPE",
+    "human_reservoir": "Human reservoir",
+    "animal_reservoir": "Animal reservoir",
+    "environmental_reservoir": "Environmental reservoir",
+    "immunocompromised_risk": "Immunocompromised host risk",
+    "common": "Common",
+    "endemic": "Endemic",
+    "outbreak_prone": "Outbreak-prone",
+    "rare": "Rare / uncommon",
+    "global_distribution": "Global / widespread"
+  }
+}

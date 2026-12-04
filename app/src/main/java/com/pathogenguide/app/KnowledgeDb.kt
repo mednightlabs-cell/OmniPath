@@ -1,0 +1,454 @@
+package com.pathogenguide.app
+
+import android.content.Context
+import android.database.Cursor
+import android.database.sqlite.SQLiteDatabase
+import android.util.Log
+import org.json.JSONObject
+import java.io.ByteArrayInputStream
+import java.io.File
+import java.util.Locale
+import java.util.zip.InflaterInputStream
+
+/**
+ * Read-only access to the offline knowledge graph shipped as assets/knowledge.db
+ * (organisms, conditions, drugs, drug classes + typed relations). Built by tools/build_v11.py from the
+ * v7 intermediate that tools/build_knowledge.py produces from data-src/.
+ *
+ * Relations are read through the `link` view, which exposes both directions of every stored edge.
+ * Section text is read from per-entity packs (see [TextPack]); care paths (path_* views) are read by the timeline layer. All queries are safe to
+ * run on a background thread.
+ */
+class KnowledgeDb private constructor(private val db: SQLiteDatabase) {
+
+    data class Entity(val id: String, val type: String, val name: String, val subtitle: String, val system: String, val summary: String)
+    data class Perspective(val key: String, val label: String)
+    data class Section(val perspective: String, val heading: String, val body: String)
+    data class Related(val id: String, val name: String, val type: String, val how: String)
+    data class Row(
+        val id: String, val name: String, val type: String, val subtitle: String, val system: String,
+        val summary: String = "", val tags: String = ""
+    )
+    data class Count(val id: String, val name: String, val n: Int)
+
+    /**
+     * What a list screen shows. Facet filters are AND across kinds and OR within a kind.
+     * An empty [types] list means every entity type. With [deep], text also matches inside organism profiles
+     * (organism_fts) instead of only names and aliases.
+     */
+    data class BrowseSpec(
+        val types: List<String> = emptyList(),
+        val text: String = "",
+        val system: String? = null,
+        val classId: String? = null,
+        val filters: Map<String, Set<String>> = emptyMap(),
+        val deep: Boolean = false,
+        val entityIds: Set<String> = emptySet()
+    )
+
+    private fun <T> query(sql: String, args: List<String> = emptyList(), read: (Cursor) -> T): List<T> {
+        val out = ArrayList<T>()
+        db.rawQuery(sql, args.toTypedArray()).use { c ->
+            while (c.moveToNext()) out.add(read(c))
+        }
+        return out
+    }
+
+    private fun str(c: Cursor, i: Int): String = if (c.isNull(i)) "" else c.getString(i)
+
+    /** Text columns stored zlib-compressed (section bodies, organism profiles). */
+    private fun inflate(blob: ByteArray): String =
+        InflaterInputStream(ByteArrayInputStream(blob)).bufferedReader(Charsets.UTF_8).use { it.readText() }
+
+    private fun row(c: Cursor) = Row(str(c, 0), str(c, 1), str(c, 2), str(c, 3), str(c, 4), str(c, 5), str(c, 6))
+
+    // ───────────── single entity ─────────────
+
+    fun entity(id: String): Entity? = query(
+        "SELECT id, type, name, subtitle, system, summary FROM entity WHERE id = ?", listOf(id)
+    ) { c -> Entity(str(c, 0), str(c, 1), str(c, 2), str(c, 3), str(c, 4), str(c, 5)) }.firstOrNull()
+
+    fun perspectives(id: String): List<Perspective> = query(
+        "SELECT key, label FROM perspective WHERE entity_id = ? ORDER BY ord", listOf(id)
+    ) { c -> Perspective(str(c, 0), str(c, 1)) }
+
+    fun sections(id: String, perspective: String): List<Section> = loadSections(id, perspective)
+
+    /** All sections of an entity, ordered by perspective and source order. */
+    fun allSections(id: String): List<Section> = loadSections(id, null)
+
+    /**
+     * The one place section text is read. Since schema v11 the text lives in one packed, dictionary-
+     * compressed stream per entity (section_pack); a section row only carries its index into it.
+     */
+    private fun loadSections(id: String, perspective: String?): List<Section> {
+        val sql = "SELECT perspective, heading, body, pack_idx FROM section WHERE entity_id = ?" +
+            (if (perspective != null) " AND perspective = ?" else "") + " ORDER BY perspective, ord"
+        val args = if (perspective != null) listOf(id, perspective) else listOf(id)
+        val packed by lazy { packedTexts(id) }
+        return query(sql, args) { c ->
+            val text = if (c.isNull(3)) inflate(c.getBlob(2)) else packed.getOrElse(c.getInt(3)) { "" }
+            Section(str(c, 0), str(c, 1), text)
+        }
+    }
+
+    private val dictionaries = HashMap<Int, ByteArray>()
+
+    @Synchronized
+    private fun dictionary(dictId: Int): ByteArray = dictionaries.getOrPut(dictId) {
+        query("SELECT body FROM text_dict WHERE dict_id = ?", listOf(dictId.toString())) { c -> c.getBlob(0) }.first()
+    }
+
+    private fun packedTexts(id: String): List<String> =
+        query("SELECT body, dict_id FROM section_pack WHERE entity_id = ?", listOf(id)) { c -> c.getBlob(0) to c.getInt(1) }
+            .firstOrNull()?.let { (blob, dictId) -> TextPack.unpack(blob, dictionary(dictId)) } ?: emptyList()
+
+    /** Severity and timing of a condition (facet kinds written from data-src/condition_profile.txt); empty for concepts. */
+    fun profile(id: String): Map<String, String> = query(
+        "SELECT kind, value FROM facet WHERE entity_id = ? AND kind IN ('severity','onset','urgency','course','window')", listOf(id)
+    ) { c -> str(c, 0) to str(c, 1) }.toMap()
+
+    // ───────────── organism profiles ─────────────
+
+    // Recently used profiles, so reopening a card or detail page does not inflate and parse the JSON again.
+    private val docCache = object : LinkedHashMap<String, JSONObject>(32, 0.75f, true) {
+        override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, JSONObject>?) = size > DOC_CACHE_SIZE
+    }
+
+    /** The full profile of an organism by entity id ("ORG:…"), or null if unknown. */
+    fun organismDoc(entityId: String): JSONObject? = organismDocs(listOf(entityId))[entityId]
+
+    /** Profiles for several organisms in one query. Ids that are not organisms are ignored. */
+    fun organismDocs(entityIds: List<String>): Map<String, JSONObject> {
+        if (entityIds.isEmpty()) return emptyMap()
+        val found = HashMap<String, JSONObject>()
+        val missing = ArrayList<String>()
+        synchronized(docCache) { entityIds.forEach { id -> docCache[id]?.let { found[id] = it } ?: missing.add(id) } }
+        if (missing.isNotEmpty()) {
+            val loaded = query("SELECT entity_id, doc FROM organism_doc WHERE entity_id IN (${placeholders(missing.size)})", missing) { c ->
+                str(c, 0) to JSONObject(inflate(c.getBlob(1)))
+            }
+            synchronized(docCache) { loaded.forEach { (id, doc) -> docCache[id] = doc; found[id] = doc } }
+        }
+        return found
+    }
+
+    /** Relations present for an entity as (relation, count). */
+    fun relationCounts(id: String): Map<String, Int> =
+        query("SELECT rel, COUNT(*) FROM link WHERE src = ? GROUP BY rel", listOf(id)) { c -> str(c, 0) to c.getInt(1) }.toMap()
+
+    /** Linked entities for one relation. Structured/indication-based links sort before plain text mentions. */
+    fun related(id: String, rel: String, limit: Int): List<Related> = query(
+        "SELECT e.id, e.name, e.type, x.how FROM link x JOIN entity e ON e.id = x.dst " +
+            "WHERE x.src = ? AND x.rel = ? " +
+            "ORDER BY CASE x.how WHEN 'structured' THEN 0 WHEN 'indication' THEN 1 ELSE 2 END, e.name_norm LIMIT $limit",
+        listOf(id, rel)
+    ) { c -> Related(str(c, 0), str(c, 1), str(c, 2), str(c, 3)) }
+
+    // ───────────── lists: browse, search, count ─────────────
+
+    /** One page of [spec] results. Blank text browses alphabetically; otherwise best matches first. */
+    fun browse(spec: BrowseSpec, limit: Int, offset: Int): List<Row> {
+        val where = Where().also { addFilters(it, spec) }
+        val phrase = normalize(spec.text)
+        val order = if (phrase.isEmpty()) "e.name_norm, e.id" else "${rankExpression()}, length(e.name), e.name_norm, e.id"
+        // Bind order follows the SQL text: WHERE arguments first, then the ORDER BY rank arguments.
+        val args = ArrayList<String>(where.args)
+        if (phrase.isNotEmpty()) args.addAll(rankArgs(phrase))
+        return query(
+            "SELECT e.id, e.name, e.type, e.subtitle, e.system, e.summary, e.tags FROM entity e " +
+                "WHERE ${where.sql()} ORDER BY $order LIMIT $limit OFFSET $offset",
+            args
+        ) { c -> row(c) }
+    }
+
+    /**
+     * How many results of [spec] carry each value of facet [kind], ignoring any filter on that same kind
+     * (so the options of one filter show what choosing them would add to the others).
+     */
+    fun facetCounts(spec: BrowseSpec, kind: String): Map<String, Int> {
+        val where = Where().also { addFilters(it, spec.copy(filters = spec.filters - kind)) }
+        return query(
+            "SELECT f.value, COUNT(*) FROM entity e JOIN facet f ON f.entity_id = e.id AND f.kind = ? " +
+                "WHERE ${where.sql()} GROUP BY f.value",
+            listOf(kind) + where.args
+        ) { c -> str(c, 0) to c.getInt(1) }.toMap()
+    }
+
+    /** Total number of results for [spec], for the result counter. */
+    fun count(spec: BrowseSpec): Int {
+        val where = Where().also { addFilters(it, spec) }
+        return query("SELECT COUNT(*) FROM entity e WHERE ${where.sql()}", where.args) { c -> c.getInt(0) }.first()
+    }
+
+    private class Where {
+        private val clauses = ArrayList<String>()
+        val args = ArrayList<String>()
+        fun add(clause: String, vararg values: String) { clauses.add(clause); args.addAll(values) }
+        fun sql(): String = if (clauses.isEmpty()) "1 = 1" else clauses.joinToString(" AND ")
+    }
+
+    private fun addFilters(where: Where, spec: BrowseSpec) {
+        if (spec.types.isNotEmpty()) where.add("e.type IN (${placeholders(spec.types.size)})", *spec.types.toTypedArray())
+        if (spec.entityIds.isNotEmpty()) where.add("e.id IN (${placeholders(spec.entityIds.size)})", *spec.entityIds.toTypedArray())
+        addTextFilter(where, normalize(spec.text), if (spec.deep) "organism_fts" else "entity_fts")
+        spec.system?.let {
+            where.add("(e.system = ? OR e.id IN (SELECT entity_id FROM facet WHERE kind = 'system' AND value = ?))", it, it)
+        }
+        spec.classId?.let { where.add("e.id IN (SELECT src FROM link WHERE rel = 'MEMBER_OF' AND dst = ?)", it) }
+        spec.filters.forEach { (kind, values) ->
+            if (values.isEmpty()) return@forEach
+            where.add(
+                "EXISTS (SELECT 1 FROM facet f WHERE f.entity_id = e.id AND f.kind = ? AND f.value IN (${placeholders(values.size)}))",
+                kind, *values.toTypedArray()
+            )
+        }
+    }
+
+    /**
+     * Word-prefix match over names and aliases through the FTS index. Only when no entity at all
+     * matches the prefixes does it fall back to a slower substring scan, so that "mycin" still finds antibiotics.
+     */
+    private fun addTextFilter(where: Where, phrase: String, ftsTable: String) {
+        val words = phrase.split(' ').filter { it.isNotEmpty() }.take(MAX_QUERY_WORDS)
+        if (words.isEmpty()) return
+        val match = words.joinToString(" ") { "$it*" }
+        if (query("SELECT 1 FROM $ftsTable WHERE $ftsTable MATCH ? LIMIT 1", listOf(match)) { 1 }.isNotEmpty()) {
+            where.add("e.rowid IN (SELECT docid FROM $ftsTable WHERE $ftsTable MATCH ?)", match)
+        } else {
+            words.forEach { where.add("e.id IN (SELECT entity_id FROM alias WHERE alias_norm LIKE ?)", "%$it%") }
+        }
+    }
+
+    /** 0 exact name/alias, 1 name prefix, 2 word prefix, 3 anything else the filter let through. */
+    private fun rankExpression(): String =
+        "CASE WHEN e.name_norm = ? OR EXISTS (SELECT 1 FROM alias a WHERE a.alias_norm = ? AND a.entity_id = e.id) THEN 0 " +
+            "WHEN e.name_norm LIKE ? THEN 1 WHEN e.name_norm LIKE ? THEN 2 ELSE 3 END"
+
+    private fun rankArgs(phrase: String) = listOf(phrase, phrase, "$phrase%", "% $phrase%")
+
+    // ───────────── filter panels (static data, cached for the life of the database) ─────────────
+
+    private val systemList by lazy { query("SELECT id, name FROM system ORDER BY ord") { c -> Pair(str(c, 0), str(c, 1)) } }
+    private val typeCounts by lazy { query("SELECT type, COUNT(*) FROM entity GROUP BY type") { c -> str(c, 0) to c.getInt(1) }.toMap() }
+    private val topClassList by lazy {
+        query(
+            "SELECT id, name, n FROM (SELECT c.id AS id, c.name AS name, c.name_norm AS nn, " +
+                "(SELECT COUNT(*) FROM link WHERE src = c.id AND rel = 'HAS_MEMBER' AND dst LIKE 'DRG:%') AS n " +
+                "FROM entity c WHERE c.type = 'CLS' AND NOT EXISTS (SELECT 1 FROM link WHERE src = c.id AND rel = 'MEMBER_OF')) " +
+                "WHERE n > 0 ORDER BY n DESC, nn"
+        ) { c -> Count(str(c, 0), str(c, 1), c.getInt(2)) }
+    }
+
+    fun systems(): List<Pair<String, String>> = systemList
+
+    fun counts(): Map<String, Int> = typeCounts
+
+    /** Top-level drug classes with the number of drugs in each, largest first. */
+    fun topClasses(): List<Count> = topClassList
+
+    fun systemCounts(type: String): List<Count> = query(
+        "SELECT s.id, s.name, COUNT(DISTINCT f.entity_id) FROM system s " +
+            "JOIN facet f ON f.kind = 'system' AND f.value = s.id " +
+            "JOIN entity e ON e.id = f.entity_id WHERE e.type = ? GROUP BY s.id ORDER BY s.ord",
+        listOf(type)
+    ) { c -> Count(str(c, 0), str(c, 1), c.getInt(2)) }
+
+    fun subclasses(classId: String): List<Count> = query(
+        "SELECT c.id, c.name, (SELECT COUNT(*) FROM link WHERE src = c.id AND rel = 'HAS_MEMBER' AND dst LIKE 'DRG:%') " +
+            "FROM entity c JOIN link x ON x.src = c.id AND x.rel = 'MEMBER_OF' AND x.dst = ? WHERE c.type = 'CLS' ORDER BY c.name_norm",
+        listOf(classId)
+    ) { c -> Count(str(c, 0), str(c, 1), c.getInt(2)) }
+
+    fun facetKinds(type: String): List<String> = query(
+        "SELECT DISTINCT f.kind FROM facet f JOIN entity e ON e.id = f.entity_id WHERE e.type = ?", listOf(type)
+    ) { c -> str(c, 0) }
+
+    fun facetValues(type: String, kind: String): List<Count> = query(
+        "SELECT f.value, f.value, COUNT(*) FROM facet f JOIN entity e ON e.id = f.entity_id " +
+            "WHERE e.type = ? AND f.kind = ? GROUP BY f.value ORDER BY COUNT(*) DESC, f.value",
+        listOf(type, kind)
+    ) { c -> Count(str(c, 0), str(c, 1), c.getInt(2)) }
+
+    /** Clinical-feature facet values per condition (lower-cased), used by the symptom matcher. Cached. */
+    private val clinicalByCondition by lazy {
+        val map = HashMap<String, MutableList<String>>()
+        query("SELECT f.entity_id, f.value FROM facet f WHERE f.kind = 'clinical' AND f.entity_id LIKE 'CON:%'") { c -> str(c, 0) to str(c, 1) }
+            .forEach { (id, value) -> map.getOrPut(id) { ArrayList() }.add(value.lowercase(Locale.ROOT)) }
+        map as Map<String, List<String>>
+    }
+
+    fun clinicalFeatures(id: String): List<String> = clinicalByCondition[id].orEmpty()
+
+    /** Search drug entities and return their full indexed detail sections for prescribing support. */
+    fun searchDrugs(text: String, limit: Int = 30): List<Row> = browse(BrowseSpec(types = listOf("DRG"), text = text), limit, 0)
+
+    // ───────────── care paths (schema v5 base + v6 content + v7 attrs) ─────────────
+
+    /**
+     * Shipped timeline steps for a condition. Since v29 the asset database carries a full derived
+     * care-path tree for every condition (tools/carepath.py, compiled by build_knowledge.py), and
+     * v6 rows carry the domain/category content (docs/schema_v6_additions.sql). All shipped rows
+     * are review drafts (review_status = 0): they quote the bundled sources verbatim but are not
+     * a clinically reviewed guideline. Empty when the path-schema migration did not run, so a
+     * failed migration can never break this query.
+     */
+    fun pathSteps(entityId: String): List<PathStep> {
+        if (db.version < PATH_SCHEMA_VERSION) return emptyList()
+        return query(
+            "SELECT id, entity_id, parent_id, kind, title, detail, ref_entity_id, ref_relation, timing_label, timing_sort, line, review_status, " +
+                "domain, category, population, onset_min, onset_max, time_unit, severity " +
+                "FROM path_step WHERE entity_id = ? ORDER BY timing_sort, id", listOf(entityId)
+        ) { c -> PathStep(
+            id = c.getLong(0), entityId = str(c, 1),
+            parentId = if (c.isNull(2)) null else c.getLong(2),
+            kind = str(c, 3), title = str(c, 4), detail = str(c, 5),
+            refEntityId = if (c.isNull(6)) null else str(c, 6), refRelation = str(c, 7),
+            timingLabel = str(c, 8), timingSort = c.getDouble(9), line = str(c, 10),
+            reviewStatus = c.getInt(11), shipped = true,
+            domain = str(c, 12), category = str(c, 13), population = str(c, 14),
+            onsetMin = if (c.isNull(15)) null else c.getDouble(15),
+            onsetMax = if (c.isNull(16)) null else c.getDouble(16),
+            timeUnit = str(c, 17), severity = str(c, 18)
+        ) }
+    }
+
+    /** Expected findings of a diagnosis step (path_step_finding), ordered. */
+    data class PathFinding(val stepId: Long, val ord: Int, val text: String, val refEntityId: String?)
+
+    /** One dosage row of a treatment step (path_step_dose): verbatim text + structured mirrors. */
+    data class PathDose(
+        val stepId: Long, val agentRef: String?, val population: String, val route: String?,
+        val doseText: String, val doseMin: Double?, val doseMax: Double?, val doseUnit: String?,
+        val frequencyText: String?, val durationText: String?,
+        val maxDaily: Double?, val maxUnit: String?, val sourceTag: String?
+    )
+
+    /** Provenance of a step: bundled source + locator + verbatim quote (docs/schema_v6_additions.sql). */
+    data class PathSource(val stepId: Long, val source: String, val locator: String?, val quote: String?)
+
+    /** Generic per-step attribute (path_attr, schema v7): future information is a new key. */
+    data class PathAttr(val stepId: Long, val key: String, val value: String)
+
+    /** Findings of several steps in one query (batched for the timeline screens). */
+    fun pathFindings(stepIds: Collection<Long>): Map<Long, List<PathFinding>> {
+        if (stepIds.isEmpty() || db.version < PATH_SCHEMA_VERSION) return emptyMap()
+        val ids = stepIds.take(500)
+        return query(
+            "SELECT step_id, ord, text, ref_entity_id FROM path_step_finding WHERE step_id IN (${placeholders(ids.size)}) ORDER BY step_id, ord",
+            ids.map { it.toString() }
+        ) { c -> PathFinding(c.getLong(0), c.getInt(1), str(c, 2), if (c.isNull(3)) null else str(c, 3)) }
+            .groupBy { it.stepId }
+    }
+
+    /** Dosage rows of several treatment steps in one query, in display order. */
+    fun pathDoses(stepIds: Collection<Long>): Map<Long, List<PathDose>> {
+        if (stepIds.isEmpty() || db.version < PATH_SCHEMA_VERSION) return emptyMap()
+        val ids = stepIds.take(500)
+        return query(
+            "SELECT step_id, agent_ref, population, route, dose_text, dose_min, dose_max, dose_unit, frequency_text, duration_text, max_daily, max_unit, source_tag " +
+                "FROM path_step_dose WHERE step_id IN (${placeholders(ids.size)}) ORDER BY step_id, ord",
+            ids.map { it.toString() }
+        ) { c -> PathDose(
+            stepId = c.getLong(0), agentRef = if (c.isNull(1)) null else str(c, 1), population = str(c, 2),
+            route = if (c.isNull(3)) null else str(c, 3), doseText = str(c, 4),
+            doseMin = if (c.isNull(5)) null else c.getDouble(5), doseMax = if (c.isNull(6)) null else c.getDouble(6),
+            doseUnit = if (c.isNull(7)) null else str(c, 7),
+            frequencyText = if (c.isNull(8)) null else str(c, 8),
+            durationText = if (c.isNull(9)) null else str(c, 9),
+            maxDaily = if (c.isNull(10)) null else c.getDouble(10),
+            maxUnit = if (c.isNull(11)) null else str(c, 11),
+            sourceTag = if (c.isNull(12)) null else str(c, 12)
+        ) }.groupBy { it.stepId }
+    }
+
+    /** Provenance rows of several steps in one query, in order. */
+    fun pathSources(stepIds: Collection<Long>): Map<Long, List<PathSource>> {
+        if (stepIds.isEmpty() || db.version < PATH_SCHEMA_VERSION) return emptyMap()
+        val ids = stepIds.take(500)
+        return query(
+            "SELECT step_id, source, locator, quote FROM path_source WHERE step_id IN (${placeholders(ids.size)}) ORDER BY step_id, ord",
+            ids.map { it.toString() }
+        ) { c -> PathSource(c.getLong(0), str(c, 1), if (c.isNull(2)) null else str(c, 2), if (c.isNull(3)) null else str(c, 3)) }
+            .groupBy { it.stepId }
+    }
+
+    /** Generic attributes of several steps in one query, ordered by key (schema v7). */
+    fun pathAttrs(stepIds: Collection<Long>): Map<Long, List<PathAttr>> {
+        if (stepIds.isEmpty() || db.version < PATH_SCHEMA_VERSION) return emptyMap()
+        val ids = stepIds.take(500)
+        return query(
+            "SELECT step_id, key, value FROM path_attr WHERE step_id IN (${placeholders(ids.size)}) ORDER BY step_id, key",
+            ids.map { it.toString() }
+        ) { c -> PathAttr(c.getLong(0), str(c, 1), str(c, 2)) }
+            .groupBy { it.stepId }
+    }
+
+    /** Care-path content pack metadata (path_pack): which derivation generation the DB carries. */
+    fun pathPack(): Triple<String, Int, String>? = query(
+        "SELECT id, version, content_hash FROM path_pack ORDER BY id LIMIT 1"
+    ) { c -> Triple(str(c, 0), c.getInt(1), str(c, 2)) }.firstOrNull()
+
+    fun meta(key: String): String = query("SELECT value FROM meta WHERE key = ?", listOf(key)) { c -> str(c, 0) }.firstOrNull() ?: ""
+
+    fun close() = db.close()
+
+    private fun placeholders(n: Int) = List(n) { "?" }.joinToString(",")
+
+    private fun normalize(s: String): String =
+        s.lowercase(Locale.US).replace(NON_ALNUM, " ").trim()
+
+    companion object {
+        private const val TAG = "KnowledgeDb"
+        private const val ASSET_DB = "knowledge.db"
+        private const val ASSET_VERSION = "knowledge.version"
+        private const val MAX_QUERY_WORDS = 5
+        // Organism profiles are large JSON trees; 24 covers a browsing session while keeping
+        // the retained memory in the low tens of megabytes instead of ~10 MB+ per 64 entries.
+        private const val DOC_CACHE_SIZE = 24
+        private val NON_ALNUM = Regex("[^a-z0-9]+")
+
+        /** Minimum database schema that carries the care-path tables (the v11 asset reports 11). */
+        const val PATH_SCHEMA_VERSION = 7
+
+        /** Copies the packaged database to private storage on first run / when its build id changes, then opens it read-only. Blocking: call off the main thread. */
+        fun open(context: Context): KnowledgeDb? = try {
+            val version = context.assets.open(ASSET_VERSION).bufferedReader().use { it.readText().trim() }
+            val target = context.getDatabasePath(ASSET_DB)
+            target.parentFile?.mkdirs()
+            val prefs = context.getSharedPreferences("knowledge_meta", Context.MODE_PRIVATE)
+            if (!target.exists() || prefs.getString("version", "") != version) {
+                val tmp = File(target.parentFile, "$ASSET_DB.$version.tmp")
+                if (tmp.exists()) tmp.delete()
+                context.assets.open(ASSET_DB).use { input -> tmp.outputStream().buffered().use { output -> input.copyTo(output); output.flush() } }
+                // Validate the copied asset before touching the last known-good database.
+                val checkDb = SQLiteDatabase.openDatabase(tmp.path, null, SQLiteDatabase.OPEN_READONLY)
+                try {
+                    check(checkDb.rawQuery("PRAGMA quick_check(entity)", null).use { c -> c.moveToFirst() && c.getString(0) == "ok" }) {
+                        "packaged knowledge database failed quick_check"
+                    }
+                    check(checkDb.rawQuery("SELECT value FROM meta WHERE key='build_id'", null).use { c -> c.moveToFirst() && c.getString(0) == version }) {
+                        "database build id does not match knowledge.version"
+                    }
+                } finally { checkDb.close() }
+                val backup = File(target.path + ".previous")
+                if (target.exists()) {
+                    if (backup.exists()) backup.delete()
+                    check(target.renameTo(backup)) { "could not preserve previous database" }
+                }
+                if (!tmp.renameTo(target)) {
+                    if (backup.exists()) backup.renameTo(target)
+                    error("could not move validated database into place")
+                }
+                prefs.edit().putString("version", version).apply()
+                if (backup.exists()) backup.delete()
+            }
+            KnowledgeDb(SQLiteDatabase.openDatabase(target.path, null, SQLiteDatabase.OPEN_READONLY).also {
+                it.execSQL("PRAGMA foreign_keys = ON")
+            })
+        } catch (e: Exception) {
+            Log.e(TAG, "knowledge database unavailable", e)
+            null
+        }
+    }
+}

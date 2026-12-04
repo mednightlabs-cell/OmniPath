@@ -1,0 +1,856 @@
+package com.pathogenguide.app
+
+import android.app.Dialog
+import android.content.ActivityNotFoundException
+import android.content.Intent
+import android.graphics.Canvas
+import android.graphics.Color
+import android.graphics.Paint
+import android.graphics.Typeface
+import android.graphics.pdf.PdfDocument
+import android.os.Bundle
+import android.os.CancellationSignal
+import android.os.ParcelFileDescriptor
+import android.print.PrintAttributes
+import android.print.PrintDocumentAdapter
+import android.print.PrintDocumentInfo
+import android.print.PrintManager
+import android.text.Html
+import android.text.InputType
+import android.view.Gravity
+import android.view.KeyEvent
+import android.view.View
+import android.view.ViewGroup
+import android.view.Window
+import android.view.WindowManager
+import android.view.inputmethod.InputMethodManager
+import android.content.Context
+import android.content.res.ColorStateList
+import android.view.MotionEvent
+import android.graphics.drawable.GradientDrawable
+import android.graphics.drawable.StateListDrawable
+import android.widget.*
+import androidx.activity.viewModels
+import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
+import androidx.recyclerview.widget.GridLayoutManager
+import androidx.recyclerview.widget.RecyclerView
+import org.json.JSONArray
+import org.json.JSONObject
+import java.io.FileOutputStream
+import java.util.ArrayDeque
+import java.util.Locale
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import kotlin.math.ceil
+import kotlin.math.max
+import kotlin.math.min
+
+class MainActivity : AppCompatActivity() {
+    internal lateinit var root: FrameLayout
+    internal lateinit var main: LinearLayout
+    internal lateinit var homeScroll: RecyclerView
+    internal lateinit var content: LinearLayout
+    internal lateinit var categoryRow: LinearLayout
+    internal lateinit var activeFiltersRow: LinearLayout
+    internal lateinit var filterBar: LinearLayout
+    internal lateinit var compareBar: LinearLayout
+    internal lateinit var list: RecyclerView
+    internal lateinit var tabHost: FrameLayout
+    internal lateinit var panelHolder: FrameLayout
+    internal lateinit var navBar: LinearLayout
+    /** Fast-scroll rail beside the home list (v33); hidden whenever a tab panel covers the list. */
+    internal var homeRail: View? = null
+    internal var currentTab = TAB_EXPLORE
+    internal var emergencyMode = false
+    internal var emergencyAge = "Adult"
+    internal var emergencySystem: String? = null
+    internal var searchPanel: View? = null
+    internal var searchModeHolder: LinearLayout? = null
+    internal var searchBody: LinearLayout? = null
+    internal var searchResults: LinearLayout? = null
+    internal var searchList: LinearLayout? = null
+    internal var searchItems: List<HomeItem> = emptyList()
+    internal var searchInput: EditText? = null
+    internal var searchJob: Job? = null
+    internal var searchText = ""
+    internal var searchMode = 0          // 0 search, 1 differential
+    internal val symptomTerms = ArrayList<String>()   // committed symptom chips (max MAX_SYMPTOMS)
+    internal var symptomHolder: LinearLayout? = null
+    internal var compareScope = "CON"    // CON | ORG | DRG: what the Compare tab searches; conditions (care paths) are the main scope
+    internal var searchScope = "ALL"     // ALL | CON | DRG | ORG
+    internal var filtersOpen = false
+    internal var filterToggle: TextView? = null
+
+    internal var comparisonOverlay: FrameLayout? = null
+    internal var compareDialog: Dialog? = null
+    internal var dark = false
+    /** Animated splash shown while the data loads; the UI is built once its sequence has finished. */
+    internal var splashView: OmniSplashView? = null
+
+    internal var cp = Pal(0, 0, 0, 0, 0)
+    internal var palette = ThemeDefaults.PALETTE
+    internal var uiScalePct = ThemeDefaults.UI_SCALE_PCT
+    internal var textAdjPct = ThemeDefaults.TEXT_ADJ_PCT
+    internal var containerCorner = ThemeDefaults.CONTAINER_CORNER_PCT
+    internal var buttonCorner = ThemeDefaults.BUTTON_CORNER_PCT
+    internal var outlineDp = ThemeDefaults.OUTLINE_DP
+    internal var cardsPerRow = ThemeDefaults.CARDS_PER_ROW
+    internal var buttonsPerRow = ThemeDefaults.BUTTONS_PER_ROW
+    internal var containersPerRow = ThemeDefaults.CONTAINERS_PER_ROW
+    internal val colorOverrides = linkedMapOf<String, Int>()
+    internal var themeOverlay: FrameLayout? = null
+    internal var studioScroll: ScrollView? = null
+    internal var expandedRole: String? = null
+    internal var filterType: String? = null
+    internal var filterQuery = ""
+    internal var pathogenType = "All"
+    internal var category = "All"
+
+    // Asset data is loaded on a background thread (see AppDataViewModel); the UI is only built once it is ready.
+    // An explicit factory is used instead of the reflective default one: R8-obfuscated release builds
+    // otherwise fail ViewModel creation ("Cannot create an instance of class v1.a") because the
+    // (Application) constructor is only looked up reflectively. Constructing it here directly means
+    // the app never depends on reflection for ViewModel creation at all.
+    internal val loader: AppDataViewModel by viewModels {
+        viewModelFactory { initializer { AppDataViewModel(application) } }
+    }
+    internal lateinit var appData: AppData
+    internal val vocab: JSONObject get() = appData.vocab
+    internal val selectedFilters = mutableMapOf<String, MutableSet<String>>()
+    internal val selectedCompare = linkedSetOf<String>()
+    internal val history = mutableListOf<String>()
+    internal val bookmarks = linkedSetOf<String>()
+    internal val recent = ArrayDeque<String>()
+
+    // Organism profiles live in the knowledge database and are read on demand.
+    internal val organismCount: Int get() = knowledge()?.counts()?.get("ORG") ?: 0
+    internal fun organism(id: String): JSONObject? = knowledge()?.organismDoc("ORG:$id")
+    internal fun organismsOf(rows: List<KnowledgeDb.Row>): List<JSONObject> {
+        val docs = knowledge()?.organismDocs(rows.map { it.id }).orEmpty()
+        return rows.mapNotNull { docs[it.id] }
+    }
+    internal fun searchOrganisms(text: String, limit: Int): List<JSONObject> =
+        organismsOf(knowledge()?.browse(KnowledgeDb.BrowseSpec(listOf("ORG"), text, deep = true), limit, 0).orEmpty())
+
+    internal val filterTypes = listOf(
+        "conditions", "epidemiology", "transmission", "prevalence", "morphology",
+        "replication", "pathogenesis", "diagnostic", "treatment", "resistance",
+        "infectionControl", "prevention"
+    )
+    internal val filterLabels = mapOf(
+        "conditions" to "Clinical syndromes",
+        "transmission" to "Transmission",
+        "prevalence" to "Prevalence",
+        "morphology" to "Morphology",
+        "replication" to "Replication / life cycle",
+        "pathogenesis" to "Pathogenesis",
+        "diagnostic" to "Diagnosis",
+        "treatment" to "Treatment",
+        "resistance" to "Resistance",
+        "infectionControl" to "Infection control",
+        "prevention" to "Prevention",
+        "epidemiology" to "Epidemiology"
+    )
+    internal val typeLabels = mapOf(
+        "virology" to "Virology",
+        "mycology" to "Mycology",
+        "bacteriology" to "Bacteriology",
+        "parasitology" to "Parasitology"
+    )
+    internal val categoryLabels = mapOf(
+        "envelopedDNAViruses" to "Enveloped DNA Viruses",
+        "nakedDNAViruses" to "Naked DNA Viruses",
+        "envelopedRNAViruses" to "Enveloped RNA Viruses",
+        "nakedRNAViruses" to "Naked RNA Viruses",
+        "Systemic" to "Systemic Mycoses",
+        "Subcutaneous" to "Subcutaneous Mycoses",
+        "Cutaneous" to "Cutaneous Mycoses",
+        "Superficial" to "Superficial Mycoses",
+        "Opportunistic Yeasts" to "Opportunistic Yeasts",
+        "Opportunistic Molds" to "Opportunistic Molds",
+        "Gb-Cocci" to "Gram-positive Cocci",
+        "Gb-Bacilli" to "Gram-positive Bacilli",
+        "Gb-Branching" to "Gram-positive Branching",
+        "Mycobacteria" to "Mycobacteria",
+        "Gn-Cocci" to "Gram-negative Cocci",
+        "Gn-Bacilli" to "Gram-negative Bacilli",
+        "Gn-Coccobacilli" to "Gram-negative Coccobacilli",
+        "Comma-shaped" to "Comma-shaped Bacteria",
+        "Spirochetes" to "Spirochetes",
+        "Atypicals" to "Atypical Bacteria"
+    )
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        dark = getPreferences(0).getBoolean("dark", false)
+        loadTheme()
+        showLoading()
+        lifecycleScope.launch {
+            try {
+                appData = loader.data.await()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                showLoading("Could not load the reference data (${e.message}).")
+                return@launch
+            }
+            if (appData.knowledge == null) {
+                showLoading("Could not open the knowledge database.")
+                return@launch
+            }
+            // Let the splash sequence finish (about 3 s at 1.5×) before the UI replaces it.
+            // Bounded wait: if the splash never draws or advances, the app must still open.
+            kotlinx.coroutines.withTimeoutOrNull(5000) { splashView?.finished?.await() }
+            delay(250)
+            splashView = null
+            restoreUserState()
+            buildUi()
+            renderHome()
+        }
+    }
+
+    /** Shown while the assets load, so nothing heavy runs before the first frame. */
+    internal fun showLoading(message: String? = null) {
+        refreshPalette()
+        if (message == null) {
+            val splash = OmniSplashView(this, dark)
+            splashView = splash
+            setContentView(splash)
+            val barColor = if (dark) Color.parseColor("#0b0c16") else Color.parseColor("#f2f4f8")
+            window.statusBarColor = barColor
+            window.navigationBarColor = barColor
+            WindowCompat.getInsetsController(window, splash).apply {
+                isAppearanceLightStatusBars = !dark
+                isAppearanceLightNavigationBars = !dark
+            }
+            return
+        }
+        splashView = null
+        val column = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            gravity = Gravity.CENTER
+            setBackgroundColor(bg())
+            setPadding(dp(32), dp(32), dp(32), dp(32))
+        }
+        column.addView(TextView(this).apply {
+            text = "Omni Path"
+            textSize = ts(22f)
+            setTypeface(typeface, Typeface.BOLD)
+            setTextColor(fg())
+        })
+        column.addView(TextView(this).apply {
+            text = message
+            textSize = ts(13f)
+            gravity = Gravity.CENTER
+            setTextColor(muted())
+            setPadding(0, dp(16), 0, 0)
+        })
+        setContentView(column)
+    }
+
+    internal fun restoreUserState() {
+        val prefs = getPreferences(0)
+        bookmarks.addAll(prefs.getOrderedList("bookmarks"))
+        history.addAll(prefs.getOrderedList("history"))
+        prefs.getOrderedList("recent").forEach(recent::addLast)
+        mainCat = (prefs.getString("mainCat", "CON") ?: "CON").takeIf { it in listOf("CON", "ORG", "DRG") } ?: "CON"
+    }
+
+    @Deprecated("Deprecated in Java")
+    override fun onBackPressed() {
+        val layers = listOf<Pair<View?, () -> Unit>>(
+            themeOverlay to { closeThemeStudio() },
+            pathEditorOverlay to { closePathEditor() },
+            pathOverlay to { closeCarePath() },
+            entityOverlay to { entityBack() },
+            comparisonOverlay to { closeComparisonOverlay() }
+        )
+        val top = layers.filter { it.first != null && it.first?.parent != null }.maxByOrNull { root.indexOfChild(it.first) }
+        when {
+            top != null -> top.second()
+            compareDialog?.isShowing == true -> compareDialog?.dismiss()
+            navReady && currentTab != TAB_EXPLORE -> selectTab(TAB_EXPLORE)
+            else -> super.onBackPressed()
+        }
+    }
+
+    internal fun buildUi() {
+        refreshPalette()
+        currentTab = TAB_EXPLORE
+        searchPanel = null
+        searchResults = null
+        searchList = null
+        searchItems = emptyList()
+        root = FrameLayout(this).apply { setBackgroundColor(bg()) }
+        main = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setBackgroundColor(bg())
+        }
+        root.addView(main, FrameLayout.LayoutParams(-1, -1))
+        setContentView(root)
+
+        WindowCompat.setDecorFitsSystemWindows(window, false)
+        ViewCompat.setOnApplyWindowInsetsListener(main) { v, insets ->
+            // System bars plus the keyboard: the Search tab stays usable while typing, and the tab bar steps aside.
+            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.ime())
+            v.setPadding(bars.left, bars.top, bars.right, bars.bottom)
+            if (navReady) navBar.visibility = if (insets.isVisible(WindowInsetsCompat.Type.ime())) View.GONE else View.VISIBLE
+            insets
+        }
+        ViewCompat.requestApplyInsets(main)
+        applySystemBars()
+
+        val toolbar = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(dp(16), 0, dp(12), 0)
+            setBackgroundColor(toolbarBg())
+            elevation = dp(3).toFloat()
+        }
+        toolbar.addView(TextView(this).apply {
+            text = "✦"
+            textSize = ts(20f)
+            gravity = Gravity.CENTER
+            setTextColor(onPrimary())
+            background = rounded(primary(), primary(), 12)
+        }, LinearLayout.LayoutParams(dp(38), dp(38)))
+        val brandText = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(12), 0, 0, 0) }
+        brandText.addView(TextView(this).apply {
+            text = "Omni Path"
+            textSize = ts(16f)
+            setTypeface(typeface, Typeface.BOLD)
+            setTextColor(fg())
+        })
+        brandText.addView(TextView(this).apply {
+            text = "Conditions · Organisms · Drugs"
+            textSize = ts(9f)
+            setTextColor(muted())
+            setPadding(0, dp(2), 0, 0)
+            maxLines = 1
+            ellipsize = android.text.TextUtils.TruncateAt.END
+        })
+        toolbar.addView(brandText, LinearLayout.LayoutParams(0, -2, 1f))
+        main.addView(toolbar, LinearLayout.LayoutParams(-1, dp(64)))
+
+        content = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setBackgroundColor(bg())
+        }
+        val initialSpanCount = homeSpan()
+        homeScroll = RecyclerView(this).apply {
+            overScrollMode = View.OVER_SCROLL_IF_CONTENT_SCROLLS
+            clipToPadding = false
+            setBackgroundColor(bg())
+            setPadding(0, 0, 0, dp(12))
+            layoutManager = homeLayoutManager(initialSpanCount)
+            setHasFixedSize(false)
+            itemAnimator = null
+        }
+        tabHost = FrameLayout(this).apply { setBackgroundColor(bg()) }
+        panelHolder = FrameLayout(this).apply { setBackgroundColor(bg()); visibility = View.GONE }
+        // v33: the home list gains the same fast-scroll rail as every long page — tap to glide,
+        // drag to scrub, no buttons. It tracks the list's scroll position and hides itself
+        // while the content fits the viewport; Tabs.selectTab hides it with the Explore list.
+        val homeRow = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; setBackgroundColor(bg()) }
+        homeRow.addView(homeScroll, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f))
+        homeRail = scrollRail(homeScroll)
+        homeRow.addView(homeRail, LinearLayout.LayoutParams(dp(26), ViewGroup.LayoutParams.MATCH_PARENT))
+        tabHost.addView(homeRow, FrameLayout.LayoutParams(-1, -1))
+        tabHost.addView(panelHolder, FrameLayout.LayoutParams(-1, -1))
+        main.addView(tabHost, LinearLayout.LayoutParams(-1, 0, 1f))
+        main.addView(buildNavBar(), LinearLayout.LayoutParams(-1, -2))
+
+        buildHomeHeader()
+        buildMainCategories()
+        buildCategoryNavigator()
+        buildFilterBar()
+
+        compareBar = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(dp(12), dp(9), dp(8), dp(9))
+            background = rounded(surfaceSoft(), lineColor(), 12)
+            visibility = View.GONE
+        }
+        val compareCount = TextView(this).apply {
+            tag = "compareCountLabel"
+            textSize = ts(12f)
+            setTextColor(muted())
+        }
+        compareBar.addView(compareCount, LinearLayout.LayoutParams(0, -2, 1f))
+        compareBar.addView(smallButton("Clear comparison") {
+            selectedCompare.clear()
+            onSelectionChanged()
+        })
+        // The Omni path action button (drawn trident icon): the renamed compare action.
+        compareBar.addView(omniPathButton { startCompare() }.apply {
+            tag = "compareActionButton"
+            visibility = View.GONE
+        })
+        val resultHeading = LinearLayout(this).apply {
+            gravity = Gravity.BOTTOM
+            orientation = LinearLayout.HORIZONTAL
+            setPadding(dp(16), dp(12), dp(16), dp(10))
+        }
+        val refBlock = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        refBlock.addView(eyebrow("YOUR REFERENCE"))
+        refBlock.addView(TextView(this).apply {
+            text = "Browse pathogens"
+            textSize = ts(26f)
+            setTypeface(typeface, Typeface.BOLD)
+            letterSpacing = -0.02f
+            setTextColor(fg())
+            setPadding(0, dp(5), 0, dp(2))
+        })
+        resultTitle = refBlock.getChildAt(1) as? TextView
+        resultHeading.addView(refBlock, LinearLayout.LayoutParams(0, -2, 1f))
+        resultHeading.addView(TextView(this).apply { tag = "resultCount"; textSize = ts(12f); setTextColor(muted()) }, LinearLayout.LayoutParams(-2, -2))
+        content.addView(resultHeading, LinearLayout.LayoutParams(-1, -2).apply {
+            topMargin = dp(4)
+        })
+
+        activeFiltersRow = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+        }
+        val activeFilterScroll = HorizontalScrollView(this).apply {
+            isHorizontalScrollBarEnabled = false
+            overScrollMode = View.OVER_SCROLL_NEVER
+            addView(activeFiltersRow, ViewGroup.LayoutParams(-2, -2))
+        }
+        content.addView(activeFilterScroll, LinearLayout.LayoutParams(-1, -2).apply {
+            leftMargin = dp(10); rightMargin = dp(10); bottomMargin = dp(5)
+        })
+        content.addView(compareBar, LinearLayout.LayoutParams(-1, -2).apply {
+            leftMargin = dp(10); rightMargin = dp(10); bottomMargin = dp(12)
+        })
+
+        // The page itself is one RecyclerView: the reusable header/filter area is item 0,
+        // organism cards are lazy items after it. This avoids rendering all 293 cards up front.
+        list = homeScroll
+        homeScroll.adapter = HomeAdapter(content) { loadMoreCards() }
+
+    }
+
+    internal fun buildHomeHeader() {
+        val hero = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(16), dp(18), dp(16), dp(8))
+        }
+        hero.addView(eyebrow("EXPLORE"))
+        hero.addView(TextView(this).apply {
+            text = "Browse the reference."
+            textSize = ts(26f)
+            setTypeface(typeface, Typeface.BOLD)
+            letterSpacing = -0.03f
+            setTextColor(fg())
+            setPadding(0, dp(6), 0, dp(6))
+        })
+        hero.addView(TextView(this).apply {
+            text = "Choose a type, then narrow it down. Use the Search tab to find something by name or symptom."
+            textSize = ts(14f)
+            setTextColor(muted())
+            setLineSpacing(0f, 1.12f)
+        })
+        heroEyebrow = hero.getChildAt(0) as? TextView
+        heroTitle = hero.getChildAt(1) as? TextView
+        heroSub = hero.getChildAt(2) as? TextView
+        content.addView(hero)
+    }
+
+    internal fun buildCategoryNavigator() {
+        categoryRow = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(16), dp(6), dp(16), dp(8))
+        }
+        content.addView(categoryRow, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(4) })
+    }
+
+    internal fun buildFilterBar() {
+        filterToggle = TextView(this).apply {
+            textSize = ts(13f)
+            setTypeface(typeface, Typeface.BOLD)
+            setTextColor(fg())
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(dp(14), dp(11), dp(14), dp(11))
+            background = roundedBtn(cardBg(), lineColor(), 12)
+            isClickable = true
+            isFocusable = true
+            foreground = selectableOverlay()
+            setOnClickListener { filtersOpen = !filtersOpen; renderFilters() }
+        }
+        content.addView(filterToggle, LinearLayout.LayoutParams(-1, -2).apply {
+            leftMargin = dp(10); rightMargin = dp(10); bottomMargin = dp(8)
+        })
+        filterBar = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(16), dp(12), dp(16), dp(12))
+            background = shadowedRounded(cardBg(), lineColor(), 18, 2)
+            elevation = dp(2).toFloat()
+        }
+        content.addView(filterBar, LinearLayout.LayoutParams(-1, -2).apply {
+            leftMargin = dp(10); rightMargin = dp(10); bottomMargin = dp(8)
+        })
+    }
+
+    internal fun renderHome(focusSearch: Boolean = true) {
+        pruneSelections()
+        categoryRow.visibility = View.VISIBLE
+        renderMainCategories()
+        applyCategoryTexts()
+        renderCategories()
+        renderFilters()
+        renderActiveFilters()
+        reloadCards()
+        if (focusSearch) homeScroll.post { homeScroll.scrollToPosition(0) }
+    }
+
+    internal fun homeLayoutManager(spanCount: Int): GridLayoutManager = GridLayoutManager(this, spanCount).apply {
+        spanSizeLookup = object : GridLayoutManager.SpanSizeLookup() {
+            override fun getSpanSize(position: Int): Int = if (position == 0) spanCount else 1
+        }
+    }
+
+    internal fun homeSpan(): Int =
+        if (cardsPerRow > 0) cardsPerRow else if (resources.configuration.screenWidthDp >= 760) 2 else 1
+
+    // ── home list: the first page loads off the main thread, further pages load as the user scrolls ──
+
+    internal val homeAdapter: HomeAdapter get() = homeScroll.adapter as HomeAdapter
+    internal var homeJob: Job? = null
+    internal var homeMoreJob: Job? = null
+
+    // Chip and filter counts come from the database; they are precomputed on Dispatchers.IO while the
+    // views stay on the main thread. The generation counters invalidate a pending render when the user
+    // has already changed category or filters (see Categories.kt / OrganismFilters.kt).
+    internal var chipGen = 0
+    internal var chipDataJob: Job? = null
+    internal var filterGen = 0
+    internal var filterDataJob: Job? = null
+    internal var filterDebounceJob: Job? = null
+    internal var homeSpec: KnowledgeDb.BrowseSpec? = null
+    internal var homeLoaded = 0
+    internal var homeTotal = 0
+
+    /** Runs the current search and filters and shows the first page. [debounce] waits for a pause in typing. */
+    internal fun reloadCards(debounce: Boolean = false) {
+        homeJob?.cancel()
+        homeMoreJob?.cancel()
+        val spec = browseSpec()
+        val db = knowledge()
+        homeSpec = spec
+        homeJob = lifecycleScope.launch {
+            if (debounce) delay(SEARCH_DEBOUNCE_MS)
+            val (items, total) = withContext(Dispatchers.IO) {
+                if (db == null) Pair(emptyList<HomeItem>(), 0) else Pair(loadHomePage(db, spec, 0), db.count(spec))
+            }
+            homeLoaded = items.size
+            homeTotal = total
+            showCards(items, total)
+        }
+    }
+
+    internal fun loadMoreCards() {
+        val spec = homeSpec ?: return
+        val db = knowledge() ?: return
+        if (homeLoaded >= homeTotal || homeJob?.isActive == true || homeMoreJob?.isActive == true) return
+        val offset = homeLoaded
+        homeMoreJob = lifecycleScope.launch {
+            val items = withContext(Dispatchers.IO) { loadHomePage(db, spec, offset) }
+            homeLoaded += items.size
+            if (items.isEmpty()) homeTotal = homeLoaded
+            homeAdapter.append(items)
+        }
+    }
+
+    internal fun showCards(items: List<HomeItem>, total: Int) {
+        findViewWithTag<TextView>(content, "resultCount")?.text = "$total ${resultNoun()}"
+        updateCompareBar()
+        val spanCount = homeSpan()
+        val manager = homeScroll.layoutManager as? GridLayoutManager
+        if (manager == null || manager.spanCount != spanCount) {
+            homeScroll.layoutManager = homeLayoutManager(spanCount)
+        }
+        homeAdapter.replace(items)
+    }
+
+    /** Redraws the cards already loaded after a selection or bookmark change, without re-running the query. */
+    internal fun rebindCards() {
+        if (homeReady) homeAdapter.rebind()
+        rebindSearchResults()
+    }
+
+    internal fun onSelectionChanged() {
+        updateCompareBar()
+        rebindCards()
+        renderNav()
+    }
+
+    internal fun browseSpec(): KnowledgeDb.BrowseSpec {
+        fun picked(type: String) = kbFilters[type].orEmpty().mapValues { it.value.toSet() }
+        return when (mainCat) {
+            "CON" -> if (emergencyMode) KnowledgeDb.BrowseSpec(listOf("CON"), "", filters = mapOf("age" to setOf(emergencyAge)), entityIds = emergencyConditionIds(emergencyAge, emergencySystem)) else KnowledgeDb.BrowseSpec(listOf("CON"), "", system = kbSystem, filters = picked("CON"))
+            "DRG" -> KnowledgeDb.BrowseSpec(listOf("DRG"), "", classId = kbSubclass ?: kbClass, filters = picked("DRG"))
+            else -> KnowledgeDb.BrowseSpec(listOf("ORG"), "", filters = organismFilters())
+        }
+    }
+
+    /** One page of home cards; organism rows are paired with their full profile so they keep the classic organism card. */
+    internal fun loadHomePage(db: KnowledgeDb, spec: KnowledgeDb.BrowseSpec, offset: Int): List<HomeItem> {
+        val rows = db.browse(spec, HOME_PAGE_SIZE, offset)
+        val docs = db.organismDocs(rows.filter { it.type == "ORG" }.map { it.id })
+        return rows.map { HomeItem(docs[it.id], it) }
+    }
+
+    internal var cmpLayoutPref = -1      // -1 auto, 0 side by side, 1 stacked
+    // Care-path view mode (Omni path tab, drawn trident icon): 0 = per-step summaries (the main
+    // view), 1 = the full structured tree. Shared by the single workbench, the multi comparison
+    // and the care-path block embedded on the condition page (v31), so all three stay in step.
+    internal var cmpPathView = 0
+
+    internal fun addRecent(id: String) {
+        recent.remove(id)
+        recent.addFirst(id)
+        while (recent.size > 20) recent.removeLast()
+        persist()
+        refreshSavedLists()
+    }
+
+    internal fun toggleBookmark(id: String) {
+        if (bookmarks.contains(id)) bookmarks.remove(id) else bookmarks.add(id)
+        persist()
+        rebindCards()
+        refreshSavedLists()
+    }
+
+    internal fun renderAllVisible() {
+        if (isFinishing) return
+        if (contentReady) {
+            renderCategories()
+            renderFilters()
+            renderActiveFilters()
+            reloadCards()
+        }
+        refreshSavedLists()
+    }
+
+    internal var pendingExport: String? = null
+    internal var pendingExportBytes: ByteArray? = null
+
+    @Deprecated("Use Activity Result APIs in future refactors")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == 9001) {
+            try {
+                if (resultCode == RESULT_OK) {
+                    val uri = data?.data ?: error("No destination was selected")
+                    val output = contentResolver.openOutputStream(uri) ?: error("Unable to open destination")
+                    output.use { it.write(pendingExportBytes ?: (pendingExport ?: "").toByteArray(Charsets.UTF_8)) }
+                    toast("File exported")
+                }
+            } catch (e: Exception) {
+                toast("Export failed: ${e.message ?: "unknown error"}")
+            } finally {
+                pendingExport = null
+                pendingExportBytes = null
+            }
+        }
+    }
+
+    internal inner class HomeAdapter(
+        private val header: LinearLayout,
+        private val nearEnd: () -> Unit
+    ) : RecyclerView.Adapter<HomeHolder>() {
+        private var items: MutableList<HomeItem> = mutableListOf()
+        private var loaded = false   // stays false until the first results arrive, so the empty card does not flash
+
+        // Card views are expensive to build (a small tree of views and drawables each), so the last built
+        // card per item is reused as long as its compare/bookmark state version has not changed. Without
+        // this, every scroll fling and every rebind inflated whole card trees on the UI thread.
+        private var stateVersion = 0
+        private val cardCache = object : LinkedHashMap<String, Pair<Int, View>>(64, 0.75f, true) {
+            override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, Pair<Int, View>>) = size > 64
+        }
+
+        fun replace(newItems: List<HomeItem>) {
+            items = newItems.toMutableList()
+            loaded = true
+            notifyDataSetChanged()
+        }
+
+        fun append(more: List<HomeItem>) {
+            if (more.isEmpty()) return
+            val start = itemCount
+            items.addAll(more)
+            notifyItemRangeInserted(start, more.size)
+        }
+
+        fun rebind() {
+            stateVersion++   // compare/bookmark selection changed: cards must be rebuilt once
+            if (itemCount > 1) notifyItemRangeChanged(1, itemCount - 1)
+        }
+
+        private fun cardKey(item: HomeItem): String =
+            (item.row?.id ?: "ORGDOC:" + (item.org?.optString("id") ?: "")) + "|" + homeSpan()
+
+        override fun getItemViewType(position: Int): Int = if (position == 0) 0 else 1
+
+        override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): HomeHolder {
+            return HomeHolder(FrameLayout(parent.context))
+        }
+
+        override fun onBindViewHolder(holder: HomeHolder, position: Int) {
+            if (position == 0) {
+                if (header.parent !== holder.container) {
+                    (header.parent as? ViewGroup)?.removeView(header)
+                    holder.container.removeAllViews()
+                    holder.container.addView(header, FrameLayout.LayoutParams(-1, -2))
+                }
+                return
+            }
+            holder.container.removeAllViews()
+            if (items.isEmpty()) {
+                holder.container.addView(emptyCard("No matching results", "Try a broader search or clear filters."),
+                    FrameLayout.LayoutParams(-1, -2).apply {
+                        setMargins(dp(10), dp(8), dp(10), dp(8))
+                    })
+            } else {
+                val item = items[position - 1]
+                val key = cardKey(item)
+                val cached = synchronized(cardCache) { cardCache[key]?.takeIf { it.first == stateVersion }?.second }
+                val card = cached ?: (item.org?.let { organismCard(it) } ?: entityCard(item.row!!)).also {
+                    synchronized(cardCache) { cardCache[key] = stateVersion to it }
+                }
+                (card.parent as? ViewGroup)?.removeView(card)
+                holder.container.addView(card, FrameLayout.LayoutParams(-1, -2).apply {
+                    val margin = dp(4)
+                    setMargins(margin, dp(5), margin, dp(5))
+                })
+                if (position >= itemCount - HOME_LOAD_AHEAD) nearEnd()
+            }
+        }
+
+        override fun getItemCount(): Int = 1 + when {
+            !loaded -> 0
+            items.isEmpty() -> 1
+            else -> items.size
+        }
+    }
+
+    internal fun persist() {
+        getPreferences(0).edit()
+            .putOrderedList("bookmarks", bookmarks)
+            .putOrderedList("history", history)
+            .putOrderedList("recent", recent)
+            .putString("mainCat", mainCat)
+            .apply()
+    }
+
+    internal val presets: List<Preset> by lazy {
+        fun c(hex: String): Int = Color.parseColor(hex)
+        fun pal(bg: String, card: String, fg: String, primary: String, accent: String) =
+            Pal(c(bg), c(card), c(fg), c(primary), c(accent))
+        listOf(
+            Preset("teal", "Clinical Teal", pal("#F5F8F7", "#FFFFFF", "#163331", "#0D9488", "#F2B84B"), pal("#102422", "#173330", "#E8F4F1", "#55C8B9", "#F2B84B")),
+            Preset("ocean", "Deep Ocean", pal("#F2F6FC", "#FFFFFF", "#0F2342", "#2563EB", "#F59E0B"), pal("#0B1626", "#12233D", "#E6EEFB", "#60A5FA", "#FBBF24")),
+            Preset("violet", "Ultraviolet", pal("#F6F4FD", "#FFFFFF", "#1E1538", "#7C3AED", "#F59E0B"), pal("#140F26", "#1E1738", "#EEE9FB", "#A78BFA", "#FBBF24")),
+            Preset("rose", "Rosé", pal("#FFF5F7", "#FFFFFF", "#3B0D1A", "#E11D48", "#F59E0B"), pal("#1F0D14", "#2E1520", "#FBE8EE", "#FB7185", "#FBBF24")),
+            Preset("amber", "Amber Glow", pal("#FFFAF0", "#FFFFFF", "#3B2A0B", "#D97706", "#0D9488"), pal("#17120A", "#231B0E", "#FBF1DC", "#FBBF24", "#5EEAD4")),
+            Preset("forest", "Forest", pal("#F1F6F1", "#FFFFFF", "#14281A", "#15803D", "#CA8A04"), pal("#0C1710", "#14251A", "#E4F3E8", "#4ADE80", "#FACC15")),
+            Preset("paper", "Paper Sepia", pal("#F5EEE0", "#FFFBF2", "#3B2F1E", "#9A3412", "#0F766E"), pal("#1C1812", "#292318", "#F3EAD8", "#FB923C", "#5EEAD4")),
+            Preset("graphite", "Graphite", pal("#F4F4F5", "#FFFFFF", "#18181B", "#27272A", "#F59E0B"), pal("#0F0F11", "#1A1A1D", "#F4F4F5", "#E4E4E7", "#FBBF24")),
+            Preset("midnight", "OLED Midnight", pal("#F5F5FA", "#FFFFFF", "#12121C", "#4F46E5", "#F59E0B"), pal("#000000", "#0E0E12", "#EDEDF5", "#818CF8", "#FBBF24"))
+        )
+    }
+
+    internal val themePrefs by lazy { getSharedPreferences("theme_prefs", Context.MODE_PRIVATE) }
+
+    internal var systemCache: Map<String, String>? = null
+    internal val navStack = ArrayList<String>()
+    internal var entityOverlay: FrameLayout? = null
+    // Incremented on every renderEntity request so a slow page load cannot overwrite a newer one.
+    internal var entityRenderGen = 0
+    internal val perspChoice = HashMap<String, String>()
+    internal val expandedRel = HashSet<String>()
+
+    // Care path / timeline screen (PathScreen.kt): the overlay state and its async render guard.
+    // pathCollapsed keys are layer-prefixed row ids ("s<id>" shipped, "l<id>" local) so the two
+    // id spaces can never alias each other.
+    internal var pathOverlay: FrameLayout? = null
+    internal var pathEditorOverlay: FrameLayout? = null
+    internal var pathEntityId: String? = null
+    internal var pathRenderGen = 0
+    internal val pathCollapsed = HashSet<String>()
+    // How the current care-path host rebuilds itself after a view switch, a collapse toggle or a
+    // step edit. The Omni path tab's workbench reruns renderCarePath(); the condition page's
+    // embedded block (v31) reruns renderEntity(true), which preserves the scroll position.
+    // Whoever builds a path surface sets this before its rows can trigger a refresh.
+    internal var pathRerender: () -> Unit = { renderCarePath() }
+
+    internal fun knowledge(): KnowledgeDb? = appData.knowledge
+
+    /** The knowledge database, or null after telling the user it is unavailable. */
+    internal fun knowledgeOrToast(): KnowledgeDb? = knowledge() ?: run { toast("The knowledge database is not available."); null }
+
+    /** Writable care-path store (paths.db); opened with the assets on the background thread. */
+    internal fun paths(): PathStore? = if (::appData.isInitialized) appData.paths else null
+
+    internal var entityScroll: ScrollView? = null
+
+    private companion object {
+        const val HOME_PAGE_SIZE = 40
+        const val HOME_LOAD_AHEAD = 12
+        const val SEARCH_DEBOUNCE_MS = 200L
+    }
+
+    internal var mainCat = "CON"            // CON | ORG | DRG
+    internal var kbSystem: String? = null
+    internal var kbClass: String? = null
+    internal var kbSubclass: String? = null
+    internal var kbClassesExpanded = false
+    internal val kbFilters = HashMap<String, LinkedHashMap<String, LinkedHashSet<String>>>()
+    internal var kbFilterKind: String? = null
+    internal var kbFilterQuery = ""
+    internal var kbShowAll = false
+    internal val kbValueCache = HashMap<String, List<KnowledgeDb.Count>>()
+    internal var cmpAge = "adult"
+    internal lateinit var mainCatRow: LinearLayout
+    internal var heroEyebrow: TextView? = null
+    internal var heroTitle: TextView? = null
+    internal var heroSub: TextView? = null
+    internal var resultTitle: TextView? = null
+
+    // `::x.isInitialized` is only legal inside the declaring class, so screens in other files ask through these.
+    internal val navReady: Boolean get() = ::navBar.isInitialized
+    internal val contentReady: Boolean get() = ::content.isInitialized
+    internal val homeReady: Boolean get() = ::homeScroll.isInitialized
+}
+
+internal class SimpleTextWatcher(private val changed: (CharSequence) -> Unit) : android.text.TextWatcher {
+    override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) = Unit
+    override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) { changed(s ?: "") }
+    override fun afterTextChanged(s: android.text.Editable?) = Unit
+}
+
+internal fun <T : View> findViewWithTag(root: View, tag: String): T? {
+    if (root.tag == tag) @Suppress("UNCHECKED_CAST") return root as T
+    if (root is ViewGroup) {
+        for (i in 0 until root.childCount) {
+            findViewWithTag<T>(root.getChildAt(i), tag)?.let { return it }
+        }
+    }
+    return null
+}
+
+
