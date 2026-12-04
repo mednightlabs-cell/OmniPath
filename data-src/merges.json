@@ -1,0 +1,125 @@
+{
+ "_readme": "Proposed rulings from tools/dedupe_audit.py. status=proposed means NOT applied and NOT clinically reviewed. The build does not read this file yet; once you approve rulings, the build will apply them (merge / see_also / keep_separate). Change status to approved per entry.",
+ "drug_rulings": [
+  {
+   "ids": [
+    "DRG:beclometasone-dipropionate",
+    "DRG:beclometasone-dipropionate-2"
+   ],
+   "action": "merge",
+   "reason": "Same compound; the two records list different formulations (tablet+inhaler vs inhaler+nasal), so merge by combining dosing rows, not by choosing one record.",
+   "needs": "clinician check of combined dosing",
+   "status": "proposed"
+  },
+  {
+   "ids": [
+    "DRG:mometasone-furoate",
+    "DRG:mometasone-furoate-2"
+   ],
+   "action": "merge",
+   "reason": "Same compound; second record has no dosing section.",
+   "needs": "confirm nothing in record -2 is lost",
+   "status": "proposed"
+  },
+  {
+   "ids": [
+    "DRG:inositol-nicotinate",
+    "DRG:inositol-nicotinate-2"
+   ],
+   "action": "merge",
+   "reason": "Same compound, near-identical dosing wording.",
+   "needs": "pick one wording",
+   "status": "proposed"
+  },
+  {
+   "ids": [
+    "DRG:dantrolene",
+    "DRG:dantrolene-sodium"
+   ],
+   "action": "merge",
+   "reason": "Same drug; records cover oral and injection use with partly different adult/child text.",
+   "needs": "clinician check of combined dosing",
+   "status": "proposed"
+  },
+  {
+   "ids": [
+    "DRG:hydroxyzine",
+    "DRG:hydroxyzine-hydrochloride"
+   ],
+   "action": "merge",
+   "reason": "Same drug; adult dosing equivalent, child dosing only in the first.",
+   "needs": "clinician check",
+   "status": "proposed"
+  },
+  {
+   "ids": [
+    "DRG:metoprolol",
+    "DRG:metoprolol-tartrate"
+   ],
+   "action": "merge",
+   "reason": "Same drug family, but the adult tablet regimens disagree (50 mg 2-3x daily vs 100-200 mg daily).",
+   "needs": "CLINICAL RULING REQUIRED: conflicting adult dosing",
+   "status": "proposed"
+  },
+  {
+   "ids": [
+    "DRG:promethazine",
+    "DRG:promethazine-hydrochloride"
+   ],
+   "action": "keep_separate_until_reviewed",
+   "reason": "Adult tablet regimens differ (25-50 mg at bedtime vs 10-25 mg 2-3x daily); may be different indications, not a duplicate.",
+   "needs": "CLINICAL RULING REQUIRED: check indications per regimen",
+   "status": "proposed"
+  }
+ ],
+ "paediatric_rulings": {
+  "same_condition_merge_as_paediatric_tab": [
+   "CNS32 Tension-Type Headache",
+   "ENDO3 SIADH",
+   "CNS27 Bacterial Meningitis",
+   "INF10 Mycoplasma pneumoniae Infection",
+   "HEME53 Prothrombin Gene Mutation",
+   "RHEUM27 Childhood PAN",
+   "RESPA30 Pleural Effusion/Empyema",
+   "RHEUM38 Reactive Arthritis",
+   "ENDO54 Autoimmune Polyglandular Syndromes",
+   "HEME67 Transfusion Reactions",
+   "CNS41 Mitochondrial Disorders"
+  ],
+  "subtype_of_adult_record_link_as_see_also": [
+   "ENDO17 Thyroid Carcinoma",
+   "HEME8 Sickle Cell Anemia",
+   "HEME9 Sickle Cell Trait",
+   "HEME11 Sickle Beta-Thalassemia",
+   "HEME14 Beta-Thalassemia Major",
+   "HEME15 Beta-Thalassemia Intermedia",
+   "HEME16 Beta-Thalassemia Trait",
+   "RHEUM4 JIA systemic",
+   "RHEUM5 JIA ERA",
+   "INF4 Bacterial Pneumonia",
+   "INF12 RSV Bronchiolitis",
+   "CARDIO18 AVSD"
+  ],
+  "false_match_never_merge": [
+   "ENDO25 Vitamin D Deficiency vs Vitamin K Deficiency",
+   "NUT7/8/9/10 vitamin C/A/B1/B3 vs Vitamin K Deficiency",
+   "HEME19 B12 Deficiency vs Vitamin K Deficiency",
+   "ENDO46 Von Gierke vs von Willebrand",
+   "RESPA28 Chronic Lung Disease of Infancy vs Anemia of Chronic Disease",
+   "RHEUM18 Mevalonate Kinase Deficiency vs Pyruvate Kinase Deficiency"
+  ],
+  "ambiguous": {
+   "RHEUM25": "IgA Vasculitis and Henoch-Schonlein Purpura are the same disease listed twice in the adult data: merge the two adult records and keep both names as aliases."
+  },
+  "status": "proposed"
+ },
+ "organism_condition_overlap": {
+  "principle": "Organism page = microbiology, resistance, infection control. Condition page = presentation and management. Where both carry diagnosis/treatment text, keep the text on the condition page and show the organism's link instead of a second copy.",
+  "affected_links": 47,
+  "status": "proposed"
+ },
+ "boilerplate": {
+  "principle": "Store repeated pregnancy/breastfeeding text and laboratory-method blocks once and reference them (about 333 KB raw saving, and single-point edits).",
+  "status": "proposed"
+ }
+}

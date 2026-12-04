@@ -1,0 +1,150 @@
+{
+ "counts": {
+  "entities": 2637,
+  "identities": 2637,
+  "aliases": 4696,
+  "sections": 22144,
+  "content_blobs": 19650,
+  "blob_dedup_saved_bytes": 334296,
+  "perspectives": 2813,
+  "organism_docs": 293,
+  "facets": 26081,
+  "terms": 7118,
+  "edges": 15323,
+  "assertions": 3219,
+  "path_node_keys": 18115,
+  "path_nodes": 18115,
+  "path_findings": 257,
+  "path_doses": 1851,
+  "path_sources": 17457,
+  "path_attrs": 18116,
+  "path_conditions": 918,
+  "field_registry": 6
+ },
+ "validation": {
+  "foreign_key_violations": 0,
+  "integrity": "ok (FTS4 contentless notice only: unable to validate the inverted index for FTS4 table main.organism_fts: SQL logic error)",
+  "integrity_real_issues": [],
+  "path_orphan_parents": 0,
+  "cycles": 0,
+  "nodes_missing_summary": 0,
+  "nodes_missing_provenance": 0,
+  "nodes_bad_ref": 0,
+  "edges_missing_inverse": 0,
+  "dangling_links": 0,
+  "terms_unlinked": 0,
+  "identity_type_mismatches": 0,
+  "node_key_nulls": 0,
+  "node_key_dups": 0,
+  "overlay_rows_on_base_layer": 0,
+  "compat_view_counts": {
+   "entity": 2637,
+   "section": 22144,
+   "facet": 26081,
+   "link": 30646,
+   "path_step": 18115,
+   "alias": 4696,
+   "path_step_finding": 257,
+   "path_step_dose": 1851,
+   "path_source": 17457,
+   "path_attr": 18116,
+   "path_link": 0,
+   "path_meta": 0
+  },
+  "compat_view_counts_match": true,
+  "hot_plan_scans": {},
+  "db_bytes": 38756352,
+  "app_query_suite_gate": {
+   "extracted": 35,
+   "ran": 22,
+   "matched": 22,
+   "mismatched": [],
+   "skipped_nonportable": 13,
+   "fts_count_warnings": []
+  },
+  "determinism": {
+   "same_build_id": true,
+   "rows_equal": true
+  }
+ },
+ "sources": {
+  "BNF 80": "src-90c6067626",
+  "BNF 80 / BNF 80, BNFC 2022-2023": "src-ababb2886f",
+  "BNF 80 / BNF 80, BNFC 2022-2023 / BNFC 2022-2023": "src-c411b0a003",
+  "BNF 80 / BNFC 2022-2023": "src-fc3265a4c0",
+  "BNF 80 / BNFC 2022-2023 / BNFC 80": "src-3a3dab21eb",
+  "BNF 80, BNFC 2022-2023": "src-c36c14b4b6",
+  "BNFC 2022-2023": "src-b0ec121368",
+  "BNFC 80": "src-78cddc406a",
+  "paediatrics notes": "src-16a5c57973",
+  "pathology notes": "src-b704f49624"
+ },
+ "extension_proofs": {
+  "A_new_condition_in_layer": {
+   "resolved_entity_visible": true,
+   "resolved_sections": 1,
+   "resolved_edges": 1,
+   "frozen_surface_unchanged": true,
+   "foreign_key_check": 0
+  },
+  "B_new_field_no_ddl": {
+   "resolved_summary_overridden": "Overridden summary from the editorial layer.",
+   "frozen_summary_unchanged": "Sporozoites injected by mosqui",
+   "new_field_readable": "high",
+   "field_registered": 1
+  },
+  "C_tombstone_retires": {
+   "resolved_hidden": true,
+   "frozen_surface_still_unchanged": true
+  },
+  "D_new_order_no_ddl": {
+   "ordered_items": [
+    [
+     "entity:CON:aa-amyloidosis"
+    ],
+    [
+     "entity:CON:malaria"
+    ],
+    [
+     "entity:CON:zz-demo-cond"
+    ]
+   ]
+  },
+  "E_new_domain_no_ddl": {
+   "resolved_docs": [
+    [
+     "LAB:cbc"
+    ],
+    [
+     "LAB:crp"
+    ]
+   ]
+  },
+  "F_delta": {
+   "changed_rows_vs_full_build": 15,
+   "full_pack_bytes": 35557376,
+   "note": "the demo edits above are exactly what one delta pack would ship (rows only, no DDL); a full re-ship is ~29.7 MB"
+  },
+  "no_ddl_during_demos": true,
+  "frozen_counts_after_demos": {
+   "entity": 2637,
+   "section": 22144,
+   "facet": 26081,
+   "link": 30646,
+   "path_step": 18115
+  },
+  "foreign_key_check_after_demos": 0
+ },
+ "app_query_suite": {
+  "extracted": 35,
+  "ran": 22,
+  "matched": 22,
+  "mismatched": [],
+  "skipped_nonportable": 13,
+  "fts_count_warnings": []
+ },
+ "change_log": {
+  "mode": "full",
+  "rows": 0
+ }
+}
