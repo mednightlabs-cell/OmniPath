@@ -125,7 +125,7 @@ internal fun MainActivity.openEntity(id: String) {
     while (navStack.size > 60) navStack.removeAt(0)
     recent.remove(id)
     recent.addFirst(id)
-    while (recent.size > 20) recent.removeLast()
+    while (recent.size > 20) recent.removeAt(recent.size - 1)
     persist()
     renderEntity(false)
 }

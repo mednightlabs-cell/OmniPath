@@ -363,7 +363,7 @@ internal fun MainActivity.submitSearch() {
     if (q.isNotBlank()) {
         history.removeAll { it.equals(q, ignoreCase = true) }
         history.add(0, q)
-        while (history.size > 50) history.removeLast()
+        while (history.size > 50) history.removeAt(history.size - 1)
         persist()
     }
     hideKeyboard()

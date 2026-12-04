@@ -622,7 +622,7 @@ class MainActivity : AppCompatActivity() {
     internal fun addRecent(id: String) {
         recent.remove(id)
         recent.addFirst(id)
-        while (recent.size > 20) recent.removeLast()
+        while (recent.size > 20) recent.removeAt(recent.size - 1)
         persist()
         refreshSavedLists()
     }
