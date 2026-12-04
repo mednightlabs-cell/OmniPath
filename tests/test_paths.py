@@ -84,12 +84,12 @@ class DerivationTests(unittest.TestCase):
 
     def test_phase_order_is_clinical(self):
         titles = [p['title'] for p in self.trees1['CON:testitis']]
-        order = ['Hour 0 \u00b7 Recognise', 'Diagnose', 'Treat', 'Complications (ordered by onset)', 'Follow-up & prognosis']
+        order = ['Recognise \u00b7 at presentation', 'Diagnose', 'Treat', 'Complications (ordered by onset)', 'Follow-up & prognosis']
         idx = [order.index(t) for t in titles if t in order]
         self.assertEqual(idx, sorted(idx))
 
     def test_etiology_children_reference_organisms(self):
-        rec = next(p for p in self.trees1['CON:testitis'] if p['title'] == 'Hour 0 \u00b7 Recognise')
+        rec = next(p for p in self.trees1['CON:testitis'] if p['title'] == 'Recognise \u00b7 at presentation')
         et = next(s for s in rec['steps'] if s['domain'] == 'etiology')
         kids = et.get('steps') or []
         self.assertTrue(kids and kids[0]['ref_entity'] == ['ORG:testococcus'])
