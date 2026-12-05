@@ -513,9 +513,8 @@ internal fun MainActivity.showPathComparison() {
         }
         if (isFinishing) return@launch
         if (models.size == 1) {
-            pathEntityId = models[0].e.id
-            pathCollapsed.clear()
-            renderCarePath()
+            omniId = models[0].e.id
+            selectTab(TAB_COMPARE)
         } else {
             showPathComparisonSheet(models, mentions)
         }

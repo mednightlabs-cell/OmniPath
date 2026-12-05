@@ -524,13 +524,13 @@ private fun MainActivity.buildEntityPage(id: String, data: EntityPageData, keepY
                 setLineSpacing(0f, 1.15f)
                 setPadding(0, dp(4), 0, dp(8))
             })
-            pathBlock.addView(textButton("Start it in the Omni path tab") { openCarePath(e.id) })
+            pathBlock.addView(textButton("Open the mind map in the Omni path tab") { openCarePath(e.id) })
         } else {
             // The shared dual-view content: Summary | Full toggle, draft banner, the view itself,
             // the editing foot actions and the fine print. A view switch or edit reruns
             // renderEntity(true), which rebuilds the page and preserves the scroll position.
             carePathContent(pathBlock, model) { renderEntity(true) }
-            pathBlock.addView(textButton("Compare paths in the Omni path tab") { openCarePath(e.id) })
+            pathBlock.addView(textButton("Open the mind map in the Omni path tab") { openCarePath(e.id) })
         }
         body.addView(pathBlock)
         body.addView(divider(), LinearLayout.LayoutParams(-1, dp(1)).apply { topMargin = dp(16); bottomMargin = dp(4) })

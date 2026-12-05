@@ -15,10 +15,10 @@
   "edges": 15323,
   "assertions": 3219,
   "path_node_keys": 18115,
-  "path_nodes": 18115,
+  "path_nodes": 23515,
   "path_findings": 257,
-  "path_doses": 1851,
-  "path_sources": 17457,
+  "path_doses": 2118,
+  "path_sources": 22857,
   "path_conditions": 918,
   "locators_relative": 16644,
   "locators_absolute": 813,
@@ -62,7 +62,7 @@
   },
   "compat_view_counts_match": true,
   "hot_plan_scans": {},
-  "db_bytes": 25587712,
+  "db_bytes": 29491200,
   "app_query_suite_gate": {
    "extracted": 37,
    "ran": 21,
@@ -127,7 +127,7 @@
   },
   "F_delta": {
    "changed_rows_vs_full_build": 15,
-   "full_pack_bytes": 23699456,
+   "full_pack_bytes": 27553792,
    "note": "the demo edits above are exactly what one delta pack would ship (rows only, no DDL); a full re-ship is ~29.7 MB"
   },
   "no_ddl_during_demos": true,
@@ -136,7 +136,7 @@
    "section": 22144,
    "facet": 29601,
    "link": 30646,
-   "path_step": 18115
+   "path_step": 23515
   },
   "foreign_key_check_after_demos": 0
  },
@@ -151,5 +151,16 @@
  "change_log": {
   "mode": "full",
   "rows": 0
+ },
+ "enrich": {
+  "paths": 918,
+  "present": 3510,
+  "treat_added": 557,
+  "doses_copied": 267,
+  "phase_timing": 5508,
+  "comp_timing": 1947,
+  "curated": 11,
+  "roles": 1644,
+  "new_nodes": 5400
  }
 }

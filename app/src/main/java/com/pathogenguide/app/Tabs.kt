@@ -54,7 +54,7 @@ import kotlin.math.ceil
 import kotlin.math.max
 import kotlin.math.min
 
-// The five main tabs: Explore, Search, Omni path, Tools and Options.
+// The five main tabs: Explore, Search (search, symptoms, compare), Omni path (mind map only), Tools and Options.
 // Explore is the browse list (homeScroll); the other four are panels shown in panelHolder.
 // Screens are extension functions on MainActivity: state lives in the activity, behaviour is grouped by screen.
 
@@ -126,7 +126,7 @@ internal fun MainActivity.renderNav() {
             setTypeface(typeface, Typeface.BOLD)
             includeFontPadding = false
         }, LinearLayout.LayoutParams(-1, dp(29)))
-        val countText = if (key == TAB_COMPARE && selectedCompare.isNotEmpty()) " ${selectedCompare.size}" else ""
+        val countText = if (key == TAB_SEARCH && selectedCompare.isNotEmpty()) " ${selectedCompare.size}" else ""
         item.addView(TextView(this).apply {
             text = label + countText
             textSize = ts(10f)
@@ -165,7 +165,7 @@ private fun MainActivity.panelFor(tab: String): View = when (tab) {
         renderSearchBody()
         panel
     }
-    TAB_COMPARE -> buildComparePanel()
+    TAB_COMPARE -> buildOmniPathPanel()
     TAB_TOOLS -> buildClinicalModules()
     else -> buildOptionsPanel()
 }
@@ -259,16 +259,22 @@ internal fun MainActivity.renderSearchBody() {
     val body = searchBody ?: return
     val holder = searchModeHolder ?: return
     holder.removeAllViews()
-    holder.addView(segmented(listOf("Search", "Symptoms"), searchMode) { i ->
+    holder.addView(segmented(listOf("Search", "Symptoms", "Compare"), searchMode) { i ->
         searchMode = i
         renderSearchBody()
     })
+    // Compare has its own picker; the shared search box is only for the first two modes.
+    (searchInput?.parent as? View)?.visibility = if (searchMode == 2) View.GONE else View.VISIBLE
     searchInput?.hint = if (searchMode == 0) "Search conditions, organisms and drugs..." else "Enter symptoms, e.g. fever + rash"
     searchJob?.cancel()
     searchList = null
     searchItems = emptyList()
     body.removeAllViews()
-    if (searchMode == 0) renderSearchMode(body) else renderDifferentialMode(body)
+    when (searchMode) {
+        0 -> renderSearchMode(body)
+        1 -> renderDifferentialMode(body)
+        else -> renderCompareMode(body)
+    }
 }
 
 private fun MainActivity.renderSearchMode(body: LinearLayout) {
@@ -571,10 +577,14 @@ private fun differentialRows(db: KnowledgeDb, terms: List<String>): SymptomResul
 // conditions — a single condition opens its care path (per-step summaries or the full tree), several
 // open the phases side by side. Organisms and drugs keep the classic cross-entity comparison.
 
-internal fun MainActivity.buildComparePanel(): View {
-    val (scroll, col) = panelScroll()
-    panelTitle(col, "OMNI PATH", "Care paths & comparison",
-        "Conditions: select one to six. One condition opens its care path — per-step summaries or the full structured tree; several show the timed phases side by side. Organisms and drugs compare side by side.")
+private fun MainActivity.renderCompareMode(col: LinearLayout) {
+    col.addView(TextView(this).apply {
+        text = "Conditions: select one to six. One condition opens its mind map in the Omni path tab; several show the timed phases side by side. Organisms and drugs compare side by side."
+        textSize = ts(12f)
+        setTextColor(muted())
+        setLineSpacing(0f, 1.12f)
+        setPadding(0, dp(10), 0, dp(4))
+    })
     val selectedBox = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
     val compareActionHolder = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
     fun refreshSelected() {
@@ -588,7 +598,7 @@ internal fun MainActivity.buildComparePanel(): View {
             val idCat = categoryOfId(id)
             val name = (if (id.contains(':')) knowledge()?.entity(id)?.name else organism(id)?.optString("name")) ?: id
             selectedBox.addView(savedRow(omniPathRowIcon(typeColor(idCat)), name, typeLabel(idCat), trailing = savedDeleteAction {
-                selectedCompare.remove(id); onSelectionChanged(); selectTab(TAB_COMPARE)
+                selectedCompare.remove(id); onSelectionChanged(); renderSearchBody()
             }) { openEntity(if (id.contains(':')) id else "ORG:$id") })
         }
         compareActionHolder.removeAllViews()
@@ -631,7 +641,7 @@ internal fun MainActivity.buildComparePanel(): View {
             delay(COMPARE_SEARCH_DEBOUNCE)
             if (scope == "ORG") {
                 val matches = withContext(Dispatchers.IO) { searchOrganisms(q, 35) }
-                if (input.text.toString().trim() != q || compareScope != scope || currentTab != TAB_COMPARE) return@launch
+                if (input.text.toString().trim() != q || compareScope != scope || (currentTab != TAB_SEARCH || searchMode != 2)) return@launch
                 if (matches.isEmpty()) { results.addView(emptyCard("No matching organisms", "Try a shorter or alternate scientific name.")); return@launch }
                 matches.forEach { org ->
                     val id = org.optString("id"); val picked = selectedCompare.contains(id)
@@ -642,7 +652,7 @@ internal fun MainActivity.buildComparePanel(): View {
                 }
             } else {
                 val rows = withContext(Dispatchers.IO) { knowledge()?.browse(KnowledgeDb.BrowseSpec(listOf(scope), q), 35, 0).orEmpty() }
-                if (input.text.toString().trim() != q || compareScope != scope || currentTab != TAB_COMPARE) return@launch
+                if (input.text.toString().trim() != q || compareScope != scope || (currentTab != TAB_SEARCH || searchMode != 2)) return@launch
                 if (rows.isEmpty()) { results.addView(emptyCard("No matching ${categoryPlural(scope)}", "Try a shorter or alternate name.")); return@launch }
                 rows.forEach { row ->
                     val picked = selectedCompare.contains(row.id)
@@ -672,10 +682,9 @@ internal fun MainActivity.buildComparePanel(): View {
     input.addTextChangedListener(SimpleTextWatcher { updateResults() })
     val actions = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(0, dp(14), 0, 0) }
     actions.addView(textButton("＋  Add conditions or drugs from Explore") { selectTab(TAB_EXPLORE) })
-    if (selectedCompare.isNotEmpty()) actions.addView(textButton("Clear selection") { selectedCompare.clear(); onSelectionChanged(); selectTab(TAB_COMPARE) })
+    if (selectedCompare.isNotEmpty()) actions.addView(textButton("Clear selection") { selectedCompare.clear(); onSelectionChanged(); renderSearchBody() })
     col.addView(actions)
     refreshSelected(); refreshScope(); updateResults()
-    return scroll
 }
 
 // ── Options tab ──

@@ -112,6 +112,12 @@ internal fun MainActivity.loadTheme() {
     cardsPerRow = t.getInt("cardsPerRow", ThemeDefaults.CARDS_PER_ROW)
     buttonsPerRow = t.getInt("buttonsPerRow", ThemeDefaults.BUTTONS_PER_ROW)
     containersPerRow = t.getInt("containersPerRow", ThemeDefaults.CONTAINERS_PER_ROW)
+    treeCell = t.getInt("treeCell", ThemeDefaults.TREE_CELL)
+    treeLineShape = t.getInt("treeLineShape", ThemeDefaults.TREE_LINE_SHAPE)
+    treeLineStyle = t.getInt("treeLineStyle", ThemeDefaults.TREE_LINE_STYLE)
+    treeLineDp = t.getInt("treeLineDp", ThemeDefaults.TREE_LINE_DP)
+    treeColorMode = t.getInt("treeColorMode", ThemeDefaults.TREE_COLOR_MODE)
+    treeLineMode = t.getInt("treeLineMode", ThemeDefaults.TREE_LINE_MODE)
     colorOverrides.clear()
     t.all.forEach { (k, v) -> if (k.startsWith("ov_") && v is Int) colorOverrides[k.removePrefix("ov_")] = v }
     refreshPalette()
@@ -130,6 +136,12 @@ internal fun MainActivity.persistTheme() {
         .putInt("cardsPerRow", cardsPerRow)
         .putInt("buttonsPerRow", buttonsPerRow)
         .putInt("containersPerRow", containersPerRow)
+        .putInt("treeCell", treeCell)
+        .putInt("treeLineShape", treeLineShape)
+        .putInt("treeLineStyle", treeLineStyle)
+        .putInt("treeLineDp", treeLineDp)
+        .putInt("treeColorMode", treeColorMode)
+        .putInt("treeLineMode", treeLineMode)
         .apply()
 }
 
@@ -137,6 +149,8 @@ internal fun MainActivity.resetThemeValues() {
     palette = ThemeDefaults.PALETTE; uiScalePct = ThemeDefaults.UI_SCALE_PCT; textAdjPct = ThemeDefaults.TEXT_ADJ_PCT
     containerCorner = ThemeDefaults.CONTAINER_CORNER_PCT; buttonCorner = ThemeDefaults.BUTTON_CORNER_PCT; outlineDp = ThemeDefaults.OUTLINE_DP
     cardsPerRow = ThemeDefaults.CARDS_PER_ROW; buttonsPerRow = ThemeDefaults.BUTTONS_PER_ROW; containersPerRow = ThemeDefaults.CONTAINERS_PER_ROW
+    treeCell = ThemeDefaults.TREE_CELL; treeLineShape = ThemeDefaults.TREE_LINE_SHAPE; treeLineStyle = ThemeDefaults.TREE_LINE_STYLE
+    treeLineDp = ThemeDefaults.TREE_LINE_DP; treeColorMode = ThemeDefaults.TREE_COLOR_MODE; treeLineMode = ThemeDefaults.TREE_LINE_MODE
     colorOverrides.clear()
     expandedRole = null
     themePrefs.edit().clear().apply()
@@ -282,6 +296,23 @@ internal fun MainActivity.showThemeStudio() {
     body.addView(labelled("Buttons per row  (menu actions & category chips)", segmented(listOf("Auto", "1", "2", "3", "4"), buttonsPerRow) { buttonsPerRow = it; applyThemeChange() }))
     body.addView(labelled("Sections per row  (organism detail)", segmented(listOf("1", "2", "3"), containersPerRow - 1) { containersPerRow = it + 1; applyThemeChange() }))
 
+    // Omni path tree (v38)
+    body.addView(studioHeading("Omni path tree", "Cell and line shape, line style and colours for the mind map. Cell corners follow the Containers & cards radius above."))
+    body.addView(labelled("Cell shape", segmented(listOf("Leaf", "Rounded"), treeCell) { treeCell = it; applyThemeChange() }))
+    body.addView(labelled("Line corners", segmented(listOf("Curved", "Soft", "Sharp"), treeLineShape) { treeLineShape = it; applyThemeChange() }))
+    body.addView(labelled("Line style", segmented(listOf("Solid", "Dashed", "Dotted"), treeLineStyle) { treeLineStyle = it; applyThemeChange() }))
+    body.addView(sliderRow("Line weight", 1, 4, treeLineDp, { "${it}dp" }, {}, { treeLineDp = it; applyThemeChange() }))
+    body.addView(labelled("Step colours", segmented(listOf("By step", "Unified"), treeColorMode) { treeColorMode = it; applyThemeChange() }))
+    if (treeColorMode == 1) {
+        body.addView(colorRoleRow("t_uni", "Tree colour"), LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(8) })
+    } else {
+        MT_KINDS.forEach { (k, label) ->
+            body.addView(colorRoleRow("t_$k", label), LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(8) })
+        }
+    }
+    body.addView(labelled("Line colour", segmented(listOf("Match step", "Custom"), treeLineMode) { treeLineMode = it; applyThemeChange() }))
+    if (treeLineMode == 1) body.addView(colorRoleRow("t_line", "Line colour"), LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(8) })
+
     scroll.addView(body, ViewGroup.LayoutParams(-1, -2))
     surface.addView(scroll, LinearLayout.LayoutParams(-1, 0, 1f))
     themeOverlay = presentContentOverlay(surface, 640, 92) { closeThemeStudio() }
@@ -406,7 +437,7 @@ internal fun MainActivity.roleColor(role: String): Int = when (role) {
     "accent" -> cp.accent
     "bg" -> cp.bg
     "card" -> cp.card
-    else -> cp.fg
+    else -> if (role.startsWith("t_")) (colorOverrides[overrideKey(role)] ?: treeRoleDefault(role)) else cp.fg
 }
 
 internal fun MainActivity.overrideKey(role: String): String = (if (dark) "dark." else "light.") + role

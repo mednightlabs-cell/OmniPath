@@ -84,7 +84,7 @@ class MainActivity : AppCompatActivity() {
     internal var searchInput: EditText? = null
     internal var searchJob: Job? = null
     internal var searchText = ""
-    internal var searchMode = 0          // 0 search, 1 differential
+    internal var searchMode = 0          // 0 search, 1 symptoms (differential), 2 compare
     internal val symptomTerms = ArrayList<String>()   // committed symptom chips (max MAX_SYMPTOMS)
     internal var symptomHolder: LinearLayout? = null
     internal var compareScope = "CON"    // CON | ORG | DRG: what the Compare tab searches; conditions (care paths) are the main scope
@@ -618,6 +618,17 @@ class MainActivity : AppCompatActivity() {
     // view), 1 = the full structured tree. Shared by the single workbench, the multi comparison
     // and the care-path block embedded on the condition page (v31), so all three stay in step.
     internal var cmpPathView = 0
+    internal var omniId: String? = null              // condition shown in the Omni path tab (mind map only)
+    internal val mtOpen = hashSetOf<String>()       // open cells / sub-branches / hidden trunk steps of the mind tree
+    internal var mtFor = ""
+    internal var mtZoom = 0f                        // 0 = fit on first layout
+    internal var mtRebuild: () -> Unit = {}
+    internal var treeCell = ThemeDefaults.TREE_CELL
+    internal var treeLineShape = ThemeDefaults.TREE_LINE_SHAPE
+    internal var treeLineStyle = ThemeDefaults.TREE_LINE_STYLE
+    internal var treeLineDp = ThemeDefaults.TREE_LINE_DP
+    internal var treeColorMode = ThemeDefaults.TREE_COLOR_MODE
+    internal var treeLineMode = ThemeDefaults.TREE_LINE_MODE
 
     internal fun addRecent(id: String) {
         recent.remove(id)

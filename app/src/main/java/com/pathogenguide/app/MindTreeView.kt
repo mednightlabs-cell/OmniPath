@@ -1,0 +1,567 @@
+package com.pathogenguide.app
+
+import android.content.Context
+import android.graphics.Canvas
+import android.graphics.Color
+import android.graphics.ComposePathEffect
+import android.graphics.CornerPathEffect
+import android.graphics.DashPathEffect
+import android.graphics.Paint
+import android.graphics.Path
+import android.graphics.PathEffect
+import android.graphics.Typeface
+import android.graphics.drawable.GradientDrawable
+import android.text.method.LinkMovementMethod
+import android.view.Gravity
+import android.view.MotionEvent
+import android.view.ScaleGestureDetector
+import android.view.View
+import android.view.ViewGroup
+import android.widget.FrameLayout
+import android.widget.HorizontalScrollView
+import android.widget.LinearLayout
+import android.widget.ScrollView
+import android.widget.TextView
+
+/**
+ * v38 Omni path mind tree — view layer. One vertical trunk of numbered stage medallions with
+ * leaf-shaped cells to the left and right. Connectors are drawn by [MtCanvas] from the laid-out
+ * cell geometry (curved arcs by default). The canvas is scaled by [MtZoomFrame] inside a
+ * [MtScroll] (pinch / buttons to zoom, drag to pan, wide empty margin past every edge).
+ * Theme Studio controls: cell shape, line shape/style/weight, colour mode, step colours, line colour.
+ */
+
+internal class MtCell(val card: View, val pm: View?, val subs: List<View>)
+internal class MtGeo(val node: View, val kind: String, val left: List<MtCell>, val right: List<MtCell>)
+
+internal class MtCanvas(ctx: Context) : FrameLayout(ctx) {
+    var geo: List<MtGeo> = emptyList()
+    var lineShape = 0          // corner style of the orthogonal wires: 0 curved · 1 soft · 2 sharp
+    var lineStyle = 0          // 0 solid · 1 dashed · 2 dotted
+    var linePx = 3f
+    var dotFill = Color.WHITE
+    var lineColorOf: (String) -> Int = { Color.GRAY }
+    private val p = Paint(Paint.ANTI_ALIAS_FLAG)
+
+    init { clipChildren = false; clipToPadding = false }
+
+    private fun pos(v: View, fx: Float, fy: Float): FloatArray {
+        var x = 0f
+        var y = 0f
+        var cur: View = v
+        while (cur !== this) {
+            x += cur.left + cur.translationX
+            y += cur.top + cur.translationY
+            cur = (cur.parent as? View) ?: break
+        }
+        return floatArrayOf(x + v.width * fx, y + v.height * fy)
+    }
+
+    private fun cornerRadius(): Float = when (lineShape) {
+        0 -> linePx * 9f
+        1 -> linePx * 3f
+        else -> 0f
+    }
+
+    private fun effect(): PathEffect? {
+        val r = cornerRadius()
+        val corner = if (r > 0f) CornerPathEffect(r) else null
+        val dash = when (lineStyle) {
+            1 -> DashPathEffect(floatArrayOf(linePx * 3.2f, linePx * 2.2f), 0f)
+            2 -> DashPathEffect(floatArrayOf(linePx * 0.1f, linePx * 2.6f), 0f)
+            else -> null
+        }
+        return when {
+            corner != null && dash != null -> ComposePathEffect(dash, corner)
+            corner != null -> corner
+            else -> dash
+        }
+    }
+
+    private fun wire(c: Canvas, path: Path, color: Int, w: Float) {
+        p.style = Paint.Style.STROKE
+        p.strokeCap = Paint.Cap.ROUND
+        p.strokeJoin = Paint.Join.ROUND
+        p.pathEffect = null
+        p.color = color
+        p.alpha = 26
+        p.strokeWidth = w * 2.1f
+        c.drawPath(path, p)
+        p.pathEffect = effect()
+        p.alpha = 235
+        p.strokeWidth = w
+        c.drawPath(path, p)
+        p.pathEffect = null
+    }
+
+    private fun seed(c: Canvas, x: Float, y: Float, color: Int) {
+        p.style = Paint.Style.FILL
+        p.color = dotFill
+        c.drawCircle(x, y, linePx * 1.6f, p)
+        p.color = color
+        c.drawCircle(x, y, linePx * 1.15f, p)
+    }
+
+    override fun dispatchDraw(canvas: Canvas) {
+        drawWires(canvas)
+        super.dispatchDraw(canvas)
+    }
+
+    /**
+     * Wires never share a stretch of line: the trunk is one straight spine; every branch leaves the
+     * spine at its own height (below the previous branch's elbow) and runs horizontally to its cell;
+     * sub-branches leave the +/− circle to a bus beside the sub column and take one stub each.
+     */
+    private fun drawWires(c: Canvas) {
+        if (geo.isEmpty() || width == 0) return
+        val gap = linePx * 1.5f
+        for (i in geo.indices) {
+            val g = geo[i]
+            val col = lineColorOf(g.kind)
+            val cen = pos(g.node, 0.5f, 0.5f)
+            val top = if (i == 0) cen[1] - g.node.height / 2f - linePx * 4f else pos(geo[i - 1].node, 0.5f, 0.5f)[1]
+            val spine = Path()
+            spine.moveTo(cen[0], top)
+            spine.lineTo(cen[0], cen[1])
+            wire(c, spine, col, linePx)
+            seed(c, cen[0], cen[1], col)
+        }
+        for (g in geo) {
+            val col = lineColorOf(g.kind)
+            val cx = pos(g.node, 0.5f, 0.5f)[0]
+            val nodeBottom = pos(g.node, 0.5f, 1f)[1]
+            for (side in 0..1) {
+                val cells = if (side == 0) g.left else g.right
+                val edge = if (side == 0) 1f else 0f
+                var prevEnd = nodeBottom
+                for (cell in cells) {
+                    val e = pos(cell.card, edge, 0.5f)
+                    val r = Math.max(0f, Math.min(linePx * 12f, e[1] - prevEnd - gap))
+                    val path = Path()
+                    path.moveTo(cx, e[1] - r)
+                    path.lineTo(cx, e[1])
+                    path.lineTo(e[0], e[1])
+                    wire(c, path, col, linePx)
+                    seed(c, e[0], e[1], col)
+                    prevEnd = e[1] + gap
+                    val pm = cell.pm
+                    if (pm != null && cell.subs.isNotEmpty()) drawSubs(c, pm, cell.subs, edge, col)
+                }
+            }
+        }
+    }
+
+    private fun drawSubs(c: Canvas, pm: View, subs: List<View>, edge: Float, col: Int) {
+        val s = pos(pm, 0.5f, 0.5f)
+        val first = pos(subs[0], edge, 0.5f)
+        val busX = first[0] + (s[0] - first[0]) * 0.42f
+        var cy = s[1]
+        var path = Path()
+        path.moveTo(s[0], s[1])
+        path.lineTo(busX, s[1])
+        val w = linePx * 0.8f
+        for ((j, sub) in subs.withIndex()) {
+            val e = pos(sub, edge, 0.5f)
+            if (j > 0) { path = Path(); path.moveTo(busX, cy) }
+            path.lineTo(busX, e[1])
+            path.lineTo(e[0], e[1])
+            wire(c, path, col, w)
+            seed(c, e[0], e[1], col)
+            cy = e[1]
+        }
+        seed(c, s[0], s[1], col)
+    }
+}
+
+/** Scales its single child by [zoom] (layout size follows the scale) and keeps a [pan] margin each side. */
+internal class MtZoomFrame(ctx: Context) : FrameLayout(ctx) {
+    var zoom = 1f
+    var pan = 0
+    init { clipChildren = false; clipToPadding = false }
+
+    override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
+        val c = getChildAt(0)
+        if (c == null) { setMeasuredDimension(0, 0); return }
+        measureChild(c, View.MeasureSpec.UNSPECIFIED, View.MeasureSpec.UNSPECIFIED)
+        c.pivotX = 0f
+        c.pivotY = 0f
+        c.scaleX = zoom
+        c.scaleY = zoom
+        setMeasuredDimension((c.measuredWidth * zoom).toInt() + 2 * pan, (c.measuredHeight * zoom).toInt())
+    }
+
+    override fun onLayout(changed: Boolean, l: Int, t: Int, r: Int, b: Int) {
+        val c = getChildAt(0) ?: return
+        c.layout(pan, 0, pan + c.measuredWidth, c.measuredHeight)
+    }
+}
+
+/** Horizontal pan host with pinch-to-zoom. */
+internal class MtScroll(ctx: Context, private val onPinch: (Float) -> Unit) : HorizontalScrollView(ctx) {
+    private val detector = ScaleGestureDetector(ctx, object : ScaleGestureDetector.SimpleOnScaleGestureListener() {
+        override fun onScale(d: ScaleGestureDetector): Boolean { onPinch(d.scaleFactor); return true }
+    })
+    var onMeasured: (Int) -> Unit = {}
+
+    init { isHorizontalScrollBarEnabled = false; clipChildren = false }
+
+    override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
+        onMeasured(View.MeasureSpec.getSize(widthMeasureSpec))
+        super.onMeasure(widthMeasureSpec, heightMeasureSpec)
+    }
+
+    override fun onInterceptTouchEvent(ev: MotionEvent): Boolean {
+        detector.onTouchEvent(ev)
+        if (detector.isInProgress || ev.pointerCount > 1) { parent?.requestDisallowInterceptTouchEvent(true); return true }
+        return super.onInterceptTouchEvent(ev)
+    }
+
+    override fun onTouchEvent(ev: MotionEvent): Boolean {
+        detector.onTouchEvent(ev)
+        if (detector.isInProgress || ev.pointerCount > 1) return true
+        return super.onTouchEvent(ev)
+    }
+}
+
+// ───────────── screen entry ─────────────
+
+private val MT_DENS_CELL = intArrayOf(176, 166, 154, 142)
+private val MT_DENS_SUB = intArrayOf(158, 150, 140, 130)
+private val MT_DENS_NODE = intArrayOf(264, 264, 240, 224)
+
+private fun noClip(g: ViewGroup): ViewGroup { g.clipChildren = false; g.clipToPadding = false; return g }
+
+private fun MainActivity.cellShape(fill: Int, stroke: Int, left: Boolean, topOnly: Boolean = false): GradientDrawable {
+    val big = cornerPx(18, containerCorner)
+    val small = if (treeCell == 0) cornerPx(6, containerCorner) else big
+    val r = if (topOnly) floatArrayOf(big, big, big, big, 0f, 0f, 0f, 0f)
+    else if (left) floatArrayOf(big, big, big, big, small, small, big, big)
+    else floatArrayOf(big, big, big, big, big, big, small, small)
+    return GradientDrawable().apply {
+        setColor(fill)
+        if (stroke != Color.TRANSPARENT) setStroke(dp(Math.max(1, outlineDp)), stroke)
+        cornerRadii = r
+    }
+}
+
+private fun MainActivity.nodeShape(fill: Int, stroke: Int, odd: Boolean): GradientDrawable {
+    val big = cornerPx(30, containerCorner)
+    val small = if (treeCell == 0) cornerPx(8, containerCorner) else big
+    val r = if (odd) floatArrayOf(big, big, big, big, big, big, small, small) else floatArrayOf(big, big, big, big, small, small, big, big)
+    return GradientDrawable().apply {
+        setColor(fill)
+        setStroke(dp(Math.max(1, outlineDp)), stroke)
+        cornerRadii = r
+    }
+}
+
+private fun MainActivity.circle(fill: Int, ring: Int): GradientDrawable = GradientDrawable().apply {
+    shape = GradientDrawable.OVAL
+    setColor(fill)
+    setStroke(dp(2), ring)
+}
+
+/**
+ * Builds the Omni path mind tree for [model] into [container] (the care-path host). State (open cells,
+ * zoom) survives re-renders while the same condition stays open.
+ */
+internal fun MainActivity.renderMindTree(container: LinearLayout, model: PathModel, toolbarHost: LinearLayout? = null) {
+    val stages = buildMindStages(model)
+    if (stages.isEmpty()) {
+        container.addView(emptyCard("No mind map yet", "This condition has no care-path steps to draw. Switch to Full tree to add steps."),
+            LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(4) })
+        return
+    }
+    if (mtFor != model.e.id) { mtFor = model.e.id; mtOpen.clear(); mtZoom = 0f }
+
+    val canvas = MtCanvas(this)
+    val frame = MtZoomFrame(this)
+    lateinit var scroll: MtScroll
+    var viewportW = 0
+    val designW = intArrayOf(dp(620))
+
+    fun clampZoom(z: Float) = z.coerceIn(0.3f, 1.8f)
+    fun applyZoom(newZ: Float, keepCenter: Boolean) {
+        val oldZ = if (mtZoom <= 0f) 1f else mtZoom
+        val cx = (scroll.scrollX + scroll.width / 2f - frame.pan) / oldZ
+        mtZoom = clampZoom(newZ)
+        frame.zoom = mtZoom
+        frame.requestLayout()
+        if (keepCenter) scroll.post { scroll.scrollTo(Math.max(0, (frame.pan + cx * mtZoom - scroll.width / 2f).toInt()), 0) }
+    }
+    fun fit() {
+        val w = if (scroll.width > 0) scroll.width else viewportW
+        if (w <= 0) return
+        mtZoom = clampZoom(w.toFloat() / designW[0])
+        frame.zoom = mtZoom
+        frame.requestLayout()
+        scroll.post { scroll.scrollTo(Math.max(0, (frame.pan + (designW[0] * mtZoom - scroll.width) / 2f).toInt()), 0) }
+    }
+
+    scroll = MtScroll(this) { f -> applyZoom((if (mtZoom <= 0f) 1f else mtZoom) * f, true) }
+    scroll.onMeasured = { w ->
+        viewportW = w
+        val pan = Math.max(dp(48), (w * 0.6f).toInt())
+        if (frame.pan != pan) frame.pan = pan
+        if (mtZoom <= 0f && w > 0) { mtZoom = clampZoom(w.toFloat() / designW[0]); frame.zoom = mtZoom; scroll.post { fit() } }
+    }
+
+    fun key(i: Int, side: String, j: Int) = "$i$side$j"
+
+    fun rebuild() {
+        val open = mtOpen
+        val openN = open.count { !it.startsWith("t") && !it.startsWith("x") }
+        val dens = if (openN <= 2) 0 else if (openN <= 6) 1 else if (openN <= 12) 2 else 3
+        val cellW = MT_DENS_CELL[dens]
+        val subW = MT_DENS_SUB[dens]
+        val bodySp = floatArrayOf(13f, 12.4f, 11.8f, 11.2f)[dens]
+        val labSp = floatArrayOf(13.5f, 12.8f, 12.2f, 11.6f)[dens]
+        var lo = false
+        var ro = false
+        stages.forEachIndexed { i, s ->
+            s.left.forEachIndexed { j, b -> if (open.contains("x" + key(i, "L", j)) && b.subs.isNotEmpty()) lo = true }
+            s.right.forEachIndexed { j, b -> if (open.contains("x" + key(i, "R", j)) && b.subs.isNotEmpty()) ro = true }
+        }
+        fun sn(o: Boolean) = 150 + cellW + 17 + (if (o) subW + 13 else 0) + 26
+        designW[0] = dp(2 * Math.max(sn(lo), sn(ro)))
+
+        canvas.removeAllViews()
+        val tree = noClip(LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }) as LinearLayout
+        canvas.addView(tree, FrameLayout.LayoutParams(designW[0], -2))
+        val geos = ArrayList<MtGeo>()
+
+        stages.forEachIndexed { i, s ->
+            val c = treeColor(s.kind)
+            val st = noClip(LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }) as LinearLayout
+            val hidden = open.contains("t$i")
+
+            // trunk medallion — the +/− circle sits BELOW the cell, not on top of it:
+            // wrap is a vertical column (cell, then circle), so the circle can never
+            // cover the timing chip at the bottom of the cell.
+            val wrap = noClip(LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }) as LinearLayout
+            val node = LinearLayout(this).apply {
+                orientation = LinearLayout.VERTICAL
+                gravity = Gravity.CENTER_HORIZONTAL
+                setPadding(dp(14), dp(10), dp(14), dp(10))
+                background = nodeShape(blend(cardBg(), c, if (dark) 0.16f else 0.10f), blend(lineColor(), c, 0.75f), i % 2 == 0)
+            }
+            node.addView(TextView(this).apply {
+                text = "%02d".format(i + 1) + "  \u00b7  " + s.typeLabel.uppercase()
+                textSize = ts(9.5f)
+                letterSpacing = 0.1f
+                setTypeface(typeface, Typeface.BOLD)
+                setTextColor(c)
+                gravity = Gravity.CENTER
+            })
+            node.addView(TextView(this).apply {
+                text = s.title
+                textSize = ts(if (dens >= 2) 14.5f else 16f)
+                setTypeface(Typeface.SERIF, Typeface.BOLD)
+                setTextColor(fg())
+                gravity = Gravity.CENTER
+                setPadding(0, dp(2), 0, 0)
+            })
+            if (s.time.isNotBlank()) node.addView(TextView(this).apply {
+                text = mtText(s.time, false)
+                textSize = ts(10.5f)
+                setTypeface(Typeface.MONOSPACE, Typeface.BOLD)
+                setTextColor(c)
+                gravity = Gravity.CENTER
+                setPadding(dp(9), dp(2), dp(9), dp(2))
+                background = GradientDrawable().apply { cornerRadius = dp(99).toFloat(); setColor(blend(cardBg(), c, 0.06f)); setStroke(dp(1), blend(lineColor(), c, 0.45f)) }
+            }, LinearLayout.LayoutParams(-2, -2).apply { topMargin = dp(5) })
+            wrap.addView(node, LinearLayout.LayoutParams(dp(MT_DENS_NODE[dens]), -2).apply { gravity = Gravity.CENTER_HORIZONTAL })
+            val tg = TextView(this).apply {
+                text = if (hidden) "+" else "\u2212"
+                textSize = ts(20f)
+                setTypeface(typeface, Typeface.BOLD)
+                setTextColor(if (hidden) cardBg() else c)
+                gravity = Gravity.CENTER
+                background = circle(if (hidden) c else cardBg(), c)
+                contentDescription = "Show or hide the branches of this step"
+                setOnClickListener { toggleKey("t$i", i, scroll, { mtRebuild() }) }
+            }
+            // Circle hangs 6dp below the cell, centred — it is a sibling of the
+            // cell now, not an overlay pinned to its bottom edge.
+            wrap.addView(tg, LinearLayout.LayoutParams(dp(36), dp(36)).apply { gravity = Gravity.CENTER_HORIZONTAL; topMargin = dp(6) })
+            st.addView(wrap, LinearLayout.LayoutParams(-1, -2))
+
+            val leftCells = ArrayList<MtCell>()
+            val rightCells = ArrayList<MtCell>()
+            if (!hidden) {
+                val row = noClip(LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }) as LinearLayout
+                for (side in listOf("L", "R")) {
+                    val left = side == "L"
+                    val list = if (left) s.left else s.right
+                    val colv = noClip(LinearLayout(this).apply {
+                        orientation = LinearLayout.VERTICAL
+                        gravity = if (left) Gravity.END else Gravity.START
+                        if (left) setPadding(0, 0, dp(150), 0) else setPadding(dp(150), 0, 0, 0)
+                    }) as LinearLayout
+                    list.forEachIndexed { j, b ->
+                        val k = key(i, side, j)
+                        val showSubs = open.contains("x$k") && b.subs.isNotEmpty()
+                        val subViews = ArrayList<View>()
+                        val bw = noClip(LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }) as LinearLayout
+                        val cellBox = noClip(FrameLayout(this)) as FrameLayout
+                        val card = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+                        val isOpen = open.contains(k)
+                        buildCell(card, b, c, left, isOpen, false, cellW, labSp, bodySp) { toggleKey(k, i, scroll, { mtRebuild() }) }
+                        cellBox.addView(card, FrameLayout.LayoutParams(dp(cellW), -2).apply { if (left) leftMargin = dp(17) else rightMargin = dp(17) })
+                        var pm: View? = null
+                        if (b.subs.isNotEmpty()) {
+                            pm = TextView(this).apply {
+                                text = if (showSubs) "\u2212" else "+"
+                                textSize = ts(18f)
+                                setTypeface(typeface, Typeface.BOLD)
+                                setTextColor(Color.WHITE)
+                                gravity = Gravity.CENTER
+                                background = circle(if (showSubs) blend(Color.GRAY, c, 0.55f) else Color.rgb(if (dark) 102 else 141, if (dark) 115 else 154, if (dark) 106 else 144), cardBg())
+                                contentDescription = "Show or hide sub-branches of ${b.label}"
+                                setOnClickListener { toggleSubs("x$k", k, i, scroll, { mtRebuild() }) }
+                            }
+                            cellBox.addView(pm, FrameLayout.LayoutParams(dp(32), dp(32), Gravity.TOP or (if (left) Gravity.START else Gravity.END)).apply { topMargin = dp(1) })
+                        }
+                        val sc = noClip(LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }) as LinearLayout
+                        if (showSubs) {
+                            b.subs.forEachIndexed { m, sb ->
+                                val sk = k + "s" + m
+                                val scard = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+                                buildCell(scard, sb, c, left, open.contains(sk), true, subW, labSp - 0.6f, bodySp) { toggleKey(sk, i, scroll, { mtRebuild() }) }
+                                sc.addView(scard, LinearLayout.LayoutParams(dp(subW), -2).apply { bottomMargin = dp(8) })
+                                subViews.add(scard)
+                            }
+                        }
+                        if (left) {
+                            if (showSubs) bw.addView(sc, LinearLayout.LayoutParams(-2, -2).apply { marginEnd = dp(13) })
+                            bw.addView(cellBox, LinearLayout.LayoutParams(-2, -2))
+                        } else {
+                            bw.addView(cellBox, LinearLayout.LayoutParams(-2, -2))
+                            if (showSubs) bw.addView(sc, LinearLayout.LayoutParams(-2, -2).apply { marginStart = dp(13) })
+                        }
+                        colv.addView(bw, LinearLayout.LayoutParams(-2, -2).apply { bottomMargin = dp(10) })
+                        (if (left) leftCells else rightCells).add(MtCell(card, pm, subViews))
+                    }
+                    row.addView(colv, LinearLayout.LayoutParams(0, -2, 1f))
+                }
+                st.addView(row, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(24) })
+            }
+            tree.addView(st, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(if (dens >= 2) 16 else 30) })
+            geos.add(MtGeo(node, s.kind, leftCells, rightCells))
+        }
+        canvas.layoutParams = FrameLayout.LayoutParams(designW[0], -2)
+        canvas.geo = geos
+        canvas.lineShape = treeLineShape
+        canvas.lineStyle = treeLineStyle
+        canvas.linePx = dp(treeLineDp).toFloat()
+        canvas.dotFill = cardBg()
+        canvas.lineColorOf = { k -> treeLineColor(k) }
+        frame.requestLayout()
+        canvas.invalidate()
+    }
+    mtRebuild = { rebuild() }
+
+    frame.addView(canvas, FrameLayout.LayoutParams(designW[0], -2))
+    scroll.addView(frame, FrameLayout.LayoutParams(-2, -2))
+    rebuild()
+
+    // toolbar
+    val bar = FlowLayout(this).apply { horizontalGap = dp(6); verticalGap = dp(6) }
+    bar.addView(detailAction("\u2212 Zoom") { applyZoom((if (mtZoom <= 0f) 1f else mtZoom) - 0.1f, true) })
+    bar.addView(detailAction("+ Zoom") { applyZoom((if (mtZoom <= 0f) 1f else mtZoom) + 0.1f, true) })
+    bar.addView(detailAction("Fit") { fit() })
+    bar.addView(detailAction("Expand all") {
+        mtOpen.clear()
+        stages.forEachIndexed { i, s ->
+            listOf("L" to s.left, "R" to s.right).forEach { (sd, list) ->
+                list.forEachIndexed { j, b ->
+                    val k = key(i, sd, j)
+                    mtOpen.add(k)
+                    if (b.subs.isNotEmpty()) { mtOpen.add("x$k"); b.subs.indices.forEach { m -> mtOpen.add(k + "s" + m) } }
+                }
+            }
+        }
+        rebuild()
+    })
+    bar.addView(detailAction("Collapse all") { mtOpen.clear(); rebuild() })
+    bar.addView(detailAction("Trunk only") { mtOpen.clear(); stages.indices.forEach { mtOpen.add("t$it") }; rebuild() })
+    (toolbarHost ?: container).addView(bar, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(4) })
+    (toolbarHost ?: container).addView(TextView(this).apply {
+        text = mtText("Plain text is from the database; {{dotted text}} was added to fill a gap and needs review. Tap a name for its card, the circle for sub-branches. Pinch to zoom, drag to move.", false)
+        textSize = ts(10f)
+        setTextColor(muted())
+    }, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(4) })
+    container.addView(scroll, LinearLayout.LayoutParams(-1, -2))
+}
+
+/** Builds one cell (header label + optional card) into [card]. */
+private fun MainActivity.buildCell(
+    card: LinearLayout, b: MtBranch, c: Int, left: Boolean, open: Boolean, sub: Boolean,
+    widthDp: Int, labSp: Float, bodySp: Float, onLabel: () -> Unit
+) {
+    val warnLine = Color.rgb(223, 154, 38)
+    val tone = if (b.warn) warnLine else c
+    val fill = if (sub) blend(cardBg(), c, 0.04f) else cardBg()
+    val stroke = if (open) tone else blend(lineColor(), tone, 0.55f)
+    card.background = cellShape(if (b.warn) blend(cardBg(), warnLine, 0.16f) else fill, stroke, left)
+    val lb = TextView(this).apply {
+        text = (if (b.warn) "\u26a0 " else "") + b.label
+        textSize = ts(labSp)
+        setTypeface(typeface, if (open) Typeface.BOLD else Typeface.NORMAL)
+        setTextColor(if (open) cardBg() else fg())
+        minHeight = dp(34)
+        gravity = Gravity.CENTER_VERTICAL
+        setPadding(dp(11), dp(5), dp(11), dp(5))
+        background = if (open) cellShape(tone, Color.TRANSPARENT, left, true) else null
+        isClickable = true
+        contentDescription = (if (open) "Close " else "Open ") + b.label
+        setOnClickListener { onLabel() }
+    }
+    card.addView(lb, LinearLayout.LayoutParams(-1, -2))
+    if (open) {
+        card.addView(View(this).apply { setBackgroundColor(blend(lineColor(), tone, 0.45f)) }, LinearLayout.LayoutParams(-1, dp(1)))
+        val body = TextView(this).apply {
+            text = mtText(b.body, b.src.startsWith("Added"))
+            textSize = ts(bodySp)
+            setTextColor(fg())
+            setLineSpacing(0f, 1.18f)
+            setPadding(dp(11), dp(7), dp(11), dp(4))
+            movementMethod = LinkMovementMethod.getInstance()
+            linksClickable = true
+        }
+        card.addView(body, LinearLayout.LayoutParams(-1, -2))
+        card.addView(TextView(this).apply {
+            text = b.src
+            textSize = ts(9.5f)
+            setTextColor(muted())
+            setPadding(dp(11), 0, dp(11), dp(7))
+        }, LinearLayout.LayoutParams(-2, -2))
+    }
+}
+
+/** The scroll host above the tree: the page ScrollView that should keep the tapped step in place. */
+private fun View.pageScroll(): ScrollView? {
+    var p = parent
+    while (p != null) { if (p is ScrollView) return p; p = (p as? View)?.parent }
+    return null
+}
+
+private fun MainActivity.toggleKey(k: String, stageIdx: Int, anchor: View, rebuild: () -> Unit) {
+    if (mtOpen.contains(k)) mtOpen.remove(k) else mtOpen.add(k)
+    pinAndRebuild(stageIdx, anchor, rebuild)
+}
+
+private fun MainActivity.toggleSubs(xk: String, k: String, stageIdx: Int, anchor: View, rebuild: () -> Unit) {
+    if (mtOpen.contains(xk)) { mtOpen.remove(xk); mtOpen.removeAll { it.startsWith(k + "s") } } else mtOpen.add(xk)
+    pinAndRebuild(stageIdx, anchor, rebuild)
+}
+
+/** Rebuilds, then scrolls so the stage the user touched stays where it was on screen. */
+private fun MainActivity.pinAndRebuild(stageIdx: Int, anchor: View, rebuild: () -> Unit) {
+    val sv = anchor.pageScroll()
+    val yBefore = sv?.scrollY ?: 0
+    rebuild()
+    // vertical drift is small because only the touched stage changes height; keep the page position
+    sv?.post { sv.scrollTo(sv.scrollX, yBefore) }
+}
+

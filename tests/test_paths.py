@@ -244,7 +244,8 @@ class ShippedDatabaseTests(unittest.TestCase):
         self.assertGreater(q('SELECT COUNT(*) FROM path_step_dose'), 0)
         self.assertGreater(q('SELECT COUNT(*) FROM path_source'), 0)
         # v34: step summaries are derived by the app (PathModel.summaryOf), so none are stored.
-        self.assertEqual(q("SELECT COUNT(*) FROM path_attr"), 0)
+        # v38: only the gap-fill keys may exist (added / timing_src / role / switch / group)
+        self.assertEqual(q("SELECT COUNT(*) FROM path_attr WHERE key NOT IN ('added','timing_src','role','switch','group')"), 0)
         # v34: every condition is either graded (severity + timing) or an ungraded concept.
         graded = q("SELECT COUNT(DISTINCT entity_id) FROM facet WHERE kind = 'severity'")
         self.assertEqual(q("SELECT COUNT(*) FROM entity WHERE type = 'CON'") - graded, 55)

@@ -72,11 +72,8 @@ internal fun MainActivity.openCarePath(entityId: String) {
     val k = knowledge() ?: return
     if (k.entity(entityId) == null) { toast("This entry could not be found."); return }
     if (paths() == null) { toast("The care-path store is not available."); return }
-    selectedCompare.clear()
-    selectedCompare.add(entityId)
-    compareScope = "CON"
+    omniId = entityId
     selectTab(TAB_COMPARE)
-    showPathComparison()
 }
 
 /** Shipped tree roots (phases) in clinical/time order. */
@@ -92,7 +89,7 @@ internal fun shippedChildren(model: PathModel): Map<Long, List<PathStep>> =
  *  user-authored rows too. */
 internal fun PathModel.summaryOf(step: PathStep): String {
     if (step.shipped) attrs[step.id]?.firstOrNull { it.key == "summary" }?.let { return it.value }
-    val lead = step.detail.trim().replace(Regex("\\s+"), " ")
+    val lead = step.detail.noAdded().trim().replace(Regex("\\s+"), " ")
     return buildString {
         append(step.title)
         if (step.timingLabel.isNotBlank()) append("  [").append(step.timingLabel).append(']')
@@ -114,7 +111,7 @@ internal fun MainActivity.pathPhaseCell(model: PathModel, phase: PathStep, full:
             if (step.category.isNotBlank()) head.append("  (").append(carePathCategoryLabel(step.category)).append(')')
             if (step.line.isNotBlank()) head.append("  (").append(lineDisplay(step.line)).append(')')
             out.add(head.toString())
-            step.detail.takeIf { it.isNotBlank() }?.let { out.add("$pad    ${it.take(260)}") }
+            step.detail.noAdded().takeIf { it.isNotBlank() }?.let { out.add("$pad    ${it.take(260)}") }
             model.findings[step.id]?.takeIf { it.isNotEmpty() }?.let { fs ->
                 out.add("$pad    Expected findings: " + fs.joinToString("; ") { it.text })
             }
@@ -123,13 +120,14 @@ internal fun MainActivity.pathPhaseCell(model: PathModel, phase: PathStep, full:
                     val pop = populationDisplay(d.population)
                     out.add("$pad    • " +
                         (if (pop.isNotBlank()) "$pop: " else "") +
-                        (d.route?.takeIf { it.isNotBlank() }?.let { "$it " } ?: "") + d.doseText +
-                        (d.durationText?.takeIf { it.isNotBlank() }?.let { " — $it" } ?: "") +
+                        (d.route?.takeIf { it.isNotBlank() }?.let { "$it " } ?: "") + d.doseText.noAdded() +
+                        (d.frequencyText?.takeIf { it.isNotBlank() }?.let { ", ${it.noAdded()}" } ?: "") +
+                        (d.durationText?.takeIf { it.isNotBlank() }?.let { " — ${it.noAdded()}" } ?: "") +
                         (d.sourceTag?.takeIf { it.isNotBlank() }?.let { "  ($it)" } ?: ""))
                 }
             }
-            model.attrs[step.id]?.filter { it.key != "summary" }?.takeIf { it.isNotEmpty() }?.let { at ->
-                out.add("$pad    " + at.joinToString("; ") { attrKeyDisplay(it.key) + ": " + it.value })
+            model.attrs[step.id]?.filter { it.key != "summary" && it.key !in MT_HIDDEN_ATTRS }?.takeIf { it.isNotEmpty() }?.let { at ->
+                out.add("$pad    " + at.joinToString("; ") { attrKeyDisplay(it.key) + ": " + it.value.noAdded() })
             }
             model.sources[step.id]?.takeIf { it.isNotEmpty() }?.let { ps ->
                 out.add("$pad    Source: " + ps.first().source +
@@ -599,7 +597,7 @@ private fun MainActivity.stepRow(step: PathStep, depth: Int, childCount: Int, mo
 
     if (step.detail.isNotBlank()) {
         card.addView(TextView(this).apply {
-            text = step.detail
+            text = step.detail.noAdded()
             textSize = ts(11.5f)
             setTextColor(muted())
             setLineSpacing(0f, 1.15f)
@@ -628,8 +626,9 @@ private fun MainActivity.stepRow(step: PathStep, depth: Int, childCount: Int, mo
                 append("\u2022 ")
                 if (pop.isNotBlank()) append(pop).append(": ")
                 if (!d.route.isNullOrBlank()) append(d.route).append(" ")
-                append(d.doseText)
-                d.durationText?.takeIf { it.isNotBlank() }?.let { append(" \u2014 ").append(it) }
+                append(d.doseText.noAdded())
+                d.frequencyText?.takeIf { it.isNotBlank() }?.let { append(", ").append(it.noAdded()) }
+                d.durationText?.takeIf { it.isNotBlank() }?.let { append(" \u2014 ").append(it.noAdded()) }
                 d.sourceTag?.takeIf { it.isNotBlank() }?.let { append("  (").append(it).append(')') }
             }
         }
@@ -641,10 +640,10 @@ private fun MainActivity.stepRow(step: PathStep, depth: Int, childCount: Int, mo
             setPadding(0, dp(5), 0, 0)
         }, LinearLayout.LayoutParams(-1, -2))
     }
-    val attrs = model.attrs[step.id]?.filter { it.key != "summary" }
+    val attrs = model.attrs[step.id]?.filter { it.key != "summary" && it.key !in MT_HIDDEN_ATTRS }
     if (!attrs.isNullOrEmpty()) {
         card.addView(TextView(this).apply {
-            text = "Details\n" + attrs.joinToString("\n") { "\u2022 " + attrKeyDisplay(it.key) + ": " + it.value }
+            text = "Details\n" + attrs.joinToString("\n") { "\u2022 " + attrKeyDisplay(it.key) + ": " + it.value.noAdded() }
             textSize = ts(11f)
             setTextColor(fg())
             setLineSpacing(0f, 1.2f)
@@ -965,7 +964,7 @@ private fun MainActivity.pathPlainText(model: PathModel): String = buildString {
             // v30: the per-step summary leads every exported entry (same line the Compare tab shows).
             val sum = model.summaryOf(s).replace("\n", " ")
             if (sum.isNotBlank() && sum != s.title) append("  ".repeat(depth)).append("   ").append(sum).append('\n')
-            if (s.detail.isNotBlank()) append("  ".repeat(depth)).append("   ").append(s.detail.replace("\n", " ")).append('\n')
+            if (s.detail.isNotBlank()) append("  ".repeat(depth)).append("   ").append(s.detail.noAdded().replace("\n", " ")).append('\n')
             // v6/v7 shipped content in exports: findings, dosing, attributes, then provenance.
             model.findings[s.id]?.takeIf { it.isNotEmpty() }?.let { fs ->
                 append("  ".repeat(depth)).append("   Expected findings:\n")
@@ -978,15 +977,16 @@ private fun MainActivity.pathPlainText(model: PathModel): String = buildString {
                     append("  ".repeat(depth)).append("     • ")
                     if (pop.isNotBlank()) append(pop).append(": ")
                     if (!d.route.isNullOrBlank()) append(d.route).append(" ")
-                    append(d.doseText)
-                    d.durationText?.takeIf { it.isNotBlank() }?.let { append(" — ").append(it) }
+                    append(d.doseText.noAdded())
+                    d.frequencyText?.takeIf { it.isNotBlank() }?.let { append(", ").append(it.noAdded()) }
+                    d.durationText?.takeIf { it.isNotBlank() }?.let { append(" — ").append(it.noAdded()) }
                     d.sourceTag?.takeIf { it.isNotBlank() }?.let { append("  (").append(it).append(')') }
                     append('\n')
                 }
             }
-            model.attrs[s.id]?.takeIf { it.isNotEmpty() }?.let { at ->
+            model.attrs[s.id]?.filter { it.key !in MT_HIDDEN_ATTRS }?.takeIf { it.isNotEmpty() }?.let { at ->
                 append("  ".repeat(depth)).append("   Details:\n")
-                at.forEach { a -> append("  ".repeat(depth)).append("     • ").append(attrKeyDisplay(a.key)).append(": ").append(a.value).append('\n') }
+                at.forEach { a -> append("  ".repeat(depth)).append("     • ").append(attrKeyDisplay(a.key)).append(": ").append(a.value.noAdded()).append('\n') }
             }
             model.sources[s.id]?.takeIf { it.isNotEmpty() }?.let { ps ->
                 append("  ".repeat(depth)).append("   Sources:\n")

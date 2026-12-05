@@ -20,7 +20,7 @@ failures, dangling path parents/references, path nodes without a summary or prov
 cycles in the path forest, regression of the frozen hot-query plans, app-query
 incompatibility vs the v7 asset, or failure of any extension proof.
 """
-import argparse, hashlib, json, os, re, shutil, sqlite3, sys, tempfile, time, zlib
+import os, argparse, hashlib, json, os, re, shutil, sqlite3, sys, tempfile, time, zlib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -444,6 +444,10 @@ def import_base(s, d, pack_id, pack_seq, v7_built, prev_path=None):
         d.execute('INSERT INTO path_node_source VALUES (?,?,?,?)',
                   (r['step_id'], r['ord'], tag_of[r['source']], loc))
         n_psrc += 1
+    # v38: counts reflect the gap-filled tables (base import + enrichment)
+    n_node = d.execute('SELECT COUNT(*) FROM path_node').fetchone()[0]
+    n_dose = d.execute('SELECT COUNT(*) FROM path_node_dose').fetchone()[0]
+    n_psrc = d.execute('SELECT COUNT(*) FROM path_node_source').fetchone()[0]
     REPORT['counts'].update(path_nodes=n_node, path_findings=n_find, path_doses=n_dose,
                             path_sources=n_psrc, path_conditions=len(conds),
                             locators_relative=loc_rel[0], locators_absolute=loc_rel[1])
@@ -453,7 +457,10 @@ def import_base(s, d, pack_id, pack_seq, v7_built, prev_path=None):
         terms = {t for t in re.split(r'[^a-z0-9]+', r['name'].lower()) if t}
         for (a,) in s.execute('SELECT alias_norm FROM alias WHERE entity_id = ?', (r['id'],)):
             terms |= {t for t in a.split() if t}
-        d.execute('INSERT INTO entity_fts(docid, terms) VALUES (?,?)', (r['rowid'], ' '.join(sorted(terms))))
+        # v38: docid MUST be the final k_entity rowid (rows are inserted ORDER BY id, so the
+        # intermediate rowid differs); the old mapping made 'acute rheumatic fever' hit another entity.
+        rid = d.execute('SELECT rowid FROM k_entity WHERE entity_id = ?', (r['id'],)).fetchone()[0]
+        d.execute('INSERT INTO entity_fts(docid, terms) VALUES (?,?)', (rid, ' '.join(sorted(terms))))
     for r in s.execute('SELECT e.rowid, e.id FROM entity e WHERE e.type = "ORG" ORDER BY e.rowid'):
         doc = s.execute('SELECT doc FROM organism_doc WHERE entity_id = ?', (r['id'],)).fetchone()[0]
         try:
@@ -468,7 +475,7 @@ def import_base(s, d, pack_id, pack_seq, v7_built, prev_path=None):
                 for x in v: yield from leaves(x)
         text = ' '.join(l.lower() for l in leaves(o))
         d.execute('INSERT INTO organism_fts(docid, profile) VALUES (?,?)',
-                  (r['rowid'], ' '.join(t for t in re.split(r'[^a-z0-9]+', text) if t)))
+                  (d.execute('SELECT rowid FROM k_entity WHERE entity_id = ?', (r['id'],)).fetchone()[0], ' '.join(t for t in re.split(r'[^a-z0-9]+', text) if t)))
     d.execute("INSERT INTO entity_fts(entity_fts) VALUES ('optimize')")
     d.execute("INSERT INTO organism_fts(organism_fts) VALUES ('optimize')")
 
@@ -479,6 +486,12 @@ def import_base(s, d, pack_id, pack_seq, v7_built, prev_path=None):
                          ('o_path_node', 'extra', 'json', 'Overlay-born child lists (findings/doses/sources)')):
         d.execute('INSERT INTO k_field_registry VALUES (?,?,?,?,?)', (t, f, vt, ds, pack_seq))
     import_profile(d, pack_seq)
+    # v38: gap-fill AFTER the profile facets exist (they drive onset/urgency/course timing)
+    import enrich_paths
+    enrich_paths.enrich(d, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'data-src', 'condition_timeline.json'), REPORT)
+    REPORT['counts'].update(path_nodes=d.execute('SELECT COUNT(*) FROM path_node').fetchone()[0],
+                            path_doses=d.execute('SELECT COUNT(*) FROM path_node_dose').fetchone()[0],
+                            path_sources=d.execute('SELECT COUNT(*) FROM path_node_source').fetchone()[0])
     REPORT['counts']['field_registry'] = q(d, 'SELECT COUNT(*) FROM k_field_registry')[0][0]
     return disclaimer
 
@@ -620,18 +633,25 @@ def validate(d, out_path, src):
                 'link': q(src, 'SELECT COUNT(*) FROM link')[0][0],
                 'path_step': q(src, 'SELECT COUNT(*) FROM path_step')[0][0]}
     got, ok = {}, True
+    ADDED = "(SELECT node_id FROM path_node_attr WHERE key = 'added')"   # v38 gap-fill rows are excluded from the v7 parity check
     for name in expected:
         n = q(d, f'SELECT COUNT(*) FROM {name}')[0][0]
+        if name == 'path_step':
+            n -= q(d, f'SELECT COUNT(*) FROM path_node WHERE node_id IN {ADDED}')[0][0]
         got[name] = n
         if n != expected[name]:
             ok = False
     for name in ('alias', 'path_step_finding', 'path_step_dose', 'path_source'):
         a = q(src, f'SELECT COUNT(*) FROM {name}')[0][0]
         b = q(d, f'SELECT COUNT(*) FROM {name}')[0][0]
+        if name == 'path_step_dose':
+            b -= q(d, f'SELECT COUNT(*) FROM path_node_dose WHERE node_id IN {ADDED}')[0][0]
+        if name == 'path_source':
+            b -= q(d, f'SELECT COUNT(*) FROM path_node_source WHERE node_id IN {ADDED}')[0][0]
         got[name] = b
         if a != b:
             ok = False
-    got['path_attr'] = q(d, 'SELECT COUNT(*) FROM path_attr')[0][0]     # summaries are derived by the app now
+    got['path_attr'] = q(d, "SELECT COUNT(*) FROM path_node_attr WHERE key NOT IN ('added','timing_src','role','switch','group')")[0][0]   # v38 keys are intentional     # summaries are derived by the app now
     ok = ok and got['path_attr'] == 0
     rep['compat_view_counts'] = got
     rep['compat_view_counts_match'] = ok

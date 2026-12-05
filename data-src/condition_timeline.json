@@ -1,0 +1,761 @@
+{
+ "CON:acute-rheumatic-fever": {
+  "present": [
+   {
+    "group": "Major criteria (5)",
+    "title": "Migratory polyarthritis",
+    "detail": "Hot, swollen large joints, moving from joint to joint. {{Earliest sign; responds dramatically to aspirin.}}",
+    "timing": "About week 3",
+    "min": 2,
+    "max": 4,
+    "unit": "week"
+   },
+   {
+    "group": "Major criteria (5)",
+    "title": "Carditis",
+    "detail": "Pancarditis with valvulitis, mainly mitral. {{Look for a new murmur and a long PR interval.}}",
+    "timing": "Weeks 3–4",
+    "min": 3,
+    "max": 4,
+    "unit": "week"
+   },
+   {
+    "group": "Major criteria (5)",
+    "title": "Sydenham chorea",
+    "detail": "Involuntary movements. {{Late sign; may be the only feature.}}",
+    "timing": "Weeks 8–12",
+    "min": 8,
+    "max": 12,
+    "unit": "week"
+   },
+   {
+    "group": "Major criteria (5)",
+    "title": "Erythema marginatum",
+    "detail": "Pink macular rash on the trunk. {{Uncommon.}}",
+    "timing": "From about week 4",
+    "min": 4,
+    "max": 8,
+    "unit": "week"
+   },
+   {
+    "group": "Major criteria (5)",
+    "title": "Subcutaneous nodules",
+    "detail": "Painless nodules over bony prominences. {{Uncommon.}}",
+    "timing": "From about week 4",
+    "min": 4,
+    "max": 8,
+    "unit": "week"
+   },
+   {
+    "group": "Minor criteria (4)",
+    "title": "Fever and arthralgia",
+    "detail": "Minor criteria in the revised Jones criteria.",
+    "timing": "Weeks 2–4",
+    "min": 2,
+    "max": 4,
+    "unit": "week"
+   },
+   {
+    "group": "Minor criteria (4)",
+    "title": "Raised ESR/CRP and prolonged PR interval",
+    "detail": "Raised ESR and CRP; prolonged PR interval on ECG.",
+    "timing": "Weeks 2–4",
+    "min": 2,
+    "max": 4,
+    "unit": "week"
+   }
+  ],
+  "treat": [
+   {
+    "category": "corticosteroid",
+    "title": "Prednisone (severe carditis)",
+    "role": "option",
+    "detail": "{{For severe carditis when aspirin alone is not enough.}}",
+    "timing": "Days 1–21, then taper",
+    "min": 1,
+    "max": 3,
+    "unit": "week",
+    "doses": [
+     {
+      "pop": "any",
+      "route": "PO",
+      "dose": "{{1–2 mg/kg/day (max 60 mg)}}",
+      "freq": "{{once daily}}",
+      "dur": "{{1–3 weeks, then taper over 2–3 weeks}}"
+     }
+    ]
+   },
+   {
+    "category": "prophylaxis",
+    "title": "Secondary prophylaxis: benzathine penicillin G",
+    "role": "first-line",
+    "detail": "Prevents recurrence after the acute attack. Started when the attack settles and continued for years.",
+    "timing": "From the end of the acute attack",
+    "min": 4,
+    "max": 6,
+    "unit": "week",
+    "doses": [
+     {
+      "pop": "any",
+      "route": "IM",
+      "dose": "1,200,000 units if 27 kg or more; 600,000 units if under 27 kg",
+      "freq": "every 3–4 weeks",
+      "dur": "{{5 to 10 years or to age 21 (longer with persistent valve disease)}}"
+     }
+    ]
+   },
+   {
+    "category": "prophylaxis",
+    "title": "Secondary prophylaxis: oral penicillin V",
+    "role": "alternative",
+    "detail": "Daily oral option when injections are not used. {{Less reliable than IM because of adherence.}}",
+    "timing": "From the end of the acute attack",
+    "min": 4,
+    "max": 6,
+    "unit": "week",
+    "switch": "{{Use when IM injections are refused or unavailable.}}",
+    "doses": [
+     {
+      "pop": "any",
+      "route": "PO",
+      "dose": "{{250 mg}}",
+      "freq": "{{twice daily}}",
+      "dur": "{{same duration as IM prophylaxis}}"
+     }
+    ]
+   },
+   {
+    "category": "prophylaxis",
+    "title": "How long prophylaxis lasts",
+    "role": "option",
+    "detail": "The database says lifelong. {{Guidelines set it by severity: no carditis, 5 years or to age 21; carditis without residual valve disease, 10 years or to age 21; persistent valve disease, 10 years or to age 40, sometimes lifelong.}}",
+    "timing": "Years",
+    "min": 60,
+    "max": 120,
+    "unit": "month"
+   }
+  ],
+  "complications": [
+   {
+    "title": "Permanent valve damage → rheumatic heart disease",
+    "timing": "Years after repeated attacks",
+    "min": 60,
+    "max": 240,
+    "unit": "month",
+    "detail": "Chronic inflammation, fibrosis and scarring of the valves; the mitral valve is most often affected.",
+    "cause": "Recurrent attacks of rheumatic fever. Each recurrence raises the risk of permanent damage.",
+    "treat": "Continuous secondary prophylaxis; diuretics and ACE inhibitors for heart failure; balloon valvuloplasty for pure mitral stenosis; valve repair or replacement for severe symptomatic disease."
+   },
+   {
+    "title": "Recurrent rheumatic fever",
+    "timing": "Any time, most in the first 5 years",
+    "min": 0,
+    "max": 60,
+    "unit": "month",
+    "detail": "{{A new Group A strep infection in a sensitised person can restart the attack.}}",
+    "cause": "{{New Group A streptococcal pharyngitis.}}",
+    "treat": "{{Prevented by secondary prophylaxis; treat as a new attack.}}"
+   }
+  ]
+ },
+ "CON:streptococcal-pharyngitis": {
+  "present": [
+   {
+    "group": "Onset",
+    "title": "Sudden sore throat and fever",
+    "detail": "Painful swallowing, fever, tender anterior cervical nodes, tonsillar exudate; usually no cough.",
+    "timing": "Day 2–5 after exposure",
+    "min": 2,
+    "max": 5,
+    "unit": "day",
+    "src": "added"
+   },
+   {
+    "group": "Course",
+    "title": "Peak symptoms",
+    "detail": "Symptoms are worst around days 2–3 and settle by day 3–5 even without treatment (faster with antibiotics).",
+    "timing": "Days 2–5",
+    "min": 2,
+    "max": 5,
+    "unit": "day",
+    "src": "added"
+   },
+   {
+    "group": "Course",
+    "title": "Scarlet fever rash (some)",
+    "detail": "Fine sandpaper rash with flushed cheeks and strawberry tongue.",
+    "timing": "Day 1–2 of illness",
+    "min": 1,
+    "max": 2,
+    "unit": "day",
+    "src": "added"
+   }
+  ],
+  "complications": [
+   {
+    "title": "Peritonsillar abscess",
+    "timing": "Days 3–7 of illness",
+    "min": 3,
+    "max": 7,
+    "unit": "day",
+    "detail": "Collection beside the tonsil with severe one-sided pain, trismus and a muffled voice.",
+    "cause": "Spread of untreated or inadequately treated tonsillar infection.",
+    "treat": "Needle aspiration or incision and drainage, with antibiotics."
+   },
+   {
+    "title": "Acute rheumatic fever",
+    "timing": "2–4 weeks after the throat infection",
+    "min": 2,
+    "max": 4,
+    "unit": "week",
+    "detail": "Delayed autoimmune illness affecting joints, heart, brain and skin.",
+    "cause": "Immune cross-reaction to Group A strep after untreated pharyngitis.",
+    "treat": "Penicillin to eradicate, anti-inflammatory drugs, then secondary prophylaxis."
+   },
+   {
+    "title": "Post-streptococcal glomerulonephritis",
+    "timing": "1–3 weeks after pharyngitis",
+    "min": 1,
+    "max": 3,
+    "unit": "week",
+    "detail": "Cola-coloured urine, oedema and hypertension.",
+    "cause": "Immune-complex injury of the glomeruli after strep infection.",
+    "treat": "Supportive: salt and fluid restriction, diuretics and antihypertensives; antibiotics only if infection persists."
+   }
+  ]
+ },
+ "CON:bacterial-pharyngitis": {
+  "present": [
+   {
+    "group": "Onset",
+    "title": "Sudden sore throat and fever",
+    "detail": "Painful swallowing, fever, tender anterior cervical nodes, tonsillar exudate; usually no cough.",
+    "timing": "Day 2–5 after exposure",
+    "min": 2,
+    "max": 5,
+    "unit": "day",
+    "src": "added"
+   },
+   {
+    "group": "Course",
+    "title": "Peak symptoms",
+    "detail": "Symptoms are worst around days 2–3 and settle by day 3–5 even without treatment (faster with antibiotics).",
+    "timing": "Days 2–5",
+    "min": 2,
+    "max": 5,
+    "unit": "day",
+    "src": "added"
+   },
+   {
+    "group": "Course",
+    "title": "Scarlet fever rash (some)",
+    "detail": "Fine sandpaper rash with flushed cheeks and strawberry tongue.",
+    "timing": "Day 1–2 of illness",
+    "min": 1,
+    "max": 2,
+    "unit": "day",
+    "src": "added"
+   }
+  ],
+  "complications": [
+   {
+    "title": "Peritonsillar abscess",
+    "timing": "Days 3–7 of illness",
+    "min": 3,
+    "max": 7,
+    "unit": "day",
+    "detail": "Collection beside the tonsil with severe one-sided pain, trismus and a muffled voice.",
+    "cause": "Spread of untreated or inadequately treated tonsillar infection.",
+    "treat": "Needle aspiration or incision and drainage, with antibiotics."
+   },
+   {
+    "title": "Acute rheumatic fever",
+    "timing": "2–4 weeks after the throat infection",
+    "min": 2,
+    "max": 4,
+    "unit": "week",
+    "detail": "Delayed autoimmune illness affecting joints, heart, brain and skin.",
+    "cause": "Immune cross-reaction to Group A strep after untreated pharyngitis.",
+    "treat": "Penicillin to eradicate, anti-inflammatory drugs, then secondary prophylaxis."
+   },
+   {
+    "title": "Post-streptococcal glomerulonephritis",
+    "timing": "1–3 weeks after pharyngitis",
+    "min": 1,
+    "max": 3,
+    "unit": "week",
+    "detail": "Cola-coloured urine, oedema and hypertension.",
+    "cause": "Immune-complex injury of the glomeruli after strep infection.",
+    "treat": "Supportive: salt and fluid restriction, diuretics and antihypertensives; antibiotics only if infection persists."
+   }
+  ]
+ },
+ "CON:measles": {
+  "present": [
+   {
+    "group": "Prodrome",
+    "title": "Fever, cough, coryza, conjunctivitis",
+    "detail": "The three Cs with rising fever.",
+    "timing": "Days 0–4 of illness",
+    "min": 0,
+    "max": 4,
+    "unit": "day",
+    "src": "added"
+   },
+   {
+    "group": "Prodrome",
+    "title": "Koplik spots",
+    "detail": "White spots on the buccal mucosa; pathognomonic.",
+    "timing": "1–2 days before the rash",
+    "min": 1,
+    "max": 2,
+    "unit": "day",
+    "src": "added"
+   },
+   {
+    "group": "Rash",
+    "title": "Maculopapular rash",
+    "detail": "Starts on the face and behind the ears, spreads downward to the trunk and limbs.",
+    "timing": "Day 3–5 of illness; fades by day 7–10",
+    "min": 3,
+    "max": 10,
+    "unit": "day",
+    "src": "added"
+   },
+   {
+    "group": "Rash",
+    "title": "Exposure to symptom onset",
+    "detail": "Incubation period before the prodrome starts.",
+    "timing": "10–14 days after exposure",
+    "min": 10,
+    "max": 14,
+    "unit": "day",
+    "src": "added"
+   }
+  ],
+  "complications": [
+   {
+    "title": "Otitis media and pneumonia",
+    "timing": "During illness: days 3–10",
+    "min": 3,
+    "max": 10,
+    "unit": "day",
+    "detail": "Most common complications; pneumonia causes most measles deaths.",
+    "cause": "Viral damage with secondary bacterial infection.",
+    "treat": "Antibiotics for secondary bacterial infection; vitamin A; supportive care."
+   },
+   {
+    "title": "Measles encephalitis",
+    "timing": "Days to 2 weeks after the rash",
+    "min": 1,
+    "max": 2,
+    "unit": "week",
+    "detail": "About 1 in 1,000 cases with fever, seizures and confusion.",
+    "cause": "Direct viral or immune-mediated brain inflammation.",
+    "treat": "Supportive care; seizure control."
+   },
+   {
+    "title": "Subacute sclerosing panencephalitis",
+    "timing": "7–10 years after infection",
+    "min": 84,
+    "max": 120,
+    "unit": "month",
+    "detail": "Fatal progressive brain disease.",
+    "cause": "Persistent defective measles virus in the brain.",
+    "treat": "Supportive; prevented by vaccination."
+   }
+  ]
+ },
+ "CON:varicella": {
+  "present": [
+   {
+    "group": "Prodrome",
+    "title": "Low fever, malaise",
+    "detail": "Mild prodrome, more marked in adults.",
+    "timing": "1–2 days before the rash",
+    "min": 1,
+    "max": 2,
+    "unit": "day",
+    "src": "added"
+   },
+   {
+    "group": "Rash",
+    "title": "Vesicles in crops",
+    "detail": "Itchy red macules become vesicles on the trunk and face; new crops appear over several days.",
+    "timing": "Days 1–5 of the rash",
+    "min": 1,
+    "max": 5,
+    "unit": "day",
+    "src": "added"
+   },
+   {
+    "group": "Rash",
+    "title": "Crusting",
+    "detail": "All lesions crust over; no longer infectious once all are crusted.",
+    "timing": "Day 6–7 of the rash",
+    "min": 6,
+    "max": 7,
+    "unit": "day",
+    "src": "added"
+   },
+   {
+    "group": "Rash",
+    "title": "Exposure to rash",
+    "detail": "Incubation period.",
+    "timing": "10–21 days after exposure",
+    "min": 10,
+    "max": 21,
+    "unit": "day",
+    "src": "added"
+   }
+  ],
+  "complications": [
+   {
+    "title": "Secondary bacterial skin infection",
+    "timing": "Days 4–7 of the rash",
+    "min": 4,
+    "max": 7,
+    "unit": "day",
+    "detail": "Impetigo, cellulitis or invasive group A strep.",
+    "cause": "Scratching and skin barrier breakdown.",
+    "treat": "Antibiotics; treat group A strep early."
+   },
+   {
+    "title": "Varicella pneumonia",
+    "timing": "Days 3–5 of the rash",
+    "min": 3,
+    "max": 5,
+    "unit": "day",
+    "detail": "More frequent in adults and pregnancy.",
+    "cause": "Viral lung infection.",
+    "treat": "Aciclovir; supportive and respiratory care."
+   },
+   {
+    "title": "Herpes zoster (shingles)",
+    "timing": "Years to decades later",
+    "min": 120,
+    "max": 600,
+    "unit": "month",
+    "detail": "Reactivation of latent virus in a dermatome.",
+    "cause": "Latent varicella virus in dorsal root ganglia.",
+    "treat": "Antivirals started within 72 hours of the rash; vaccination prevents it."
+   }
+  ]
+ },
+ "CON:influenza": {
+  "present": [
+   {
+    "group": "Illness",
+    "title": "Abrupt fever, myalgia, headache",
+    "detail": "Sudden onset of fever, aches, dry cough and prostration.",
+    "timing": "Day 1–4 after exposure",
+    "min": 1,
+    "max": 4,
+    "unit": "day",
+    "src": "added"
+   },
+   {
+    "group": "Illness",
+    "title": "Peak",
+    "detail": "Fever and systemic symptoms are worst on days 2–3 and ease by day 5–7.",
+    "timing": "Days 2–3",
+    "min": 2,
+    "max": 3,
+    "unit": "day",
+    "src": "added"
+   },
+   {
+    "group": "Recovery",
+    "title": "Cough and fatigue",
+    "detail": "Cough and tiredness can last longer than the fever.",
+    "timing": "Up to 2 weeks",
+    "min": 1,
+    "max": 2,
+    "unit": "week",
+    "src": "added"
+   }
+  ],
+  "complications": [
+   {
+    "title": "Primary viral pneumonia",
+    "timing": "Days 2–5",
+    "min": 2,
+    "max": 5,
+    "unit": "day",
+    "detail": "Rapid breathlessness and hypoxia, mostly in high-risk patients.",
+    "cause": "Direct viral infection of the lung.",
+    "treat": "Oseltamivir started as early as possible plus oxygen and supportive care."
+   },
+   {
+    "title": "Secondary bacterial pneumonia",
+    "timing": "Days 4–7, after initial improvement",
+    "min": 4,
+    "max": 7,
+    "unit": "day",
+    "detail": "Fever returns after a recovery phase with productive cough.",
+    "cause": "Bacterial infection of virus-damaged airways (pneumococcus, Staphylococcus aureus).",
+    "treat": "Antibiotics covering pneumococcus and Staphylococcus aureus."
+   }
+  ]
+ },
+ "CON:infectious-mononucleosis": {
+  "present": [
+   {
+    "group": "Prodrome",
+    "title": "Fatigue and malaise",
+    "detail": "Mild fever and tiredness before the main illness.",
+    "timing": "1–2 weeks before the sore throat",
+    "min": 1,
+    "max": 2,
+    "unit": "week",
+    "src": "added"
+   },
+   {
+    "group": "Illness",
+    "title": "Fever, sore throat, lymphadenopathy",
+    "detail": "Exudative pharyngitis and posterior cervical nodes.",
+    "timing": "Weeks 1–3 of illness",
+    "min": 1,
+    "max": 3,
+    "unit": "week",
+    "src": "added"
+   },
+   {
+    "group": "Illness",
+    "title": "Splenomegaly",
+    "detail": "Spleen enlarges and is fragile.",
+    "timing": "Weeks 2–3",
+    "min": 2,
+    "max": 3,
+    "unit": "week",
+    "src": "added"
+   },
+   {
+    "group": "Exposure",
+    "title": "Incubation",
+    "detail": "Time from exposure to symptoms.",
+    "timing": "4–6 weeks",
+    "min": 4,
+    "max": 6,
+    "unit": "week",
+    "src": "added"
+   }
+  ],
+  "complications": [
+   {
+    "title": "Splenic rupture",
+    "timing": "Weeks 2–3 of illness",
+    "min": 2,
+    "max": 3,
+    "unit": "week",
+    "detail": "Left upper abdominal or shoulder-tip pain after minor trauma or none.",
+    "cause": "Fragile, enlarged spleen.",
+    "treat": "Emergency surgical assessment; avoid contact sports for 3–4 weeks."
+   },
+   {
+    "title": "Airway obstruction",
+    "timing": "First week of illness",
+    "min": 1,
+    "max": 1,
+    "unit": "week",
+    "detail": "Marked tonsillar swelling with stridor or drooling.",
+    "cause": "Lymphoid tissue swelling.",
+    "treat": "Corticosteroids and airway support."
+   }
+  ]
+ },
+ "CON:malaria": {
+  "present": [
+   {
+    "group": "Illness",
+    "title": "Fever, chills, sweats, headache",
+    "detail": "Cyclical fever paroxysms with rigors; may be irregular at first.",
+    "timing": "7–30 days after infection",
+    "min": 7,
+    "max": 30,
+    "unit": "day",
+    "src": "added"
+   },
+   {
+    "group": "Illness",
+    "title": "Paroxysm cycle",
+    "detail": "Fever every 48 hours with P. vivax or P. ovale and every 72 hours with P. malariae.",
+    "timing": "Every 2–3 days",
+    "min": 2,
+    "max": 3,
+    "unit": "day",
+    "src": "added"
+   },
+   {
+    "group": "Course",
+    "title": "Relapse (vivax, ovale)",
+    "detail": "Dormant liver stages reactivate.",
+    "timing": "Weeks to months later",
+    "min": 1,
+    "max": 12,
+    "unit": "month",
+    "src": "added"
+   }
+  ],
+  "complications": [
+   {
+    "title": "Cerebral malaria",
+    "timing": "Days after fever onset, usually within 1 week if untreated",
+    "min": 1,
+    "max": 7,
+    "unit": "day",
+    "detail": "Impaired consciousness or seizures in P. falciparum infection.",
+    "cause": "Parasitised red cells blocking brain capillaries.",
+    "treat": "IV artesunate as an emergency, with seizure and glucose management."
+   },
+   {
+    "title": "Severe anaemia and hypoglycaemia",
+    "timing": "During the first week",
+    "min": 1,
+    "max": 7,
+    "unit": "day",
+    "detail": "Haemolysis and impaired glucose production.",
+    "cause": "Red cell destruction by parasites and quinine.",
+    "treat": "Transfusion and glucose; treat the infection."
+   }
+  ]
+ },
+ "CON:acute-appendicitis": {
+  "present": [
+   {
+    "group": "Course",
+    "title": "Periumbilical pain, anorexia, nausea",
+    "detail": "Vague central pain with loss of appetite.",
+    "timing": "First 6–12 hours",
+    "min": 6,
+    "max": 12,
+    "unit": "hour",
+    "src": "added"
+   },
+   {
+    "group": "Course",
+    "title": "Pain migrates to the right iliac fossa",
+    "detail": "Localised, worse on movement or coughing; low-grade fever.",
+    "timing": "12–24 hours",
+    "min": 12,
+    "max": 24,
+    "unit": "hour",
+    "src": "added"
+   }
+  ],
+  "complications": [
+   {
+    "title": "Perforation and peritonitis",
+    "timing": "After 24–48 hours of symptoms",
+    "min": 24,
+    "max": 72,
+    "unit": "hour",
+    "detail": "Sudden relief then worsening, with fever and generalised rigidity.",
+    "cause": "Obstructed, inflamed appendix wall dies and ruptures.",
+    "treat": "Emergency surgery with IV antibiotics and fluids."
+   },
+   {
+    "title": "Appendiceal abscess",
+    "timing": "Days after perforation",
+    "min": 3,
+    "max": 7,
+    "unit": "day",
+    "detail": "Mass with swinging fever.",
+    "cause": "Contained rupture.",
+    "treat": "Drainage with antibiotics; interval appendicectomy as needed."
+   }
+  ]
+ },
+ "CON:acute-bacterial-meningitis": {
+  "present": [
+   {
+    "group": "Onset",
+    "title": "Fever, headache, neck stiffness",
+    "detail": "Classic triad with photophobia and vomiting; may be less obvious in infants.",
+    "timing": "Over hours",
+    "min": 1,
+    "max": 24,
+    "unit": "hour",
+    "src": "added"
+   },
+   {
+    "group": "Onset",
+    "title": "Reduced consciousness, seizures, petechial rash",
+    "detail": "Marks severe disease and possible meningococcaemia.",
+    "timing": "Within the first 24 hours",
+    "min": 1,
+    "max": 24,
+    "unit": "hour",
+    "src": "added"
+   }
+  ],
+  "complications": [
+   {
+    "title": "Seizures",
+    "timing": "First 48 hours",
+    "min": 1,
+    "max": 2,
+    "unit": "day",
+    "detail": "Occur in a fifth or more of cases.",
+    "cause": "Cortical irritation and inflammation.",
+    "treat": "Benzodiazepines, then antiepileptics if recurrent."
+   },
+   {
+    "title": "Hearing loss and neurological deficit",
+    "timing": "Weeks to months after recovery",
+    "min": 1,
+    "max": 6,
+    "unit": "month",
+    "detail": "Sensorineural deafness is the most common sequel.",
+    "cause": "Inflammatory damage to the cochlea and brain.",
+    "treat": "Audiology follow-up and rehabilitation; dexamethasone with early antibiotics reduces risk."
+   }
+  ]
+ },
+ "CON:bacterial-meningitis": {
+  "present": [
+   {
+    "group": "Onset",
+    "title": "Fever, headache, neck stiffness",
+    "detail": "Classic triad with photophobia and vomiting; may be less obvious in infants.",
+    "timing": "Over hours",
+    "min": 1,
+    "max": 24,
+    "unit": "hour",
+    "src": "added"
+   },
+   {
+    "group": "Onset",
+    "title": "Reduced consciousness, seizures, petechial rash",
+    "detail": "Marks severe disease and possible meningococcaemia.",
+    "timing": "Within the first 24 hours",
+    "min": 1,
+    "max": 24,
+    "unit": "hour",
+    "src": "added"
+   }
+  ],
+  "complications": [
+   {
+    "title": "Seizures",
+    "timing": "First 48 hours",
+    "min": 1,
+    "max": 2,
+    "unit": "day",
+    "detail": "Occur in a fifth or more of cases.",
+    "cause": "Cortical irritation and inflammation.",
+    "treat": "Benzodiazepines, then antiepileptics if recurrent."
+   },
+   {
+    "title": "Hearing loss and neurological deficit",
+    "timing": "Weeks to months after recovery",
+    "min": 1,
+    "max": 6,
+    "unit": "month",
+    "detail": "Sensorineural deafness is the most common sequel.",
+    "cause": "Inflammatory damage to the cochlea and brain.",
+    "treat": "Audiology follow-up and rehabilitation; dexamethasone with early antibiotics reduces risk."
+   }
+  ]
+ }
+}

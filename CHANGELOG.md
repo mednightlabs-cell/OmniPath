@@ -1,5 +1,48 @@
 # Changelog
 
+## v39.1 (app 9.2.1) — curated timelines for 10 more conditions
+
+- `data-src/condition_timeline.json` now holds curated per-symptom timelines (onset, peak, recovery) and timed complications with cause and best treatment for: streptococcal and bacterial pharyngitis, measles, varicella, influenza, infectious mononucleosis, malaria, acute appendicitis, acute and plain bacterial meningitis (plus acute rheumatic fever from v38). Added rows show with dotted underline.
+- Where the database already had a complication of the same name it is updated in place; where it used a different name (for example "Encephalitis (1 in 1000 cases)" next to "Measles encephalitis") both remain.
+- Rebuilt database `s11-1091d441fcc9039f623c5285`; release checks and path tests pass. All curated text is a draft for clinician review.
+
+
+## v39 "Claude version" (app 9.2.0) — full release
+
+Everything in v38 and v38.1, plus:
+- **The Omni path tab opens the map straight away.** A search bar sits at the top of the tab with the mind map loaded directly below it: the last condition you viewed (else the first selected one, else acute rheumatic fever). Typing in the bar lists matching conditions over the map; choosing one loads its map in place. No separate picker page.
+- Omni path tab = search bar + mind map only. Compare is the third option of the Search tab (Search, Symptoms, Compare). Mind-map wires never share a stretch of line (trunk spine, one horizontal branch per cell, bus plus stubs for sub-branches).
+- v38 content stays: Omni path as a mind tree, per-condition timing for every phase, 3,518 timed presentation steps, 557 added treatment options with doses and roles, dotted added text, search index fix, Theme Studio "Omni path tree" (cell shape, line corners, style, weight, step colours, line colour).
+- Changed in this release: `OmniPathTab.kt`, `app/build.gradle.kts` (versionCode 98), `CHANGELOG.md`.
+- Added and derived database content is an unreviewed draft layer; only acute rheumatic fever has a curated per-symptom timeline (`data-src/condition_timeline.json`).
+
+
+## v38.1 (app 9.0.1) — mind map in the Omni path tab only, Compare moved to Search
+
+- **Omni path tab = the mind map and nothing else.** A condition header (Change / Open page), a compact toolbar, and the map filling the rest of the screen. Choosing a condition anywhere in the app (condition page button, compare bar) opens it here. The condition page keeps Summary and Full tree.
+- **Compare moved to the Search tab** as the third option after Symptoms (Search, Symptoms, Compare). The selection count badge now sits on the Search tab.
+- **Wires no longer overlap**: one straight trunk spine; every branch leaves the spine at its own height and runs horizontally to its cell; sub-branches leave the circle to a bus beside the sub column with one stub each. Theme Studio "Line corners": Curved, Soft, Sharp.
+- Files: `OmniPathTab.kt` (new), `MindTreeView.kt`, `Tabs.kt`, `PathScreen.kt`, `Compare.kt`, `EntityScreen.kt`, `MainActivity.kt`, `ThemeStudio.kt`, `CHANGELOG.md`, `app/build.gradle.kts`. No database change.
+- Not compiled here: build the APK and send any compiler output.
+
+## v38 (app 9.0.0) — Omni path mind tree, gap-filled timing and doses, search fix
+
+### Omni path is now a mind tree
+- Vertical trunk of numbered stage medallions (cause → presentation → diagnosis → treatment stages → complications → follow-up). Each stage has left and right branches; each branch has sub-branches (+/− circle on its outer side); tapping a name opens its card in place. Several cells can be open at once. A circle under every stage hides or shows its branches; toolbar: zoom −/+, Fit, Expand all, Collapse all, Trunk only. Pinch to zoom, drag to pan.
+- Structure follows `omnipath_demo.html`: arc wires (drawn from the laid-out geometry in `MtCanvas`), leaf-shaped cells, density steps as more cells open, dotted underline on added text. The tree is built from the care-path rows of every condition (`MindTreeModel.kt`: stage mapping; `MindTreeView.kt`: views, wires, zoom/pan).
+- Condition page and the Omni path tab both show it (segmented control: **Mind map**, Summary, Full tree). Summary and Full tree now also show dose frequency and hide the new bookkeeping attributes.
+- **Theme Studio → Omni path tree**: cell shape (leaf/rounded, radius follows Containers & cards), line shape (curved/straight/elbow), line style (solid/dashed/dotted), line weight, step colours (per step type, or one unified colour), custom line colour.
+
+### Database (build_v11.py + tools/enrich_paths.py + data-src/condition_timeline.json)
+- **Search fixed.** `entity_fts` / `organism_fts` used the intermediate row ids as docids while `k_entity` is inserted ordered by id, so every hit pointed at another entity ("acute rheumatic fever" returned "Intradermal Nevus"). Docids now come from the final `k_entity` rowid; verified that all 2,637 entities are found by their own name.
+- **Timing everywhere.** Every phase of every condition (918) carries a condition-specific label derived from its profile (onset, urgency, window, course) instead of one generic window; 1,947 complications with the generic "Course of illness" label got a specific, keyword-derived timing; derived timings are flagged (`timing_src=derived`) and shown dotted.
+- **Presentation phase** added to every condition (3,518 timed feature steps from the recorded clinical features; acute rheumatic fever has a curated timeline: arthritis week 3, carditis weeks 3–4, chorea weeks 8–12, skin signs from week 4, major/minor groups).
+- **All treatment options.** 557 TREATS relationships that were missing from the paths are now steps; doses are copied from the same drug's other entries (267 rows); every treatment step has a role (first-line / alternative / option) and switch text; acute rheumatic fever gets prednisone, oral penicillin V and prophylaxis durations with doses.
+- Added text is marked `{{…}}` (and `added=1`) so it is shown with a dotted underline until reviewed; added rows carry the source `omni-fill-v38`.
+- Build gates: v7 parity checks exclude added rows; `tests/test_paths.py` updated (stale phase title, allowed new attr keys).
+- **Not clinically reviewed.** Added and derived content is a draft layer. Conditions other than acute rheumatic fever have rule-derived timing and no curated per-symptom timeline yet: extend `data-src/condition_timeline.json`.
+- Not compiled here: build the APK and send any compiler output.
+
 ## v34 (app 8.9.6) — one database, packed text, condition severity and timing
 
 ### Database (schema v11 is now the shipped asset)

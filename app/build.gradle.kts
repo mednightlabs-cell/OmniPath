@@ -11,8 +11,8 @@ android {
         applicationId = "com.pathogenguide.app"
         minSdk = 24
         targetSdk = 34
-        versionCode = 95
-        versionName = "8.9.6"
+        versionCode = 99
+        versionName = "9.2.1 (v39 Claude version)"
     }
 
     compileOptions {
