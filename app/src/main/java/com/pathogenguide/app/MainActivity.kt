@@ -57,6 +57,14 @@ import kotlin.math.max
 import kotlin.math.min
 
 class MainActivity : AppCompatActivity() {
+    // v40 (item 3): one ViewModel per screen; state lives there, view/Job handles stay below.
+    private val searchVm: SearchViewModel by viewModels()
+    private val mindTreeVm: MindTreeViewModel by viewModels()
+    private val exploreVm: ExploreViewModel by viewModels()
+    private val compareVm: CompareViewModel by viewModels()
+    private val toolsVm: ToolsViewModel by viewModels()
+    private val optionsVm: OptionsViewModel by viewModels()
+
     internal lateinit var root: FrameLayout
     internal lateinit var main: LinearLayout
     internal lateinit var homeScroll: RecyclerView
@@ -80,16 +88,30 @@ class MainActivity : AppCompatActivity() {
     internal var searchBody: LinearLayout? = null
     internal var searchResults: LinearLayout? = null
     internal var searchList: LinearLayout? = null
+    internal var searchAdapter: SearchResultsAdapter? = null
+    internal var searchRecycler: RecyclerView? = null
     internal var searchItems: List<HomeItem> = emptyList()
     internal var searchInput: EditText? = null
     internal var searchJob: Job? = null
-    internal var searchText = ""
-    internal var searchMode = 0          // 0 search, 1 symptoms (differential), 2 compare
-    internal val symptomTerms = ArrayList<String>()   // committed symptom chips (max MAX_SYMPTOMS)
+    // Search state — thin delegates; every existing reader/writer compiles unchanged.
+    internal var searchText: String
+        get() = searchVm.ui.value.text
+        set(v) { searchVm.setText(v) }
+    internal var searchMode: Int
+        get() = searchVm.ui.value.mode
+        set(v) { searchVm.setMode(v) }
+    // A real MutableList, so symptomTerms.add/remove/clear/contains/size/toList() all work verbatim.
+    internal val symptomTerms: MutableList<String> get() = searchVm.symptomTerms
     internal var symptomHolder: LinearLayout? = null
-    internal var compareScope = "CON"    // CON | ORG | DRG: what the Compare tab searches; conditions (care paths) are the main scope
-    internal var searchScope = "ALL"     // ALL | CON | DRG | ORG
-    internal var filtersOpen = false
+    internal var compareScope: String
+        get() = searchVm.ui.value.compareScope
+        set(v) { searchVm.setCompareScope(v) }
+    internal var searchScope: String
+        get() = searchVm.ui.value.scope
+        set(v) { searchVm.setScope(v) }
+    internal var filtersOpen: Boolean
+        get() = searchVm.ui.value.filtersOpen
+        set(v) { searchVm.setFiltersOpen(v) }
     internal var filterToggle: TextView? = null
 
     internal var comparisonOverlay: FrameLayout? = null
@@ -619,9 +641,14 @@ class MainActivity : AppCompatActivity() {
     // and the care-path block embedded on the condition page (v31), so all three stay in step.
     internal var cmpPathView = 0
     internal var omniId: String? = null              // condition shown in the Omni path tab (mind map only)
-    internal val mtOpen = hashSetOf<String>()       // open cells / sub-branches / hidden trunk steps of the mind tree
-    internal var mtFor = ""
-    internal var mtZoom = 0f                        // 0 = fit on first layout
+    // MindTree state.
+    internal val mtOpen: MutableSet<String> get() = mindTreeVm.open   // clear/add/remove/removeAll/contains
+    internal var mtFor: String?
+        get() = mindTreeVm.forId
+        set(v) { mindTreeVm.forId = v }
+    internal var mtZoom: Float
+        get() = mindTreeVm.zoom
+        set(v) { mindTreeVm.zoom = v }
     internal var mtRebuild: () -> Unit = {}
     internal var treeCell = ThemeDefaults.TREE_CELL
     internal var treeLineShape = ThemeDefaults.TREE_LINE_SHAPE
