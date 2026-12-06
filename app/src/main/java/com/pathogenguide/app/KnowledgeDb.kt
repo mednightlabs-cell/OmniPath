@@ -4,11 +4,22 @@ import android.content.Context
 import android.database.Cursor
 import android.database.sqlite.SQLiteDatabase
 import android.util.Log
+import android.util.LruCache
 import org.json.JSONObject
 import java.io.ByteArrayInputStream
 import java.io.File
+import java.io.IOException
 import java.util.Locale
 import java.util.zip.InflaterInputStream
+
+/**
+ * Shown in place of a section, profile or packed text that could not be decompressed. A corrupt or
+ * truncated blob is a storage/install fault, not a logic error: the app degrades to a readable
+ * notice rather than crashing in the middle of a clinical lookup.
+ */
+internal const val CONTENT_UNAVAILABLE =
+    "Content unavailable. This entry could not be read from the offline database. " +
+        "Reinstalling or updating the app restores it."
 
 /**
  * Read-only access to the offline knowledge graph shipped as assets/knowledge.db
@@ -47,7 +58,7 @@ class KnowledgeDb private constructor(private val db: SQLiteDatabase) {
     )
 
     private fun <T> query(sql: String, args: List<String> = emptyList(), read: (Cursor) -> T): List<T> {
-        val out = ArrayList<T>()
+        val out = mutableListOf<T>()
         db.rawQuery(sql, args.toTypedArray()).use { c ->
             while (c.moveToNext()) out.add(read(c))
         }
@@ -57,8 +68,13 @@ class KnowledgeDb private constructor(private val db: SQLiteDatabase) {
     private fun str(c: Cursor, i: Int): String = if (c.isNull(i)) "" else c.getString(i)
 
     /** Text columns stored zlib-compressed (section bodies, organism profiles). */
-    private fun inflate(blob: ByteArray): String =
+    private fun inflate(blob: ByteArray): String = try {
         InflaterInputStream(ByteArrayInputStream(blob)).bufferedReader(Charsets.UTF_8).use { it.readText() }
+    } catch (e: IOException) {
+        // ZipException (corrupt/truncated stream) and EOFException both land here.
+        Log.e("KnowledgeDb", "inflate failed for a ${blob.size}-byte blob", e)
+        CONTENT_UNAVAILABLE
+    }
 
     private fun row(c: Cursor) = Row(str(c, 0), str(c, 1), str(c, 2), str(c, 3), str(c, 4), str(c, 5), str(c, 6))
 
@@ -92,7 +108,7 @@ class KnowledgeDb private constructor(private val db: SQLiteDatabase) {
         }
     }
 
-    private val dictionaries = HashMap<Int, ByteArray>()
+    private val dictionaries = mutableMapOf<Int, ByteArray>()
 
     @Synchronized
     private fun dictionary(dictId: Int): ByteArray = dictionaries.getOrPut(dictId) {
@@ -111,9 +127,8 @@ class KnowledgeDb private constructor(private val db: SQLiteDatabase) {
     // ───────────── organism profiles ─────────────
 
     // Recently used profiles, so reopening a card or detail page does not inflate and parse the JSON again.
-    private val docCache = object : LinkedHashMap<String, JSONObject>(32, 0.75f, true) {
-        override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, JSONObject>?) = size > DOC_CACHE_SIZE
-    }
+    // v40: android.util.LruCache — bounded, thread-safe, and self-documenting.
+    private val docCache = LruCache<String, JSONObject>(DOC_CACHE_SIZE)
 
     /** The full profile of an organism by entity id ("ORG:…"), or null if unknown. */
     fun organismDoc(entityId: String): JSONObject? = organismDocs(listOf(entityId))[entityId]
@@ -121,14 +136,17 @@ class KnowledgeDb private constructor(private val db: SQLiteDatabase) {
     /** Profiles for several organisms in one query. Ids that are not organisms are ignored. */
     fun organismDocs(entityIds: List<String>): Map<String, JSONObject> {
         if (entityIds.isEmpty()) return emptyMap()
-        val found = HashMap<String, JSONObject>()
-        val missing = ArrayList<String>()
-        synchronized(docCache) { entityIds.forEach { id -> docCache[id]?.let { found[id] = it } ?: missing.add(id) } }
+        val found = mutableMapOf<String, JSONObject>()
+        val missing = mutableListOf<String>()
+        entityIds.forEach { id -> docCache.get(id)?.let { found[id] = it } ?: missing.add(id) }
         if (missing.isNotEmpty()) {
             val loaded = query("SELECT entity_id, doc FROM organism_doc WHERE entity_id IN (${placeholders(missing.size)})", missing) { c ->
-                str(c, 0) to JSONObject(inflate(c.getBlob(1)))
+                str(c, 0) to runCatching { JSONObject(inflate(c.getBlob(1))) }.getOrElse { e ->
+                    Log.e("KnowledgeDb", "organism_doc unreadable for ${str(c, 0)}", e)
+                    JSONObject()
+                }
             }
-            synchronized(docCache) { loaded.forEach { (id, doc) -> docCache[id] = doc; found[id] = doc } }
+            loaded.forEach { (id, doc) -> docCache.put(id, doc); found[id] = doc }
         }
         return found
     }
@@ -147,14 +165,44 @@ class KnowledgeDb private constructor(private val db: SQLiteDatabase) {
 
     // ───────────── lists: browse, search, count ─────────────
 
-    /** One page of [spec] results. Blank text browses alphabetically; otherwise best matches first. */
+    // v40 (item 20): a blank free-text query with no type/system/class/filter narrowing would scan the
+    // whole entity table; short-circuit to an empty result so the UI falls back to bookmarks/history.
+    private fun BrowseSpec.isEmptyQuery(): Boolean =
+        text.isBlank() && types.isEmpty() && system == null && classId == null &&
+            filters.all { it.value.isEmpty() } && entityIds.isEmpty()
+
+    // v40: some Android builds ship SQLite without FTS5. Probe once; if MATCH is unavailable, the app
+    // keeps working via the alias-LIKE fallback already in addTextFilter.
+    val fts5Available: Boolean by lazy {
+        try { db.rawQuery("SELECT count(*) FROM entity_fts WHERE entity_fts MATCH 'a*'", null).use { it.moveToFirst() }; true }
+        catch (e: android.database.SQLException) { false }
+    }
+
+    /** One page of [spec] results. Blank text browses alphabetically; otherwise best matches first,
+     *  with FTS5 bm25 relevance breaking ties inside each name-match tier (v40). */
     fun browse(spec: BrowseSpec, limit: Int, offset: Int): List<Row> {
+        if (spec.isEmptyQuery()) return emptyList()
         val where = Where().also { addFilters(it, spec) }
         val phrase = normalize(spec.text)
-        val order = if (phrase.isEmpty()) "e.name_norm, e.id" else "${rankExpression()}, length(e.name), e.name_norm, e.id"
-        // Bind order follows the SQL text: WHERE arguments first, then the ORDER BY rank arguments.
-        val args = ArrayList<String>(where.args)
-        if (phrase.isNotEmpty()) args.addAll(rankArgs(phrase))
+        val words = phrase.split(' ').filter { it.isNotEmpty() }.take(MAX_QUERY_WORDS)
+        val ftsTable = if (spec.deep) "organism_fts" else "entity_fts"
+        val match = words.joinToString(" ") { "$it*" }
+        // bm25 is only valid when a MATCH actually hit; mirror addTextFilter's probe so the
+        // alias-LIKE fallback path never tries to bm25() (which would be a query error).
+        val useFts = fts5Available && phrase.isNotEmpty() && words.isNotEmpty() &&
+            query("SELECT 1 FROM $ftsTable WHERE $ftsTable MATCH ? LIMIT 1", listOf(match)) { 1 }.isNotEmpty()
+        val order = when {
+            phrase.isEmpty() -> "e.name_norm, e.id"
+            useFts -> "${rankExpression()}, " +
+                "(SELECT bm25($ftsTable) FROM $ftsTable WHERE $ftsTable MATCH ? AND rowid = e.rowid), " +
+                "length(e.name), e.name_norm, e.id"
+            else -> "${rankExpression()}, length(e.name), e.name_norm, e.id"
+        }
+        val args = where.args.toMutableList()
+        if (phrase.isNotEmpty()) {
+            args.addAll(rankArgs(phrase))      // 4 placeholders in rankExpression()
+            if (useFts) args.add(match)        // 1 placeholder in the bm25 subquery, after the rank args
+        }
         return query(
             "SELECT e.id, e.name, e.type, e.subtitle, e.system, e.summary, e.tags FROM entity e " +
                 "WHERE ${where.sql()} ORDER BY $order LIMIT $limit OFFSET $offset",
@@ -177,13 +225,14 @@ class KnowledgeDb private constructor(private val db: SQLiteDatabase) {
 
     /** Total number of results for [spec], for the result counter. */
     fun count(spec: BrowseSpec): Int {
+        if (spec.isEmptyQuery()) return 0
         val where = Where().also { addFilters(it, spec) }
         return query("SELECT COUNT(*) FROM entity e WHERE ${where.sql()}", where.args) { c -> c.getInt(0) }.first()
     }
 
     private class Where {
-        private val clauses = ArrayList<String>()
-        val args = ArrayList<String>()
+        private val clauses = mutableListOf<String>()
+        val args = mutableListOf<String>()
         fun add(clause: String, vararg values: String) { clauses.add(clause); args.addAll(values) }
         fun sql(): String = if (clauses.isEmpty()) "1 = 1" else clauses.joinToString(" AND ")
     }
@@ -213,8 +262,8 @@ class KnowledgeDb private constructor(private val db: SQLiteDatabase) {
         val words = phrase.split(' ').filter { it.isNotEmpty() }.take(MAX_QUERY_WORDS)
         if (words.isEmpty()) return
         val match = words.joinToString(" ") { "$it*" }
-        if (query("SELECT 1 FROM $ftsTable WHERE $ftsTable MATCH ? LIMIT 1", listOf(match)) { 1 }.isNotEmpty()) {
-            where.add("e.rowid IN (SELECT docid FROM $ftsTable WHERE $ftsTable MATCH ?)", match)
+        if (fts5Available && query("SELECT 1 FROM $ftsTable WHERE $ftsTable MATCH ? LIMIT 1", listOf(match)) { 1 }.isNotEmpty()) {
+            where.add("e.rowid IN (SELECT rowid FROM $ftsTable WHERE $ftsTable MATCH ?)", match)
         } else {
             words.forEach { where.add("e.id IN (SELECT entity_id FROM alias WHERE alias_norm LIKE ?)", "%$it%") }
         }
