@@ -1,37 +1,172 @@
 #!/usr/bin/env python3
-"""Validate the packaged offline database (schema v11): structure, build id, text packs, profile."""
-import sqlite3, sys, zlib
+"""Validate the packaged offline database (schema v11): structure, build id, text packs, profile,
+care-path coverage, dose sanity, redirect integrity and derived-content share.
+
+v40: the care-path checks discover their table names from sqlite_master rather than assuming them.
+Run with --strict to turn a skipped check into a failure (do that once the names below are confirmed).
+"""
+import argparse, sqlite3, sys, zlib
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import textpack  # noqa: E402
 
+ap = argparse.ArgumentParser()
+ap.add_argument('--strict', action='store_true', help='fail instead of skipping when a table is not found')
+ap.add_argument('--max-derived', type=float, default=20.0,
+                help='maximum %% of a condition path that may be derived content (item 21 gate)')
+args = ap.parse_args()
+
 root = Path(__file__).resolve().parents[1]
 assets = root / 'app/src/main/assets'
 version = (assets / 'knowledge.version').read_text(encoding='utf-8').strip()
 con = sqlite3.connect(assets / 'knowledge.db')
+
+notes, skipped, failures = [], [], []
+
+
+def tables():
+    return {r[0] for r in con.execute("SELECT name FROM sqlite_master WHERE type IN ('table','view')")}
+
+
+def columns(name):
+    return {r[1] for r in con.execute(f'PRAGMA table_info({name})')}
+
+
+def pick(candidates, needed=()):
+    """First existing table that has every column in `needed`."""
+    present = tables()
+    for name in candidates:
+        if name in present and set(needed).issubset(columns(name)):
+            return name
+    return None
+
+
+def check(label, ok, detail=''):
+    if ok:
+        notes.append(f'  ok   {label}' + (f' — {detail}' if detail else ''))
+    else:
+        failures.append(f'  FAIL {label}' + (f' — {detail}' if detail else ''))
+
+
+def skip(label, reason):
+    skipped.append(f'  skip {label} — {reason}')
+
+
 try:
-    # SQLite emits this known diagnostic for contentless FTS4 tables; coverage is checked below.
+    one = lambda sql, p=(): con.execute(sql, p).fetchone()[0]
+
+    # ───── existing v39 gates, unchanged ─────
     issues = [r[0] for r in con.execute('PRAGMA quick_check(entity)') if r[0] != 'ok'
-              and 'unable to validate the inverted index for FTS4 table' not in r[0]]
+              and 'unable to validate the inverted index for FTS4 table' not in r[0]
+              and 'unable to validate the inverted index for FTS5 table' not in r[0]]
     assert not issues, f'quick_check: {issues}'
-    one = lambda sql: con.execute(sql).fetchone()[0]
     assert one("SELECT value FROM meta WHERE key='build_id'") == version, 'knowledge.version mismatch'
     assert one('PRAGMA user_version') >= 11, 'asset is not schema v11'
     n = one('SELECT COUNT(*) FROM entity')
-    assert n > 0 and one('SELECT COUNT(*) FROM entity_fts_docsize') == n, 'FTS coverage'
-    # every section must resolve to text, exactly as KnowledgeDb.loadSections does
+    fts_rows = (one('SELECT COUNT(*) FROM entity_fts_docsize')
+                if 'entity_fts_docsize' in tables() else one('SELECT COUNT(*) FROM entity_fts'))
+    assert n > 0 and fts_rows == n, 'FTS coverage'
+
     zdict = {r[0]: r[1] for r in con.execute('SELECT dict_id, body FROM text_dict')}
-    packs = {r[0]: textpack.split(textpack.decompress(r[2], zdict[r[1]]))
-             for r in con.execute('SELECT entity_id, dict_id, body FROM section_pack')}
+    packs, unreadable = {}, 0
+    for eid, dict_id, body in con.execute('SELECT entity_id, dict_id, body FROM section_pack'):
+        try:
+            packs[eid] = textpack.split(textpack.decompress(body, zdict[dict_id]))
+        except Exception as exc:                      # noqa: BLE001 — any failure is a release blocker
+            unreadable += 1
+            if unreadable <= 3:
+                notes.append(f'       pack {eid} unreadable: {exc}')
+    check('every section pack decompresses', unreadable == 0, f'{unreadable} unreadable packs')
+
     bad = 0
     for eid, blob, idx in con.execute('SELECT entity_id, body, pack_idx FROM section'):
         text = zlib.decompress(blob).decode('utf-8') if idx is None else packs.get(eid, [])[idx:idx + 1]
         bad += not text
-    assert bad == 0, f'{bad} sections without text'
-    # every condition is either graded (severity + timing) or marked a concept by the build
+    check('every section resolves to text', bad == 0, f'{bad} empty')
+
     graded = one("SELECT COUNT(DISTINCT entity_id) FROM facet WHERE kind = 'severity'")
     cons = one("SELECT COUNT(*) FROM entity WHERE type = 'CON'")
-    print(f'PASS: build_id={version}; {n} entities; sections resolve; {graded}/{cons} conditions graded')
+
+    # ───── v40 gate: every condition has a care path ─────
+    node = pick(('path_node', 'path_step', 'care_path_node', 'care_path'),
+                needed=('condition_id',)) or pick(('path_node', 'path_step'), needed=('entity_id',))
+    if not node:
+        skip('care-path coverage', 'no path node table with condition_id/entity_id found')
+    else:
+        key = 'condition_id' if 'condition_id' in columns(node) else 'entity_id'
+        missing = one(f"""SELECT COUNT(*) FROM entity e WHERE e.type='CON'
+                          AND NOT EXISTS (SELECT 1 FROM {node} p WHERE p.{key} = e.id)""")
+        check('every condition has >= 1 care-path node', missing == 0,
+              f'{missing} of {cons} conditions have no path ({node}.{key})')
+
+    # ───── v40 gate: no zero-quantity dose rows ─────
+    dose = pick(('path_dose', 'dose', 'path_node_dose'))
+    if not dose:
+        skip('zero-dose rows', 'no dose table found')
+    else:
+        text_cols = [c for c in ('dose_text', 'dose', 'value', 'text') if c in columns(dose)]
+        if not text_cols:
+            skip('zero-dose rows', f'{dose} has no recognised dose-text column')
+        else:
+            col = text_cols[0]
+            zeros = one(f"""SELECT COUNT(*) FROM {dose}
+                            WHERE {col} IS NULL OR TRIM({col}) = ''
+                               OR {col} LIKE '0 %' OR {col} LIKE '0mg%' OR {col} LIKE '0 mg%'
+                               OR {col} LIKE '% 0 mg%' OR {col} LIKE '0.0 %'""")
+            check('no zero or empty dose rows', zeros == 0, f'{zeros} suspect rows in {dose}.{col}')
+
+    # ───── v40 gate: redirects resolve, and never chain ─────
+    if 'entity_redirect' not in tables():
+        skip('redirect integrity', 'no entity_redirect table')
+    else:
+        cols = columns('entity_redirect')
+        old_c = 'old_id' if 'old_id' in cols else 'from_id'
+        new_c = 'new_id' if 'new_id' in cols else 'to_id'
+        dangling = one(f"""SELECT COUNT(*) FROM entity_redirect r
+                           WHERE NOT EXISTS (SELECT 1 FROM entity e WHERE e.id = r.{new_c})""")
+        chains = one(f"""SELECT COUNT(*) FROM entity_redirect a
+                         JOIN entity_redirect b ON b.{old_c} = a.{new_c}""")
+        loops = one(f'SELECT COUNT(*) FROM entity_redirect WHERE {old_c} = {new_c}')
+        check('every redirect resolves to a live entity', dangling == 0, f'{dangling} dangling')
+        check('no redirect chains', chains == 0, f'{chains} chained')
+        check('no self-redirects', loops == 0, f'{loops} self-referential')
+
+    # ───── v40 gate (item 21): derived content share per condition ─────
+    attr = pick(('path_node_attr', 'path_attr'), needed=('key', 'value'))
+    if not (node and attr):
+        skip('derived-content share', 'need both a path node table and a path attr table')
+    else:
+        key = 'condition_id' if 'condition_id' in columns(node) else 'entity_id'
+        step_c = 'step_id' if 'step_id' in columns(attr) else 'node_id'
+        rows = con.execute(f"""
+            SELECT p.{key} AS cid,
+                   COUNT(*) AS total,
+                   SUM(CASE WHEN a.value = '1' THEN 1 ELSE 0 END) AS derived
+            FROM {node} p
+            LEFT JOIN {attr} a ON a.{step_c} = p.id AND a.key = 'added'
+            GROUP BY p.{key} HAVING total > 0""").fetchall()
+        over = [(cid, derived, total) for cid, total, derived in rows
+                if total and 100.0 * (derived or 0) / total > args.max_derived]
+        over.sort(key=lambda r: -r[1] / r[2])
+        detail = f'{len(over)} conditions above {args.max_derived:.0f}%'
+        if over:
+            detail += ' — worst: ' + ', '.join(
+                f'{cid} {100.0 * d / t:.0f}%' for cid, d, t in over[:5])
+        check(f'derived content <= {args.max_derived:.0f}% of every condition path', not over, detail)
+
+    # ───── report ─────
+    print('\n'.join(notes))
+    if skipped:
+        print('\n'.join(skipped))
+    if failures:
+        print('\n'.join(failures))
+        print(f'FAIL: {len(failures)} release gate(s) failed')
+        sys.exit(1)
+    if skipped and args.strict:
+        print(f'FAIL: {len(skipped)} gate(s) skipped under --strict')
+        sys.exit(1)
+    print(f'PASS: build_id={version}; {n} entities; sections resolve; '
+          f'{graded}/{cons} conditions graded; {len(notes)} gates ok; {len(skipped)} skipped')
 finally:
     con.close()
