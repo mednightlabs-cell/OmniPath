@@ -11,8 +11,8 @@ android {
         applicationId = "com.pathogenguide.app"
         minSdk = 24
         targetSdk = 35
-        versionCode = 102
-        versionName = "9.4.1"
+        versionCode = 103
+        versionName = "9.4.2"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -32,6 +32,20 @@ android {
         unitTests {
             isIncludeAndroidResources = true
             isReturnDefaultValues = true
+        }
+    }
+
+    // One shared debug keystore, committed in the repo: every CI run signs the
+    // debug APK with the same key, so an update installs over the previous build
+    // instead of failing as "package invalid" with a signature mismatch.
+    // A debug key is not a secret (the default Android debug key is public).
+    signingConfigs {
+        getByName("debug") {
+            storeFile = file("debug.keystore")
+            storeType = "pkcs12"
+            storePassword = "android"
+            keyAlias = "androiddebugkey"
+            keyPassword = "android"
         }
     }
 

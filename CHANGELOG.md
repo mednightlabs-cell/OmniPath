@@ -1,5 +1,9 @@
 # Changelog
 
+## v41 fix (app 9.4.2, versionCode 103) - shared debug signing key
+
+All CI debug builds now sign with one shared debug keystore (app/debug.keystore) instead of a fresh key per runner, so a new debug APK installs over the previous one instead of failing as "package invalid" with a signature mismatch. One uninstall is still needed once to move from the old per-run keys onto the shared key; after that, updates install normally.
+
 ## v41 fix (app 9.4.1, versionCode 102) - local steps in the mind map
 
 The user's own steps (paths.db) now draw in the mind map as their own "Your path" stage, after the six shipped stages — previously they showed in Full tree only, because buildMindStages() read model.shipped and never model.local.
