@@ -6,7 +6,7 @@ data-src/condition_timeline.json. Anything derived or added is flagged ({{..}} t
 attr added=1 / timing_src=derived|curated) so the UI shows it with dotted underline."""
 import hashlib, json, os, re
 
-SRC = 'omni-fill-v38'
+SRC = 'omni-fill-v41'
 
 # v40 (item 21): a 0–1 confidence for each gap-filled node, packed into path_node_attr (option B:
 # no schema change). Curated timelines are trusted most; rule-derived timing least. The build gate
@@ -80,15 +80,34 @@ class W:
                        (nid, agent, pop, route, text, freq, dur, tag, ordn))
 
 
+def assert_timeline_keys_exist(timeline, condition_ids, report):
+    """v41: a curated timeline whose CON: key matches no condition is almost always a typo.
+    The old behaviour ignored it silently (tl.get(cid, {}) -> {}), so the timeline simply never
+    appeared in the app and nothing failed. Fail the build instead, naming every offender."""
+    ALLOW_UNMATCHED = set()   # add a slug here only to ship a timeline ahead of its condition record
+    unknown = sorted(k for k in timeline
+                     if k.startswith('CON:') and k not in condition_ids and k not in ALLOW_UNMATCHED)
+    if unknown:
+        if report is not None:
+            report.setdefault('warnings', []).append(
+                'condition_timeline.json: %d key(s) match no condition: %s'
+                % (len(unknown), ', '.join(unknown)))
+        raise SystemExit('condition_timeline.json references unknown conditions:\n  '
+                         + '\n  '.join(unknown))
+
+
 def enrich(d, timeline_path, report):
     d.execute('INSERT OR IGNORE INTO source VALUES (?,?,?,?,?,?,?,?)',
-              (SRC, 'omni-fill', '', 'Omni Path v38 gap-fill (derived rules and added entries; unreviewed)', 'v38', '', '2026-12-04', None))
+              (SRC, 'omni-fill', '', 'Omni Path v41 gap-fill (derived rules and added entries; unreviewed)', 'v41', '', '2026-12-07', None))
     w = W(d)
     fac = {}
     for e, k, v in d.execute("SELECT entity_id,kind,value FROM k_entity_facet WHERE entity_id LIKE 'CON:%' "
                              "AND kind IN ('onset','urgency','course','window','clinical')"):
         fac.setdefault(e, {}).setdefault(k, []).append(v)
     tl = json.load(open(timeline_path, encoding='utf-8')) if os.path.exists(timeline_path) else {}
+    # v41: fail loudly on a mistyped CON: slug rather than shipping an invisible timeline.
+    cond_ids = {r[0] for r in d.execute("SELECT entity_id FROM k_entity WHERE type = 'CON'")}
+    assert_timeline_keys_exist(tl, cond_ids, report)
     stats = dict(paths=0, present=0, treat_added=0, doses_copied=0, phase_timing=0, comp_timing=0, curated=0, roles=0)
     paths = d.execute('SELECT path_id,condition_id FROM care_path').fetchall()
     for pid, cid in paths:
