@@ -2,8 +2,9 @@
 """Build the intermediate v7 knowledge database (data-build/knowledge.db; tools/build_v11.py then packages the asset) — the offline knowledge graph (organisms, conditions, drugs, classes)
 plus the timed care paths of every condition (schema v7).
 
-Inputs (data-src/): organisms.json, <System>.js x13 (adult pathology), Combined paediatrics.json (damaged JSON),
-Combined pharma.sql (INSERT headers stripped).  Output: knowledge.db + build_report.json
+Inputs (data-src/): organisms.json, json/<System>.json x17 (adult + paediatric
+records, tagged "population": "adult" | "paediatric"), pharma.json (unified drug
+records).  Output: knowledge.db + build_report.json
 
 One command, one artifact: after the auto-linker has marked up the section text, tools/carepath.py
 derives each condition's care-path tree IN MEMORY (etiology -> pathogenesis -> diagnosis ->
@@ -14,7 +15,6 @@ regenerate or keep in sync: edit any source file, rerun this build, and every ca
 import json, os, re, sys, glob, sqlite3, collections, subprocess, time, hashlib, zlib
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from kb_common import *
-import paeds_repair, sql_recover
 import carepath
 
 SRC = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, '..', 'data-src')
@@ -25,7 +25,18 @@ REPORT = {'repairs': {}, 'counts': {}, 'matches': [], 'warnings': []}
 ADULT_FILES = [('Cardio', 'cardio', 'Cardiovascular'), ('CNS', 'nervous', 'Nervous system'), ('Endo', 'endocrine', 'Endocrine'),
                ('Female', 'female', 'Female reproductive'), ('General', 'general', 'General pathology'), ('GIT', 'gi', 'Gastrointestinal'),
                ('Heme', 'haem', 'Haematology'), ('Immune', 'immune', 'Immunology'), ('Male', 'male', 'Male reproductive'),
-               ('MSK', 'msk', 'Musculoskeletal'), ('Renal', 'renal', 'Renal & urinary'), ('Respa', 'resp', 'Respiratory'), ('Skin', 'skin', 'Skin')]
+               ('MSK', 'msk', 'Musculoskeletal'), ('Renal', 'renal', 'Renal & urinary'), ('Respa', 'resp', 'Respiratory'), ('Skin', 'skin', 'Skin'),
+               ('GeneralPaediatrics', 'paed-general', 'General paediatrics'), ('Infectious', 'infectious', 'Infectious diseases'), ('Nutrition', 'nutrition', 'Nutrition & metabolism'), ('Rheum', 'rheum', 'Rheumatology')]
+
+# Order of the old Combined paediatrics.json system blocks
+# (Cardio, CNS, ENDO, NUT, GEN, INF, GIT, HEME, RESPA, RHEUM). The paediatric
+# pass must read the merged system files in this order: multi-system condition
+# groups keep the exact record order the old file had, and perspective keys
+# ('paeds' vs 'paeds-<system>') plus derived path timings depend on that order.
+PAEDS_FILES = [('Cardio', 'cardio', 'Cardiovascular'), ('CNS', 'nervous', 'Nervous system'), ('Endo', 'endocrine', 'Endocrine'),
+               ('Nutrition', 'nutrition', 'Nutrition & metabolism'), ('GeneralPaediatrics', 'paed-general', 'General paediatrics'),
+               ('Infectious', 'infectious', 'Infectious diseases'), ('GIT', 'gi', 'Gastrointestinal'),
+               ('Heme', 'haem', 'Haematology'), ('Respa', 'resp', 'Respiratory'), ('Rheum', 'rheum', 'Rheumatology')]
 PAEDS_SYS = {'Cardio': ('cardio', 'Cardiovascular'), 'CNS': ('nervous', 'Nervous system'), 'ENDO': ('endocrine', 'Endocrine'),
              'GEN': ('paed-general', 'General paediatrics'), 'GIT': ('gi', 'Gastrointestinal'), 'HEME': ('haem', 'Haematology'),
              'INF': ('infectious', 'Infectious diseases'), 'NUT': ('nutrition', 'Nutrition & metabolism'), 'RESPA': ('resp', 'Respiratory'),
@@ -70,11 +81,6 @@ def leaf_strings(value):
 
 def load_organisms():
     d = json.load(open(os.path.join(SRC, 'organisms.json'), encoding='utf-8'))
-    # Do not import the former generated_common_organisms.json extension.  It was
-    # a 707-record bacteria-only expansion with generic placeholder text and was
-    # the source of the catalogue's severe pathogen-type imbalance.  The bundled
-    # organisms.json contains the detailed, clinically curated mixed taxonomy.
-    REPORT['warnings'].append('Ignored generated_common_organisms.json: placeholder bacteria-only extension removed from the clinical build.')
     skip = {'id', 'name', 'category', 'pathogenType', 'specialty', 'facets', 'facetLabels', 'tags'}
     for o in d['organisms']:
         eid = 'ORG:' + o['id']
@@ -167,14 +173,14 @@ def paeds_pharm_text(treat):
     return '\n'.join(lines), drugs
 
 def load_conditions():
+    # System files hold both populations; the adult pass reads only adult records.
+    # Paediatric records are read by the paediatric pass below, from the same files.
     adult = []
     for fname, sid, sname in ADULT_FILES:
         p = os.path.join(SRC, 'json', fname + '.json')
-        for r in json.load(open(p, encoding='utf-8')): r['_sid'] = sid; r['_sname'] = sname; adult.append(r)
-    # The former generated condition extensions contained synthetic "Variant"
-    # names and placeholder clinical text.  Do not ingest them into a clinical
-    # knowledge build; keep real system-source records above as the canonical set.
-    REPORT['warnings'].append('Ignored generated_conditions.json and generated_common_conditions.json: synthetic placeholder conditions removed from the clinical build.')
+        for r in json.load(open(p, encoding='utf-8')):
+            if r.get('population', 'adult') != 'adult': continue
+            r['_sid'] = sid; r['_sname'] = sname; adult.append(r)
     # drop exact duplicate records (same file, same content)
     seen, uniq, dropped = set(), [], 0
     for r in adult:
@@ -223,23 +229,26 @@ def load_conditions():
                 if re.fullmatch(r'[A-Z][A-Za-z0-9\-/]{1,9}', p) and sum(c.isupper() or c.isdigit() for c in p) >= 2: add_alias(eid, p, 'abbr', cs=True)
                 elif len(p.split()) >= 2 and len(p) >= 10: add_alias(eid, p, 'synonym')
     REPORT['counts']['adult_records'] = len(uniq)
-    # ── paediatrics
-    recs, bad, stats = paeds_repair.parse(os.path.join(SRC, 'Combined paediatrics.json'))
-    REPORT['repairs']['paediatrics_json'] = dict(stats, unparseable=len(bad), records=len(recs))
-    # restore the one record whose id/name were lost in the source
-    have = {r['id'] for r in recs if r['id']}
+    # ── paediatrics: same system files, tagged population="paediatric".
+    # Clean JSON source — no repair step. A record without id/name fails loudly.
+    # Read in PAEDS_FILES order (the old file's system-block order), NOT
+    # ADULT_FILES order: group order decides perspective keys and path timings.
+    recs = []
+    for fname, sid, sname in PAEDS_FILES:
+        p = os.path.join(SRC, 'json', fname + '.json')
+        for r in json.load(open(p, encoding='utf-8')):
+            if r.get('population', 'adult') != 'paediatric': continue
+            r['_sid'] = sid; r['_sname'] = sname; recs.append(r)
     for r in recs:
-        if r['id'] is None:
-            r['id'] = 'RHEUM42'; r['name'] = 'Raynaud Phenomenon'
-            REPORT['warnings'].append('paediatric record RHEUM42: id and name were missing in the source; restored as "Raynaud Phenomenon" from its text (verify).')
+        assert r.get('id') and r.get('name'), 'paediatric record without id/name'
+    REPORT['repairs']['paediatrics_json'] = {'records': len(recs), 'note': 'clean JSON source; no repair step'}
     adult_ents = [e for e in ENT.values() if e['type'] == 'CON']
     by_key = collections.defaultdict(list)
     for e in adult_ents:
         for k in e['_keys']: by_key[k].append(e)
     pgroups = collections.OrderedDict()
     for r in recs:
-        pfx = re.sub(r'\d+$', '', r['id']); sid, sname = PAEDS_SYS.get(pfx, ('paed-general', 'General paediatrics'))
-        r['_sid'], r['_sname'] = sid, sname
+        # _sid/_sname come from the system file the record lives in.
         pgroups.setdefault(mnorm(strip_paren(r['name'])), []).append(r)
     matched = 0
     for gk, rs in pgroups.items():
@@ -312,18 +321,19 @@ def load_conditions():
 
 # ───────────────────────── drugs ─────────────────────────
 def load_drugs():
-    text = open(os.path.join(SRC, 'Combined pharma.sql'), encoding='utf-8').read()
-    # The former generated SQL files contained fabricated drug names and
-    # non-clinical "requires review" rows.  Retain only the detailed supplied
-    # pharmacology source so every shipped medicine has real source fields.
-    REPORT['warnings'].append('Ignored generated_drugs.sql and generated_common_drugs.sql: fabricated placeholder medicines removed from the clinical build.')
-    drugs, order, stray, stats = sql_recover.recover(text)
-    REPORT['repairs']['pharma_sql'] = {'statements_by_kind': dict(stats), 'stray_groups': len(stray), 'note': 'INSERT headers were missing from ~99% of statements; table kinds and PK columns were re-inferred (validated 41/41 on statements that kept headers).'}
-    REPORT['pharma_stray_rows'] = [
-        {'source_block': block, 'statement_kind': kind, 'rows': rows,
-         'inferred_drug': block, 'reason': 'Not mapped to a structured drug field by the recovery parser',
-         'disposition': 'UNREVIEWED'} for block, kind, rows in stray]
-    REPORT['warnings'].append(f'Pharmacology import contains {len(stray)} unreviewed stray statement groups; clinical/editorial reconciliation required before a production data release.')
+    # Unified drug records, converted once from Combined pharma.sql to pharma.json.
+    # Clean JSON source — no recovery step. Order is the file order: it decides
+    # drug entity ids (DRG:slug, -2 on collision), so it must not change silently.
+    pdata = json.load(open(os.path.join(SRC, 'pharma.json'), encoding='utf-8'))
+    plist = pdata['drugs']
+    assert len({d['generic_name'] for d in plist}) == len(plist), 'duplicate generic_name in pharma.json'
+    for d in plist:
+        # JSON has no tuples: restore the (column, text, sure) triples the old
+        # recovery produced, so downstream code sees exactly the old structures.
+        d['pk'] = [tuple(x) for x in d['pk']]
+    drugs = {d['generic_name']: d for d in plist}
+    order = [d['generic_name'] for d in plist]
+    REPORT['repairs']['pharma_json'] = {'records': len(order), 'note': 'clean JSON source; no recovery step'}
     used = set()
     cls_ids = {}
     def cls(name, parent=None):
