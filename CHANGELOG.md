@@ -1,5 +1,13 @@
 # Changelog
 
+## v41 fix (app 9.4.1, versionCode 102) - local steps in the mind map
+
+The user's own steps (paths.db) now draw in the mind map as their own "Your path" stage, after the six shipped stages — previously they showed in Full tree only, because buildMindStages() read model.shipped and never model.local.
+
+Local steps are not merged into the shipped tree: shipped path_step ids run 1..18115 and local ids start at 1, so merging would let a local step inherit the wrong findings, doses and attributes through the id-keyed maps. The "Your path" stage is built only from each local step's own fields (title, detail, timing).
+
+The v40 stages cache is now invalidated on every PathStore write (addStep, setText, setReview, move, delete, replaceDraft), so a saved step appears in the mind map without restarting the app. Two new unit tests cover the stage and the id-collision case.
+
 ## v41 waves 1-2 (app 9.4.0, versionCode 101) - first clinical-depth set
 
 Added nine new curated condition-timeline blocks: myocardial infarction, pulmonary embolism,
