@@ -5,9 +5,6 @@ import android.content.Context
 import android.database.Cursor
 import android.database.sqlite.SQLiteDatabase
 import android.util.Log
-import java.util.ArrayList
-import java.util.HashMap
-import java.util.HashSet
 
 /**
  * One step of a sequenced care path (schema v5 base + v6 content + v7 attrs, docs/schema_v5_additions.sql
@@ -54,7 +51,7 @@ data class PathStep(
 
 /** One derived step while building a draft, before rows are written. */
 class DraftStep(val kind: String, val title: String, val refEntityId: String?, val refRelation: String, val timingSort: Double) {
-    val children = ArrayList<DraftStep>()
+    val children = mutableListOf<DraftStep>()
 }
 
 /**
@@ -161,7 +158,7 @@ class PathStore private constructor(private val db: SQLiteDatabase) {
         )
 
         private fun existingColumns(db: SQLiteDatabase, table: String): Set<String> {
-            val cols = HashSet<String>()
+            val cols = mutableSetOf<String>()
             db.rawQuery("PRAGMA table_info($table)", null).use { c ->
                 while (c.moveToNext()) cols.add(c.getString(1))
             }
@@ -217,7 +214,7 @@ class PathStore private constructor(private val db: SQLiteDatabase) {
     )
 
     private fun <T> query(sql: String, args: List<String> = emptyList(), read: (Cursor) -> T): List<T> {
-        val out = ArrayList<T>()
+        val out = mutableListOf<T>()
         db.rawQuery(sql, args.toTypedArray()).use { c -> while (c.moveToNext()) out.add(read(c)) }
         return out
     }
@@ -258,7 +255,7 @@ class PathStore private constructor(private val db: SQLiteDatabase) {
      * shipped rows exist, so this rarely runs.
      */
     fun deriveDraft(k: KnowledgeDb, entityId: String): List<DraftStep> {
-        val phases = ArrayList<DraftStep>()
+        val phases = mutableListOf<DraftStep>()
         val orgs = k.related(entityId, "CAUSED_BY", 8)
         if (orgs.isNotEmpty()) {
             val p = DraftStep("phase", "Recognise and confirm", null, "manual", 0.0)
@@ -391,7 +388,7 @@ class PathStore private constructor(private val db: SQLiteDatabase) {
 
     /** Deletes a local step and everything below it in the tree. */
     fun delete(id: Long) {
-        val doomed = HashSet<Long>()
+        val doomed = mutableSetOf<Long>()
         doomed.add(id)
         var frontier = listOf(id.toString())
         while (frontier.isNotEmpty()) {
