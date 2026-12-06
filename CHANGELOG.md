@@ -1,5 +1,55 @@
 # Changelog
 
+## v41 waves 1-2 (app 9.4.0, versionCode 101) - first clinical-depth set
+
+Added nine new curated condition-timeline blocks: myocardial infarction, pulmonary embolism,
+community-acquired bacterial pneumonia, infective endocarditis, acute pancreatitis,
+tuberculosis, type 1 diabetes mellitus, type 2 diabetes mellitus and focal cerebral
+ischaemia. The diabetes timelines contain explicitly scoped acute diabetic-ketoacidosis
+branches; the focal cerebral ischaemia timeline covers anterior and posterior focal
+ischaemic stroke.
+
+The existing acute bacterial meningitis timeline was deepened in place with meningococcal
+recognition, immediate-treatment, public-health and complication content.
+
+Generic sepsis and standalone drug-induced diabetic ketoacidosis were deferred because the
+918-condition catalogue contains no clinically valid entity for either topic. No substitute
+or invented entity ID was used.
+
+Every condition_timeline.json key is checked against the real built condition entities.
+All added clinical material remains unreviewed, marked needs-review and rendered with dotted
+presentation. No condition, drug, organism or existing source record was deleted.
+
+### Explicit decisions recorded
+- Penicillin V child dose. The shipped BNFC 2022-2023 dose of phenoxymethylpenicillin
+  12.5 mg/kg every 6 hours for 10 days is the eradication dose for Group A streptococcal
+  pharyngitis; 250 mg twice daily is the secondary prophylaxis dose for rheumatic fever. The
+  two were conflated in the old demo. Both are correct for their own indication, neither is
+  deleted, and each now appears in the condition it belongs to.
+- Measles encephalitis duplicate. The curated complication previously titled "Measles
+  encephalitis" is renamed "Encephalitis (1 in 1000 cases)" so that enrich_paths matches and
+  enriches the existing source-derived node instead of adding a second one. No source data
+  removed.
+- Stray pharma formulations. All 166 standalone formulation groups in
+  pharma_stray_triage.json are dropped rather than recreated: formulation and route already
+  live inside each dosing[] row, the schema has no slot for a bare formulation list, and the
+  post-migration content hash was verified identical without them. Every decision is recorded
+  per group in docs/v41_stray_triage_decisions.json. Two exceptions (adrenaline auto-injector,
+  rectal GTN) are flagged for conditional handling in wave 3.
+
+### Pipeline
+- enrich_paths.py now fails the build if condition_timeline.json contains a CON: key that
+  matches no condition. Previously such a key was ignored silently and the timeline simply
+  never appeared.
+- enrich_paths source tag moves from omni-fill-v38 to omni-fill-v41.
+- New read-only tool tools/v41_worklist.py ranks all 918 conditions, 934 drugs and 293
+  organisms by clinical priority and writes docs/v41_worklist.json, so v41 coverage is a
+  measured number rather than an estimate. It sits outside the build and outside all gates.
+
+### Not changed
+Database schema, mind-map rendering, all Kotlin sources, build_knowledge.py, build_v11.py,
+verify_release.py, GitHub Actions workflows, and every data-src/json system file.
+
 ## v40 (app 9.3.0) — performance, architecture and content confidence
 
 - **Mind-tree rendering.** `MtCanvas` caches wire geometry once per layout pass (O(1) anchor lookups, one reused `Path`) instead of walking the view tree on every draw; `DottedWordSpan` builds its `Paint`/`DashPathEffect` once at construction. Drawing output is unchanged; the trunk +/− circle below the trunk cell and the mirrored shape are untouched.

@@ -222,6 +222,60 @@
     "cause": "Immune-complex injury of the glomeruli after strep infection.",
     "treat": "Supportive: salt and fluid restriction, diuretics and antihypertensives; antibiotics only if infection persists."
    }
+  ],
+  "treat": [
+   {
+    "category": "antibiotic",
+    "title": "Phenoxymethylpenicillin (eradication)",
+    "role": "first-line",
+    "detail": "Eradicates Group A streptococcus to prevent rheumatic fever and suppurative complications. This is not the same as secondary prophylaxis, which is given twice daily at a lower total dose. {{Dose as recorded in the shipped BNFC 2022-2023 data.}}",
+    "timing": "Start within 24-48 h of diagnosis; complete the full 10-day course",
+    "min": 1,
+    "max": 10,
+    "unit": "day",
+    "doses": [
+     {
+      "pop": "child",
+      "route": "PO",
+      "dose": "12.5 mg/kg (maximum 500 mg per dose)",
+      "freq": "every 6 hours (four times daily)",
+      "dur": "10 days"
+     },
+     {
+      "pop": "adult",
+      "route": "PO",
+      "dose": "500 mg",
+      "freq": "every 6 hours (four times daily)",
+      "dur": "10 days"
+     }
+    ]
+   },
+   {
+    "category": "antibiotic",
+    "title": "Amoxicillin (alternative where adherence is the limiting factor)",
+    "role": "alternative",
+    "detail": "{{Comparable efficacy with simpler dosing. Avoid if infectious mononucleosis is in the differential - it causes a widespread rash.}}",
+    "timing": "10 days",
+    "min": 10,
+    "max": 10,
+    "unit": "day",
+    "doses": [
+     {
+      "pop": "child",
+      "route": "PO",
+      "dose": "{{50 mg/kg once daily (maximum 1 g daily)}}",
+      "freq": "{{once daily}}",
+      "dur": "{{10 days}}"
+     },
+     {
+      "pop": "adult",
+      "route": "PO",
+      "dose": "{{500 mg}}",
+      "freq": "{{twice daily}}",
+      "dur": "{{10 days}}"
+     }
+    ]
+   }
   ]
  },
  "CON:bacterial-pharyngitis": {
@@ -288,6 +342,60 @@
     "cause": "Immune-complex injury of the glomeruli after strep infection.",
     "treat": "Supportive: salt and fluid restriction, diuretics and antihypertensives; antibiotics only if infection persists."
    }
+  ],
+  "treat": [
+   {
+    "category": "antibiotic",
+    "title": "Phenoxymethylpenicillin (eradication)",
+    "role": "first-line",
+    "detail": "Eradicates Group A streptococcus to prevent rheumatic fever and suppurative complications. This is not the same as secondary prophylaxis, which is given twice daily at a lower total dose. {{Dose as recorded in the shipped BNFC 2022-2023 data.}}",
+    "timing": "Start within 24-48 h of diagnosis; complete the full 10-day course",
+    "min": 1,
+    "max": 10,
+    "unit": "day",
+    "doses": [
+     {
+      "pop": "child",
+      "route": "PO",
+      "dose": "12.5 mg/kg (maximum 500 mg per dose)",
+      "freq": "every 6 hours (four times daily)",
+      "dur": "10 days"
+     },
+     {
+      "pop": "adult",
+      "route": "PO",
+      "dose": "500 mg",
+      "freq": "every 6 hours (four times daily)",
+      "dur": "10 days"
+     }
+    ]
+   },
+   {
+    "category": "antibiotic",
+    "title": "Amoxicillin (alternative where adherence is the limiting factor)",
+    "role": "alternative",
+    "detail": "{{Comparable efficacy with simpler dosing. Avoid if infectious mononucleosis is in the differential - it causes a widespread rash.}}",
+    "timing": "10 days",
+    "min": 10,
+    "max": 10,
+    "unit": "day",
+    "doses": [
+     {
+      "pop": "child",
+      "route": "PO",
+      "dose": "{{50 mg/kg once daily (maximum 1 g daily)}}",
+      "freq": "{{once daily}}",
+      "dur": "{{10 days}}"
+     },
+     {
+      "pop": "adult",
+      "route": "PO",
+      "dose": "{{500 mg}}",
+      "freq": "{{twice daily}}",
+      "dur": "{{10 days}}"
+     }
+    ]
+   }
   ]
  },
  "CON:measles": {
@@ -345,7 +453,7 @@
     "treat": "Antibiotics for secondary bacterial infection; vitamin A; supportive care."
    },
    {
-    "title": "Measles encephalitis",
+    "title": "Encephalitis (1 in 1000 cases)",
     "timing": "Days to 2 weeks after the rash",
     "min": 1,
     "max": 2,
@@ -687,6 +795,16 @@
     "max": 24,
     "unit": "hour",
     "src": "added"
+   },
+   {
+    "group": "Meningococcal pattern",
+    "title": "Non-blanching rash, shock or rapidly progressive purpura",
+    "detail": "{{A petechial or purpuric non-blanching rash with fever, limb pain, cold extremities, prolonged capillary refill or altered consciousness suggests meningococcal invasive disease. The rash may be absent early, so its absence does not exclude the diagnosis. Treat immediately when the clinical picture is convincing.}}",
+    "timing": "Minutes to hours",
+    "min": 0,
+    "max": 12,
+    "unit": "hour",
+    "src": "added"
    }
   ],
   "complications": [
@@ -709,6 +827,58 @@
     "detail": "Sensorineural deafness is the most common sequel.",
     "cause": "Inflammatory damage to the cochlea and brain.",
     "treat": "Audiology follow-up and rehabilitation; dexamethasone with early antibiotics reduces risk."
+   },
+   {
+    "title": "Purpura fulminans and disseminated intravascular coagulation",
+    "timing": "Hours",
+    "min": 0,
+    "max": 12,
+    "unit": "hour",
+    "detail": "{{Rapidly spreading purpura, bleeding, falling platelets, limb ischaemia and shock indicate severe meningococcal invasive disease with consumptive coagulopathy.}}",
+    "cause": "{{Endotoxin-driven endothelial injury, microvascular thrombosis and coagulation consumption.}}",
+    "treat": "{{Immediate critical-care resuscitation, antimicrobial treatment, vasoactive support and blood-component therapy for clinically significant bleeding with specialist guidance.}}"
+   },
+   {
+    "title": "Adrenal haemorrhage and refractory shock",
+    "timing": "Hours",
+    "min": 0,
+    "max": 24,
+    "unit": "hour",
+    "detail": "{{Bilateral adrenal haemorrhage may contribute to profound refractory shock in fulminant meningococcal disease. Consider it when circulatory failure is disproportionate or poorly responsive to usual treatment.}}",
+    "cause": "{{Severe coagulopathy and haemorrhagic necrosis of the adrenal glands.}}",
+    "treat": "{{Critical-care resuscitation and consideration of stress-dose corticosteroid treatment when refractory septic shock or adrenal failure is suspected.}}"
+   }
+  ],
+  "treat": [
+   {
+    "category": "antibiotic",
+    "title": "Immediate treatment when meningococcal disease is suspected",
+    "role": "first-line",
+    "detail": "{{Give an intravenous third-generation cephalosporin immediately after blood cultures when feasible. Do not delay treatment for lumbar puncture, neuroimaging, transfer or the appearance of a rash. Narrow therapy only after the organism and susceptibility are known.}}",
+    "timing": "Immediately, before transfer or delayed investigations",
+    "min": 0,
+    "max": 1,
+    "unit": "hour",
+    "doses": [
+     {
+      "pop": "adult",
+      "route": "IV",
+      "dose": "{{Ceftriaxone 2 g}}",
+      "freq": "{{every 12 hours for suspected bacterial meningitis, subject to local guidance}}",
+      "dur": "{{guided by organism, susceptibility and clinical course}}"
+     }
+    ]
+   },
+   {
+    "category": "public health",
+    "title": "Notify public health and protect close contacts",
+    "role": "first-line",
+    "detail": "{{Notify the responsible public-health service promptly. Identify household, intimate kissing and directly exposed healthcare contacts for time-sensitive chemoprophylaxis under local policy. The patient may also require eradication treatment before discharge if the treatment regimen did not reliably clear carriage.}}",
+    "timing": "Same day",
+    "min": 0,
+    "max": 1,
+    "unit": "day",
+    "doses": []
    }
   ]
  },
@@ -755,6 +925,1558 @@
     "detail": "Sensorineural deafness is the most common sequel.",
     "cause": "Inflammatory damage to the cochlea and brain.",
     "treat": "Audiology follow-up and rehabilitation; dexamethasone with early antibiotics reduces risk."
+   }
+  ]
+ },
+ "CON:infective-endocarditis": {
+  "present": [
+   {
+    "group": "Cardinal features",
+    "title": "Fever with a new or changed murmur",
+    "detail": "Fever plus a regurgitant murmur that was not there before. {{Fever is present in about 90% and a murmur in about 85%; the combination in a patient with a prosthetic valve, injecting drug use or a known valve lesion is endocarditis until disproved.}}",
+    "timing": "Days to weeks before presentation",
+    "min": 2,
+    "max": 42,
+    "unit": "day",
+    "src": "added"
+   },
+   {
+    "group": "Cardinal features",
+    "title": "Subacute constitutional illness",
+    "detail": "Weeks of malaise, night sweats, weight loss and anorexia, often attributed to something else first. {{Typical of viridans streptococci on a previously abnormal valve; Staphylococcus aureus instead gives an acute, septic, days-long illness.}}",
+    "timing": "Weeks 2-6 before presentation",
+    "min": 2,
+    "max": 6,
+    "unit": "week",
+    "src": "added"
+   },
+   {
+    "group": "Peripheral signs",
+    "title": "Embolic and immune phenomena",
+    "detail": "Splinter haemorrhages, Janeway lesions (painless, palms and soles, embolic), Osler nodes (painful, finger pulps, immune), Roth spots and new microscopic haematuria. {{Individually uncommon now, but any one of them in a febrile patient raises the pre-test probability sharply.}}",
+    "timing": "Days to weeks into the illness",
+    "min": 1,
+    "max": 4,
+    "unit": "week",
+    "src": "added"
+   },
+   {
+    "group": "Investigation sequence",
+    "title": "Three sets of blood cultures before antibiotics",
+    "detail": "Three sets from three separate venepuncture sites, at least one hour apart, before the first antibiotic dose. {{In subacute presentations it is right to wait a few hours for cultures. In sepsis or a prosthetic valve, take the sets quickly and start empirical treatment - do not wait.}}",
+    "timing": "Hour 0 of assessment",
+    "min": 0,
+    "max": 6,
+    "unit": "hour",
+    "src": "added"
+   },
+   {
+    "group": "Investigation sequence",
+    "title": "Echocardiography: TTE first, TOE if still suspected",
+    "detail": "Transthoracic echo within 24 hours. {{A normal TTE does not exclude endocarditis: sensitivity is about 60-70% for native valves and much lower for prosthetic valves. Go to transoesophageal echo if suspicion persists, if the valve is prosthetic, or if a paravalvular complication is possible.}}",
+    "timing": "Within 24 hours",
+    "min": 0,
+    "max": 24,
+    "unit": "hour",
+    "src": "added"
+   },
+   {
+    "group": "Investigation sequence",
+    "title": "Modified Duke criteria",
+    "detail": "Definite endocarditis on 2 major, or 1 major and 3 minor, or 5 minor criteria. Major: typical organism in two separate cultures, or echo evidence of vegetation, abscess or new dehiscence. Minor: predisposition, fever above 38 C, vascular phenomena, immunological phenomena, supporting microbiology. {{Criteria support the diagnosis; they do not replace it. Treat on clinical grounds when the picture is convincing.}}",
+    "timing": "On review of cultures and echo",
+    "min": 1,
+    "max": 3,
+    "unit": "day",
+    "src": "added"
+   }
+  ],
+  "treat": [
+   {
+    "category": "antibiotic",
+    "title": "Empirical therapy, native valve",
+    "role": "first-line",
+    "detail": "Started after three culture sets, aimed at streptococci, staphylococci and enterococci until the organism is known. {{Amoxicillin with low-dose gentamicin is the usual native-valve choice; use vancomycin with gentamicin instead if there is penicillin allergy, suspected MRSA, or healthcare-associated acquisition. Review against sensitivities at 48-72 hours and narrow.}}",
+    "timing": "After cultures; same day",
+    "min": 0,
+    "max": 12,
+    "unit": "hour",
+    "doses": [
+     {
+      "pop": "adult",
+      "route": "IV",
+      "dose": "Amoxicillin 2 g",
+      "freq": "every 4 hours",
+      "dur": "{{until the organism and sensitivities are known, then targeted}}"
+     },
+     {
+      "pop": "adult",
+      "route": "IV",
+      "dose": "{{Gentamicin 1 mg/kg (synergy dosing, not once-daily sepsis dosing)}}",
+      "freq": "{{every 8 hours, adjusted on levels and renal function}}",
+      "dur": "{{short course only; stop when the regimen is targeted}}"
+     },
+     {
+      "pop": "adult",
+      "route": "IV",
+      "dose": "{{Vancomycin 15-20 mg/kg if penicillin-allergic or MRSA suspected}}",
+      "freq": "{{every 12 hours, adjusted to trough levels}}",
+      "dur": "{{until targeted therapy is set}}"
+     }
+    ]
+   },
+   {
+    "category": "antibiotic",
+    "title": "Empirical therapy, prosthetic valve",
+    "role": "first-line",
+    "detail": "Prosthetic valve endocarditis needs cover for coagulase-negative staphylococci and a drug with biofilm activity. {{Vancomycin plus gentamicin plus rifampicin is the standard empirical combination. Rifampicin is added once the bloodstream is cleared, not before, and never as monotherapy.}}",
+    "timing": "After cultures; same day",
+    "min": 0,
+    "max": 12,
+    "unit": "hour",
+    "doses": [
+     {
+      "pop": "adult",
+      "route": "IV",
+      "dose": "{{Vancomycin 15-20 mg/kg}}",
+      "freq": "{{every 12 hours, trough-guided}}",
+      "dur": "{{6 weeks for prosthetic valve disease}}"
+     },
+     {
+      "pop": "adult",
+      "route": "PO/IV",
+      "dose": "{{Rifampicin 300-600 mg}}",
+      "freq": "{{every 12 hours}}",
+      "dur": "{{6 weeks; check for interactions, it induces CYP enzymes strongly}}"
+     }
+    ]
+   },
+   {
+    "category": "antibiotic",
+    "title": "Targeted therapy once the organism is known",
+    "role": "first-line",
+    "detail": "Fully penicillin-sensitive viridans streptococci on a native valve: benzylpenicillin for 4 weeks, or 2 weeks combined with gentamicin in uncomplicated disease. Methicillin-sensitive Staphylococcus aureus on a native valve: flucloxacillin for 4-6 weeks. {{Duration is counted from the first negative blood culture, not from admission.}}",
+    "timing": "From day 2-3, for 4-6 weeks",
+    "min": 4,
+    "max": 6,
+    "unit": "week",
+    "doses": [
+     {
+      "pop": "adult",
+      "route": "IV",
+      "dose": "{{Benzylpenicillin 1.2-2.4 g}}",
+      "freq": "{{every 4 hours}}",
+      "dur": "{{4 weeks native valve, 6 weeks prosthetic}}"
+     },
+     {
+      "pop": "adult",
+      "route": "IV",
+      "dose": "{{Flucloxacillin 2 g}}",
+      "freq": "{{every 4-6 hours}}",
+      "dur": "{{4-6 weeks; longer with prosthetic material}}"
+     }
+    ]
+   },
+   {
+    "category": "surgical",
+    "title": "Valve surgery: when antibiotics alone will not do it",
+    "role": "option",
+    "detail": "{{Three accepted indications: heart failure from severe acute valve regurgitation (the commonest, and the most urgent); uncontrolled infection despite appropriate antibiotics, including abscess, fistula or enlarging vegetation; and prevention of embolism with a vegetation larger than 10 mm after one or more embolic events. Early discussion with the endocarditis team beats late referral - operating on a patient already in cardiogenic shock is a much worse operation.}}",
+    "timing": "Emergency within 24 h for refractory heart failure; urgent within days otherwise",
+    "min": 0,
+    "max": 7,
+    "unit": "day",
+    "doses": []
+   }
+  ],
+  "complications": [
+   {
+    "title": "Acute valve regurgitation and heart failure",
+    "timing": "Days to weeks",
+    "min": 2,
+    "max": 28,
+    "unit": "day",
+    "detail": "Destruction of a leaflet or chordal rupture gives sudden severe regurgitation into a non-dilated ventricle, so pulmonary oedema develops with a relatively quiet murmur. {{This is the leading cause of death and the commonest indication for surgery.}}",
+    "cause": "Direct destruction of valve tissue by the infecting organism.",
+    "treat": "Urgent valve repair or replacement; diuretics and afterload reduction as a bridge only; do not delay surgery for a longer antibiotic course."
+   },
+   {
+    "title": "Systemic embolism and stroke",
+    "timing": "Highest in the first 2 weeks",
+    "min": 0,
+    "max": 14,
+    "unit": "day",
+    "detail": "Vegetation fragments embolise to brain, spleen, kidney, coronary arteries or limbs. {{Embolic risk falls steeply once effective antibiotics start - most events happen before or in the first days of treatment, which is the argument for starting promptly rather than for operating immediately.}}",
+    "cause": "Friable vegetation shedding into the circulation.",
+    "treat": "Effective antibiotics without delay; consider surgery after a first embolic event if the vegetation is still large; anticoagulation is not started for the endocarditis itself."
+   },
+   {
+    "title": "Paravalvular abscess and new heart block",
+    "timing": "Days 3-21",
+    "min": 3,
+    "max": 21,
+    "unit": "day",
+    "detail": "Infection tracks into the annulus, most often at the aortic root, and compresses the conduction system. {{A new or lengthening PR interval on a daily ECG is the cheapest early warning there is; it should trigger transoesophageal echo the same day.}}",
+    "cause": "Contiguous spread of infection beyond the valve leaflet.",
+    "treat": "Transoesophageal echo; surgical debridement and valve replacement; temporary pacing if complete heart block develops."
+   },
+   {
+    "title": "Mycotic aneurysm",
+    "timing": "Weeks to months",
+    "min": 2,
+    "max": 24,
+    "unit": "week",
+    "detail": "Infected arterial wall weakens and balloons, most dangerously intracranially, where rupture causes subarachnoid or intracerebral haemorrhage. {{Can appear or rupture after the infection has been cured.}}",
+    "cause": "Septic embolus lodging in the vasa vasorum or arterial wall.",
+    "treat": "Imaging of the cerebral vessels if there are neurological symptoms; endovascular or surgical repair; prolonged antibiotics."
+   },
+   {
+    "title": "Immune complex glomerulonephritis",
+    "timing": "Weeks 2-8",
+    "min": 2,
+    "max": 8,
+    "unit": "week",
+    "detail": "Haematuria, proteinuria and a rising creatinine with low complement. {{Distinguish from gentamicin or vancomycin nephrotoxicity, which is a far more common cause of a rising creatinine on this regimen.}}",
+    "cause": "Deposition of circulating immune complexes in the glomeruli.",
+    "treat": "Treat the endocarditis; review nephrotoxic drug levels and doses; renal support if severe."
+   }
+  ]
+ },
+ "CON:acute-pancreatitis": {
+  "present": [
+   {
+    "group": "Classic presentation",
+    "title": "Severe epigastric pain boring through to the back",
+    "detail": "Constant, severe, builds over an hour and stays; often eased by sitting forward, worse lying flat. Vomiting is common and does not relieve it.",
+    "timing": "Hours 0-24",
+    "min": 0,
+    "max": 24,
+    "unit": "hour",
+    "src": "added"
+   },
+   {
+    "group": "Diagnosis",
+    "title": "Two of three: pain, enzymes, imaging",
+    "detail": "Characteristic pain, serum lipase or amylase above three times the upper limit of normal, or characteristic imaging. {{Lipase is more specific than amylase and stays raised longer, so it is the better test in a late presentation. Enzyme level does not track severity - a normal-ish amylase on day 3 does not mean mild disease.}}",
+    "timing": "At presentation",
+    "min": 0,
+    "max": 6,
+    "unit": "hour",
+    "src": "added"
+   },
+   {
+    "group": "Diagnosis",
+    "title": "Find the cause in the first 24 hours",
+    "detail": "Gallstones and alcohol account for most cases. {{Abdominal ultrasound within 24 hours for every patient, plus triglycerides and corrected calcium, and a drug history. Labelling a case idiopathic before the ultrasound is how recurrent gallstone pancreatitis happens.}}",
+    "timing": "Within 24 hours",
+    "min": 0,
+    "max": 24,
+    "unit": "hour",
+    "src": "added"
+   },
+   {
+    "group": "Severity assessment",
+    "title": "Severity is defined at 48 hours, not on arrival",
+    "detail": "Revised Atlanta classification: mild (no organ failure, no local complication), moderately severe (transient organ failure under 48 hours or local complication), severe (persistent organ failure beyond 48 hours). {{Supporting markers: Glasgow-Imrie score at 48 h, CRP above 150 mg/L at 48 h, a rising haematocrit from haemoconcentration, and a rising urea - the single best early predictor of a bad course.}}",
+    "timing": "Hours 24-48",
+    "min": 24,
+    "max": 48,
+    "unit": "hour",
+    "src": "added"
+   },
+   {
+    "group": "Late and severe signs",
+    "title": "Cullen and Grey Turner signs",
+    "detail": "Periumbilical and flank bruising from retroperitoneal blood tracking subcutaneously. {{Rare, late and a marker of severe necrotising disease - their absence means nothing.}}",
+    "timing": "Days 3-7",
+    "min": 3,
+    "max": 7,
+    "unit": "day",
+    "src": "added"
+   }
+  ],
+  "treat": [
+   {
+    "category": "fluid",
+    "title": "Goal-directed fluid resuscitation",
+    "role": "first-line",
+    "detail": "Lactated Ringer's is preferred to 0.9% saline; it is associated with less systemic inflammation. {{Moderate, goal-directed resuscitation beats aggressive flooding: aim for urine output above 0.5 mL/kg/h and a falling urea and haematocrit, and reassess every few hours. Over-resuscitation causes abdominal compartment syndrome and respiratory failure.}}",
+    "timing": "First 24 hours, reassessed hourly at first",
+    "min": 0,
+    "max": 24,
+    "unit": "hour",
+    "doses": [
+     {
+      "pop": "adult",
+      "route": "IV",
+      "dose": "{{Lactated Ringer's 5-10 mL/kg/h initially, with a bolus first if hypotensive}}",
+      "freq": "{{continuous, reassessed every 4-6 hours against urine output, urea and haematocrit}}",
+      "dur": "{{first 24-48 hours, then de-escalate}}"
+     }
+    ]
+   },
+   {
+    "category": "supportive",
+    "title": "Analgesia and early enteral feeding",
+    "role": "first-line",
+    "detail": "Opioid analgesia, titrated - there is no good evidence that morphine worsens pancreatitis. {{Feed early: oral or nasogastric diet within 24-72 hours as tolerated, even in severe disease. Routine nil-by-mouth and parenteral nutrition are outdated and increase infective complications. Nausea and a mildly raised amylase are not reasons to keep a patient starved.}}",
+    "timing": "From admission; feeding within 24-72 h",
+    "min": 0,
+    "max": 72,
+    "unit": "hour",
+    "doses": []
+   },
+   {
+    "category": "antibiotic",
+    "title": "No prophylactic antibiotics",
+    "role": "option",
+    "detail": "{{Antibiotics are not given to prevent infection of necrosis. They are given only for proven or strongly suspected infected necrosis, cholangitis, or another identified infection. Prophylaxis in sterile necrosis does not improve outcomes and selects resistant organisms and fungi.}}",
+    "timing": "Only when infection is proven or strongly suspected",
+    "min": 7,
+    "max": 21,
+    "unit": "day",
+    "doses": [
+     {
+      "pop": "adult",
+      "route": "IV",
+      "dose": "{{Meropenem 1 g, for confirmed infected necrosis only (good pancreatic penetration)}}",
+      "freq": "{{every 8 hours}}",
+      "dur": "{{guided by cultures and source control}}"
+     }
+    ]
+   },
+   {
+    "category": "interventional",
+    "title": "ERCP for cholangitis; cholecystectomy before discharge",
+    "role": "first-line",
+    "detail": "{{Urgent ERCP within 24 hours only if there is concurrent cholangitis or persistent biliary obstruction - not for gallstone pancreatitis in general. For mild gallstone pancreatitis, laparoscopic cholecystectomy during the same admission prevents a readmission with a worse attack; delaying it by weeks carries a recurrence rate of roughly one in five.}}",
+    "timing": "ERCP within 24 h if cholangitis; cholecystectomy same admission",
+    "min": 0,
+    "max": 14,
+    "unit": "day",
+    "doses": []
+   }
+  ],
+  "complications": [
+   {
+    "title": "Pancreatic necrosis and infected necrosis",
+    "timing": "Week 1 onward; infection usually after day 7-10",
+    "min": 7,
+    "max": 28,
+    "unit": "day",
+    "detail": "Necrosis is diagnosed on contrast CT, best after 72 hours. Infection is suspected when a patient who was improving deteriorates with fever and rising inflammatory markers in the second or third week. {{Gas in the collection on CT is the specific sign.}}",
+    "cause": "Ischaemic necrosis of pancreatic and peripancreatic tissue, later seeded by gut organisms.",
+    "treat": "Step-up approach: antibiotics, then percutaneous or endoscopic drainage, then minimally invasive necrosectomy only if needed. Delay any intervention beyond 4 weeks where possible so the collection walls off - early open necrosectomy carries much higher mortality."
+   },
+   {
+    "title": "Organ failure and ARDS",
+    "timing": "Hours 24-72",
+    "min": 24,
+    "max": 72,
+    "unit": "hour",
+    "detail": "Respiratory, cardiovascular or renal failure in the first week drives nearly all early deaths. Persistent failure beyond 48 hours defines severe pancreatitis.",
+    "cause": "Systemic inflammatory response to circulating pancreatic enzymes and cytokines.",
+    "treat": "Critical care support; lung-protective ventilation; careful fluid balance; renal replacement therapy if needed."
+   },
+   {
+    "title": "Pseudocyst",
+    "timing": "After week 4",
+    "min": 4,
+    "max": 12,
+    "unit": "week",
+    "detail": "An encapsulated fluid collection with a defined wall, forming after four weeks. {{Most resolve on their own. Drain only for symptoms, infection, or pressure on stomach or bile duct - not for size alone.}}",
+    "cause": "Persistent leak of pancreatic secretion walled off by granulation tissue.",
+    "treat": "Observation if asymptomatic; endoscopic transgastric drainage when intervention is needed."
+   },
+   {
+    "title": "Splenic vein thrombosis and gastric varices",
+    "timing": "Weeks to months",
+    "min": 2,
+    "max": 24,
+    "unit": "week",
+    "detail": "Inflammation adjacent to the splenic vein causes thrombosis, producing left-sided portal hypertension and isolated gastric varices that can bleed. {{Easily missed because liver function and portal pressure are normal.}}",
+    "cause": "Peripancreatic inflammation involving the splenic vein.",
+    "treat": "Usually conservative; splenectomy or embolisation if varices bleed; anticoagulation decided case by case."
+   },
+   {
+    "title": "Exocrine and endocrine insufficiency",
+    "timing": "Months after a severe attack",
+    "min": 3,
+    "max": 24,
+    "unit": "month",
+    "detail": "Steatorrhoea, weight loss and new diabetes after extensive necrosis. {{Check faecal elastase and HbA1c at follow-up after severe disease rather than waiting for the patient to complain.}}",
+    "cause": "Permanent loss of acinar and islet tissue.",
+    "treat": "Pancreatic enzyme replacement with meals; fat-soluble vitamin supplementation; diabetes management."
+   }
+  ]
+ },
+ "CON:tuberculosis": {
+  "present": [
+   {
+    "group": "Respiratory features",
+    "title": "Cough for more than two to three weeks",
+    "detail": "Persistent productive cough, often with haemoptysis as cavitation develops. {{Any cough beyond 2-3 weeks in a person from or exposed to a high-incidence setting warrants a chest radiograph and sputum testing - that single rule catches most missed cases.}}",
+    "timing": "Weeks 2-12 of illness",
+    "min": 2,
+    "max": 12,
+    "unit": "week",
+    "src": "added"
+   },
+   {
+    "group": "Constitutional features",
+    "title": "Night sweats, weight loss and low-grade fever",
+    "detail": "Drenching night sweats, unintentional weight loss and anorexia over weeks to months. {{The slow tempo is the clue; this is a subacute illness, not a 3-day one.}}",
+    "timing": "Weeks to months",
+    "min": 4,
+    "max": 24,
+    "unit": "week",
+    "src": "added"
+   },
+   {
+    "group": "Imaging",
+    "title": "Upper-lobe cavitation on chest radiograph",
+    "detail": "Post-primary disease favours the apical and posterior segments of the upper lobes and the superior segment of the lower lobes, with cavitation and fibronodular change. {{Primary disease looks different - mid-zone consolidation with hilar lymphadenopathy, especially in children and in HIV.}}",
+    "timing": "At presentation",
+    "min": 0,
+    "max": 1,
+    "unit": "day",
+    "src": "added"
+   },
+   {
+    "group": "Microbiology",
+    "title": "Rapid molecular test on sputum, then culture",
+    "detail": "A nucleic acid amplification test on a first sputum sample gives a result in hours and reports rifampicin resistance at the same time. Send sputum for smear and for culture, which remains the reference standard but takes weeks. {{Three early-morning sputum samples are still collected where molecular testing is unavailable. Culture is what lets you adjust the regimen later, so never skip it because the molecular test was positive.}}",
+    "timing": "Day 0-1 for molecular; culture 2-8 weeks",
+    "min": 0,
+    "max": 8,
+    "unit": "week",
+    "src": "added"
+   },
+   {
+    "group": "Red flags",
+    "title": "What makes this urgent rather than routine",
+    "detail": "{{Smear-positive pulmonary disease is infectious and needs isolation and contact tracing. Suspected tuberculous meningitis or miliary disease is a same-day emergency, not a clinic problem. Drug resistance on the molecular test changes the entire regimen and needs specialist input immediately.}}",
+    "timing": "At diagnosis",
+    "min": 0,
+    "max": 1,
+    "unit": "day",
+    "src": "added"
+   }
+  ],
+  "treat": [
+   {
+    "category": "antimycobacterial",
+    "title": "Intensive phase: four drugs for two months",
+    "role": "first-line",
+    "detail": "Rifampicin, isoniazid, pyrazinamide and ethambutol daily for two months, as a fixed-dose combination where available. {{Four drugs are used to stop resistance emerging, not because one is insufficient. Never add a single drug to a failing regimen.}}",
+    "timing": "Months 0-2",
+    "min": 0,
+    "max": 2,
+    "unit": "month",
+    "doses": [
+     {
+      "pop": "adult",
+      "route": "PO",
+      "dose": "{{Rifampicin 10 mg/kg (usual maximum 600 mg)}}",
+      "freq": "{{once daily}}",
+      "dur": "{{2 months intensive, then continues in the continuation phase}}"
+     },
+     {
+      "pop": "adult",
+      "route": "PO",
+      "dose": "{{Isoniazid 5 mg/kg (usual maximum 300 mg), with pyridoxine}}",
+      "freq": "{{once daily}}",
+      "dur": "{{2 months intensive, then continues}}"
+     },
+     {
+      "pop": "adult",
+      "route": "PO",
+      "dose": "{{Pyrazinamide 25 mg/kg}}",
+      "freq": "{{once daily}}",
+      "dur": "{{2 months only}}"
+     },
+     {
+      "pop": "adult",
+      "route": "PO",
+      "dose": "{{Ethambutol 15 mg/kg}}",
+      "freq": "{{once daily}}",
+      "dur": "{{2 months; stop earlier if the isolate is fully sensitive}}"
+     }
+    ]
+   },
+   {
+    "category": "antimycobacterial",
+    "title": "Continuation phase: two drugs for four months",
+    "role": "first-line",
+    "detail": "Rifampicin and isoniazid for a further four months in drug-sensitive pulmonary disease, giving six months in total. {{Longer courses are used for central nervous system and bone disease - commonly 12 months for tuberculous meningitis, with corticosteroids.}}",
+    "timing": "Months 2-6",
+    "min": 2,
+    "max": 6,
+    "unit": "month",
+    "doses": [
+     {
+      "pop": "adult",
+      "route": "PO",
+      "dose": "{{Rifampicin 10 mg/kg with isoniazid 5 mg/kg, as a combination tablet}}",
+      "freq": "{{once daily}}",
+      "dur": "{{4 months}}"
+     }
+    ]
+   },
+   {
+    "category": "supportive",
+    "title": "Pyridoxine with isoniazid",
+    "role": "first-line",
+    "detail": "{{Pyridoxine prevents isoniazid-induced peripheral neuropathy. Give it to everyone where practice allows, and certainly in diabetes, chronic kidney disease, alcohol dependence, malnutrition, HIV and pregnancy.}}",
+    "timing": "Throughout treatment",
+    "min": 0,
+    "max": 6,
+    "unit": "month",
+    "doses": [
+     {
+      "pop": "adult",
+      "route": "PO",
+      "dose": "{{Pyridoxine 10-25 mg}}",
+      "freq": "{{once daily}}",
+      "dur": "{{for the duration of isoniazid}}"
+     }
+    ]
+   },
+   {
+    "category": "monitoring",
+    "title": "Adherence support and treatment monitoring",
+    "role": "first-line",
+    "detail": "{{Baseline liver function, renal function, visual acuity and colour vision before ethambutol, and HIV testing for everyone. Repeat liver function if symptoms suggest hepatitis or if there are risk factors. Directly observed or video-observed therapy for patients at risk of interrupted treatment - incomplete treatment is the main engine of drug resistance. Warn about orange discoloration of urine and tears from rifampicin, and about its strong enzyme induction, which makes hormonal contraception unreliable.}}",
+    "timing": "Baseline, then throughout",
+    "min": 0,
+    "max": 6,
+    "unit": "month",
+    "doses": []
+   }
+  ],
+  "complications": [
+   {
+    "title": "Drug-induced hepatitis",
+    "timing": "Weeks 2-8 of treatment",
+    "min": 2,
+    "max": 8,
+    "unit": "week",
+    "detail": "Isoniazid, rifampicin and pyrazinamide are all hepatotoxic. {{Nausea, anorexia and right upper quadrant discomfort with rising transaminases. Conventional practice is to stop the hepatotoxic drugs if transaminases exceed five times normal, or three times with symptoms or jaundice, then reintroduce sequentially under supervision.}}",
+    "cause": "Hepatocellular toxicity of the first-line agents, worse with alcohol or existing liver disease.",
+    "treat": "Stop the hepatotoxic drugs; use a non-hepatotoxic holding regimen if treatment cannot be interrupted; reintroduce one at a time with monitoring."
+   },
+   {
+    "title": "Drug-resistant tuberculosis",
+    "timing": "Detected at diagnosis or on treatment failure",
+    "min": 0,
+    "max": 6,
+    "unit": "month",
+    "detail": "Rifampicin resistance detected by the initial molecular test, or failure to convert sputum culture after the intensive phase. {{Multidrug-resistant disease requires a specialist regimen lasting many months - the standard six-month course will fail and will amplify resistance further.}}",
+    "cause": "Primary transmitted resistance, or acquired resistance from interrupted or inadequate treatment.",
+    "treat": "Immediate specialist referral; regimen built on susceptibility testing; strict adherence support and infection control."
+   },
+   {
+    "title": "Immune reconstitution inflammatory syndrome",
+    "timing": "Weeks 2-12 after starting antiretroviral therapy",
+    "min": 2,
+    "max": 12,
+    "unit": "week",
+    "detail": "In HIV co-infection, paradoxical worsening of fever, lymphadenopathy and radiographic shadowing after antiretroviral therapy starts, despite effective tuberculosis treatment. {{It is not treatment failure and the tuberculosis regimen should continue.}}",
+    "cause": "Recovering immune system mounting an inflammatory response to mycobacterial antigen.",
+    "treat": "Continue both regimens; corticosteroids for severe reactions; exclude true treatment failure and other infections first."
+   },
+   {
+    "title": "Structural lung damage: bronchiectasis, fibrosis and aspergilloma",
+    "timing": "Months to years after cure",
+    "min": 6,
+    "max": 120,
+    "unit": "month",
+    "detail": "Healed cavities and fibrotic scarring leave chronic breathlessness, recurrent infection, and sometimes a fungal ball colonising an old cavity presenting years later with haemoptysis. {{Haemoptysis in someone with previously treated tuberculosis is aspergilloma or recurrence until proven otherwise.}}",
+    "cause": "Permanent architectural destruction from cavitation and fibrosis.",
+    "treat": "Pulmonary rehabilitation and infection management; imaging and specialist referral for haemoptysis; surgery or embolisation for massive bleeding."
+   }
+  ]
+ },
+ "CON:myocardial-infarction": {
+  "present": [
+   {
+    "group": "Recognition",
+    "title": "Central chest pressure with autonomic symptoms",
+    "detail": "{{Heavy or constricting central chest pain lasting more than 20 minutes, often radiating to the arm, jaw, neck or back, with sweating, nausea, dyspnoea or a sense of impending death. Older adults, women and people with diabetes may instead present with breathlessness, collapse, epigastric discomfort or unexplained weakness.}}",
+    "timing": "Abrupt onset over minutes",
+    "min": 0,
+    "max": 1,
+    "unit": "hour",
+    "src": "added"
+   },
+   {
+    "group": "Immediate assessment",
+    "title": "Twelve-lead ECG within 10 minutes",
+    "detail": "{{Record and interpret a 12-lead ECG within 10 minutes of first medical contact. Persistent ST elevation or a new posterior-infarction pattern triggers an immediate reperfusion pathway. A normal first ECG does not exclude infarction: repeat it if pain continues, and add posterior or right-sided leads when the territory is suspected.}}",
+    "timing": "Within 10 minutes",
+    "min": 0,
+    "max": 1,
+    "unit": "hour",
+    "src": "added"
+   },
+   {
+    "group": "Diagnosis",
+    "title": "Serial high-sensitivity troponin",
+    "detail": "{{Use a validated rapid rule-in and rule-out pathway with high-sensitivity cardiac troponin. Diagnosis requires a rise or fall with at least one value above the assay threshold plus clinical evidence of myocardial ischaemia. A single mildly raised value is not automatically an acute infarction: renal disease, sepsis, tachyarrhythmia and myocarditis can also raise troponin.}}",
+    "timing": "At arrival and 1-3 hours later",
+    "min": 0,
+    "max": 3,
+    "unit": "hour",
+    "src": "added"
+   },
+   {
+    "group": "Red flags",
+    "title": "Shock, pulmonary oedema or malignant arrhythmia",
+    "detail": "{{Hypotension, cold peripheries, altered consciousness, acute pulmonary oedema, sustained ventricular tachycardia, ventricular fibrillation, recurrent pain or dynamic ST change indicate an immediately unstable infarction. Activate senior cardiology and critical-care support without waiting for the next troponin.}}",
+    "timing": "At presentation or during the first 24 hours",
+    "min": 0,
+    "max": 24,
+    "unit": "hour",
+    "src": "added"
+   }
+  ],
+  "treat": [
+   {
+    "category": "antiplatelet",
+    "title": "Immediate aspirin and dual antiplatelet therapy",
+    "role": "first-line",
+    "detail": "{{Give aspirin immediately unless there is a true contraindication. Add a second antiplatelet according to the reperfusion strategy, bleeding risk and local acute-coronary-syndrome protocol. Do not delay reperfusion while waiting for antiplatelet administration.}}",
+    "timing": "Immediately after recognition",
+    "min": 0,
+    "max": 1,
+    "unit": "hour",
+    "doses": [
+     {
+      "pop": "adult",
+      "route": "PO",
+      "dose": "{{Aspirin 300 mg, chewed or dispersed}}",
+      "freq": "{{single loading dose, then maintenance therapy}}",
+      "dur": "{{long-term unless contraindicated}}"
+     }
+    ]
+   },
+   {
+    "category": "interventional",
+    "title": "Primary PCI for ST-elevation infarction",
+    "role": "first-line",
+    "detail": "{{Primary percutaneous coronary intervention is preferred when it can be delivered within the local reperfusion target. Transfer directly to a PCI-capable centre and avoid preventable delays in emergency departments or non-interventional wards. If timely PCI is impossible and symptom onset is within the fibrinolysis window, assess urgently for fibrinolysis and arrange rescue PCI if reperfusion fails.}}",
+    "timing": "As soon as possible, target within 120 minutes of diagnosis",
+    "min": 0,
+    "max": 2,
+    "unit": "hour",
+    "doses": []
+   },
+   {
+    "category": "supportive",
+    "title": "Oxygen only for hypoxaemia",
+    "role": "first-line",
+    "detail": "{{Give oxygen for hypoxaemia, respiratory distress or shock, not routinely to a patient with normal oxygen saturation. Treat pulmonary oedema, persistent pain and haemodynamic instability while reperfusion is arranged. Nitrates are avoided in hypotension, suspected right-ventricular infarction or recent phosphodiesterase-5 inhibitor use.}}",
+    "timing": "During initial stabilisation",
+    "min": 0,
+    "max": 2,
+    "unit": "hour",
+    "doses": []
+   },
+   {
+    "category": "secondary prevention",
+    "title": "Secondary prevention starts before discharge",
+    "role": "first-line",
+    "detail": "{{Start high-intensity lipid-lowering therapy, assess ventricular function, address smoking and cardiac rehabilitation, and prescribe evidence-based ventricular-remodelling and anti-ischaemic treatment according to ejection fraction, blood pressure, renal function and contraindications. Reconcile the intended duration of dual antiplatelet therapy clearly at discharge.}}",
+    "timing": "During admission and at discharge",
+    "min": 1,
+    "max": 7,
+    "unit": "day",
+    "doses": []
+   }
+  ],
+  "complications": [
+   {
+    "title": "Ventricular tachycardia or ventricular fibrillation",
+    "timing": "First 24-48 hours",
+    "min": 0,
+    "max": 48,
+    "unit": "hour",
+    "detail": "{{Electrical instability is greatest during the first hours after coronary occlusion and reperfusion. Sudden collapse may be the first manifestation.}}",
+    "cause": "{{Ischaemia and reperfusion create electrically unstable myocardium.}}",
+    "treat": "{{Immediate defibrillation for a shockable cardiac arrest, advanced life support, correction of electrolytes and urgent reperfusion.}}"
+   },
+   {
+    "title": "Cardiogenic shock",
+    "timing": "Hours to days",
+    "min": 0,
+    "max": 3,
+    "unit": "day",
+    "detail": "{{Persistent hypotension with impaired organ perfusion may follow extensive left-ventricular injury, right-ventricular infarction or a mechanical complication. Mortality remains high and delay to revascularisation worsens outcome.}}",
+    "cause": "{{Severe loss of functioning myocardium or acute mechanical failure.}}",
+    "treat": "{{Urgent echocardiography and revascularisation, critical-care support, cautious vasoactive therapy and immediate assessment for a mechanical cause.}}"
+   },
+   {
+    "title": "Papillary-muscle rupture, septal rupture or free-wall rupture",
+    "timing": "Days 2-7",
+    "min": 2,
+    "max": 7,
+    "unit": "day",
+    "detail": "{{A new murmur, recurrent pulmonary oedema, shock or sudden pericardial tamponade after an infarction is a mechanical complication until disproved.}}",
+    "cause": "{{Necrosis weakens the infarcted myocardium before scar formation.}}",
+    "treat": "{{Emergency echocardiography, cardiothoracic consultation and operative or catheter-based repair. Medical treatment is only a bridge.}}"
+   },
+   {
+    "title": "Heart failure and adverse ventricular remodelling",
+    "timing": "Days to months",
+    "min": 1,
+    "max": 24,
+    "unit": "week",
+    "detail": "{{Large infarctions can leave persistent systolic dysfunction, functional mitral regurgitation, ventricular aneurysm and later thrombus formation.}}",
+    "cause": "{{Permanent myocardial loss and progressive ventricular dilatation.}}",
+    "treat": "{{Guideline-directed heart-failure therapy, repeat ventricular-function assessment and anticoagulation only when there is a separate indication such as ventricular thrombus.}}"
+   }
+  ]
+ },
+ "CON:pulmonary-embolism": {
+  "present": [
+   {
+    "group": "Recognition",
+    "title": "Sudden dyspnoea, pleuritic pain or unexplained tachycardia",
+    "detail": "{{Pulmonary embolism commonly presents with abrupt breathlessness, pleuritic chest pain, tachycardia, hypoxaemia, haemoptysis or syncope. Examination may be almost normal. Unexplained breathlessness in a patient with recent surgery, immobility, cancer, pregnancy, oestrogen exposure or previous venous thromboembolism requires formal assessment.}}",
+    "timing": "Minutes to hours",
+    "min": 0,
+    "max": 6,
+    "unit": "hour",
+    "src": "added"
+   },
+   {
+    "group": "Risk stratification",
+    "title": "Separate shock from stable suspected embolism immediately",
+    "detail": "{{Hypotension, obstructive shock, cardiac arrest or persistent severe hypoxaemia defines a high-risk presentation. These patients need bedside imaging and reperfusion decisions immediately. Stable patients proceed through pre-test probability, D-dimer where appropriate, and definitive imaging.}}",
+    "timing": "At first assessment",
+    "min": 0,
+    "max": 1,
+    "unit": "hour",
+    "src": "added"
+   },
+   {
+    "group": "Investigation sequence",
+    "title": "Pre-test probability before D-dimer",
+    "detail": "{{Use a validated clinical-probability pathway. A negative age-adjusted D-dimer can exclude embolism in a suitable low- or intermediate-probability patient. Do not use D-dimer to rule out pulmonary embolism when clinical probability is high, because imaging is required regardless of the result.}}",
+    "timing": "Within the first hours",
+    "min": 0,
+    "max": 4,
+    "unit": "hour",
+    "src": "added"
+   },
+   {
+    "group": "Definitive testing",
+    "title": "CT pulmonary angiography or a suitable alternative",
+    "detail": "{{CT pulmonary angiography is the usual definitive test. Ventilation-perfusion imaging is an alternative when contrast is unsuitable and the chest radiograph permits useful interpretation. In an unstable patient who cannot leave resuscitation, right-heart strain on bedside echocardiography or proximal deep-vein thrombosis on ultrasound can support emergency treatment in the correct clinical setting.}}",
+    "timing": "Same day; immediately if unstable",
+    "min": 0,
+    "max": 12,
+    "unit": "hour",
+    "src": "added"
+   }
+  ],
+  "treat": [
+   {
+    "category": "anticoagulant",
+    "title": "Start therapeutic anticoagulation promptly",
+    "role": "first-line",
+    "detail": "{{Begin therapeutic anticoagulation when pulmonary embolism is confirmed, or before imaging when clinical probability is high and imaging will be materially delayed, provided bleeding risk is acceptable. Drug choice depends on haemodynamic stability, renal function, pregnancy, cancer, planned procedures and interaction risk.}}",
+    "timing": "Immediately after confirmation or during a significant imaging delay",
+    "min": 0,
+    "max": 6,
+    "unit": "hour",
+    "doses": [
+     {
+      "pop": "adult",
+      "route": "SC",
+      "dose": "{{Low-molecular-weight heparin at the product-specific treatment dose}}",
+      "freq": "{{once or twice daily according to product and clinical context}}",
+      "dur": "{{until transition or for the intended treatment course}}"
+     }
+    ]
+   },
+   {
+    "category": "thrombolytic",
+    "title": "Reperfusion for high-risk pulmonary embolism",
+    "role": "first-line",
+    "detail": "{{Systemic thrombolysis is considered for pulmonary embolism causing persistent hypotension or obstructive shock when bleeding risk does not prohibit it. Catheter-directed treatment or surgical embolectomy is considered when thrombolysis is contraindicated or has failed. Right-ventricular strain alone in a stable patient is not an automatic indication for thrombolysis.}}",
+    "timing": "Immediately in obstructive shock",
+    "min": 0,
+    "max": 2,
+    "unit": "hour",
+    "doses": []
+   },
+   {
+    "category": "supportive",
+    "title": "Support the right ventricle without fluid overload",
+    "role": "first-line",
+    "detail": "{{Give oxygen for hypoxaemia and use cautious fluid challenges only when preload is inadequate. Large indiscriminate fluid volumes can worsen right-ventricular dilatation and reduce left-ventricular filling. Vasopressor and critical-care support may be needed while reperfusion is arranged.}}",
+    "timing": "During initial resuscitation",
+    "min": 0,
+    "max": 6,
+    "unit": "hour",
+    "doses": []
+   },
+   {
+    "category": "follow-up",
+    "title": "Set treatment duration from the provoking context",
+    "role": "first-line",
+    "detail": "{{A transiently provoked event commonly receives a finite course, while unprovoked, recurrent or persistent-risk embolism requires individual assessment for extended anticoagulation. Review bleeding risk, drug interactions, adherence, cancer clues and pregnancy plans. Reassess persistent breathlessness for chronic thromboembolic pulmonary hypertension.}}",
+    "timing": "At discharge and around 3 months",
+    "min": 0,
+    "max": 3,
+    "unit": "month",
+    "doses": []
+   }
+  ],
+  "complications": [
+   {
+    "title": "Obstructive shock and cardiac arrest",
+    "timing": "Minutes to hours",
+    "min": 0,
+    "max": 6,
+    "unit": "hour",
+    "detail": "{{A large embolic burden can abruptly raise pulmonary vascular resistance, causing right-ventricular failure, loss of left-ventricular preload and circulatory collapse.}}",
+    "cause": "{{Acute obstruction of the pulmonary circulation and right-ventricular pressure overload.}}",
+    "treat": "{{Advanced life support, immediate reperfusion assessment and critical-care support. Prolonged resuscitation may be required after thrombolysis.}}"
+   },
+   {
+    "title": "Major bleeding during anticoagulation or thrombolysis",
+    "timing": "Hours to weeks",
+    "min": 0,
+    "max": 12,
+    "unit": "week",
+    "detail": "{{Intracranial, gastrointestinal, retroperitoneal or procedure-related bleeding can complicate treatment. Risk rises with thrombolysis, renal impairment, older age and concurrent antiplatelet therapy.}}",
+    "cause": "{{Therapeutic inhibition of coagulation or systemic fibrinolysis.}}",
+    "treat": "{{Stop the responsible medicine, resuscitate, identify the bleeding site and use the appropriate reversal strategy with haematology or critical-care support.}}"
+   },
+   {
+    "title": "Recurrent venous thromboembolism",
+    "timing": "Days to years",
+    "min": 1,
+    "max": 60,
+    "unit": "month",
+    "detail": "{{Recurrence may reflect inadequate dosing, interrupted treatment, non-adherence, a strong persistent risk factor or antiphospholipid syndrome.}}",
+    "cause": "{{Persistent thrombogenic risk or ineffective anticoagulant exposure.}}",
+    "treat": "{{Confirm recurrence objectively, check adherence and interactions, review dosing and renal function, and change the anticoagulation strategy with specialist input.}}"
+   },
+   {
+    "title": "Chronic thromboembolic pulmonary hypertension",
+    "timing": "Months after the acute event",
+    "min": 3,
+    "max": 24,
+    "unit": "month",
+    "detail": "{{Persistent exertional dyspnoea, exercise limitation or signs of pulmonary hypertension after adequate anticoagulation require investigation rather than attribution to deconditioning alone.}}",
+    "cause": "{{Failure of embolic material to resolve, followed by fibrotic obstruction and vascular remodelling.}}",
+    "treat": "{{Specialist assessment with echocardiography and perfusion imaging; potentially curative pulmonary endarterectomy or catheter-based treatment in suitable disease.}}"
+   }
+  ]
+ },
+ "CON:community-acquired-bacterial-pneumonia": {
+  "present": [
+   {
+    "group": "Recognition",
+    "title": "Acute lower respiratory illness with focal chest findings",
+    "detail": "{{Fever, cough, sputum, dyspnoea or pleuritic pain with focal crackles or bronchial breathing suggests pneumonia. Older or frail patients may present with delirium, falls, reduced intake or functional decline without prominent fever or cough.}}",
+    "timing": "Hours to days",
+    "min": 6,
+    "max": 7,
+    "unit": "day",
+    "src": "added"
+   },
+   {
+    "group": "Confirmation",
+    "title": "New infiltrate on chest imaging",
+    "detail": "{{Confirm hospital-managed pneumonia with chest radiography. An early radiograph can be normal in dehydration or very early disease, so repeat imaging when clinical suspicion remains high. Consider lung ultrasound or CT when the diagnosis or a complication remains uncertain.}}",
+    "timing": "Within hours of hospital assessment",
+    "min": 0,
+    "max": 6,
+    "unit": "hour",
+    "src": "added"
+   },
+   {
+    "group": "Severity",
+    "title": "Assess physiological severity and social safety",
+    "detail": "{{Use a validated severity score as an aid, not as a substitute for judgement. Hypoxaemia, hypotension, confusion, rising lactate, multilobar disease, rapidly increasing oxygen requirement or inability to take oral treatment can make apparently modest pneumonia unsafe for community management.}}",
+    "timing": "At diagnosis and after initial treatment",
+    "min": 0,
+    "max": 6,
+    "unit": "hour",
+    "src": "added"
+   },
+   {
+    "group": "Microbiology",
+    "title": "Target microbiology to severity and treatment failure",
+    "detail": "{{Obtain blood and good-quality sputum cultures in severe disease, before antibiotics when this does not delay treatment. Viral testing, pneumococcal or legionella antigen testing and broader sampling depend on severity, epidemiology and local policy. Reconsider the diagnosis and resistant or unusual pathogens when improvement is absent after 48-72 hours.}}",
+    "timing": "Before antibiotics when feasible",
+    "min": 0,
+    "max": 3,
+    "unit": "day",
+    "src": "added"
+   }
+  ],
+  "treat": [
+   {
+    "category": "antibiotic",
+    "title": "Prompt empirical antibiotics",
+    "role": "first-line",
+    "detail": "{{Start empirical treatment promptly after diagnosis, selecting the narrowest regimen appropriate to severity, allergy history, recent antibiotics, aspiration risk and local resistance. Review at 48-72 hours and narrow, switch to oral treatment or stop when microbiology and the clinical response permit.}}",
+    "timing": "Same day; urgently in severe disease",
+    "min": 0,
+    "max": 4,
+    "unit": "hour",
+    "doses": [
+     {
+      "pop": "adult",
+      "route": "PO",
+      "dose": "{{Amoxicillin 500 mg for suitable low-severity disease, subject to local guidance}}",
+      "freq": "{{three times daily}}",
+      "dur": "{{usually 5 days if clinically stable, extended only when indicated}}"
+     }
+    ]
+   },
+   {
+    "category": "antibiotic",
+    "title": "Broader combination treatment for severe pneumonia",
+    "role": "first-line",
+    "detail": "{{Severe community-acquired pneumonia generally requires intravenous beta-lactam treatment plus atypical-pathogen cover under the local antimicrobial policy. Obtain microbiology first where feasible, but do not postpone antibiotics in an unstable patient.}}",
+    "timing": "Immediately after cultures in severe disease",
+    "min": 0,
+    "max": 2,
+    "unit": "hour",
+    "doses": []
+   },
+   {
+    "category": "supportive",
+    "title": "Oxygen, fluids and thrombosis prevention",
+    "role": "first-line",
+    "detail": "{{Target oxygen to the patient's appropriate saturation range, with a lower controlled range for patients at risk of hypercapnic respiratory failure. Correct hypovolaemia without causing overload, treat sepsis physiology, provide venous-thromboembolism prevention when admitted, and escalate respiratory support when work of breathing or oxygen requirement increases.}}",
+    "timing": "From first assessment",
+    "min": 0,
+    "max": 24,
+    "unit": "hour",
+    "doses": []
+   },
+   {
+    "category": "follow-up",
+    "title": "Confirm recovery and investigate unresolved opacity",
+    "role": "first-line",
+    "detail": "{{Clinical improvement should begin within 48-72 hours. Persistent fever, hypoxaemia or inflammatory response requires reassessment for empyema, abscess, resistant infection, pulmonary embolism or a non-infective diagnosis. Arrange follow-up imaging when symptoms persist or when age, smoking history or radiographic features raise concern for an obstructing lesion.}}",
+    "timing": "Review at 48-72 hours; later imaging when indicated",
+    "min": 2,
+    "max": 8,
+    "unit": "week",
+    "doses": []
+   }
+  ],
+  "complications": [
+   {
+    "title": "Parapneumonic effusion and empyema",
+    "timing": "Days 2-14",
+    "min": 2,
+    "max": 14,
+    "unit": "day",
+    "detail": "{{Persistent fever, pleuritic pain or failure to improve can indicate infected pleural fluid. Ultrasound identifies and guides sampling of even modest collections.}}",
+    "cause": "{{Extension of infection from lung parenchyma into the pleural space.}}",
+    "treat": "{{Pleural-fluid analysis, appropriate antibiotics and chest drainage for complicated effusion or empyema, with surgical review if drainage fails.}}"
+   },
+   {
+    "title": "Respiratory failure and acute respiratory distress syndrome",
+    "timing": "Hours to days",
+    "min": 0,
+    "max": 7,
+    "unit": "day",
+    "detail": "{{Worsening oxygenation, increasing work of breathing or diffuse bilateral infiltrates can develop despite initial oxygen treatment.}}",
+    "cause": "{{Severe alveolar infection and systemic inflammation impair gas exchange.}}",
+    "treat": "{{Early critical-care review, appropriate non-invasive or invasive respiratory support and lung-protective ventilation when intubated.}}"
+   },
+   {
+    "title": "Lung abscess or necrotising pneumonia",
+    "timing": "Days to weeks",
+    "min": 3,
+    "max": 28,
+    "unit": "day",
+    "detail": "{{Cavitation, persistent sepsis, foul sputum or recurrent haemoptysis suggests tissue necrosis or abscess formation.}}",
+    "cause": "{{Destructive infection, aspiration, impaired drainage or an obstructing lesion.}}",
+    "treat": "{{Prolonged targeted antibiotics, drainage when indicated and investigation for aspiration or bronchial obstruction.}}"
+   },
+   {
+    "title": "Cardiovascular decompensation",
+    "timing": "First week",
+    "min": 0,
+    "max": 7,
+    "unit": "day",
+    "detail": "{{Pneumonia can precipitate atrial fibrillation, myocardial injury or heart failure, especially in older patients with pre-existing cardiovascular disease.}}",
+    "cause": "{{Hypoxaemia, inflammation, sympathetic activation and fluid shifts increase cardiac demand.}}",
+    "treat": "{{Treat the infection and hypoxaemia, assess the specific cardiac syndrome and avoid unnecessary fluid loading.}}"
+   }
+  ]
+ },
+ "CON:type-1-diabetes-mellitus": {
+  "present": [
+   {
+    "group": "Timeline scope",
+    "title": "Acute diabetic ketoacidosis branch of type 1 diabetes",
+    "detail": "{{This curated timeline covers diabetic ketoacidosis as an acute complication of type 1 diabetes. It does not replace the broader long-term presentation, monitoring and complication pathway for type 1 diabetes.}}",
+    "timing": "Acute complication arising over hours to days",
+    "min": 0,
+    "max": 3,
+    "unit": "day",
+    "src": "added"
+   },
+   {
+    "group": "Recognition",
+    "title": "Polyuria, polydipsia, weight loss and vomiting",
+    "detail": "{{Osmotic symptoms commonly develop over hours to days, followed by nausea, vomiting, abdominal pain, dehydration and increasing weakness as ketosis and acidosis deepen. The episode may be the first presentation of type 1 diabetes.}}",
+    "timing": "Hours to days before presentation",
+    "min": 6,
+    "max": 72,
+    "unit": "hour",
+    "src": "added"
+   },
+   {
+    "group": "Signs",
+    "title": "Kussmaul breathing, ketotic breath and dehydration",
+    "detail": "{{Deep sighing respiration compensates for metabolic acidosis. Tachycardia, dry mucous membranes, reduced skin perfusion and a ketotic smell support the diagnosis. Hypotension, oliguria, hypothermia or reduced consciousness indicate severe disease and require immediate senior escalation.}}",
+    "timing": "At presentation",
+    "min": 0,
+    "max": 1,
+    "unit": "hour",
+    "src": "added"
+   },
+   {
+    "group": "Diagnosis",
+    "title": "Confirm ketonaemia, hyperglycaemia and metabolic acidosis",
+    "detail": "{{Confirm significant blood ketones together with hyperglycaemia or known diabetes and venous metabolic acidosis or reduced bicarbonate. Use a venous blood gas for routine assessment. Measure potassium before insulin and follow ketones, bicarbonate, glucose, electrolytes and renal function during treatment.}}",
+    "timing": "Within the first hour",
+    "min": 0,
+    "max": 1,
+    "unit": "hour",
+    "src": "added"
+   },
+   {
+    "group": "Precipitating cause",
+    "title": "Find interrupted insulin delivery or acute illness",
+    "detail": "{{Common precipitants are missed insulin, insulin-pump or infusion-set failure, infection, newly presenting type 1 diabetes, myocardial infarction, pancreatitis and severe physiological stress. Treating the metabolic disturbance without correcting the precipitant creates a high risk of recurrence.}}",
+    "timing": "During the first 6 hours",
+    "min": 0,
+    "max": 6,
+    "unit": "hour",
+    "src": "added"
+   },
+   {
+    "group": "Severe presentation",
+    "title": "Reduced consciousness or coma requires a parallel differential",
+    "detail": "{{Drowsiness or coma can reflect severe ketoacidosis, cerebral oedema, hypoglycaemia, sepsis, stroke, intoxication, seizure or head injury. Protect the airway and investigate competing causes while metabolic treatment begins. Do not assume that ketoacidosis alone explains focal neurological signs or persistent coma.}}",
+    "timing": "Immediately at presentation or during deterioration",
+    "min": 0,
+    "max": 1,
+    "unit": "hour",
+    "src": "added"
+   }
+  ],
+  "treat": [
+   {
+    "category": "fluid",
+    "title": "Controlled isotonic fluid replacement",
+    "role": "first-line",
+    "detail": "{{Start isotonic intravenous fluid and reassess blood pressure, perfusion, urine output, sodium, renal function and lung findings throughout replacement. Give faster initial treatment for shock, but use a slower individualised schedule in children, young adults, pregnancy, older patients, and people with heart or kidney disease.}}",
+    "timing": "From hour 0",
+    "min": 0,
+    "max": 24,
+    "unit": "hour",
+    "doses": [
+     {
+      "pop": "adult",
+      "route": "IV",
+      "dose": "{{Sodium chloride 0.9%, commonly 1 litre during the first hour when clinically appropriate}}",
+      "freq": "{{continued on a reassessed replacement schedule}}",
+      "dur": "{{until circulatory volume and ketoacidosis have resolved}}"
+     }
+    ]
+   },
+   {
+    "category": "insulin",
+    "title": "Fixed-rate intravenous insulin",
+    "role": "first-line",
+    "detail": "{{Start fixed-rate soluble insulin after intravenous fluid is running and potassium is safe. Do not routinely give an insulin bolus. Continue the patient's usual long-acting basal insulin. Intravenous insulin continues until ketonaemia and acidosis resolve, not merely until glucose enters the target range.}}",
+    "timing": "From hour 0-1",
+    "min": 0,
+    "max": 24,
+    "unit": "hour",
+    "doses": [
+     {
+      "pop": "adult",
+      "route": "IV",
+      "dose": "{{Soluble insulin 0.1 units/kg/hour}}",
+      "freq": "{{continuous fixed-rate infusion}}",
+      "dur": "{{until biochemical resolution and safe transition to subcutaneous insulin}}"
+     }
+    ]
+   },
+   {
+    "category": "electrolyte",
+    "title": "Potassium replacement guided by repeated measurements",
+    "role": "first-line",
+    "detail": "{{Total-body potassium is depleted even when the first serum result is normal or raised. Insulin and correction of acidosis can make potassium fall rapidly. Replace potassium according to repeat results and do not begin insulin when potassium is dangerously low until urgent replacement and monitored senior management have started.}}",
+    "timing": "From the initial fluid bags and throughout insulin treatment",
+    "min": 0,
+    "max": 24,
+    "unit": "hour",
+    "doses": [
+     {
+      "pop": "adult",
+      "route": "IV",
+      "dose": "{{Potassium chloride added to replacement fluid according to the measured serum potassium and local protocol}}",
+      "freq": "{{adjusted after repeated electrolyte measurements}}",
+      "dur": "{{while potassium deficit persists and intravenous insulin continues}}"
+     }
+    ]
+   },
+   {
+    "category": "glucose",
+    "title": "Add intravenous glucose while insulin clears ketosis",
+    "role": "first-line",
+    "detail": "{{When blood glucose falls before ketoacidosis has resolved, add intravenous glucose and continue fixed-rate insulin. The glucose infusion prevents hypoglycaemia while insulin suppresses ketogenesis. A normal glucose result alone is not a resolution criterion.}}",
+    "timing": "When glucose falls during ongoing ketonaemia",
+    "min": 1,
+    "max": 24,
+    "unit": "hour",
+    "doses": [
+     {
+      "pop": "adult",
+      "route": "IV",
+      "dose": "{{Glucose 10% according to the local DKA protocol}}",
+      "freq": "{{continuous alongside the replacement fluid and insulin infusion}}",
+      "dur": "{{until intravenous insulin can be safely stopped}}"
+     }
+    ]
+   },
+   {
+    "category": "transition",
+    "title": "Resolve ketoacidosis before changing to subcutaneous treatment",
+    "role": "first-line",
+    "detail": "{{Transition only after ketonaemia and acidosis have resolved, the patient is clinically improving and oral intake is possible. Give the intended subcutaneous rapid-acting insulin with sufficient overlap before stopping the infusion. Confirm basal insulin, sick-day rules, ketone testing and an emergency contact plan before discharge.}}",
+    "timing": "After biochemical resolution",
+    "min": 6,
+    "max": 48,
+    "unit": "hour",
+    "doses": []
+   }
+  ],
+  "complications": [
+   {
+    "title": "Hypokalaemia and cardiac arrhythmia",
+    "timing": "During the first 12 hours of treatment",
+    "min": 0,
+    "max": 12,
+    "unit": "hour",
+    "detail": "{{Potassium can fall quickly after insulin and fluid treatment begins, producing muscle weakness, ECG abnormalities and life-threatening arrhythmia.}}",
+    "cause": "{{Severe total-body potassium depletion combined with insulin-mediated intracellular movement of potassium.}}",
+    "treat": "{{Use scheduled electrolyte measurements, protocol-based potassium replacement and continuous cardiac monitoring when potassium is markedly abnormal.}}"
+   },
+   {
+    "title": "Cerebral oedema",
+    "timing": "Usually within the first 24 hours of treatment",
+    "min": 1,
+    "max": 24,
+    "unit": "hour",
+    "detail": "{{Headache, irritability, bradycardia, worsening vomiting, falling consciousness, unequal pupils or new neurological signs during apparently improving biochemistry require immediate treatment, particularly in children and young adults.}}",
+    "cause": "{{Complex cerebral inflammatory and osmotic injury associated with severe ketoacidosis and its correction.}}",
+    "treat": "{{Obtain immediate senior and critical-care support and give protocol-directed hyperosmolar treatment when cerebral oedema is suspected. Do not delay emergency treatment for neuroimaging.}}"
+   },
+   {
+    "title": "Aspiration and acute kidney injury",
+    "timing": "During the first 24 hours",
+    "min": 0,
+    "max": 24,
+    "unit": "hour",
+    "detail": "{{Vomiting with reduced consciousness creates an aspiration risk, while profound dehydration can cause pre-renal acute kidney injury.}}",
+    "cause": "{{Loss of airway protection and reduced renal perfusion during severe volume depletion.}}",
+    "treat": "{{Protect the airway when reflexes are impaired, provide respiratory support where needed, restore volume carefully and repeat renal-function assessment as perfusion improves.}}"
+   },
+   {
+    "title": "Recurrent diabetic ketoacidosis",
+    "timing": "Days to months after discharge",
+    "min": 1,
+    "max": 12,
+    "unit": "month",
+    "detail": "{{Recurrence commonly reflects unresolved insulin access, pump problems, inadequate sick-day management, psychosocial distress, eating disorder, intentional insulin omission or an untreated precipitating illness.}}",
+    "cause": "{{Persistent failure of insulin delivery or failure to correct the original trigger.}}",
+    "treat": "{{Arrange structured diabetes-team review, confirm access to insulin and ketone testing, inspect pump technique where relevant, and address psychological and social factors before discharge.}}"
+   }
+  ]
+ },
+ "CON:type-2-diabetes-mellitus": {
+  "present": [
+   {
+    "group": "Timeline scope",
+    "title": "Acute diabetic ketoacidosis branch of type 2 diabetes",
+    "detail": "{{This curated timeline covers diabetic ketoacidosis as an acute complication of type 2 diabetes. It does not replace the broader long-term presentation, monitoring and complication pathway for type 2 diabetes.}}",
+    "timing": "Acute complication arising over hours to days",
+    "min": 0,
+    "max": 3,
+    "unit": "day",
+    "src": "added"
+   },
+   {
+    "group": "Recognition",
+    "title": "Ketoacidosis can occur in type 2 diabetes",
+    "detail": "{{Polyuria, polydipsia, vomiting, abdominal pain, dehydration and Kussmaul breathing can develop during severe insulin deficiency or physiological stress. Infection, myocardial infarction, pancreatitis, interrupted diabetes treatment and newly presenting ketosis-prone diabetes are important precipitants.}}",
+    "timing": "Hours to days",
+    "min": 6,
+    "max": 72,
+    "unit": "hour",
+    "src": "added"
+   },
+   {
+    "group": "Medication warning",
+    "title": "Consider SGLT2-inhibitor-associated euglycaemic ketoacidosis",
+    "detail": "{{Measure blood ketones when the clinical picture suggests ketoacidosis even if glucose is only modestly raised, particularly during SGLT2-inhibitor treatment, fasting, vomiting, surgery or acute illness. Withhold the SGLT2 inhibitor during the episode and obtain specialist review before any restart. This is a precipitating medicine effect within type 2 diabetes, not a separate drug-induced diabetes entity.}}",
+    "timing": "At presentation",
+    "min": 0,
+    "max": 1,
+    "unit": "hour",
+    "src": "added"
+   },
+   {
+    "group": "Diagnosis",
+    "title": "Confirm ketosis and acidosis, then assess hyperosmolar overlap",
+    "detail": "{{Confirm significant blood ketones and venous metabolic acidosis. Measure glucose, corrected sodium, potassium, renal function and calculated or measured osmolality. Older adults may have overlapping hyperosmolar features with greater dehydration, thrombosis risk and a need for slower osmolar correction.}}",
+    "timing": "Within the first hour",
+    "min": 0,
+    "max": 1,
+    "unit": "hour",
+    "src": "added"
+   },
+   {
+    "group": "Severe presentation",
+    "title": "Reduced consciousness or coma requires a broad assessment",
+    "detail": "{{Coma may reflect severe ketoacidosis, hyperosmolarity, hypoglycaemia, sepsis, stroke, seizure, intoxication or another critical illness. Protect the airway and investigate competing causes while metabolic treatment starts. Persistent coma after metabolic improvement is not explained by resolved ketoacidosis.}}",
+    "timing": "Immediately",
+    "min": 0,
+    "max": 1,
+    "unit": "hour",
+    "src": "added"
+   }
+  ],
+  "treat": [
+   {
+    "category": "fluid",
+    "title": "Individualised isotonic fluid replacement",
+    "role": "first-line",
+    "detail": "{{Start isotonic intravenous fluid and reassess haemodynamics, urine output, sodium, osmolality, renal function and lung findings. Older age, heart failure, kidney disease and hyperosmolar overlap require a slower individualised schedule. Avoid both inadequate resuscitation and indiscriminate rapid fluid loading.}}",
+    "timing": "From hour 0",
+    "min": 0,
+    "max": 24,
+    "unit": "hour",
+    "doses": [
+     {
+      "pop": "adult",
+      "route": "IV",
+      "dose": "{{Sodium chloride 0.9%, commonly 1 litre during the first hour when clinically appropriate}}",
+      "freq": "{{continued according to haemodynamic and biochemical response}}",
+      "dur": "{{until volume depletion and ketoacidosis resolve}}"
+     }
+    ]
+   },
+   {
+    "category": "insulin",
+    "title": "Fixed-rate intravenous insulin",
+    "role": "first-line",
+    "detail": "{{Start fixed-rate soluble insulin after fluid is running and potassium is safe. Continue insulin until ketonaemia and acidosis resolve. In euglycaemic ketoacidosis, glucose may need to be infused from an early stage so that insulin can continue suppressing ketogenesis.}}",
+    "timing": "From hour 0-1",
+    "min": 0,
+    "max": 24,
+    "unit": "hour",
+    "doses": [
+     {
+      "pop": "adult",
+      "route": "IV",
+      "dose": "{{Soluble insulin 0.1 units/kg/hour}}",
+      "freq": "{{continuous fixed-rate infusion}}",
+      "dur": "{{until biochemical resolution and safe transition to subcutaneous treatment}}"
+     }
+    ]
+   },
+   {
+    "category": "electrolyte",
+    "title": "Potassium replacement and glucose support",
+    "role": "first-line",
+    "detail": "{{Replace potassium according to repeated measurements and defer insulin when potassium is dangerously low until monitored replacement has started. Add intravenous glucose when blood glucose falls while ketones remain raised, rather than stopping the insulin needed to clear ketoacidosis.}}",
+    "timing": "Throughout intravenous treatment",
+    "min": 0,
+    "max": 24,
+    "unit": "hour",
+    "doses": []
+   },
+   {
+    "category": "medication review",
+    "title": "Treat the precipitant and reconcile diabetes medicines",
+    "role": "first-line",
+    "detail": "{{Treat infection, infarction, pancreatitis or another precipitating illness. Withhold medicines that are unsafe during dehydration or acute kidney injury. Record any suspected SGLT2-inhibitor-associated ketoacidosis clearly and obtain specialist advice before considering re-exposure.}}",
+    "timing": "During admission and before discharge",
+    "min": 0,
+    "max": 7,
+    "unit": "day",
+    "doses": []
+   },
+   {
+    "category": "transition",
+    "title": "Establish the continuing diabetes regimen before discharge",
+    "role": "first-line",
+    "detail": "{{Stop intravenous insulin only after ketoacidosis has resolved and the intended subcutaneous treatment has been given with sufficient overlap. Review whether continuing insulin is required, provide sick-day and ketone-testing instructions, and arrange early diabetes follow-up.}}",
+    "timing": "After biochemical resolution",
+    "min": 6,
+    "max": 72,
+    "unit": "hour",
+    "doses": []
+   }
+  ],
+  "complications": [
+   {
+    "title": "Hypokalaemia and cardiac arrhythmia",
+    "timing": "During the first 12 hours",
+    "min": 0,
+    "max": 12,
+    "unit": "hour",
+    "detail": "{{Potassium can fall rapidly after insulin and fluid treatment begins, causing weakness, ECG abnormalities and life-threatening arrhythmia.}}",
+    "cause": "{{Total-body potassium depletion combined with insulin-mediated intracellular movement.}}",
+    "treat": "{{Use frequent electrolyte measurements, protocol-based potassium replacement and cardiac monitoring when potassium is markedly abnormal.}}"
+   },
+   {
+    "title": "Thrombosis during hyperosmolar overlap",
+    "timing": "Hours to days",
+    "min": 0,
+    "max": 7,
+    "unit": "day",
+    "detail": "{{Marked dehydration, hyperosmolality, immobility and acute inflammation increase venous and arterial thrombotic risk.}}",
+    "cause": "{{Haemoconcentration and a prothrombotic acute metabolic state.}}",
+    "treat": "{{Restore hydration carefully, provide venous-thromboembolism prevention when appropriate and investigate suspected thrombosis promptly.}}"
+   },
+   {
+    "title": "Acute kidney injury and fluid overload",
+    "timing": "Hours to days",
+    "min": 0,
+    "max": 3,
+    "unit": "day",
+    "detail": "{{Volume depletion can cause pre-renal kidney injury, while overly rapid replacement can cause pulmonary oedema in patients with limited cardiac or renal reserve.}}",
+    "cause": "{{Reduced renal perfusion followed, in some patients, by fluid administration exceeding excretory capacity.}}",
+    "treat": "{{Use repeated renal-function, fluid-balance and respiratory assessments and adjust fluid and medicine doses to the changing renal function.}}"
+   },
+   {
+    "title": "Cerebral oedema or osmotic neurological injury",
+    "timing": "During the first 24 hours",
+    "min": 0,
+    "max": 24,
+    "unit": "hour",
+    "detail": "{{New headache, worsening confusion, seizures, bradycardia or falling consciousness during treatment requires urgent assessment, especially when marked hyperosmolality is being corrected.}}",
+    "cause": "{{Severe metabolic disturbance, cerebral injury or excessively rapid osmolar change.}}",
+    "treat": "{{Obtain immediate critical-care and neurological support, treat suspected cerebral oedema under protocol and investigate alternative neurological causes.}}"
+   },
+   {
+    "title": "Recurrent ketoacidosis after medicine re-exposure or treatment failure",
+    "timing": "Days to months",
+    "min": 1,
+    "max": 12,
+    "unit": "month",
+    "detail": "{{Recurrence may follow restart of a precipitating medicine, inadequate insulin, poor access to treatment or failure to address the original acute illness.}}",
+    "cause": "{{Persistent insulin deficiency or repeat exposure to an unresolved trigger.}}",
+    "treat": "{{Reconcile medicines, confirm the continuing diabetes regimen, provide ketone-testing and sick-day instructions, and arrange early specialist follow-up.}}"
+   }
+  ]
+ },
+ "CON:focal-cerebral-ischemia": {
+  "present": [
+   {
+    "group": "Timeline scope",
+    "title": "Acute focal cerebral ischaemia and infarction",
+    "detail": "{{This timeline covers acute focal ischaemic stroke, including anterior and posterior circulation presentations. It does not describe global hypoxic-ischaemic encephalopathy, and it does not replace the separate lacunar-infarct entity.}}",
+    "timing": "Sudden onset over minutes",
+    "min": 0,
+    "max": 1,
+    "unit": "hour",
+    "src": "added"
+   },
+   {
+    "group": "Recognition",
+    "title": "Sudden focal neurological deficit",
+    "detail": "{{Face weakness, arm or leg weakness, sensory loss, speech disturbance, visual loss, neglect or gaze deviation that is sudden and maximal at onset suggests focal cerebral ischaemia. A deficit that progressively evolves over days requires consideration of tumour, inflammation, subdural haematoma or another stroke mimic.}}",
+    "timing": "Minute 0",
+    "min": 0,
+    "max": 1,
+    "unit": "hour",
+    "src": "added"
+   },
+   {
+    "group": "Posterior circulation",
+    "title": "Brain-stem and cerebellar signs can occur without a positive face-arm-speech screen",
+    "detail": "{{Sudden diplopia, dysarthria, dysphagia, crossed cranial-nerve and limb signs, severe truncal or gait ataxia, direction-changing nystagmus, quadriparesis or reduced consciousness can indicate posterior-circulation focal ischaemia. Inability to stand or walk independently is a central warning sign even when limb power is preserved.}}",
+    "timing": "At onset",
+    "min": 0,
+    "max": 1,
+    "unit": "hour",
+    "src": "added"
+   },
+   {
+    "group": "Time",
+    "title": "Record onset or last known well",
+    "detail": "{{Establish the exact time symptoms started or the patient was last known to be neurologically well. Reperfusion decisions depend on this time. Wake-up stroke still requires urgent imaging because advanced imaging may identify salvageable tissue.}}",
+    "timing": "At first contact",
+    "min": 0,
+    "max": 1,
+    "unit": "hour",
+    "src": "added"
+   },
+   {
+    "group": "Immediate assessment",
+    "title": "Check glucose and quantify the deficit",
+    "detail": "{{Check capillary glucose immediately because hypoglycaemia is a rapidly reversible stroke mimic. Use a structured neurological score, but recognise that posterior-circulation deficits such as disabling ataxia, diplopia or dysphagia may produce a deceptively low score.}}",
+    "timing": "During the first 15 minutes",
+    "min": 0,
+    "max": 1,
+    "unit": "hour",
+    "src": "added"
+   },
+   {
+    "group": "Imaging",
+    "title": "Immediate non-contrast CT followed by vascular imaging",
+    "detail": "{{Use non-contrast CT to exclude intracranial haemorrhage; an early infarct does not need to be visible before reperfusion treatment. Add CT or MR angiography to identify an accessible large-vessel occlusion. Early CT may miss posterior-fossa infarction, so diffusion-weighted MRI is useful when suspicion persists and the diagnosis remains uncertain.}}",
+    "timing": "Immediately after arrival",
+    "min": 0,
+    "max": 2,
+    "unit": "hour",
+    "src": "added"
+   }
+  ],
+  "treat": [
+   {
+    "category": "thrombolysis",
+    "title": "Intravenous thrombolysis for eligible disabling ischaemic stroke",
+    "role": "first-line",
+    "detail": "{{After haemorrhage is excluded, assess eligible patients with a disabling deficit for intravenous thrombolysis within the approved time window. Benefit is strongly time-dependent. Clinically disabling posterior-circulation deficits must not be rejected solely because the standard stroke score is low. Control blood pressure to the treatment threshold under the local reperfusion protocol.}}",
+    "timing": "Within 4.5 hours where eligible",
+    "min": 0,
+    "max": 5,
+    "unit": "hour",
+    "doses": [
+     {
+      "pop": "adult",
+      "route": "IV",
+      "dose": "{{Alteplase 0.9 mg/kg, maximum 90 mg, or the locally approved alternative thrombolytic regimen}}",
+      "freq": "{{single reperfusion treatment}}",
+      "dur": "{{one treatment episode}}"
+     }
+    ]
+   },
+   {
+    "category": "interventional",
+    "title": "Mechanical thrombectomy for an eligible large-vessel occlusion",
+    "role": "first-line",
+    "detail": "{{Arrange immediate neurointerventional assessment when angiography shows an eligible anterior or posterior circulation large-vessel occlusion. Standard early treatment is time-critical, while selected patients may remain eligible in an extended window when imaging demonstrates salvageable tissue. Intravenous thrombolysis, when indicated, must not delay transfer.}}",
+    "timing": "Immediately after vascular imaging; selected treatment up to 24 hours",
+    "min": 0,
+    "max": 24,
+    "unit": "hour",
+    "doses": []
+   },
+   {
+    "category": "antiplatelet",
+    "title": "Aspirin after haemorrhage is excluded",
+    "role": "first-line",
+    "detail": "{{Give aspirin once haemorrhage has been excluded. If thrombolysis was given, wait until the protocol-required follow-up imaging before starting antiplatelet treatment. Short-course dual antiplatelet treatment is reserved for selected minor stroke or high-risk transient ischaemic presentations, not routine major stroke.}}",
+    "timing": "Within 24 hours, delayed after thrombolysis",
+    "min": 0,
+    "max": 24,
+    "unit": "hour",
+    "doses": [
+     {
+      "pop": "adult",
+      "route": "PO/PR/enteral",
+      "dose": "{{Aspirin 300 mg}}",
+      "freq": "{{once daily during the acute course}}",
+      "dur": "{{then transition to the intended long-term secondary-prevention regimen}}"
+     }
+    ]
+   },
+   {
+    "category": "supportive",
+    "title": "Stroke-unit care, swallowing safety and physiological stability",
+    "role": "first-line",
+    "detail": "{{Keep the patient nil by mouth until swallowing is screened. Treat hypoxia, fever and clinically important glucose disturbance, provide appropriate thrombosis prevention and begin multidisciplinary rehabilitation when stable. Avoid unnecessary acute blood-pressure reduction unless required for reperfusion eligibility or another emergency, because excessive reduction can impair perfusion of threatened brain tissue.}}",
+    "timing": "From admission through the first week",
+    "min": 0,
+    "max": 7,
+    "unit": "day",
+    "doses": []
+   },
+   {
+    "category": "surgical",
+    "title": "Emergency decompression for dangerous infarct swelling",
+    "role": "option",
+    "detail": "{{Large hemispheric or cerebellar infarction can cause life-threatening swelling. Obtain early neurosurgical assessment when imaging shows a large infarct or when consciousness deteriorates. Decompressive surgery can be lifesaving in selected patients and should be considered before irreversible herniation occurs.}}",
+    "timing": "Usually during days 1-5",
+    "min": 1,
+    "max": 5,
+    "unit": "day",
+    "doses": []
+   }
+  ],
+  "complications": [
+   {
+    "title": "Haemorrhagic transformation",
+    "timing": "Usually within the first 24-36 hours",
+    "min": 0,
+    "max": 36,
+    "unit": "hour",
+    "detail": "{{Bleeding into infarcted tissue is more likely after reperfusion treatment, with a large infarct or with uncontrolled hypertension. New headache, vomiting, reduced consciousness or worsening deficit requires immediate repeat imaging.}}",
+    "cause": "{{Reperfusion through a damaged blood-brain barrier within infarcted tissue.}}",
+    "treat": "{{Stop thrombolytic or antithrombotic treatment as appropriate, obtain urgent CT, correct relevant coagulopathy and seek neurosurgical or critical-care advice for significant mass effect.}}"
+   },
+   {
+    "title": "Space-occupying cerebral or cerebellar oedema",
+    "timing": "Usually days 1-5",
+    "min": 1,
+    "max": 5,
+    "unit": "day",
+    "detail": "{{Large hemispheric infarction can cause midline shift, while cerebellar infarction can compress the brain stem or obstruct the fourth ventricle. Falling consciousness is a late and dangerous sign.}}",
+    "cause": "{{Cytotoxic oedema developing within a fixed intracranial space.}}",
+    "treat": "{{Obtain emergency repeat imaging and neurosurgical assessment. Osmotic treatment is a temporary bridge where indicated; decompressive surgery or ventricular drainage may be required.}}"
+   },
+   {
+    "title": "Aspiration pneumonia and respiratory failure",
+    "timing": "Hours to 7 days",
+    "min": 0,
+    "max": 7,
+    "unit": "day",
+    "detail": "{{Dysphagia, bulbar weakness, impaired cough and reduced consciousness create substantial aspiration risk. Brain-stem injury may also impair respiratory drive or airway protection.}}",
+    "cause": "{{Failure of swallowing and airway-protection mechanisms after focal neurological injury.}}",
+    "treat": "{{Keep the patient nil by mouth until screened, provide safe enteral nutrition when required, support the airway and respiration, and treat established aspiration infection.}}"
+   },
+   {
+    "title": "Post-stroke seizures",
+    "timing": "Days to months",
+    "min": 0,
+    "max": 12,
+    "unit": "month",
+    "detail": "{{Early seizures occur during the first week, while later epilepsy is more likely after cortical or large infarction. Routine prophylactic anticonvulsant treatment is not indicated without a seizure.}}",
+    "cause": "{{Acute cortical irritation or later epileptogenic scar formation.}}",
+    "treat": "{{Treat an acute seizure, investigate metabolic or haemorrhagic causes and start continuing anticonvulsant treatment when recurrent or otherwise clinically indicated.}}"
+   },
+   {
+    "title": "Persistent focal deficit, falls and post-stroke depression",
+    "timing": "Weeks to months",
+    "min": 1,
+    "max": 52,
+    "unit": "week",
+    "detail": "{{Weakness, language impairment, visual loss, ataxia, spasticity, fatigue and depression can persist after the acute infarct. Posterior-circulation patients may remain at high fall risk even when strength appears normal.}}",
+    "cause": "{{Permanent injury to motor, language, visual, coordination or mood-regulating neural networks.}}",
+    "treat": "{{Provide multidisciplinary rehabilitation, falls assessment, spasticity management, communication support and repeated screening and treatment for mood disorder.}}"
    }
   ]
  }
