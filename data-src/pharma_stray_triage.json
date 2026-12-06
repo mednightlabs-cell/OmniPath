@@ -1,0 +1,2932 @@
+{
+  "version": 1,
+  "note": "Each group is either real data (recreate the drug record from BNF, marked needs-review) or junk (drop, and say which). NOTE: kind \"formulations\" is systematic — every standalone formulation statement was dropped by the old recovery, so these are not random junk.",
+  "stray_groups": 229,
+  "by_kind": {
+    "formulations": 166,
+    "pk": 3,
+    "targets": 7,
+    "indications": 5,
+    "dosing": 9,
+    "adverse": 9,
+    "contra": 7,
+    "interactions": 9,
+    "monitoring": 11,
+    "pregnancy": 3
+  },
+  "groups": [
+    {
+      "source_block": "Mesalazine",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Modified-release tablet",
+          "Oral",
+          "Variable",
+          "0.5-1.5 hours"
+        ],
+        [
+          "Gastro-resistant tablet",
+          "Oral",
+          "Variable",
+          "0.5-1.5 hours"
+        ],
+        [
+          "Modified-release granules",
+          "Oral",
+          "Variable",
+          "0.5-1.5 hours"
+        ],
+        [
+          "Suppository",
+          "Rectal",
+          "Low systemic",
+          "Not applicable"
+        ],
+        [
+          "Retention Enema",
+          "Rectal",
+          "Low systemic",
+          "Not applicable"
+        ],
+        [
+          "Foam Enema",
+          "Rectal",
+          "Low systemic",
+          "Not applicable"
+        ]
+      ]
+    },
+    {
+      "source_block": "Balsalazide",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Capsule",
+          "Oral",
+          "<1%",
+          "0.9 hours"
+        ]
+      ]
+    },
+    {
+      "source_block": "Olsalazine",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Capsule",
+          "Oral",
+          "~2.4%",
+          "0.9 hours"
+        ]
+      ]
+    },
+    {
+      "source_block": "Sulfasalazine",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Gastro-resistant tablet",
+          "Oral"
+        ],
+        [
+          "Tablet",
+          "Oral"
+        ],
+        [
+          "Suppository",
+          "Rectal"
+        ]
+      ]
+    },
+    {
+      "source_block": "Budesonide",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Gastro-resistant capsule",
+          "Oral"
+        ],
+        [
+          "Modified-release tablet",
+          "Oral"
+        ],
+        [
+          "Gastro-resistant granules",
+          "Oral"
+        ],
+        [
+          "Orodispersible tablet",
+          "Oral"
+        ],
+        [
+          "Rectal foam",
+          "Rectal"
+        ],
+        [
+          "Enema",
+          "Rectal"
+        ]
+      ]
+    },
+    {
+      "source_block": "Beclometasone Dipropionate",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Modified-release tablet",
+          "Oral"
+        ]
+      ]
+    },
+    {
+      "source_block": "Vedolizumab",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Powder for solution for infusion",
+          "Intravenous infusion"
+        ]
+      ]
+    },
+    {
+      "source_block": "Methylnaltrexone Bromide",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Solution for injection",
+          "Subcutaneous injection"
+        ]
+      ]
+    },
+    {
+      "source_block": "Loperamide",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Capsule",
+          "Oral"
+        ],
+        [
+          "Oral solution",
+          "Oral"
+        ]
+      ]
+    },
+    {
+      "source_block": "Co-phenotrope",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Tablet",
+          "Oral"
+        ]
+      ]
+    },
+    {
+      "source_block": "Hyoscine Butylbromide",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Tablet",
+          "Oral"
+        ],
+        [
+          "Solution for injection",
+          "IV/IM"
+        ]
+      ]
+    },
+    {
+      "source_block": "Alverine Citrate",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Capsule",
+          "Oral"
+        ]
+      ]
+    },
+    {
+      "source_block": "Macrogol 3350 combinations",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Oral powder",
+          "Oral"
+        ]
+      ]
+    },
+    {
+      "source_block": "Rabeprazole Sodium",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Gastro-resistant tablet",
+          "Oral"
+        ]
+      ]
+    },
+    {
+      "source_block": "Citric acid with magnesium carbonate",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Effervescent powder",
+          "Oral"
+        ]
+      ]
+    },
+    {
+      "source_block": "Magnesium citrate with sodium picosulfate",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Powder",
+          "Oral"
+        ]
+      ]
+    },
+    {
+      "source_block": "Glyceryl trinitrate (for anal fissure)",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Rectal ointment",
+          "Rectal"
+        ]
+      ]
+    },
+    {
+      "source_block": "Sodium Alginate with Potassium Bicarbonate",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Oral suspension",
+          "Oral"
+        ],
+        [
+          "Chewable tablet",
+          "Oral"
+        ]
+      ]
+    },
+    {
+      "source_block": "Co-magaldrox",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Oral suspension",
+          "Oral"
+        ]
+      ]
+    },
+    {
+      "source_block": "Arachis Oil",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Enema",
+          "Rectal"
+        ]
+      ]
+    },
+    {
+      "source_block": "Liquid Paraffin",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Liquid",
+          "Oral"
+        ]
+      ]
+    },
+    {
+      "source_block": "Glycerol (Glycerin)",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Suppository",
+          "Rectal"
+        ]
+      ]
+    },
+    {
+      "source_block": "Senna with Ispaghula husk",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Granules",
+          "Oral"
+        ]
+      ]
+    },
+    {
+      "source_block": "Cinchocaine with Hydrocortisone",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Ointment",
+          "Rectal/Topical"
+        ]
+      ]
+    },
+    {
+      "source_block": "Cinchocaine with Prednisolone",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Ointment",
+          "Rectal"
+        ]
+      ]
+    },
+    {
+      "source_block": "Phenol",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Solution for injection",
+          "Submucosal injection"
+        ]
+      ]
+    },
+    {
+      "source_block": "Teduglutide",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Powder and solvent for solution for injection",
+          "Subcutaneous injection"
+        ]
+      ]
+    },
+    {
+      "source_block": "Terlipressin Acetate",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Solution for injection",
+          "Intravenous injection"
+        ]
+      ]
+    },
+    {
+      "source_block": "Vasopressin",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Solution for injection",
+          "Continuous intravenous infusion"
+        ]
+      ]
+    },
+    {
+      "source_block": "Borneol with camphene, cineole, menthol, menthone and pinene",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Gastro-resistant capsule",
+          "Oral"
+        ]
+      ]
+    },
+    {
+      "source_block": "Magnesium Trisilicate",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Chewable tablet",
+          "Oral"
+        ]
+      ]
+    },
+    {
+      "source_block": "Lidocaine Hydrochloride (for arrhythmias)",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Solution for injection",
+          "Intravenous injection / Intravenous infusion / Intraosseous injection"
+        ]
+      ]
+    },
+    {
+      "source_block": "Disopyramide",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Immediate-release capsule",
+          "Oral"
+        ],
+        [
+          "Modified-release tablet",
+          "Oral"
+        ]
+      ]
+    },
+    {
+      "source_block": "Adenosine",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Solution for injection",
+          "Rapid intravenous injection"
+        ]
+      ]
+    },
+    {
+      "source_block": "Vernakalant",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Solution for infusion",
+          "Intravenous infusion"
+        ]
+      ]
+    },
+    {
+      "source_block": "Dried prothrombin complex",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Powder and solvent for solution for injection",
+          "Intravenous infusion"
+        ]
+      ]
+    },
+    {
+      "source_block": "Factor VIIa (recombinant)",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Powder and solvent for solution for injection",
+          "Intravenous injection"
+        ]
+      ]
+    },
+    {
+      "source_block": "Factor VIII fraction, dried",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Powder and solvent for solution for injection",
+          "Intravenous injection / Intravenous infusion"
+        ]
+      ]
+    },
+    {
+      "source_block": "Fibrinogen, dried",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Powder for solution for infusion",
+          "Intravenous injection / Intravenous infusion"
+        ]
+      ]
+    },
+    {
+      "source_block": "Factor VIII inhibitor bypassing fraction",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Powder and solvent for solution for injection",
+          "Intravenous infusion / Intravenous injection"
+        ]
+      ]
+    },
+    {
+      "source_block": "Fresh frozen plasma",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Infusion",
+          "Intravenous infusion"
+        ]
+      ]
+    },
+    {
+      "source_block": "Epoprostenol",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Powder for solution for infusion",
+          "Continuous intravenous infusion"
+        ]
+      ]
+    },
+    {
+      "source_block": "Isosorbide Dinitrate",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Immediate-release tablet",
+          "Oral"
+        ],
+        [
+          "Solution for injection",
+          "Intravenous infusion"
+        ],
+        [
+          "Sublingual spray",
+          "Sublingual"
+        ]
+      ]
+    },
+    {
+      "source_block": "Dopamine Hydrochloride",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Solution for infusion",
+          "Continuous intravenous infusion"
+        ]
+      ]
+    },
+    {
+      "source_block": "Metaraminol",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Solution for injection",
+          "Intravenous injection / Intravenous infusion"
+        ]
+      ]
+    },
+    {
+      "source_block": "Phenylephrine Hydrochloride",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Solution for injection",
+          "Subcutaneous injection / Intramuscular injection / Slow intravenous injection / Intravenous infusion"
+        ]
+      ]
+    },
+    {
+      "source_block": "Iloprost",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Nebuliser liquid",
+          "Inhalation"
+        ]
+      ]
+    },
+    {
+      "source_block": "Adrenaline/epinephrine",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Solution for injection",
+          "Intravenous injection / Intramuscular injection"
+        ],
+        [
+          "Auto-injector",
+          "Intramuscular injection"
+        ],
+        [
+          "Nebulised solution",
+          "Inhalation"
+        ]
+      ]
+    },
+    {
+      "source_block": "Sodium Nitroprusside",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Powder and solvent for solution for infusion",
+          "Intravenous infusion"
+        ]
+      ]
+    },
+    {
+      "source_block": "Cangrelor",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Powder for solution for injection",
+          "Intravenous injection / Intravenous infusion"
+        ]
+      ]
+    },
+    {
+      "source_block": "Dipyridamole with Aspirin",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Modified-release capsule",
+          "Oral"
+        ]
+      ]
+    },
+    {
+      "source_block": "Bivalirudin",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Powder for solution for infusion",
+          "Intravenous injection and infusion"
+        ]
+      ]
+    },
+    {
+      "source_block": "Danaparoid Sodium",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Solution for injection",
+          "Subcutaneous or Intravenous"
+        ]
+      ]
+    },
+    {
+      "source_block": "Heparin (unfractionated)",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Solution for injection",
+          "Intravenous or Subcutaneous"
+        ],
+        [
+          "Infusion",
+          "Intravenous"
+        ]
+      ]
+    },
+    {
+      "source_block": "Tinzaparin Sodium",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Solution for injection",
+          "Subcutaneous"
+        ]
+      ]
+    },
+    {
+      "source_block": "Sodium Tetradecyl Sulfate",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Solution for injection",
+          "Intravenous"
+        ]
+      ]
+    },
+    {
+      "source_block": "Aclidinium Bromide",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Inhaler (dry powder)",
+          "Inhalation"
+        ]
+      ]
+    },
+    {
+      "source_block": "Ipratropium Bromide",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Inhaler (pressurised metered-dose)",
+          "Inhalation"
+        ],
+        [
+          "Nebuliser solution",
+          "Inhalation"
+        ]
+      ]
+    },
+    {
+      "source_block": "Tiotropium",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Inhaler (dry powder)",
+          "Inhalation"
+        ],
+        [
+          "Inhaler (soft mist)",
+          "Inhalation"
+        ]
+      ]
+    },
+    {
+      "source_block": "Tiotropium with Olodaterol",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Inhaler (soft mist)",
+          "Inhalation"
+        ]
+      ]
+    },
+    {
+      "source_block": "Beclometasone with Formoterol",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Inhaler (pressurised metered-dose)",
+          "Inhalation"
+        ]
+      ]
+    },
+    {
+      "source_block": "Reslizumab",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Solution for injection",
+          "Intravenous infusion"
+        ]
+      ]
+    },
+    {
+      "source_block": "Aminophylline",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Tablet (immediate-release)",
+          "Oral"
+        ],
+        [
+          "Tablet (modified-release)",
+          "Oral"
+        ],
+        [
+          "Solution for injection",
+          "Intravenous infusion"
+        ]
+      ]
+    },
+    {
+      "source_block": "Pholcodine",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Linctus",
+          "Oral"
+        ],
+        [
+          "Tablet",
+          "Oral"
+        ]
+      ]
+    },
+    {
+      "source_block": "Citric Acid (as Simple Linctus)",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Linctus",
+          "Oral"
+        ]
+      ]
+    },
+    {
+      "source_block": "Eucalyptus with Menthol",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Ointment",
+          "Topical"
+        ],
+        [
+          "Inhalant",
+          "Inhalation"
+        ]
+      ]
+    },
+    {
+      "source_block": "Benzoin Tincture, Compound (Friars' Balsam)",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Tincture",
+          "Inhalation"
+        ]
+      ]
+    },
+    {
+      "source_block": "Beractant",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Suspension for intratracheal instillation",
+          "Intratracheal"
+        ]
+      ]
+    },
+    {
+      "source_block": "Caffeine Citrate",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Solution for injection",
+          "Intravenous injection"
+        ]
+      ]
+    },
+    {
+      "source_block": "Bee Venom Extract",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Injection",
+          "Subcutaneous"
+        ]
+      ]
+    },
+    {
+      "source_block": "Grass Pollen Extract",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Tablet",
+          "Sublingual"
+        ],
+        [
+          "Injection",
+          "Subcutaneous"
+        ]
+      ]
+    },
+    {
+      "source_block": "C1-esterase Inhibitor",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Injection",
+          "Intravenous"
+        ]
+      ]
+    },
+    {
+      "source_block": "Conestat Alfa",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Injection",
+          "Intravenous"
+        ]
+      ]
+    },
+    {
+      "source_block": "Acetylcysteine",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Effervescent tablet",
+          "Oral"
+        ],
+        [
+          "Granules",
+          "Oral"
+        ],
+        [
+          "Solution for inhalation",
+          "Inhalation"
+        ]
+      ]
+    },
+    {
+      "source_block": "Dornase Alfa",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Solution for nebulisation",
+          "Inhalation"
+        ]
+      ]
+    },
+    {
+      "source_block": "Hypertonic Saline Solutions",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Solution for nebulisation (3%)",
+          "Inhalation"
+        ],
+        [
+          "Solution for nebulisation (6%)",
+          "Inhalation"
+        ],
+        [
+          "Solution for nebulisation (7%)",
+          "Inhalation"
+        ]
+      ]
+    },
+    {
+      "source_block": "Cannabidiol",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Oral solution",
+          "Oral"
+        ]
+      ]
+    },
+    {
+      "source_block": "Paraldehyde",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Solution for injection",
+          "Intramuscular injection"
+        ],
+        [
+          "Rectal solution",
+          "Rectal"
+        ]
+      ]
+    },
+    {
+      "source_block": "Tetracosactide",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Solution for injection",
+          "Intramuscular injection"
+        ]
+      ]
+    },
+    {
+      "source_block": "Asenapine",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Sublingual tablet",
+          "Sublingual"
+        ]
+      ]
+    },
+    {
+      "source_block": "Paliperidone",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Modified-release tablet",
+          "Oral"
+        ]
+      ]
+    },
+    {
+      "source_block": "Apomorphine",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Solution for injection",
+          "Subcutaneous injection"
+        ],
+        [
+          "Solution for injection",
+          "Subcutaneous infusion"
+        ]
+      ]
+    },
+    {
+      "source_block": "Rotigotine",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Transdermal patch",
+          "Transdermal"
+        ]
+      ]
+    },
+    {
+      "source_block": "Fosaprepitant",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Powder for solution for injection",
+          "Intravenous injection"
+        ]
+      ]
+    },
+    {
+      "source_block": "Capsaicin",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Cream",
+          "Topical"
+        ],
+        [
+          "Patch",
+          "Topical"
+        ]
+      ]
+    },
+    {
+      "source_block": "Lidocaine patches",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Medicated patch",
+          "Topical"
+        ]
+      ]
+    },
+    {
+      "source_block": "Nicotine replacement therapy (lozenges)",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Lozenge",
+          "Oral"
+        ]
+      ]
+    },
+    {
+      "source_block": "Nicotine replacement therapy (inhalator)",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Inhalator",
+          "Oral"
+        ]
+      ]
+    },
+    {
+      "source_block": "Nicotine replacement therapy (nasal spray)",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Nasal spray",
+          "Nasal"
+        ]
+      ]
+    },
+    {
+      "source_block": "Methadone",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Oral solution",
+          "Oral"
+        ]
+      ]
+    },
+    {
+      "source_block": "Buprenorphine",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Sublingual tablet",
+          "Sublingual"
+        ],
+        [
+          "Sublingual film",
+          "Sublingual"
+        ],
+        [
+          "Transdermal patch",
+          "Transdermal"
+        ]
+      ]
+    },
+    {
+      "source_block": "Benzylpenicillin (Penicillin G)",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Powder for solution for injection",
+          "Intravenous injection / Intramuscular injection"
+        ]
+      ]
+    },
+    {
+      "source_block": "Amikacin",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Solution for injection",
+          "Intravenous injection / Intramuscular injection"
+        ]
+      ]
+    },
+    {
+      "source_block": "Fosfomycin",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Granules for oral solution",
+          "Oral"
+        ]
+      ]
+    },
+    {
+      "source_block": "Amphotericin",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Powder for solution for injection",
+          "Intravenous injection"
+        ],
+        [
+          "Vaginal pessary",
+          "Vaginal"
+        ]
+      ]
+    },
+    {
+      "source_block": "Amorolfine",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Nail lacquer",
+          "Topical"
+        ]
+      ]
+    },
+    {
+      "source_block": "Zanamivir",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Powder for inhalation",
+          "Inhalation"
+        ]
+      ]
+    },
+    {
+      "source_block": "Abacavir",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Abacavir",
+          "Ziagen",
+          "Antiviral",
+          "Antiretroviral Drugs",
+          "NRTIs",
+          "Inhibits HIV reverse transcriptase by competing with deoxyguanosine triphosphate and incorporation into viral DNA, causing chain termination.",
+          "Nucleoside reverse transcriptase inhibitor used in combination with other antiretroviral agents for the treatment of HIV infection. [1]"
+        ]
+      ]
+    },
+    {
+      "source_block": "Abacavir",
+      "kind": "pk",
+      "rows": [
+        [
+          [
+            "REF",
+            "SELECT drug_id FROM drugs WHERE generic_name = 'Abacavir'"
+          ],
+          "Well absorbed orally.",
+          "Widely distributed to most tissues and fluids.",
+          "Metabolized by alcohol dehydrogenase and glucuronosyltransferase.",
+          "Primarily excreted in urine as metabolites and unchanged drug.",
+          "Approximately 1.5 hours."
+        ]
+      ]
+    },
+    {
+      "source_block": "Abacavir",
+      "kind": "targets",
+      "rows": [
+        [
+          [
+            "REF",
+            "SELECT drug_id FROM drugs WHERE generic_name = 'Abacavir'"
+          ],
+          "Enzyme",
+          "HIV reverse transcriptase"
+        ]
+      ]
+    },
+    {
+      "source_block": "Abacavir",
+      "kind": "targets",
+      "rows": [
+        [
+          [
+            "REF",
+            "SELECT drug_id FROM drugs WHERE generic_name = 'Abacavir'"
+          ],
+          "DNA",
+          "Viral DNA"
+        ]
+      ]
+    },
+    {
+      "source_block": "Abacavir",
+      "kind": "indications",
+      "rows": [
+        [
+          [
+            "REF",
+            "SELECT drug_id FROM drugs WHERE generic_name = 'Abacavir'"
+          ],
+          "HIV infection",
+          "Adult/Child/Neonate",
+          "BNF 80, BNFC 2022-2023"
+        ]
+      ]
+    },
+    {
+      "source_block": "Abacavir",
+      "kind": "dosing",
+      "rows": [
+        [
+          [
+            "REF",
+            "SELECT drug_id FROM drugs WHERE generic_name = 'Abacavir'"
+          ],
+          "Adult",
+          [
+            "REF",
+            "SELECT formulation_id FROM formulations WHERE formula = 'Tablet'"
+          ],
+          "600mg",
+          null,
+          "every 24 hours",
+          null,
+          "BNF 80"
+        ]
+      ]
+    },
+    {
+      "source_block": "Abacavir",
+      "kind": "dosing",
+      "rows": [
+        [
+          [
+            "REF",
+            "SELECT drug_id FROM drugs WHERE generic_name = 'Abacavir'"
+          ],
+          "Child",
+          [
+            "REF",
+            "SELECT formulation_id FROM formulations WHERE formula = 'Oral solution'"
+          ],
+          null,
+          "8mg/kg",
+          "every 12 hours",
+          "600mg daily",
+          "BNFC 2022-2023"
+        ]
+      ]
+    },
+    {
+      "source_block": "Abacavir",
+      "kind": "dosing",
+      "rows": [
+        [
+          [
+            "REF",
+            "SELECT drug_id FROM drugs WHERE generic_name = 'Abacavir'"
+          ],
+          "Neonate",
+          [
+            "REF",
+            "SELECT formulation_id FROM formulations WHERE formula = 'Oral solution'"
+          ],
+          null,
+          "2mg/kg",
+          "every 12 hours",
+          null,
+          "BNFC 2022-2023"
+        ]
+      ]
+    },
+    {
+      "source_block": "Abacavir",
+      "kind": "adverse",
+      "rows": [
+        [
+          [
+            "REF",
+            "SELECT drug_id FROM drugs WHERE generic_name = 'Abacavir'"
+          ],
+          "Common",
+          "Nausea, vomiting, diarrhoea, headache, rash. [1]",
+          "Gastrointestinal irritation, central nervous system effects, and hypersensitivity reactions."
+        ]
+      ]
+    },
+    {
+      "source_block": "Abacavir",
+      "kind": "adverse",
+      "rows": [
+        [
+          [
+            "REF",
+            "SELECT drug_id FROM drugs WHERE generic_name = 'Abacavir'"
+          ],
+          "Uncommon",
+          "Fever, fatigue, insomnia, abdominal pain. [1]",
+          "Inflammatory response, general malaise, sleep disturbances, and gastrointestinal irritation."
+        ]
+      ]
+    },
+    {
+      "source_block": "Abacavir",
+      "kind": "adverse",
+      "rows": [
+        [
+          [
+            "REF",
+            "SELECT drug_id FROM drugs WHERE generic_name = 'Abacavir'"
+          ],
+          "Red_flag",
+          "Hypersensitivity reaction (fever, rash, gastrointestinal symptoms, respiratory symptoms, constitutional symptoms), lactic acidosis, hepatomegaly with steatosis. [1]",
+          "Severe hypersensitivity reaction and metabolic complications."
+        ]
+      ]
+    },
+    {
+      "source_block": "Abacavir",
+      "kind": "contra",
+      "rows": [
+        [
+          [
+            "REF",
+            "SELECT drug_id FROM drugs WHERE generic_name = 'Abacavir'"
+          ],
+          "History of abacavir hypersensitivity reaction. [1]"
+        ]
+      ]
+    },
+    {
+      "source_block": "Abacavir",
+      "kind": "contra",
+      "rows": [
+        [
+          [
+            "REF",
+            "SELECT drug_id FROM drugs WHERE generic_name = 'Abacavir'"
+          ],
+          "Positive HLA-B*5701 allele. [1]"
+        ]
+      ]
+    },
+    {
+      "source_block": "Abacavir",
+      "kind": "contra",
+      "rows": [
+        [
+          [
+            "REF",
+            "SELECT drug_id FROM drugs WHERE generic_name = 'Abacavir'"
+          ],
+          "Moderate to severe hepatic impairment. [1]"
+        ]
+      ]
+    },
+    {
+      "source_block": "Abacavir",
+      "kind": "interactions",
+      "rows": [
+        [
+          [
+            "REF",
+            "SELECT drug_id FROM drugs WHERE generic_name = 'Abacavir'"
+          ],
+          "Alcohol",
+          "Moderate",
+          "May increase abacavir concentrations.",
+          "Monitor for increased adverse effects and adjust dose as needed."
+        ]
+      ]
+    },
+    {
+      "source_block": "Abacavir",
+      "kind": "interactions",
+      "rows": [
+        [
+          [
+            "REF",
+            "SELECT drug_id FROM drugs WHERE generic_name = 'Abacavir'"
+          ],
+          "Methadone",
+          "Moderate",
+          "May decrease methadone concentrations.",
+          "Monitor for opioid withdrawal symptoms and adjust methadone dose as needed."
+        ]
+      ]
+    },
+    {
+      "source_block": "Abacavir",
+      "kind": "interactions",
+      "rows": [
+        [
+          [
+            "REF",
+            "SELECT drug_id FROM drugs WHERE generic_name = 'Abacavir'"
+          ],
+          "Ribavirin",
+          "Moderate",
+          "May decrease abacavir concentrations.",
+          "Monitor for reduced efficacy and adjust dose as needed."
+        ]
+      ]
+    },
+    {
+      "source_block": "Abacavir",
+      "kind": "monitoring",
+      "rows": [
+        [
+          [
+            "REF",
+            "SELECT drug_id FROM drugs WHERE generic_name = 'Abacavir'"
+          ],
+          "Screen for HLA-B*5701 allele before starting treatment. [1]"
+        ]
+      ]
+    },
+    {
+      "source_block": "Abacavir",
+      "kind": "monitoring",
+      "rows": [
+        [
+          [
+            "REF",
+            "SELECT drug_id FROM drugs WHERE generic_name = 'Abacavir'"
+          ],
+          "Monitor for hypersensitivity reaction, especially during first 6 weeks of treatment. [1]"
+        ]
+      ]
+    },
+    {
+      "source_block": "Abacavir",
+      "kind": "monitoring",
+      "rows": [
+        [
+          [
+            "REF",
+            "SELECT drug_id FROM drugs WHERE generic_name = 'Abacavir'"
+          ],
+          "Monitor liver function before and during treatment. [1]"
+        ]
+      ]
+    },
+    {
+      "source_block": "Abacavir",
+      "kind": "monitoring",
+      "rows": [
+        [
+          [
+            "REF",
+            "SELECT drug_id FROM drugs WHERE generic_name = 'Abacavir'"
+          ],
+          "Monitor for signs of lactic acidosis (fatigue, nausea, vomiting, abdominal pain, dyspnoea). [1]"
+        ]
+      ]
+    },
+    {
+      "source_block": "Abacavir",
+      "kind": "pregnancy",
+      "rows": [
+        [
+          [
+            "REF",
+            "SELECT drug_id FROM drugs WHERE generic_name = 'Abacavir'"
+          ],
+          "C",
+          "Use only if potential benefit outweighs risk; may cause fetal harm. [1]",
+          "C",
+          "Unknown if excreted in milk; avoid breastfeeding during treatment. [1]",
+          "BNF 80"
+        ]
+      ]
+    },
+    {
+      "source_block": "Emtricitabine",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Emtricitabine",
+          "Emtriva",
+          "Antiviral",
+          "Antiretroviral Drugs",
+          "NRTIs",
+          "Inhibits HIV reverse transcriptase by competing with deoxycytidine triphosphate and incorporation into viral DNA, causing chain termination.",
+          "Nucleoside reverse transcriptase inhibitor used in combination with other antiretroviral agents for the treatment and prevention of HIV infection. [1]"
+        ]
+      ]
+    },
+    {
+      "source_block": "Emtricitabine",
+      "kind": "pk",
+      "rows": [
+        [
+          [
+            "REF",
+            "SELECT drug_id FROM drugs WHERE generic_name = 'Emtricitabine'"
+          ],
+          "Well absorbed orally.",
+          "Widely distributed to most tissues and fluids.",
+          "Minimal metabolism.",
+          "Primarily excreted unchanged in urine.",
+          "Approximately 10 hours."
+        ]
+      ]
+    },
+    {
+      "source_block": "Emtricitabine",
+      "kind": "targets",
+      "rows": [
+        [
+          [
+            "REF",
+            "SELECT drug_id FROM drugs WHERE generic_name = 'Emtricitabine'"
+          ],
+          "Enzyme",
+          "HIV reverse transcriptase"
+        ]
+      ]
+    },
+    {
+      "source_block": "Emtricitabine",
+      "kind": "targets",
+      "rows": [
+        [
+          [
+            "REF",
+            "SELECT drug_id FROM drugs WHERE generic_name = 'Emtricitabine'"
+          ],
+          "DNA",
+          "Viral DNA"
+        ]
+      ]
+    },
+    {
+      "source_block": "Emtricitabine",
+      "kind": "indications",
+      "rows": [
+        [
+          [
+            "REF",
+            "SELECT drug_id FROM drugs WHERE generic_name = 'Emtricitabine'"
+          ],
+          "HIV infection",
+          "Adult/Child/Neonate",
+          "BNF 80, BNFC 2022-2023"
+        ]
+      ]
+    },
+    {
+      "source_block": "Emtricitabine",
+      "kind": "indications",
+      "rows": [
+        [
+          [
+            "REF",
+            "SELECT drug_id FROM drugs WHERE generic_name = 'Emtricitabine'"
+          ],
+          "HIV pre-exposure prophylaxis",
+          "Adult/Child/Neonate",
+          "BNF 80, BNFC 2022-2023"
+        ]
+      ]
+    },
+    {
+      "source_block": "Emtricitabine",
+      "kind": "dosing",
+      "rows": [
+        [
+          [
+            "REF",
+            "SELECT drug_id FROM drugs WHERE generic_name = 'Emtricitabine'"
+          ],
+          "Adult",
+          [
+            "REF",
+            "SELECT formulation_id FROM formulations WHERE formula = 'Capsule'"
+          ],
+          "200mg",
+          null,
+          "every 24 hours",
+          null,
+          "BNF 80"
+        ]
+      ]
+    },
+    {
+      "source_block": "Emtricitabine",
+      "kind": "dosing",
+      "rows": [
+        [
+          [
+            "REF",
+            "SELECT drug_id FROM drugs WHERE generic_name = 'Emtricitabine'"
+          ],
+          "Child",
+          [
+            "REF",
+            "SELECT formulation_id FROM formulations WHERE formula = 'Oral solution'"
+          ],
+          null,
+          "6mg/kg",
+          "every 24 hours",
+          "240mg daily",
+          "BNFC 2022-2023"
+        ]
+      ]
+    },
+    {
+      "source_block": "Emtricitabine",
+      "kind": "dosing",
+      "rows": [
+        [
+          [
+            "REF",
+            "SELECT drug_id FROM drugs WHERE generic_name = 'Emtricitabine'"
+          ],
+          "Neonate",
+          [
+            "REF",
+            "SELECT formulation_id FROM formulations WHERE formula = 'Oral solution'"
+          ],
+          null,
+          "3mg/kg",
+          "every 24 hours",
+          null,
+          "BNFC 2022-2023"
+        ]
+      ]
+    },
+    {
+      "source_block": "Emtricitabine",
+      "kind": "adverse",
+      "rows": [
+        [
+          [
+            "REF",
+            "SELECT drug_id FROM drugs WHERE generic_name = 'Emtricitabine'"
+          ],
+          "Common",
+          "Headache, diarrhoea, nausea, rash. [1]",
+          "Central nervous system effects, gastrointestinal irritation, and hypersensitivity reactions."
+        ]
+      ]
+    },
+    {
+      "source_block": "Emtricitabine",
+      "kind": "adverse",
+      "rows": [
+        [
+          [
+            "REF",
+            "SELECT drug_id FROM drugs WHERE generic_name = 'Emtricitabine'"
+          ],
+          "Uncommon",
+          "Abdominal pain, dyspepsia, abnormal dreams. [1]",
+          "Gastrointestinal irritation and sleep disturbances."
+        ]
+      ]
+    },
+    {
+      "source_block": "Emtricitabine",
+      "kind": "adverse",
+      "rows": [
+        [
+          [
+            "REF",
+            "SELECT drug_id FROM drugs WHERE generic_name = 'Emtricitabine'"
+          ],
+          "Red_flag",
+          "Severe skin reactions, lactic acidosis, hepatomegaly with steatosis. [1]",
+          "Severe hypersensitivity reactions and metabolic complications."
+        ]
+      ]
+    },
+    {
+      "source_block": "Emtricitabine",
+      "kind": "contra",
+      "rows": [
+        [
+          [
+            "REF",
+            "SELECT drug_id FROM drugs WHERE generic_name = 'Emtricitabine'"
+          ],
+          "History of emtricitabine hypersensitivity. [1]"
+        ]
+      ]
+    },
+    {
+      "source_block": "Emtricitabine",
+      "kind": "contra",
+      "rows": [
+        [
+          [
+            "REF",
+            "SELECT drug_id FROM drugs WHERE generic_name = 'Emtricitabine'"
+          ],
+          "History of lamivudine hypersensitivity (due to cross-resistance). [1]"
+        ]
+      ]
+    },
+    {
+      "source_block": "Emtricitabine",
+      "kind": "interactions",
+      "rows": [
+        [
+          [
+            "REF",
+            "SELECT drug_id FROM drugs WHERE generic_name = 'Emtricitabine'"
+          ],
+          "Drugs that are nephrotoxic or compete for renal tubular secretion",
+          "Moderate",
+          "May increase emtricitabine concentrations.",
+          "Monitor for increased adverse effects and adjust dose as needed."
+        ]
+      ]
+    },
+    {
+      "source_block": "Emtricitabine",
+      "kind": "interactions",
+      "rows": [
+        [
+          [
+            "REF",
+            "SELECT drug_id FROM drugs WHERE generic_name = 'Emtricitabine'"
+          ],
+          "Lamivudine",
+          "High",
+          "Should not be used concomitantly due to similar resistance profiles.",
+          "Avoid concomitant use."
+        ]
+      ]
+    },
+    {
+      "source_block": "Emtricitabine",
+      "kind": "monitoring",
+      "rows": [
+        [
+          [
+            "REF",
+            "SELECT drug_id FROM drugs WHERE generic_name = 'Emtricitabine'"
+          ],
+          "Monitor for allergic reactions, especially during first dose. [1]"
+        ]
+      ]
+    },
+    {
+      "source_block": "Emtricitabine",
+      "kind": "monitoring",
+      "rows": [
+        [
+          [
+            "REF",
+            "SELECT drug_id FROM drugs WHERE generic_name = 'Emtricitabine'"
+          ],
+          "Monitor renal function before and during treatment. [1]"
+        ]
+      ]
+    },
+    {
+      "source_block": "Emtricitabine",
+      "kind": "monitoring",
+      "rows": [
+        [
+          [
+            "REF",
+            "SELECT drug_id FROM drugs WHERE generic_name = 'Emtricitabine'"
+          ],
+          "Monitor for signs of lactic acidosis (fatigue, nausea, vomiting, abdominal pain, dyspnoea). [1]"
+        ]
+      ]
+    },
+    {
+      "source_block": "Emtricitabine",
+      "kind": "pregnancy",
+      "rows": [
+        [
+          [
+            "REF",
+            "SELECT drug_id FROM drugs WHERE generic_name = 'Emtricitabine'"
+          ],
+          "B",
+          "Use only if potential benefit outweighs risk; limited data on safety in pregnancy. [1]",
+          "B",
+          "Small amounts in milk; avoid breastfeeding during treatment. [1]",
+          "BNF 80"
+        ]
+      ]
+    },
+    {
+      "source_block": "Lamivudine",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Lamivudine",
+          "Epivir",
+          "Antiviral",
+          "Antiretroviral Drugs",
+          "NRTIs",
+          "Inhibits HIV reverse transcriptase by competing with deoxycytidine triphosphate and incorporation into viral DNA, causing chain termination.",
+          "Nucleoside reverse transcriptase inhibitor used in combination with other antiretroviral agents for the treatment of HIV infection and hepatitis B. [1]"
+        ]
+      ]
+    },
+    {
+      "source_block": "Lamivudine",
+      "kind": "pk",
+      "rows": [
+        [
+          [
+            "REF",
+            "SELECT drug_id FROM drugs WHERE generic_name = 'Lamivudine'"
+          ],
+          "Well absorbed orally.",
+          "Widely distributed to most tissues and fluids.",
+          "Minimal metabolism.",
+          "Primarily excreted unchanged in urine.",
+          "Approximately 5-7 hours."
+        ]
+      ]
+    },
+    {
+      "source_block": "Lamivudine",
+      "kind": "targets",
+      "rows": [
+        [
+          [
+            "REF",
+            "SELECT drug_id FROM drugs WHERE generic_name = 'Lamivudine'"
+          ],
+          "Enzyme",
+          "HIV reverse transcriptase"
+        ]
+      ]
+    },
+    {
+      "source_block": "Lamivudine",
+      "kind": "targets",
+      "rows": [
+        [
+          [
+            "REF",
+            "SELECT drug_id FROM drugs WHERE generic_name = 'Lamivudine'"
+          ],
+          "Enzyme",
+          "Hepatitis B virus polymerase"
+        ]
+      ]
+    },
+    {
+      "source_block": "Lamivudine",
+      "kind": "targets",
+      "rows": [
+        [
+          [
+            "REF",
+            "SELECT drug_id FROM drugs WHERE generic_name = 'Lamivudine'"
+          ],
+          "DNA",
+          "Viral DNA"
+        ]
+      ]
+    },
+    {
+      "source_block": "Lamivudine",
+      "kind": "indications",
+      "rows": [
+        [
+          [
+            "REF",
+            "SELECT drug_id FROM drugs WHERE generic_name = 'Lamivudine'"
+          ],
+          "HIV infection",
+          "Adult/Child/Neonate",
+          "BNF 80, BNFC 2022-2023"
+        ]
+      ]
+    },
+    {
+      "source_block": "Lamivudine",
+      "kind": "indications",
+      "rows": [
+        [
+          [
+            "REF",
+            "SELECT drug_id FROM drugs WHERE generic_name = 'Lamivudine'"
+          ],
+          "Chronic hepatitis B",
+          "Adult/Child/Neonate",
+          "BNF 80, BNFC 2022-2023"
+        ]
+      ]
+    },
+    {
+      "source_block": "Lamivudine",
+      "kind": "dosing",
+      "rows": [
+        [
+          [
+            "REF",
+            "SELECT drug_id FROM drugs WHERE generic_name = 'Lamivudine'"
+          ],
+          "Adult",
+          [
+            "REF",
+            "SELECT formulation_id FROM formulations WHERE formula = 'Tablet'"
+          ],
+          "150mg",
+          null,
+          "every 12 hours",
+          null,
+          "BNF 80"
+        ]
+      ]
+    },
+    {
+      "source_block": "Lamivudine",
+      "kind": "dosing",
+      "rows": [
+        [
+          [
+            "REF",
+            "SELECT drug_id FROM drugs WHERE generic_name = 'Lamivudine'"
+          ],
+          "Child",
+          [
+            "REF",
+            "SELECT formulation_id FROM formulations WHERE formula = 'Oral solution'"
+          ],
+          null,
+          "4mg/kg",
+          "every 12 hours",
+          "300mg daily",
+          "BNFC 2022-2023"
+        ]
+      ]
+    },
+    {
+      "source_block": "Lamivudine",
+      "kind": "dosing",
+      "rows": [
+        [
+          [
+            "REF",
+            "SELECT drug_id FROM drugs WHERE generic_name = 'Lamivudine'"
+          ],
+          "Neonate",
+          [
+            "REF",
+            "SELECT formulation_id FROM formulations WHERE formula = 'Oral solution'"
+          ],
+          null,
+          "2mg/kg",
+          "every 12 hours",
+          null,
+          "BNFC 2022-2023"
+        ]
+      ]
+    },
+    {
+      "source_block": "Lamivudine",
+      "kind": "adverse",
+      "rows": [
+        [
+          [
+            "REF",
+            "SELECT drug_id FROM drugs WHERE generic_name = 'Lamivudine'"
+          ],
+          "Common",
+          "Headache, fatigue, nausea, diarrhoea, nasal symptoms. [1]",
+          "Central nervous system effects, general malaise, gastrointestinal irritation, and respiratory effects."
+        ]
+      ]
+    },
+    {
+      "source_block": "Lamivudine",
+      "kind": "adverse",
+      "rows": [
+        [
+          [
+            "REF",
+            "SELECT drug_id FROM drugs WHERE generic_name = 'Lamivudine'"
+          ],
+          "Uncommon",
+          "Rash, abdominal pain, insomnia, arthralgia. [1]",
+          "Hypersensitivity reactions, gastrointestinal irritation, sleep disturbances, and inflammatory response."
+        ]
+      ]
+    },
+    {
+      "source_block": "Lamivudine",
+      "kind": "adverse",
+      "rows": [
+        [
+          [
+            "REF",
+            "SELECT drug_id FROM drugs WHERE generic_name = 'Lamivudine'"
+          ],
+          "Red_flag",
+          "Severe skin reactions, lactic acidosis, hepatomegaly with steatosis, pancreatitis (in children with HIV infection). [1]",
+          "Severe hypersensitivity reactions, metabolic complications, and pancreatic inflammation."
+        ]
+      ]
+    },
+    {
+      "source_block": "Lamivudine",
+      "kind": "contra",
+      "rows": [
+        [
+          [
+            "REF",
+            "SELECT drug_id FROM drugs WHERE generic_name = 'Lamivudine'"
+          ],
+          "History of lamivudine hypersensitivity. [1]"
+        ]
+      ]
+    },
+    {
+      "source_block": "Lamivudine",
+      "kind": "contra",
+      "rows": [
+        [
+          [
+            "REF",
+            "SELECT drug_id FROM drugs WHERE generic_name = 'Lamivudine'"
+          ],
+          "History of emtricitabine hypersensitivity (due to cross-resistance). [1]"
+        ]
+      ]
+    },
+    {
+      "source_block": "Lamivudine",
+      "kind": "interactions",
+      "rows": [
+        [
+          [
+            "REF",
+            "SELECT drug_id FROM drugs WHERE generic_name = 'Lamivudine'"
+          ],
+          "Drugs that are nephrotoxic or compete for renal tubular secretion",
+          "Moderate",
+          "May increase lamivudine concentrations.",
+          "Monitor for increased adverse effects and adjust dose as needed."
+        ]
+      ]
+    },
+    {
+      "source_block": "Lamivudine",
+      "kind": "interactions",
+      "rows": [
+        [
+          [
+            "REF",
+            "SELECT drug_id FROM drugs WHERE generic_name = 'Lamivudine'"
+          ],
+          "Emtricitabine",
+          "High",
+          "Should not be used concomitantly due to similar resistance profiles.",
+          "Avoid concomitant use."
+        ]
+      ]
+    },
+    {
+      "source_block": "Lamivudine",
+      "kind": "interactions",
+      "rows": [
+        [
+          [
+            "REF",
+            "SELECT drug_id FROM drugs WHERE generic_name = 'Lamivudine'"
+          ],
+          "Cladribine",
+          "High",
+          "May increase risk of haematological toxicity.",
+          "Avoid concomitant use."
+        ]
+      ]
+    },
+    {
+      "source_block": "Lamivudine",
+      "kind": "interactions",
+      "rows": [
+        [
+          [
+            "REF",
+            "SELECT drug_id FROM drugs WHERE generic_name = 'Lamivudine'"
+          ],
+          "Zalcitabine",
+          "High",
+          "May increase risk of peripheral neuropathy.",
+          "Avoid concomitant use."
+        ]
+      ]
+    },
+    {
+      "source_block": "Lamivudine",
+      "kind": "monitoring",
+      "rows": [
+        [
+          [
+            "REF",
+            "SELECT drug_id FROM drugs WHERE generic_name = 'Lamivudine'"
+          ],
+          "Monitor for allergic reactions, especially during first dose. [1]"
+        ]
+      ]
+    },
+    {
+      "source_block": "Lamivudine",
+      "kind": "monitoring",
+      "rows": [
+        [
+          [
+            "REF",
+            "SELECT drug_id FROM drugs WHERE generic_name = 'Lamivudine'"
+          ],
+          "Monitor renal function before and during treatment. [1]"
+        ]
+      ]
+    },
+    {
+      "source_block": "Lamivudine",
+      "kind": "monitoring",
+      "rows": [
+        [
+          [
+            "REF",
+            "SELECT drug_id FROM drugs WHERE generic_name = 'Lamivudine'"
+          ],
+          "Monitor for signs of lactic acidosis (fatigue, nausea, vomiting, abdominal pain, dyspnoea). [1]"
+        ]
+      ]
+    },
+    {
+      "source_block": "Lamivudine",
+      "kind": "monitoring",
+      "rows": [
+        [
+          [
+            "REF",
+            "SELECT drug_id FROM drugs WHERE generic_name = 'Lamivudine'"
+          ],
+          "Monitor for signs of pancreatitis in children with HIV infection (abdominal pain, nausea, vomiting). [1]"
+        ]
+      ]
+    },
+    {
+      "source_block": "Lamivudine",
+      "kind": "pregnancy",
+      "rows": [
+        [
+          [
+            "REF",
+            "SELECT drug_id FROM drugs WHERE generic_name = 'Lamivudine'"
+          ],
+          "C",
+          "Use only if potential benefit outweighs risk; limited data on safety in pregnancy. [1]",
+          "C",
+          "Small amounts in milk; avoid breastfeeding during treatment. [1]",
+          "BNF 80"
+        ]
+      ]
+    },
+    {
+      "source_block": "Bictegravir",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Tablet (in combination with emtricitabine and tenofovir alafenamide)",
+          "Oral"
+        ]
+      ]
+    },
+    {
+      "source_block": "Enfuvirtide",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Powder for solution for injection",
+          "Subcutaneous injection"
+        ]
+      ]
+    },
+    {
+      "source_block": "Cetrimide",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Solution",
+          "Topical"
+        ],
+        [
+          "Shampoo",
+          "Topical"
+        ]
+      ]
+    },
+    {
+      "source_block": "BCG",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Powder for solution for injection",
+          "Intradermal injection"
+        ]
+      ]
+    },
+    {
+      "source_block": "Diphtheria",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Suspension for injection",
+          "Intramuscular injection"
+        ]
+      ]
+    },
+    {
+      "source_block": "Influenza",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Suspension for injection",
+          "Intramuscular injection"
+        ],
+        [
+          "Nasal spray",
+          "Intranasal"
+        ]
+      ]
+    },
+    {
+      "source_block": "Rabies immunoglobulin",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Solution for injection",
+          "Intramuscular injection / Infiltration around wound site"
+        ]
+      ]
+    },
+    {
+      "source_block": "Insulin soluble (human)",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Solution for injection",
+          "Subcutaneous injection / Intravenous infusion"
+        ]
+      ]
+    },
+    {
+      "source_block": "Insulin isophane (human)",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Suspension for injection",
+          "Subcutaneous injection"
+        ]
+      ]
+    },
+    {
+      "source_block": "Fludrocortisone acetate",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Inhaler",
+          "Inhalation"
+        ],
+        [
+          "Foam",
+          "Rectal"
+        ]
+      ]
+    },
+    {
+      "source_block": "Fluticasone furoate",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Nasal spray",
+          "Nasal"
+        ],
+        [
+          "Inhaler",
+          "Inhalation"
+        ]
+      ]
+    },
+    {
+      "source_block": "Etonogestrel",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Vaginal ring",
+          "Vaginal"
+        ],
+        [
+          "Implant",
+          "Subcutaneous"
+        ]
+      ]
+    },
+    {
+      "source_block": "Testosterone",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Gel",
+          "Transdermal"
+        ],
+        [
+          "Buccal tablet",
+          "Buccal"
+        ]
+      ]
+    },
+    {
+      "source_block": "Octreotide acetate",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Solution for injection",
+          "Subcutaneous injection / Intravenous injection"
+        ],
+        [
+          "Suspension for injection (depot)",
+          "Intramuscular injection"
+        ]
+      ]
+    },
+    {
+      "source_block": "Gonadorelin acetate",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Solution for injection",
+          "Intravenous injection / Subcutaneous injection"
+        ]
+      ]
+    },
+    {
+      "source_block": "Goserelin acetate",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Implant",
+          "Subcutaneous injection"
+        ]
+      ]
+    },
+    {
+      "source_block": "Cosyntropin (tetracosactide)",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Solution for injection",
+          "Intramuscular injection / Intravenous injection"
+        ]
+      ]
+    },
+    {
+      "source_block": "Calcitonin",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Solution for injection",
+          "Subcutaneous injection / Intramuscular injection / Intravenous injection"
+        ]
+      ]
+    },
+    {
+      "source_block": "Ganirelix acetate",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Intrauterine system (IUS)",
+          "Intrauterine"
+        ]
+      ]
+    },
+    {
+      "source_block": "Dydrogesterone",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Film-coated tablet",
+          "Oral"
+        ]
+      ]
+    },
+    {
+      "source_block": "Dutasteride",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Soft capsule",
+          "Oral"
+        ]
+      ]
+    },
+    {
+      "source_block": "Alprostadil",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Solution for injection",
+          "Intracavernosal injection"
+        ],
+        [
+          "Urethral cream",
+          "Intraurethral"
+        ]
+      ]
+    },
+    {
+      "source_block": "Sodium hyaluronate",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Solution for bladder instillation",
+          "Intravesical instillation"
+        ]
+      ]
+    },
+    {
+      "source_block": "Estradiol (intravaginal)",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Pessary",
+          "Intravaginal"
+        ],
+        [
+          "Cream",
+          "Intravaginal"
+        ],
+        [
+          "Tablet",
+          "Intravaginal"
+        ]
+      ]
+    },
+    {
+      "source_block": "Prasterone (intravaginal)",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Pessary",
+          "Intravaginal"
+        ]
+      ]
+    },
+    {
+      "source_block": "Lactic acid",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Gel",
+          "Intravaginal"
+        ],
+        [
+          "Pessary",
+          "Intravaginal"
+        ]
+      ]
+    },
+    {
+      "source_block": "Ciclosporin (Cyclosporine)",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Capsule (microemulsion)",
+          "Oral"
+        ],
+        [
+          "Oral solution (microemulsion)",
+          "Oral"
+        ]
+      ]
+    },
+    {
+      "source_block": "Mycophenolic Acid",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Delayed-release tablet",
+          "Oral"
+        ]
+      ]
+    },
+    {
+      "source_block": "Aldesleukin (Interleukin-2)",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Powder for solution for injection",
+          "Intravenous infusion"
+        ]
+      ]
+    },
+    {
+      "source_block": "Carmustine",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Powder for solution for injection",
+          "Intravenous infusion"
+        ],
+        [
+          "Implant",
+          "Intracranial"
+        ]
+      ]
+    },
+    {
+      "source_block": "Thiotepa",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Powder for solution for injection",
+          "Intravenous injection / Intravesical instillation"
+        ]
+      ]
+    },
+    {
+      "source_block": "Bleomycin",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Powder for solution for injection",
+          "Intravenous injection / Intramuscular injection / Subcutaneous injection"
+        ]
+      ]
+    },
+    {
+      "source_block": "Pixantrone",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Powder for concentrate for solution for infusion",
+          "Intravenous infusion"
+        ]
+      ]
+    },
+    {
+      "source_block": "Cytarabine",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Powder for solution for injection",
+          "Intravenous injection / Intravenous infusion / Subcutaneous injection / Intrathecal injection"
+        ]
+      ]
+    },
+    {
+      "source_block": "Fluorouracil (5-FU)",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Solution for injection",
+          "Intravenous injection / Intravenous infusion"
+        ]
+      ]
+    },
+    {
+      "source_block": "Paclitaxel",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Solution for infusion",
+          "Intravenous infusion"
+        ],
+        [
+          "Powder for suspension for infusion (albumin-bound)",
+          "Intravenous infusion"
+        ]
+      ]
+    },
+    {
+      "source_block": "Asparaginase / Crisantaspase",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Powder for solution for injection",
+          "Intramuscular injection / Intravenous infusion"
+        ]
+      ]
+    },
+    {
+      "source_block": "Bortezomib",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Powder for solution for injection",
+          "Subcutaneous injection / Intravenous injection"
+        ]
+      ]
+    },
+    {
+      "source_block": "Temsirolimus",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Concentrate for solution for infusion",
+          "Intravenous infusion"
+        ]
+      ]
+    },
+    {
+      "source_block": "Alemtuzumab",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Solution for injection",
+          "Intravenous infusion"
+        ]
+      ]
+    },
+    {
+      "source_block": "Trastuzumab",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Powder for concentrate for solution for infusion",
+          "Intravenous infusion"
+        ]
+      ]
+    },
+    {
+      "source_block": "Lenograstim",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Powder for solution for injection",
+          "Subcutaneous injection"
+        ]
+      ]
+    },
+    {
+      "source_block": "Epoetin Alfa",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Solution for injection",
+          "Subcutaneous injection / Intravenous injection"
+        ]
+      ]
+    },
+    {
+      "source_block": "Deferasirox",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Tablet for oral suspension",
+          "Oral"
+        ]
+      ]
+    },
+    {
+      "source_block": "Desferrioxamine Mesilate",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Powder for solution for injection",
+          "Subcutaneous infusion / Intravenous infusion / Intramuscular injection"
+        ]
+      ]
+    },
+    {
+      "source_block": "Oral Rehydration Salts",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Powder for oral solution",
+          "Oral"
+        ]
+      ]
+    },
+    {
+      "source_block": "Lanthanum Carbonate",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Chewable tablet",
+          "Oral"
+        ]
+      ]
+    },
+    {
+      "source_block": "Ensure",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Liquid",
+          "Oral"
+        ],
+        [
+          "Liquid",
+          "Enteral tube feeding"
+        ]
+      ]
+    },
+    {
+      "source_block": "Kabiven",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Emulsion for infusion",
+          "Intravenous infusion"
+        ]
+      ]
+    },
+    {
+      "source_block": "Medium-chain Triglycerides",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Oil",
+          "Oral"
+        ]
+      ]
+    },
+    {
+      "source_block": "Diclofenac",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Tablet (enteric-coated)",
+          "Oral"
+        ],
+        [
+          "Capsule (modified-release)",
+          "Oral"
+        ],
+        [
+          "Gel/Cream/Patch",
+          "Topical"
+        ],
+        [
+          "Solution for injection",
+          "Intramuscular/Intravenous"
+        ]
+      ]
+    },
+    {
+      "source_block": "Indometacin (Indomethacin)",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Capsule/Tablet",
+          "Oral"
+        ]
+      ]
+    },
+    {
+      "source_block": "Gold salts (Sodium aurothiomalate)",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Solution for injection",
+          "Intramuscular"
+        ]
+      ]
+    },
+    {
+      "source_block": "Penicillamine",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Tablet/Capsule",
+          "Oral"
+        ]
+      ]
+    },
+    {
+      "source_block": "Adalimumab",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Solution for injection in pre-filled pen/syringe",
+          "Subcutaneous"
+        ]
+      ]
+    },
+    {
+      "source_block": "Etanercept",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Powder for solution for injection",
+          "Subcutaneous"
+        ],
+        [
+          "Solution for injection in pre-filled pen/syringe",
+          "Subcutaneous"
+        ]
+      ]
+    },
+    {
+      "source_block": "Infliximab",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Powder for concentrate for solution for infusion",
+          "Intravenous"
+        ]
+      ]
+    },
+    {
+      "source_block": "Golimumab",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Solution for injection in pre-filled pen/syringe",
+          "Subcutaneous"
+        ],
+        [
+          "Concentrate for solution for infusion",
+          "Intravenous"
+        ]
+      ]
+    },
+    {
+      "source_block": "Certolizumab pegol",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Solution for injection in pre-filled syringe",
+          "Subcutaneous"
+        ]
+      ]
+    },
+    {
+      "source_block": "Tocilizumab",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Concentrate for solution for infusion",
+          "Intravenous"
+        ]
+      ]
+    },
+    {
+      "source_block": "Abatacept",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Powder for concentrate for solution for infusion",
+          "Intravenous"
+        ]
+      ]
+    },
+    {
+      "source_block": "Nusinersen",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Solution for injection",
+          "Intrathecal"
+        ]
+      ]
+    },
+    {
+      "source_block": "Onasemnogene abeparvovec",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Solution for infusion",
+          "Intravenous"
+        ]
+      ]
+    },
+    {
+      "source_block": "Ataluren",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Granules for oral suspension",
+          "Oral"
+        ]
+      ]
+    },
+    {
+      "source_block": "Topical NSAIDs",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Gel/Cream/Ointment",
+          "Topical"
+        ]
+      ]
+    },
+    {
+      "source_block": "Preparations containing methyl salicylate, camphor, or menthol",
+      "kind": "formulations",
+      "rows": [
+        [
+          "Cream/Ointment/Gel",
+          "Topical"
+        ],
+        [
+          "Patch",
+          "Topical"
+        ]
+      ]
+    }
+  ]
+}
