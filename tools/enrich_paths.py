@@ -7,6 +7,22 @@ attr added=1 / timing_src=derived|curated) so the UI shows it with dotted underl
 import hashlib, json, os, re
 
 SRC = 'omni-fill-v38'
+
+# v40 (item 21): a 0–1 confidence for each gap-filled node, packed into path_node_attr (option B:
+# no schema change). Curated timelines are trusted most; rule-derived timing least. The build gate
+# in build_v11.py fails the release if derived content exceeds 20% of any condition's path.
+def _confidence(timing_src, grounded_dose=False, role=''):
+    base = {'curated': 0.90, 'derived': 0.45}.get(timing_src, 0.50)
+    if grounded_dose:
+        base += 0.15                      # a real dose row copied from the drug entry is checkable
+    if role == 'first-line':
+        base += 0.05
+    return round(min(base, 0.95), 2)
+
+def _quality(timing_src, grounded_dose=False):
+    if timing_src == 'curated':
+        return 'curated'
+    return 'copied-dose' if grounded_dose else 'derived-rule'
 ONSET = {'Hyperacute (minutes to hours)': ('Onset: minutes to hours', 0, 6, 'hour'),
          'Acute (hours to days)': ('Onset: hours to days', 6, 72, 'hour'),
          'Subacute (days to weeks)': ('Onset: days to weeks', 3, 21, 'day'),
@@ -102,7 +118,8 @@ def enrich(d, timeline_path, report):
         if cur.get('present'):
             for i, s in enumerate(cur['present']):
                 w.add(pid, pre, 'step', s['title'], s['detail'], s['timing'], 150 + i, 'clinical', 'feature', None,
-                      s.get('min'), s.get('max'), s.get('unit', ''), {'added': 1, 'timing_src': 'curated', 'group': s.get('group', '')},
+                      s.get('min'), s.get('max'), s.get('unit', ''), {'added': 1, 'timing_src': 'curated', 'group': s.get('group', ''),
+                       'confidence': _confidence('curated'), 'source_quality': 'curated'},
                       ('omni-fill', 'curated timeline') if s.get('src') == 'added' else (('src-16a5c57973', 'Clinical features') if s.get('group') else ('omni-fill', 'curated timeline')))
             stats['present'] += len(cur['present'])
             stats['curated'] += 1
@@ -113,7 +130,9 @@ def enrich(d, timeline_path, report):
                     continue
                 seen.add(v.lower())
                 w.add(pid, pre, 'step', v, '{{Recorded clinical feature of this condition.}}', ons[0], 150 + len(seen),
-                      'clinical', 'feature', None, ons[1], ons[2], ons[3], {'added': 1, 'timing_src': 'derived'})
+                      'clinical', 'feature', None, ons[1], ons[2], ons[3],
+                      {'added': 1, 'timing_src': 'derived',
+                       'confidence': _confidence('derived'), 'source_quality': _quality('derived')})
                 stats['present'] += 1
         # phase timing (specific, never the generic database window)
         def ph(n, label, a=None, b=None, u=''):
@@ -140,11 +159,15 @@ def enrich(d, timeline_path, report):
             if how == 'mention' and src.startswith('CLS:'):
                 continue
             nm = names_cache(d, src)
+            rows = d.execute('SELECT population,route,dose_text,frequency_text,duration_text FROM path_node_dose WHERE agent_ref=? ORDER BY dose_id LIMIT 30', (src,)).fetchall()
+            grounded = len(rows) > 0
             nid = w.add(pid, trp, 'step', nm, '{{Listed in the database as used for this condition.}} ' + note, 'If first line fails: ' + urg[4].lower(), 520,
-                        'treatment', 'option', src, urg[1], urg[2], urg[3], {'added': 1, 'timing_src': 'derived', 'role': role})
+                        'treatment', 'option', src, urg[1], urg[2], urg[3],
+                        {'added': 1, 'timing_src': 'derived', 'role': role,
+                         'confidence': _confidence('derived', grounded, role),
+                         'source_quality': _quality('derived', grounded)})
             have[src] = nid
             stats['treat_added'] += 1
-            rows = d.execute('SELECT population,route,dose_text,frequency_text,duration_text FROM path_node_dose WHERE agent_ref=? ORDER BY dose_id LIMIT 30', (src,)).fetchall()
             seen, k = set(), 0
             for r in rows:
                 if tuple(r) in seen or k >= 6:
@@ -165,7 +188,8 @@ def enrich(d, timeline_path, report):
         # curated treatment steps (new nodes)
         for i, s in enumerate(cur.get('treat', [])):
             nid = w.add(pid, trp, 'step', s['title'], s['detail'], s['timing'], 540 + i, 'treatment', s['category'], None,
-                        s.get('min'), s.get('max'), s.get('unit', ''), {'added': 1, 'timing_src': 'curated', 'role': s.get('role', 'option'), **({'switch': s['switch']} if s.get('switch') else {})})
+                        s.get('min'), s.get('max'), s.get('unit', ''), {'added': 1, 'timing_src': 'curated', 'role': s.get('role', 'option'),
+                         'confidence': _confidence('curated'), 'source_quality': 'curated', **({'switch': s['switch']} if s.get('switch') else {})})
             for k, dz in enumerate(s.get('doses', [])):
                 w.dose(nid, None, dz['pop'], dz['route'], dz['dose'], dz['freq'], dz['dur'], k)
                 stats['doses_copied'] += 1
@@ -195,7 +219,8 @@ def enrich(d, timeline_path, report):
                     w.add(pid, on, 'step', 'Best treated by', s['treat'], s['timing'], 2, 'complication', 'treatment', None, attrs={'added': 1})
                 continue
             cn = w.add(pid, cmp_, 'step', s['title'], s['detail'], s['timing'], 700 + i, 'complication', 'complication', None,
-                       s.get('min'), s.get('max'), s.get('unit', ''), {'added': 1, 'timing_src': 'curated'})
+                       s.get('min'), s.get('max'), s.get('unit', ''), {'added': 1, 'timing_src': 'curated',
+                        'confidence': _confidence('curated'), 'source_quality': 'curated'})
             w.add(pid, cn, 'step', 'Caused by', s['cause'], s['timing'], 1, 'complication', 'cause', None, attrs={'added': 1})
             w.add(pid, cn, 'step', 'Best treated by', s['treat'], s['timing'], 2, 'complication', 'treatment', None, attrs={'added': 1})
         ph(cmp_, 'Ordered by onset: days to years')

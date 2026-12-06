@@ -457,10 +457,10 @@ def import_base(s, d, pack_id, pack_seq, v7_built, prev_path=None):
         terms = {t for t in re.split(r'[^a-z0-9]+', r['name'].lower()) if t}
         for (a,) in s.execute('SELECT alias_norm FROM alias WHERE entity_id = ?', (r['id'],)):
             terms |= {t for t in a.split() if t}
-        # v38: docid MUST be the final k_entity rowid (rows are inserted ORDER BY id, so the
+        # v38: rowid MUST be the final k_entity rowid (rows are inserted ORDER BY id, so the
         # intermediate rowid differs); the old mapping made 'acute rheumatic fever' hit another entity.
         rid = d.execute('SELECT rowid FROM k_entity WHERE entity_id = ?', (r['id'],)).fetchone()[0]
-        d.execute('INSERT INTO entity_fts(docid, terms) VALUES (?,?)', (rid, ' '.join(sorted(terms))))
+        d.execute('INSERT INTO entity_fts(rowid, terms) VALUES (?,?)', (rid, ' '.join(sorted(terms))))
     for r in s.execute('SELECT e.rowid, e.id FROM entity e WHERE e.type = "ORG" ORDER BY e.rowid'):
         doc = s.execute('SELECT doc FROM organism_doc WHERE entity_id = ?', (r['id'],)).fetchone()[0]
         try:
@@ -474,7 +474,7 @@ def import_base(s, d, pack_id, pack_seq, v7_built, prev_path=None):
             elif isinstance(v, list):
                 for x in v: yield from leaves(x)
         text = ' '.join(l.lower() for l in leaves(o))
-        d.execute('INSERT INTO organism_fts(docid, profile) VALUES (?,?)',
+        d.execute('INSERT INTO organism_fts(rowid, profile) VALUES (?,?)',
                   (d.execute('SELECT rowid FROM k_entity WHERE entity_id = ?', (r['id'],)).fetchone()[0], ' '.join(t for t in re.split(r'[^a-z0-9]+', text) if t)))
     d.execute("INSERT INTO entity_fts(entity_fts) VALUES ('optimize')")
     d.execute("INSERT INTO organism_fts(organism_fts) VALUES ('optimize')")
@@ -562,13 +562,13 @@ def write_change_log(d, prev_path, pack_seq):
 def validate(d, out_path, src):
     rep = {}
     rep['foreign_key_violations'] = len(q(d, 'PRAGMA foreign_key_check'))
-    # integrity_check: contentless FTS4 shadows emit a benign "unable to validate the
+    # integrity_check: contentless FTS4/FTS5 shadows emit a benign "unable to validate the
     # inverted index" notice on modern SQLite; any OTHER finding is real corruption.
     integ = [r[0] for r in q(d, 'PRAGMA integrity_check')]
-    fts_notes = [m for m in integ if 'inverted index' in m and 'FTS4' in m]
+    fts_notes = [m for m in integ if 'inverted index' in m and ('FTS4' in m or 'FTS5' in m)]
     real = [m for m in integ if m != 'ok' and m not in fts_notes]
     rep['integrity'] = 'ok' if not real and not fts_notes else \
-                       ('ok (FTS4 contentless notice only: %s)' % fts_notes[0] if not real
+                       ('ok (FTS5 contentless notice only: %s)' % fts_notes[0] if not real
                         else '; '.join(real))
     rep['integrity_real_issues'] = real
     rep['path_orphan_parents'] = q(d, 'SELECT COUNT(*) FROM path_node n WHERE n.parent_id IS NOT '
@@ -626,6 +626,27 @@ def validate(d, out_path, src):
         for t in ('o_entity', 'o_section', 'o_facet', 'o_edge', 'o_path_node', 'o_organism_doc',
                   'k_document', 'k_entity_order'))
 
+    # v40 (item 21): derived content must not dominate any condition's path. 'added'=1 marks every
+    # gap-filled node (enrich_paths); the gate fails the build if derived > MAX_DERIVED_PCT of a path.
+    MAX_DERIVED_PCT = 20.0
+    added_sql = "SELECT node_id FROM path_node_attr WHERE key = 'added'"
+    per_path = q(d, f"""
+        SELECT p.path_id,
+               COUNT(*) AS total,
+               SUM(CASE WHEN p.node_id IN ({added_sql}) THEN 1 ELSE 0 END) AS derived
+        FROM path_node p WHERE p.kind != 'phase' GROUP BY p.path_id HAVING total > 0""")
+    over = [(pid, der, tot) for pid, tot, der in per_path
+            if tot and 100.0 * (der or 0) / tot > MAX_DERIVED_PCT]
+    over.sort(key=lambda r: -r[1] / r[2])
+    rep['derived_over_limit'] = len(over)
+    rep['derived_worst'] = [(pid, round(100.0 * der / tot, 1)) for pid, der, tot in over[:8]]
+    # confidence coverage: every 'added' node that carries timing should carry a confidence score
+    rep['added_nodes_without_confidence'] = q(d, """
+        SELECT COUNT(*) FROM path_node_attr a
+        WHERE a.key = 'added'
+          AND EXISTS (SELECT 1 FROM path_node_attr t WHERE t.node_id = a.node_id AND t.key = 'timing_src')
+          AND NOT EXISTS (SELECT 1 FROM path_node_attr c WHERE c.node_id = a.node_id AND c.key = 'confidence')""")[0][0]
+
     # frozen surface must equal the v7 asset row-for-row
     expected = {'entity': q(src, 'SELECT COUNT(*) FROM entity')[0][0],
                 'section': q(src, 'SELECT COUNT(*) FROM section')[0][0],
@@ -651,7 +672,7 @@ def validate(d, out_path, src):
         got[name] = b
         if a != b:
             ok = False
-    got['path_attr'] = q(d, "SELECT COUNT(*) FROM path_node_attr WHERE key NOT IN ('added','timing_src','role','switch','group')")[0][0]   # v38 keys are intentional     # summaries are derived by the app now
+    got['path_attr'] = q(d, "SELECT COUNT(*) FROM path_node_attr WHERE key NOT IN ('added','timing_src','role','switch','group','confidence','source_quality')")[0][0]   # v38 keys are intentional     # summaries are derived by the app now
     ok = ok and got['path_attr'] == 0
     rep['compat_view_counts'] = got
     rep['compat_view_counts_match'] = ok
@@ -670,7 +691,7 @@ def validate(d, out_path, src):
     plans = {
         'link_by_src_rel': "SELECT dst FROM link WHERE src = 'CON:hypertension' AND rel = 'CAUSED_BY'",
         'link_by_dst': "SELECT src FROM link WHERE dst = 'CLS:corticosteroid' AND rel = 'MEMBER_OF'",
-        'fts_prefix': "SELECT e.id FROM entity_fts f JOIN entity e ON e.rowid = f.docid "
+        'fts_prefix': "SELECT e.id FROM entity_fts f JOIN entity e ON e.rowid = f.rowid "
                       "WHERE entity_fts MATCH 'amox*'",
         'browse_by_type': "SELECT id FROM entity WHERE type = 'DRG' ORDER BY name_norm LIMIT 60",
         'facet_filter': "SELECT entity_id FROM facet WHERE kind = 'route' AND value = 'oral'",
@@ -936,7 +957,7 @@ def main():
     suite = REPORT['app_query_suite']
     gates = {
         'foreign_key_violations': v['foreign_key_violations'],
-        'integrity_real_issues': len(v['integrity_real_issues']),        # FTS4 notice is benign
+        'integrity_real_issues': len(v['integrity_real_issues']),        # FTS5 notice is benign
         'cycles': v['cycles'],
         'section_pack_mismatches': v['section_pack_mismatches'],
         'sections_without_text': v['sections_without_text'],
@@ -947,6 +968,8 @@ def main():
         'node_key_problems': v['node_key_nulls'] + v['node_key_dups'],
         'overlay_rows_on_base_layer': v['overlay_rows_on_base_layer'],
         'app_query_mismatches': len(suite['mismatched']),
+        'derived_over_limit': v['derived_over_limit'],
+        'added_nodes_without_confidence': v['added_nodes_without_confidence'],
     }
     if args.determinism:
         det_ok = determinism_check(args.src, args.out)
@@ -973,7 +996,8 @@ def main():
                       'app_query_suite': {k: v for k, v in suite.items() if k != 'mismatched'},
                       'validation_summary': {k: v[k] for k in
                           ('foreign_key_violations', 'integrity', 'cycles', 'section_pack_mismatches',
-                            'conditions_without_profile',
+                            'conditions_without_profile', 'derived_over_limit',
+                            'added_nodes_without_confidence',
                            'compat_view_counts_match', 'hot_plan_scans', 'identity_type_mismatches',
                            'node_key_nulls', 'node_key_dups', 'overlay_rows_on_base_layer', 'db_bytes')
                           if k in v},
