@@ -42,7 +42,7 @@ class ClinicalCalculatorsTest {
 
     @Test fun `anion gap high`() {
         // 140 - 100 - 16 = 24, albumin NaN → no correction
-        assertEquals("Anion gap 24 mmol/L", headline("Anion gap (with albumin correction)",
+        assertEquals("Anion gap 24.0 mmol/L", headline("Anion gap (with albumin correction)",
             140.0, 100.0, 16.0, Double.NaN))
     }
 
@@ -75,7 +75,7 @@ class ClinicalCalculatorsTest {
 
     @Test fun `holliday segar maintenance`() {
         // 25 kg → hourly 60 + 5 = 65 mL/h; daily 1500 + 100 = 1600 mL/day
-        assertTrue(headline("Holliday-Segar maintenance fluids", 25.0).startsWith("65 mL/h"))
+        assertTrue(headline("Holliday-Segar maintenance fluids", 25.0).startsWith("65.0 mL/h"))
     }
 
     @Test fun `every calculator runs without throwing on unit inputs`() {
