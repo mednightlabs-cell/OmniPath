@@ -268,6 +268,7 @@ internal fun MainActivity.renderSearchBody() {
     searchInput?.hint = if (searchMode == 0) "Search conditions, organisms and drugs..." else "Enter symptoms, e.g. fever + rash"
     searchJob?.cancel()
     searchList = null
+    searchAdapter = null
     searchItems = emptyList()
     body.removeAllViews()
     when (searchMode) {
@@ -366,6 +367,7 @@ internal fun MainActivity.onSearchTyping() {
 internal fun MainActivity.submitSearch() {
     if (searchMode == 1) { commitSymptoms(searchText); return }
     val q = searchText.trim()
+    if (q.isBlank() && searchMode == 0) { runSearch(false); return }   // show saved lists, skip history write
     if (q.isNotBlank()) {
         history.removeAll { it.equals(q, ignoreCase = true) }
         history.add(0, q)
@@ -391,6 +393,7 @@ internal fun MainActivity.runSearch(debounce: Boolean) {
     val text = searchText.trim()
     if (text.isBlank()) {
         searchList = null
+        searchAdapter = null
         searchItems = emptyList()
         results.removeAllViews()
         results.addView(buildSavedSections())
@@ -420,15 +423,23 @@ private fun MainActivity.showSearchResults(results: LinearLayout, items: List<Ho
     })
     if (items.isEmpty()) {
         searchList = null
+        searchAdapter = null
         searchItems = emptyList()
         results.addView(emptyCard("No matching results", "Try another spelling, or widen the scope above."))
         return
     }
-    val list = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
-    searchList = list
+    // v40 (item 4): results recycle through a RecyclerView instead of eagerly inflating every
+    // card into a LinearLayout. GridLayoutManager keeps the homeSpan() cards-per-row layout.
+    val rv = RecyclerView(this).apply {
+        layoutManager = GridLayoutManager(this@showSearchResults, homeSpan())
+        isNestedScrollingEnabled = false   // hosted inside the panel's outer ScrollView; height wraps
+        setHasFixedSize(false)
+        adapter = SearchResultsAdapter(this@showSearchResults).also { searchAdapter = it }
+    }
+    searchRecycler = rv
     searchItems = items
-    results.addView(list)
-    addResultCards(list, items)
+    searchAdapter?.submit(items)
+    results.addView(rv, LinearLayout.LayoutParams(-1, -2))
     val more = FrameLayout(this)
     results.addView(more, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(4) })
     var loadMore: () -> Unit = {}
@@ -452,9 +463,9 @@ private fun MainActivity.showSearchResults(results: LinearLayout, items: List<Ho
         if (db != null && searchItems.size < SEARCH_MAX_RESULTS) lifecycleScope.launch {
             val offset = searchItems.size
             val next = withContext(Dispatchers.IO) { loadHomePage(db, spec, offset) }
-            if (searchList !== list) return@launch
+            if (searchRecycler !== rv) return@launch
             searchItems = searchItems + next
-            addResultCards(list, next)
+            searchAdapter?.append(next)
             if (next.isEmpty()) more.removeAllViews() else refreshMore()
         }
     }
@@ -476,9 +487,13 @@ private fun MainActivity.addResultCards(list: LinearLayout, items: List<HomeItem
 
 /** Redraws the result cards after a bookmark or comparison change, without searching again. */
 internal fun MainActivity.rebindSearchResults() {
-    val list = searchList ?: return
-    list.removeAllViews()
-    addResultCards(list, searchItems)
+    // v40: search mode rebinds through the adapter; Symptoms (differential) mode still renders
+    // via searchList/addResultCards, so fall back to the old path when there is no adapter.
+    searchAdapter?.submit(searchItems) ?: run {
+        val list = searchList ?: return
+        list.removeAllViews()
+        addResultCards(list, searchItems)
+    }
 }
 
 internal fun MainActivity.runDifferential(debounce: Boolean) {
