@@ -25,11 +25,19 @@ class MindStagesTest {
     // PathModel(e, shipped, local, names, draftN, findings, doses, sources, attrs);
     // the doc's assumed PathModel(e, shipped, attrs, findings, names) omits the required
     // local/names/draftN parameters and does not compile against the real signature.
-    private fun model(steps: List<PathStep>): PathModel = PathModel(
+    private fun model(
+        steps: List<PathStep>,
+        local: List<PathStep> = emptyList(),
+        findings: Map<Long, List<KnowledgeDb.PathFinding>> = emptyMap(),
+        attrs: Map<Long, List<KnowledgeDb.PathAttr>> = emptyMap()
+    ): PathModel = PathModel(
         e = KnowledgeDb.Entity("CON:test", "CON", "Test condition", "", "", ""),
-        shipped = steps, local = emptyList(), names = emptyMap(), draftN = 0,
-        findings = emptyMap(), attrs = emptyMap()
+        shipped = steps, local = local, names = emptyMap(), draftN = 0,
+        findings = findings, attrs = attrs
     )
+
+    private fun allBodies(b: MtBranch): List<String> =
+        listOf(b.body) + b.subs.flatMap { allBodies(it) }
 
     @Test fun `empty path yields no stages`() {
         assertTrue(buildMindStages(model(emptyList())).isEmpty())
@@ -57,5 +65,50 @@ class MindStagesTest {
         val kinds = buildMindStages(model(steps)).map { it.kind }
         assertEquals(kinds.filter { it in setOf("pat", "dx", "tx") },
             listOf("pat", "dx", "tx"))
+    }
+
+    // v41: local steps (paths.db) are drawn as their own "Your path" stage, after the
+    // six shipped stages, so a step the user adds shows in the mind map as well as
+    // in Full tree.
+    @Test fun `local steps appear as a Your path stage`() {
+        val local = listOf(
+            step(1, null, "phase", "My plan").copy(shipped = false),
+            step(2, 1, "step", "Give fluids", "Oral rehydration salts").copy(shipped = false)
+        )
+        val stages = buildMindStages(model(emptyList(), local))
+        val yours = stages.singleOrNull { it.typeLabel == "Your path" }
+        assertTrue("expected a Your path stage", yours != null)
+        val branches = yours!!.left + yours.right
+        assertTrue("expected the local phase as a branch", branches.any { it.label == "My plan" })
+        assertTrue(
+            "expected the local step as a sub-branch",
+            branches.flatMap { it.subs }.any { it.label == "Give fluids" }
+        )
+    }
+
+    // v41: shipped path_step ids run 1..18115 and local ids start at 1, so a local
+    // step can share an id with a shipped step. The local stage must be built only
+    // from the step's own fields — it must never inherit the shipped step's
+    // findings, doses or attributes through the id-keyed maps.
+    @Test fun `local step with a colliding id does not inherit shipped findings`() {
+        val shipped = listOf(
+            step(1, null, "phase", "Presentation"),
+            step(2, 1, "step", "Fever", "High fever", domain = "clinical")
+        )
+        val findings = mapOf(2L to listOf(KnowledgeDb.PathFinding(2L, 0, "Shipped finding text", null)))
+        val local = listOf(
+            step(2, null, "step", "My note", "Local detail only").copy(shipped = false)
+        )
+        val stages = buildMindStages(model(shipped, local, findings))
+        val yours = stages.single { it.typeLabel == "Your path" }
+        val localBodies = (yours.left + yours.right).flatMap { allBodies(it) }
+        assertTrue("local branch must carry its own detail", localBodies.any { it.contains("Local detail only") })
+        assertTrue(
+            "local branch must not inherit shipped findings",
+            localBodies.none { it.contains("Shipped finding text") }
+        )
+        val pat = stages.single { it.kind == "pat" }
+        val shippedBodies = (pat.left + pat.right).flatMap { allBodies(it) }
+        assertTrue("shipped stage must keep its finding", shippedBodies.any { it.contains("Shipped finding text") })
     }
 }
