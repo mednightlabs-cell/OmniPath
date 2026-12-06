@@ -1,0 +1,228 @@
+package com.pathogenguide.app
+
+/**
+ * v40 (item 9): buildMindStages() was one long function closing over a dozen locals, which made the
+ * six phase mappings impossible to test in isolation. The shared derivation state is now [MtBuildCtx]
+ * and each phase is a top-level internal function taking the context — pure, JVM-testable, no Android.
+ * The mapping logic inside each function is moved VERBATIM from the old buildMindStages(); only the
+ * closure captures become ctx.* references. The mind-tree output is byte-for-byte identical.
+ * Corrections from the Part 2 addendum: the presentation phase keys on phase("presentation") and
+ * reads direct children kids[ph.id] (not descendants), and descendants() stays the original
+ * depth-first flatMap (not a stack rewrite).
+ */
+internal class MtBuildCtx(val model: PathModel) {
+    val all: List<PathStep> = model.shipped.filter { !it.isHidden }
+    val byId: Map<Long, PathStep> = all.associateBy { it.id }
+    val kids: Map<Long, List<PathStep>> = all.filter { it.parentId != null }
+        .groupBy { it.parentId!! }
+        .mapValues { (_, v) -> v.sortedWith(compareBy<PathStep> { it.timingSort }.thenBy { it.id }) }
+    val roots: List<PathStep> = all.filter { it.parentId == null }
+        .sortedWith(compareBy<PathStep> { it.timingSort }.thenBy { it.id })
+
+    fun attr(s: PathStep, k: String): String =
+        model.attrs[s.id]?.firstOrNull { it.key == k }?.value ?: ""
+    fun timeOf(s: PathStep): String = effectiveTiming(s, byId)
+    fun phase(prefix: String): PathStep? =
+        roots.firstOrNull { it.title.lowercase().startsWith(prefix) }
+    fun descendants(p: PathStep): List<PathStep> =
+        (kids[p.id] ?: emptyList()).flatMap { listOf(it) + descendants(it) }
+}
+
+internal fun buildMindStages(model: PathModel): List<MtStage> {
+    val ctx = MtBuildCtx(model)
+    val out = mutableListOf<MtStage>()
+    ctx.stageCause(out)
+    ctx.stagePresentation(out)
+    ctx.stageDiagnosis(out)
+    ctx.stageTreatment(out)
+    ctx.stageComplications(out)
+    ctx.stageFollowup(out)
+    return out
+}
+
+// v40 (item 12): keep the last 3 conditions' derived stage lists, keyed by condition id, so
+// re-opening a recently viewed care path skips re-deriving buildMindStages(). The output is a pure
+// function of the shipped model, so the key is the condition id; invalidate on any overlay write.
+private val mtStageCache = android.util.LruCache<String, List<MtStage>>(3)
+
+internal fun buildMindStagesCached(model: PathModel): List<MtStage> =
+    mtStageCache.get(model.e.id) ?: buildMindStages(model).also { mtStageCache.put(model.e.id, it) }
+
+internal fun invalidateMindStages(conditionId: String) { mtStageCache.remove(conditionId) }
+
+internal fun MtBuildCtx.srcOf(s: PathStep, body: String): String = when {
+    body.contains("{{") -> "Database + added"
+    attr(s, "added") == "1" -> "Added \u00b7 needs review"
+    else -> "Database"
+}
+
+/** The card text of a step: its detail, then role/switch, then dated timing and expected findings. */
+
+internal fun MtBuildCtx.bodyOf(s: PathStep, withTiming: Boolean): String {
+    val sb = StringBuilder()
+    var d = s.detail.trim()
+    d = d.replace("structured dosing rows are not available in the bundled drug data (gap).", "no dose rows are in the bundled data for this entry.")
+    if (d.length > MT_CARD_BODY_MAX_CHARS) d = d.take(MT_CARD_BODY_MAX_CHARS - 1).trimEnd() + "\u2026"
+    if (d.isNotBlank()) sb.append(d)
+    when (attr(s, "role")) {
+        "first-line" -> sb.append("\n<b>First line.</b>")
+        else -> attr(s, "switch").takeIf { it.isNotBlank() }?.let { sb.append("\n<b>Switch:</b> ").append(it) }
+    }
+    if (withTiming) {
+        val t = timeOf(s)
+        if (t.isNotBlank()) {
+            val derived = attr(s, "timing_src") == "derived"
+            sb.append("\n<b>When:</b> ").append(if (derived) "{{$t}}" else t)
+        }
+    }
+    model.findings[s.id]?.takeIf { it.isNotEmpty() }?.forEach { sb.append("\n\u2022 ").append(it.text) }
+    s.refEntityId?.let { r -> model.names[r]?.let { n -> if (!d.contains(n)) sb.append("\n\u27e6").append(r).append('|').append(n).append(" \u203a\u27e7") } }
+    return sb.toString().trim()
+}
+
+internal fun MtBuildCtx.doseSubs(s: PathStep): List<MtBranch> = (model.doses[s.id] ?: emptyList()).take(6).map { d ->
+    val txt = buildString {
+        if (!d.route.isNullOrBlank()) append(d.route).append(' ')
+        append(d.doseText)
+        d.frequencyText?.takeIf { it.isNotBlank() }?.let { append(", ").append(it) }
+        d.durationText?.takeIf { it.isNotBlank() }?.let { append(" \u2014 ").append(it) }
+    }
+    MtBranch(popLabel(d.population), txt, if (txt.contains("{{")) "Database + added" else (d.sourceTag?.takeIf { t -> t.isNotBlank() } ?: "Database"))
+}
+
+internal fun MtBuildCtx.branchOf(s: PathStep, label: String = mtClean(s.title), subs: List<MtBranch> = emptyList(), withTiming: Boolean = false): MtBranch {
+    val b = bodyOf(s, withTiming)
+    return MtBranch(label, b.ifBlank { "Recorded for this condition." }, srcOf(s, b), subs)
+}
+
+internal fun MtBuildCtx.leafDesc(s: PathStep): String = mtShort(s.detail.ifBlank { mtClean(s.title) }, 30)
+
+internal fun MtBuildCtx.stageCause(out: MutableList<MtStage>) {
+    // 1 · Cause and mechanism (aetiology left, pathogenesis right)
+    phase("recognise")?.let { ph ->
+        val steps = descendants(ph).filter { it.kind == "step" }
+        fun side(domain: String, name: String): List<MtBranch> {
+            val xs = steps.filter { it.domain == domain }
+            if (xs.isEmpty()) return emptyList()
+            val head = xs.first()
+            val rest = xs.drop(1).map { s -> branchOf(s, label = if (s.refEntityId != null) (model.names[s.refEntityId] ?: mtClean(s.title)) else leafDesc(s)) }
+            return listOf(MtBranch(name, bodyOf(head, false).ifBlank { "Recorded for this condition." }, srcOf(head, head.detail), rest))
+        }
+        val l = side("etiology", "Aetiology")
+        val r = side("pathogenesis", "Pathogenesis")
+        if (l.isNotEmpty() || r.isNotEmpty())
+            out.add(MtStage("exp", "Cause", "Cause and mechanism", ph.timingLabel.ifBlank { "Day 0" }, l, r))
+    }
+}
+
+internal fun MtBuildCtx.stagePresentation(out: MutableList<MtStage>) {
+    // 2 · Presentation (grouped features, each timed)
+    phase("presentation")?.let { ph ->
+        val steps = (kids[ph.id] ?: emptyList()).filter { it.kind == "step" }
+        if (steps.isNotEmpty()) {
+            val groups = linkedMapOf<String, MutableList<PathStep>>()
+            steps.forEach { groups.getOrPut(attr(it, "group").ifBlank { "Clinical features" }) { mutableListOf() }.add(it) }
+            val branches = mutableListOf<MtBranch>()
+            groups.forEach { (g, xs) ->
+                val subs = xs.map { s -> branchOf(s, withTiming = true) }
+                branches.add(MtBranch(g, "${xs.size} feature${if (xs.size == 1) "" else "s"}. Open the sub-branches for each, with timing.", "Database + added", subs))
+            }
+            if (groups.size == 1) branches.add(MtBranch("Onset", "{{${ph.timingLabel.ifBlank { "Onset varies" }}}}", "Database + added"))
+            val l = branches.filterIndexed { i, _ -> i % 2 == 0 }
+            val r = branches.filterIndexed { i, _ -> i % 2 == 1 }
+            out.add(MtStage("pat", "Presentation", "Clinical presentation", ph.timingLabel, l, r))
+        }
+    }
+}
+
+internal fun MtBuildCtx.stageDiagnosis(out: MutableList<MtStage>) {
+    // 3 · Diagnosis (investigations left, criteria and differential right)
+    phase("diagnose")?.let { ph ->
+        val steps = descendants(ph).filter { it.kind == "step" }
+        if (steps.isNotEmpty()) {
+            val crit = Regex("criteria|differential|clinical diagnosis|score", RegexOption.IGNORE_CASE)
+            val rs = steps.filter { crit.containsMatchIn(it.title) || crit.containsMatchIn(it.detail.take(60)) }
+            val ls = steps.filter { it !in rs }.sortedBy { if (it.category == "gold_standard") 0 else 1 }
+            val l = if (ls.isEmpty()) emptyList() else listOf(MtBranch("Investigations",
+                (if (ls.first().category == "gold_standard") "<b>Gold standard:</b> " else "") + mtShort(ls.first().detail.ifBlank { mtClean(ls.first().title) }, 160),
+                "Database", ls.map { s -> branchOf(s, label = leafDesc(s)) }))
+            val r = if (rs.isEmpty()) emptyList() else listOf(MtBranch("Criteria",
+                mtShort(rs.first().detail.ifBlank { mtClean(rs.first().title) }, 220), "Database", rs.map { s -> branchOf(s, label = leafDesc(s)) }))
+            if (l.isNotEmpty() || r.isNotEmpty()) out.add(MtStage("dx", "Diagnosis", "Diagnose", ph.timingLabel, l, r))
+        }
+    }
+}
+
+internal fun MtBuildCtx.stageTreatment(out: MutableList<MtStage>) {
+    // 4 · Treatment: one stage per category (first-line category first, prophylaxis and supportive last)
+    phase("treat")?.let { ph ->
+        val steps = descendants(ph).filter { it.kind == "step" && (kids[it.id]?.none { c -> c.kind == "step" } != false) }
+        val buckets = linkedMapOf<String, MutableList<PathStep>>()
+        steps.forEach { buckets.getOrPut(it.category.ifBlank { "general" }) { mutableListOf() }.add(it) }
+        val gap = { s: PathStep -> s.detail.contains("(gap)") && s.refEntityId?.startsWith("CLS:") == true }
+        val ordered = buckets.entries.sortedBy { (cat, xs) ->
+            if (xs.any { attr(it, "role") == "first-line" } && cat != "prophylaxis") 0 else if (cat == "prophylaxis") 8 else if (cat == "supportive" || cat == "general") 9 else 5
+        }
+        var firstDone = false
+        ordered.forEach { (cat, raw) ->
+            val xs = raw.filter { !(gap(it) && raw.size > 1) }.ifEmpty { raw }
+            val parentTitle = xs.firstOrNull()?.parentId?.let { byId[it] }?.takeIf { it.parentId != null }?.title
+            val name = when (cat) {
+                "prophylaxis" -> "Secondary prophylaxis"
+                "supportive" -> "Supportive care"
+                "general" -> "General measures"
+                else -> mtClean(parentTitle ?: cat.replaceFirstChar { it.uppercase() })
+            }
+            val first = xs.filter { attr(it, "role") == "first-line" }
+            val left = (if (first.isNotEmpty()) first else xs.take((xs.size + 1) / 2))
+            val right = xs.filter { it !in left }
+            fun br(s: PathStep) = branchOf(s, label = mtClean(s.title), subs = doseSubs(s), withTiming = true)
+            val time = (left.firstOrNull() ?: xs.first()).let { timeOf(it) }.ifBlank { ph.timingLabel }
+            val title = if (!firstDone && first.isNotEmpty() && cat != "prophylaxis") "First line \u00b7 $name" else name
+            if (first.isNotEmpty() && cat != "prophylaxis") firstDone = true
+            out.add(MtStage("tx", "Treatment", title, time, left.map(::br), right.map(::br)))
+        }
+    }
+}
+
+internal fun MtBuildCtx.stageComplications(out: MutableList<MtStage>) {
+    // 5 · Complications: one stage each (time, cause, best treatment), the rest grouped
+    phase("complication")?.let { ph ->
+        val comps = (kids[ph.id] ?: emptyList()).filter { it.kind == "step" }
+            .sortedWith(compareBy<PathStep> { it.timingSort }.thenBy { it.id })
+        fun stage(c: PathStep): MtStage {
+            val ch = kids[c.id] ?: emptyList()
+            val cause = ch.firstOrNull { it.title == "Caused by" }
+            val treat = ch.filter { it.title != "Caused by" }
+            val mech = if (cause != null && c.detail.isNotBlank()) listOf(MtBranch("Mechanism", mtShort(c.detail, 300), srcOf(c, c.detail))) else emptyList()
+            val l = listOf(MtBranch(if (cause != null) "Caused by" else "What happens", (cause?.detail ?: c.detail).ifBlank { "See the cause and mechanism stage." },
+                if (cause != null) srcOf(cause, cause.detail) else srcOf(c, c.detail), mech))
+            val tSub = treat.drop(1).map { s -> branchOf(s, label = leafDesc(s), subs = doseSubs(s)) }
+            val r = if (treat.isEmpty()) emptyList() else listOf(MtBranch("Best treated by",
+                bodyOf(treat.first(), false).ifBlank { "Treat the underlying condition and manage the complication." }, srcOf(treat.first(), treat.first().detail), tSub + doseSubs(treat.first())))
+            return MtStage("cmp", "Complication", mtClean(c.title), timeOf(c), l, r)
+        }
+        comps.take(6).forEach { out.add(stage(it)) }
+        val more = comps.drop(6)
+        if (more.isNotEmpty()) {
+            val br = more.map { c -> branchOf(c, label = mtShort(mtClean(c.title), 26), subs = (kids[c.id] ?: emptyList()).map { s -> branchOf(s, label = leafDesc(s)) }, withTiming = true) }
+            out.add(MtStage("cmp", "Complication", "More complications", ph.timingLabel, br.filterIndexed { i, _ -> i % 2 == 0 }, br.filterIndexed { i, _ -> i % 2 == 1 }))
+        }
+    }
+}
+
+internal fun MtBuildCtx.stageFollowup(out: MutableList<MtStage>) {
+    // 6 · Follow-up and prognosis
+    phase("follow")?.let { ph ->
+        val steps = descendants(ph).filter { it.kind == "step" }
+        if (steps.isNotEmpty()) {
+            val prog = steps.filter { it.title.startsWith("Prognosis", true) }
+            val fol = steps.filter { it !in prog }
+            fun side(name: String, xs: List<PathStep>): List<MtBranch> =
+                if (xs.isEmpty()) emptyList() else listOf(MtBranch(name, bodyOf(xs.first(), false).ifBlank { "Recorded for this condition." }, srcOf(xs.first(), xs.first().detail),
+                    xs.drop(1).map { s -> branchOf(s, label = leafDesc(s)) }))
+            out.add(MtStage("exp", "Follow-up", "Follow-up and prognosis", ph.timingLabel, side("Prognosis", prog), side("Follow-up", fol)))
+        }
+    }
+}
+

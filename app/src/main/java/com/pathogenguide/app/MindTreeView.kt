@@ -36,6 +36,7 @@ internal class MtGeo(val node: View, val kind: String, val left: List<MtCell>, v
 
 internal class MtCanvas(ctx: Context) : FrameLayout(ctx) {
     var geo: List<MtGeo> = emptyList()
+        set(value) { field = value; anchorsDirty = true }
     var lineShape = 0          // corner style of the orthogonal wires: 0 curved · 1 soft · 2 sharp
     var lineStyle = 0          // 0 solid · 1 dashed · 2 dotted
     var linePx = 3f
@@ -43,9 +44,21 @@ internal class MtCanvas(ctx: Context) : FrameLayout(ctx) {
     var lineColorOf: (String) -> Int = { Color.GRAY }
     private val p = Paint(Paint.ANTI_ALIAS_FLAG)
 
+    // v40: absolute origins of every wired view, rebuilt once per layout pass instead of
+    // walking the view tree on every draw. Identity-keyed: views are compared by reference.
+    private val anchors = java.util.IdentityHashMap<View, FloatArray>()
+    private var anchorsDirty = true
+    private val wirePath = Path()
+
     init { clipChildren = false; clipToPadding = false }
 
-    private fun pos(v: View, fx: Float, fy: Float): FloatArray {
+    override fun onLayout(changed: Boolean, l: Int, t: Int, r: Int, b: Int) {
+        super.onLayout(changed, l, t, r, b)
+        anchorsDirty = true
+    }
+
+    /** Absolute (x, y) of a view's top-left inside this canvas. The old per-draw walk, now run once. */
+    private fun originOf(v: View): FloatArray {
         var x = 0f
         var y = 0f
         var cur: View = v
@@ -54,8 +67,35 @@ internal class MtCanvas(ctx: Context) : FrameLayout(ctx) {
             y += cur.top + cur.translationY
             cur = (cur.parent as? View) ?: break
         }
-        return floatArrayOf(x + v.width * fx, y + v.height * fy)
+        return floatArrayOf(x, y)
     }
+
+    /**
+     * Rebuilds [anchors] for every view the wires touch. Called from dispatchDraw rather than
+     * directly from onLayout because [geo] is assigned by the builder after the first layout pass.
+     */
+    private fun ensureAnchors() {
+        if (!anchorsDirty) return
+        anchors.clear()
+        for (g in geo) {
+            anchors[g.node] = originOf(g.node)
+            for (side in 0..1) {
+                for (cell in if (side == 0) g.left else g.right) {
+                    anchors[cell.card] = originOf(cell.card)
+                    cell.pm?.let { anchors[it] = originOf(it) }
+                    for (s in cell.subs) anchors[s] = originOf(s)
+                }
+            }
+        }
+        anchorsDirty = false
+    }
+
+    private fun origin(v: View): FloatArray = anchors[v] ?: originOf(v).also { anchors[v] = it }
+
+    private fun ax(v: View, fx: Float): Float = origin(v)[0] + v.width * fx
+    private fun ay(v: View, fy: Float): Float = origin(v)[1] + v.height * fy
+
+    fun invalidateAnchors() { anchorsDirty = true; invalidate() }
 
     private fun cornerRadius(): Float = when (lineShape) {
         0 -> linePx * 9f
@@ -103,6 +143,7 @@ internal class MtCanvas(ctx: Context) : FrameLayout(ctx) {
     }
 
     override fun dispatchDraw(canvas: Canvas) {
+        ensureAnchors()
         drawWires(canvas)
         super.dispatchDraw(canvas)
     }
@@ -111,6 +152,7 @@ internal class MtCanvas(ctx: Context) : FrameLayout(ctx) {
      * Wires never share a stretch of line: the trunk is one straight spine; every branch leaves the
      * spine at its own height (below the previous branch's elbow) and runs horizontally to its cell;
      * sub-branches leave the +/− circle to a bus beside the sub column and take one stub each.
+     * v40: reads cached anchors and reuses one Path — identical output, no per-frame allocation.
      */
     private fun drawWires(c: Canvas) {
         if (geo.isEmpty() || width == 0) return
@@ -118,32 +160,34 @@ internal class MtCanvas(ctx: Context) : FrameLayout(ctx) {
         for (i in geo.indices) {
             val g = geo[i]
             val col = lineColorOf(g.kind)
-            val cen = pos(g.node, 0.5f, 0.5f)
-            val top = if (i == 0) cen[1] - g.node.height / 2f - linePx * 4f else pos(geo[i - 1].node, 0.5f, 0.5f)[1]
-            val spine = Path()
-            spine.moveTo(cen[0], top)
-            spine.lineTo(cen[0], cen[1])
-            wire(c, spine, col, linePx)
-            seed(c, cen[0], cen[1], col)
+            val cx = ax(g.node, 0.5f)
+            val cy = ay(g.node, 0.5f)
+            val top = if (i == 0) cy - g.node.height / 2f - linePx * 4f else ay(geo[i - 1].node, 0.5f)
+            wirePath.reset()
+            wirePath.moveTo(cx, top)
+            wirePath.lineTo(cx, cy)
+            wire(c, wirePath, col, linePx)
+            seed(c, cx, cy, col)
         }
         for (g in geo) {
             val col = lineColorOf(g.kind)
-            val cx = pos(g.node, 0.5f, 0.5f)[0]
-            val nodeBottom = pos(g.node, 0.5f, 1f)[1]
+            val cx = ax(g.node, 0.5f)
+            val nodeBottom = ay(g.node, 1f)
             for (side in 0..1) {
                 val cells = if (side == 0) g.left else g.right
                 val edge = if (side == 0) 1f else 0f
                 var prevEnd = nodeBottom
                 for (cell in cells) {
-                    val e = pos(cell.card, edge, 0.5f)
-                    val r = Math.max(0f, Math.min(linePx * 12f, e[1] - prevEnd - gap))
-                    val path = Path()
-                    path.moveTo(cx, e[1] - r)
-                    path.lineTo(cx, e[1])
-                    path.lineTo(e[0], e[1])
-                    wire(c, path, col, linePx)
-                    seed(c, e[0], e[1], col)
-                    prevEnd = e[1] + gap
+                    val ex = ax(cell.card, edge)
+                    val ey = ay(cell.card, 0.5f)
+                    val r = Math.max(0f, Math.min(linePx * 12f, ey - prevEnd - gap))
+                    wirePath.reset()
+                    wirePath.moveTo(cx, ey - r)
+                    wirePath.lineTo(cx, ey)
+                    wirePath.lineTo(ex, ey)
+                    wire(c, wirePath, col, linePx)
+                    seed(c, ex, ey, col)
+                    prevEnd = ey + gap
                     val pm = cell.pm
                     if (pm != null && cell.subs.isNotEmpty()) drawSubs(c, pm, cell.subs, edge, col)
                 }
@@ -152,24 +196,26 @@ internal class MtCanvas(ctx: Context) : FrameLayout(ctx) {
     }
 
     private fun drawSubs(c: Canvas, pm: View, subs: List<View>, edge: Float, col: Int) {
-        val s = pos(pm, 0.5f, 0.5f)
-        val first = pos(subs[0], edge, 0.5f)
-        val busX = first[0] + (s[0] - first[0]) * 0.42f
-        var cy = s[1]
-        var path = Path()
-        path.moveTo(s[0], s[1])
-        path.lineTo(busX, s[1])
+        val sx = ax(pm, 0.5f)
+        val sy = ay(pm, 0.5f)
+        val firstX = ax(subs[0], edge)
+        val busX = firstX + (sx - firstX) * 0.42f
+        var cy = sy
         val w = linePx * 0.8f
+        wirePath.reset()
+        wirePath.moveTo(sx, sy)
+        wirePath.lineTo(busX, sy)
         for ((j, sub) in subs.withIndex()) {
-            val e = pos(sub, edge, 0.5f)
-            if (j > 0) { path = Path(); path.moveTo(busX, cy) }
-            path.lineTo(busX, e[1])
-            path.lineTo(e[0], e[1])
-            wire(c, path, col, w)
-            seed(c, e[0], e[1], col)
-            cy = e[1]
+            val ex = ax(sub, edge)
+            val ey = ay(sub, 0.5f)
+            if (j > 0) { wirePath.reset(); wirePath.moveTo(busX, cy) }
+            wirePath.lineTo(busX, ey)
+            wirePath.lineTo(ex, ey)
+            wire(c, wirePath, col, w)
+            seed(c, ex, ey, col)
+            cy = ey
         }
-        seed(c, s[0], s[1], col)
+        seed(c, sx, sy, col)
     }
 }
 
@@ -266,7 +312,7 @@ private fun MainActivity.circle(fill: Int, ring: Int): GradientDrawable = Gradie
  * zoom) survives re-renders while the same condition stays open.
  */
 internal fun MainActivity.renderMindTree(container: LinearLayout, model: PathModel, toolbarHost: LinearLayout? = null) {
-    val stages = buildMindStages(model)
+    val stages = buildMindStagesCached(model)
     if (stages.isEmpty()) {
         container.addView(emptyCard("No mind map yet", "This condition has no care-path steps to draw. Switch to Full tree to add steps."),
             LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(4) })
@@ -275,6 +321,7 @@ internal fun MainActivity.renderMindTree(container: LinearLayout, model: PathMod
     if (mtFor != model.e.id) { mtFor = model.e.id; mtOpen.clear(); mtZoom = 0f }
 
     val canvas = MtCanvas(this)
+    canvas.contentDescription = "Omni path mind tree"   // v40: stable Espresso anchor (SearchSmokeTest)
     val frame = MtZoomFrame(this)
     lateinit var scroll: MtScroll
     var viewportW = 0
@@ -328,7 +375,7 @@ internal fun MainActivity.renderMindTree(container: LinearLayout, model: PathMod
         canvas.removeAllViews()
         val tree = noClip(LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }) as LinearLayout
         canvas.addView(tree, FrameLayout.LayoutParams(designW[0], -2))
-        val geos = ArrayList<MtGeo>()
+        val geos = mutableListOf<MtGeo>()
 
         stages.forEachIndexed { i, s ->
             val c = treeColor(s.kind)
@@ -386,8 +433,8 @@ internal fun MainActivity.renderMindTree(container: LinearLayout, model: PathMod
             wrap.addView(tg, LinearLayout.LayoutParams(dp(36), dp(36)).apply { gravity = Gravity.CENTER_HORIZONTAL; topMargin = dp(6) })
             st.addView(wrap, LinearLayout.LayoutParams(-1, -2))
 
-            val leftCells = ArrayList<MtCell>()
-            val rightCells = ArrayList<MtCell>()
+            val leftCells = mutableListOf<MtCell>()
+            val rightCells = mutableListOf<MtCell>()
             if (!hidden) {
                 val row = noClip(LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }) as LinearLayout
                 for (side in listOf("L", "R")) {
@@ -401,7 +448,7 @@ internal fun MainActivity.renderMindTree(container: LinearLayout, model: PathMod
                     list.forEachIndexed { j, b ->
                         val k = key(i, side, j)
                         val showSubs = open.contains("x$k") && b.subs.isNotEmpty()
-                        val subViews = ArrayList<View>()
+                        val subViews = mutableListOf<View>()
                         val bw = noClip(LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }) as LinearLayout
                         val cellBox = noClip(FrameLayout(this)) as FrameLayout
                         val card = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
