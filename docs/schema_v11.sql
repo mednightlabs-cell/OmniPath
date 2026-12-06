@@ -65,7 +65,7 @@
 --       IS warranted on a base table it is added with a DEFAULT so every legacy view
 --       and every old row stays valid (attrs, node_key: v10's only base changes).
 --   R6  Large text bodies are content-addressed via content_blob (§4).
---   R7  Android compatibility: FTS4 (not FTS5), docid = k_entity.rowid; k_entity
+--   R7  Android compatibility: FTS5, rowid = k_entity.rowid; k_entity
 --       stays a rowid table with a TEXT primary key (§1, §7).
 --   R8  The frozen surface never changes shape. Compat views (§8) may be extended
 --       with NEW columns at the end only; never renamed, reordered, or dropped.
@@ -135,7 +135,7 @@ CREATE TABLE k_identity(
   first_seq     INTEGER NOT NULL DEFAULT 0
 ) WITHOUT ROWID;
 
--- Rowid table on purpose: entity_fts docid = k_entity.rowid (rule R7). This table
+-- Rowid table on purpose: entity_fts rowid = k_entity.rowid (rule R7). This table
 -- holds the BASE content of an identity; overlay corrections live in o_entity (§11)
 -- and merge in v_entity_resolved (§12). entity_id is the stable public identity;
 -- legacy_id preserves the upstream id; merges go through entity_redirect, never by
@@ -456,13 +456,33 @@ CREATE INDEX idx_nodelink_dst ON path_node_link(dst_node_id, rel);
 -- Overlay-only metadata for the writable paths.db (pack watermark, device profile, …).
 CREATE TABLE path_meta(key TEXT PRIMARY KEY, value TEXT) WITHOUT ROWID;
 
--- ─────────────────────────────── §7 Search (Android FTS4) ──────────────────────
--- FTS5 is not reliably available in Android's SQLite; FTS4 contentless tables are used with
--- docid = k_entity.rowid (rule R7). entity_fts: one normalized string of name + aliases per
--- entity. organism_fts: deep text of the organism profile. Overlay-born entities are indexed
--- by the next full pack build (§17 governance G6) — never by device triggers.
-CREATE VIRTUAL TABLE entity_fts USING fts4(terms, tokenize=unicode61, content="");
-CREATE VIRTUAL TABLE organism_fts USING fts4(profile, tokenize=unicode61, content="");
+-- ─────────────────────────────── §7 Search (Android FTS5) ──────────────────────
+-- FTS5 contentless tables are used with rowid = k_entity.rowid (rule R7).
+-- tokenize unicode61 remove_diacritics 1 (v40, addendum 5d): remove_diacritics 2 needs
+-- SQLite >= 3.27 and is not safe on older Android. entity_fts: one normalized string
+-- of name + aliases per entity. organism_fts: deep text of the organism profile.
+-- Overlay-born entities are indexed by the next full pack build (§17 governance G6)
+-- — never by device triggers.
+-- §4/§5 full-text search — FTS5 (v40). Contentless (content=''): the table stores only the
+-- inverted index; rowid is k_entity.rowid (rule R7, updated: docid → rowid). unicode61 folds
+-- case and diacritics; the trigram-free prefix indexes keep the "amox*" word-prefix match fast,
+-- and bm25() gives a real relevance rank as a tiebreaker inside the app's
+-- hand-rolled rankExpression() tiers (addendum 5c: rankExpression() is kept).
+DROP TABLE IF EXISTS entity_fts;
+CREATE VIRTUAL TABLE entity_fts USING fts5(
+  terms,
+  content='',
+  tokenize = "unicode61 remove_diacritics 1",
+  prefix = '2 3'
+);
+
+DROP TABLE IF EXISTS organism_fts;
+CREATE VIRTUAL TABLE organism_fts USING fts5(
+  profile,
+  content='',
+  tokenize = "unicode61 remove_diacritics 1",
+  prefix = '2 3'
+);
 
 -- ─────────────────────── §8 Compatibility views (v7 reader surface) ────────────
 -- Every view below reproduces a v7 table with the exact v7 name and column names, so the v32
