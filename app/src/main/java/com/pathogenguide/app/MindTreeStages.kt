@@ -37,6 +37,7 @@ internal fun buildMindStages(model: PathModel): List<MtStage> {
     ctx.stageTreatment(out)
     ctx.stageComplications(out)
     ctx.stageFollowup(out)
+    ctx.stageLocal(out)
     return out
 }
 
@@ -224,5 +225,50 @@ internal fun MtBuildCtx.stageFollowup(out: MutableList<MtStage>) {
             out.add(MtStage("exp", "Follow-up", "Follow-up and prognosis", ph.timingLabel, side("Prognosis", prog), side("Follow-up", fol)))
         }
     }
+}
+
+// v41: the user's own steps live in paths.db (model.local) and were never drawn —
+// buildMindStages() only ever read model.shipped, so a locally added step showed in
+// Full tree but never in the mind map. Local rows share the shipped id space
+// (shipped path_step ids run 1..18115, local ids start at 1), so local steps must
+// NOT be merged into the shipped tree: their ids would collide with shipped ids
+// and inherit the wrong findings, doses and attributes through the id-keyed maps.
+// Instead they get their own stage, built only from each step's own fields, and
+// the v40 stages cache is invalidated on every PathStore write (see PathStore).
+internal fun MtBuildCtx.stageLocal(out: MutableList<MtStage>) {
+    val local = model.local.filter { !it.isHidden }
+    if (local.isEmpty()) return
+    val kidsByParent = local.filter { it.parentId != null }
+        .groupBy { it.parentId!! }
+        .mapValues { (_, v) -> v.sortedWith(compareBy<PathStep> { it.timingSort }.thenBy { it.id }) }
+    val roots = local.filter { it.parentId == null }
+        .sortedWith(compareBy<PathStep> { it.timingSort }.thenBy { it.id })
+    val branches = roots.map { r -> localBranch(r, kidsByParent) }
+    val time = roots.firstOrNull()?.timingLabel.orEmpty()
+    out.add(
+        MtStage(
+            "exp", "Your path", "Your path", time,
+            branches.filterIndexed { i, _ -> i % 2 == 0 },
+            branches.filterIndexed { i, _ -> i % 2 == 1 }
+        )
+    )
+}
+
+/** A mind-tree branch for a local step, built only from the step's own fields. */
+private fun localBranch(s: PathStep, kidsByParent: Map<Long, List<PathStep>>): MtBranch {
+    val subs = (kidsByParent[s.id] ?: emptyList()).map { c -> localBranch(c, kidsByParent) }
+    return MtBranch(mtClean(s.title), localBody(s), "Your path", subs)
+}
+
+/** Card text for a local step: its own detail and timing only — never the id-keyed
+ * shipped maps (findings, doses, attributes), whose ids collide with local ids. */
+private fun localBody(s: PathStep): String {
+    val sb = StringBuilder()
+    val d = s.detail.trim()
+    if (d.length > MT_CARD_BODY_MAX_CHARS) sb.append(d.take(MT_CARD_BODY_MAX_CHARS - 1).trimEnd()).append("…")
+    else if (d.isNotBlank()) sb.append(d)
+    val t = s.timingLabel.trim()
+    if (t.isNotBlank()) sb.append("\n<b>When:</b> ").append(t)
+    return sb.toString().trim().ifBlank { "Recorded for this condition." }
 }
 

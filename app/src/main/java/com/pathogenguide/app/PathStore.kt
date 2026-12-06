@@ -305,6 +305,9 @@ class PathStore private constructor(private val db: SQLiteDatabase) {
             }
             db.setTransactionSuccessful()
         } finally { db.endTransaction() }
+        // v41: the mind-tree stages cache is keyed by condition — drop this
+        // condition's entry so the next render rebuilds it from the new rows.
+        invalidateMindStages(entityId)
     }
 
     // ───────────── writes ─────────────
@@ -342,25 +345,30 @@ class PathStore private constructor(private val db: SQLiteDatabase) {
         val now = System.currentTimeMillis() / 1000
         val id = db.insert("path_step", null, cv(entityId, parentId, kind, title, detail, refEntityId, "manual", timingLabel, nextSort(entityId, parentId), now, line))
         check(id != -1L) { "Could not insert care-path step" }
+        invalidateMindStages(entityId)
         return id
     }
 
     /** Updates the editable text fields of a local step. */
     fun setText(id: Long, title: String, detail: String, timingLabel: String, line: String) {
+        val entityId = step(id)?.entityId
         val now = System.currentTimeMillis() / 1000
         val c = ContentValues().apply {
             put("title", title); put("detail", detail); put("timing_label", timingLabel)
             put("line", line); put("updated_at", now)
         }
         db.update("path_step", c, "id = ?", arrayOf(id.toString()))
+        entityId?.let { invalidateMindStages(it) }
     }
 
     /** 0 = draft, 1 = confirmed, 2 = hidden. */
     fun setReview(id: Long, status: Int) {
+        val entityId = step(id)?.entityId
         val c = ContentValues().apply {
             put("review_status", status); put("updated_at", System.currentTimeMillis() / 1000)
         }
         db.update("path_step", c, "id = ?", arrayOf(id.toString()))
+        entityId?.let { invalidateMindStages(it) }
     }
 
     /** Moves a step one position up (delta = -1) or down (delta = +1) among its siblings. */
@@ -383,11 +391,13 @@ class PathStore private constructor(private val db: SQLiteDatabase) {
             db.update("path_step", theirs, "id = ?", arrayOf(other.id.toString()))
             db.setTransactionSuccessful()
         } finally { db.endTransaction() }
+        invalidateMindStages(s.entityId)
         return true
     }
 
     /** Deletes a local step and everything below it in the tree. */
     fun delete(id: Long) {
+        val entityId = step(id)?.entityId
         val doomed = mutableSetOf<Long>()
         doomed.add(id)
         var frontier = listOf(id.toString())
@@ -410,5 +420,6 @@ class PathStore private constructor(private val db: SQLiteDatabase) {
             check(db.delete("path_step", "id IN ($ph)", args) > 0) { "Care-path step not found" }
             db.setTransactionSuccessful()
         } finally { db.endTransaction() }
+        entityId?.let { invalidateMindStages(it) }
     }
 }
