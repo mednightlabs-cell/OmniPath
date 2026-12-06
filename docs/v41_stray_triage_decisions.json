@@ -1,0 +1,71 @@
+{
+ "version": 1,
+ "wave": 2,
+ "generated_for": "v41",
+ "source_file": "data-src/pharma_stray_triage.json",
+ "census": {
+  "formulations": 166,
+  "pk": 3,
+  "targets": 7,
+  "indications": 5,
+  "dosing": 9,
+  "adverse": 9,
+  "contra": 7,
+  "interactions": 9,
+  "monitoring": 11,
+  "pregnancy": 3
+ },
+ "rules": {
+  "formulations": "drop - formulation and route already live inside each dosing[] row; the schema has no array for a bare formulation list; the old recovery dropped them by design and the post-migration content hash was verified identical. Exceptions get one dotted dosing[] row where the route carries clinical meaning the parent record lacks.",
+  "clinical_kinds": "recreate into the parent drug record's matching array; every recreated string wrapped in {{}} so the app renders it dotted; provenance recorded as 'BNF / BNFC 2022-2023 (needs review)'."
+ },
+ "decisions": [
+  {
+   "source_block": "Mesalazine",
+   "kind": "formulations",
+   "decision": "drop",
+   "reason": "formulation-metadata-already-in-dosing-rows"
+  },
+  {
+   "source_block": "Balsalazide",
+   "kind": "formulations",
+   "decision": "drop",
+   "reason": "formulation-metadata-already-in-dosing-rows"
+  },
+  {
+   "source_block": "Olsalazine",
+   "kind": "formulations",
+   "decision": "drop",
+   "reason": "formulation-metadata-already-in-dosing-rows"
+  },
+  {
+   "source_block": "Sulfasalazine",
+   "kind": "formulations",
+   "decision": "drop",
+   "reason": "formulation-metadata-already-in-dosing-rows"
+  },
+  {
+   "source_block": "Budesonide",
+   "kind": "formulations",
+   "decision": "drop",
+   "reason": "formulation-metadata-already-in-dosing-rows"
+  },
+  {
+   "source_block": "Adrenaline/epinephrine",
+   "kind": "formulations",
+   "decision": "partial",
+   "reason": "add one dotted IM auto-injector dosing row only if the parent record has no IM auto-injector entry"
+  },
+  {
+   "source_block": "Glyceryl trinitrate (for anal fissure)",
+   "kind": "formulations",
+   "decision": "conditional",
+   "reason": "attach the rectal-ointment route to an anal-fissure GTN record if one exists; otherwise drop - the cardiac GTN record must not gain a rectal route"
+  }
+ ],
+ "pending": {
+  "formulations_remaining": 159,
+  "clinical_groups_remaining": 63,
+  "scheduled": "waves 3 and 4"
+ }
+}
