@@ -29,7 +29,7 @@
  },
  "validation": {
   "foreign_key_violations": 0,
-  "integrity": "ok (FTS4 contentless notice only: unable to validate the inverted index for FTS4 table main.entity_fts: SQL logic error)",
+  "integrity": "ok",
   "integrity_real_issues": [],
   "path_orphan_parents": 0,
   "cycles": 0,
@@ -46,6 +46,9 @@
   "node_key_nulls": 0,
   "node_key_dups": 0,
   "overlay_rows_on_base_layer": 0,
+  "derived_over_limit": 0,
+  "derived_worst": [],
+  "added_nodes_without_confidence": 0,
   "compat_view_counts": {
    "entity": 2637,
    "section": 22144,
@@ -62,13 +65,13 @@
   },
   "compat_view_counts_match": true,
   "hot_plan_scans": {},
-  "db_bytes": 29491200,
+  "db_bytes": 31043584,
   "app_query_suite_gate": {
-   "extracted": 37,
-   "ran": 21,
-   "matched": 21,
+   "extracted": 39,
+   "ran": 22,
+   "matched": 22,
    "mismatched": [],
-   "skipped_nonportable": 16,
+   "skipped_nonportable": 17,
    "fts_count_warnings": []
   }
  },
@@ -127,7 +130,7 @@
   },
   "F_delta": {
    "changed_rows_vs_full_build": 15,
-   "full_pack_bytes": 27553792,
+   "full_pack_bytes": 29126656,
    "note": "the demo edits above are exactly what one delta pack would ship (rows only, no DDL); a full re-ship is ~29.7 MB"
   },
   "no_ddl_during_demos": true,
@@ -141,11 +144,11 @@
   "foreign_key_check_after_demos": 0
  },
  "app_query_suite": {
-  "extracted": 37,
-  "ran": 21,
-  "matched": 21,
+  "extracted": 39,
+  "ran": 22,
+  "matched": 22,
   "mismatched": [],
-  "skipped_nonportable": 16,
+  "skipped_nonportable": 17,
   "fts_count_warnings": []
  },
  "change_log": {
