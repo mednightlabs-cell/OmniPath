@@ -14,11 +14,11 @@ import java.util.Locale
 /** Bold section label that starts a group of cards (the category name, or a reference block). */
 internal fun MainActivity.groupLabel(text: String): TextView = TextView(this).apply {
     this.text = text.uppercase(Locale.ROOT)
-    textSize = ts(11f)
+    textSize = ts(TypeScale.SP_LABEL)
     setTypeface(typeface, Typeface.BOLD)
-    letterSpacing = 0.06f
+    letterSpacing = 0.09f
     setTextColor(primary())
-    setPadding(0, dp(12), 0, dp(6))
+    setPadding(0, dp(16), 0, dp(8))
 }
 
 /**
@@ -35,17 +35,18 @@ internal fun MainActivity.addToolCard(
 ) {
     val card = LinearLayout(this).apply {
         orientation = LinearLayout.VERTICAL
-        background = rounded(cardBg(), lineColor(), 14)
-        setPadding(dp(13), dp(11), dp(13), dp(11))
+        background = rounded(cardBg(), lineColor(), 16)
+        elevation = dp(1).toFloat()
+        setPadding(dp(15), dp(13), dp(15), dp(13))
     }
     val body = LinearLayout(this).apply {
         orientation = LinearLayout.VERTICAL
         visibility = View.GONE
-        setPadding(0, dp(6), 0, 0)
+        setPadding(0, dp(8), 0, 0)
     }
     val arrow = TextView(this).apply {
         text = "▸"
-        textSize = ts(16f)
+        textSize = ts(TypeScale.SP_ITEM)
         setTextColor(primary())
         gravity = Gravity.CENTER
     }
@@ -57,18 +58,19 @@ internal fun MainActivity.addToolCard(
     val copy = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
     copy.addView(TextView(this).apply {
         text = name
-        textSize = ts(15f)
+        textSize = ts(TypeScale.SP_UI)
         setTypeface(typeface, Typeface.BOLD)
         setTextColor(fg())
     })
     copy.addView(TextView(this).apply {
         text = purpose
-        textSize = ts(11f)
+        textSize = ts(TypeScale.SP_LABEL)
         setTextColor(muted())
-        setPadding(0, dp(2), 0, 0)
+        setLineSpacing(0f, 1.2f)
+        setPadding(0, dp(3), 0, 0)
     })
     header.addView(copy, LinearLayout.LayoutParams(0, -2, 1f))
-    header.addView(arrow, LinearLayout.LayoutParams(dp(28), dp(28)))
+    header.addView(arrow, LinearLayout.LayoutParams(dp(34), dp(34)))
     card.addView(header)
 
     var built = false
@@ -82,11 +84,11 @@ internal fun MainActivity.addToolCard(
         actions.addView(primaryButton("Calculate") {
             hideKeyboard()
             calculate(readers.map { it() }, panel)
-        }, LinearLayout.LayoutParams(0, dp(42), 1f))
+        }, LinearLayout.LayoutParams(0, dp(46), 1f))
         actions.addView(textButton("Reset") {
             resetters.forEach { it() }
             panel.hide()
-        }, LinearLayout.LayoutParams(dp(72), dp(42)).apply { marginStart = dp(8) })
+        }, LinearLayout.LayoutParams(dp(78), dp(46)).apply { marginStart = dp(8) })
         body.addView(actions, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(10) })
         body.addView(panel.view, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(10) })
     }
@@ -97,7 +99,7 @@ internal fun MainActivity.addToolCard(
         arrow.text = if (open) "▾" else "▸"
     }
     card.addView(body)
-    parent.addView(card, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(8) })
+    parent.addView(card, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(10) })
 }
 
 /**
@@ -121,9 +123,10 @@ internal fun <D> MainActivity.fillToolList(
 ) {
     body.addView(TextView(this).apply {
         text = intro
-        textSize = ts(12f)
+        textSize = ts(TypeScale.SP_BODY_SM)
         setTextColor(muted())
-        setPadding(0, 0, 0, dp(8))
+        setLineSpacing(0f, 1.25f)
+        setPadding(0, 0, 0, dp(10))
     })
     val search = EditText(this).apply {
         hint = "Search ${noun}s…"
@@ -131,17 +134,18 @@ internal fun <D> MainActivity.fillToolList(
         setText(query)
         setTextColor(fg())
         setHintTextColor(muted())
-        background = roundedBtn(surfaceSoft(), lineColor(), 10)
-        setPadding(dp(12), 0, dp(12), 0)
+        background = roundedBtn(surfaceSoft(), lineColor(), 13)
+        textSize = ts(TypeScale.SP_BODY_MD)
+        setPadding(dp(14), 0, dp(14), 0)
     }
-    body.addView(search, LinearLayout.LayoutParams(-1, dp(44)))
+    body.addView(search, LinearLayout.LayoutParams(-1, dp(50)))
     val chips = ArrayList<View>()
     chips.add(categoryChip("All  ${defs.size}", selected == null) { reopen(null, search.text.toString()) })
     groups.forEach { g ->
         val n = defs.count { groupOf(it) == g }
         if (n > 0) chips.add(categoryChip("$g  $n", selected == g) { reopen(g, "") })
     }
-    body.addView(chipFlow(chips), LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8); bottomMargin = dp(6) })
+    body.addView(chipFlow(chips), LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(10); bottomMargin = dp(8) })
     val cards = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
     body.addView(cards)
 
@@ -158,7 +162,7 @@ internal fun <D> MainActivity.fillToolList(
             cards.addView(groupLabel(g))
             inGroup.forEach { addCard(cards, it); shown++ }
         }
-        if (shown == 0) cards.addView(TextView(this).apply { text = "No $noun matches your search."; setTextColor(muted()); setPadding(0, dp(12), 0, 0) })
+        if (shown == 0) cards.addView(emptyCard("No $noun matches", "Try a shorter search or choose another category."))
         if (selected == null && !searching) footer(cards, searching)
     }
     search.addTextChangedListener(SimpleTextWatcher { renderCards() })

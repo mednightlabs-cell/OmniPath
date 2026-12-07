@@ -65,10 +65,10 @@ internal fun MainActivity.showComparisonPicker() {
     closeComparisonOverlay()
     val surface = LinearLayout(this).apply {
         orientation = LinearLayout.VERTICAL
-        background = rounded(cardBg(), Color.TRANSPARENT, 22)
+        background = rounded(cardBg(), Color.TRANSPARENT, 24)
         clipToOutline = true
     }
-    val head = LinearLayout(this).apply { gravity = Gravity.CENTER_VERTICAL; setPadding(dp(18), dp(16), dp(14), dp(14)) }
+    val head = LinearLayout(this).apply { gravity = Gravity.CENTER_VERTICAL; setPadding(dp(19), dp(16), dp(14), dp(14)) }
     head.addView(eyebrow("COMPARISON"), LinearLayout.LayoutParams(0, -2, 1f))
     head.addView(iconAction("×", fg(), false, "Close comparison") { hideKeyboard(); closeComparisonOverlay() })
     surface.addView(head)
@@ -77,32 +77,32 @@ internal fun MainActivity.showComparisonPicker() {
     val picker = LinearLayout(this).apply {
         orientation = LinearLayout.VERTICAL
         minimumHeight = dp(420)
-        setPadding(dp(22), dp(18), dp(22), dp(18))
+        setPadding(dp(22), dp(20), dp(22), dp(20))
     }
     picker.addView(eyebrow("SEARCH TO COMPARE"))
     picker.addView(TextView(this).apply {
         text = "Select organisms"
-        textSize = ts(23f)
+        textSize = ts(TypeScale.SP_HEAD_MD)
         setTypeface(typeface, Typeface.BOLD)
         setTextColor(fg())
         setPadding(0, dp(5), 0, dp(5))
     })
     picker.addView(TextView(this).apply {
         text = "Search the full pathogen library, select two or more organisms, then generate a concise cross-pathogen summary."
-        textSize = ts(13f)
+        textSize = ts(TypeScale.SP_BODY_MD)
         setTextColor(muted())
-        setLineSpacing(0f, 1.12f)
+        setLineSpacing(0f, 1.25f)
     })
     val input = EditText(this).apply {
         hint = "Search organisms to compare…"
         setHintTextColor(muted())
         setTextColor(fg())
-        textSize = ts(13f)
-        background = roundedBackground(surfaceSoft(), lineColor(), 12)
+        textSize = ts(TypeScale.SP_BODY_MD)
+        background = roundedBackground(surfaceSoft(), lineColor(), 13)
         setSingleLine(true)
-        setPadding(dp(12), 0, dp(12), 0)
+        setPadding(dp(14), 0, dp(14), 0)
     }
-    picker.addView(input, LinearLayout.LayoutParams(-1, dp(44)).apply { topMargin = dp(16) })
+    picker.addView(input, LinearLayout.LayoutParams(-1, dp(50)).apply { topMargin = dp(18) })
     val selectedBox = wrapRow()
     picker.addView(selectedBox, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(10) })
     val resultScroll = ScrollView(this).apply { isFillViewport = false; minimumHeight = dp(150) }
@@ -195,7 +195,7 @@ internal fun MainActivity.showComparison() {
 }
 
 internal fun MainActivity.cmpColor(i: Int): Int {
-    val palette = listOf(primary(), typeColor("ORG"), typeColor("DRG"), accent(), Color.rgb(46, 134, 222), Color.rgb(214, 64, 120))
+    val palette = listOf(primary(), typeColor("ORG"), typeColor("DRG"), accent(), compareBlueColor(), comparePinkColor())
     return palette[i % palette.size]
 }
 
@@ -211,19 +211,20 @@ internal fun MainActivity.cmpLabel(c: CmpColumn): TextView = TextView(this).appl
     val sb = android.text.SpannableStringBuilder("● " + c.name)
     sb.setSpan(android.text.style.ForegroundColorSpan(c.color), 0, 1, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
     text = sb
-    textSize = ts(11f)
+    textSize = ts(TypeScale.SP_LABEL)
     setTypeface(typeface, Typeface.BOLD)
     setTextColor(fg())
     maxLines = 2
     ellipsize = android.text.TextUtils.TruncateAt.END
-    setPadding(0, 0, 0, dp(3))
+    setLineSpacing(0f, 1.15f)
+    setPadding(0, 0, 0, dp(5))
 }
 
 internal fun MainActivity.cmpValue(t: String): TextView = TextView(this).apply {
     text = t
-    textSize = ts(12.5f)
+    textSize = ts(TypeScale.SP_BODY_SM_LG)
     setTextColor(if (t == "—") muted() else fg())
-    setLineSpacing(0f, 1.15f)
+    setLineSpacing(0f, 1.28f)
 }
 
 internal fun MainActivity.showCompareSheet(
@@ -238,14 +239,14 @@ internal fun MainActivity.showCompareSheet(
 
     val surface = LinearLayout(this).apply {
         orientation = LinearLayout.VERTICAL
-        background = rounded(cardBg(), Color.TRANSPARENT, 22)
+        background = rounded(cardBg(), Color.TRANSPARENT, 24)
         isClickable = true
         isFocusable = true
         setOnClickListener { /* Keep taps inside the panel. */ }
     }
     val head = LinearLayout(this).apply {
         gravity = Gravity.CENTER_VERTICAL
-        setPadding(dp(18), dp(14), dp(12), dp(12))
+        setPadding(dp(19), dp(16), dp(14), dp(14))
     }
     head.addView(eyebrow(eyebrowText).apply { setTextColor(accentC) }, LinearLayout.LayoutParams(0, -2, 1f))
     if (actions.isNotEmpty()) {
@@ -256,7 +257,7 @@ internal fun MainActivity.showCompareSheet(
         val actionBox = LinearLayout(this).apply { gravity = Gravity.CENTER_VERTICAL }
         actions.forEach { (label, run) -> actionBox.addView(detailAction(label) { run() }) }
         actionScroll.addView(actionBox, ViewGroup.LayoutParams(-2, -2))
-        head.addView(actionScroll, LinearLayout.LayoutParams(0, dp(42), 2f))
+        head.addView(actionScroll, LinearLayout.LayoutParams(0, dp(44), 2f))
     }
     head.addView(iconAction("×", fg(), false, "Close comparison") { closeComparisonOverlay() })
     surface.addView(head, LinearLayout.LayoutParams(-1, -2))
@@ -270,37 +271,39 @@ internal fun MainActivity.showCompareSheet(
     }
     val body = LinearLayout(this).apply {
         orientation = LinearLayout.VERTICAL
-        setPadding(dp(20), dp(18), dp(20), dp(32))
+        setPadding(dp(21), dp(20), dp(21), dp(36))
     }
     body.addView(TextView(this).apply {
         text = title
-        textSize = ts(24f)
+        textSize = ts(TypeScale.SP_HEAD)
         setTypeface(typeface, Typeface.BOLD)
         setTextColor(fg())
     })
     body.addView(TextView(this).apply {
         text = subtitle
-        textSize = ts(13f)
+        textSize = ts(TypeScale.SP_BODY_MD)
         setTextColor(muted())
-        setLineSpacing(0f, 1.15f)
-        setPadding(0, dp(5), 0, dp(12))
+        setLineSpacing(0f, 1.25f)
+        setPadding(0, dp(6), 0, dp(14))
     })
     if (topControl != null) body.addView(topControl(), LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(10) })
 
-    val legend = FlowLayout(this).apply { horizontalGap = dp(6); verticalGap = dp(6) }
+    val legend = FlowLayout(this).apply { horizontalGap = dp(7); verticalGap = dp(7) }
     columns.forEach { c ->
         legend.addView(TextView(this).apply {
             text = c.name
-            textSize = ts(11f)
+            textSize = ts(TypeScale.SP_LABEL)
             setTypeface(typeface, Typeface.BOLD)
             setTextColor(onColor(c.color))
-            setPadding(dp(11), dp(6), dp(11), dp(6))
+            minHeight = dp(36)
+            gravity = Gravity.CENTER
+            setPadding(dp(13), dp(7), dp(13), dp(7))
             background = roundedBtn(c.color, Color.TRANSPARENT, 99)
             isClickable = true
             setOnClickListener { c.onOpen() }
         })
     }
-    body.addView(legend, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(12) })
+    body.addView(legend, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(14) })
     body.addView(segmented(listOf("Side by side", "Stacked"), if (stacked) 1 else 0) { i ->
         cmpLayoutPref = i
         showCompareSheet(eyebrowText, accentC, title, subtitle, columns, rows, actions, topControl, appendBlocks)
@@ -313,7 +316,7 @@ internal fun MainActivity.showCompareSheet(
             cells.forEachIndexed { i, cellText ->
                 val col = LinearLayout(this).apply {
                     orientation = LinearLayout.VERTICAL
-                    setPadding(if (i == 0) 0 else dp(10), 0, 0, 0)
+                    setPadding(if (i == 0) 0 else dp(12), 0, 0, 0)
                 }
                 col.addView(cmpLabel(columns[i]))
                 col.addView(cmpValue(cellText))
@@ -329,11 +332,7 @@ internal fun MainActivity.showCompareSheet(
         body.addView(card)
     }
     if (rows.isEmpty()) {
-        body.addView(TextView(this).apply {
-            text = "No shared fields were found for these selections."
-            textSize = ts(13f)
-            setTextColor(muted())
-        })
+        body.addView(emptyCard("No shared fields", "No shared fields were found for these selections."))
     }
     // Optional blocks appended after the rows (e.g. the care-path comparison's tappable
     // "Also mentioned in" links — the cross-reference sections survive the path-first redesign).
@@ -596,7 +595,7 @@ private fun MainActivity.pathMentionBlock(models: List<PathModel>, mentions: Map
     val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(0, dp(10), 0, dp(4)) }
     box.addView(TextView(this).apply {
         text = "ALSO MENTIONED IN — TAP TO OPEN"
-        textSize = ts(9.5f)
+        textSize = ts(TypeScale.SP_NANO_LG)
         setTypeface(typeface, Typeface.BOLD)
         letterSpacing = 0.10f
         setTextColor(muted())
@@ -608,7 +607,7 @@ private fun MainActivity.pathMentionBlock(models: List<PathModel>, mentions: Map
         val row = LinearLayout(this).apply { gravity = Gravity.CENTER_VERTICAL; setPadding(0, dp(3), 0, dp(3)) }
         row.addView(TextView(this).apply {
             text = m.e.name
-            textSize = ts(11f)
+            textSize = ts(TypeScale.SP_LABEL)
             setTypeface(typeface, Typeface.BOLD)
             setTextColor(fg())
             maxLines = 1
@@ -618,7 +617,7 @@ private fun MainActivity.pathMentionBlock(models: List<PathModel>, mentions: Map
         rels.take(12).forEach { r ->
             flow.addView(TextView(this).apply {
                 text = r.name
-                textSize = ts(9.5f)
+                textSize = ts(TypeScale.SP_NANO_LG)
                 setTypeface(typeface, Typeface.BOLD)
                 val tone = typeColor(r.type)
                 setTextColor(tone)
@@ -636,7 +635,7 @@ private fun MainActivity.pathMentionBlock(models: List<PathModel>, mentions: Map
     if (box.childCount <= 1) {
         box.addView(TextView(this).apply {
             text = "No cross-references recorded for these conditions."
-            textSize = ts(11f)
+            textSize = ts(TypeScale.SP_LABEL)
             setTextColor(muted())
             setPadding(0, dp(2), 0, dp(4))
         })

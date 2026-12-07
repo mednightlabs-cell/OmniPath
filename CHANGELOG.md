@@ -1,5 +1,13 @@
 # Changelog
 
+## v42 (app 9.5.0, versionCode 104) - whole-interface refresh
+
+A visual refresh across the whole app, not only the mind map: splash and loading states, toolbar and bottom navigation, Explore hero, category navigator, filters and result cards, Search, Symptoms and Compare modes, entity detail/profile/connections, care-path workbench, Summary, Full tree, step editor and menus, the Omni path panel and mind-map styling, Tools, clinical modules, calculators, score cards and lists, Saved and Settings, Theme Studio, overlays, dialogs, empty states, inputs, chips, buttons, badges, tags, tables and the fast-scroll rail.
+
+The refresh introduces a named type scale covering every existing text size, stronger surface and selected-state contrast, more consistent corners and elevation, larger touch targets where dense clinical layouts allow, improved line spacing, and dark-mode legibility fixes for entity types, severity tones and the dotted needs-review marker. Night theme resources prevent a light cold-start flash in dark mode. Existing palettes and Theme Studio customization remain in control of colour; the mirrored mind-map shape, curved connectors, trunk control below the trunk cell, grey sub-branch circles, zoom/pan behaviour, local "Your path" stage and dotted marking are preserved.
+
+No clinical data, database schema, data sources, navigation logic or features were changed.
+
 ## v41 fix (app 9.4.2, versionCode 103) - shared debug signing key
 
 All CI debug builds now sign with one shared debug keystore (app/debug.keystore) instead of a fresh key per runner, so a new debug APK installs over the previous one instead of failing as "package invalid" with a signature mismatch. One uninstall is still needed once to move from the old per-run keys onto the shared key; after that, updates install normally.

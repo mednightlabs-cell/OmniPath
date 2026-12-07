@@ -249,7 +249,7 @@ class MainActivity : AppCompatActivity() {
             val splash = OmniSplashView(this, dark)
             splashView = splash
             setContentView(splash)
-            val barColor = if (dark) Color.parseColor("#0b0c16") else Color.parseColor("#f2f4f8")
+            val barColor = if (dark) Color.parseColor("#102422") else Color.parseColor("#F5F8F7")
             window.statusBarColor = barColor
             window.navigationBarColor = barColor
             WindowCompat.getInsetsController(window, splash).apply {
@@ -263,19 +263,20 @@ class MainActivity : AppCompatActivity() {
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.CENTER
             setBackgroundColor(bg())
-            setPadding(dp(32), dp(32), dp(32), dp(32))
+            setPadding(dp(36), dp(36), dp(36), dp(36))
         }
         column.addView(TextView(this).apply {
             text = "Omni Path"
-            textSize = ts(22f)
+            textSize = ts(TypeScale.SP_HEAD_MD)
             setTypeface(typeface, Typeface.BOLD)
             setTextColor(fg())
         })
         column.addView(TextView(this).apply {
             text = message
-            textSize = ts(13f)
+            textSize = ts(TypeScale.SP_BODY_MD)
             gravity = Gravity.CENTER
             setTextColor(muted())
+            setLineSpacing(0f, 1.25f)
             setPadding(0, dp(16), 0, 0)
         })
         setContentView(column)
@@ -336,34 +337,34 @@ class MainActivity : AppCompatActivity() {
         val toolbar = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
-            setPadding(dp(16), 0, dp(12), 0)
+            setPadding(dp(16), 0, dp(14), 0)
             setBackgroundColor(toolbarBg())
-            elevation = dp(3).toFloat()
+            elevation = dp(4).toFloat()
         }
         toolbar.addView(TextView(this).apply {
             text = "✦"
-            textSize = ts(20f)
+            textSize = ts(TypeScale.SP_HEAD_SM)
             gravity = Gravity.CENTER
             setTextColor(onPrimary())
-            background = rounded(primary(), primary(), 12)
-        }, LinearLayout.LayoutParams(dp(38), dp(38)))
+            background = rounded(primary(), primary(), 13)
+        }, LinearLayout.LayoutParams(dp(42), dp(42)))
         val brandText = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(12), 0, 0, 0) }
         brandText.addView(TextView(this).apply {
             text = "Omni Path"
-            textSize = ts(16f)
+            textSize = ts(TypeScale.SP_ITEM_LG)
             setTypeface(typeface, Typeface.BOLD)
             setTextColor(fg())
         })
         brandText.addView(TextView(this).apply {
             text = "Conditions · Organisms · Drugs"
-            textSize = ts(9f)
+            textSize = ts(TypeScale.SP_NANO_LG)
             setTextColor(muted())
-            setPadding(0, dp(2), 0, 0)
+            setPadding(0, dp(3), 0, 0)
             maxLines = 1
             ellipsize = android.text.TextUtils.TruncateAt.END
         })
         toolbar.addView(brandText, LinearLayout.LayoutParams(0, -2, 1f))
-        main.addView(toolbar, LinearLayout.LayoutParams(-1, dp(64)))
+        main.addView(toolbar, LinearLayout.LayoutParams(-1, dp(68)))
 
         content = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
@@ -374,7 +375,7 @@ class MainActivity : AppCompatActivity() {
             overScrollMode = View.OVER_SCROLL_IF_CONTENT_SCROLLS
             clipToPadding = false
             setBackgroundColor(bg())
-            setPadding(0, 0, 0, dp(12))
+            setPadding(0, 0, 0, dp(16))
             layoutManager = homeLayoutManager(initialSpanCount)
             setHasFixedSize(false)
             itemAnimator = null
@@ -387,7 +388,7 @@ class MainActivity : AppCompatActivity() {
         val homeRow = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; setBackgroundColor(bg()) }
         homeRow.addView(homeScroll, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f))
         homeRail = scrollRail(homeScroll)
-        homeRow.addView(homeRail, LinearLayout.LayoutParams(dp(26), ViewGroup.LayoutParams.MATCH_PARENT))
+        homeRow.addView(homeRail, LinearLayout.LayoutParams(dp(28), ViewGroup.LayoutParams.MATCH_PARENT))
         tabHost.addView(homeRow, FrameLayout.LayoutParams(-1, -1))
         tabHost.addView(panelHolder, FrameLayout.LayoutParams(-1, -1))
         main.addView(tabHost, LinearLayout.LayoutParams(-1, 0, 1f))
@@ -401,14 +402,15 @@ class MainActivity : AppCompatActivity() {
         compareBar = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
-            setPadding(dp(12), dp(9), dp(8), dp(9))
-            background = rounded(surfaceSoft(), lineColor(), 12)
+            setPadding(dp(14), dp(10), dp(10), dp(10))
+            background = rounded(surfaceSoft(), blend(lineColor(), primary(), 0.35f), 16)
             visibility = View.GONE
         }
         val compareCount = TextView(this).apply {
             tag = "compareCountLabel"
-            textSize = ts(12f)
-            setTextColor(muted())
+            textSize = ts(TypeScale.SP_BODY_SM)
+            setTypeface(typeface, Typeface.BOLD)
+            setTextColor(fg())
         }
         compareBar.addView(compareCount, LinearLayout.LayoutParams(0, -2, 1f))
         compareBar.addView(smallButton("Clear comparison") {
@@ -423,13 +425,13 @@ class MainActivity : AppCompatActivity() {
         val resultHeading = LinearLayout(this).apply {
             gravity = Gravity.BOTTOM
             orientation = LinearLayout.HORIZONTAL
-            setPadding(dp(16), dp(12), dp(16), dp(10))
+            setPadding(dp(18), dp(16), dp(18), dp(12))
         }
         val refBlock = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         refBlock.addView(eyebrow("YOUR REFERENCE"))
         refBlock.addView(TextView(this).apply {
             text = "Browse pathogens"
-            textSize = ts(26f)
+            textSize = ts(TypeScale.SP_TITLE)
             setTypeface(typeface, Typeface.BOLD)
             letterSpacing = -0.02f
             setTextColor(fg())
@@ -437,7 +439,7 @@ class MainActivity : AppCompatActivity() {
         })
         resultTitle = refBlock.getChildAt(1) as? TextView
         resultHeading.addView(refBlock, LinearLayout.LayoutParams(0, -2, 1f))
-        resultHeading.addView(TextView(this).apply { tag = "resultCount"; textSize = ts(12f); setTextColor(muted()) }, LinearLayout.LayoutParams(-2, -2))
+        resultHeading.addView(TextView(this).apply { tag = "resultCount"; textSize = ts(TypeScale.SP_BODY_SM); setTextColor(muted()) }, LinearLayout.LayoutParams(-2, -2))
         content.addView(resultHeading, LinearLayout.LayoutParams(-1, -2).apply {
             topMargin = dp(4)
         })
@@ -468,12 +470,12 @@ class MainActivity : AppCompatActivity() {
     internal fun buildHomeHeader() {
         val hero = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(dp(16), dp(18), dp(16), dp(8))
+            setPadding(dp(18), dp(22), dp(18), dp(10))
         }
         hero.addView(eyebrow("EXPLORE"))
         hero.addView(TextView(this).apply {
             text = "Browse the reference."
-            textSize = ts(26f)
+            textSize = ts(TypeScale.SP_TITLE)
             setTypeface(typeface, Typeface.BOLD)
             letterSpacing = -0.03f
             setTextColor(fg())
@@ -481,9 +483,9 @@ class MainActivity : AppCompatActivity() {
         })
         hero.addView(TextView(this).apply {
             text = "Choose a type, then narrow it down. Use the Search tab to find something by name or symptom."
-            textSize = ts(14f)
+            textSize = ts(TypeScale.SP_BODY_LG)
             setTextColor(muted())
-            setLineSpacing(0f, 1.12f)
+            setLineSpacing(0f, 1.25f)
         })
         heroEyebrow = hero.getChildAt(0) as? TextView
         heroTitle = hero.getChildAt(1) as? TextView
@@ -494,19 +496,20 @@ class MainActivity : AppCompatActivity() {
     internal fun buildCategoryNavigator() {
         categoryRow = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(dp(16), dp(6), dp(16), dp(8))
+            setPadding(dp(18), dp(8), dp(18), dp(10))
         }
         content.addView(categoryRow, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(4) })
     }
 
     internal fun buildFilterBar() {
         filterToggle = TextView(this).apply {
-            textSize = ts(13f)
+            textSize = ts(TypeScale.SP_BODY_MD)
             setTypeface(typeface, Typeface.BOLD)
             setTextColor(fg())
             gravity = Gravity.CENTER_VERTICAL
-            setPadding(dp(14), dp(11), dp(14), dp(11))
-            background = roundedBtn(cardBg(), lineColor(), 12)
+            minHeight = dp(48)
+            setPadding(dp(16), dp(12), dp(16), dp(12))
+            background = roundedBtn(cardBg(), lineColor(), 14)
             isClickable = true
             isFocusable = true
             foreground = selectableOverlay()
@@ -517,9 +520,9 @@ class MainActivity : AppCompatActivity() {
         })
         filterBar = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(dp(16), dp(12), dp(16), dp(12))
+            setPadding(dp(16), dp(14), dp(16), dp(14))
             background = shadowedRounded(cardBg(), lineColor(), 18, 2)
-            elevation = dp(2).toFloat()
+            elevation = dp(3).toFloat()
         }
         content.addView(filterBar, LinearLayout.LayoutParams(-1, -2).apply {
             leftMargin = dp(10); rightMargin = dp(10); bottomMargin = dp(8)
@@ -761,7 +764,7 @@ class MainActivity : AppCompatActivity() {
             if (items.isEmpty()) {
                 holder.container.addView(emptyCard("No matching results", "Try a broader search or clear filters."),
                     FrameLayout.LayoutParams(-1, -2).apply {
-                        setMargins(dp(10), dp(8), dp(10), dp(8))
+                        setMargins(dp(14), dp(10), dp(14), dp(10))
                     })
             } else {
                 val item = items[position - 1]
@@ -772,8 +775,8 @@ class MainActivity : AppCompatActivity() {
                 }
                 (card.parent as? ViewGroup)?.removeView(card)
                 holder.container.addView(card, FrameLayout.LayoutParams(-1, -2).apply {
-                    val margin = dp(4)
-                    setMargins(margin, dp(5), margin, dp(5))
+                    val margin = dp(7)
+                    setMargins(margin, dp(6), margin, dp(6))
                 })
                 if (position >= itemCount - HOME_LOAD_AHEAD) nearEnd()
             }

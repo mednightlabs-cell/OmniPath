@@ -50,42 +50,44 @@ internal class ResultPanel(
 internal fun MainActivity.resultPanel(): ResultPanel {
     val box = LinearLayout(this).apply {
         orientation = LinearLayout.VERTICAL
-        background = rounded(surfaceSoft(), primary(), 12)
-        setPadding(dp(14), dp(12), dp(14), dp(12))
+        background = rounded(blend(surfaceSoft(), primary(), 0.08f), primary(), 15)
+        setPadding(dp(16), dp(14), dp(16), dp(14))
         visibility = View.GONE
     }
     val headline = TextView(this).apply {
-        textSize = ts(18f)
+        textSize = ts(TypeScale.SP_SUBHEAD_SM)
         setTypeface(typeface, Typeface.BOLD)
         setTextColor(primary())
         setTextIsSelectable(true)
     }
     val detail = TextView(this).apply {
-        textSize = ts(12f)
+        textSize = ts(TypeScale.SP_BODY_SM)
         setTextColor(fg())
-        setLineSpacing(0f, 1.15f)
-        setPadding(0, dp(6), 0, 0)
+        setLineSpacing(0f, 1.28f)
+        setPadding(0, dp(7), 0, 0)
         setTextIsSelectable(true)
     }
     val note = TextView(this).apply {
-        textSize = ts(10f)
+        textSize = ts(TypeScale.SP_CAPTION)
         setTextColor(muted())
-        setLineSpacing(0f, 1.12f)
-        setPadding(0, dp(8), 0, 0)
+        setLineSpacing(0f, 1.22f)
+        setPadding(0, dp(9), 0, 0)
     }
     val formulaHead = TextView(this).apply {
         text = "Formula  ▸"
-        textSize = ts(11f)
+        textSize = ts(TypeScale.SP_LABEL)
         setTypeface(typeface, Typeface.BOLD)
         setTextColor(primary())
+        minHeight = dp(38)
+        gravity = Gravity.CENTER_VERTICAL
         setPadding(0, dp(10), 0, dp(2))
         visibility = View.GONE
         isClickable = true
     }
     val formulaBody = TextView(this).apply {
-        textSize = ts(11f)
+        textSize = ts(TypeScale.SP_LABEL)
         setTextColor(muted())
-        setLineSpacing(0f, 1.15f)
+        setLineSpacing(0f, 1.25f)
         visibility = View.GONE
         setTextIsSelectable(true)
     }
@@ -105,25 +107,27 @@ internal fun MainActivity.resultPanel(): ResultPanel {
 internal fun MainActivity.numField(hintText: String): EditText = EditText(this).apply {
     hint = hintText
     isSingleLine = true
-    textSize = ts(13f)
+    textSize = ts(TypeScale.SP_BODY_MD)
     inputType = InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_FLAG_DECIMAL
     setTextColor(fg())
     setHintTextColor(muted())
-    background = roundedBtn(surfaceSoft(), lineColor(), 10)
-    setPadding(dp(12), 0, dp(12), 0)
+    background = roundedBtn(surfaceSoft(), lineColor(), 12)
+    setPadding(dp(14), 0, dp(14), 0)
 }
 
 internal fun MainActivity.spinnerOf(items: List<String>, selected: Int = 0): Spinner = Spinner(this).apply {
     adapter = ArrayAdapter(this@spinnerOf, android.R.layout.simple_spinner_dropdown_item, items)
+    popupBackgroundDrawable = rounded(cardBg(), lineColor(), 12)
+    setPadding(dp(12), 0, dp(8), 0)
     setSelection(selected)
 }
 
 internal fun MainActivity.sectionLabel(text: String): TextView = TextView(this).apply {
     this.text = text
-    textSize = ts(11f)
+    textSize = ts(TypeScale.SP_LABEL)
     setTypeface(typeface, Typeface.BOLD)
     setTextColor(muted())
-    setPadding(0, dp(10), 0, dp(4))
+    setPadding(0, dp(13), 0, dp(5))
 }
 
 /** Up to three useful decimals with trailing zeros removed and thousands separators ("1,200", "12.5", "0.125"). */
@@ -222,27 +226,28 @@ private fun doseOptions(sections: List<KnowledgeDb.Section>, populationKeys: Lis
 internal fun MainActivity.fillDoseTool(body: LinearLayout) {
     body.addView(TextView(this).apply {
         text = "Drug dose calculator"
-        textSize = ts(17f)
+        textSize = ts(TypeScale.SP_ITEM_LG)
         setTypeface(typeface, Typeface.BOLD)
         setTextColor(fg())
         setPadding(0, 0, 0, dp(8))
     })
     val population = spinnerOf(listOf("Adult", "Child", "Neonate", "Pregnancy / lactation", "Renal impairment"))
-    body.addView(population, LinearLayout.LayoutParams(-1, dp(44)))
+    body.addView(population, LinearLayout.LayoutParams(-1, dp(50)))
     val search = EditText(this).apply {
         hint = "Search drug name…"
         isSingleLine = true
         setTextColor(fg())
         setHintTextColor(muted())
-        background = roundedBtn(surfaceSoft(), lineColor(), 10)
-        setPadding(dp(12), 0, dp(12), 0)
+        background = roundedBtn(surfaceSoft(), lineColor(), 12)
+        textSize = ts(TypeScale.SP_BODY_MD)
+        setPadding(dp(14), 0, dp(14), 0)
     }
-    body.addView(search, LinearLayout.LayoutParams(-1, dp(46)).apply { topMargin = dp(8) })
+    body.addView(search, LinearLayout.LayoutParams(-1, dp(52)).apply { topMargin = dp(10) })
     val suggestions = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
     body.addView(suggestions)
     val selected = TextView(this).apply {
         text = "No drug selected"
-        textSize = ts(12f)
+        textSize = ts(TypeScale.SP_BODY_SM)
         setTypeface(typeface, Typeface.BOLD)
         setTextColor(muted())
         setPadding(0, dp(8), 0, dp(4))
@@ -252,18 +257,18 @@ internal fun MainActivity.fillDoseTool(body: LinearLayout) {
     body.addView(optionBox)
 
     val weight = numField("Patient weight (kg)")
-    body.addView(weight, LinearLayout.LayoutParams(-1, dp(44)).apply { topMargin = dp(6) })
+    body.addView(weight, LinearLayout.LayoutParams(-1, dp(50)).apply { topMargin = dp(6) })
     val doseRow = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
     val low = numField("Dose")
     val high = numField("Up to (optional)")
-    doseRow.addView(low, LinearLayout.LayoutParams(0, dp(44), 1f))
-    doseRow.addView(high, LinearLayout.LayoutParams(0, dp(44), 1f).apply { marginStart = dp(6) })
+    doseRow.addView(low, LinearLayout.LayoutParams(0, dp(50), 1f))
+    doseRow.addView(high, LinearLayout.LayoutParams(0, dp(50), 1f).apply { marginStart = dp(6) })
     body.addView(doseRow, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(7) })
     val unitRow = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
     val unit = spinnerOf(DOSE_UNITS, 6)
     val time = spinnerOf(DOSE_TIMES)
-    unitRow.addView(unit, LinearLayout.LayoutParams(0, dp(44), 1f))
-    unitRow.addView(time, LinearLayout.LayoutParams(0, dp(44), 1f).apply { marginStart = dp(6) })
+    unitRow.addView(unit, LinearLayout.LayoutParams(0, dp(50), 1f))
+    unitRow.addView(time, LinearLayout.LayoutParams(0, dp(50), 1f).apply { marginStart = dp(6) })
     body.addView(unitRow, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(4) })
     val panel = resultPanel()
 
@@ -329,14 +334,16 @@ internal fun MainActivity.fillDoseTool(body: LinearLayout) {
         options.forEach { option ->
             val row = TextView(this).apply {
                 text = option.label
-                textSize = ts(12f)
+                textSize = ts(TypeScale.SP_BODY_SM)
                 setTextColor(fg())
-                setPadding(dp(12), dp(9), dp(12), dp(9))
-                background = rounded(cardBg(), lineColor(), 10)
+                minHeight = dp(44)
+                gravity = Gravity.CENTER_VERTICAL
+                setPadding(dp(14), dp(11), dp(14), dp(11))
+                background = rounded(cardBg(), lineColor(), 12)
                 isClickable = true
                 setOnClickListener {
-                    for (i in 0 until optionBox.childCount) optionBox.getChildAt(i).background = rounded(cardBg(), lineColor(), 10)
-                    background = rounded(surfaceSoft(), primary(), 10)
+                    for (i in 0 until optionBox.childCount) optionBox.getChildAt(i).background = rounded(cardBg(), lineColor(), 12)
+                    background = rounded(blend(surfaceSoft(), primary(), 0.10f), primary(), 12, 2)
                     applyOption(option)
                 }
             }
@@ -413,7 +420,7 @@ private fun timeMin(unit: String): Double = when (unit) { "/hour" -> 60.0; "/day
 internal fun MainActivity.fillInfusionTool(body: LinearLayout) {
     body.addView(TextView(this).apply {
         text = "Infusion calculator"
-        textSize = ts(17f)
+        textSize = ts(TypeScale.SP_ITEM_LG)
         setTypeface(typeface, Typeface.BOLD)
         setTextColor(fg())
         setPadding(0, 0, 0, dp(4))
@@ -423,12 +430,12 @@ internal fun MainActivity.fillInfusionTool(body: LinearLayout) {
         val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
         val field = numField(hint)
         val spin = spinnerOf(units, selected)
-        row.addView(field, LinearLayout.LayoutParams(0, dp(44), 1.2f))
-        row.addView(spin, LinearLayout.LayoutParams(0, dp(44), 1f).apply { marginStart = dp(6) })
+        row.addView(field, LinearLayout.LayoutParams(0, dp(50), 1.2f))
+        row.addView(spin, LinearLayout.LayoutParams(0, dp(50), 1f).apply { marginStart = dp(6) })
         var spin2: Spinner? = null
         if (second != null) {
             spin2 = spinnerOf(second, secondSelected)
-            row.addView(spin2, LinearLayout.LayoutParams(0, dp(44), 0.9f).apply { marginStart = dp(4) })
+            row.addView(spin2, LinearLayout.LayoutParams(0, dp(50), 0.9f).apply { marginStart = dp(4) })
         }
         parent.addView(row, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(5) })
         return Triple(field, spin, spin2)
@@ -442,7 +449,7 @@ internal fun MainActivity.fillInfusionTool(body: LinearLayout) {
     }
     drugCard.addView(TextView(this).apply {
         text = "Drug infusion: dose and pump rate"
-        textSize = ts(15f)
+        textSize = ts(TypeScale.SP_UI)
         setTypeface(typeface, Typeface.BOLD)
         setTextColor(fg())
     })
@@ -451,7 +458,7 @@ internal fun MainActivity.fillInfusionTool(body: LinearLayout) {
     val (volume, volumeUnit, _) = pairRow(drugCard, "In total volume", VOLUME_UNITS)
     drugCard.addView(sectionLabel("Patient"))
     val weight = numField("Weight (kg), only for per-kg doses")
-    drugCard.addView(weight, LinearLayout.LayoutParams(-1, dp(44)).apply { topMargin = dp(2) })
+    drugCard.addView(weight, LinearLayout.LayoutParams(-1, dp(50)).apply { topMargin = dp(2) })
     drugCard.addView(sectionLabel("Ordered dose"))
     val doseUnitList = AMOUNT_UNITS + AMOUNT_UNITS.map { "$it/kg" }
     val (dose, doseUnit, doseTime) = pairRow(drugCard, "Dose", doseUnitList, 1, INFUSION_TIMES, 0)
@@ -529,7 +536,7 @@ internal fun MainActivity.fillInfusionTool(body: LinearLayout) {
     }
     fluidCard.addView(TextView(this).apply {
         text = "Fluid rate: volume over time"
-        textSize = ts(15f)
+        textSize = ts(TypeScale.SP_UI)
         setTypeface(typeface, Typeface.BOLD)
         setTextColor(fg())
     })

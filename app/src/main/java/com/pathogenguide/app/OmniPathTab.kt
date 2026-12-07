@@ -28,26 +28,26 @@ internal fun MainActivity.buildOmniPathPanel(): View {
     val root = LinearLayout(this).apply {
         orientation = LinearLayout.VERTICAL
         setBackgroundColor(bg())
-        setPadding(dp(8), dp(8), dp(8), 0)
+        setPadding(dp(12), dp(10), dp(12), 0)
     }
 
     // search bar
     val box = LinearLayout(this).apply {
         orientation = LinearLayout.HORIZONTAL
         gravity = Gravity.CENTER_VERTICAL
-        setPadding(dp(14), 0, dp(6), 0)
-        background = shadowedRounded(cardBg(), lineColor(), 15, 5)
-        elevation = dp(4).toFloat()
+        setPadding(dp(15), 0, dp(6), 0)
+        background = shadowedRounded(cardBg(), blend(lineColor(), primary(), 0.30f), 16, 5)
+        elevation = dp(5).toFloat()
     }
     box.addView(TextView(this).apply {
         text = "\u2315"
-        textSize = ts(22f)
+        textSize = ts(TypeScale.SP_NAV_ICON)
         setTextColor(primary())
         gravity = Gravity.CENTER
-    }, LinearLayout.LayoutParams(dp(28), dp(48)))
+    }, LinearLayout.LayoutParams(dp(30), dp(52)))
     val input = EditText(this).apply {
         isSingleLine = true
-        textSize = ts(15f)
+        textSize = ts(TypeScale.SP_UI)
         setTextColor(fg())
         setHintTextColor(muted())
         hint = "Search a condition to map\u2026"
@@ -55,21 +55,21 @@ internal fun MainActivity.buildOmniPathPanel(): View {
         background = null
         setPadding(dp(8), 0, dp(8), 0)
     }
-    box.addView(input, LinearLayout.LayoutParams(0, dp(48), 1f))
+    box.addView(input, LinearLayout.LayoutParams(0, dp(52), 1f))
     val clear = TextView(this).apply {
         text = "\u2715"
-        textSize = ts(15f)
+        textSize = ts(TypeScale.SP_UI)
         setTextColor(muted())
         gravity = Gravity.CENTER
         visibility = View.GONE
         contentDescription = "Clear search"
     }
-    box.addView(clear, LinearLayout.LayoutParams(dp(40), dp(48)))
-    root.addView(box, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(6) })
+    box.addView(clear, LinearLayout.LayoutParams(dp(44), dp(52)))
+    root.addView(box, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(9) })
 
     // condition title row
     val title = TextView(this).apply {
-        textSize = ts(15f)
+        textSize = ts(TypeScale.SP_ITEM)
         setTypeface(typeface, Typeface.BOLD)
         setTextColor(fg())
         maxLines = 1
@@ -77,10 +77,10 @@ internal fun MainActivity.buildOmniPathPanel(): View {
     }
     val open = detailAction("Open page") { omniId?.let { openEntity(it) } }
     val titleRow = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL; visibility = View.GONE }
-    titleRow.addView(omniPathRowIcon(typeColor("CON")), LinearLayout.LayoutParams(dp(24), dp(24)))
+    titleRow.addView(omniPathRowIcon(typeColor("CON")), LinearLayout.LayoutParams(dp(27), dp(27)))
     titleRow.addView(title, LinearLayout.LayoutParams(0, -2, 1f).apply { marginStart = dp(8); marginEnd = dp(8) })
     titleRow.addView(open)
-    root.addView(titleRow, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(6) })
+    root.addView(titleRow, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(8) })
 
     // body: the map, with the results list laid over it while searching
     val body = FrameLayout(this)
@@ -95,7 +95,7 @@ internal fun MainActivity.buildOmniPathPanel(): View {
     body.addView(mapLayer, FrameLayout.LayoutParams(-1, -1))
 
     val resultsSv = ScrollView(this).apply { setBackgroundColor(bg()); visibility = View.GONE }
-    val results = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(0, dp(4), 0, dp(24)) }
+    val results = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(0, dp(6), 0, dp(28)) }
     resultsSv.addView(results, FrameLayout.LayoutParams(-1, -2))
     body.addView(resultsSv, FrameLayout.LayoutParams(-1, -1))
 
@@ -112,9 +112,9 @@ internal fun MainActivity.buildOmniPathPanel(): View {
         host.removeAllViews()
         host.addView(TextView(this).apply {
             text = "Loading the care path\u2026"
-            textSize = ts(12f)
+            textSize = ts(TypeScale.SP_BODY_SM)
             setTextColor(muted())
-            setPadding(dp(4), dp(10), 0, 0)
+            setPadding(dp(4), dp(12), 0, 0)
         })
         lifecycleScope.launch {
             val model = withContext(Dispatchers.IO) { loadPathModel(k, store, entity) }

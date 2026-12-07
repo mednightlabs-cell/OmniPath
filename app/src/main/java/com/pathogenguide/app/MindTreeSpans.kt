@@ -51,7 +51,7 @@ internal fun MainActivity.mtText(raw: String, wholeAdded: Boolean): CharSequence
     val plainRaw = raw.replace("<b>", "").replace("</b>", "")
     val src = if (wholeAdded && !plainRaw.contains("{{")) "{{$plainRaw}}" else plainRaw
     val sb = SpannableStringBuilder()
-    val dotColor = if (dark) Color.rgb(240, 192, 96) else Color.rgb(150, 96, 10)
+    val dotColor = dottedColor()
     val dotPx = dp(1).toFloat().coerceAtLeast(1.5f)
     var i = 0
     while (i < src.length) {

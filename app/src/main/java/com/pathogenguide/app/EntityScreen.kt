@@ -71,9 +71,9 @@ internal fun MainActivity.typeLabel(type: String): String = when (type) {
 }
 
 internal fun MainActivity.typeColor(type: String): Int = when (type) {
-    "ORG" -> if (dark) Color.rgb(255, 150, 118) else Color.rgb(196, 66, 36)
-    "DRG" -> if (dark) Color.rgb(182, 164, 255) else Color.rgb(92, 60, 208)
-    "CLS" -> if (dark) Color.rgb(122, 214, 192) else Color.rgb(14, 116, 104)
+    "ORG" -> typeOrgColor()
+    "DRG" -> typeDrgColor()
+    "CLS" -> typeClsColor()
     else -> primary()
 }
 
@@ -111,9 +111,9 @@ internal fun MainActivity.linked(markup: String): CharSequence {
 
 internal fun MainActivity.linkedBody(markup: String): TextView = TextView(this).apply {
     text = linked(markup)
-    textSize = ts(13.5f)
+    textSize = ts(TypeScale.SP_BODY)
     setTextColor(fg())
-    setLineSpacing(0f, 1.2f)
+    setLineSpacing(0f, 1.32f)
     movementMethod = android.text.method.LinkMovementMethod.getInstance()
     highlightColor = Color.TRANSPARENT
 }
@@ -149,39 +149,34 @@ internal fun MainActivity.closeEntityOverlay() {
 /** Severity tier of a condition as a coloured card, then when it develops, how soon to treat and its course. */
 private fun MainActivity.profileCard(profile: Map<String, String>): View {
     val severity = profile["severity"].orEmpty()
-    val tone = when (severity) {
-        "Life-threatening" -> Color.rgb(200, 48, 48)
-        "Severe" -> Color.rgb(214, 110, 28)
-        "Moderate" -> Color.rgb(196, 150, 20)
-        else -> Color.rgb(46, 150, 96)
-    }
+    val tone = severityColor(severity)
     val card = LinearLayout(this).apply {
         orientation = LinearLayout.VERTICAL
-        setPadding(dp(12), dp(10), dp(12), dp(10))
-        background = rounded(blend(cardBg(), tone, 0.10f), tone, 12)
+        setPadding(dp(15), dp(13), dp(15), dp(13))
+        background = rounded(blend(cardBg(), tone, if (dark) 0.16f else 0.10f), tone, 15)
     }
     card.addView(eyebrow("SEVERITY AND TIMING"))
     card.addView(TextView(this).apply {
         text = severity
-        textSize = ts(15f)
+        textSize = ts(TypeScale.SP_UI)
         setTypeface(typeface, Typeface.BOLD)
         setTextColor(tone)
-        setPadding(0, dp(3), 0, dp(4))
+        setPadding(0, dp(5), 0, dp(6))
     })
     listOf("onset" to "Onset", "urgency" to "Treatment", "course" to "Course").forEach { (kind, label) ->
         profile[kind]?.let { value ->
             card.addView(TextView(this).apply {
                 text = "$label: $value"
-                textSize = ts(12.5f)
+                textSize = ts(TypeScale.SP_BODY_SM_LG)
                 setTextColor(fg())
-                setLineSpacing(0f, 1.12f)
+                setLineSpacing(0f, 1.22f)
             })
         }
     }
     profile["window"]?.takeIf { it.isNotBlank() }?.let { target ->
         card.addView(TextView(this).apply {
             text = "Time target: $target"
-            textSize = ts(12.5f)
+            textSize = ts(TypeScale.SP_BODY_SM_LG)
             setTypeface(typeface, Typeface.BOLD)
             setTextColor(fg())
             setPadding(0, dp(3), 0, 0)
@@ -189,7 +184,7 @@ private fun MainActivity.profileCard(profile: Map<String, String>): View {
     }
     card.addView(TextView(this).apply {
         text = "AI-drafted reference classification, not clinically reviewed. Confirm against local guidance."
-        textSize = ts(10.5f)
+        textSize = ts(TypeScale.SP_CAPTION_LG)
         setTextColor(muted())
         setPadding(0, dp(6), 0, 0)
     })
@@ -202,11 +197,11 @@ private fun MainActivity.profileCard(profile: Map<String, String>): View {
  */
 internal fun MainActivity.sectionHeading(text: String): View = TextView(this).apply {
     this.text = text.uppercase(Locale.US)
-    textSize = ts(11f)
+    textSize = ts(TypeScale.SP_LABEL)
     setTypeface(typeface, Typeface.BOLD)
     letterSpacing = 0.1f
     setTextColor(primary())
-    setPadding(0, dp(2), 0, dp(8))
+    setPadding(0, dp(4), 0, dp(10))
 }
 
 internal fun MainActivity.relGroups(type: String): List<Pair<String, String>> = when (type) {
@@ -218,10 +213,12 @@ internal fun MainActivity.relGroups(type: String): List<Pair<String, String>> = 
 
 internal fun MainActivity.relChip(r: KnowledgeDb.Related): View = TextView(this).apply {
     text = r.name
-    textSize = ts(11f)
+    textSize = ts(TypeScale.SP_LABEL)
     setTextColor(typeColor(r.type))
-    setPadding(dp(11), dp(6), dp(11), dp(6))
-    background = roundedBtn(cardBg(), if (r.how == "mention") lineColor() else typeColor(r.type), 99)
+    minHeight = dp(36)
+    gravity = Gravity.CENTER
+    setPadding(dp(13), dp(7), dp(13), dp(7))
+    background = roundedBtn(if (r.how == "mention") cardBg() else blend(surfaceSoft(), typeColor(r.type), 0.08f), if (r.how == "mention") lineColor() else typeColor(r.type), 99)
     isClickable = true
     foreground = selectableOverlay()
     setOnClickListener { openEntity(r.id) }
@@ -237,12 +234,12 @@ internal fun MainActivity.addConnections(body: LinearLayout, e: KnowledgeDb.Enti
         val expanded = expandedRel.contains(key)
         card.content.addView(TextView(this).apply {
             text = "$label · $n"
-            textSize = ts(12f)
+            textSize = ts(TypeScale.SP_BODY_SM)
             setTypeface(typeface, Typeface.BOLD)
             setTextColor(fg())
-            setPadding(0, dp(10), 0, dp(6))
+            setPadding(0, dp(12), 0, dp(7))
         })
-        val flow = FlowLayout(this).apply { horizontalGap = dp(6); verticalGap = dp(6) }
+        val flow = FlowLayout(this).apply { horizontalGap = dp(7); verticalGap = dp(7) }
         (data.related[rel] ?: emptyList()).forEach { flow.addView(relChip(it)) }
         card.content.addView(flow, LinearLayout.LayoutParams(-1, -2))
         if (n > 24) {
@@ -254,7 +251,7 @@ internal fun MainActivity.addConnections(body: LinearLayout, e: KnowledgeDb.Enti
     }
     card.content.addView(TextView(this).apply {
         text = "Solid outline: documented link. Light outline: mentioned in the text."
-        textSize = ts(10f)
+        textSize = ts(TypeScale.SP_CAPTION)
         setTextColor(muted())
         setPadding(0, dp(12), 0, 0)
     })
@@ -408,12 +405,12 @@ private fun MainActivity.buildEntityPage(id: String, data: EntityPageData, keepY
 
     val surface = LinearLayout(this).apply {
         orientation = LinearLayout.VERTICAL
-        background = rounded(cardBg(), Color.TRANSPARENT, 22)
+        background = rounded(cardBg(), Color.TRANSPARENT, 24)
         clipToOutline = true
     }
     val header = LinearLayout(this).apply {
         orientation = LinearLayout.VERTICAL
-        setPadding(dp(12), dp(12), dp(12), dp(8))
+        setPadding(dp(14), dp(14), dp(14), dp(10))
     }
     val top = LinearLayout(this).apply { gravity = Gravity.CENTER_VERTICAL }
     if (navStack.size > 1) top.addView(iconAction("←", fg(), false, "Back") { entityBack() })
@@ -430,7 +427,7 @@ private fun MainActivity.buildEntityPage(id: String, data: EntityPageData, keepY
     top.addView(iconAction(if (saved) "★" else "☆", accent(), saved, if (saved) "Remove bookmark" else "Save bookmark") {
         toggleBookmark(itemKey)
         renderEntity(true)
-    }, LinearLayout.LayoutParams(dp(36), dp(34)).apply { marginStart = dp(5); marginEnd = dp(5) })
+    }, LinearLayout.LayoutParams(dp(38), dp(38)).apply { marginStart = dp(6); marginEnd = dp(6) })
     val menuButton = iconAction("⋯", fg(), false, "More options") { }
     menuButton.setOnClickListener { showEntityMenu(menuButton, e) }
     top.addView(menuButton)
@@ -443,10 +440,12 @@ private fun MainActivity.buildEntityPage(id: String, data: EntityPageData, keepY
             val nm = data.crumbNames.getOrNull(i) ?: sid
             crumbs.addView(TextView(this).apply {
                 text = if (nm.length > 22) nm.take(21) + "…" else nm
-                textSize = ts(11f)
+                textSize = ts(TypeScale.SP_LABEL)
                 setTextColor(typeColor(sid.substringBefore(':')))
-                setPadding(dp(8), dp(4), dp(8), dp(4))
-                background = roundedBtn(surfaceSoft(), Color.TRANSPARENT, 10)
+                minHeight = dp(34)
+                gravity = Gravity.CENTER
+                setPadding(dp(11), dp(6), dp(11), dp(6))
+                background = roundedBtn(surfaceSoft(), blend(lineColor(), typeColor(sid.substringBefore(':')), 0.40f), 11)
                 isClickable = true
                 setOnClickListener {
                     while (navStack.size > i + 1) navStack.removeAt(navStack.size - 1)
@@ -455,7 +454,7 @@ private fun MainActivity.buildEntityPage(id: String, data: EntityPageData, keepY
             })
             crumbs.addView(TextView(this).apply {
                 text = "›"
-                textSize = ts(13f)
+                textSize = ts(TypeScale.SP_BODY_MD)
                 setTextColor(muted())
                 setPadding(dp(4), 0, dp(4), 0)
             })
@@ -475,27 +474,27 @@ private fun MainActivity.buildEntityPage(id: String, data: EntityPageData, keepY
     entityScroll = scroll
     val body = LinearLayout(this).apply {
         orientation = LinearLayout.VERTICAL
-        setPadding(dp(20), dp(16), dp(20), dp(32))
+        setPadding(dp(21), dp(19), dp(21), dp(36))
     }
     body.addView(TextView(this).apply {
         text = e.name
-        textSize = ts(26f)
+        textSize = ts(TypeScale.SP_TITLE)
         setTypeface(typeface, Typeface.BOLD)
         setTextColor(fg())
         letterSpacing = -0.02f
-        setLineSpacing(0f, 1.04f)
+        setLineSpacing(0f, 1.08f)
     })
-    val chips = FlowLayout(this).apply { horizontalGap = dp(6); verticalGap = dp(6) }
+    val chips = FlowLayout(this).apply { horizontalGap = dp(7); verticalGap = dp(7) }
     chips.addView(badge(typeLabel(e.type), false))
     if (e.subtitle.isNotBlank()) chips.addView(badge(e.subtitle, true))
     body.addView(chips, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8) })
     if (e.summary.isNotBlank()) {
         body.addView(TextView(this).apply {
             text = e.summary
-            textSize = ts(13.5f)
+            textSize = ts(TypeScale.SP_BODY)
             setTextColor(muted())
-            setLineSpacing(0f, 1.15f)
-            setPadding(0, dp(10), 0, dp(4))
+            setLineSpacing(0f, 1.28f)
+            setPadding(0, dp(12), 0, dp(6))
         })
     }
 
@@ -519,7 +518,7 @@ private fun MainActivity.buildEntityPage(id: String, data: EntityPageData, keepY
         if (model == null || (model.shipped.isEmpty() && model.local.isEmpty())) {
             pathBlock.addView(TextView(this).apply {
                 text = "Sequence this condition into timed steps — recognise, confirm, treat, follow up. It starts as a draft built from the linked organisms and therapies; reorder, time, confirm and extend each step yourself."
-                textSize = ts(12f)
+                textSize = ts(TypeScale.SP_BODY_SM)
                 setTextColor(muted())
                 setLineSpacing(0f, 1.15f)
                 setPadding(0, dp(4), 0, dp(8))
@@ -568,7 +567,7 @@ private fun MainActivity.buildEntityPage(id: String, data: EntityPageData, keepY
         val safety = detailCardContainer("Prescribing safety")
         safety.content.addView(TextView(this).apply {
             text = "Confirm the indication, patient age and weight, route, interval, maximum dose, renal/hepatic function and local protocol. Reference dosing is not a patient-specific prescription. Check formulation and units before administration."
-            textSize = ts(12f)
+            textSize = ts(TypeScale.SP_BODY_SM)
             setTextColor(fg())
             setLineSpacing(0f, 1.15f)
         })
@@ -580,7 +579,7 @@ private fun MainActivity.buildEntityPage(id: String, data: EntityPageData, keepY
                 "DRG" -> "PRESCRIBING READING ORDER  ·  Indications → dosing → monitoring → safety"
                 else -> "CLINICAL MICROBIOLOGY ORDER  ·  Clinical spectrum → diagnosis → treatment → prevention"
             }
-            textSize = ts(10f)
+            textSize = ts(TypeScale.SP_CAPTION)
             setTypeface(typeface, Typeface.BOLD)
             setTextColor(primary())
             setPadding(0, dp(8), 0, dp(8))
@@ -590,7 +589,7 @@ private fun MainActivity.buildEntityPage(id: String, data: EntityPageData, keepY
     if (e.type == "CON") {
         body.addView(TextView(this).apply {
             text = "CLINICAL READING ORDER  ·  Clinical features → diagnosis → treatment → aetiology → prognosis → pathogenesis → morphology"
-            textSize = ts(10f)
+            textSize = ts(TypeScale.SP_CAPTION)
             setTypeface(typeface, Typeface.BOLD)
             setTextColor(primary())
             setPadding(0, dp(8), 0, dp(8))
@@ -602,7 +601,7 @@ private fun MainActivity.buildEntityPage(id: String, data: EntityPageData, keepY
     if (e.type == "DRG" || e.type == "CON" || e.type == "ORG") {
         body.addView(TextView(this).apply {
             text = "Offline reference database${if (data.built.isNotBlank()) " · built ${data.built}" else ""}${if (data.buildId.isNotBlank()) " · ${data.buildId.take(14)}" else ""}"
-            textSize = ts(9.5f)
+            textSize = ts(TypeScale.SP_NANO_LG)
             setTextColor(muted())
             setPadding(0, dp(10), 0, dp(2))
         })
@@ -610,7 +609,7 @@ private fun MainActivity.buildEntityPage(id: String, data: EntityPageData, keepY
     if (e.type == "DRG" || e.type == "CON") {
         if (data.disclaimer.isNotBlank()) body.addView(TextView(this).apply {
             text = data.disclaimer
-            textSize = ts(10f)
+            textSize = ts(TypeScale.SP_CAPTION)
             setTextColor(muted())
             setLineSpacing(0f, 1.15f)
             setPadding(0, dp(6), 0, 0)
@@ -626,7 +625,7 @@ private fun MainActivity.buildEntityPage(id: String, data: EntityPageData, keepY
     if (navLabels.any { it.isNotBlank() } || carePathAnchor != null) {
         val nav = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
-            setPadding(dp(12), dp(8), dp(12), dp(8))
+            setPadding(dp(14), dp(9), dp(14), dp(9))
             background = rounded(surfaceSoft(), Color.TRANSPARENT, 0)
         }
         carePathAnchor?.let { anchor ->
@@ -650,7 +649,7 @@ private fun MainActivity.buildEntityPage(id: String, data: EntityPageData, keepY
     // quick motion, drag to scrub; no end buttons; synced both ways with the scroll.
     val pageColumn = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
     pageColumn.addView(scroll, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f))
-    pageColumn.addView(scrollRail(scroll), LinearLayout.LayoutParams(dp(30), ViewGroup.LayoutParams.MATCH_PARENT))
+    pageColumn.addView(scrollRail(scroll), LinearLayout.LayoutParams(dp(32), ViewGroup.LayoutParams.MATCH_PARENT))
     surface.addView(pageColumn, LinearLayout.LayoutParams(-1, 0, 1f))
     entityOverlay = presentContentOverlay(surface, 760, 92) { closeEntities() }
     if (keepY > 0) scroll.post { scroll.scrollTo(0, keepY) }

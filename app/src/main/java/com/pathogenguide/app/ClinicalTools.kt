@@ -17,54 +17,58 @@ import java.util.Locale
 internal fun MainActivity.fillBasicCalculators(content: LinearLayout) {
     content.addView(TextView(this).apply {
         text = "Quick calculators for common bedside calculations. Enter values with the units shown."
-        textSize = ts(12f)
+        textSize = ts(TypeScale.SP_BODY_SM)
         setTextColor(muted())
-        setPadding(0, 0, 0, dp(12))
+        setLineSpacing(0f, 1.25f)
+        setPadding(0, 0, 0, dp(14))
     })
 
     fun field(hintText: String): EditText = EditText(this).apply {
         hint = hintText
         isSingleLine = true
-        textSize = ts(13f)
+        textSize = ts(TypeScale.SP_BODY_MD)
         setTextColor(fg())
         setHintTextColor(muted())
         inputType = android.text.InputType.TYPE_CLASS_NUMBER or android.text.InputType.TYPE_NUMBER_FLAG_DECIMAL or android.text.InputType.TYPE_NUMBER_FLAG_SIGNED
-        background = roundedBtn(surfaceSoft(), lineColor(), 10)
-        setPadding(dp(12), 0, dp(12), 0)
+        background = roundedBtn(surfaceSoft(), lineColor(), 12)
+        setPadding(dp(14), 0, dp(14), 0)
     }
     fun calculator(title: String, description: String, fields: List<Pair<String, EditText>>, calculate: (List<Double>) -> String) {
         val card = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            background = rounded(cardBg(), lineColor(), 14)
-            setPadding(dp(14), dp(13), dp(14), dp(14))
+            background = rounded(cardBg(), lineColor(), 16)
+            elevation = dp(1).toFloat()
+            setPadding(dp(16), dp(15), dp(16), dp(16))
         }
         card.addView(TextView(this).apply {
             text = title
-            textSize = ts(15f)
+            textSize = ts(TypeScale.SP_UI)
             setTypeface(typeface, Typeface.BOLD)
             setTextColor(fg())
         })
         card.addView(TextView(this).apply {
             text = description
-            textSize = ts(11f)
+            textSize = ts(TypeScale.SP_LABEL)
             setTextColor(muted())
-            setPadding(0, dp(3), 0, dp(9))
+            setLineSpacing(0f, 1.2f)
+            setPadding(0, dp(4), 0, dp(11))
         })
         fields.forEach { (label, edit) ->
             card.addView(TextView(this).apply {
                 text = label
-                textSize = ts(10f)
+                textSize = ts(TypeScale.SP_CAPTION)
                 setTextColor(muted())
-                setPadding(0, dp(4), 0, dp(3))
+                setPadding(0, dp(6), 0, dp(4))
             })
-            card.addView(edit, LinearLayout.LayoutParams(-1, dp(42)))
+            card.addView(edit, LinearLayout.LayoutParams(-1, dp(48)))
         }
         val result = TextView(this).apply {
             text = "Enter values, then calculate."
-            textSize = ts(12f)
+            textSize = ts(TypeScale.SP_BODY_SM)
             setTextColor(primary())
             setTypeface(typeface, Typeface.BOLD)
-            setPadding(0, dp(10), 0, 0)
+            setLineSpacing(0f, 1.25f)
+            setPadding(0, dp(12), 0, 0)
         }
         card.addView(primaryButton("Calculate") {
             val values = fields.map { it.second.text.toString().trim().toDoubleOrNull() }
@@ -75,9 +79,9 @@ internal fun MainActivity.fillBasicCalculators(content: LinearLayout) {
                 catch (_: IllegalArgumentException) { "Check the entered values and units." }
                 catch (_: Exception) { "Unable to calculate. Check the entered values." }
             }
-        }.apply { layoutParams = LinearLayout.LayoutParams(-1, dp(40)).apply { topMargin = dp(10) } })
+        }.apply { layoutParams = LinearLayout.LayoutParams(-1, dp(46)).apply { topMargin = dp(12) } })
         card.addView(result)
-        content.addView(card, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(12) })
+        content.addView(card, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(14) })
     }
 
     val weight = field("e.g. 70")
@@ -113,8 +117,9 @@ internal fun MainActivity.fillBasicCalculators(content: LinearLayout) {
 
     content.addView(TextView(this).apply {
         text = "Safety: These tools perform arithmetic only. They are not validated prescribing protocols or diagnostic decision rules. Always verify units, reference ranges, patient-specific factors and current local guidance. Do not use a calculated result without clinical review."
-        textSize = ts(11f)
+        textSize = ts(TypeScale.SP_LABEL)
         setTextColor(muted())
-        setPadding(dp(4), dp(4), dp(4), dp(10))
+        setLineSpacing(0f, 1.25f)
+        setPadding(dp(4), dp(6), dp(4), dp(12))
     })
 }

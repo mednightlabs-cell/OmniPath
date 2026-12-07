@@ -83,8 +83,9 @@ private const val SEARCH_DEBOUNCE = 220L
 internal fun MainActivity.buildNavBar(): LinearLayout {
     val bar = LinearLayout(this).apply {
         orientation = LinearLayout.HORIZONTAL
-        setBackgroundColor(cardBg())
-        elevation = dp(8).toFloat()
+        setBackgroundColor(toolbarBg())
+        elevation = dp(10).toFloat()
+        setPadding(dp(6), dp(4), dp(6), dp(4))
     }
     navBar = bar
     renderNav()
@@ -106,8 +107,8 @@ internal fun MainActivity.renderNav() {
             contentDescription = label
             setOnClickListener { selectTab(key) }
         }
-        item.background = if (selected) rounded(primary().let { Color.argb(34, Color.red(it), Color.green(it), Color.blue(it)) }, Color.TRANSPARENT, 16) else rounded(Color.TRANSPARENT, Color.TRANSPARENT, 16)
-        item.setPadding(dp(2), dp(5), dp(2), dp(3))
+        item.background = if (selected) rounded(primary().let { Color.argb(46, Color.red(it), Color.green(it), Color.blue(it)) }, blend(lineColor(), primary(), 0.45f), 16) else rounded(Color.TRANSPARENT, Color.TRANSPARENT, 16)
+        item.setPadding(dp(2), dp(6), dp(2), dp(4))
         item.translationY = if (selected) dp(6).toFloat() else 0f
         if (selected) item.animate().translationY(0f).setDuration(220).start()
         item.elevation = if (selected) dp(3).toFloat() else 0f
@@ -116,20 +117,20 @@ internal fun MainActivity.renderNav() {
             // identically everywhere; it tints with the selection like the glyph tabs do.
             item.addView(FrameLayout(this).apply {
                 addView(TreeNetworkIconView(this@renderNav).apply { this.tint = tint },
-                    FrameLayout.LayoutParams(dp(24), dp(24), Gravity.CENTER))
-            }, LinearLayout.LayoutParams(-1, dp(29)))
+                    FrameLayout.LayoutParams(dp(26), dp(26), Gravity.CENTER))
+            }, LinearLayout.LayoutParams(-1, dp(31)))
         } else item.addView(TextView(this).apply {
             text = icon
-            textSize = ts(22f)
+            textSize = ts(TypeScale.SP_NAV_ICON)
             gravity = Gravity.CENTER
             setTextColor(tint)
             setTypeface(typeface, Typeface.BOLD)
             includeFontPadding = false
-        }, LinearLayout.LayoutParams(-1, dp(29)))
+        }, LinearLayout.LayoutParams(-1, dp(31)))
         val countText = if (key == TAB_SEARCH && selectedCompare.isNotEmpty()) " ${selectedCompare.size}" else ""
         item.addView(TextView(this).apply {
             text = label + countText
-            textSize = ts(10f)
+            textSize = ts(TypeScale.SP_CAPTION_LG)
             gravity = Gravity.CENTER
             setTypeface(typeface, if (selected) Typeface.BOLD else Typeface.NORMAL)
             setTextColor(tint)
@@ -178,7 +179,7 @@ private fun MainActivity.panelScroll(): Pair<ScrollView, LinearLayout> {
     val scroll = ScrollView(this).apply { clipToPadding = false; setBackgroundColor(bg()) }
     val col = LinearLayout(this).apply {
         orientation = LinearLayout.VERTICAL
-        setPadding(dp(16), dp(14), dp(16), dp(24))
+        setPadding(dp(18), dp(16), dp(18), dp(28))
     }
     scroll.addView(col, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
     return Pair(scroll, col)
@@ -188,17 +189,18 @@ private fun MainActivity.panelTitle(col: LinearLayout, eyebrowText: String, titl
     col.addView(eyebrow(eyebrowText))
     col.addView(TextView(this).apply {
         text = title
-        textSize = ts(24f)
+        textSize = ts(TypeScale.SP_HEAD)
         setTypeface(typeface, Typeface.BOLD)
         setTextColor(fg())
-        setPadding(0, dp(4), 0, dp(4))
+        letterSpacing = -0.02f
+        setPadding(0, dp(5), 0, dp(5))
     })
     if (subtitle.isNotBlank()) col.addView(TextView(this).apply {
         text = subtitle
-        textSize = ts(13f)
+        textSize = ts(TypeScale.SP_BODY_MD)
         setTextColor(muted())
-        setLineSpacing(0f, 1.12f)
-        setPadding(0, 0, 0, dp(12))
+        setLineSpacing(0f, 1.25f)
+        setPadding(0, 0, 0, dp(14))
     })
 }
 
@@ -213,20 +215,20 @@ internal fun MainActivity.buildSearchPanel(): View {
     val box = LinearLayout(this).apply {
         orientation = LinearLayout.HORIZONTAL
         gravity = Gravity.CENTER_VERTICAL
-        setPadding(dp(14), 0, dp(6), 0)
-        background = shadowedRounded(cardBg(), lineColor(), 15, 5)
-        elevation = dp(4).toFloat()
+        setPadding(dp(15), 0, dp(6), 0)
+        background = shadowedRounded(cardBg(), blend(lineColor(), primary(), 0.30f), 16, 5)
+        elevation = dp(5).toFloat()
     }
     box.addView(TextView(this).apply {
         text = "⌕"
-        textSize = ts(24f)
+        textSize = ts(TypeScale.SP_HEAD)
         setTextColor(primary())
         gravity = Gravity.CENTER
-    }, LinearLayout.LayoutParams(dp(30), dp(54)))
+    }, LinearLayout.LayoutParams(dp(32), dp(56)))
     val input = EditText(this).apply {
         setHintTextColor(muted())
         setTextColor(fg())
-        textSize = ts(15f)
+        textSize = ts(TypeScale.SP_UI)
         background = transparentBackground()
         setSingleLine(true)
         inputType = InputType.TYPE_CLASS_TEXT
@@ -236,18 +238,18 @@ internal fun MainActivity.buildSearchPanel(): View {
         setOnEditorActionListener { _, _, _ -> submitSearch(); true }
         addTextChangedListener(SimpleTextWatcher { searchText = it.toString(); onSearchTyping() })
     }
-    box.addView(input, LinearLayout.LayoutParams(0, dp(54), 1f))
+    box.addView(input, LinearLayout.LayoutParams(0, dp(56), 1f))
     box.addView(TextView(this).apply {
         text = "×"
-        textSize = ts(20f)
+        textSize = ts(TypeScale.SP_HEAD_SM)
         gravity = Gravity.CENTER
         setTextColor(muted())
         contentDescription = "Clear search"
         isClickable = true
         setOnClickListener { input.setText("") }
-    }, LinearLayout.LayoutParams(dp(38), dp(54)))
+    }, LinearLayout.LayoutParams(dp(42), dp(56)))
     searchInput = input
-    col.addView(box, LinearLayout.LayoutParams(-1, dp(56)))
+    col.addView(box, LinearLayout.LayoutParams(-1, dp(58)))
 
     val body = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
     searchBody = body
@@ -296,10 +298,10 @@ private fun MainActivity.renderDifferentialMode(body: LinearLayout) {
     body.addView(TextView(this).apply {
         text = "Add up to $MAX_SYMPTOMS symptoms (for example fever, rash, joint pain). Type one and press Enter or comma; results update as each symptom is added. " +
             "It cannot interpret chronology, examination findings or severity. It is not a diagnostic rule: assess red flags and use clinical judgement."
-        textSize = ts(12f)
+        textSize = ts(TypeScale.SP_BODY_SM)
         setTextColor(muted())
-        setLineSpacing(0f, 1.12f)
-        setPadding(0, dp(10), 0, dp(6))
+        setLineSpacing(0f, 1.25f)
+        setPadding(0, dp(12), 0, dp(8))
     })
     val chips = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
     symptomHolder = chips
@@ -417,9 +419,11 @@ private fun MainActivity.showSearchResults(results: LinearLayout, items: List<Ho
     results.removeAllViews()
     results.addView(TextView(this).apply {
         text = "$total ${if (total == 1) "result" else "results"}"
-        textSize = ts(12f)
+        textSize = ts(TypeScale.SP_BODY_SM)
         setTextColor(muted())
-        setPadding(0, 0, 0, dp(8))
+        setTypeface(typeface, Typeface.BOLD)
+        setTextColor(fg())
+        setPadding(0, dp(2), 0, dp(10))
     })
     if (items.isEmpty()) {
         searchList = null
@@ -447,11 +451,11 @@ private fun MainActivity.showSearchResults(results: LinearLayout, items: List<Ho
         more.removeAllViews()
         if (searchItems.size < total && searchItems.size < SEARCH_MAX_RESULTS) {
             more.addView(primaryButton("Show more (${total - searchItems.size} left)") { loadMore() },
-                FrameLayout.LayoutParams(-1, dp(44)))
+                FrameLayout.LayoutParams(-1, dp(48)))
         } else if (total > searchItems.size) {
             more.addView(TextView(this).apply {
                 text = "Showing the first $SEARCH_MAX_RESULTS results. Narrow the search or pick a scope above to see the rest."
-                textSize = ts(11f)
+                textSize = ts(TypeScale.SP_LABEL)
                 setTextColor(muted())
                 gravity = Gravity.CENTER
                 setPadding(0, dp(8), 0, dp(4))
@@ -521,7 +525,7 @@ internal fun MainActivity.runDifferential(debounce: Boolean) {
             val n = found.rows.size
             this.text = if (found.matchedAll) "$n ${if (n == 1) "condition matches" else "conditions match"} ${if (terms.size == 1) "this symptom" else "all ${terms.size} symptoms"}"
             else "No condition matches all ${terms.size} symptoms. Showing $n matching ${found.best} of ${terms.size}, best first"
-            textSize = ts(12f)
+            textSize = ts(TypeScale.SP_BODY_SM)
             setTextColor(muted())
             setPadding(0, 0, 0, dp(8))
         })
@@ -595,10 +599,10 @@ private fun differentialRows(db: KnowledgeDb, terms: List<String>): SymptomResul
 private fun MainActivity.renderCompareMode(col: LinearLayout) {
     col.addView(TextView(this).apply {
         text = "Conditions: select one to six. One condition opens its mind map in the Omni path tab; several show the timed phases side by side. Organisms and drugs compare side by side."
-        textSize = ts(12f)
+        textSize = ts(TypeScale.SP_BODY_SM)
         setTextColor(muted())
-        setLineSpacing(0f, 1.12f)
-        setPadding(0, dp(10), 0, dp(4))
+        setLineSpacing(0f, 1.25f)
+        setPadding(0, dp(12), 0, dp(6))
     })
     val selectedBox = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
     val compareActionHolder = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
@@ -620,12 +624,12 @@ private fun MainActivity.renderCompareMode(col: LinearLayout) {
         when {
             ids.size >= 2 -> compareActionHolder.addView(primaryButton(
                 if (cat == "CON") "Compare ${ids.size} care paths" else "Compare ${ids.size} selected items"
-            ) { startCompare() }, LinearLayout.LayoutParams(-1, dp(46)).apply { topMargin = dp(10) })
-            ids.size == 1 && cat == "CON" -> compareActionHolder.addView(primaryButton("Open Omni path") { startCompare() }, LinearLayout.LayoutParams(-1, dp(46)).apply { topMargin = dp(10) })
+            ) { startCompare() }, LinearLayout.LayoutParams(-1, dp(48)).apply { topMargin = dp(10) })
+            ids.size == 1 && cat == "CON" -> compareActionHolder.addView(primaryButton("Open Omni path") { startCompare() }, LinearLayout.LayoutParams(-1, dp(48)).apply { topMargin = dp(10) })
             else -> compareActionHolder.addView(TextView(this).apply {
                 text = if (cat == "CON") "Select a condition to open its care path, or add more to compare."
                 else "Select at least two items in the same category to compare."
-                textSize = ts(12f); setTextColor(muted()); setPadding(0, dp(8), 0, dp(8))
+                textSize = ts(TypeScale.SP_BODY_SM); setTextColor(muted()); setPadding(0, dp(8), 0, dp(8))
             })
         }
     }
@@ -636,8 +640,8 @@ private fun MainActivity.renderCompareMode(col: LinearLayout) {
     col.addView(eyebrow("COMPARE FROM"), LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(18) })
     val scopeHolder = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
     col.addView(scopeHolder, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(7) })
-    val input = EditText(this).apply { isSingleLine = true; textSize = ts(14f); setTextColor(fg()); setHintTextColor(muted()); background = rounded(surfaceSoft(), lineColor(), 12); setPadding(dp(12), 0, dp(12), 0) }
-    col.addView(input, LinearLayout.LayoutParams(-1, dp(46)).apply { topMargin = dp(7) })
+    val input = EditText(this).apply { isSingleLine = true; textSize = ts(TypeScale.SP_BODY_LG); setTextColor(fg()); setHintTextColor(muted()); background = rounded(surfaceSoft(), lineColor(), 13); setPadding(dp(14), 0, dp(14), 0) }
+    col.addView(input, LinearLayout.LayoutParams(-1, dp(50)).apply { topMargin = dp(8) })
     val results = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
     col.addView(results, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(7) })
     var compareSearchJob: Job? = null
@@ -710,16 +714,16 @@ internal fun MainActivity.buildOptionsPanel(): View {
 
     fun heading(text: String) = col.addView(TextView(this).apply {
         this.text = text
-        textSize = ts(14f)
+        textSize = ts(TypeScale.SP_UI)
         setTypeface(typeface, Typeface.BOLD)
         setTextColor(fg())
-        setPadding(0, dp(18), 0, dp(8))
+        setPadding(0, dp(22), 0, dp(10))
     })
 
     heading("Appearance")
     col.addView(themeToggleRow())
     col.addView(primaryButton("Open theme studio") { showThemeStudio() }.apply {
-        layoutParams = LinearLayout.LayoutParams(-1, dp(44)).apply { topMargin = dp(10) }
+        layoutParams = LinearLayout.LayoutParams(-1, dp(48)).apply { topMargin = dp(10) }
     })
 
     heading("Saved on this device")
@@ -743,7 +747,7 @@ internal fun MainActivity.buildOptionsPanel(): View {
     }, LinearLayout.LayoutParams(-2, -2).apply { topMargin = dp(8) })
     col.addView(TextView(this).apply {
         text = "Theme, searches, bookmarks and recent pages are stored only on this device."
-        textSize = ts(11f)
+        textSize = ts(TypeScale.SP_LABEL)
         setTextColor(muted())
         setPadding(0, dp(6), 0, 0)
     })
@@ -762,15 +766,15 @@ internal fun MainActivity.buildOptionsPanel(): View {
             if (built.isNotBlank()) append("\nDatabase built ").append(built)
             if (buildId.isNotBlank()) append(" · ").append(buildId.take(14))
         }
-        textSize = ts(11f)
+        textSize = ts(TypeScale.SP_LABEL)
         setTextColor(muted())
-        setLineSpacing(0f, 1.15f)
-        setPadding(0, dp(10), 0, 0)
+        setLineSpacing(0f, 1.25f)
+        setPadding(0, dp(12), 0, 0)
     })
     val note = k?.meta("disclaimer").orEmpty()
     if (note.isNotBlank()) col.addView(TextView(this).apply {
         text = note
-        textSize = ts(10f)
+        textSize = ts(TypeScale.SP_CAPTION)
         setTextColor(muted())
         setLineSpacing(0f, 1.15f)
         setPadding(0, dp(10), 0, 0)

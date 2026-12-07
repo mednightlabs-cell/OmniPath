@@ -89,7 +89,7 @@ internal fun MainActivity.renderOrganismSections() {
     pathogenGroup.addView(chipFlow(typeChips))
     categoryRow.addView(pathogenGroup)
 
-    val catGroup = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(0, dp(7), 0, 0) }
+    val catGroup = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(0, dp(10), 0, 0) }
     catGroup.addView(categoryLabelView("CATEGORY"))
     val catChips = mutableListOf<View>()
     val knownCategories = db?.facetCounts(unfiltered, "category").orEmpty().keys
@@ -127,7 +127,7 @@ internal fun MainActivity.renderOrganismFilters(restoreOptionFocus: Boolean = fa
         headText.addView(eyebrow("OPTIONAL"))
         headText.addView(TextView(this@renderOrganismFilters).apply {
             text = "Refine results"
-            textSize = ts(17f)
+            textSize = ts(TypeScale.SP_ITEM_LG)
             setTypeface(typeface, Typeface.BOLD)
             setTextColor(fg())
             setPadding(0, dp(5), 0, 0)
@@ -143,15 +143,15 @@ internal fun MainActivity.renderOrganismFilters(restoreOptionFocus: Boolean = fa
         })
         filterBar.addView(head)
 
-        val actions = wrapRow().apply { setPadding(0, dp(7), 0, dp(6)) }
+        val actions = wrapRow().apply { setPadding(0, dp(10), 0, dp(8)) }
         actions.addView(smallButton("Expand") { filterType = visibleTypes.firstOrNull(); filterQuery = ""; renderFilters() })
         actions.addView(smallButton("Collapse") { filterType = null; filterQuery = ""; renderFilters() })
         actions.addView(smallButton("Top") { homeScroll.scrollToPosition(0) })
         filterBar.addView(actions)
 
         val types = FlowLayout(this@renderOrganismFilters).apply {
-            horizontalGap = dp(6)
-            verticalGap = dp(5)
+            horizontalGap = dp(7)
+            verticalGap = dp(6)
         }
         visibleTypes.forEach { type ->
             val count = selectedFilters[type]?.size ?: 0
@@ -173,15 +173,15 @@ internal fun MainActivity.renderOrganismFilters(restoreOptionFocus: Boolean = fa
         if (gen != filterGen || filterType != active) return@launch
         val panel = LinearLayout(this@renderOrganismFilters).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(dp(10), dp(10), dp(10), dp(10))
-            background = rounded(surfaceSoft(), lineColor(), 12)
+            setPadding(dp(12), dp(12), dp(12), dp(12))
+            background = rounded(surfaceSoft(), lineColor(), 14)
         }
         val panelHead = LinearLayout(this@renderOrganismFilters).apply { gravity = Gravity.CENTER_VERTICAL }
         val panelTitle = LinearLayout(this@renderOrganismFilters).apply { orientation = LinearLayout.VERTICAL }
         panelTitle.addView(eyebrow("OPTIONS"))
         panelTitle.addView(TextView(this@renderOrganismFilters).apply {
             text = filterLabels[active]
-            textSize = ts(13f)
+            textSize = ts(TypeScale.SP_BODY_MD)
             setTypeface(typeface, Typeface.BOLD)
             setTextColor(fg())
             setPadding(0, dp(3), 0, 0)
@@ -194,7 +194,7 @@ internal fun MainActivity.renderOrganismFilters(restoreOptionFocus: Boolean = fa
         val optionSearch = filterSearchBox("Search ${filterLabels[active]} options\u2026", { filterQuery }, { filterQuery = it }).apply {
             tag = "organism-option-search"
         }
-        panel.addView(optionSearch, LinearLayout.LayoutParams(-1, dp(40)).apply { topMargin = dp(9); bottomMargin = dp(7) })
+        panel.addView(optionSearch, LinearLayout.LayoutParams(-1, dp(46)).apply { topMargin = dp(10); bottomMargin = dp(8) })
 
         // No inner height-capped scroller: every option is laid out in full and the page itself scrolls.
         val optionBox = LinearLayout(this@renderOrganismFilters).apply { orientation = LinearLayout.VERTICAL }
@@ -209,15 +209,15 @@ internal fun MainActivity.renderOrganismFilters(restoreOptionFocus: Boolean = fa
                     groupCount++
                     optionBox.addView(TextView(this@renderOrganismFilters).apply {
                         text = group.first.uppercase(Locale.US)
-                        textSize = ts(10f)
+                        textSize = ts(TypeScale.SP_CAPTION)
                         setTypeface(typeface, Typeface.BOLD)
-                        letterSpacing = 0.08f
+                        letterSpacing = 0.10f
                         setTextColor(muted())
-                        setPadding(dp(2), if (groupCount == 1) dp(2) else dp(10), dp(2), dp(5))
+                        setPadding(dp(2), if (groupCount == 1) dp(3) else dp(13), dp(2), dp(7))
                     })
                     val flow = FlowLayout(this@renderOrganismFilters).apply {
-                        horizontalGap = dp(5)
-                        verticalGap = dp(5)
+                        horizontalGap = dp(6)
+                        verticalGap = dp(6)
                     }
                     visibleOptions.forEach { option ->
                         val id = option.first

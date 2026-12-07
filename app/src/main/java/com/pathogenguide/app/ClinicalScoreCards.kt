@@ -597,8 +597,10 @@ internal fun MainActivity.addScoreCard(parent: LinearLayout, def: ScoreDef) = ad
                     is Chk -> {
                         val box = CheckBox(this).apply {
                             text = input.label
-                            textSize = ts(12f)
+                            textSize = ts(TypeScale.SP_BODY_MD)
                             setTextColor(fg())
+                            minHeight = dp(44)
+                            setPadding(dp(4), dp(6), dp(4), dp(6))
                             buttonTintList = android.content.res.ColorStateList.valueOf(primary())
                         }
                         body.addView(box)
@@ -609,13 +611,13 @@ internal fun MainActivity.addScoreCard(parent: LinearLayout, def: ScoreDef) = ad
                         body.addView(sectionLabel(input.title))
                         val defIdx = input.defaultIndex ?: input.options.indexOfFirst { it.second == 0.0 }.let { if (it < 0) 0 else it }
                         val spin: Spinner = spinnerOf(input.options.map { it.first }, defIdx)
-                        body.addView(spin, LinearLayout.LayoutParams(-1, dp(44)))
+                        body.addView(spin, LinearLayout.LayoutParams(-1, dp(50)))
                         readers.add { input.options[spin.selectedItemPosition].second }
                         resetters.add { spin.setSelection(defIdx) }
                     }
                     is Num -> {
                         val field: EditText = numField(input.label)
-                        body.addView(field, LinearLayout.LayoutParams(-1, dp(44)).apply { topMargin = dp(6) })
+                        body.addView(field, LinearLayout.LayoutParams(-1, dp(50)).apply { topMargin = dp(8) })
                         readers.add { field.text.toString().toDoubleOrNull() ?: Double.NaN }
                         resetters.add { field.setText("") }
                     }
@@ -649,17 +651,18 @@ private fun MainActivity.addLocalChartReferences(cards: LinearLayout) {
     localChartReferences.forEach { item ->
         val card = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            background = rounded(cardBg(), lineColor(), 14)
-            setPadding(dp(13), dp(11), dp(13), dp(12))
+            background = rounded(cardBg(), lineColor(), 16)
+            elevation = dp(1).toFloat()
+            setPadding(dp(15), dp(13), dp(15), dp(14))
         }
-        card.addView(TextView(this).apply { text = item.name; textSize = ts(15f); setTypeface(typeface, Typeface.BOLD); setTextColor(fg()) })
+        card.addView(TextView(this).apply { text = item.name; textSize = ts(TypeScale.SP_UI); setTypeface(typeface, Typeface.BOLD); setTextColor(fg()) })
         card.addView(TextView(this).apply {
             text = "${item.purpose}\n${item.interpretation}\n${item.caution}"
-            textSize = ts(12f)
+            textSize = ts(TypeScale.SP_BODY_SM)
             setTextColor(fg())
-            setLineSpacing(0f, 1.12f)
-            setPadding(0, dp(5), 0, 0)
+            setLineSpacing(0f, 1.28f)
+            setPadding(0, dp(7), 0, 0)
         })
-        cards.addView(card, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(8) })
+        cards.addView(card, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(10) })
     }
 }

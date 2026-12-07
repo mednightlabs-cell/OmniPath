@@ -598,14 +598,14 @@ internal fun MainActivity.addCalcCard(parent: LinearLayout, def: CalcDef) = addT
                 is CIn -> {
                     val field: EditText = numField(if (input.units.size == 1) "${input.label} (${input.units[0].label})" else input.label)
                     val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
-                    row.addView(field, LinearLayout.LayoutParams(0, dp(44), 1.3f))
+                    row.addView(field, LinearLayout.LayoutParams(0, dp(50), 1.3f))
                     var spin: Spinner? = null
                     if (input.units.size > 1) {
                         val sp = spinnerOf(input.units.map { it.label }, input.def)
-                        row.addView(sp, LinearLayout.LayoutParams(0, dp(44), 1f).apply { marginStart = dp(6) })
+                        row.addView(sp, LinearLayout.LayoutParams(0, dp(50), 1f).apply { marginStart = dp(8) })
                         spin = sp
                     }
-                    body.addView(row, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(6) })
+                    body.addView(row, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8) })
                     readers.add {
                         val raw = field.text.toString().toDoubleOrNull()
                         if (raw == null) Double.NaN else {
@@ -618,7 +618,7 @@ internal fun MainActivity.addCalcCard(parent: LinearLayout, def: CalcDef) = addT
                 is CSel -> {
                     body.addView(sectionLabel(input.label))
                     val spin: Spinner = spinnerOf(input.options.map { it.first }, input.def)
-                    body.addView(spin, LinearLayout.LayoutParams(-1, dp(44)))
+                    body.addView(spin, LinearLayout.LayoutParams(-1, dp(50)))
                     readers.add { input.options[spin.selectedItemPosition].second }
                     resetters.add { spin.setSelection(input.def) }
                 }

@@ -62,9 +62,9 @@ import kotlin.math.min
 
 internal fun MainActivity.eyebrow(text: String): TextView = TextView(this).apply {
     this.text = text
-    textSize = ts(10f)
+    textSize = ts(TypeScale.SP_CAPTION)
     setTypeface(typeface, Typeface.BOLD)
-    letterSpacing = 0.12f
+    letterSpacing = 0.14f
     setTextColor(primary())
     maxLines = 1
     ellipsize = android.text.TextUtils.TruncateAt.END
@@ -76,33 +76,33 @@ internal fun MainActivity.richTextView(value: Any?, size: Float): TextView = Tex
     text = renderRich(value)
     textSize = ts(size)
     setTextColor(if (value == null) muted() else fg())
-    setLineSpacing(0f, 1.45f)
+    setLineSpacing(0f, 1.5f)
 }
 
 internal fun MainActivity.stripHtml(s: String): String = Html.fromHtml(s.replace(Regex("(?is)<script.*?</script>|<style.*?</style>"), ""), Html.FROM_HTML_MODE_LEGACY).toString()
 
 internal fun MainActivity.responsiveHeroSize(): Float {
-    return if (resources.configuration.screenWidthDp >= 720) 52f else if (resources.configuration.screenWidthDp >= 480) 44f else 36f
+    return if (resources.configuration.screenWidthDp >= 720) TypeScale.SP_HERO_LG else if (resources.configuration.screenWidthDp >= 480) TypeScale.SP_HERO_MD else TypeScale.SP_HERO_SM
 }
 
 internal fun MainActivity.categoryLabelView(text: String): TextView = TextView(this).apply {
     this.text = text
-    textSize = ts(10f)
+    textSize = ts(TypeScale.SP_CAPTION_LG)
     setTypeface(typeface, Typeface.BOLD)
-    letterSpacing = 0.08f
+    letterSpacing = 0.09f
     setTextColor(muted())
-    setPadding(0, 0, 0, dp(6))
+    setPadding(0, 0, 0, dp(7))
 }
 
 internal fun MainActivity.categoryChip(text: String, selected: Boolean, action: () -> Unit): View = TextView(this).apply {
     this.text = text
-    textSize = ts(11f)
+    textSize = ts(TypeScale.SP_LABEL_LG)
     setTypeface(typeface, if (selected) Typeface.BOLD else Typeface.NORMAL)
-    setTextColor(if (selected) catAccent() else muted())
+    setTextColor(if (selected) catAccent() else fg())
     gravity = Gravity.CENTER
-    minHeight = dp(34)
-    setPadding(dp(12), dp(5), dp(12), dp(5))
-    background = roundedBtn(if (selected) surfaceSoft() else cardBg(), if (selected) catAccent() else lineColor(), 99)
+    minHeight = dp(38)
+    setPadding(dp(14), dp(7), dp(14), dp(7))
+    background = roundedBtn(if (selected) blend(surfaceSoft(), catAccent(), 0.12f) else cardBg(), if (selected) catAccent() else lineColor(), 99, if (selected) 2 else 1)
     isClickable = true
     foreground = selectableOverlay()
     setOnClickListener { action() }
@@ -110,13 +110,13 @@ internal fun MainActivity.categoryChip(text: String, selected: Boolean, action: 
 
 internal fun MainActivity.filterTypeButton(text: String, selected: Boolean, action: () -> Unit): View = TextView(this).apply {
     this.text = text + "  ›"
-    textSize = ts(10f)
+    textSize = ts(TypeScale.SP_CAPTION_LG)
     setTypeface(typeface, if (selected) Typeface.BOLD else Typeface.NORMAL)
-    setTextColor(if (selected) catAccent() else muted())
+    setTextColor(if (selected) catAccent() else fg())
     gravity = Gravity.CENTER
-    minHeight = dp(32)
-    setPadding(dp(8), dp(4), dp(8), dp(4))
-    background = roundedBtn(if (selected) surfaceSoft() else cardBg(), if (selected) catAccent() else lineColor(), 9)
+    minHeight = dp(37)
+    setPadding(dp(11), dp(6), dp(11), dp(6))
+    background = roundedBtn(if (selected) blend(surfaceSoft(), catAccent(), 0.12f) else cardBg(), if (selected) catAccent() else lineColor(), 11, if (selected) 2 else 1)
     isClickable = true
     foreground = selectableOverlay()
     setOnClickListener { action() }
@@ -125,180 +125,194 @@ internal fun MainActivity.filterTypeButton(text: String, selected: Boolean, acti
 internal fun MainActivity.filterOptionButton(text: String, count: Int, selected: Boolean, action: () -> Unit): View = LinearLayout(this).apply {
     orientation = LinearLayout.HORIZONTAL
     gravity = Gravity.CENTER_VERTICAL
-    setPadding(dp(8), dp(5), dp(8), dp(5))
-    background = rounded(if (selected) cardBg() else bg(), if (selected) catAccent() else lineColor(), 8)
+    minHeight = dp(37)
+    setPadding(dp(11), dp(7), dp(11), dp(7))
+    background = rounded(if (selected) blend(surfaceSoft(), catAccent(), 0.10f) else cardBg(), if (selected) catAccent() else lineColor(), 10, if (selected) 2 else 1)
     isClickable = true
     foreground = selectableOverlay()
     setOnClickListener { action() }
-    addView(TextView(this@filterOptionButton).apply { this.text = text; textSize = ts(10f); setTextColor(if (selected) catAccent() else muted()); setTypeface(typeface, if (selected) Typeface.BOLD else Typeface.NORMAL); maxLines = 2 })
-    addView(TextView(this@filterOptionButton).apply { this.text = count.toString(); textSize = ts(9f); setTextColor(muted()); setPadding(dp(6), 0, 0, 0) })
+    addView(TextView(this@filterOptionButton).apply { this.text = text; textSize = ts(TypeScale.SP_CAPTION_LG); setTextColor(if (selected) catAccent() else fg()); setTypeface(typeface, if (selected) Typeface.BOLD else Typeface.NORMAL); maxLines = 2 })
+    addView(TextView(this@filterOptionButton).apply { this.text = count.toString(); textSize = ts(TypeScale.SP_NANO_LG); setTypeface(typeface, Typeface.BOLD); setTextColor(if (selected) catAccent() else muted()); setPadding(dp(7), 0, 0, 0) })
     layoutParams = ViewGroup.MarginLayoutParams(-2, -2)
 }
 
 internal fun MainActivity.activeFilter(text: String, action: () -> Unit): View = TextView(this).apply {
     this.text = "$text ×"
-    textSize = ts(10f)
+    textSize = ts(TypeScale.SP_CAPTION_LG)
     setTypeface(typeface, Typeface.BOLD)
     setTextColor(onColor(catAccent()))
-    setPadding(dp(10), dp(6), dp(10), dp(6))
+    gravity = Gravity.CENTER
+    setPadding(dp(12), dp(7), dp(12), dp(7))
     background = roundedBtn(catAccent(), catAccent(), 99)
     isClickable = true
     setOnClickListener { action() }
-    layoutParams = LinearLayout.LayoutParams(-2, dp(30)).apply { marginEnd = dp(6) }
+    layoutParams = LinearLayout.LayoutParams(-2, dp(34)).apply { marginEnd = dp(6) }
 }
 
 internal fun MainActivity.badge(text: String, mutedBadge: Boolean): View = TextView(this).apply {
     this.text = text
-    textSize = ts(9f)
-    setTypeface(typeface, Typeface.NORMAL)
+    textSize = ts(TypeScale.SP_NANO_LG)
+    setTypeface(typeface, Typeface.BOLD)
     setTextColor(if (mutedBadge) muted() else primary())
     gravity = Gravity.CENTER
-    setPadding(dp(8), 0, dp(8), 0)
-    background = roundedBtn(surfaceSoft(), if (mutedBadge) lineColor() else Color.TRANSPARENT, 99)
-    layoutParams = LinearLayout.LayoutParams(-2, dp(28))
+    setPadding(dp(10), 0, dp(10), 0)
+    background = roundedBtn(if (mutedBadge) surfaceSoft() else blend(surfaceSoft(), primary(), 0.10f), if (mutedBadge) lineColor() else blend(lineColor(), primary(), 0.45f), 99)
+    layoutParams = LinearLayout.LayoutParams(-2, dp(30))
 }
 
 internal fun MainActivity.tag(text: String): View = TextView(this).apply {
     this.text = text
-    textSize = ts(9f)
+    textSize = ts(TypeScale.SP_NANO_LG)
     setTextColor(muted())
-    setPadding(dp(8), dp(4), dp(8), dp(4))
-    background = roundedBtn(bg(), Color.TRANSPARENT, 7)
-    layoutParams = LinearLayout.LayoutParams(-2, dp(27)).apply { marginEnd = dp(6) }
+    gravity = Gravity.CENTER
+    setPadding(dp(10), dp(5), dp(10), dp(5))
+    background = roundedBtn(surfaceSoft(), Color.TRANSPARENT, 8)
+    layoutParams = LinearLayout.LayoutParams(-2, dp(29)).apply { marginEnd = dp(6) }
 }
 
 internal fun MainActivity.smallButton(text: String, action: () -> Unit): View = TextView(this).apply {
     this.text = text
-    textSize = ts(10f)
+    textSize = ts(TypeScale.SP_CAPTION_LG)
     setTypeface(typeface, Typeface.BOLD)
     setTextColor(fg())
     gravity = Gravity.CENTER
-    minHeight = dp(34)
-    setPadding(dp(10), dp(5), dp(10), dp(5))
-    background = roundedBtn(cardBg(), lineColor(), 9)
+    minHeight = dp(38)
+    setPadding(dp(13), dp(7), dp(13), dp(7))
+    background = roundedBtn(cardBg(), lineColor(), 11)
     foreground = selectableOverlay()
     isClickable = true
+    isFocusable = true
     setOnClickListener { action() }
-    layoutParams = LinearLayout.LayoutParams(-2, dp(34)).apply { marginEnd = dp(7) }
+    layoutParams = LinearLayout.LayoutParams(-2, dp(38)).apply { marginEnd = dp(7) }
 }
 
 internal fun MainActivity.detailAction(text: String, action: () -> Unit): View = TextView(this).apply {
     this.text = text
-    textSize = ts(10f)
+    textSize = ts(TypeScale.SP_CAPTION_LG)
     setTypeface(typeface, Typeface.BOLD)
     setTextColor(fg())
     gravity = Gravity.CENTER
-    setPadding(dp(9), dp(5), dp(9), dp(5))
-    background = roundedBtn(cardBg(), lineColor(), 9)
+    minHeight = dp(38)
+    setPadding(dp(12), dp(7), dp(12), dp(7))
+    background = roundedBtn(surfaceSoft(), blend(lineColor(), primary(), 0.28f), 11)
     foreground = selectableOverlay()
     isClickable = true
+    isFocusable = true
     setOnClickListener { action() }
-    layoutParams = LinearLayout.LayoutParams(-2, dp(34)).apply { marginEnd = dp(5) }
+    layoutParams = LinearLayout.LayoutParams(-2, dp(38)).apply { marginEnd = dp(6) }
 }
 
 internal fun MainActivity.primaryButton(text: String, action: () -> Unit): View = TextView(this).apply {
     this.text = text
-    textSize = ts(10f)
+    textSize = ts(TypeScale.SP_LABEL)
     setTypeface(typeface, Typeface.BOLD)
     setTextColor(onPrimary())
     gravity = Gravity.CENTER
-    minHeight = dp(36)
-    setPadding(dp(14), dp(5), dp(14), dp(5))
+    minHeight = dp(42)
+    setPadding(dp(17), dp(8), dp(17), dp(8))
     background = roundedBtn(primary(), primary(), 14)
-    elevation = dp(2).toFloat()
+    elevation = dp(3).toFloat()
     isClickable = true
+    isFocusable = true
     foreground = selectableOverlay()
     setOnClickListener { action() }
-    layoutParams = LinearLayout.LayoutParams(-2, dp(36)).apply { marginStart = dp(5) }
+    layoutParams = LinearLayout.LayoutParams(-2, dp(42)).apply { marginStart = dp(5) }
 }
 
 internal fun MainActivity.textButton(text: String, action: () -> Unit): View = TextView(this).apply {
     this.text = text
-    textSize = ts(10f)
+    textSize = ts(TypeScale.SP_CAPTION_LG)
     setTypeface(typeface, Typeface.BOLD)
     setTextColor(primary())
     gravity = Gravity.CENTER
-    setPadding(dp(5), dp(5), dp(5), dp(5))
+    minHeight = dp(38)
+    setPadding(dp(10), dp(8), dp(10), dp(8))
+    background = roundedBtn(Color.TRANSPARENT, Color.TRANSPARENT, 10)
+    foreground = selectableOverlay()
     isClickable = true
+    isFocusable = true
     setOnClickListener { action() }
 }
 
 internal fun MainActivity.iconAction(text: String, color: Int, active: Boolean = false, desc: String? = null, action: () -> Unit): View = TextView(this).apply {
     this.text = text
-    textSize = ts(if (text.length > 1) 11f else 16f)
+    textSize = ts(if (text.length > 1) TypeScale.SP_LABEL else TypeScale.SP_ITEM)
     setTypeface(typeface, Typeface.BOLD)
     setTextColor(color)
     gravity = Gravity.CENTER
-    background = roundedBtn(if (active) surfaceSoft() else cardBg(), if (active) primary() else lineColor(), 9)
+    background = roundedBtn(if (active) blend(surfaceSoft(), primary(), 0.12f) else cardBg(), if (active) primary() else lineColor(), 11, if (active) 2 else 1)
     isClickable = true
     foreground = selectableOverlay()
     if (desc != null) contentDescription = desc   // symbol-only buttons must be named for screen readers
     setOnClickListener { action() }
-    layoutParams = LinearLayout.LayoutParams(dp(31), dp(31))
+    layoutParams = LinearLayout.LayoutParams(dp(36), dp(36))
 }
 
 internal fun MainActivity.selectedChip(text: String, action: () -> Unit): View = TextView(this).apply {
     this.text = "$text ×"
-    textSize = ts(9f)
+    textSize = ts(TypeScale.SP_CAPTION)
     setTextColor(primary())
     setTypeface(typeface, Typeface.BOLD)
-    setPadding(dp(9), dp(5), dp(9), dp(5))
-    background = roundedBtn(surfaceSoft(), primary(), 99)
+    gravity = Gravity.CENTER
+    setPadding(dp(12), dp(7), dp(12), dp(7))
+    background = roundedBtn(blend(surfaceSoft(), primary(), 0.10f), primary(), 99)
     setOnClickListener { action() }
-    layoutParams = LinearLayout.LayoutParams(-2, dp(30)).apply { marginEnd = dp(6); bottomMargin = dp(6) }
+    layoutParams = LinearLayout.LayoutParams(-2, dp(34)).apply { marginEnd = dp(6); bottomMargin = dp(6) }
 }
 
 internal fun MainActivity.comparePickerRow(o: JSONObject, selected: Boolean, action: () -> Unit): View = LinearLayout(this).apply {
     gravity = Gravity.CENTER_VERTICAL
-    setPadding(dp(12), dp(9), dp(12), dp(9))
-    background = rounded(if (selected) surfaceSoft() else cardBg(), if (selected) primary() else lineColor(), 11)
+    setPadding(dp(14), dp(11), dp(14), dp(11))
+    background = rounded(if (selected) blend(surfaceSoft(), primary(), 0.10f) else cardBg(), if (selected) primary() else lineColor(), 14, if (selected) 2 else 1)
     isClickable = true
     foreground = selectableOverlay()
     setOnClickListener { action() }
     val copy = LinearLayout(this@comparePickerRow).apply { orientation = LinearLayout.VERTICAL }
-    copy.addView(TextView(this@comparePickerRow).apply { text = o.optString("name"); textSize = ts(11f); setTypeface(typeface, Typeface.BOLD); setTextColor(fg()) })
-    copy.addView(TextView(this@comparePickerRow).apply { text = "${typeLabels[o.optString("pathogenType")] ?: prettyType(o.optString("pathogenType"))} · ${categoryLabel(o.optString("category"))}"; textSize = ts(9f); setTextColor(muted()); setPadding(0, dp(3), 0, 0) })
+    copy.addView(TextView(this@comparePickerRow).apply { text = o.optString("name"); textSize = ts(TypeScale.SP_BODY_SM); setTypeface(typeface, Typeface.BOLD); setTextColor(fg()) })
+    copy.addView(TextView(this@comparePickerRow).apply { text = "${typeLabels[o.optString("pathogenType")] ?: prettyType(o.optString("pathogenType"))} · ${categoryLabel(o.optString("category"))}"; textSize = ts(TypeScale.SP_CAPTION); setTextColor(muted()); setPadding(0, dp(3), 0, 0) })
     addView(copy, LinearLayout.LayoutParams(0, -2, 1f))
-    addView(TextView(this@comparePickerRow).apply { text = if (selected) "✓" else "+"; textSize = ts(14f); setTypeface(typeface, Typeface.BOLD); setTextColor(primary()); gravity = Gravity.CENTER })
-    layoutParams = LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(6) }
+    addView(TextView(this@comparePickerRow).apply { text = if (selected) "✓" else "+"; textSize = ts(TypeScale.SP_BODY_LG); setTypeface(typeface, Typeface.BOLD); setTextColor(primary()); gravity = Gravity.CENTER })
+    layoutParams = LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(8) }
 }
 
 internal fun MainActivity.compareEntityRow(r: KnowledgeDb.Row, selected: Boolean, action: () -> Unit): View = LinearLayout(this).apply {
     gravity = Gravity.CENTER_VERTICAL
-    setPadding(dp(12), dp(9), dp(12), dp(9))
-    background = rounded(if (selected) surfaceSoft() else cardBg(), if (selected) typeColor(r.type) else lineColor(), 11)
+    setPadding(dp(14), dp(11), dp(14), dp(11))
+    background = rounded(if (selected) blend(surfaceSoft(), typeColor(r.type), 0.10f) else cardBg(), if (selected) typeColor(r.type) else lineColor(), 14, if (selected) 2 else 1)
     isClickable = true
     foreground = selectableOverlay()
     setOnClickListener { action() }
     val copy = LinearLayout(this@compareEntityRow).apply { orientation = LinearLayout.VERTICAL }
-    copy.addView(TextView(this@compareEntityRow).apply { text = r.name; textSize = ts(11f); setTypeface(typeface, Typeface.BOLD); setTextColor(fg()) })
+    copy.addView(TextView(this@compareEntityRow).apply { text = r.name; textSize = ts(TypeScale.SP_BODY_SM); setTypeface(typeface, Typeface.BOLD); setTextColor(fg()) })
     val sub = if (r.type == "CON" && r.system.isNotEmpty()) systemName(r.system) else r.subtitle.substringBefore(" — ")
-    copy.addView(TextView(this@compareEntityRow).apply { text = sub.ifBlank { typeLabel(r.type) }; textSize = ts(9f); setTextColor(muted()); setPadding(0, dp(3), 0, 0) })
+    copy.addView(TextView(this@compareEntityRow).apply { text = sub.ifBlank { typeLabel(r.type) }; textSize = ts(TypeScale.SP_CAPTION); setTextColor(muted()); setPadding(0, dp(3), 0, 0) })
     addView(copy, LinearLayout.LayoutParams(0, -2, 1f))
-    addView(TextView(this@compareEntityRow).apply { text = if (selected) "✓" else "+"; textSize = ts(14f); setTypeface(typeface, Typeface.BOLD); setTextColor(typeColor(r.type)); gravity = Gravity.CENTER })
-    layoutParams = LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(6) }
+    addView(TextView(this@compareEntityRow).apply { text = if (selected) "✓" else "+"; textSize = ts(TypeScale.SP_BODY_LG); setTypeface(typeface, Typeface.BOLD); setTextColor(typeColor(r.type)); gravity = Gravity.CENTER })
+    layoutParams = LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(8) }
 }
 
 internal fun MainActivity.tableCell(text: String, width: Int, header: Boolean): View = TextView(this).apply {
     this.text = text
-    textSize = ts(11f)
+    textSize = ts(TypeScale.SP_LABEL_LG)
     setTypeface(typeface, if (header) Typeface.BOLD else Typeface.NORMAL)
-    setTextColor(if (header) fg() else muted())
-    setPadding(dp(10), dp(10), dp(10), dp(10))
-    background = rounded(if (header) surfaceSoft() else cardBg(), lineColor(), 0)
+    setTextColor(fg())
+    setLineSpacing(0f, 1.18f)
+    setPadding(dp(12), dp(11), dp(12), dp(11))
+    background = rounded(if (header) blend(surfaceSoft(), primary(), 0.08f) else cardBg(), lineColor(), 0)
     layoutParams = LinearLayout.LayoutParams(dp(width), -2)
 }
 
 internal fun MainActivity.emptyCard(title: String, subtitle: String): View = LinearLayout(this).apply {
     orientation = LinearLayout.VERTICAL
     gravity = Gravity.CENTER
-    setPadding(dp(24), dp(36), dp(24), dp(36))
-    background = dashedRounded(lineColor(), 18)
-    addView(TextView(this@emptyCard).apply { text = title; textSize = ts(14f); setTypeface(typeface, Typeface.BOLD); setTextColor(fg()) })
-    addView(TextView(this@emptyCard).apply { text = subtitle; textSize = ts(11f); setTextColor(muted()); gravity = Gravity.CENTER; setPadding(0, dp(6), 0, 0) })
+    setPadding(dp(26), dp(38), dp(26), dp(38))
+    background = dashedRounded(blend(lineColor(), primary(), 0.35f), 20)
+    addView(TextView(this@emptyCard).apply { text = "◇"; textSize = ts(TypeScale.SP_HEAD_SM); setTextColor(primary()); gravity = Gravity.CENTER })
+    addView(TextView(this@emptyCard).apply { text = title; textSize = ts(TypeScale.SP_UI); setTypeface(typeface, Typeface.BOLD); setTextColor(fg()); gravity = Gravity.CENTER; setPadding(0, dp(8), 0, 0) })
+    addView(TextView(this@emptyCard).apply { text = subtitle; textSize = ts(TypeScale.SP_LABEL_LG); setTextColor(muted()); gravity = Gravity.CENTER; setLineSpacing(0f, 1.2f); setPadding(0, dp(7), 0, 0) })
 }
 
-internal fun MainActivity.noTags(text: String): View = TextView(this).apply { this.text = text; textSize = ts(10f); setTextColor(muted()); setPadding(dp(2), dp(6), dp(2), dp(6)) }
+internal fun MainActivity.noTags(text: String): View = TextView(this).apply { this.text = text; textSize = ts(TypeScale.SP_CAPTION_LG); setTextColor(muted()); setLineSpacing(0f, 1.18f); setPadding(dp(2), dp(8), dp(2), dp(8)) }
 
 internal fun MainActivity.wrapRow(): LinearLayout = LinearLayout(this).apply {
     orientation = LinearLayout.HORIZONTAL
@@ -317,9 +331,12 @@ internal fun MainActivity.divider(): View = View(this).apply { setBackgroundColo
 
 internal fun MainActivity.pill(text: String, action: () -> Unit): View = TextView(this).apply {
     this.text = text
-    textSize = ts(10f)
-    setTextColor(muted())
+    textSize = ts(TypeScale.SP_CAPTION_LG)
+    setTypeface(typeface, Typeface.BOLD)
+    setTextColor(fg())
     gravity = Gravity.CENTER
+    minHeight = dp(37)
+    setPadding(dp(13), dp(7), dp(13), dp(7))
     background = roundedBtn(cardBg(), lineColor(), 99)
     isClickable = true
     foreground = selectableOverlay()
@@ -355,13 +372,13 @@ internal fun MainActivity.roundedBackground(fill: Int, stroke: Int, radius: Int)
 internal fun MainActivity.shadowedRounded(fill: Int, stroke: Int, radius: Int, elevation: Int): GradientDrawable = rounded(fill, stroke, radius)
 
 internal fun MainActivity.dashedRounded(stroke: Int, radius: Int): GradientDrawable = GradientDrawable().apply {
-    setColor(cardBg())
-    setStroke(dp(max(1, outlineDp)), stroke, dp(5).toFloat(), dp(4).toFloat())
+    setColor(blend(cardBg(), bg(), 0.35f))
+    setStroke(dp(max(1, outlineDp)), stroke, dp(6).toFloat(), dp(5).toFloat())
     cornerRadius = cornerPx(radius, containerCorner)
 }
 
 internal fun MainActivity.selectableOverlay(): StateListDrawable = StateListDrawable().apply {
-    addState(intArrayOf(android.R.attr.state_pressed), rounded(Color.argb(if (dark) 30 else 18, 0, 0, 0), Color.TRANSPARENT, 8))
+    addState(intArrayOf(android.R.attr.state_pressed), rounded(Color.argb(if (dark) 42 else 26, Color.red(primary()), Color.green(primary()), Color.blue(primary())), Color.TRANSPARENT, 11))
     addState(intArrayOf(), transparentBackground())
 }
 
@@ -389,14 +406,14 @@ internal fun MainActivity.presentContentOverlay(
     val metrics = resources.displayMetrics
     val availableWidth = (root.width.takeIf { it > 0 } ?: metrics.widthPixels)
     val availableHeight = (root.height.takeIf { it > 0 } ?: metrics.heightPixels)
-    val width = min(dp(maxWidthDp), max(dp(280), availableWidth - dp(28)))
+    val width = min(dp(maxWidthDp), max(dp(280), availableWidth - dp(20)))
     val height = min(
         availableHeight,
         max(dp(320), (availableHeight * (heightPercent / 100f)).toInt())
     )
 
     val overlay = FrameLayout(this).apply {
-        setBackgroundColor(Color.argb(if (dark) 190 else 142, 0, 0, 0))
+        setBackgroundColor(Color.argb(if (dark) 198 else 154, 0, 0, 0))
         isClickable = true
         isFocusable = true
         contentDescription = "Modal content. Tap outside to close."
@@ -417,7 +434,7 @@ internal fun MainActivity.presentContentOverlay(
 internal fun MainActivity.sizeDialog(dialog: Dialog, maxWidthDp: Int, heightPercent: Int) {
     val window = dialog.window ?: return
     val metrics = resources.displayMetrics
-    val width = min(dp(maxWidthDp), metrics.widthPixels - dp(28))
+    val width = min(dp(maxWidthDp), metrics.widthPixels - dp(20))
     val height = (metrics.heightPixels * (heightPercent / 100f)).toInt()
     window.setLayout(max(width, dp(280)), max(height, dp(420)))
     window.addFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND)
@@ -441,14 +458,28 @@ internal fun MainActivity.toast(message: String) = Toast.makeText(this, message,
 
 internal fun MainActivity.bg(): Int = cp.bg
 internal fun MainActivity.cardBg(): Int = cp.card
-internal fun MainActivity.surfaceSoft(): Int = blend(cp.card, cp.primary, if (dark) 0.14f else 0.08f)
+internal fun MainActivity.surfaceSoft(): Int = blend(cp.card, cp.primary, if (dark) 0.18f else 0.10f)
 internal fun MainActivity.fg(): Int = cp.fg
-internal fun MainActivity.muted(): Int = blend(cp.fg, cp.bg, 0.34f)
+internal fun MainActivity.muted(): Int = blend(cp.fg, cp.bg, 0.28f)
 internal fun MainActivity.primary(): Int = cp.primary
 internal fun MainActivity.accent(): Int = cp.accent
-internal fun MainActivity.lineColor(): Int = blend(cp.bg, cp.fg, 0.14f)
-internal fun MainActivity.toolbarBg(): Int = blend(cp.bg, cp.card, 0.5f)
-internal fun MainActivity.onPrimary(): Int = if (lum(cp.primary) > 0.6f) Color.rgb(15, 23, 22) else Color.WHITE
+internal fun MainActivity.lineColor(): Int = blend(cp.bg, cp.fg, 0.18f)
+internal fun MainActivity.toolbarBg(): Int = blend(cp.bg, cp.card, 0.68f)
+internal fun MainActivity.onPrimaryAlt(): Int = Color.rgb(15, 23, 22)
+internal fun MainActivity.onPrimary(): Int = if (lum(cp.primary) > 0.6f) onPrimaryAlt() else Color.WHITE
+internal fun MainActivity.typeOrgColor(): Int = if (dark) Color.rgb(255, 150, 118) else Color.rgb(196, 66, 36)
+internal fun MainActivity.typeDrgColor(): Int = if (dark) Color.rgb(182, 164, 255) else Color.rgb(92, 60, 208)
+internal fun MainActivity.typeClsColor(): Int = if (dark) Color.rgb(122, 214, 192) else Color.rgb(14, 116, 104)
+internal fun MainActivity.dottedColor(): Int = if (dark) Color.rgb(240, 192, 96) else Color.rgb(150, 96, 10)
+internal fun MainActivity.warningColor(): Int = if (dark) Color.rgb(255, 190, 82) else Color.rgb(190, 112, 12)
+internal fun MainActivity.compareBlueColor(): Int = if (dark) Color.rgb(110, 184, 255) else Color.rgb(35, 105, 190)
+internal fun MainActivity.comparePinkColor(): Int = if (dark) Color.rgb(255, 138, 188) else Color.rgb(190, 45, 105)
+internal fun MainActivity.severityColor(severity: String): Int = when (severity) {
+    "Life-threatening" -> if (dark) Color.rgb(255, 100, 100) else Color.rgb(200, 48, 48)
+    "Severe" -> if (dark) Color.rgb(255, 170, 80) else Color.rgb(214, 110, 28)
+    "Moderate" -> if (dark) Color.rgb(255, 215, 80) else Color.rgb(150, 108, 8)
+    else -> if (dark) Color.rgb(80, 210, 130) else Color.rgb(35, 125, 78)
+}
 internal fun MainActivity.lum(c: Int): Float = (0.299f * Color.red(c) + 0.587f * Color.green(c) + 0.114f * Color.blue(c)) / 255f
 internal fun MainActivity.blend(a: Int, b: Int, t: Float): Int = Color.rgb(
     (Color.red(a) + (Color.red(b) - Color.red(a)) * t).toInt().coerceIn(0, 255),
@@ -468,7 +499,7 @@ internal fun MainActivity.dp(value: Int): Int = (value * resources.displayMetric
 internal fun MainActivity.chipFlow(chips: List<View>): View {
     if (buttonsPerRow > 0) return chipGrid(chips, buttonsPerRow)
     val flow = wrapRow()
-    chips.forEach { flow.addView(it, LinearLayout.LayoutParams(-2, -2).apply { marginEnd = dp(4) }) }
+    chips.forEach { flow.addView(it, LinearLayout.LayoutParams(-2, -2).apply { marginEnd = dp(6) }) }
     return horizontalScroll(flow)
 }
 
@@ -478,10 +509,10 @@ internal fun MainActivity.chipGrid(chips: List<View>, perRow: Int): LinearLayout
         val row = LinearLayout(this@chipGrid).apply { orientation = LinearLayout.HORIZONTAL; isBaselineAligned = false }
         chunk.forEachIndexed { i, chip ->
             (chip as? TextView)?.let { tv -> tv.maxLines = 2; tv.ellipsize = android.text.TextUtils.TruncateAt.END }
-            row.addView(chip, LinearLayout.LayoutParams(0, -1, 1f).apply { if (i > 0) marginStart = dp(6) })
+            row.addView(chip, LinearLayout.LayoutParams(0, -1, 1f).apply { if (i > 0) marginStart = dp(8) })
         }
-        for (k in chunk.size until perRow) row.addView(View(this@chipGrid), LinearLayout.LayoutParams(0, 1, 1f).apply { marginStart = dp(6) })
-        addView(row, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(6) })
+        for (k in chunk.size until perRow) row.addView(View(this@chipGrid), LinearLayout.LayoutParams(0, 1, 1f).apply { marginStart = dp(8) })
+        addView(row, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(8) })
     }
 }
 
@@ -570,20 +601,20 @@ internal fun MainActivity.omniPathButton(action: () -> Unit): View = LinearLayou
     foreground = selectableOverlay()
     background = roundedBtn(primary(), primary(), 14)
     elevation = dp(2).toFloat()
-    setPadding(dp(13), dp(5), dp(14), dp(5))
-    minimumHeight = dp(36)
+    setPadding(dp(15), dp(8), dp(16), dp(8))
+    minimumHeight = dp(42)
     setOnClickListener { action() }
     contentDescription = "Omni path"
     addView(TreeNetworkIconView(this@omniPathButton).apply { tint = onPrimary() },
-        LinearLayout.LayoutParams(dp(14), dp(14)))
+        LinearLayout.LayoutParams(dp(16), dp(16)))
     addView(TextView(this@omniPathButton).apply {
         text = "Omni path"
-        textSize = ts(10f)
+        textSize = ts(TypeScale.SP_LABEL)
         setTypeface(typeface, Typeface.BOLD)
         setTextColor(onPrimary())
-        setPadding(dp(7), 0, 0, 0)
+        setPadding(dp(8), 0, 0, 0)
     })
-    layoutParams = LinearLayout.LayoutParams(-2, dp(36)).apply { marginStart = dp(5) }
+    layoutParams = LinearLayout.LayoutParams(-2, dp(42)).apply { marginStart = dp(5) }
 }
 
 // ═══════════════════════════ Fast-scroll rail ═══════════════════════════
@@ -625,19 +656,19 @@ internal class RailTrackView(context: Context) : View(context) {
 
     private fun thumbHeight(): Float {
         val density = resources.displayMetrics.density
-        return max(density * 30f, height * 0.10f)
+        return max(density * 36f, height * 0.11f)
     }
 
     override fun onDraw(canvas: Canvas) {
         val w = width.toFloat()
         val density = resources.displayMetrics.density
-        val r = density * 2f
+        val r = density * 2.5f
         paint.color = trackColor
         canvas.drawRoundRect(w / 2f - r, 0f, w / 2f + r, height.toFloat(), r, r, paint)
         paint.color = thumbColor
         val th = thumbHeight()
         val top = progress * (height - th)
-        canvas.drawRoundRect(w / 2f - density * 3.5f, top, w / 2f + density * 3.5f, top + th, density * 3.5f, density * 3.5f, paint)
+        canvas.drawRoundRect(w / 2f - density * 4.5f, top, w / 2f + density * 4.5f, top + th, density * 4.5f, density * 4.5f, paint)
     }
 
     override fun onTouchEvent(event: MotionEvent): Boolean {
@@ -682,13 +713,13 @@ private fun MainActivity.railOf(track: View) = LinearLayout(this).apply {
 internal fun MainActivity.scrollRail(scroll: ScrollView): View {
     val track = RailTrackView(this).apply {
         trackColor = lineColor()
-        thumbColor = blend(primary(), cardBg(), 0.30f)
+        thumbColor = blend(primary(), cardBg(), 0.18f)
         onScrub = { p ->
             scroll.scrollTo(0, (p * maxScrollOf(scroll)).toInt())
             progress = p
         }
         onJump = { p -> scroll.smoothScrollTo(0, (p * maxScrollOf(scroll)).toInt()) }
-        layoutParams = LinearLayout.LayoutParams(dp(20), 0, 1f)
+        layoutParams = LinearLayout.LayoutParams(dp(24), 0, 1f)
     }
     val rail = railOf(track)
     fun sync() {
@@ -711,8 +742,8 @@ internal fun MainActivity.scrollRail(scroll: ScrollView): View {
 internal fun MainActivity.scrollRail(recycler: RecyclerView): View {
     val track = RailTrackView(this).apply {
         trackColor = lineColor()
-        thumbColor = blend(primary(), cardBg(), 0.30f)
-        layoutParams = LinearLayout.LayoutParams(dp(20), 0, 1f)
+        thumbColor = blend(primary(), cardBg(), 0.18f)
+        layoutParams = LinearLayout.LayoutParams(dp(24), 0, 1f)
     }
     val rail = railOf(track)
 

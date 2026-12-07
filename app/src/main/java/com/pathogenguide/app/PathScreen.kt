@@ -178,10 +178,10 @@ private fun MainActivity.buildPathWorkbench(model: PathModel) {
     val e = model.e
     val surface = LinearLayout(this).apply {
         orientation = LinearLayout.VERTICAL
-        background = rounded(cardBg(), Color.TRANSPARENT, 22)
+        background = rounded(cardBg(), Color.TRANSPARENT, 24)
         clipToOutline = true
     }
-    val header = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(12), dp(12), dp(12), dp(8)) }
+    val header = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(14), dp(14), dp(14), dp(10)) }
     val top = LinearLayout(this).apply { gravity = Gravity.CENTER_VERTICAL }
     top.addView(iconAction("←", fg(), false, "Back") { closeCarePath() })
     top.addView(eyebrow("OMNI PATH · CARE PATH"), LinearLayout.LayoutParams(0, -2, 1f).apply { marginStart = dp(8) })
@@ -192,16 +192,17 @@ private fun MainActivity.buildPathWorkbench(model: PathModel) {
     header.addView(top, LinearLayout.LayoutParams(-1, -2))
     header.addView(TextView(this).apply {
         text = e.name
-        textSize = ts(20f)
+        textSize = ts(TypeScale.SP_HEAD_SM)
         setTypeface(typeface, Typeface.BOLD)
         setTextColor(fg())
-        setPadding(dp(12), dp(6), dp(12), 0)
+        letterSpacing = -0.015f
+        setPadding(dp(12), dp(8), dp(12), 0)
     }, LinearLayout.LayoutParams(-1, -2))
     surface.addView(header, LinearLayout.LayoutParams(-1, -2))
     surface.addView(divider(), LinearLayout.LayoutParams(-1, dp(1)))
 
     val scroll = ScrollView(this)
-    val body = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(14), dp(12), dp(14), dp(28)) }
+    val body = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(16), dp(14), dp(16), dp(32)) }
 
     // The two views of the same structured data, shared with the condition page's embedded block
     // (v31): toggle, draft banner, the view itself, foot actions and fine print all live in
@@ -213,7 +214,7 @@ private fun MainActivity.buildPathWorkbench(model: PathModel) {
     // with quick motion, drag to scrub; no end buttons.
     val pageColumn = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
     pageColumn.addView(scroll, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f))
-    pageColumn.addView(scrollRail(scroll), LinearLayout.LayoutParams(dp(30), ViewGroup.LayoutParams.MATCH_PARENT))
+    pageColumn.addView(scrollRail(scroll), LinearLayout.LayoutParams(dp(32), ViewGroup.LayoutParams.MATCH_PARENT))
     surface.addView(pageColumn, LinearLayout.LayoutParams(-1, 0, 1f))
     pathOverlay = presentContentOverlay(surface, 760, 92) { closeCarePath() }
 }
@@ -242,38 +243,38 @@ internal fun MainActivity.carePathContent(container: LinearLayout, model: PathMo
     if (model.draftN > 0 || shippedDrafts > 0) {
         container.addView(LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            background = rounded(surfaceSoft(), accent(), 12)
-            setPadding(dp(12), dp(10), dp(12), dp(10))
+            background = rounded(blend(surfaceSoft(), accent(), 0.08f), accent(), 15)
+            setPadding(dp(15), dp(13), dp(15), dp(13))
             addView(TextView(this@carePathContent).apply {
                 text = buildString {
                     append("DRAFT")
                     val n = model.draftN + shippedDrafts
                     append(" · $n step${if (n == 1) "" else "s"} not yet reviewed")
                 }
-                textSize = ts(10f)
+                textSize = ts(TypeScale.SP_CAPTION)
                 setTypeface(typeface, Typeface.BOLD)
                 setTextColor(accent())
             })
             addView(TextView(this@carePathContent).apply {
                 text = "This timeline was derived automatically from the bundled sources (each step quotes the text it came from). It is not a reviewed guideline: check the timing and content, confirm the steps you trust and correct the rest against local protocols before clinical use."
-                textSize = ts(11.5f)
+                textSize = ts(TypeScale.SP_LABEL_LG)
                 setTextColor(fg())
-                setLineSpacing(0f, 1.15f)
-                setPadding(0, dp(4), 0, 0)
+                setLineSpacing(0f, 1.25f)
+                setPadding(0, dp(6), 0, 0)
             })
         }, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(12) })
     }
 
     if (cmpPathView == 0) renderSummaryList(container, model) else renderTimelineInto(container, model)
 
-    val foot = FlowLayout(this).apply { horizontalGap = dp(6); verticalGap = dp(6) }
+    val foot = FlowLayout(this).apply { horizontalGap = dp(7); verticalGap = dp(7) }
     foot.addView(detailAction("Add phase") { showStepEditor(model, null, null, "phase") })
     foot.addView(detailAction("Add top-level step") { showStepEditor(model, null, null, "step") })
     if (model.local.isNotEmpty()) foot.addView(detailAction("Rebuild draft") { confirmRebuild(model) })
     container.addView(foot, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(6) })
     container.addView(TextView(this).apply {
         text = "Bundled steps ship with the database and cannot be edited; your own steps are stored on this device only and appear under them."
-        textSize = ts(9.5f)
+        textSize = ts(TypeScale.SP_NANO_LG)
         setTextColor(muted())
         setPadding(0, dp(10), 0, 0)
     }, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(12) })
@@ -445,7 +446,7 @@ private fun MainActivity.summaryGroupRow(g: SummaryGroup): View {
     val row = LinearLayout(this).apply {
         orientation = LinearLayout.HORIZONTAL
         gravity = Gravity.CENTER_VERTICAL
-        setPadding(dp(2), dp(9), dp(2), dp(3))
+        setPadding(dp(2), dp(12), dp(2), dp(5))
         isClickable = true
         isFocusable = true
         foreground = selectableOverlay()
@@ -453,17 +454,17 @@ private fun MainActivity.summaryGroupRow(g: SummaryGroup): View {
         setOnClickListener { cmpPathView = 1; pathRerender() }
     }
     row.addView(View(this).apply { setBackgroundColor(primary()) },
-        LinearLayout.LayoutParams(dp(3), -2).apply { topMargin = dp(2); bottomMargin = dp(2) })
+        LinearLayout.LayoutParams(dp(4), -2).apply { topMargin = dp(2); bottomMargin = dp(2) })
     val col = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
     col.addView(TextView(this).apply {
         text = if (g.phaseTitles.isNotEmpty()) g.phaseTitles.joinToString("  ·  ") else g.key
-        textSize = ts(13f)
+        textSize = ts(TypeScale.SP_BODY_MD)
         setTypeface(typeface, Typeface.BOLD)
         setTextColor(fg())
     })
     if (g.phaseTitles.size > 1) col.addView(TextView(this).apply {
         text = "${g.phaseTitles.size} phases share this window"
-        textSize = ts(9f)
+        textSize = ts(TypeScale.SP_NANO)
         setTextColor(muted())
         setPadding(0, dp(1), 0, 0)
     })
@@ -471,7 +472,7 @@ private fun MainActivity.summaryGroupRow(g: SummaryGroup): View {
     if (g.timed) row.addView(timingChip(g.key))
     row.addView(TextView(this).apply {
         text = "${g.lines.size} step${if (g.lines.size == 1) "" else "s"}"
-        textSize = ts(10f)
+        textSize = ts(TypeScale.SP_CAPTION)
         setTextColor(muted())
         setPadding(dp(8), 0, dp(2), 0)
     })
@@ -481,7 +482,9 @@ private fun MainActivity.summaryGroupRow(g: SummaryGroup): View {
 private fun MainActivity.summaryStepRow(model: PathModel, step: PathStep, depth: Int): View {
     val row = LinearLayout(this).apply {
         orientation = LinearLayout.HORIZONTAL
-        setPadding(dp(6 + depth * 14), dp(3), dp(2), dp(3))
+        minHeight = dp(38)
+        gravity = Gravity.CENTER_VERTICAL
+        setPadding(dp(6 + depth * 14), dp(5), dp(2), dp(5))
         isClickable = true
         isFocusable = true
         foreground = selectableOverlay()
@@ -492,10 +495,10 @@ private fun MainActivity.summaryStepRow(model: PathModel, step: PathStep, depth:
         LinearLayout.LayoutParams(dp(2), -2).apply { topMargin = dp(4); bottomMargin = dp(4) })
     row.addView(TextView(this).apply {
         text = model.summaryOf(step)
-        textSize = ts(11.5f)
+        textSize = ts(TypeScale.SP_LABEL_LG)
         setTextColor(fg())
-        setLineSpacing(0f, 1.15f)
-        setPadding(dp(9), 0, 0, 0)
+        setLineSpacing(0f, 1.25f)
+        setPadding(dp(10), 0, 0, 0)
     }, LinearLayout.LayoutParams(0, -2, 1f))
     return row
 }
@@ -513,7 +516,7 @@ private fun MainActivity.renderTree(container: LinearLayout, steps: List<PathSte
 private fun MainActivity.renderStepNode(container: LinearLayout, step: PathStep, depth: Int, children: Map<Long, List<PathStep>>, model: PathModel, byId: Map<Long, PathStep>) {
     val childSteps = children[step.id] ?: emptyList()
     container.addView(stepRow(step, depth, childSteps.size, model, byId),
-        LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(5); marginStart = dp(depth * 12) })
+        LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(7); marginStart = dp(depth * 12) })
     if (pathCollapsed.contains(pathKey(step))) return
     childSteps.forEach { child -> renderStepNode(container, child, depth + 1, children, model, byId) }
 }
@@ -538,11 +541,11 @@ private fun MainActivity.stepRow(step: PathStep, depth: Int, childCount: Int, mo
     val card = LinearLayout(this).apply {
         orientation = LinearLayout.VERTICAL
         background = rounded(
-            if (step.isPhase) surfaceSoft() else cardBg(),
+            if (step.isPhase) blend(surfaceSoft(), primary(), 0.06f) else cardBg(),
             if (step.isHidden) Color.TRANSPARENT else if (step.isPhase) primary() else lineColor(),
-            12
+            14
         )
-        setPadding(dp(10), dp(9), dp(10), dp(9))
+        setPadding(dp(13), dp(11), dp(13), dp(11))
         alpha = if (step.isHidden) 0.5f else 1f
     }
 
@@ -555,11 +558,11 @@ private fun MainActivity.stepRow(step: PathStep, depth: Int, childCount: Int, mo
         ) {
             if (pathCollapsed.contains(pathKey(step))) pathCollapsed.remove(pathKey(step)) else pathCollapsed.add(pathKey(step))
             pathRerender()
-        }, LinearLayout.LayoutParams(dp(28), dp(26)).apply { marginEnd = dp(3) })
+        }, LinearLayout.LayoutParams(dp(34), dp(34)).apply { marginEnd = dp(5) })
     }
     headRow.addView(TextView(this).apply {
         text = step.title
-        textSize = ts(if (step.isPhase) 13f else 12f)
+        textSize = ts(if (step.isPhase) TypeScale.SP_BODY_MD else TypeScale.SP_BODY_SM)
         setTypeface(typeface, if (step.isPhase) Typeface.BOLD else Typeface.NORMAL)
         setTextColor(fg())
     }, LinearLayout.LayoutParams(0, -2, 1f))
@@ -569,7 +572,7 @@ private fun MainActivity.stepRow(step: PathStep, depth: Int, childCount: Int, mo
     if (whenText.isNotBlank()) headRow.addView(timingChip(whenText))
     card.addView(headRow, LinearLayout.LayoutParams(-1, -2))
 
-    val tags = FlowLayout(this).apply { horizontalGap = dp(5); verticalGap = dp(4) }
+    val tags = FlowLayout(this).apply { horizontalGap = dp(7); verticalGap = dp(5) }
     if (step.refEntityId != null) {
         val refName = model.names[step.refEntityId] ?: step.refEntityId ?: ""
         tags.addView(refChip(step.refEntityId ?: "", refName))
@@ -593,12 +596,12 @@ private fun MainActivity.stepRow(step: PathStep, depth: Int, childCount: Int, mo
         if (step.shipped && step.reviewStatus == 1) catAccent() else muted()
     ))
     if (step.refRelation.isNotBlank() && step.refRelation != "manual") tags.addView(miniTag("derived from ${step.refRelation}", muted()))
-    card.addView(tags, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(5) })
+    card.addView(tags, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(7) })
 
     if (step.detail.isNotBlank()) {
         card.addView(TextView(this).apply {
             text = step.detail.noAdded()
-            textSize = ts(11.5f)
+            textSize = ts(TypeScale.SP_LABEL_LG)
             setTextColor(muted())
             setLineSpacing(0f, 1.15f)
             setPadding(0, dp(5), 0, 0)
@@ -612,7 +615,7 @@ private fun MainActivity.stepRow(step: PathStep, depth: Int, childCount: Int, mo
     if (!findings.isNullOrEmpty()) {
         card.addView(TextView(this).apply {
             text = "Expected findings\n" + findings.joinToString("\n") { "\u2022 " + it.text }
-            textSize = ts(11f)
+            textSize = ts(TypeScale.SP_LABEL)
             setTextColor(fg())
             setLineSpacing(0f, 1.2f)
             setPadding(0, dp(5), 0, 0)
@@ -634,7 +637,7 @@ private fun MainActivity.stepRow(step: PathStep, depth: Int, childCount: Int, mo
         }
         card.addView(TextView(this).apply {
             text = "Dosing (reference)\n" + lines.joinToString("\n")
-            textSize = ts(11f)
+            textSize = ts(TypeScale.SP_LABEL)
             setTextColor(fg())
             setLineSpacing(0f, 1.2f)
             setPadding(0, dp(5), 0, 0)
@@ -644,7 +647,7 @@ private fun MainActivity.stepRow(step: PathStep, depth: Int, childCount: Int, mo
     if (!attrs.isNullOrEmpty()) {
         card.addView(TextView(this).apply {
             text = "Details\n" + attrs.joinToString("\n") { "\u2022 " + attrKeyDisplay(it.key) + ": " + it.value.noAdded() }
-            textSize = ts(11f)
+            textSize = ts(TypeScale.SP_LABEL)
             setTextColor(fg())
             setLineSpacing(0f, 1.2f)
             setPadding(0, dp(5), 0, 0)
@@ -662,7 +665,7 @@ private fun MainActivity.stepRow(step: PathStep, depth: Int, childCount: Int, mo
         card.addView(TextView(this).apply {
             text = "Source" + (if (provs.size == 1) "" else "s (" + provs.size + ")") + "\n" +
                 lines.joinToString("\n") + (if (extra > 0) "\n\u2022 +$extra more" else "")
-            textSize = ts(10f)
+            textSize = ts(TypeScale.SP_CAPTION)
             setTextColor(muted())
             setLineSpacing(0f, 1.15f)
             setPadding(0, dp(6), 0, 0)
@@ -686,7 +689,7 @@ private fun MainActivity.stepRow(step: PathStep, depth: Int, childCount: Int, mo
     } else {
         card.addView(TextView(this).apply {
             text = "Bundled step — read-only."
-            textSize = ts(9f)
+            textSize = ts(TypeScale.SP_NANO)
             setTextColor(muted())
             setPadding(0, dp(6), 0, 0)
         }, LinearLayout.LayoutParams(-1, -2))
@@ -700,24 +703,26 @@ private fun MainActivity.stepRow(step: PathStep, depth: Int, childCount: Int, mo
 
 private fun MainActivity.timingChip(text: String): View = TextView(this).apply {
     this.text = text
-    textSize = ts(9.5f)
+    textSize = ts(TypeScale.SP_NANO_LG)
     setTypeface(typeface, Typeface.BOLD)
     setTextColor(primary())
     gravity = Gravity.CENTER
-    setPadding(dp(8), dp(3), dp(8), dp(3))
-    background = roundedBtn(surfaceSoft(), primary(), 99)
+    minHeight = dp(28)
+    setPadding(dp(10), dp(4), dp(10), dp(4))
+    background = roundedBtn(blend(surfaceSoft(), primary(), 0.08f), primary(), 99)
     layoutParams = LinearLayout.LayoutParams(-2, -2).apply { marginStart = dp(6) }
 }
 
 private fun MainActivity.refChip(refId: String, refName: String): View = TextView(this).apply {
     this.text = refName
-    textSize = ts(9.5f)
+    textSize = ts(TypeScale.SP_NANO_LG)
     setTypeface(typeface, Typeface.BOLD)
     val tone = typeColor(refId.substringBefore(':'))
     setTextColor(tone)
     gravity = Gravity.CENTER
-    setPadding(dp(8), dp(3), dp(8), dp(3))
-    background = roundedBtn(cardBg(), tone, 99)
+    minHeight = dp(30)
+    setPadding(dp(10), dp(5), dp(10), dp(5))
+    background = roundedBtn(blend(surfaceSoft(), tone, 0.07f), tone, 99)
     isClickable = true
     foreground = selectableOverlay()
     contentDescription = "Open $refName"
@@ -729,18 +734,20 @@ private fun MainActivity.refChip(refId: String, refName: String): View = TextVie
 
 private fun MainActivity.miniTag(text: String, color: Int): View = TextView(this).apply {
     this.text = text
-    textSize = ts(9f)
+    textSize = ts(TypeScale.SP_NANO_LG)
+    setTypeface(typeface, Typeface.BOLD)
     setTextColor(color)
-    setPadding(0, dp(2), 0, dp(2))
+    setPadding(dp(7), dp(3), dp(7), dp(3))
+    background = roundedBtn(surfaceSoft(), Color.TRANSPARENT, 99)
 }
 
 private fun MainActivity.sectionCaption(text: String): View = TextView(this).apply {
     this.text = text
-    textSize = ts(9.5f)
+    textSize = ts(TypeScale.SP_NANO_LG)
     setTypeface(typeface, Typeface.BOLD)
     letterSpacing = 0.10f
     setTextColor(muted())
-    setPadding(0, dp(10), 0, dp(6))
+    setPadding(0, dp(13), 0, dp(7))
 }
 
 // ───────────── step actions (async, all writes on Dispatchers.IO) ─────────────
@@ -780,10 +787,10 @@ internal fun MainActivity.pathDelete(id: Long, title: String = "this step") {
 internal fun MainActivity.showStepEditor(model: PathModel, existing: PathStep?, parentId: Long?, kind: String) {
     closePathEditor()
     val form = ScrollView(this).apply {
-        background = rounded(cardBg(), Color.TRANSPARENT, 18)
+        background = rounded(cardBg(), Color.TRANSPARENT, 20)
         clipToOutline = true
     }
-    val body = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(16), dp(14), dp(16), dp(16)) }
+    val body = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(19), dp(17), dp(19), dp(19)) }
 
     body.addView(TextView(this).apply {
         text = when {
@@ -792,34 +799,34 @@ internal fun MainActivity.showStepEditor(model: PathModel, existing: PathStep?, 
             parentId == null -> "Add top-level step"
             else -> "Add sub-step"
         }
-        textSize = ts(15f)
+        textSize = ts(TypeScale.SP_SUBHEAD_SM)
         setTypeface(typeface, Typeface.BOLD)
         setTextColor(fg())
     })
     body.addView(TextView(this).apply {
         text = model.e.name
-        textSize = ts(10f)
+        textSize = ts(TypeScale.SP_CAPTION)
         setTextColor(muted())
         setPadding(0, dp(3), 0, dp(8))
     }, LinearLayout.LayoutParams(-1, -2))
 
     fun fieldLabel(text: String): TextView = TextView(this).apply {
         this.text = text
-        textSize = ts(9.5f)
+        textSize = ts(TypeScale.SP_NANO_LG)
         setTypeface(typeface, Typeface.BOLD)
         letterSpacing = 0.08f
         setTextColor(muted())
-        setPadding(0, dp(10), 0, dp(4))
+        setPadding(0, dp(13), 0, dp(5))
     }
 
     fun input(lines: Int): EditText = EditText(this).apply {
         inputType = InputType.TYPE_CLASS_TEXT or
             (if (lines > 1) InputType.TYPE_TEXT_FLAG_MULTI_LINE or InputType.TYPE_TEXT_FLAG_CAP_SENTENCES
             else InputType.TYPE_TEXT_FLAG_CAP_SENTENCES)
-        textSize = ts(13f)
+        textSize = ts(TypeScale.SP_BODY_MD)
         setTextColor(fg())
-        background = rounded(bg(), lineColor(), 10)
-        setPadding(dp(10), dp(9), dp(10), dp(9))
+        background = rounded(bg(), lineColor(), 12)
+        setPadding(dp(13), dp(11), dp(13), dp(11))
         if (lines > 1) { minLines = lines; gravity = Gravity.TOP } else setSingleLine(true)
         setLineSpacing(0f, 1.15f)
     }
@@ -880,18 +887,18 @@ private fun MainActivity.confirmRebuild(model: PathModel) {
     closePathEditor()
     val card = LinearLayout(this).apply {
         orientation = LinearLayout.VERTICAL
-        background = rounded(cardBg(), Color.TRANSPARENT, 18)
-        setPadding(dp(16), dp(16), dp(16), dp(16))
+        background = rounded(cardBg(), Color.TRANSPARENT, 20)
+        setPadding(dp(19), dp(19), dp(19), dp(19))
     }
     card.addView(TextView(this).apply {
         text = "Rebuild draft?"
-        textSize = ts(15f)
+        textSize = ts(TypeScale.SP_UI)
         setTypeface(typeface, Typeface.BOLD)
         setTextColor(fg())
     })
     card.addView(TextView(this).apply {
         text = "All local steps of this care path — including confirmed ones — are replaced by a thin draft derived from the condition's linked organisms and therapies. Bundled shipped steps are not affected."
-        textSize = ts(12f)
+        textSize = ts(TypeScale.SP_BODY_SM)
         setTextColor(muted())
         setLineSpacing(0f, 1.15f)
         setPadding(0, dp(8), 0, 0)

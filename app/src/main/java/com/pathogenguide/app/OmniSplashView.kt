@@ -70,14 +70,14 @@ internal class OmniSplashView(context: Context, private val darkTheme: Boolean) 
     val finished = CompletableDeferred<Unit>()
 
     // ───────── Theme colours (same values as the HTML dark/light themes) ─────────
-    private val bgColor = if (darkTheme) Color.parseColor("#0b0c16") else Color.parseColor("#f2f4f8")
-    private val emblemColor = if (darkTheme) Color.WHITE else Color.parseColor("#0f1424")
+    private val bgColor = if (darkTheme) Color.parseColor("#102422") else Color.parseColor("#F5F8F7")
+    private val emblemColor = if (darkTheme) Color.parseColor("#E8F4F1") else Color.parseColor("#163331")
     private val titleColor = emblemColor
-    private val subtitleColor = if (darkTheme) Color.parseColor("#8c93a6") else Color.parseColor("#5a6275")
-    private val statusColor = if (darkTheme) Color.argb(140, 255, 255, 255) else Color.argb(148, 15, 20, 36)
-    private val dotBase = if (darkTheme) intArrayOf(148, 163, 184, 56) else intArrayOf(100, 116, 139, 61)
-    private val dotActive = if (darkTheme) intArrayOf(203, 213, 225, 189) else intArrayOf(51, 65, 85, 179)
-    private val titleGlow = if (darkTheme) Color.argb(71, 0, 229, 255) else Color.argb(51, 0, 95, 215)
+    private val subtitleColor = if (darkTheme) Color.parseColor("#A7C0BA") else Color.parseColor("#4E6863")
+    private val statusColor = if (darkTheme) Color.argb(178, 232, 244, 241) else Color.argb(178, 22, 51, 49)
+    private val dotBase = if (darkTheme) intArrayOf(167, 192, 186, 62) else intArrayOf(96, 117, 114, 66)
+    private val dotActive = if (darkTheme) intArrayOf(232, 244, 241, 205) else intArrayOf(22, 51, 49, 196)
+    private val titleGlow = if (darkTheme) Color.argb(64, 13, 148, 136) else Color.argb(46, 13, 148, 136)
 
     private val density = resources.displayMetrics.density
     private fun dp(v: Float) = v * density
@@ -170,7 +170,7 @@ internal class OmniSplashView(context: Context, private val darkTheme: Boolean) 
     }
 
     private fun buildDots(w: Int, h: Int) {
-        val spacing = dp(22f)
+        val spacing = dp(23f)
         val cols = kotlin.math.ceil(w / spacing).toInt() + 1
         val rows = kotlin.math.ceil(h / spacing).toInt() + 1
         val offX = (w - (cols - 1) * spacing) / 2f
@@ -390,7 +390,7 @@ internal class OmniSplashView(context: Context, private val darkTheme: Boolean) 
         activePoints.removeAll { now - it.time >= 140 }
         swipeWake.removeAll { now - it.time >= 650 }
         val radiusI = dp(76f)
-        val base = dp(1.5f)
+        val base = dp(1.65f)
         for (d in dots) {
             var best = 0f
             for (p in activePoints) {

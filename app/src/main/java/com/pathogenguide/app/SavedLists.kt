@@ -127,20 +127,21 @@ internal fun MainActivity.refreshSavedLists() {
 
 internal fun MainActivity.savedRow(icon: String, title: String, subtitle: String, iconColor: Int, trailing: View? = null, onClick: () -> Unit): View {
     val glyph = TextView(this).apply {
-        text = icon; textSize = ts(14f); gravity = Gravity.CENTER; setTextColor(iconColor); background = rounded(surfaceSoft(), Color.TRANSPARENT, 9)
+        text = icon; textSize = ts(TypeScale.SP_BODY_LG); gravity = Gravity.CENTER; setTextColor(iconColor); background = rounded(surfaceSoft(), blend(lineColor(), iconColor, 0.35f), 11)
     }
     return savedRowShell(glyph, title, subtitle, trailing, onClick)
 }
 
 /** The row both [savedRow] variants share: a 32 dp leading box, a two-line title block and an optional trailing view. */
 private fun MainActivity.savedRowShell(leading: View, title: String, subtitle: String, trailing: View?, onClick: () -> Unit): View {
-    val row = LinearLayout(this).apply { gravity = Gravity.CENTER_VERTICAL; isClickable = true; foreground = selectableOverlay(); setPadding(dp(4), dp(2), dp(0), dp(2)); setOnClickListener { onClick() } }
-    row.addView(leading, LinearLayout.LayoutParams(dp(32), dp(32)))
-    val copy = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(10), 0, dp(8), 0) }
-    copy.addView(TextView(this).apply { text = title; textSize = ts(12f); setTypeface(typeface, Typeface.BOLD); setTextColor(fg()); maxLines = 1; ellipsize = android.text.TextUtils.TruncateAt.END })
-    copy.addView(TextView(this).apply { text = subtitle; textSize = ts(10f); setTextColor(muted()); maxLines = 1; ellipsize = android.text.TextUtils.TruncateAt.END; setPadding(0, dp(2), 0, 0) })
-    row.addView(copy, LinearLayout.LayoutParams(0, dp(44), 1f))
-    trailing?.let { row.addView(it, LinearLayout.LayoutParams(dp(30), dp(44))) }
+    val row = LinearLayout(this).apply { gravity = Gravity.CENTER_VERTICAL; isClickable = true; isFocusable = true; foreground = selectableOverlay(); background = rounded(cardBg(), lineColor(), 13); setPadding(dp(8), dp(6), dp(4), dp(6)); setOnClickListener { onClick() } }
+    row.addView(leading, LinearLayout.LayoutParams(dp(38), dp(38)))
+    val copy = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER_VERTICAL; setPadding(dp(12), 0, dp(8), 0) }
+    copy.addView(TextView(this).apply { text = title; textSize = ts(TypeScale.SP_BODY_MD); setTypeface(typeface, Typeface.BOLD); setTextColor(fg()); maxLines = 1; ellipsize = android.text.TextUtils.TruncateAt.END })
+    copy.addView(TextView(this).apply { text = subtitle; textSize = ts(TypeScale.SP_CAPTION_LG); setTextColor(muted()); maxLines = 1; ellipsize = android.text.TextUtils.TruncateAt.END; setPadding(0, dp(2), 0, 0) })
+    row.addView(copy, LinearLayout.LayoutParams(0, dp(50), 1f))
+    trailing?.let { row.addView(it, LinearLayout.LayoutParams(dp(40), dp(50))) }
+    row.layoutParams = LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(8) }
     return row
 }
 
@@ -151,24 +152,24 @@ internal fun MainActivity.omniPathRowIcon(color: Int): View = TreeNetworkIconVie
  *  the Omni path tab's selection rows so the tab's mark stays consistent everywhere. */
 internal fun MainActivity.savedRow(icon: View, title: String, subtitle: String, trailing: View? = null, onClick: () -> Unit): View {
     val leading = FrameLayout(this).apply {
-        background = rounded(surfaceSoft(), Color.TRANSPARENT, 9)
-        addView(icon, FrameLayout.LayoutParams(dp(18), dp(18), Gravity.CENTER))
+        background = rounded(surfaceSoft(), blend(lineColor(), primary(), 0.35f), 11)
+        addView(icon, FrameLayout.LayoutParams(dp(21), dp(21), Gravity.CENTER))
     }
     return savedRowShell(leading, title, subtitle, trailing, onClick)
 }
 
 internal fun MainActivity.savedDeleteAction(onClick: () -> Unit) = TextView(this).apply {
-    text = "×"; textSize = ts(18f); gravity = Gravity.CENTER; setTextColor(muted()); setOnClickListener { onClick() }
+    text = "×"; textSize = ts(TypeScale.SP_SUBHEAD_SM); gravity = Gravity.CENTER; setTextColor(muted()); setOnClickListener { onClick() }
 }
 
 internal fun MainActivity.emptySaved(icon: String, title: String, subtitle: String): View = LinearLayout(this).apply {
     orientation = LinearLayout.VERTICAL
     gravity = Gravity.CENTER
-    setPadding(dp(10), dp(18), dp(10), dp(18))
-    background = dashedRounded(lineColor(), 11)
-    addView(TextView(this@emptySaved).apply { text = icon; textSize = ts(20f); setTextColor(primary()) })
-    addView(TextView(this@emptySaved).apply { text = title; textSize = ts(11f); setTypeface(typeface, Typeface.BOLD); setTextColor(fg()); setPadding(0, dp(2), 0, 0) })
-    addView(TextView(this@emptySaved).apply { text = subtitle; textSize = ts(9f); setTextColor(muted()); gravity = Gravity.CENTER; setPadding(0, dp(2), 0, 0) })
+    setPadding(dp(14), dp(22), dp(14), dp(22))
+    background = dashedRounded(blend(lineColor(), primary(), 0.30f), 14)
+    addView(TextView(this@emptySaved).apply { text = icon; textSize = ts(TypeScale.SP_HEAD_SM); setTextColor(primary()) })
+    addView(TextView(this@emptySaved).apply { text = title; textSize = ts(TypeScale.SP_LABEL); setTypeface(typeface, Typeface.BOLD); setTextColor(fg()); setPadding(0, dp(2), 0, 0) })
+    addView(TextView(this@emptySaved).apply { text = subtitle; textSize = ts(TypeScale.SP_CAPTION); setTextColor(muted()); gravity = Gravity.CENTER; setLineSpacing(0f, 1.2f); setPadding(0, dp(4), 0, 0) })
 }
 
 internal fun MainActivity.libraryStats(): View = LinearLayout(this).apply {
@@ -183,12 +184,12 @@ internal fun MainActivity.libraryStats(): View = LinearLayout(this).apply {
         val box = LinearLayout(this@libraryStats).apply {
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.CENTER
-            background = rounded(surfaceSoft(), Color.TRANSPARENT, 10)
-            setPadding(dp(6), dp(10), dp(6), dp(10))
+            background = rounded(surfaceSoft(), blend(lineColor(), primary(), 0.30f), 13)
+            setPadding(dp(7), dp(12), dp(7), dp(12))
         }
-        box.addView(TextView(this@libraryStats).apply { text = value; textSize = ts(13f); setTypeface(typeface, Typeface.BOLD); setTextColor(primary()); gravity = Gravity.CENTER })
-        box.addView(TextView(this@libraryStats).apply { text = label; textSize = ts(8f); setTextColor(muted()); gravity = Gravity.CENTER; setPadding(0, dp(3), 0, 0) })
-        addView(box, LinearLayout.LayoutParams(0, dp(58), 1f).apply { if (i > 0) marginStart = dp(7) })
+        box.addView(TextView(this@libraryStats).apply { text = value; textSize = ts(TypeScale.SP_UI); setTypeface(typeface, Typeface.BOLD); setTextColor(primary()); gravity = Gravity.CENTER })
+        box.addView(TextView(this@libraryStats).apply { text = label; textSize = ts(TypeScale.SP_NANO_LG); setTextColor(muted()); gravity = Gravity.CENTER; setPadding(0, dp(3), 0, 0) })
+        addView(box, LinearLayout.LayoutParams(0, dp(66), 1f).apply { if (i > 0) marginStart = dp(8) })
     }
 }
 
@@ -200,8 +201,8 @@ internal fun MainActivity.addMenuSection(parent: LinearLayout, title: String, bl
 internal fun MainActivity.menuTitleRow(title: String, subtitle: String, actionLabel: String, action: () -> Unit): View = LinearLayout(this).apply {
     gravity = Gravity.CENTER_VERTICAL
     val copy = LinearLayout(this@menuTitleRow).apply { orientation = LinearLayout.VERTICAL }
-    copy.addView(TextView(this@menuTitleRow).apply { text = title; textSize = ts(14f); setTypeface(typeface, Typeface.BOLD); setTextColor(fg()) })
-    copy.addView(TextView(this@menuTitleRow).apply { text = subtitle; textSize = ts(10f); setTextColor(muted()); setPadding(0, dp(3), 0, 0) })
+    copy.addView(TextView(this@menuTitleRow).apply { text = title; textSize = ts(TypeScale.SP_BODY_LG); setTypeface(typeface, Typeface.BOLD); setTextColor(fg()) })
+    copy.addView(TextView(this@menuTitleRow).apply { text = subtitle; textSize = ts(TypeScale.SP_CAPTION); setTextColor(muted()); setPadding(0, dp(3), 0, 0) })
     addView(copy, LinearLayout.LayoutParams(0, -2, 1f))
     addView(textButton(actionLabel, action))
 }
@@ -209,21 +210,22 @@ internal fun MainActivity.menuTitleRow(title: String, subtitle: String, actionLa
 internal fun MainActivity.menuAction(icon: String, title: String, subtitle: String, compact: Boolean = false, action: () -> Unit): View = LinearLayout(this).apply {
     orientation = if (compact) LinearLayout.VERTICAL else LinearLayout.HORIZONTAL
     gravity = Gravity.CENTER_VERTICAL or (if (compact) Gravity.CENTER_HORIZONTAL else Gravity.START)
-    setPadding(dp(10), dp(9), dp(10), dp(9))
-    background = roundedBtn(cardBg(), lineColor(), 13)
+    setPadding(dp(12), dp(11), dp(12), dp(11))
+    background = roundedBtn(cardBg(), lineColor(), 15)
+    elevation = dp(1).toFloat()
     foreground = selectableOverlay()
     isClickable = true
     setOnClickListener { action() }
-    val iconView = TextView(this@menuAction).apply { text = icon; textSize = ts(17f); gravity = Gravity.CENTER; setTextColor(primary()); background = roundedBtn(surfaceSoft(), Color.TRANSPARENT, 10) }
-    addView(iconView, LinearLayout.LayoutParams(dp(34), dp(34)))
+    val iconView = TextView(this@menuAction).apply { text = icon; textSize = ts(TypeScale.SP_ITEM_LG); gravity = Gravity.CENTER; setTextColor(primary()); background = roundedBtn(surfaceSoft(), blend(lineColor(), primary(), 0.35f), 12) }
+    addView(iconView, LinearLayout.LayoutParams(dp(40), dp(40)))
     val copy = LinearLayout(this@menuAction).apply {
         orientation = LinearLayout.VERTICAL
         if (compact) { gravity = Gravity.CENTER_HORIZONTAL; setPadding(0, dp(6), 0, 0) } else setPadding(dp(10), 0, 0, 0)
     }
-    copy.addView(TextView(this@menuAction).apply { text = title; textSize = ts(11f); setTypeface(typeface, Typeface.BOLD); setTextColor(fg()); if (compact) gravity = Gravity.CENTER })
-    if (!compact) copy.addView(TextView(this@menuAction).apply { text = subtitle; textSize = ts(9f); setTextColor(muted()); setPadding(0, dp(3), 0, 0) })
+    copy.addView(TextView(this@menuAction).apply { text = title; textSize = ts(TypeScale.SP_BODY_SM); setTypeface(typeface, Typeface.BOLD); setTextColor(fg()); if (compact) gravity = Gravity.CENTER })
+    if (!compact) copy.addView(TextView(this@menuAction).apply { text = subtitle; textSize = ts(TypeScale.SP_CAPTION); setTextColor(muted()); setLineSpacing(0f, 1.18f); setPadding(0, dp(3), 0, 0) })
     if (compact) addView(copy, LinearLayout.LayoutParams(-2, -2)) else addView(copy, LinearLayout.LayoutParams(0, -2, 1f))
-    layoutParams = LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(8) }
+    layoutParams = LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(10) }
 }
 
 internal fun MainActivity.updateCompareBar() {

@@ -60,25 +60,25 @@ import kotlin.math.min
 internal fun MainActivity.themeToggleRow(): View {
     val row = LinearLayout(this).apply {
         gravity = Gravity.CENTER
-        setPadding(dp(10), dp(10), dp(10), dp(10))
-        background = rounded(surfaceSoft(), Color.TRANSPARENT, 13)
+        setPadding(dp(12), dp(12), dp(12), dp(12))
+        background = rounded(surfaceSoft(), blend(lineColor(), primary(), 0.30f), 15)
     }
-    row.addView(TextView(this).apply { text = "☀"; textSize = ts(17f); setTextColor(muted()) }, LinearLayout.LayoutParams(dp(36), dp(36)))
+    row.addView(TextView(this).apply { text = "☀"; textSize = ts(TypeScale.SP_ITEM_LG); setTextColor(muted()) }, LinearLayout.LayoutParams(dp(36), dp(36)))
     val track = FrameLayout(this).apply { background = rounded(if (dark) primary() else bg(), lineColor(), 99) }
     val thumb = TextView(this).apply {
         text = if (dark) "☾" else "☀"
-        textSize = ts(12f)
+        textSize = ts(TypeScale.SP_BODY_SM)
         gravity = Gravity.CENTER
         setTextColor(primary())
         background = rounded(Color.WHITE, Color.TRANSPARENT, 99)
         elevation = dp(3).toFloat()
     }
-    track.addView(thumb, FrameLayout.LayoutParams(dp(28), dp(28)).apply {
+    track.addView(thumb, FrameLayout.LayoutParams(dp(32), dp(32)).apply {
         gravity = if (dark) Gravity.END else Gravity.START
         marginStart = dp(2); marginEnd = dp(2); topMargin = dp(2)
     })
-    row.addView(track, LinearLayout.LayoutParams(dp(62), dp(32)).apply { marginStart = dp(7); marginEnd = dp(7) })
-    row.addView(TextView(this).apply { text = "☾"; textSize = ts(17f); setTextColor(muted()) }, LinearLayout.LayoutParams(dp(36), dp(36)))
+    row.addView(track, LinearLayout.LayoutParams(dp(68), dp(36)).apply { marginStart = dp(8); marginEnd = dp(8) })
+    row.addView(TextView(this).apply { text = "☾"; textSize = ts(TypeScale.SP_ITEM_LG); setTextColor(muted()) }, LinearLayout.LayoutParams(dp(36), dp(36)))
     row.setOnClickListener {
         dark = !dark
         getPreferences(0).edit().putBoolean("dark", dark).apply()
@@ -194,18 +194,18 @@ internal fun MainActivity.showThemeStudio() {
 
     val surface = LinearLayout(this).apply {
         orientation = LinearLayout.VERTICAL
-        background = rounded(cardBg(), Color.TRANSPARENT, 22)
+        background = rounded(cardBg(), Color.TRANSPARENT, 24)
         clipToOutline = true
     }
     val head = LinearLayout(this).apply {
         gravity = Gravity.CENTER_VERTICAL
-        setPadding(dp(18), dp(14), dp(12), dp(12))
+        setPadding(dp(19), dp(16), dp(14), dp(14))
     }
     val titles = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
     titles.addView(eyebrow("THEMES"))
     titles.addView(TextView(this).apply {
         text = "Theme studio"
-        textSize = ts(20f)
+        textSize = ts(TypeScale.SP_HEAD_SM)
         setTypeface(typeface, Typeface.BOLD)
         setTextColor(fg())
         setPadding(0, dp(2), 0, 0)
@@ -220,14 +220,14 @@ internal fun MainActivity.showThemeStudio() {
     studioScroll = scroll
     val body = LinearLayout(this).apply {
         orientation = LinearLayout.VERTICAL
-        setPadding(dp(18), dp(14), dp(18), dp(30))
+        setPadding(dp(19), dp(16), dp(19), dp(34))
     }
 
     // Live preview: shows as many real cards as "cards per row" plus sample controls.
     val previewBox = LinearLayout(this).apply {
         orientation = LinearLayout.VERTICAL
-        setPadding(dp(10), dp(10), dp(10), dp(12))
-        background = rounded(bg(), lineColor(), 16)
+        setPadding(dp(12), dp(12), dp(12), dp(14))
+        background = rounded(bg(), blend(lineColor(), primary(), 0.30f), 18)
     }
     val previewRow = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; isBaselineAligned = false }
     organismsOf(knowledge()?.browse(KnowledgeDb.BrowseSpec(listOf("ORG")), homeSpan(), 0).orEmpty()).forEachIndexed { i, o ->
@@ -235,8 +235,8 @@ internal fun MainActivity.showThemeStudio() {
     }
     previewBox.addView(previewRow, LinearLayout.LayoutParams(-1, -2))
     val samples = LinearLayout(this).apply { gravity = Gravity.CENTER_VERTICAL; setPadding(0, dp(10), 0, 0) }
-    samples.addView(primaryButton("Primary") {}.apply { layoutParams = LinearLayout.LayoutParams(-2, dp(36)) })
-    samples.addView(smallButton("Secondary") {}.apply { layoutParams = LinearLayout.LayoutParams(-2, dp(34)).apply { marginStart = dp(8) } })
+    samples.addView(primaryButton("Primary") {}.apply { layoutParams = LinearLayout.LayoutParams(-2, dp(42)) })
+    samples.addView(smallButton("Secondary") {}.apply { layoutParams = LinearLayout.LayoutParams(-2, dp(38)).apply { marginStart = dp(8) } })
     samples.addView(categoryChip("Chip", true) {}.apply { layoutParams = LinearLayout.LayoutParams(-2, -2).apply { marginStart = dp(8) } })
     previewBox.addView(samples, LinearLayout.LayoutParams(-1, -2))
     val blocker = BlockTouchFrame(this).apply { addView(previewBox, FrameLayout.LayoutParams(-1, -2)) }
@@ -320,23 +320,23 @@ internal fun MainActivity.showThemeStudio() {
 
 internal fun MainActivity.studioHeading(title: String, hint: String? = null): View = LinearLayout(this).apply {
     orientation = LinearLayout.VERTICAL
-    setPadding(0, dp(22), 0, dp(10))
+    setPadding(0, dp(26), 0, dp(12))
     addView(eyebrow(title.uppercase(Locale.US)))
     if (hint != null) addView(TextView(this@studioHeading).apply {
         text = hint
-        textSize = ts(11f)
+        textSize = ts(TypeScale.SP_LABEL)
         setTextColor(muted())
-        setLineSpacing(0f, 1.15f)
-        setPadding(0, dp(4), 0, 0)
+        setLineSpacing(0f, 1.25f)
+        setPadding(0, dp(5), 0, 0)
     })
 }
 
 internal fun MainActivity.labelled(label: String, content: View): View = LinearLayout(this).apply {
     orientation = LinearLayout.VERTICAL
-    setPadding(0, dp(8), 0, dp(4))
+    setPadding(0, dp(10), 0, dp(5))
     addView(TextView(this@labelled).apply {
         text = label
-        textSize = ts(12f)
+        textSize = ts(TypeScale.SP_BODY_SM)
         setTextColor(fg())
         setPadding(0, 0, 0, dp(6))
     })
@@ -346,19 +346,20 @@ internal fun MainActivity.labelled(label: String, content: View): View = LinearL
 internal fun MainActivity.segmented(options: List<String>, selected: Int, onSelect: (Int) -> Unit): View {
     val row = LinearLayout(this).apply {
         orientation = LinearLayout.HORIZONTAL
-        setPadding(dp(3), dp(3), dp(3), dp(3))
-        background = roundedBtn(surfaceSoft(), Color.TRANSPARENT, 13)
+        setPadding(dp(4), dp(4), dp(4), dp(4))
+        background = roundedBtn(surfaceSoft(), blend(lineColor(), primary(), 0.25f), 14)
     }
     options.forEachIndexed { i, label ->
         val active = i == selected
         row.addView(TextView(this).apply {
             text = label
-            textSize = ts(11f)
+            textSize = ts(TypeScale.SP_LABEL)
             gravity = Gravity.CENTER
             setTypeface(typeface, if (active) Typeface.BOLD else Typeface.NORMAL)
             setTextColor(if (active) onPrimary() else muted())
-            setPadding(dp(4), dp(9), dp(4), dp(9))
-            if (active) background = roundedBtn(primary(), Color.TRANSPARENT, 10)
+            minHeight = dp(40)
+            setPadding(dp(5), dp(10), dp(5), dp(10))
+            if (active) background = roundedBtn(primary(), Color.TRANSPARENT, 11)
             isClickable = true
             setOnClickListener { onSelect(i) }
         }, LinearLayout.LayoutParams(0, -2, 1f))
@@ -370,15 +371,15 @@ internal fun MainActivity.sliderRow(
     label: String, lo: Int, hi: Int, value: Int,
     fmt: (Int) -> String, onLive: (Int) -> Unit, onCommit: (Int) -> Unit
 ): View {
-    val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(0, dp(10), 0, dp(2)) }
+    val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(0, dp(12), 0, dp(3)) }
     val head = LinearLayout(this).apply { gravity = Gravity.CENTER_VERTICAL }
     val valueView = TextView(this).apply {
         text = fmt(value)
-        textSize = ts(12f)
+        textSize = ts(TypeScale.SP_BODY_SM)
         setTypeface(typeface, Typeface.BOLD)
         setTextColor(primary())
     }
-    head.addView(TextView(this).apply { text = label; textSize = ts(12f); setTextColor(fg()) }, LinearLayout.LayoutParams(0, -2, 1f))
+    head.addView(TextView(this).apply { text = label; textSize = ts(TypeScale.SP_BODY_SM); setTextColor(fg()) }, LinearLayout.LayoutParams(0, -2, 1f))
     head.addView(valueView)
     box.addView(head)
     val seek = SeekBar(this).apply {
@@ -405,8 +406,9 @@ internal fun MainActivity.paletteChip(preset: Preset): View {
     val sample = if (dark) preset.dark else preset.light
     return LinearLayout(this).apply {
         orientation = LinearLayout.VERTICAL
-        setPadding(dp(9), dp(9), dp(9), dp(9))
-        background = rounded(sample.bg, if (selected) primary() else lineColor(), 12, if (selected) 2 else 1)
+        setPadding(dp(11), dp(11), dp(11), dp(11))
+        background = rounded(sample.bg, if (selected) primary() else lineColor(), 14, if (selected) 2 else 1)
+        elevation = if (selected) dp(3).toFloat() else dp(1).toFloat()
         isClickable = true
         setOnClickListener { palette = preset.id; colorOverrides.clear(); applyThemeChange() }
         val dots = LinearLayout(this@paletteChip).apply { orientation = LinearLayout.HORIZONTAL }
@@ -417,17 +419,17 @@ internal fun MainActivity.paletteChip(preset: Preset): View {
                     setColor(col)
                     setStroke(dp(1), Color.argb(70, 128, 128, 128))
                 }
-            }, LinearLayout.LayoutParams(dp(15), dp(15)).apply { if (i > 0) marginStart = dp(3) })
+            }, LinearLayout.LayoutParams(dp(17), dp(17)).apply { if (i > 0) marginStart = dp(4) })
         }
         addView(dots)
         addView(TextView(this@paletteChip).apply {
             text = preset.name
-            textSize = ts(10f)
+            textSize = ts(TypeScale.SP_CAPTION)
             setTypeface(typeface, Typeface.BOLD)
             setTextColor(sample.fg)
             maxLines = 1
             ellipsize = android.text.TextUtils.TruncateAt.END
-            setPadding(0, dp(7), 0, 0)
+            setPadding(0, dp(9), 0, 0)
         })
     }
 }
@@ -465,7 +467,7 @@ internal fun MainActivity.colorRoleRow(role: String, label: String): View {
             setStroke(dp(2), lineColor())
         }
     }
-    val hexView = TextView(this).apply { text = hexOf(current); textSize = ts(11f); setTextColor(muted()) }
+    val hexView = TextView(this).apply { text = hexOf(current); textSize = ts(TypeScale.SP_LABEL); setTextColor(muted()) }
     val head = LinearLayout(this).apply {
         gravity = Gravity.CENTER_VERTICAL
         isClickable = true
@@ -474,7 +476,7 @@ internal fun MainActivity.colorRoleRow(role: String, label: String): View {
     head.addView(swatch, LinearLayout.LayoutParams(dp(26), dp(26)))
     head.addView(TextView(this).apply {
         text = label
-        textSize = ts(13f)
+        textSize = ts(TypeScale.SP_BODY_MD)
         setTypeface(typeface, Typeface.BOLD)
         setTextColor(fg())
         setPadding(dp(12), 0, 0, 0)
@@ -482,7 +484,7 @@ internal fun MainActivity.colorRoleRow(role: String, label: String): View {
     head.addView(hexView)
     head.addView(TextView(this).apply {
         text = if (expanded) "⌃" else "⌄"
-        textSize = ts(14f)
+        textSize = ts(TypeScale.SP_BODY_LG)
         setTextColor(muted())
         setPadding(dp(10), 0, 0, 0)
     })
@@ -508,23 +510,23 @@ internal fun MainActivity.colorRoleRow(role: String, label: String): View {
         val input = EditText(this).apply {
             setText(hexOf(current))
             setSingleLine(true)
-            textSize = ts(13f)
+            textSize = ts(TypeScale.SP_BODY_MD)
             setTextColor(fg())
             inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_CAP_CHARACTERS
             filters = arrayOf<android.text.InputFilter>(android.text.InputFilter.LengthFilter(7))
-            background = roundedBtn(cardBg(), lineColor(), 10)
-            setPadding(dp(12), 0, dp(12), 0)
+            background = roundedBtn(cardBg(), lineColor(), 12)
+            setPadding(dp(14), 0, dp(14), 0)
         }
-        hexRow.addView(input, LinearLayout.LayoutParams(0, dp(42), 1f))
+        hexRow.addView(input, LinearLayout.LayoutParams(0, dp(48), 1f))
         hexRow.addView(smallButton("Apply") {
             val parsed = parseHex(input.text.toString())
             if (parsed == null) toast("Use a hex colour such as #0D9488")
             else { colorOverrides[overrideKey(role)] = parsed; applyThemeChange() }
-        }.apply { layoutParams = LinearLayout.LayoutParams(-2, dp(42)).apply { marginStart = dp(8) } })
+        }.apply { layoutParams = LinearLayout.LayoutParams(-2, dp(48)).apply { marginStart = dp(8) } })
         hexRow.addView(smallButton("Default") {
             colorOverrides.remove(overrideKey(role))
             applyThemeChange()
-        }.apply { layoutParams = LinearLayout.LayoutParams(-2, dp(42)).apply { marginStart = dp(6) } })
+        }.apply { layoutParams = LinearLayout.LayoutParams(-2, dp(48)).apply { marginStart = dp(6) } })
         box.addView(hexRow, LinearLayout.LayoutParams(-1, -2))
     }
     return box

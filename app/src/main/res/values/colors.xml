@@ -14,4 +14,22 @@
     <color name="ink_dark">#E8F4F1</color>
     <color name="muted_dark">#A7C0BA</color>
     <color name="line_dark">#31534E</color>
+    <!-- v42 reference tokens. Runtime palette accessors in Ui.kt remain the source of truth
+         because Theme Studio can override the active palette. -->
+    <color name="type_org_light">#C44224</color>
+    <color name="type_org_dark">#FF9676</color>
+    <color name="type_drg_light">#5C3CD0</color>
+    <color name="type_drg_dark">#B6A4FF</color>
+    <color name="type_cls_light">#0E7468</color>
+    <color name="type_cls_dark">#7AD6C0</color>
+    <color name="dotted_light">#96600A</color>
+    <color name="dotted_dark">#F0C060</color>
+    <color name="severity_life_threatening_light">#C83030</color>
+    <color name="severity_life_threatening_dark">#FF6464</color>
+    <color name="severity_severe_light">#D66E1C</color>
+    <color name="severity_severe_dark">#FFAA50</color>
+    <color name="severity_moderate_light">#966C08</color>
+    <color name="severity_moderate_dark">#FFD750</color>
+    <color name="severity_mild_light">#237D4E</color>
+    <color name="severity_mild_dark">#50D282</color>
 </resources>

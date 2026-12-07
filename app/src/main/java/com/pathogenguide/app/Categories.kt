@@ -64,9 +64,9 @@ import kotlin.math.min
 private class CardDensity(val perRow: Int) {
     val compact = perRow >= 3
     val medium = perRow == 2
-    val padH = if (compact) 11 else if (medium) 15 else 20
-    val padV = if (compact) 10 else if (medium) 14 else 18
-    fun minHeightDp(fullHeight: Int) = if (compact) 104 else if (medium) 156 else fullHeight
+    val padH = if (compact) 12 else if (medium) 16 else 21
+    val padV = if (compact) 11 else if (medium) 15 else 19
+    fun minHeightDp(fullHeight: Int) = if (compact) 108 else if (medium) 162 else fullHeight
 }
 
 /** The tappable outer card shared by the organism and the condition/drug result lists. */
@@ -75,8 +75,8 @@ private fun MainActivity.resultCardShell(d: CardDensity, fullHeightDp: Int, acce
         orientation = LinearLayout.VERTICAL
         minimumHeight = dp(d.minHeightDp(fullHeightDp))
         setPadding(dp(d.padH), dp(d.padV), dp(d.padH - 2), dp(d.padV))
-        background = rounded(cardBg(), if (selected) accentC else lineColor(), 18, if (selected) 2 else 1)
-        elevation = dp(1).toFloat()
+        background = rounded(if (selected) blend(cardBg(), accentC, 0.06f) else cardBg(), if (selected) accentC else lineColor(), 19, if (selected) 2 else 1)
+        elevation = dp(2).toFloat()
         isClickable = true
         isFocusable = true
         foreground = selectableOverlay()
@@ -90,10 +90,10 @@ private fun MainActivity.addCardHeader(card: LinearLayout, d: CardDensity, id: S
     identity.addView(eyebrow(eyebrowText).apply { setTextColor(accentC) })
     identity.addView(TextView(this).apply {
         text = name
-        textSize = ts(17f)
+        textSize = ts(TypeScale.SP_ITEM_LG)
         setTypeface(typeface, Typeface.BOLD)
         setTextColor(fg())
-        setLineSpacing(0f, 1.08f)
+        setLineSpacing(0f, 1.12f)
         setPadding(0, dp(4), 0, 0)
         if (d.compact) { maxLines = 4; ellipsize = android.text.TextUtils.TruncateAt.END }
     })
@@ -105,7 +105,7 @@ private fun MainActivity.addCardHeader(card: LinearLayout, d: CardDensity, id: S
     })
     actions.addView(iconAction(if (bookmarks.contains(id)) "★" else "☆", accent(), bookmarks.contains(id), if (bookmarks.contains(id)) "Remove bookmark" else "Save bookmark") {
         toggleBookmark(id)
-    }, LinearLayout.LayoutParams(dp(36), dp(34)).apply { marginStart = dp(5) })
+    }, LinearLayout.LayoutParams(dp(38), dp(38)).apply { marginStart = dp(6) })
     if (d.compact) {
         card.addView(top)
         card.addView(actions, LinearLayout.LayoutParams(-2, -2).apply { topMargin = dp(8) })
@@ -117,20 +117,20 @@ private fun MainActivity.addCardHeader(card: LinearLayout, d: CardDensity, id: S
 
 private fun MainActivity.cardSummary(text: String, medium: Boolean) = TextView(this).apply {
     this.text = text
-    textSize = ts(13f)
+    textSize = ts(TypeScale.SP_BODY_MD)
     maxLines = if (medium) 2 else 4
     ellipsize = android.text.TextUtils.TruncateAt.END
     setTextColor(muted())
-    setLineSpacing(0f, 1.15f)
-    setPadding(0, dp(10), 0, dp(8))
+    setLineSpacing(0f, 1.25f)
+    setPadding(0, dp(11), 0, dp(9))
 }
 
 private fun MainActivity.openProfileLink(color: Int) = TextView(this).apply {
     text = "Open profile →"
-    textSize = ts(12f)
+    textSize = ts(TypeScale.SP_BODY_SM)
     setTypeface(typeface, Typeface.BOLD)
     setTextColor(color)
-    setPadding(0, dp(11), 0, 0)
+    setPadding(0, dp(12), 0, 0)
 }
 
 internal fun MainActivity.organismCard(o: JSONObject): View {
@@ -169,12 +169,12 @@ internal fun MainActivity.mainCatColor(cat: String): Int = when (cat) {
 
 internal fun MainActivity.catAccent(): Int = mainCatColor(mainCat)
 
-internal fun MainActivity.onColor(c: Int): Int = if (lum(c) > 0.6f) Color.rgb(15, 23, 22) else Color.WHITE
+internal fun MainActivity.onColor(c: Int): Int = if (lum(c) > 0.6f) onPrimaryAlt() else Color.WHITE
 
 internal fun MainActivity.mainCatButton(cat: String, label: String, count: Int): View {
     val selected = mainCat == cat
     val base = mainCatColor(cat)
-    val fill = if (selected) base else blend(base, bg(), 0.30f)
+    val fill = if (selected) base else blend(base, bg(), 0.38f)
     val sb = android.text.SpannableStringBuilder()
     sb.append(label)
     sb.setSpan(android.text.style.StyleSpan(Typeface.BOLD), 0, label.length, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
@@ -185,14 +185,14 @@ internal fun MainActivity.mainCatButton(cat: String, label: String, count: Int):
     sb.setSpan(android.text.style.RelativeSizeSpan(0.82f), countStart, sb.length, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
     return TextView(this).apply {
         text = sb
-        textSize = ts(13f)
+        textSize = ts(TypeScale.SP_BODY_MD)
         gravity = Gravity.CENTER
         setTextColor(onColor(fill))
         setLineSpacing(0f, 1.1f)
-        setPadding(dp(8), dp(16), dp(8), dp(16))
-        minHeight = dp(82)
-        background = roundedBtn(fill, if (selected) fg() else Color.TRANSPARENT, 16, if (selected) 2 else 1)
-        elevation = if (selected) dp(5).toFloat() else 0f
+        setPadding(dp(9), dp(17), dp(9), dp(17))
+        minHeight = dp(88)
+        background = roundedBtn(fill, if (selected) fg() else blend(lineColor(), base, 0.35f), 17, if (selected) 2 else 1)
+        elevation = if (selected) dp(6).toFloat() else dp(1).toFloat()
         isClickable = true
         foreground = selectableOverlay()
         setOnClickListener { selectMainCategory(cat) }
@@ -268,11 +268,11 @@ internal fun MainActivity.renderCategories() {
 internal fun MainActivity.sectionChips(label: String, chips: List<View>, wrap: Boolean): View {
     val group = LinearLayout(this).apply {
         orientation = LinearLayout.VERTICAL
-        setPadding(0, dp(7), 0, 0)
+        setPadding(0, dp(9), 0, 0)
     }
     group.addView(categoryLabelView(label))
     if (wrap && buttonsPerRow == 0) {
-        val flow = FlowLayout(this).apply { horizontalGap = dp(6); verticalGap = dp(6) }
+        val flow = FlowLayout(this).apply { horizontalGap = dp(7); verticalGap = dp(7) }
         chips.forEach { flow.addView(it) }
         group.addView(flow)
     } else {
@@ -432,9 +432,10 @@ private fun MainActivity.buildDrugChips(d: DrugChipData) {
 /** The one-line explanation both filter panels (conditions/drugs and organisms) show above their options. */
 internal fun MainActivity.filterHint() = TextView(this).apply {
     text = "Pick several. Options in one group match any; different groups must all match. Options with no results are hidden."
-    textSize = ts(10f)
+    textSize = ts(TypeScale.SP_CAPTION_LG)
     setTextColor(muted())
-    setPadding(0, dp(6), 0, 0)
+    setLineSpacing(0f, 1.2f)
+    setPadding(0, dp(7), 0, 0)
 }
 
 /**
@@ -445,10 +446,10 @@ internal fun MainActivity.filterSearchBox(hintText: String, query: () -> String,
     hint = hintText
     setHintTextColor(muted())
     setTextColor(fg())
-    textSize = ts(12f)
-    background = roundedBackground(bg(), lineColor(), 10)
+    textSize = ts(TypeScale.SP_BODY_MD)
+    background = roundedBackground(bg(), lineColor(), 12)
     setSingleLine(true)
-    setPadding(dp(10), 0, dp(10), 0)
+    setPadding(dp(13), 0, dp(13), 0)
     setText(query())
     addTextChangedListener(SimpleTextWatcher { text ->
         if (query() != text.toString()) {
@@ -511,7 +512,7 @@ internal fun MainActivity.renderKbFilters(restoreOptionFocus: Boolean) {
     headText.addView(eyebrow("OPTIONAL"))
     headText.addView(TextView(this).apply {
         text = "Refine ${categoryPlural(type)}"
-        textSize = ts(17f)
+        textSize = ts(TypeScale.SP_ITEM_LG)
         setTypeface(typeface, Typeface.BOLD)
         setTextColor(fg())
         setPadding(0, dp(5), 0, 0)
@@ -553,15 +554,15 @@ internal fun MainActivity.renderKbFilters(restoreOptionFocus: Boolean) {
         if (gen != filterGen || mainCat != type) return@launch
         val panel = LinearLayout(this@renderKbFilters).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(dp(10), dp(10), dp(10), dp(10))
-            background = rounded(surfaceSoft(), lineColor(), 12)
+            setPadding(dp(12), dp(12), dp(12), dp(12))
+            background = rounded(surfaceSoft(), lineColor(), 14)
         }
         val panelHead = LinearLayout(this@renderKbFilters).apply { gravity = Gravity.CENTER_VERTICAL }
         val panelTitle = LinearLayout(this@renderKbFilters).apply { orientation = LinearLayout.VERTICAL }
         panelTitle.addView(eyebrow("OPTIONS"))
         panelTitle.addView(TextView(this@renderKbFilters).apply {
             text = activeLabel
-            textSize = ts(13f)
+            textSize = ts(TypeScale.SP_BODY_MD)
             setTypeface(typeface, Typeface.BOLD)
             setTextColor(fg())
             setPadding(0, dp(3), 0, 0)
@@ -574,7 +575,7 @@ internal fun MainActivity.renderKbFilters(restoreOptionFocus: Boolean) {
         val optionSearch = filterSearchBox("Search $activeLabel options…", { kbFilterQuery }, { kbFilterQuery = it }).apply {
             tag = "kb-option-search"
         }
-        panel.addView(optionSearch, LinearLayout.LayoutParams(-1, dp(40)).apply { topMargin = dp(9); bottomMargin = dp(7) })
+        panel.addView(optionSearch, LinearLayout.LayoutParams(-1, dp(46)).apply { topMargin = dp(10); bottomMargin = dp(8) })
 
         val live = values.mapNotNull { item ->
             val n = liveCounts[item.id] ?: 0
@@ -588,7 +589,7 @@ internal fun MainActivity.renderKbFilters(restoreOptionFocus: Boolean) {
         if (matching.isEmpty()) {
             optionBox.addView(noTags("No options match your search."))
         } else {
-            val flow = FlowLayout(this@renderKbFilters).apply { horizontalGap = dp(5); verticalGap = dp(5) }
+            val flow = FlowLayout(this@renderKbFilters).apply { horizontalGap = dp(6); verticalGap = dp(6) }
             shown.forEach { v ->
                 val selected = sel[active]?.contains(v.id) == true
                 flow.addView(filterOptionButton(v.name, v.n, selected) {
@@ -651,7 +652,7 @@ internal fun MainActivity.entityCard(r: KnowledgeDb.Row): View {
     val whereText = if (r.type == "CON" && r.system.isNotEmpty()) systemName(r.system) else typeLabel(r.type)
     addCardHeader(card, d, id, whereText.uppercase(Locale.US), r.name, accentC, selected)
 
-    val badges = FlowLayout(this).apply { horizontalGap = dp(6); verticalGap = dp(6); setPadding(0, dp(8), 0, 0) }
+    val badges = FlowLayout(this).apply { horizontalGap = dp(7); verticalGap = dp(7); setPadding(0, dp(9), 0, 0) }
     if (r.type == "CON" && r.tags.isNotBlank()) badges.addView(badge(r.tags, false))
     if (r.type == "DRG" && r.subtitle.isNotBlank()) badges.addView(badge(r.subtitle.substringBefore(" — "), false))
     if (r.type == "ORG" || badges.childCount == 0) badges.addView(badge(typeLabel(r.type), true))
@@ -665,7 +666,7 @@ internal fun MainActivity.entityCard(r: KnowledgeDb.Row): View {
 internal fun MainActivity.buildMainCategories() {
     mainCatRow = LinearLayout(this).apply {
         orientation = LinearLayout.VERTICAL
-        setPadding(dp(16), dp(10), dp(16), dp(4))
+        setPadding(dp(18), dp(12), dp(18), dp(6))
     }
     content.addView(mainCatRow, LinearLayout.LayoutParams(-1, -2))
 }

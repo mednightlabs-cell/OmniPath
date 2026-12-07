@@ -50,7 +50,9 @@ internal class SearchResultsAdapter(
         holder.frame.removeAllViews()
         val card = item.org?.let { activity.organismCard(it) } ?: activity.entityCard(item.row!!)
         holder.frame.addView(card, FrameLayout.LayoutParams(
-            FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.WRAP_CONTENT))
+            FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.WRAP_CONTENT).apply {
+            setMargins(activity.dp(4), activity.dp(6), activity.dp(4), activity.dp(6))
+        })
     }
 
     override fun getItemCount(): Int = items.size

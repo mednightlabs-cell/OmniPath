@@ -124,8 +124,8 @@ internal class MtCanvas(ctx: Context) : FrameLayout(ctx) {
         p.strokeJoin = Paint.Join.ROUND
         p.pathEffect = null
         p.color = color
-        p.alpha = 26
-        p.strokeWidth = w * 2.1f
+        p.alpha = 32
+        p.strokeWidth = w * 2.2f
         c.drawPath(path, p)
         p.pathEffect = effect()
         p.alpha = 235
@@ -137,9 +137,9 @@ internal class MtCanvas(ctx: Context) : FrameLayout(ctx) {
     private fun seed(c: Canvas, x: Float, y: Float, color: Int) {
         p.style = Paint.Style.FILL
         p.color = dotFill
-        c.drawCircle(x, y, linePx * 1.6f, p)
+        c.drawCircle(x, y, linePx * 1.75f, p)
         p.color = color
-        c.drawCircle(x, y, linePx * 1.15f, p)
+        c.drawCircle(x, y, linePx * 1.25f, p)
     }
 
     override fun dispatchDraw(canvas: Canvas) {
@@ -389,38 +389,40 @@ internal fun MainActivity.renderMindTree(container: LinearLayout, model: PathMod
             val node = LinearLayout(this).apply {
                 orientation = LinearLayout.VERTICAL
                 gravity = Gravity.CENTER_HORIZONTAL
-                setPadding(dp(14), dp(10), dp(14), dp(10))
-                background = nodeShape(blend(cardBg(), c, if (dark) 0.16f else 0.10f), blend(lineColor(), c, 0.75f), i % 2 == 0)
+                setPadding(dp(16), dp(12), dp(16), dp(12))
+                background = nodeShape(blend(cardBg(), c, if (dark) 0.20f else 0.12f), blend(lineColor(), c, 0.82f), i % 2 == 0)
+                elevation = dp(2).toFloat()
             }
             node.addView(TextView(this).apply {
                 text = "%02d".format(i + 1) + "  \u00b7  " + s.typeLabel.uppercase()
-                textSize = ts(9.5f)
-                letterSpacing = 0.1f
+                textSize = ts(TypeScale.SP_NANO_LG)
+                letterSpacing = 0.12f
                 setTypeface(typeface, Typeface.BOLD)
                 setTextColor(c)
                 gravity = Gravity.CENTER
             })
             node.addView(TextView(this).apply {
                 text = s.title
-                textSize = ts(if (dens >= 2) 14.5f else 16f)
+                textSize = ts(if (dens >= 2) TypeScale.SP_BODY_XL else TypeScale.SP_ITEM)
                 setTypeface(Typeface.SERIF, Typeface.BOLD)
                 setTextColor(fg())
                 gravity = Gravity.CENTER
-                setPadding(0, dp(2), 0, 0)
+                setLineSpacing(0f, 1.12f)
+                setPadding(0, dp(4), 0, 0)
             })
             if (s.time.isNotBlank()) node.addView(TextView(this).apply {
                 text = mtText(s.time, false)
-                textSize = ts(10.5f)
+                textSize = ts(TypeScale.SP_CAPTION_LG)
                 setTypeface(Typeface.MONOSPACE, Typeface.BOLD)
                 setTextColor(c)
                 gravity = Gravity.CENTER
-                setPadding(dp(9), dp(2), dp(9), dp(2))
-                background = GradientDrawable().apply { cornerRadius = dp(99).toFloat(); setColor(blend(cardBg(), c, 0.06f)); setStroke(dp(1), blend(lineColor(), c, 0.45f)) }
-            }, LinearLayout.LayoutParams(-2, -2).apply { topMargin = dp(5) })
+                setPadding(dp(11), dp(3), dp(11), dp(3))
+                background = GradientDrawable().apply { cornerRadius = dp(99).toFloat(); setColor(blend(cardBg(), c, 0.10f)); setStroke(dp(1), blend(lineColor(), c, 0.55f)) }
+            }, LinearLayout.LayoutParams(-2, -2).apply { topMargin = dp(7) })
             wrap.addView(node, LinearLayout.LayoutParams(dp(MT_DENS_NODE[dens]), -2).apply { gravity = Gravity.CENTER_HORIZONTAL })
             val tg = TextView(this).apply {
                 text = if (hidden) "+" else "\u2212"
-                textSize = ts(20f)
+                textSize = ts(TypeScale.SP_HEAD_SM)
                 setTypeface(typeface, Typeface.BOLD)
                 setTextColor(if (hidden) cardBg() else c)
                 gravity = Gravity.CENTER
@@ -430,7 +432,7 @@ internal fun MainActivity.renderMindTree(container: LinearLayout, model: PathMod
             }
             // Circle hangs 6dp below the cell, centred — it is a sibling of the
             // cell now, not an overlay pinned to its bottom edge.
-            wrap.addView(tg, LinearLayout.LayoutParams(dp(36), dp(36)).apply { gravity = Gravity.CENTER_HORIZONTAL; topMargin = dp(6) })
+            wrap.addView(tg, LinearLayout.LayoutParams(dp(38), dp(38)).apply { gravity = Gravity.CENTER_HORIZONTAL; topMargin = dp(6) })
             st.addView(wrap, LinearLayout.LayoutParams(-1, -2))
 
             val leftCells = mutableListOf<MtCell>()
@@ -459,7 +461,7 @@ internal fun MainActivity.renderMindTree(container: LinearLayout, model: PathMod
                         if (b.subs.isNotEmpty()) {
                             pm = TextView(this).apply {
                                 text = if (showSubs) "\u2212" else "+"
-                                textSize = ts(18f)
+                                textSize = ts(TypeScale.SP_SUBHEAD_SM)
                                 setTypeface(typeface, Typeface.BOLD)
                                 setTextColor(Color.WHITE)
                                 gravity = Gravity.CENTER
@@ -467,7 +469,7 @@ internal fun MainActivity.renderMindTree(container: LinearLayout, model: PathMod
                                 contentDescription = "Show or hide sub-branches of ${b.label}"
                                 setOnClickListener { toggleSubs("x$k", k, i, scroll, { mtRebuild() }) }
                             }
-                            cellBox.addView(pm, FrameLayout.LayoutParams(dp(32), dp(32), Gravity.TOP or (if (left) Gravity.START else Gravity.END)).apply { topMargin = dp(1) })
+                            cellBox.addView(pm, FrameLayout.LayoutParams(dp(34), dp(34), Gravity.TOP or (if (left) Gravity.START else Gravity.END)).apply { topMargin = dp(1) })
                         }
                         val sc = noClip(LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }) as LinearLayout
                         if (showSubs) {
@@ -475,7 +477,7 @@ internal fun MainActivity.renderMindTree(container: LinearLayout, model: PathMod
                                 val sk = k + "s" + m
                                 val scard = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
                                 buildCell(scard, sb, c, left, open.contains(sk), true, subW, labSp - 0.6f, bodySp) { toggleKey(sk, i, scroll, { mtRebuild() }) }
-                                sc.addView(scard, LinearLayout.LayoutParams(dp(subW), -2).apply { bottomMargin = dp(8) })
+                                sc.addView(scard, LinearLayout.LayoutParams(dp(subW), -2).apply { bottomMargin = dp(9) })
                                 subViews.add(scard)
                             }
                         }
@@ -486,7 +488,7 @@ internal fun MainActivity.renderMindTree(container: LinearLayout, model: PathMod
                             bw.addView(cellBox, LinearLayout.LayoutParams(-2, -2))
                             if (showSubs) bw.addView(sc, LinearLayout.LayoutParams(-2, -2).apply { marginStart = dp(13) })
                         }
-                        colv.addView(bw, LinearLayout.LayoutParams(-2, -2).apply { bottomMargin = dp(10) })
+                        colv.addView(bw, LinearLayout.LayoutParams(-2, -2).apply { bottomMargin = dp(11) })
                         (if (left) leftCells else rightCells).add(MtCell(card, pm, subViews))
                     }
                     row.addView(colv, LinearLayout.LayoutParams(0, -2, 1f))
@@ -513,7 +515,7 @@ internal fun MainActivity.renderMindTree(container: LinearLayout, model: PathMod
     rebuild()
 
     // toolbar
-    val bar = FlowLayout(this).apply { horizontalGap = dp(6); verticalGap = dp(6) }
+    val bar = FlowLayout(this).apply { horizontalGap = dp(7); verticalGap = dp(7) }
     bar.addView(detailAction("\u2212 Zoom") { applyZoom((if (mtZoom <= 0f) 1f else mtZoom) - 0.1f, true) })
     bar.addView(detailAction("+ Zoom") { applyZoom((if (mtZoom <= 0f) 1f else mtZoom) + 0.1f, true) })
     bar.addView(detailAction("Fit") { fit() })
@@ -532,12 +534,13 @@ internal fun MainActivity.renderMindTree(container: LinearLayout, model: PathMod
     })
     bar.addView(detailAction("Collapse all") { mtOpen.clear(); rebuild() })
     bar.addView(detailAction("Trunk only") { mtOpen.clear(); stages.indices.forEach { mtOpen.add("t$it") }; rebuild() })
-    (toolbarHost ?: container).addView(bar, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(4) })
+    (toolbarHost ?: container).addView(bar, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(7) })
     (toolbarHost ?: container).addView(TextView(this).apply {
         text = mtText("Plain text is from the database; {{dotted text}} was added to fill a gap and needs review. Tap a name for its card, the circle for sub-branches. Pinch to zoom, drag to move.", false)
-        textSize = ts(10f)
+        textSize = ts(TypeScale.SP_CAPTION_LG)
         setTextColor(muted())
-    }, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(4) })
+        setLineSpacing(0f, 1.22f)
+    }, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(7) })
     container.addView(scroll, LinearLayout.LayoutParams(-1, -2))
 }
 
@@ -546,19 +549,21 @@ private fun MainActivity.buildCell(
     card: LinearLayout, b: MtBranch, c: Int, left: Boolean, open: Boolean, sub: Boolean,
     widthDp: Int, labSp: Float, bodySp: Float, onLabel: () -> Unit
 ) {
-    val warnLine = Color.rgb(223, 154, 38)
+    val warnLine = warningColor()
     val tone = if (b.warn) warnLine else c
-    val fill = if (sub) blend(cardBg(), c, 0.04f) else cardBg()
-    val stroke = if (open) tone else blend(lineColor(), tone, 0.55f)
-    card.background = cellShape(if (b.warn) blend(cardBg(), warnLine, 0.16f) else fill, stroke, left)
+    val fill = if (sub) blend(cardBg(), c, 0.07f) else cardBg()
+    val stroke = if (open) tone else blend(lineColor(), tone, 0.65f)
+    card.background = cellShape(if (b.warn) blend(cardBg(), warnLine, if (dark) 0.20f else 0.14f) else fill, stroke, left)
+    card.elevation = dp(1).toFloat()
     val lb = TextView(this).apply {
         text = (if (b.warn) "\u26a0 " else "") + b.label
         textSize = ts(labSp)
         setTypeface(typeface, if (open) Typeface.BOLD else Typeface.NORMAL)
         setTextColor(if (open) cardBg() else fg())
-        minHeight = dp(34)
+        minHeight = dp(38)
         gravity = Gravity.CENTER_VERTICAL
-        setPadding(dp(11), dp(5), dp(11), dp(5))
+        setLineSpacing(0f, 1.12f)
+        setPadding(dp(12), dp(6), dp(12), dp(6))
         background = if (open) cellShape(tone, Color.TRANSPARENT, left, true) else null
         isClickable = true
         contentDescription = (if (open) "Close " else "Open ") + b.label
@@ -571,15 +576,15 @@ private fun MainActivity.buildCell(
             text = mtText(b.body, b.src.startsWith("Added"))
             textSize = ts(bodySp)
             setTextColor(fg())
-            setLineSpacing(0f, 1.18f)
-            setPadding(dp(11), dp(7), dp(11), dp(4))
+            setLineSpacing(0f, 1.28f)
+            setPadding(dp(12), dp(8), dp(12), dp(5))
             movementMethod = LinkMovementMethod.getInstance()
             linksClickable = true
         }
         card.addView(body, LinearLayout.LayoutParams(-1, -2))
         card.addView(TextView(this).apply {
             text = b.src
-            textSize = ts(9.5f)
+            textSize = ts(TypeScale.SP_NANO_LG)
             setTextColor(muted())
             setPadding(dp(11), 0, dp(11), dp(7))
         }, LinearLayout.LayoutParams(-2, -2))
