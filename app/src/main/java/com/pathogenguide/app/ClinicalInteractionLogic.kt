@@ -94,10 +94,12 @@ internal fun searchTermsFor(drug: InteractionDrug): List<String> =
 /**
  * Word-boundary containment. Hyphens and slashes count as boundaries so that "co-amoxiclav"
  * matches inside "co-amoxiclav/clavulanate" but "amox" never matches inside "amoxapine".
+ * A trailing plural "s"/"es" is allowed so class names still match prose such as
+ * "coumarin anticoagulants".
  */
 internal fun containsTerm(haystackLower: String, termLower: String): Boolean {
     if (termLower.isEmpty()) return false
-    val pattern = Regex("(?<![a-z0-9])" + Regex.escape(termLower) + "(?![a-z0-9])")
+    val pattern = Regex("(?<![a-z0-9])" + Regex.escape(termLower) + "(?:s|es)?(?![a-z0-9])")
     return pattern.containsMatchIn(haystackLower)
 }
 
