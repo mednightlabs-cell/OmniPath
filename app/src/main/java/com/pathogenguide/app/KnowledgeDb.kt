@@ -163,6 +163,66 @@ class KnowledgeDb private constructor(private val db: SQLiteDatabase) {
         listOf(id, rel)
     ) { c -> Related(str(c, 0), str(c, 1), str(c, 2), str(c, 3)) }
 
+    // ───────────── v43: drug interaction reads ─────────────
+
+    /** A linked entity reduced to the two fields the interaction surfaces need. */
+    data class NamedRef(val id: String, val name: String)
+
+    /** Measured interaction-data coverage, counted from the shipped database. */
+    data class InteractionCoverage(
+        val totalDrugs: Int,
+        val withClassParent: Int,
+        val withInteractionText: Int,
+        val withContraindicationText: Int,
+        val withMentionLink: Int
+    )
+
+    /** Class parents of a drug (MEMBER_OF → CLS), alphabetical. Empty for a drug with no class. */
+    fun classParents(drugId: String): List<NamedRef> = query(
+        "SELECT DISTINCT e.id, e.name FROM link x JOIN entity e ON e.id = x.dst " +
+            "WHERE x.src = ? AND x.rel = 'MEMBER_OF' AND e.type = 'CLS' ORDER BY e.name_norm",
+        listOf(drugId)
+    ) { c -> NamedRef(str(c, 0), str(c, 1)) }
+
+    /**
+     * Drugs joined to this one by an INTERACTS_WITH edge. These are mention-derived links built from
+     * interaction text, not severity-graded interaction records, and the UI must label them as such.
+     */
+    fun mentionLinkedDrugs(drugId: String, limit: Int = 200): List<NamedRef> = query(
+        "SELECT DISTINCT e.id, e.name FROM link x JOIN entity e ON e.id = x.dst " +
+            "WHERE x.src = ? AND x.rel = 'INTERACTS_WITH' AND e.type = 'DRG' ORDER BY e.name_norm LIMIT $limit",
+        listOf(drugId)
+    ) { c -> NamedRef(str(c, 0), str(c, 1)) }
+
+    /** Normalised aliases of an entity, used to name-match it inside another entity's text. */
+    fun aliases(id: String, limit: Int = 32): List<String> = query(
+        "SELECT DISTINCT alias_norm FROM alias WHERE entity_id = ? LIMIT $limit", listOf(id)
+    ) { c -> str(c, 0) }.filter { it.isNotBlank() }
+
+    /**
+     * Counted once per process. Section bodies live in section_pack, but `heading` is a plain column,
+     * so presence of a heading can be counted in SQL without decoding any text.
+     */
+    val interactionCoverage: InteractionCoverage by lazy {
+        fun one(sql: String): Int = query(sql) { c -> c.getInt(0) }.firstOrNull() ?: 0
+        InteractionCoverage(
+            totalDrugs = one("SELECT COUNT(*) FROM entity WHERE type = 'DRG'"),
+            withClassParent = one(
+                "SELECT COUNT(DISTINCT x.src) FROM link x JOIN entity e ON e.id = x.dst " +
+                    "WHERE x.rel = 'MEMBER_OF' AND e.type = 'CLS' AND x.src LIKE 'DRG:%'"
+            ),
+            withInteractionText = one(
+                "SELECT COUNT(DISTINCT entity_id) FROM section WHERE heading = 'Interactions' AND entity_id LIKE 'DRG:%'"
+            ),
+            withContraindicationText = one(
+                "SELECT COUNT(DISTINCT entity_id) FROM section WHERE heading = 'Contraindications' AND entity_id LIKE 'DRG:%'"
+            ),
+            withMentionLink = one(
+                "SELECT COUNT(DISTINCT x.src) FROM link x WHERE x.rel = 'INTERACTS_WITH' AND x.src LIKE 'DRG:%'"
+            )
+        )
+    }
+
     // ───────────── lists: browse, search, count ─────────────
 
     // v40 (item 20): a blank free-text query with no type/system/class/filter narrowing would scan the
