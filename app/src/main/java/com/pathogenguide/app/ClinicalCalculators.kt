@@ -657,8 +657,9 @@ private val v43CalcDefs: List<CalcDef> = listOf(
     }
 )
 
-internal val clinicalCalcDefs: List<CalcDef> =
+internal val clinicalCalcDefs: List<CalcDef> by lazy {
     v43CalcDefs + (baseCalcDefs + extraCalcDefs).filterNot { it.name in V43_REPLACED_CALCS }
+}
 
 internal val clinicalCalcCategories = listOf(
     "Body & nutrition", "Renal & fluids", "Acid-base & electrolytes", "Cardiovascular", "Respiratory & oxygen",
