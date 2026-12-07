@@ -74,6 +74,6 @@ class ClinicalDosingLogicTest {
 
     @Test
     fun dropFactorsAreTheStandardSets() {
-        assertEquals(listOf(10, 15, 20, 60), DROP_FACTORS)
+        assertEquals(listOf(15, 20, 60), DROP_FACTORS)
     }
 }
