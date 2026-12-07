@@ -36,7 +36,7 @@ class ClinicalCalculatorsTest {
 
     @Test fun `cockcroft gault male`() {
         // (140-40)×80 / (72×1.0) × 1.0 = 8000/72 = 111.1 → 111
-        assertTrue(headline("Cockcroft-Gault creatinine clearance", 40.0, 80.0, 1.0, 1.0)
+        assertTrue(headline("Cockcroft-Gault creatinine clearance", 40.0, 80.0, 0.0, 0.0, 1.0)
             .startsWith("CrCl 111 mL/min"))
     }
 
@@ -59,8 +59,8 @@ class ClinicalCalculatorsTest {
 
     @Test fun `qtc fridericia`() {
         // QT 400 ms, HR 75 → RR=0.8 → 400 / 0.8^(1/3)=400/0.928=431 → 431
-        assertTrue(headline("Corrected QT interval (QTc)", 400.0, 75.0, 450.0)
-            .startsWith("QTc 431 ms"))
+        assertTrue(headline("Corrected QT interval (QTc)", 400.0, 75.0)
+            .contains("Fridericia 431 ms"))
     }
 
     @Test fun `shock index`() {
