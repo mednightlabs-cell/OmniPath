@@ -8,13 +8,13 @@ class ClinicalCalculatorLogicTest {
 
     @Test fun ckdEpi2021MaleRaceFree() {
         val r = egfrCkdEpi2021(60.0, 1.0, false) as ToolResult.Ok
-        assertEquals("eGFR 83 mL/min/1.73 m²", r.headline)
+        assertEquals("eGFR 86 mL/min/1.73 m²", r.headline)
         assertTrue(r.detail.contains("CKD-EPI 2021 race-free"))
     }
 
     @Test fun ckdEpi2021FemaleUsesFemaleFactor() {
         val r = egfrCkdEpi2021(60.0, 1.0, true) as ToolResult.Ok
-        assertEquals("eGFR 62 mL/min/1.73 m²", r.headline)
+        assertEquals("eGFR 64 mL/min/1.73 m²", r.headline)
     }
 
     @Test fun ckdRejectsZeroCreatinine() {
