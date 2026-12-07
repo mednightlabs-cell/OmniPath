@@ -582,7 +582,83 @@ private val baseCalcDefs: List<CalcDef> = listOf(
 )
 
 /** All calculators: the original set plus the v28 extension. */
-internal val clinicalCalcDefs: List<CalcDef> by lazy { baseCalcDefs + extraCalcDefs }
+// ═══════════ v43 corrected calculators ═══════════
+
+private val V43_REPLACED_CALCS = setOf(
+    "Cockcroft-Gault creatinine clearance",
+    "CKD-EPI eGFR (2021)",
+    "Corrected QT interval (QTc)",
+    "Sodium correction / deficit"
+)
+
+private val v43CalcDefs: List<CalcDef> = listOf(
+    CalcDef(
+        "Renal & fluids", "CKD-EPI eGFR (2021)", "Race-free estimated GFR",
+        listOf(
+            CIn("Age", U_YEARS),
+            CSel("Sex", listOf("Male" to 0.0, "Female" to 1.0)),
+            CIn("Serum creatinine", U_CREAT)
+        ),
+        "CKD-EPI 2021 race-free equation. κ 0.7 female / 0.9 male; α −0.241 female / −0.302 male."
+    ) { v ->
+        when (val r = egfrCkdEpi2021(v[0], v[2], v[1] == 1.0)) {
+            is ToolResult.Ok -> CalcResult(r.headline, r.detail)
+            is ToolResult.Error -> CalcResult("Check ${r.field}", r.error.label)
+        }
+    },
+    CalcDef(
+        "Renal & fluids", "Cockcroft-Gault creatinine clearance", "Estimate CrCl for drug dosing",
+        listOf(
+            CIn("Age", U_YEARS),
+            CIn("Selected weight", U_KG),
+            CSel("Sex", listOf("Male" to 0.0, "Female" to 1.0)),
+            CSel("Weight choice", listOf("Actual body weight" to 0.0, "Ideal body weight" to 1.0, "Adjusted body weight" to 2.0)),
+            CIn("Serum creatinine", U_CREAT)
+        ),
+        "CrCl = (140 − age) × selected weight ÷ (72 × creatinine), ×0.85 if female. The selected weight choice is stated in the result."
+    ) { v ->
+        val sex = if (v[2] == 1.0) CgSex.FEMALE else CgSex.MALE
+        val choice = when (v[3].toInt()) {
+            1 -> CgWeightChoice.IDEAL
+            2 -> CgWeightChoice.ADJUSTED
+            else -> CgWeightChoice.ACTUAL
+        }
+        when (val r = cockcroftGault(v[0], v[1], sex, v[4], choice)) {
+            is ToolResult.Ok -> CalcResult(r.headline, r.detail)
+            is ToolResult.Error -> CalcResult("Check ${r.field}", r.error.label)
+        }
+    },
+    CalcDef(
+        "Cardiology", "Corrected QT interval (QTc)", "QT correction with Bazett and Fridericia",
+        listOf(CIn("QT interval", U_MS), CIn("Heart rate", U_ONLY_BPM)),
+        "RR = 60 ÷ heart rate. Bazett QTc = QT ÷ √RR. Fridericia QTc = QT ÷ RR^(1/3)."
+    ) { v ->
+        when (val r = qtcBazettFridericia(v[0], v[1])) {
+            is ToolResult.Ok -> CalcResult(r.headline, r.detail)
+            is ToolResult.Error -> CalcResult("Check ${r.field}", r.error.label)
+        }
+    },
+    CalcDef(
+        "Renal & fluids", "Sodium correction / deficit", "Planned sodium rise with correction-rate ceiling",
+        listOf(
+            CIn("Current sodium", U_ONLY_MMOLL),
+            CIn("Target sodium in 24 h", U_ONLY_MMOLL),
+            CIn("Weight", U_KG),
+            CSel("Sex", listOf("Male" to 0.0, "Female" to 1.0)),
+            CSel("Risk", listOf("Standard risk: max 8 mmol/L/24 h" to 0.0, "High ODS risk: max 6 mmol/L/24 h" to 1.0))
+        ),
+        "TBW ≈ weight ×0.6 male or ×0.5 female. Deficit = TBW × planned rise. Planned rise is capped at 8 mmol/L/24 h, or 6 mmol/L/24 h for high-risk patients."
+    ) { v ->
+        val risk = if (v[4] == 1.0) SodiumRisk.HIGH else SodiumRisk.STANDARD
+        when (val r = sodiumCorrectionPlan(v[0], v[1], v[2], v[3] == 1.0, risk)) {
+            is ToolResult.Ok -> CalcResult(r.headline, r.detail)
+            is ToolResult.Error -> CalcResult("Check ${r.field}", r.error.label)
+        }
+    }
+)
+
+internal val clinicalCalcDefs: List<CalcDef> =
+    v43CalcDefs + (baseCalcDefs + extraCalcDefs).filterNot { it.name in V43_REPLACED_CALCS }
 
 internal val clinicalCalcCategories = listOf(
     "Body & nutrition", "Renal & fluids", "Acid-base & electrolytes", "Cardiovascular", "Respiratory & oxygen",

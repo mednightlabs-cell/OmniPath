@@ -4,7 +4,7 @@ package com.pathogenguide.app
 // Nothing here recommends a rate; it converts between a volume, a time and a drop factor.
 
 /** Standard giving-set drop factors, in drops per mL. */
-internal val DROP_FACTORS = listOf(10, 15, 20, 60)
+internal val DROP_FACTORS = listOf(15, 20, 60)
 
 /** A drip-rate answer: the pump rate and the manual-set equivalent. */
 internal data class DripResult(val mlPerHour: Double, val dropsPerMinute: Double)

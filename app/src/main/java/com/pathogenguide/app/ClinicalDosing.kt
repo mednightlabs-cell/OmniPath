@@ -127,3 +127,56 @@ internal fun MainActivity.fillDripRateTool(body: LinearLayout) {
 
     body.addView(primaryButton("Calculate") { calculate() }, LinearLayout.LayoutParams(-2, dp(42)).apply { topMargin = dp(12) })
 }
+
+/** Infusion dose ↔ pump rate with explicit units and reverse check (v43). */
+internal fun MainActivity.fillInfusionTool(body: LinearLayout) {
+    body.addView(TextView(this).apply {
+        text = "Infusion"
+        textSize = ts(TypeScale.SP_SUBHEAD_SM)
+        setTypeface(typeface, Typeface.BOLD)
+        setTextColor(fg())
+        setPadding(0, 0, 0, dp(4))
+    })
+    body.addView(TextView(this).apply {
+        text = "Arithmetic conversion only. Enter the prescribed dose, patient weight if required, and the prepared concentration."
+        textSize = ts(TypeScale.SP_BODY_SM)
+        setTextColor(muted())
+        setLineSpacing(0f, 1.25f)
+        setPadding(0, 0, 0, dp(8))
+    })
+
+    val dose = numField("Dose")
+    body.addView(dose, LinearLayout.LayoutParams(-1, dp(50)))
+
+    val unit = spinnerOf(InfusionUnit.values().map { it.label })
+    body.addView(unit, LinearLayout.LayoutParams(-1, dp(50)).apply { topMargin = dp(7) })
+
+    val weight = numField("Weight (kg, required for per-kg units)")
+    body.addView(weight, LinearLayout.LayoutParams(-1, dp(50)).apply { topMargin = dp(7) })
+
+    val concRow = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+    val amount = numField("Amount in bag/syringe")
+    val volume = numField("Volume (mL)")
+    concRow.addView(amount, LinearLayout.LayoutParams(0, dp(50), 1f))
+    concRow.addView(volume, LinearLayout.LayoutParams(0, dp(50), 1f).apply { marginStart = dp(6) })
+    body.addView(concRow, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(7) })
+
+    val panel = resultPanel()
+    body.addView(panel.view, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(12) })
+
+    fun calculate() {
+        val r = infusionPumpRate(
+            dose.text.toString().toDoubleOrNull() ?: Double.NaN,
+            InfusionUnit.values()[unit.selectedItemPosition],
+            weight.text.toString().toDoubleOrNull(),
+            amount.text.toString().toDoubleOrNull() ?: Double.NaN,
+            volume.text.toString().toDoubleOrNull() ?: Double.NaN
+        )
+        when (r) {
+            is ToolResult.Ok -> panel.show(r.headline, r.detail, "Confirm the prepared concentration and the prescription before setting a pump.", r.formula)
+            is ToolResult.Error -> panel.show("Check ${r.field}", r.error.label, "", "")
+        }
+    }
+
+    body.addView(primaryButton("Calculate") { calculate() }, LinearLayout.LayoutParams(-2, dp(42)).apply { topMargin = dp(12) })
+}

@@ -6,11 +6,6 @@ import android.view.View
 import android.widget.LinearLayout
 import android.widget.TextView
 
-// Bedside tab (v43). Part 2a carries the reference content that used to live in the Procedures tab;
-// the interactive bedside tools (acid-base interpreter, fluid planner, paediatric pack) land in Part 2b.
-// The four procedure texts below are reproduced WORD FOR WORD from the v42 Procedures tab. Do not edit
-// them here: they are existing clinical reference text, not new content.
-
 private class ProcedureNote(val head: String, val sub: String, val details: String)
 
 private val PROCEDURE_NOTES = listOf(
@@ -41,17 +36,120 @@ internal fun MainActivity.fillBedsideTool(body: LinearLayout) {
         setPadding(0, 0, 0, dp(6))
     })
     body.addView(TextView(this).apply {
-        text = "Reference notes you can open at the bedside. Interactive bedside calculators are added in the next update."
+        text = "Interactive bedside interpretation and fluid arithmetic. Results name the method used and do not replace local protocols."
         textSize = ts(TypeScale.SP_BODY_SM)
         setTextColor(muted())
         setLineSpacing(0f, 1.25f)
         setPadding(0, 0, 0, dp(12))
     })
 
+    fillBloodGasTool(body)
+    fillFluidPlanner(body)
+    fillProcedureNotes(body)
+}
+
+
+
+
+private fun MainActivity.addCard(parent: LinearLayout, title: String, build: LinearLayout.() -> Unit) {
     val shell = LinearLayout(this).apply {
         orientation = LinearLayout.VERTICAL
         background = rounded(cardBg(), lineColor(), 16)
-        elevation = dp(1).toFloat()
+        setPadding(dp(15), dp(13), dp(15), dp(14))
+    }
+    shell.addView(TextView(this).apply {
+        text = title
+        textSize = ts(TypeScale.SP_UI)
+        setTypeface(typeface, Typeface.BOLD)
+        setTextColor(fg())
+        setPadding(0, 0, 0, dp(8))
+    })
+    shell.build()
+    parent.addView(shell, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(12) })
+}
+
+private fun MainActivity.fillBloodGasTool(body: LinearLayout) {
+    addCard(body, "ABG / VBG interpreter") {
+        val venous = spinnerOf(listOf("ABG", "VBG"))
+        addView(venous, LinearLayout.LayoutParams(-1, dp(50)))
+
+        val row1 = LinearLayout(this@fillBloodGasTool).apply { orientation = LinearLayout.HORIZONTAL }
+        val ph = numField("pH")
+        val pco2 = numField("pCO₂ mmHg")
+        row1.addView(ph, LinearLayout.LayoutParams(0, dp(50), 1f))
+        row1.addView(pco2, LinearLayout.LayoutParams(0, dp(50), 1f).apply { marginStart = dp(6) })
+        addView(row1, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(7) })
+
+        val hco3 = numField("HCO₃ mmol/L")
+        addView(hco3, LinearLayout.LayoutParams(-1, dp(50)).apply { topMargin = dp(7) })
+
+        val row2 = LinearLayout(this@fillBloodGasTool).apply { orientation = LinearLayout.HORIZONTAL }
+        val na = numField("Na optional")
+        val cl = numField("Cl optional")
+        val alb = numField("Albumin optional")
+        row2.addView(na, LinearLayout.LayoutParams(0, dp(50), 1f))
+        row2.addView(cl, LinearLayout.LayoutParams(0, dp(50), 1f).apply { marginStart = dp(6) })
+        row2.addView(alb, LinearLayout.LayoutParams(0, dp(50), 1f).apply { marginStart = dp(6) })
+        addView(row2, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(7) })
+
+        val panel = resultPanel()
+        addView(panel.view, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(10) })
+
+        addView(primaryButton("Interpret") {
+            val r = interpretBloodGas(
+                ph.text.toString().toDoubleOrNull() ?: Double.NaN,
+                pco2.text.toString().toDoubleOrNull() ?: Double.NaN,
+                hco3.text.toString().toDoubleOrNull() ?: Double.NaN,
+                na.text.toString().toDoubleOrNull(),
+                cl.text.toString().toDoubleOrNull(),
+                alb.text.toString().toDoubleOrNull(),
+                venous.selectedItemPosition == 1
+            )
+            when (r) {
+                is ToolResult.Ok -> panel.show(r.headline, r.detail, "Interpret with the patient, oxygenation, lactate and trend.", r.formula)
+                is ToolResult.Error -> panel.show("Check ${r.field}", r.error.label)
+            }
+        }, LinearLayout.LayoutParams(-2, dp(42)).apply { topMargin = dp(10) })
+    }
+}
+
+private fun MainActivity.fillFluidPlanner(body: LinearLayout) {
+    addCard(body, "Fluid / electrolyte planner") {
+        val w = numField("Weight kg")
+        addView(w, LinearLayout.LayoutParams(-1, dp(50)))
+
+        val row = LinearLayout(this@fillFluidPlanner).apply { orientation = LinearLayout.HORIZONTAL }
+        val deficit = numField("Deficit %")
+        val hours = numField("Replace over hours")
+        row.addView(deficit, LinearLayout.LayoutParams(0, dp(50), 1f))
+        row.addView(hours, LinearLayout.LayoutParams(0, dp(50), 1f).apply { marginStart = dp(6) })
+        addView(row, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(7) })
+
+        val losses = numField("Ongoing losses mL/hour")
+        addView(losses, LinearLayout.LayoutParams(-1, dp(50)).apply { topMargin = dp(7) })
+
+        val panel = resultPanel()
+        addView(panel.view, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(10) })
+
+        addView(primaryButton("Plan") {
+            val r = planFluids(
+                w.text.toString().toDoubleOrNull() ?: Double.NaN,
+                deficit.text.toString().toDoubleOrNull() ?: 0.0,
+                hours.text.toString().toDoubleOrNull() ?: Double.NaN,
+                losses.text.toString().toDoubleOrNull() ?: 0.0
+            )
+            when (r) {
+                is ToolResult.Ok -> panel.show(r.headline, r.detail, "Check sodium/glucose, cardiac/renal status, shock and local paediatric or adult fluid guidance.", r.formula)
+                is ToolResult.Error -> panel.show("Check ${r.field}", r.error.label)
+            }
+        }, LinearLayout.LayoutParams(-2, dp(42)).apply { topMargin = dp(10) })
+    }
+}
+
+private fun MainActivity.fillProcedureNotes(body: LinearLayout) {
+    val shell = LinearLayout(this).apply {
+        orientation = LinearLayout.VERTICAL
+        background = rounded(cardBg(), lineColor(), 16)
         setPadding(dp(15), dp(12), dp(15), dp(13))
     }
     val head = TextView(this).apply {
@@ -105,11 +203,4 @@ internal fun MainActivity.fillBedsideTool(body: LinearLayout) {
     shell.addView(sub)
     shell.addView(panel)
     body.addView(shell, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(12) })
-
-    body.addView(TextView(this).apply {
-        text = "These notes are preparation and safety reminders only. Follow your local procedural protocol and supervision requirements."
-        textSize = ts(TypeScale.SP_CAPTION)
-        setTextColor(muted())
-        setLineSpacing(0f, 1.25f)
-    })
 }

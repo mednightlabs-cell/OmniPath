@@ -81,18 +81,22 @@ private val scoreFormulaOverrides = mapOf(
 
 /** Text for the collapsible "Formula" line in the result container. */
 internal fun ScoreDef.formulaText(): String {
-    formula?.let { return it }
-    scoreFormulaOverrides[name]?.let { return it }
-    val sb = StringBuilder("Score = sum of the points of the selected items.")
-    inputs.forEach { item ->
-        when (item) {
-            is Chk -> sb.append("\n• ").append(item.label).append(if (item.pts >= 0) " (+" else " (").append(fmtScore(item.pts)).append(")")
-            is Pick -> sb.append("\n• ").append(item.title).append(": ").append(item.options.joinToString("; ") { "${it.first} = ${fmtScore(it.second)}" })
-            is Num -> sb.append("\n• ").append(item.label).append(" (number entered)")
+    val base = formula
+        ?: scoreFormulaOverrides[name]
+        ?: buildString {
+            append("Score = sum of the points of the selected items.")
+            inputs.forEach { item ->
+                when (item) {
+                    is Chk -> append("\n• ").append(item.label).append(if (item.pts >= 0) " (+" else " (").append(fmtScore(item.pts)).append(")")
+                    is Pick -> append("\n• ").append(item.title).append(": ").append(item.options.joinToString("; ") { "${it.first} = ${fmtScore(it.second)}" })
+                    is Num -> append("\n• ").append(item.label).append(" (number entered)")
+                }
+            }
         }
-    }
-    return sb.toString()
+    val meta = scoreMetaFor(name, caution)
+    return base + "\n\n" + meta.asText()
 }
+
 
 internal const val G_EMERGENCY = "Emergency & critical care"
 internal const val G_CARDIO = "Cardiology"
