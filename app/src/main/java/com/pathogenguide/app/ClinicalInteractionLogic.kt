@@ -75,7 +75,7 @@ internal fun splitClinicalSentences(text: String): List<String> {
     text.split('\n').forEach { rawLine ->
         val line = rawLine.trim().trimStart('•', '-', '–', '*').trim()
         if (line.isEmpty()) return@forEach
-        val parts = line.split(Regex("(?<=[.;!?])\\s+")).map { it.trim() }.filter { it.isNotEmpty() }
+        val parts = line.split(Regex("(?<=[.!?])\\s+")).map { it.trim() }.filter { it.isNotEmpty() }
         parts.forEach { part ->
             if (part.length < 12 && out.isNotEmpty()) out[out.size - 1] = out.last() + " " + part
             else out.add(part)
