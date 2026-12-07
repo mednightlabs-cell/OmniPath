@@ -1,5 +1,11 @@
 # Changelog
 
+## v43 (app 9.6.0, versionCode 105) - clinical tools overhaul
+
+Tools are reorganised into five tabs: Scores, Calculators, Dosing, Interactions and Bedside. Dose and Infusion are merged into segmented Dosing, Procedures is replaced, and its four procedure texts are preserved in Bedside. The new Interactions checker uses class membership, verbatim Interactions/Contraindications text, name matches and mention-labelled links with runtime-measured coverage; no severity grades are invented.
+
+Calculators gain CKD-EPI 2021 race-free eGFR, Bazett and Fridericia QTc shown together, explicit Cockcroft-Gault weight choice, sodium correction ceilings, named input errors and formula/method labels. The dose parser classifies stored text as parsed, range or not parsed, computes both range ends, caps at stated maxima and inherits dotted needs-review marking. Infusion uses explicit selectable units with a reverse check, drip factors are 15/20/60, and Bedside adds ABG/VBG interpretation and a fluid/electrolyte planner. Scores gain provenance, structured bands for curated scores and do-not-use cautions, with plain JVM tests for the new logic.
+
 ## v42 (app 9.5.0, versionCode 104) - whole-interface refresh
 
 A visual refresh across the whole app, not only the mind map: splash and loading states, toolbar and bottom navigation, Explore hero, category navigator, filters and result cards, Search, Symptoms and Compare modes, entity detail/profile/connections, care-path workbench, Summary, Full tree, step editor and menus, the Omni path panel and mind-map styling, Tools, clinical modules, calculators, score cards and lists, Saved and Settings, Theme Studio, overlays, dialogs, empty states, inputs, chips, buttons, badges, tags, tables and the fast-scroll rail.
