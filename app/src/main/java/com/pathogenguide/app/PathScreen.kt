@@ -482,7 +482,7 @@ private fun MainActivity.summaryGroupRow(g: SummaryGroup): View {
 private fun MainActivity.summaryStepRow(model: PathModel, step: PathStep, depth: Int): View {
     val row = LinearLayout(this).apply {
         orientation = LinearLayout.HORIZONTAL
-        minHeight = dp(38)
+        minimumHeight = dp(38)
         gravity = Gravity.CENTER_VERTICAL
         setPadding(dp(6 + depth * 14), dp(5), dp(2), dp(5))
         isClickable = true

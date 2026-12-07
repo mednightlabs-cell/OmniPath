@@ -114,7 +114,7 @@ internal fun MainActivity.filterTypeButton(text: String, selected: Boolean, acti
     setTypeface(typeface, if (selected) Typeface.BOLD else Typeface.NORMAL)
     setTextColor(if (selected) catAccent() else fg())
     gravity = Gravity.CENTER
-    minHeight = dp(37)
+    minimumHeight = dp(37)
     setPadding(dp(11), dp(6), dp(11), dp(6))
     background = roundedBtn(if (selected) blend(surfaceSoft(), catAccent(), 0.12f) else cardBg(), if (selected) catAccent() else lineColor(), 11, if (selected) 2 else 1)
     isClickable = true
@@ -125,7 +125,7 @@ internal fun MainActivity.filterTypeButton(text: String, selected: Boolean, acti
 internal fun MainActivity.filterOptionButton(text: String, count: Int, selected: Boolean, action: () -> Unit): View = LinearLayout(this).apply {
     orientation = LinearLayout.HORIZONTAL
     gravity = Gravity.CENTER_VERTICAL
-    minHeight = dp(37)
+    minimumHeight = dp(37)
     setPadding(dp(11), dp(7), dp(11), dp(7))
     background = rounded(if (selected) blend(surfaceSoft(), catAccent(), 0.10f) else cardBg(), if (selected) catAccent() else lineColor(), 10, if (selected) 2 else 1)
     isClickable = true

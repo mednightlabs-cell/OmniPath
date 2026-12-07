@@ -117,7 +117,7 @@ internal fun MainActivity.numField(hintText: String): EditText = EditText(this).
 
 internal fun MainActivity.spinnerOf(items: List<String>, selected: Int = 0): Spinner = Spinner(this).apply {
     adapter = ArrayAdapter(this@spinnerOf, android.R.layout.simple_spinner_dropdown_item, items)
-    popupBackgroundDrawable = rounded(cardBg(), lineColor(), 12)
+    setPopupBackgroundDrawable(rounded(cardBg(), lineColor(), 12))
     setPadding(dp(12), 0, dp(8), 0)
     setSelection(selected)
 }
