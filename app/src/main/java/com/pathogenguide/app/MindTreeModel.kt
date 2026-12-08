@@ -28,8 +28,8 @@ internal data class MtStage(
 )
 
 private val DISPLAY_FILLER = Regex(
-    "Recorded clinical feature of this condition\\.|" +
-        "Listed in the database as used for this condition\\.|" +
+    "Recorded clinical feature(?: of this condition)?[:.]?|" +
+        "Listed in the database as used(?: for this condition)?[;.]?|" +
         "Listed as used for this condition; structured dosing rows are not available in the bundled drug data \\(gap\\)\\.|" +
         "Recorded for this condition\\.|derived from mentions|not established",
     RegexOption.IGNORE_CASE
