@@ -9852,5 +9852,754 @@
       ]
     },
     "population": "paediatric"
+  },
+  {
+    "id": "V47-medication-overuse-headache",
+    "name": "Medication-overuse headache",
+    "etiology": [
+      "{{Frequent acute headache treatment in a person with Migraine or Tension-Type Headache}}",
+      "{{Regular overuse of Paracetamol, Ibuprofen or other analgesics, triptans such as Sumatriptan, opioids or combination analgesics}}",
+      "{{Caffeine-containing preparations and frequent self-medication without preventive therapy}}",
+      "{{Anxiety, poor sleep, depression and escalating headache frequency driving further analgesic use}}"
+    ],
+    "pathogenesis": "{{Repeated acute medication exposure in a susceptible headache disorder sensitises central pain pathways, lowers headache threshold and transforms episodic headache into near-daily headache; withdrawal itself provokes rebound pain, perpetuating a cycle of dosing and recurrence.}}",
+    "morphology": "{{No structural lesion is expected; examination and imaging are usually normal unless another cause coexists, so morphology is that of the underlying Migraine or Tension-Type Headache rather than tissue injury.}}",
+    "clinicalFeatures": "{{Headache on most days for over three months, often present on waking, dull or migrainous, with nausea, photophobia or neck discomfort and brief relief then recurrence after analgesia. Danger signs are thunderclap onset, fever with neck stiffness, focal weakness, seizure, papilloedema, new headache after age fifty, cancer, immunosuppression or progressive pattern, which require exclusion of Secondary Headaches. Differentials: Chronic Daily Headache, Cluster Headache, Intracranial Hypertension (Pseudotumor Cerebri), Giant Cell (Temporal) Arteritis and Subarachnoid Hemorrhage (Saccular Aneurysm / Berry Aneurysm).}}",
+    "diagnosis": "{{Headache and medication diary quantifying headache days and acute-medication days, neurological examination, blood pressure, fundoscopy and review of all over-the-counter and prescribed analgesics. Typical finding is a pre-existing primary headache disorder with escalating frequency alongside regular overuse. Imaging or lumbar puncture only for red flags or atypical features; blood tests guided by suspected secondary causes.}}",
+    "treatment": "{{Explain the cycle and agree abrupt or tapered withdrawal of the overused drug under medical supervision, with a rescue plan and antiemetic or limited bridge therapy only per local formulary (reference-only, needs-review). Start or optimise preventive treatment for the underlying disorder, for example Amitriptyline or Topiramate where appropriate and not contraindicated, prescribed per local guidance. Escalate urgently if withdrawal is complicated by vomiting, dehydration, opioid or barbiturate dependence, suicidal thoughts or red-flag headache.}}",
+    "management": "{{Follow headache diary, limit acute medication days, treat sleep, mood, caffeine and neck pain, and review preventive efficacy and adverse effects. Safety-net for worsening, focal neurology, fever, visual change or headache unlike the usual pattern; refer to neurology if diagnosis is uncertain, withdrawal repeatedly fails or preventive options are exhausted.}}",
+    "prognosis": "{{Many patients revert to an episodic pattern within weeks to months after withdrawal and preventive therapy, but relapse is common if acute medication use again escalates.}}",
+    "notes": "{{Cross-links: Migraine; Tension-Type Headache; Chronic Daily Headache; Secondary Headaches; Sumatriptan; Paracetamol; Ibuprofen. Do not label every frequent headache as medication overuse without excluding secondary causes.}}",
+    "filters": {
+      "etiology": [
+        "Analgesic overuse",
+        "Migraine",
+        "Triptan overuse"
+      ],
+      "clinical": [
+        "Daily headache",
+        "Morning headache",
+        "Rebound headache"
+      ],
+      "diagnosis": [
+        "Headache diary",
+        "Medication history",
+        "Neurological examination"
+      ],
+      "treatment": [
+        "Analgesic withdrawal",
+        "Preventive therapy",
+        "Headache diary"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V47-meningioma",
+    "name": "Meningioma",
+    "etiology": [
+      "{{Sporadic meningothelial tumour arising from arachnoid cap cells}}",
+      "{{Prior cranial ionising radiation}}",
+      "{{Neurofibromatosis (Type 1, Type 2), especially type 2}}",
+      "{{Hormonal influences, with higher incidence in women and growth sometimes in pregnancy}}"
+    ],
+    "pathogenesis": "{{Slow clonal growth of meningothelial cells forms a dural-based extra-axial mass that compresses rather than infiltrates brain, causing focal deficits, seizures, venous sinus obstruction or raised intracranial pressure; higher-grade tumours recur and invade more aggressively.}}",
+    "morphology": "{{Well-circumscribed dural-based mass, often with calcification, hyperostosis of adjacent bone and a dural tail on contrast imaging; histology ranges from benign meningothelial whorls and psammoma bodies to atypical or anaplastic forms with mitoses and brain invasion.}}",
+    "clinicalFeatures": "{{Often incidental and asymptomatic; otherwise slowly progressive focal weakness, sensory change, visual field loss, anosmia, personality change, Epilepsy or headache from raised pressure. Danger signs are rapidly falling consciousness, unequal pupils, vomiting with papilloedema, status epilepticus or sudden deterioration from haemorrhage or oedema. Differentials: Gliomas, Medulloblastoma, Ependymoma, Craniopharyngioma, Brain Abscess and metastatic tumour.}}",
+    "diagnosis": "{{Contrast MRI brain is the key test, typically showing an extra-axial dural-based enhancing mass with dural tail and variable peritumoural oedema; CT shows calcification and hyperostosis. Formal visual fields, endocrine tests for sellar lesions, EEG only if seizures are unclear, and histopathology after biopsy or resection for grade. Findings must be correlated with symptoms because incidental lesions are common.}}",
+    "treatment": "{{Small asymptomatic lesions may be observed with serial MRI. Symptomatic, growing or accessible tumours are treated by neurosurgical resection aiming for safe maximal removal; stereotactic radiosurgery or radiotherapy is used for residual, recurrent, deep or higher-grade disease per specialist protocol. Dexamethasone only for significant symptomatic oedema and antiseizure medication such as Levetiracetam after seizures, both per local formulary (reference-only, needs-review). Escalate immediately for herniation, hydrocephalus or uncontrolled seizures.}}",
+    "management": "{{Neurosurgery, neuro-oncology, ophthalmology and endocrinology follow-up according to site; surveillance MRI because recurrence can occur years later, seizure and driving advice, rehabilitation for deficits and review of hormone therapy where relevant.}}",
+    "prognosis": "{{Benign completely resected tumours have an excellent prognosis, but recurrence depends on grade, location and extent of resection; atypical and anaplastic meningiomas recur more often and shorten survival.}}",
+    "notes": "{{Cross-links: Gliomas; Epilepsy; Hydrocephalus; Neurofibromatosis (Type 1, Type 2); Dexamethasone; Levetiracetam. A dural tail supports but does not prove meningioma.}}",
+    "filters": {
+      "etiology": [
+        "Meningothelial tumour",
+        "Prior radiation",
+        "Neurofibromatosis"
+      ],
+      "clinical": [
+        "Seizure",
+        "Focal deficit",
+        "Headache"
+      ],
+      "diagnosis": [
+        "MRI brain",
+        "Histopathology",
+        "Visual fields"
+      ],
+      "treatment": [
+        "Neurosurgery",
+        "Radiotherapy",
+        "Observation"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V47-mild-cognitive-impairment",
+    "name": "Mild cognitive impairment",
+    "etiology": [
+      "{{Early Alzheimer Disease or Vascular (Multi-Infarct) Dementia pathology}}",
+      "{{Lewy Body Dementia, Parkinson Disease or Frontotemporal Dementia (Pick Disease) prodrome}}",
+      "{{Reversible contributors: Acquired Hypothyroidism, Vitamin B12 Deficiency, depression, sleep apnoea, alcohol and sedating medicines}}",
+      "{{Traumatic brain injury, Hypertension, Type 2 Diabetes Mellitus and low cognitive reserve}}"
+    ],
+    "pathogenesis": "{{Objective cognitive decline beyond age expectation with largely preserved independence reflects early neurodegenerative, vascular or mixed brain injury; compensation keeps daily function intact until pathology or another insult crosses the dementia threshold.}}",
+    "morphology": "{{No single lesion; MRI may show hippocampal atrophy in Alzheimer Disease, white-matter ischaemic change or infarcts in vascular disease, or frontal and anterior temporal atrophy in Frontotemporal Dementia (Pick Disease).}}",
+    "clinicalFeatures": "{{Forgetfulness, word-finding difficulty, slower multitasking or executive problems noticed by patient or family, with basic activities of daily living preserved and only subtle inefficiency in complex tasks. Danger signs are rapid decline over weeks, fluctuating consciousness suggesting delirium, focal neurology, gait failure, hallucinations with parkinsonism, or unsafe driving, cooking, finances or medication use. Differentials: Alzheimer Disease, Vascular (Multi-Infarct) Dementia, Lewy Body Dementia, depression, Acquired Hypothyroidism and Vitamin B12 Deficiency.}}",
+    "diagnosis": "{{Collateral history, cognitive testing with a validated tool, functional assessment, mood and sleep review, medication review, neurological examination, blood tests including thyroid function and vitamin B12, and MRI brain where indicated. Expected finding is objective impairment in one or more domains without dementia-level functional loss; biomarkers and neuropsychology are specialist options, not prerequisites for basic care.}}",
+    "treatment": "{{Treat reversible causes, stop or reduce anticholinergic and sedative burden where safe, optimise Hypertension, diabetes, lipids, hearing, vision, sleep and physical activity, and offer cognitive stimulation and vascular risk reduction. Donepezil or Memantine are not routine treatments for mild cognitive impairment and should only be used under specialist direction per local guidance (reference-only, needs-review). Escalate for rapid progression, psychosis, safety risk or suspected delirium.}}",
+    "management": "{{Agree follow-up interval and repeat cognition and function, discuss driving, work, finances and advance planning sensitively, support carers, and refer to memory services, occupational therapy, speech therapy or geriatrics as needed. Safety-net for sudden confusion, falls, weight loss or inability to manage medicines.}}",
+    "prognosis": "{{Some people remain stable or improve, especially when a reversible cause is treated; others progress to dementia over years, with amnestic multidomain impairment and Alzheimer biomarkers carrying higher risk.}}",
+    "notes": "{{Cross-links: Alzheimer Disease; Vascular (Multi-Infarct) Dementia; Lewy Body Dementia; Frontotemporal Dementia (Pick Disease); Vitamin B12 Deficiency; Acquired Hypothyroidism. Mild cognitive impairment is a syndrome, not a final aetiological diagnosis.}}",
+    "filters": {
+      "etiology": [
+        "Neurodegeneration",
+        "Vascular disease",
+        "Reversible causes"
+      ],
+      "clinical": [
+        "Memory loss",
+        "Executive dysfunction",
+        "Preserved independence"
+      ],
+      "diagnosis": [
+        "Cognitive testing",
+        "Collateral history",
+        "MRI brain"
+      ],
+      "treatment": [
+        "Risk-factor control",
+        "Cognitive stimulation",
+        "Medication review"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V47-narcolepsy",
+    "name": "Narcolepsy",
+    "etiology": [
+      "{{Autoimmune loss of hypocretin-producing hypothalamic neurons in narcolepsy type 1}}",
+      "{{Genetic susceptibility, including HLA association}}",
+      "{{Secondary causes: hypothalamic injury, tumour, stroke, head injury or encephalitis}}",
+      "{{Triggers such as infection are proposed but not established in an individual patient}}"
+    ],
+    "pathogenesis": "{{Hypocretin deficiency destabilises sleep-wake boundaries, causing excessive daytime sleepiness and intrusion of REM phenomena into wakefulness: cataplexy, sleep paralysis and hypnagogic hallucinations. Type 2 lacks cataplexy and usually has normal hypocretin.}}",
+    "morphology": "{{No routine imaging lesion in primary disease; pathology shows selective loss of lateral hypothalamic hypocretin neurons, while secondary cases show the causative hypothalamic lesion.}}",
+    "clinicalFeatures": "{{Irresistible daytime sleep attacks despite adequate night sleep, fragmented nocturnal sleep, automatic behaviour and poor concentration; cataplexy is sudden muscle weakness triggered by laughter or emotion with preserved consciousness. Danger features are sleep while driving, operating machinery or swimming, injuries from cataplexy and severe depression. In children, sleepiness may present as hyperactivity, irritability or declining school performance. Differentials: Obstructive Sleep Apnea (OSA), Epilepsy, depression, Acquired Hypothyroidism, insufficient sleep and sedating drugs.}}",
+    "diagnosis": "{{Sleep history and diary or actigraphy, Epworth-type sleepiness assessment, overnight polysomnography to exclude Obstructive Sleep Apnea (OSA), then multiple sleep latency test showing short sleep latency with sleep-onset REM periods. CSF hypocretin measurement is a specialist test when diagnosis remains uncertain; MRI is for atypical or secondary features.}}",
+    "treatment": "{{Scheduled naps, regular sleep-wake times, avoidance of alcohol and sedatives, and specialist-prescribed wake-promoting treatment such as Modafinil; Sodium oxybate or anticataplectic antidepressant therapy may be used by specialists per local formulary (reference-only, needs-review). Escalate urgently after a sleep-related accident, suicidal thoughts, psychosis or suspected secondary neurological disease.}}",
+    "management": "{{Long-term sleep-medicine follow-up, driving and occupational safety advice according to local law, school or workplace accommodations, weight and mood monitoring, and education that cataplexy is not Epilepsy or fainting. Review stimulant adverse effects, blood pressure and misuse risk.}}",
+    "prognosis": "{{Usually lifelong but controllable; symptoms fluctuate, cataplexy may lessen with age, and safety and quality of life improve substantially with treatment and sleep scheduling.}}",
+    "notes": "{{Cross-links: Obstructive Sleep Apnea (OSA); Epilepsy; Modafinil; Sodium oxybate; Acquired Hypothyroidism. Excessive sleepiness must not be dismissed as laziness.}}",
+    "filters": {
+      "etiology": [
+        "Hypocretin deficiency",
+        "Autoimmune",
+        "Hypothalamic injury"
+      ],
+      "clinical": [
+        "Daytime sleepiness",
+        "Cataplexy",
+        "Sleep paralysis"
+      ],
+      "diagnosis": [
+        "Polysomnography",
+        "Multiple sleep latency test",
+        "Sleep diary"
+      ],
+      "treatment": [
+        "Scheduled naps",
+        "Modafinil",
+        "Sodium oxybate"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V47-narcolepsy-PAEDS",
+    "name": "Narcolepsy",
+    "etiology": "{{Autoimmune loss of hypocretin-producing hypothalamic neurons in narcolepsy type 1}} {{Genetic susceptibility, including HLA association}} {{Secondary causes: hypothalamic injury, tumour, stroke, head injury or encephalitis}} {{Triggers such as infection are proposed but not established in an individual patient}}",
+    "pathogenesis": "{{Hypocretin deficiency destabilises sleep-wake boundaries, causing excessive daytime sleepiness and intrusion of REM phenomena into wakefulness: cataplexy, sleep paralysis and hypnagogic hallucinations. Type 2 lacks cataplexy and usually has normal hypocretin.}}",
+    "clinicalFeatures": "{{Irresistible daytime sleep attacks despite adequate night sleep, fragmented nocturnal sleep, automatic behaviour and poor concentration; cataplexy is sudden muscle weakness triggered by laughter or emotion with preserved consciousness. Danger features are sleep while driving, operating machinery or swimming, injuries from cataplexy and severe depression. In children, sleepiness may present as hyperactivity, irritability or declining school performance. Differentials: Obstructive Sleep Apnea (OSA), Epilepsy, depression, Acquired Hypothyroidism, insufficient sleep and sedating drugs.}}",
+    "diagnosis": {
+      "detailed": "{{Sleep history and diary or actigraphy, Epworth-type sleepiness assessment, overnight polysomnography to exclude Obstructive Sleep Apnea (OSA), then multiple sleep latency test showing short sleep latency with sleep-onset REM periods. CSF hypocretin measurement is a specialist test when diagnosis remains uncertain; MRI is for atypical or secondary features.}}",
+      "keywords": [
+        "Polysomnography",
+        "Multiple sleep latency test",
+        "Sleep diary"
+      ]
+    },
+    "treatment": {
+      "nonPharmacological": [],
+      "pharmacological": []
+    },
+    "management": "{{Scheduled naps, regular sleep-wake times, avoidance of alcohol and sedatives, and specialist-prescribed wake-promoting treatment such as Modafinil; Sodium oxybate or anticataplectic antidepressant therapy may be used by specialists per local formulary (reference-only, needs-review). Escalate urgently after a sleep-related accident, suicidal thoughts, psychosis or suspected secondary neurological disease.}}\n{{Long-term sleep-medicine follow-up, driving and occupational safety advice according to local law, school or workplace accommodations, weight and mood monitoring, and education that cataplexy is not Epilepsy or fainting. Review stimulant adverse effects, blood pressure and misuse risk.}}",
+    "prognosis": "{{Usually lifelong but controllable; symptoms fluctuate, cataplexy may lessen with age, and safety and quality of life improve substantially with treatment and sleep scheduling.}}",
+    "filters": {
+      "etiology": [
+        "Hypocretin deficiency",
+        "Autoimmune",
+        "Hypothalamic injury"
+      ],
+      "clinical": [
+        "Daytime sleepiness",
+        "Cataplexy",
+        "Sleep paralysis"
+      ],
+      "diagnosis": [
+        "Polysomnography",
+        "Multiple sleep latency test",
+        "Sleep diary"
+      ],
+      "treatment": [
+        "Scheduled naps",
+        "Modafinil",
+        "Sodium oxybate"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "V47-neuromyelitis-optica-spectrum-disorder",
+    "name": "Neuromyelitis optica spectrum disorder",
+    "etiology": [
+      "{{Autoimmune aquaporin-4 IgG-associated astrocytopathy in most patients}}",
+      "{{Myelin oligodendrocyte glycoprotein-associated disease is a related but distinct antibody syndrome}}",
+      "{{Association with other autoimmune diseases such as Systemic Lupus Erythematosus (SLE) where present}}",
+      "{{Relapses may follow infection or occur without an identifiable trigger}}"
+    ],
+    "pathogenesis": "{{Aquaporin-4 antibodies attack astrocyte foot processes at optic nerve, spinal cord and circumventricular organs, causing complement-mediated inflammation, secondary demyelination and often severe axonal injury, which is why recovery is poorer than in Multiple Sclerosis (MS).}}",
+    "morphology": "{{Longitudinally extensive spinal cord lesions spanning at least three vertebral segments, severe optic nerve inflammation often posterior or chiasmal, and area postrema or diencephalic lesions; pathology shows astrocyte loss, complement deposition and necrosis.}}",
+    "clinicalFeatures": "{{Severe optic neuritis with painful visual loss, longitudinally extensive transverse myelitis with paraparesis, sensory level and sphincter failure, or area postrema syndrome with intractable hiccups, nausea and vomiting. Danger signs are respiratory failure from high cervical myelitis, blindness, dysphagia, aspiration and rapidly ascending weakness. Differentials: Multiple Sclerosis (MS), Guillain-Barré Syndrome (GBS), spinal cord compression, Brain Abscess, Tuberculosis (TB) and sarcoidosis.}}",
+    "diagnosis": "{{Urgent MRI orbits, brain and whole spine with contrast, aquaporin-4 IgG and MOG IgG using cell-based assays, visual acuity, colour vision, fields and optical coherence tomography where available, plus CSF and infection screen as indicated. Expected findings are longitudinally extensive myelitis or severe optic neuritis with positive aquaporin-4 antibody; negative antibody does not exclude the syndrome.}}",
+    "treatment": "{{Treat relapse as an emergency: high-dose Methylprednisolone per specialist protocol (reference-only, needs-review), with early plasma exchange if response is poor or deficit is severe, and respiratory monitoring or ICU escalation for high cord lesions. Long-term relapse prevention uses specialist immunosuppression such as Rituximab, Azathioprine or Mycophenolate Mofetil, or newer targeted therapy where available, per local protocol. Do not assume Multiple Sclerosis (MS) disease-modifying drugs are suitable.}}",
+    "management": "{{Neurology-led relapse plan, vaccination and infection screening before immunosuppression, bladder, bowel, spasticity, pain and mood management, physiotherapy, occupational therapy, low-vision support and clear instructions to seek same-day care for new visual or cord symptoms.}}",
+    "prognosis": "{{Disability accumulates mainly from relapses rather than slow progression; early aggressive relapse treatment and effective prevention improve vision and mobility outcomes, while delayed treatment risks permanent blindness or paralysis.}}",
+    "notes": "{{Cross-links: Multiple Sclerosis (MS); Optic neuritis; Guillain-Barré Syndrome (GBS); Rituximab; Methylprednisolone. Intractable hiccups and vomiting can be a brainstem relapse, not a gastrointestinal illness.}}",
+    "filters": {
+      "etiology": [
+        "Aquaporin-4 antibody",
+        "Autoimmune",
+        "Astrocytopathy"
+      ],
+      "clinical": [
+        "Optic neuritis",
+        "Transverse myelitis",
+        "Area postrema syndrome"
+      ],
+      "diagnosis": [
+        "Aquaporin-4 IgG",
+        "MRI spine",
+        "MRI orbits"
+      ],
+      "treatment": [
+        "Methylprednisolone",
+        "Plasma exchange",
+        "Rituximab"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V47-normal-pressure-hydrocephalus",
+    "name": "Normal pressure hydrocephalus",
+    "etiology": [
+      "{{Idiopathic impaired CSF absorption and altered CSF dynamics in older adults}}",
+      "{{Secondary after Subarachnoid Hemorrhage (Saccular Aneurysm / Berry Aneurysm), Bacterial Meningitis, head injury or neurosurgery}}",
+      "{{Association with Hypertension and vascular disease}}",
+      "{{Aqueductal or outlet obstruction must be excluded as a different form of Hydrocephalus}}"
+    ],
+    "pathogenesis": "{{Ventriculomegaly with intermittent pressure waves and reduced compliance stretches periventricular white-matter fibres controlling gait, bladder and frontal cognition, while opening pressure measured once may be normal.}}",
+    "morphology": "{{Enlarged lateral and third ventricles out of proportion to sulcal atrophy, tight high-convexity sulci and enlarged Sylvian fissures in the disproportionately enlarged subarachnoid-space pattern; no obstructing mass in idiopathic disease.}}",
+    "clinicalFeatures": "{{Magnetic, broad-based, shuffling gait with freezing and falls, urinary urgency or incontinence, and subcortical cognitive slowing; gait disturbance usually appears first and is the most treatment-responsive feature. Danger signs are rapid deterioration, reduced consciousness, severe headache or vomiting suggesting another Hydrocephalus mechanism, and injurious falls. Differentials: Parkinson Disease, Alzheimer Disease, Vascular (Multi-Infarct) Dementia, spinal stenosis, Peripheral neuropathy and depression.}}",
+    "diagnosis": "{{Gait assessment and timed walk, cognitive and bladder history, MRI brain showing ventriculomegaly and disproportionate subarachnoid-space pattern, and exclusion of obstruction. Specialist CSF tap test or extended lumbar drainage with objective gait reassessment predicts shunt response; opening pressure is typically not markedly raised. Blood tests exclude Acquired Hypothyroidism and Vitamin B12 Deficiency contributors.}}",
+    "treatment": "{{Definitive treatment for selected patients is CSF diversion, usually ventriculoperitoneal shunting, after neurosurgical assessment; endoscopic third ventriculostomy is for selected obstructive anatomy. Acetazolamide is not a substitute for shunt assessment. Escalate urgently for shunt infection, overdrainage headache, subdural collection, fever, wound breakdown or sudden neurological decline after surgery.}}",
+    "management": "{{Physiotherapy, gait aids, falls prevention, continence care, cognitive support, driving assessment and shunt follow-up with imaging or valve adjustment when symptoms recur. Treat vascular risk factors and review sedating medicines that worsen gait.}}",
+    "prognosis": "{{Gait improves most often after shunting, cognition and continence less reliably; earlier treatment before fixed white-matter injury gives better results, while shunt complications require lifelong vigilance.}}",
+    "notes": "{{Cross-links: Hydrocephalus; Parkinson Disease; Alzheimer Disease; Vascular (Multi-Infarct) Dementia; Peripheral neuropathy. The triad is often incomplete; absence of incontinence does not exclude the diagnosis.}}",
+    "filters": {
+      "etiology": [
+        "CSF absorption disorder",
+        "Prior meningitis",
+        "Prior subarachnoid haemorrhage"
+      ],
+      "clinical": [
+        "Magnetic gait",
+        "Urinary incontinence",
+        "Cognitive slowing"
+      ],
+      "diagnosis": [
+        "MRI brain",
+        "CSF tap test",
+        "Gait assessment"
+      ],
+      "treatment": [
+        "Ventriculoperitoneal shunt",
+        "Physiotherapy",
+        "Falls prevention"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V47-optic-neuritis",
+    "name": "Optic neuritis",
+    "etiology": [
+      "{{Demyelination associated with Multiple Sclerosis (MS)}}",
+      "{{Neuromyelitis optica spectrum disorder or MOG-associated disease}}",
+      "{{Infection or post-infectious inflammation, including Viral Meningitis-associated illness in the differential work-up}}",
+      "{{Sarcoidosis, vasculitis, Tuberculosis (TB), HIV/AIDS and other systemic inflammatory disease}}"
+    ],
+    "pathogenesis": "{{Immune inflammation of the optic nerve impairs conduction, especially colour vision and central acuity, with pain from inflamed nerve sheath and eye movement; severe antibody-mediated attacks cause axonal loss and permanent visual impairment.}}",
+    "morphology": "{{Optic nerve swelling and enhancement on fat-suppressed contrast MRI, often retrobulbar with a normal-looking disc acutely; later optic disc pallor and retinal nerve fibre thinning reflect axonal loss.}}",
+    "clinicalFeatures": "{{Subacute unilateral visual blurring over hours to days, pain on eye movement, washed-out colours especially red, central scotoma and relative afferent pupillary defect, with vision often worsening for one to two weeks then improving. Danger signs are bilateral severe loss, no pain in an older patient, altitudinal field loss, jaw claudication or scalp tenderness suggesting Giant Cell (Temporal) Arteritis, fever, proptosis or neurological deficits. Differentials: Multiple Sclerosis (MS), Neuromyelitis optica spectrum disorder, ischaemic optic neuropathy, Uveitis (Idiopathic or JIA-associated), retinal detachment and compressive Meningioma.}}",
+    "diagnosis": "{{Same-day visual acuity, colour vision, pupils, dilated fundus examination, visual fields and optical coherence tomography where available; MRI brain and orbits with contrast, aquaporin-4 and MOG antibodies, inflammatory markers and targeted infection or autoimmune tests. Expected findings are reduced colour vision and acuity with RAPD and optic nerve enhancement; normal MRI does not exclude it.}}",
+    "treatment": "{{Specialist-guided high-dose Methylprednisolone per local protocol (reference-only, needs-review) speeds recovery and is urgent for severe, bilateral or antibody-associated disease, followed by oral taper where advised; plasma exchange is considered for poor response in Neuromyelitis optica spectrum disorder. Treat the underlying cause and do not use low-dose oral Prednisolone alone as a substitute where specialist guidance advises against it. Escalate immediately for worsening vision, bilateral involvement or features of Giant Cell (Temporal) Arteritis.}}",
+    "management": "{{Neuro-ophthalmology and neurology follow-up, MRI-based Multiple Sclerosis (MS) risk counselling, relapse safety-netting, low-vision support, driving advice and monitoring for steroid adverse effects including glucose, blood pressure, mood and infection.}}",
+    "prognosis": "{{Typical Multiple Sclerosis (MS)-associated optic neuritis recovers substantially over weeks to months, though colour and contrast may remain abnormal; aquaporin-4 disease has a higher risk of permanent severe visual loss.}}",
+    "notes": "{{Cross-links: Multiple Sclerosis (MS); Neuromyelitis optica spectrum disorder; Giant Cell (Temporal) Arteritis; Meningioma; Methylprednisolone. Painful subacute visual loss with red desaturation is optic neuritis until proven otherwise.}}",
+    "filters": {
+      "etiology": [
+        "Demyelination",
+        "Multiple sclerosis",
+        "Aquaporin-4 antibody"
+      ],
+      "clinical": [
+        "Painful visual loss",
+        "Red desaturation",
+        "RAPD"
+      ],
+      "diagnosis": [
+        "MRI orbits",
+        "Visual fields",
+        "Aquaporin-4 IgG"
+      ],
+      "treatment": [
+        "Methylprednisolone",
+        "Plasma exchange",
+        "Neuro-ophthalmology"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V47-peripheral-neuropathy",
+    "name": "Peripheral neuropathy",
+    "etiology": [
+      "{{Type 1 Diabetes Mellitus and Type 2 Diabetes Mellitus, including Diabetic Neuropathy}}",
+      "{{Vitamin B12 Deficiency, Vitamin B6 deficiency or excess, Vitamin B1 Deficiency and Vitamin E deficiency}}",
+      "{{Alcohol, Chronic Kidney Disease (CKD), Acquired Hypothyroidism, HIV/AIDS, Tuberculosis (TB) treatment with Isoniazid and other neurotoxic drugs}}",
+      "{{Vasculitis, amyloidosis, paraproteinaemia, inherited neuropathy, Lyme Disease and leprosy in endemic settings}}"
+    ],
+    "pathogenesis": "{{Length-dependent axonal injury or demyelination impairs sensory, motor and autonomic fibres, longest nerves first, causing stocking-glove symptoms, loss of proprioception, weakness and dysautonomia; small-fibre disease causes pain and autonomic features with normal routine conduction studies.}}",
+    "morphology": "{{Axonal loss with Wallerian degeneration in most metabolic and toxic neuropathies, segmental demyelination in inflammatory demyelinating disease, and vasculitic nerve infarction or amyloid deposition in specific causes; skin and foot ulceration are secondary tissue consequences.}}",
+    "clinicalFeatures": "{{Burning pain, tingling, numbness in feet then hands, reduced vibration and pinprick, absent ankle reflexes, imbalance worse in the dark, distal weakness and foot deformity or ulcers. Danger signs are rapid progression over days to weeks, marked asymmetry, proximal weakness, autonomic failure, respiratory weakness, vasculitic rash, weight loss or sphincter involvement. Differentials: Guillain-Barré Syndrome (GBS), Diabetic Neuropathy, Carpal Tunnel Syndrome, Ulnar neuropathy, spinal cord compression and Vitamin B12 Deficiency myeloneuropathy.}}",
+    "diagnosis": "{{Pattern-based history and examination, glucose or HbA1c, vitamin B12, thyroid and renal function, full blood count, inflammatory markers, serum protein electrophoresis and targeted HIV, hepatitis, vasculitis or amyloid tests. Nerve conduction studies and EMG distinguish axonal from demyelinating disease and severity; skin biopsy, nerve biopsy, lumbar puncture or genetic testing are specialist options. Expected finding in common disease is distal symmetric sensory loss with reduced amplitudes.}}",
+    "treatment": "{{Treat the cause: diabetes control, replace proven deficiencies, stop or substitute neurotoxic drugs such as Isoniazid only with specialist advice, alcohol reduction and treatment of vasculitis or paraproteinaemia. Neuropathic pain may need Gabapentin, Pregabalin or Amitriptyline per local formulary (reference-only, needs-review). Escalate urgently for Guillain-Barré Syndrome (GBS) pattern, vasculitis, foot infection, ulceration or rapidly progressive weakness.}}",
+    "management": "{{Foot inspection, footwear, ulcer prevention, physiotherapy, balance and falls work, occupational therapy, pain review and driving safety; monitor for Charcot foot, burns from sensory loss and autonomic symptoms. Refer to neurology for atypical, severe, demyelinating or unexplained disease.}}",
+    "prognosis": "{{Depends on cause and axonal loss; metabolic control prevents progression more often than it reverses established deficits, while inflammatory demyelinating disease may improve with immunotherapy.}}",
+    "notes": "{{Cross-links: Diabetic Neuropathy; Vitamin B12 Deficiency; Guillain-Barré Syndrome (GBS); Carpal Tunnel Syndrome; Ulnar neuropathy; Isoniazid. A normal nerve conduction study does not exclude small-fibre neuropathy.}}",
+    "filters": {
+      "etiology": [
+        "Diabetes",
+        "Vitamin deficiency",
+        "Neurotoxic drugs"
+      ],
+      "clinical": [
+        "Stocking-glove numbness",
+        "Burning pain",
+        "Absent ankle reflexes"
+      ],
+      "diagnosis": [
+        "Nerve conduction studies",
+        "HbA1c",
+        "Vitamin B12"
+      ],
+      "treatment": [
+        "Treat cause",
+        "Neuropathic pain therapy",
+        "Foot care"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V47-restless-legs-syndrome",
+    "name": "Restless legs syndrome",
+    "etiology": [
+      "{{Iron Deficiency Anemia or low iron stores without anaemia}}",
+      "{{Pregnancy, Chronic Kidney Disease (CKD) and Peripheral neuropathy}}",
+      "{{Medicines that worsen symptoms, including some antidepressants, antihistamines and dopamine blockers}}",
+      "{{Familial and idiopathic brain iron dysregulation}}"
+    ],
+    "pathogenesis": "{{Altered central iron handling and dopaminergic signalling produce an urge to move the legs at rest, worse in the evening, with periodic limb movements fragmenting sleep; peripheral iron deficiency is a reversible amplifier.}}",
+    "morphology": "{{No structural lesion in primary disease; examination is usually normal unless Peripheral neuropathy, oedema, arthritis or venous disease provides an alternative explanation.}}",
+    "clinicalFeatures": "{{Unpleasant creeping or crawling leg sensations with an irresistible urge to move, beginning at rest, relieved by walking or stretching and worse in evening or night, causing insomnia and daytime fatigue. Danger signs are unilateral leg swelling or pain, focal neurology, severe anaemia symptoms, suicidal sleep deprivation or augmentation with earlier and more intense symptoms on dopaminergic therapy. Differentials: Peripheral neuropathy, leg cramps, Akathisia-like drug effects, venous insufficiency, arthritis and Obstructive Sleep Apnea (OSA).}}",
+    "diagnosis": "{{Clinical criteria from history, medication and caffeine review, sleep assessment, ferritin and iron studies, full blood count, renal function and glucose where indicated; nerve conduction studies only if neuropathy is suspected. Expected findings are normal examination with low ferritin in a substantial minority; polysomnography is not routine.}}",
+    "treatment": "{{Correct iron deficiency with Iron Preparation per local guidance (reference-only, needs-review), reduce caffeine, alcohol and offending medicines where safe, regular exercise and sleep hygiene. For persistent moderate to severe symptoms, specialist or primary-care options include Gabapentin or Pregabalin; Pramipexole or Ropinirole are used cautiously because of augmentation and impulse-control disorders, all per local formulary. Escalate for severe insomnia, mood disorder, pregnancy complications or suspected secondary cause.}}",
+    "management": "{{Review ferritin, symptom timing, sleep, mood and adverse effects; warn about augmentation, sleep attacks and compulsive behaviours with dopamine agonists, and avoid escalating doses without review. Treat Chronic Kidney Disease (CKD), pregnancy-related symptoms and Peripheral neuropathy in parallel.}}",
+    "prognosis": "{{Often chronic and fluctuating, but iron correction and symptom therapy can markedly improve sleep; augmentation is the major long-term treatment complication to detect early.}}",
+    "notes": "{{Cross-links: Iron Deficiency Anemia; Peripheral neuropathy; Chronic Kidney Disease (CKD); Gabapentin; Pregabalin; Pramipexole; Ropinirole. Relief by movement and evening predominance separate it from neuropathic pain.}}",
+    "filters": {
+      "etiology": [
+        "Iron deficiency",
+        "Pregnancy",
+        "Chronic kidney disease"
+      ],
+      "clinical": [
+        "Urge to move legs",
+        "Evening worsening",
+        "Insomnia"
+      ],
+      "diagnosis": [
+        "Clinical criteria",
+        "Ferritin",
+        "Sleep history"
+      ],
+      "treatment": [
+        "Iron replacement",
+        "Gabapentin",
+        "Sleep hygiene"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V47-sixth-cranial-nerve-palsy",
+    "name": "Sixth cranial nerve palsy",
+    "etiology": [
+      "{{Microvascular ischaemia in Type 2 Diabetes Mellitus and Hypertension}}",
+      "{{Raised intracranial pressure from Meningioma, Hydrocephalus, Brain Abscess or Intracranial Hypertension (Pseudotumor Cerebri)}}",
+      "{{Cavernous sinus inflammation, thrombosis, tumour or carotid aneurysm}}",
+      "{{Trauma, Bacterial Meningitis, Tuberculosis (TB), sarcoidosis, Multiple Sclerosis (MS) and post-viral inflammation in children}}"
+    ],
+    "pathogenesis": "{{Abducens nerve injury weakens lateral rectus, so the eye cannot abduct and horizontal diplopia worsens looking toward the affected side; its long intracranial course makes it a false localising sign of raised pressure.}}",
+    "morphology": "{{Findings reflect cause: microvascular disease may show no lesion, while imaging may show tumour, hydrocephalus, meningeal enhancement, cavernous sinus mass or clival lesion compressing the nerve.}}",
+    "clinicalFeatures": "{{Horizontal double vision worse at distance and on gaze toward the lesion, inward deviation of the eye, compensatory head turn and limited abduction. Danger signs are headache with vomiting or papilloedema, fever, proptosis, chemosis, multiple cranial neuropathies, pupil involvement, weakness, reduced consciousness or bilateral palsy. In children, new squint, head tilt or vomiting needs urgent assessment. Differentials: Third cranial nerve palsy, Myasthenia Gravis, thyroid eye disease, orbital fracture and decompensated strabismus.}}",
+    "diagnosis": "{{Eye movements, visual acuity, pupils, fundoscopy, full cranial nerve and neurological examination, blood pressure, glucose or HbA1c and inflammatory markers where indicated. MRI brain and orbits with contrast is required for younger patients, bilateral disease, progression, pain, other neurology or no vascular risk; CT or venography is added for trauma or suspected cavernous sinus thrombosis. Expected finding is isolated abduction deficit in microvascular disease.}}",
+    "treatment": "{{Treat the cause urgently: neurosurgery or drainage for mass, Hydrocephalus or Brain Abscess, antimicrobials for infection, and vascular risk control for microvascular palsy. Temporary prism, patching for diplopia and ophthalmology follow-up help function; botulinum or strabismus surgery are specialist options for persistent deviation. Escalate immediately for raised-pressure signs, cavernous sinus syndrome or neurological deterioration.}}",
+    "management": "{{Serial eye movement measurement, driving safety advice, diabetes and Hypertension optimisation, and re-imaging or referral if not improving within the expected specialist timeframe or if new signs appear. Children need amblyopia prevention and paediatric ophthalmology.}}",
+    "prognosis": "{{Microvascular palsies often recover over weeks to months; prognosis is determined by tumour, infection, trauma or raised-pressure cause and by persistence of diplopia.}}",
+    "notes": "{{Cross-links: Third cranial nerve palsy; Intracranial Hypertension (Pseudotumor Cerebri); Hydrocephalus; Meningioma; Myasthenia Gravis; Type 2 Diabetes Mellitus. Bilateral sixth nerve palsy strongly suggests raised intracranial pressure or clival disease.}}",
+    "filters": {
+      "etiology": [
+        "Microvascular ischaemia",
+        "Raised intracranial pressure",
+        "Cavernous sinus lesion"
+      ],
+      "clinical": [
+        "Horizontal diplopia",
+        "Limited abduction",
+        "Head turn"
+      ],
+      "diagnosis": [
+        "Eye movement examination",
+        "MRI brain",
+        "Fundoscopy"
+      ],
+      "treatment": [
+        "Treat cause",
+        "Prism",
+        "Ophthalmology"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V47-sixth-cranial-nerve-palsy-PAEDS",
+    "name": "Sixth cranial nerve palsy",
+    "etiology": "{{Microvascular ischaemia in Type 2 Diabetes Mellitus and Hypertension}} {{Raised intracranial pressure from Meningioma, Hydrocephalus, Brain Abscess or Intracranial Hypertension (Pseudotumor Cerebri)}} {{Cavernous sinus inflammation, thrombosis, tumour or carotid aneurysm}} {{Trauma, Bacterial Meningitis, Tuberculosis (TB), sarcoidosis, Multiple Sclerosis (MS) and post-viral inflammation in children}}",
+    "pathogenesis": "{{Abducens nerve injury weakens lateral rectus, so the eye cannot abduct and horizontal diplopia worsens looking toward the affected side; its long intracranial course makes it a false localising sign of raised pressure.}}",
+    "clinicalFeatures": "{{Horizontal double vision worse at distance and on gaze toward the lesion, inward deviation of the eye, compensatory head turn and limited abduction. Danger signs are headache with vomiting or papilloedema, fever, proptosis, chemosis, multiple cranial neuropathies, pupil involvement, weakness, reduced consciousness or bilateral palsy. In children, new squint, head tilt or vomiting needs urgent assessment. Differentials: Third cranial nerve palsy, Myasthenia Gravis, thyroid eye disease, orbital fracture and decompensated strabismus.}}",
+    "diagnosis": {
+      "detailed": "{{Eye movements, visual acuity, pupils, fundoscopy, full cranial nerve and neurological examination, blood pressure, glucose or HbA1c and inflammatory markers where indicated. MRI brain and orbits with contrast is required for younger patients, bilateral disease, progression, pain, other neurology or no vascular risk; CT or venography is added for trauma or suspected cavernous sinus thrombosis. Expected finding is isolated abduction deficit in microvascular disease.}}",
+      "keywords": [
+        "Eye movement examination",
+        "MRI brain",
+        "Fundoscopy"
+      ]
+    },
+    "treatment": {
+      "nonPharmacological": [],
+      "pharmacological": []
+    },
+    "management": "{{Treat the cause urgently: neurosurgery or drainage for mass, Hydrocephalus or Brain Abscess, antimicrobials for infection, and vascular risk control for microvascular palsy. Temporary prism, patching for diplopia and ophthalmology follow-up help function; botulinum or strabismus surgery are specialist options for persistent deviation. Escalate immediately for raised-pressure signs, cavernous sinus syndrome or neurological deterioration.}}\n{{Serial eye movement measurement, driving safety advice, diabetes and Hypertension optimisation, and re-imaging or referral if not improving within the expected specialist timeframe or if new signs appear. Children need amblyopia prevention and paediatric ophthalmology.}}",
+    "prognosis": "{{Microvascular palsies often recover over weeks to months; prognosis is determined by tumour, infection, trauma or raised-pressure cause and by persistence of diplopia.}}",
+    "filters": {
+      "etiology": [
+        "Microvascular ischaemia",
+        "Raised intracranial pressure",
+        "Cavernous sinus lesion"
+      ],
+      "clinical": [
+        "Horizontal diplopia",
+        "Limited abduction",
+        "Head turn"
+      ],
+      "diagnosis": [
+        "Eye movement examination",
+        "MRI brain",
+        "Fundoscopy"
+      ],
+      "treatment": [
+        "Treat cause",
+        "Prism",
+        "Ophthalmology"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "V47-subdural-empyema",
+    "name": "Subdural empyema",
+    "etiology": [
+      "{{Spread from Acute Sinusitis or Chronic Sinusitis, especially frontal sinus disease}}",
+      "{{Otitis, mastoiditis, dental infection or orbital infection}}",
+      "{{Head trauma, neurosurgery or infected Subdural Hematoma}}",
+      "{{Haematogenous spread during bacteraemia or Infective Endocarditis (IE) where present}}"
+    ],
+    "pathogenesis": "{{Pus collects between dura and arachnoid and spreads freely over the hemisphere, causing cortical inflammation, venous thrombosis, infarction, seizures and raised intracranial pressure; it is a surgical emergency rather than a simple meningitis variant.}}",
+    "morphology": "{{Crescentic extra-axial collection over the cerebral convexity or along the falx with rim enhancement, adjacent cerebritis, oedema, sinus opacification and possible venous infarcts; pus is often polymicrobial with anaerobes.}}",
+    "clinicalFeatures": "{{Fever, severe headache, vomiting, seizures, focal weakness, speech disturbance, reduced consciousness and signs of sinus or ear infection; meningism may occur. Danger signs are coma, unequal pupils, status epilepticus, hemiparesis, papilloedema or rapid deterioration. Children may present with fever, irritability, seizures and a swollen forehead from frontal sinusitis. Differentials: Brain Abscess, Bacterial Meningitis, Epidural Hematoma, Subdural Hematoma, Encephalitis and cerebral venous thrombosis.}}",
+    "diagnosis": "{{Emergency contrast CT if unstable, then MRI brain with contrast and diffusion sequences where feasible, blood cultures, full blood count, CRP, coagulation and sinus imaging. Expected finding is a rim-enhancing subdural collection with restricted diffusion and an infective source. Lumbar puncture is dangerous and must not delay antibiotics, imaging or neurosurgery.}}",
+    "treatment": "{{Immediate resuscitation, seizure control, neurosurgical drainage or craniotomy and ENT source control, plus broad-spectrum intravenous antibiotics covering streptococci, staphylococci and anaerobes per local CNS infection protocol, for example regimens built around Ceftriaxone and Metronidazole with Vancomycin where indicated (reference-only, needs-review). Escalate to ICU for coma, status epilepticus, herniation or septic shock; Dexamethasone only under specialist direction for life-threatening oedema.}}",
+    "management": "{{Repeat imaging for recollection, prolonged antimicrobial course guided by cultures and specialists, antiseizure therapy such as Levetiracetam per local formulary, rehabilitation, hearing and vision checks, and treatment of sinus, ear or dental source. Monitor sodium, renal function and drug toxicity.}}",
+    "prognosis": "{{Mortality and disability rise sharply with delayed drainage, coma and venous infarction; early surgery and antibiotics give the best chance of survival with limited deficit.}}",
+    "notes": "{{Cross-links: Acute Sinusitis; Chronic Sinusitis; Brain Abscess; Bacterial Meningitis; Subdural Hematoma; Ceftriaxone; Metronidazole; Vancomycin. Fever plus focal neurology after sinusitis is subdural empyema until excluded.}}",
+    "filters": {
+      "etiology": [
+        "Sinusitis",
+        "Otitis",
+        "Neurosurgery"
+      ],
+      "clinical": [
+        "Fever",
+        "Seizure",
+        "Focal weakness"
+      ],
+      "diagnosis": [
+        "MRI brain",
+        "Blood cultures",
+        "Sinus imaging"
+      ],
+      "treatment": [
+        "Neurosurgical drainage",
+        "Intravenous antibiotics",
+        "Source control"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V47-subdural-empyema-PAEDS",
+    "name": "Subdural empyema",
+    "etiology": "{{Spread from Acute Sinusitis or Chronic Sinusitis, especially frontal sinus disease}} {{Otitis, mastoiditis, dental infection or orbital infection}} {{Head trauma, neurosurgery or infected Subdural Hematoma}} {{Haematogenous spread during bacteraemia or Infective Endocarditis (IE) where present}}",
+    "pathogenesis": "{{Pus collects between dura and arachnoid and spreads freely over the hemisphere, causing cortical inflammation, venous thrombosis, infarction, seizures and raised intracranial pressure; it is a surgical emergency rather than a simple meningitis variant.}}",
+    "clinicalFeatures": "{{Fever, severe headache, vomiting, seizures, focal weakness, speech disturbance, reduced consciousness and signs of sinus or ear infection; meningism may occur. Danger signs are coma, unequal pupils, status epilepticus, hemiparesis, papilloedema or rapid deterioration. Children may present with fever, irritability, seizures and a swollen forehead from frontal sinusitis. Differentials: Brain Abscess, Bacterial Meningitis, Epidural Hematoma, Subdural Hematoma, Encephalitis and cerebral venous thrombosis.}}",
+    "diagnosis": {
+      "detailed": "{{Emergency contrast CT if unstable, then MRI brain with contrast and diffusion sequences where feasible, blood cultures, full blood count, CRP, coagulation and sinus imaging. Expected finding is a rim-enhancing subdural collection with restricted diffusion and an infective source. Lumbar puncture is dangerous and must not delay antibiotics, imaging or neurosurgery.}}",
+      "keywords": [
+        "MRI brain",
+        "Blood cultures",
+        "Sinus imaging"
+      ]
+    },
+    "treatment": {
+      "nonPharmacological": [],
+      "pharmacological": []
+    },
+    "management": "{{Immediate resuscitation, seizure control, neurosurgical drainage or craniotomy and ENT source control, plus broad-spectrum intravenous antibiotics covering streptococci, staphylococci and anaerobes per local CNS infection protocol, for example regimens built around Ceftriaxone and Metronidazole with Vancomycin where indicated (reference-only, needs-review). Escalate to ICU for coma, status epilepticus, herniation or septic shock; Dexamethasone only under specialist direction for life-threatening oedema.}}\n{{Repeat imaging for recollection, prolonged antimicrobial course guided by cultures and specialists, antiseizure therapy such as Levetiracetam per local formulary, rehabilitation, hearing and vision checks, and treatment of sinus, ear or dental source. Monitor sodium, renal function and drug toxicity.}}",
+    "prognosis": "{{Mortality and disability rise sharply with delayed drainage, coma and venous infarction; early surgery and antibiotics give the best chance of survival with limited deficit.}}",
+    "filters": {
+      "etiology": [
+        "Sinusitis",
+        "Otitis",
+        "Neurosurgery"
+      ],
+      "clinical": [
+        "Fever",
+        "Seizure",
+        "Focal weakness"
+      ],
+      "diagnosis": [
+        "MRI brain",
+        "Blood cultures",
+        "Sinus imaging"
+      ],
+      "treatment": [
+        "Neurosurgical drainage",
+        "Intravenous antibiotics",
+        "Source control"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "V47-third-cranial-nerve-palsy",
+    "name": "Third cranial nerve palsy",
+    "etiology": [
+      "{{Posterior communicating artery aneurysm compressing the nerve}}",
+      "{{Microvascular ischaemia in Type 2 Diabetes Mellitus and Hypertension}}",
+      "{{Meningioma, pituitary apoplexy, cavernous sinus lesion or uncal herniation}}",
+      "{{Trauma, Bacterial Meningitis, Tuberculosis (TB), sarcoidosis, vasculitis and Giant Cell (Temporal) Arteritis}}"
+    ],
+    "pathogenesis": "{{Oculomotor injury weakens most extraocular muscles and levator palpebrae and may interrupt parasympathetic fibres; compressive lesions tend to involve the pupil early because pupillary fibres run superficially, whereas microvascular ischaemia often spares it.}}",
+    "morphology": "{{Imaging may show aneurysm, sellar or cavernous sinus mass, meningeal enhancement or herniation; microvascular palsy often has normal imaging, and the eye sits down and out with ptosis.}}",
+    "clinicalFeatures": "{{Ptosis, diplopia, eye deviated down and out, limited adduction, elevation and depression, and a dilated poorly reactive pupil when parasympathetics are involved. Danger signs are pupil involvement, severe headache, vomiting, reduced consciousness, subarachnoid bleeding symptoms, proptosis, multiple cranial neuropathies or progression. Differentials: Sixth cranial nerve palsy, Myasthenia Gravis, thyroid eye disease, orbital disease and brainstem stroke.}}",
+    "diagnosis": "{{Urgent pupils, eye movements, visual acuity, fundoscopy and neurological examination; emergency CT or MR angiography for pupil-involving, painful, progressive or incomplete palsy, with MRI brain and cavernous sinus imaging as directed. Glucose, blood pressure and inflammatory markers help assess microvascular and arteritic causes. Expected compressive finding is an aneurysm or mass along the nerve course.}}",
+    "treatment": "{{Aneurysm requires immediate neurosurgical or interventional neuroradiology treatment; mass, infection, herniation and arteritis are treated by cause with specialist protocols. Microvascular palsy is managed with vascular risk control, patching or prism for diplopia and ophthalmology follow-up. Escalate immediately for thunderclap headache, falling consciousness or new pupil dilation, which may signal Subarachnoid Hemorrhage (Saccular Aneurysm / Berry Aneurysm) or herniation.}}",
+    "management": "{{Serial neuro-ophthalmic review, driving restriction while diplopic, diabetes and Hypertension optimisation, and re-imaging if recovery does not follow the expected course or aberrant regeneration develops. Persistent ptosis or strabismus may need specialist surgery after stability.}}",
+    "prognosis": "{{Microvascular palsies usually recover over weeks to months; aneurysmal and compressive causes depend on speed of treatment and whether haemorrhage or permanent nerve injury has occurred.}}",
+    "notes": "{{Cross-links: Sixth cranial nerve palsy; Subarachnoid Hemorrhage (Saccular Aneurysm / Berry Aneurysm); Meningioma; Myasthenia Gravis; Giant Cell (Temporal) Arteritis. Pupil-sparing does not safely exclude aneurysm when palsy is incomplete or progressive.}}",
+    "filters": {
+      "etiology": [
+        "Aneurysm",
+        "Microvascular ischaemia",
+        "Cavernous sinus lesion"
+      ],
+      "clinical": [
+        "Ptosis",
+        "Dilated pupil",
+        "Down-and-out eye"
+      ],
+      "diagnosis": [
+        "CT angiography",
+        "MRI brain",
+        "Pupil examination"
+      ],
+      "treatment": [
+        "Aneurysm repair",
+        "Treat cause",
+        "Prism"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V47-trigeminal-neuralgia",
+    "name": "Trigeminal neuralgia",
+    "etiology": [
+      "{{Neurovascular compression of the trigeminal root, usually by a cerebellar artery}}",
+      "{{Multiple Sclerosis (MS) plaque at the root entry zone, especially in younger or bilateral disease}}",
+      "{{Meningioma, epidermoid cyst or other cerebellopontine angle lesion}}",
+      "{{Post-herpetic, traumatic or dental injury causes related trigeminal neuropathic pain}}"
+    ],
+    "pathogenesis": "{{Focal demyelination at the trigeminal root allows ephaptic cross-talk, so light touch triggers brief high-frequency pain discharges in one division; repeated attacks cause fear of eating, speaking and washing the face.}}",
+    "morphology": "{{MRI may show vascular contact with nerve distortion or atrophy, a demyelinating plaque or cerebellopontine angle tumour; dental and sinus structures are normal in classical disease.}}",
+    "clinicalFeatures": "{{Brief electric-shock or stabbing unilateral facial pain in maxillary or mandibular divisions, triggered by chewing, talking, brushing teeth, cold wind or light touch, with pain-free intervals and normal examination between attacks. Danger signs are sensory loss, masseter weakness, bilateral pain, young onset, deafness, ataxia, vesicles, fever, dental swelling or inability to eat and drink. Differentials: dental pain, Acute Sinusitis, Cluster Headache, Migraine, Giant Cell (Temporal) Arteritis, post-herpetic neuralgia and temporomandibular disorder.}}",
+    "diagnosis": "{{Pain character, triggers, division, neurological and dental examination, and MRI brain with dedicated trigeminal sequences to exclude Multiple Sclerosis (MS) and tumour. Expected classical finding is triggerable lancinating pain without sensory deficit; blood tests are for drug monitoring or alternative causes, not diagnosis.}}",
+    "treatment": "{{First-line therapy is Carbamazepine treatment where available, titrated per local formulary with sodium and interaction monitoring (reference-only, needs-review); alternatives such as Lamotrigine, Gabapentin or Baclofen are specialist options. Avoid unnecessary dental extraction. Escalate for dehydration, weight loss, suicidal pain, drug toxicity or refractory attacks; neurosurgical microvascular decompression, radiosurgery or percutaneous procedures are options for selected refractory cases.}}",
+    "management": "{{Pain diary, trigger avoidance without nutritional compromise, medication adherence and adverse-effect review, mood and suicide-risk assessment, and neurology or neurosurgery referral for atypical features or treatment failure. Warn about dizziness, rash, hyponatraemia and interactions with Carbamazepine.}}",
+    "prognosis": "{{Attacks remit and relapse over years; many patients control pain medically, while surgery can give durable relief in classical neurovascular compression but carries operative and sensory risks.}}",
+    "notes": "{{Cross-links: Multiple Sclerosis (MS); Meningioma; Carbamazepine; Lamotrigine; Gabapentin; Baclofen; Cluster Headache. Normal examination with triggerable electric pain is characteristic.}}",
+    "filters": {
+      "etiology": [
+        "Neurovascular compression",
+        "Multiple sclerosis",
+        "Cerebellopontine tumour"
+      ],
+      "clinical": [
+        "Electric-shock facial pain",
+        "Trigger zones",
+        "Unilateral pain"
+      ],
+      "diagnosis": [
+        "MRI trigeminal nerve",
+        "Neurological examination",
+        "Dental examination"
+      ],
+      "treatment": [
+        "Carbamazepine",
+        "Microvascular decompression",
+        "Radiosurgery"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V47-ulnar-neuropathy",
+    "name": "Ulnar neuropathy",
+    "etiology": [
+      "{{Compression or stretch at the elbow cubital tunnel from leaning, flexion or bony deformity}}",
+      "{{Compression at Guyon canal in the wrist from cycling, tools or ganglion}}",
+      "{{Type 2 Diabetes Mellitus, alcohol, hypothyroidism and generalised Peripheral neuropathy increasing susceptibility}}",
+      "{{Trauma, elbow arthritis, tumour, vasculitis or leprosy in endemic settings}}"
+    ],
+    "pathogenesis": "{{Focal compression and ischaemia cause demyelination then axonal loss in ulnar sensory and intrinsic hand motor fibres, producing little-finger numbness, clumsiness and wasting if compression persists.}}",
+    "morphology": "{{Nerve swelling at the elbow or wrist on ultrasound, conduction slowing across the lesion, denervation of first dorsal interosseous and hypothenar muscles, and clawing of ring and little fingers in advanced disease.}}",
+    "clinicalFeatures": "{{Tingling and numbness of little finger and ulnar half of ring finger, worse with elbow flexion or leaning, weak pinch and finger abduction, dropping objects and hypothenar or interosseous wasting. Danger signs are rapidly progressive weakness, widespread neuropathy, neck pain with radicular signs, vasculitic rash, elbow mass or hand ulceration. Differentials: Carpal Tunnel Syndrome, cervical radiculopathy, brachial plexopathy, Peripheral neuropathy, motor neuron disease pattern and stroke.}}",
+    "diagnosis": "{{Sensory map including dorsal ulnar hand, intrinsic muscle strength, Froment sign, Tinel and elbow flexion tests, neck and plexus examination, glucose and thyroid tests where indicated, and nerve conduction studies with EMG to localise elbow versus wrist and grade axonal loss. Ultrasound or MRI is used for mass, ganglion or atypical disease.}}",
+    "treatment": "{{Remove pressure, avoid prolonged elbow flexion and leaning, night elbow splinting in relative extension, ergonomic and cycling grip changes, physiotherapy and treatment of diabetes or hypothyroidism. Surgical decompression or transposition is considered for progressive weakness, wasting, persistent conduction block or failed conservative care. Escalate urgently for rapid motor loss, trauma, compartment pain or suspected vasculitis.}}",
+    "management": "{{Hand therapy, splinting to prevent claw contracture, skin protection from sensory loss, work modification and repeat strength and conduction assessment; counsel that sensory recovery is slow and wasting may not fully reverse.}}",
+    "prognosis": "{{Mild demyelinating compression often improves with pressure avoidance or surgery; established axonal loss and intrinsic wasting recover incompletely and slowly.}}",
+    "notes": "{{Cross-links: Carpal Tunnel Syndrome; Peripheral neuropathy; Type 2 Diabetes Mellitus; Acquired Hypothyroidism. Dorsal ulnar sensory loss points proximal to the wrist.}}",
+    "filters": {
+      "etiology": [
+        "Cubital tunnel compression",
+        "Guyon canal compression",
+        "Diabetes"
+      ],
+      "clinical": [
+        "Little-finger numbness",
+        "Weak pinch",
+        "Intrinsic wasting"
+      ],
+      "diagnosis": [
+        "Nerve conduction studies",
+        "EMG",
+        "Nerve ultrasound"
+      ],
+      "treatment": [
+        "Pressure avoidance",
+        "Elbow splint",
+        "Surgical decompression"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "clinicalFeatures": "{{Classically there is dissociated sensory loss: reduced pain and temperature sensation in a cape-like distribution over shoulders, arms and hands with preserved light touch, causing painless burns and injuries. Later features include hand wasting and weakness, spasticity, brisk reflexes, gait disturbance, neuropathic pain, scoliosis, bladder dysfunction and, with brainstem extension, dysphagia, dysarthria or nystagmus. Rapid weakness, respiratory symptoms or new sphincter failure need urgent assessment.}}",
+    "diagnosis": "{{MRI of the brain and whole spine with contrast as indicated defines the syrinx and seeks Chiari Malformations, tumour, tethering or arachnoid scarring. Neurological examination should map sensory level, reflexes, wasting and gait; nerve studies or blood tests are used to exclude mimics such as Vitamin B12 Deficiency, Multiple Sclerosis (MS), motor neuron disease and peripheral neuropathy.}}",
+    "etiology": [
+      "{{Arnold-Chiari Malformation (Type I, Type II) and other Chiari Malformations obstructing cerebrospinal-fluid flow}}",
+      "{{Spinal cord trauma, tumour, arachnoiditis after infection or haemorrhage, tethered cord, or occasionally no identified cause}}"
+    ],
+    "filters": {
+      "clinical": [
+        "Dissociated sensory loss",
+        "Hand wasting",
+        "Neuropathic pain",
+        "Spasticity",
+        "Scoliosis"
+      ],
+      "diagnosis": [
+        "MRI spine",
+        "MRI brain",
+        "Neurological examination"
+      ],
+      "etiology": [
+        "Chiari Malformations",
+        "Spinal cord trauma",
+        "Spinal tumour",
+        "Arachnoiditis"
+      ],
+      "treatment": [
+        "Neurosurgery",
+        "Gabapentin",
+        "Pregabalin",
+        "Physiotherapy"
+      ]
+    },
+    "id": "V47-syringomyelia",
+    "management": "{{Refer to neurology and neurosurgery, monitor strength, sensation, bladder function, scoliosis and MRI change, and provide occupational therapy, hand protection from burns, falls prevention and pain management. Escalate for rapid progression, hydrocephalus symptoms, respiratory or bulbar involvement, or a newly identified spinal tumour.}}",
+    "morphology": "{{A longitudinal cystic cavity within the cord, commonly cervical and sometimes extending over many segments or into the medulla as syringobulbia. Surrounding gliosis and neuronal loss increase with chronic expansion.}}",
+    "name": "Syringomyelia",
+    "notes": "{{Cross-links: Arnold-Chiari Malformation (Type I, Type II), Chiari Malformations, Multiple Sclerosis (MS), Vitamin B12 Deficiency, Gabapentin, Pregabalin, Baclofen. Painless hand injuries with cape-like pain-temperature loss are the key bedside clue.}}",
+    "pathogenesis": "{{A fluid-filled cavity, or syrinx, forms and expands within the spinal cord, often centrally in the cervical cord. It first interrupts crossing pain and temperature fibres in the anterior white commissure, then damages anterior horn cells and long tracts as it enlarges.}}",
+    "population": "adult",
+    "prognosis": "{{Course is variable: some syrinxes remain stable for years, while others progress to permanent weakness, sensory loss and disability. Surgery can stabilise or improve symptoms when a correctable cause is present but established cord damage may not reverse.}}",
+    "treatment": "{{Treatment targets the cause and symptoms rather than the cavity alone: posterior-fossa decompression for symptomatic Chiari malformation, tumour removal, untethering or shunt procedures in selected cases under neurosurgical care (needs-review). Neuropathic pain may respond to Gabapentin or Pregabalin and spasticity to physiotherapy or Baclofen, with dosing and suitability needs-review.}}"
   }
 ]

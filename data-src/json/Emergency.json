@@ -1752,5 +1752,152 @@
       ]
     },
     "population": "adult"
+  },
+  {
+    "id": "V47-abdominal-compartment-syndrome",
+    "name": "Abdominal compartment syndrome",
+    "etiology": [
+      "{{Severe trauma, abdominal surgery, pancreatitis, burns, massive fluid resuscitation, intra-abdominal haemorrhage, bowel obstruction or ileus and tense ascites}}",
+      "{{Capillary leak and visceral oedema in sepsis and shock}}"
+    ],
+    "pathogenesis": "{{Rising intra-abdominal pressure, sustained above about 20 mmHg with new organ dysfunction, compresses the vena cava and portal system, splints the diaphragm, reduces renal and gut perfusion and lowers cardiac output, creating a self-reinforcing cycle.}}",
+    "morphology": "{{Distended tense abdomen with oedematous bowel and abdominal wall, compressed inferior vena cava, elevated diaphragm and oliguric kidneys; underlying cause determines other findings.}}",
+    "clinicalFeatures": "{{Tense distended abdomen with oliguria, rising ventilatory pressures, hypoxaemia, hypotension and metabolic acidosis in a critically ill patient; pain assessment is often impossible under sedation.}}",
+    "diagnosis": "{{Measure intra-abdominal pressure via the bladder with a standardised technique, track abdominal perfusion pressure, urine output, lactate, blood gases and organ function, and image only if it does not delay decompression in a deteriorating patient.}}",
+    "treatment": "{{Nasogastric decompression, sedation and analgesia, avoid excessive fluid, drain free fluid or collections, treat the cause and use neuromuscular blockade in ventilated patients per critical-care guidance (needs-review). Refractory cases need emergency decompressive laparotomy.}}",
+    "management": "{{Early surgical and critical-care involvement, serial pressure measurements in at-risk patients, careful fluid stewardship and planned relook or temporary abdominal closure after decompression.}}",
+    "prognosis": "{{Mortality is high once organ failure is established; early recognition and decompression before irreversible gut, kidney and lung injury improve survival.}}",
+    "notes": "{{Boundary: intra-abdominal hypertension without organ dysfunction is the precursor state; do not wait for a pressure threshold if clinical organ failure is progressing.}}",
+    "filters": {
+      "etiology": [
+        "Trauma",
+        "Pancreatitis",
+        "Massive fluid resuscitation"
+      ],
+      "clinical": [
+        "Tense abdomen",
+        "Oliguria",
+        "Hypoxaemia"
+      ],
+      "diagnosis": [
+        "Bladder pressure measurement",
+        "Lactate"
+      ],
+      "treatment": [
+        "Decompressive laparotomy",
+        "Nasogastric decompression"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V47-altitude-illness",
+    "name": "Altitude illness",
+    "etiology": [
+      "{{Rapid ascent to high altitude, typically above about 2500 m, without acclimatisation; faster ascent, higher sleeping altitude, exertion and prior altitude illness increase risk}}",
+      "{{Individual susceptibility varies and fitness does not protect}}"
+    ],
+    "pathogenesis": "{{Hypobaric hypoxia causes cerebral vasodilatation and, in susceptible people, vasogenic cerebral oedema; in the lungs, uneven hypoxic vasoconstriction overperfuses some capillaries, causing high-altitude pulmonary oedema.}}",
+    "morphology": "{{No external lesion; cerebral oedema and patchy alveolar oedema with protein-rich fluid in pulmonary forms, and retinal haemorrhages may be seen.}}",
+    "clinicalFeatures": "{{Acute mountain sickness: headache, nausea, dizziness, fatigue and poor sleep after ascent. High-altitude cerebral oedema adds ataxia and altered consciousness; pulmonary oedema adds breathlessness at rest, cough, frothy sputum and cyanosis.}}",
+    "diagnosis": "{{Clinical diagnosis from altitude, ascent profile and symptoms, with pulse oximetry, respiratory and neurological examination including gait; chest imaging and blood tests only where available and if alternatives are suspected.}}",
+    "treatment": "{{Stop ascent for mild symptoms; descend promptly, give oxygen and use a portable hyperbaric chamber if descent is delayed. Acetazolamide for prevention or mild disease and dexamethasone for cerebral oedema, nifedipine for pulmonary oedema, all per expedition or local guidance (needs-review); descent remains definitive.}}",
+    "management": "{{Gradual ascent, sleeping-altitude discipline, hydration without overhydration, avoidance of alcohol and sedatives, and a written descent plan; never leave a deteriorating patient alone or ascend with worsening symptoms.}}",
+    "prognosis": "{{Mild illness resolves with rest or descent; cerebral and pulmonary oedema are rapidly fatal without descent and oxygen but usually recover fully if treated early.}}",
+    "notes": "{{Boundary: exclude pneumonia, pulmonary embolism, stroke, hypoglycaemia and carbon monoxide poisoning in heated tents; ataxia or breathlessness at rest at altitude is altitude illness until proven otherwise.}}",
+    "filters": {
+      "etiology": [
+        "Rapid ascent",
+        "High altitude"
+      ],
+      "clinical": [
+        "Headache",
+        "Ataxia",
+        "Breathlessness"
+      ],
+      "diagnosis": [
+        "Pulse oximetry",
+        "Clinical examination"
+      ],
+      "treatment": [
+        "Descent",
+        "Oxygen",
+        "Acetazolamide"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V47-fat-embolism-syndrome",
+    "name": "Fat embolism syndrome",
+    "etiology": [
+      "{{Long-bone or pelvic fractures, orthopaedic surgery, major trauma and occasionally liposuction or bone-marrow necrosis in sickle cell disease}}",
+      "{{Typically declares 24 to 72 hours after injury}}"
+    ],
+    "pathogenesis": "{{Fat globules enter the venous circulation and embolise to lungs and systemic circulation through shunts, while free fatty acids injure endothelium and trigger inflammation, capillary leak and microvascular occlusion in lung, brain and skin.}}",
+    "morphology": "{{Fat droplets in pulmonary and cerebral microvasculature with alveolar damage; petechiae from capillary injury in skin and conjunctivae.}}",
+    "clinicalFeatures": "{{The classic triad of hypoxaemia, neurological confusion and petechial rash over the upper body and conjunctivae, with tachycardia, fever and thrombocytopenia; many cases show only respiratory and cerebral features.}}",
+    "diagnosis": "{{Clinical diagnosis supported by arterial blood gas, full blood count, chest imaging showing bilateral infiltrates, and exclusion of pulmonary embolism, pneumonia and head injury; fat globules in urine or sputum are not reliable.}}",
+    "treatment": "{{High-flow oxygen and ventilatory support as needed, careful fluid resuscitation, early fracture stabilisation and thromboprophylaxis per trauma guidance (needs-review). Corticosteroids are not routinely recommended as treatment.}}",
+    "management": "{{Critical-care involvement for hypoxaemia or confusion, monitor for ARDS and disseminated intravascular coagulation, and prevent by early fixation of long-bone fractures where feasible.}}",
+    "prognosis": "{{Most recover with supportive care over days; severe cases progress to ARDS, coma or death, particularly with delayed recognition.}}",
+    "notes": "{{Boundary: distinguish from thrombotic pulmonary embolism, which is usually earlier and without petechiae or confusion, and from sepsis and transfusion reactions in the post-trauma window.}}",
+    "filters": {
+      "etiology": [
+        "Long-bone fracture",
+        "Major trauma"
+      ],
+      "clinical": [
+        "Hypoxaemia",
+        "Confusion",
+        "Petechial rash"
+      ],
+      "diagnosis": [
+        "Arterial blood gas",
+        "Chest imaging"
+      ],
+      "treatment": [
+        "Oxygen",
+        "Ventilatory support",
+        "Fracture fixation"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V47-radiation-injury",
+    "name": "Radiation injury",
+    "etiology": [
+      "{{External whole-body or partial-body exposure to ionising radiation from accidents, radiotherapy incidents or deliberate release; internal contamination by inhaled or ingested radionuclides}}",
+      "{{Dose, dose rate, radiation type and body area exposed determine syndrome}}"
+    ],
+    "pathogenesis": "{{Ionising radiation causes DNA double-strand breaks and cell death, hitting rapidly dividing bone marrow and gut epithelium first; higher doses injure vasculature and the central nervous system, with a latent phase before organ failure declares.}}",
+    "morphology": "{{Marrow aplasia, gastrointestinal mucosal denudation, skin erythema, desquamation and necrosis in local injury, and cerebral oedema in very high-dose exposure.}}",
+    "clinicalFeatures": "{{Prodromal nausea, vomiting, diarrhoea and fatigue within hours, earlier with higher dose, followed by a deceptive latent period then pancytopenia, infection, bleeding and gastrointestinal failure; local injury shows painful erythema and blistering evolving over days to weeks.}}",
+    "diagnosis": "{{Exposure history and dose reconstruction with radiation-protection specialists, serial full blood counts with lymphocyte depletion kinetics, electrolytes, renal and liver tests, skin survey and contamination monitoring; do not delay resuscitation for dosimetry.}}",
+    "treatment": "{{Remove clothing, wash skin, contain contamination, resuscitate and treat burns or trauma conventionally, with antiemetics, fluids, antimicrobials, transfusion and growth factors as advised by specialist centres (needs-review). Specific decorporation agents only on expert advice for identified radionuclides.}}",
+    "management": "{{Immediate notification of radiation-protection and public-health authorities, isolation only for contamination control, psychological support, long-term cancer and cataract surveillance and careful documentation of dose estimates.}}",
+    "prognosis": "{{Prognosis is dose-dependent: marrow syndrome is survivable with modern support, gastrointestinal syndrome at higher doses is often fatal, and neurovascular syndrome is uniformly fatal. Local injury may need grafting or amputation.}}",
+    "notes": "{{Boundary: a contaminated patient is not a danger that justifies withholding emergency care; distinguish external irradiation, external contamination and internal contamination because management differs.}}",
+    "filters": {
+      "etiology": [
+        "Ionising radiation",
+        "Radionuclide contamination"
+      ],
+      "clinical": [
+        "Vomiting",
+        "Pancytopenia",
+        "Skin erythema"
+      ],
+      "diagnosis": [
+        "Serial full blood count",
+        "Contamination survey"
+      ],
+      "treatment": [
+        "Decontamination",
+        "Supportive care"
+      ]
+    },
+    "population": "adult"
   }
 ]

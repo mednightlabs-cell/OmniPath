@@ -1419,9 +1419,9 @@
     "pathogenesis": "In essential hypertension, factors like reduced renal sodium excretion, increased vascular resistance from vasoconstriction and structural changes, and genetic predisposition lead to elevated pressure. Malignant Hypertension is a severe, rapidly accelerating form where high pressure itself causes endothelial injury, leading to fibrinoid necrosis of arterioles and a vicious cycle of further pressure elevation.",
     "morphology": "Benign Hypertension: Leads to hyaline arteriolosclerosis (pink, glassy thickening of arteriole walls) and concentric hypertrophy of the left ventricle. Malignant Hypertension: Causes hyperplastic arteriolosclerosis ('onion-skinning' of arterioles due to smooth muscle proliferation) and fibrinoid necrosis.",
     "clinicalFeatures": "Largely asymptomatic ('silent killer'). May be discovered incidentally. Chronic hypertension is a major risk factor for atherosclerosis, MI, stroke, heart failure, aortic dissection, and chronic kidney disease. Malignant hypertension presents with severe headache, visual disturbances, and renal failure.",
-    "diagnosis": "Based on repeated, reproducible measurements of elevated blood pressure (e.g., >130/80 mmHg). Workup for secondary causes is indicated in young patients or those with resistant hypertension.",
+    "diagnosis": "Based on repeated, reproducible measurements of elevated blood pressure (e.g., >130/80 mmHg). Workup for secondary causes is indicated in young patients or those with resistant hypertension. {{Confirm elevated readings on repeated standardised measurement.}} {{Use ambulatory or home monitoring where available to exclude white-coat effect.}} {{Assess target organs with urine testing, renal function, glucose, lipids and electrocardiography.}} {{Look for secondary causes when onset is early, severe or resistant.}}",
     "treatment": "Lifestyle modifications (diet, exercise, sodium restriction) are foundational. Pharmacologic therapy includes diuretics, ACE inhibitors/ARBs, calcium channel blockers, and beta-blockers. Malignant hypertension is a medical emergency requiring urgent IV antihypertensive therapy. {{Representative agents now catalogued include Amlodipine, Lisinopril, Losartan, Chlorthalidone, Indapamide and Hydrochlorothiazide; choice depends on comorbidity, pregnancy status, electrolytes, renal function and local guidance.}}",
-    "management": "Lifelong management and monitoring to prevent end-organ damage.",
+    "management": "Lifelong management and monitoring to prevent end-organ damage. {{Confirm the diagnosis with repeated standardised measurements before labelling.}} {{Assess overall cardiovascular risk, target-organ damage and secondary causes at presentation.}} {{Agree an individual blood-pressure target and review interval with the patient.}} {{Check electrolytes and renal function after starting or changing therapy.}} {{Review adherence, home readings, salt intake, alcohol, weight and activity at each visit.}} {{Escalate promptly for chest pain, breathlessness, neurological symptoms or visual change.}} {{Screen periodically for diabetes, lipid abnormalities and kidney disease.}} {{Reconcile interacting medicines and over-the-counter preparations at every review.}}",
     "prognosis": "Good with adequate control. Uncontrolled hypertension significantly shortens life expectancy due to its complications.",
     "notes": "Essential hypertension is the most common form. It is a major risk factor for numerous cardiovascular diseases. Malignant hypertension is characterized by fibrinoid necrosis and onion-skinning.",
     "filters": {
@@ -6024,6 +6024,275 @@
       "treatment": [
         "Catheter ablation",
         "Cardioversion if unstable"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "V47-coronary-vasospasm",
+    "name": "Coronary vasospasm",
+    "etiology": [
+      "{{Coronary artery smooth-muscle hyperreactivity, often at a site of mild atherosclerosis; triggers include cold, hyperventilation, emotional stress, smoking, cocaine and some migraine or chemotherapy drugs}}",
+      "{{Endothelial dysfunction, magnesium deficiency and genetic susceptibility contribute}}"
+    ],
+    "pathogenesis": "{{Transient intense focal coronary vasoconstriction abruptly reduces myocardial blood flow, causing transmural ischaemia and, if prolonged, infarction or ventricular arrhythmia, typically without a fixed flow-limiting stenosis.}}",
+    "morphology": "{{Angiography during an attack shows focal or diffuse reversible narrowing that resolves with intracoronary nitrate; between attacks arteries may look normal or show non-obstructive plaque.}}",
+    "clinicalFeatures": "{{Rest angina, often at night or early morning, with preserved exercise tolerance, sometimes with palpitations, syncope or arrhythmia; episodes cluster and may follow triggers. Pain is indistinguishable from other acute coronary syndromes at presentation.}}",
+    "diagnosis": "{{ECG during pain may show transient ST elevation or depression, troponin if prolonged, and coronary angiography to exclude obstructive disease; provocative spasm testing only in specialist centres. Screen for cocaine and trigger drugs and assess lipids, glucose and smoking.}}",
+    "treatment": "{{Acute attack: sublingual or intravenous nitrate and calcium-channel blocker therapy under monitoring per local acute-coronary guidance (needs-review). Long-term calcium-channel blockers and long-acting nitrates are mainstays; avoid non-selective beta-blockade which may worsen spasm.}}",
+    "management": "{{Smoking cessation, trigger avoidance, statin and antiplatelet therapy where atherosclerosis coexists, and cardiology follow-up; consider implantable defibrillator only after survived arrest or refractory arrhythmia on specialist advice.}}",
+    "prognosis": "{{Good symptom control in most with preventive therapy and trigger removal; ongoing smoking, multivessel spasm and prior arrest predict recurrence and sudden death.}}",
+    "notes": "{{Boundary: exclude obstructive coronary disease, spontaneous coronary dissection, embolism and Takotsubo syndrome; never assume vasospasm in a first presentation of chest pain without excluding acute coronary syndrome.}}",
+    "filters": {
+      "etiology": [
+        "Smoking",
+        "Cocaine",
+        "Cold exposure"
+      ],
+      "clinical": [
+        "Rest angina",
+        "Nocturnal chest pain"
+      ],
+      "diagnosis": [
+        "ECG",
+        "Coronary angiography",
+        "Troponin"
+      ],
+      "treatment": [
+        "Nitrates",
+        "Calcium-channel blocker"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V47-double-outlet-right-ventricle",
+    "name": "Double outlet right ventricle",
+    "etiology": [
+      "{{Congenital malformation from abnormal conotruncal development; associations include trisomy 21 and other chromosomal and syndromic conditions}}",
+      "{{Maternal diabetes and other teratogenic or genetic factors in some cases}}"
+    ],
+    "pathogenesis": "{{Both great arteries arise predominantly from the right ventricle, with a ventricular septal defect as the only outlet for the left ventricle; physiology depends on VSD position and presence of pulmonary stenosis, ranging from cyanosis to pulmonary overcirculation and heart failure.}}",
+    "morphology": "{{Subaortic, subpulmonary (Taussig-Bing), doubly committed or non-committed VSD, often with pulmonary stenosis, coarctation or arch obstruction; the mitral-aortic fibrous continuity is absent.}}",
+    "clinicalFeatures": "{{Presentation in infancy with cyanosis, tachypnoea, poor feeding, failure to thrive or heart failure depending on anatomy; murmur and differential cyanosis or weak pulses if arch obstruction coexists.}}",
+    "diagnosis": "{{Pulse oximetry, ECG and chest X-ray as initial tests, with definitive transthoracic echocardiography; cardiac CT or MRI and catheterisation for complex anatomy and surgical planning in a congenital cardiac centre.}}",
+    "treatment": "{{Stabilise heart failure or cyanosis, prostaglandin infusion if duct-dependent circulation is suspected, all under neonatal cardiology guidance (needs-review). Definitive treatment is surgical repair, from intraventricular tunnel or arterial switch-type operations to single-ventricle palliation in unsuitable anatomy.}}",
+    "management": "{{Lifelong congenital cardiology follow-up for outflow obstruction, valve regurgitation, arrhythmia and ventricular dysfunction, endocarditis prevention advice and transition to adult congenital services.}}",
+    "prognosis": "{{Survival after modern repair is good for straightforward anatomy, but reoperation and long-term complications are common in complex forms.}}",
+    "notes": "{{Boundary: distinguish from transposition of the great arteries, tetralogy of Fallot and truncus arteriosus; exact VSD commitment and arch anatomy determine the operation, so imaging detail matters more than the label.}}",
+    "filters": {
+      "etiology": [
+        "Congenital heart disease",
+        "Trisomy 21"
+      ],
+      "clinical": [
+        "Cyanosis",
+        "Heart failure",
+        "Failure to thrive"
+      ],
+      "diagnosis": [
+        "Echocardiography",
+        "Cardiac MRI"
+      ],
+      "treatment": [
+        "Cardiac surgery",
+        "Prostaglandin"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V47-double-outlet-right-ventricle-PAEDS",
+    "name": "Double outlet right ventricle",
+    "etiology": "{{Congenital malformation from abnormal conotruncal development; associations include trisomy 21 and other chromosomal and syndromic conditions}} {{Maternal diabetes and other teratogenic or genetic factors in some cases}}",
+    "pathogenesis": "{{Both great arteries arise predominantly from the right ventricle, with a ventricular septal defect as the only outlet for the left ventricle; physiology depends on VSD position and presence of pulmonary stenosis, ranging from cyanosis to pulmonary overcirculation and heart failure.}}",
+    "clinicalFeatures": "{{Presentation in infancy with cyanosis, tachypnoea, poor feeding, failure to thrive or heart failure depending on anatomy; murmur and differential cyanosis or weak pulses if arch obstruction coexists.}}",
+    "diagnosis": {
+      "detailed": "{{Pulse oximetry, ECG and chest X-ray as initial tests, with definitive transthoracic echocardiography; cardiac CT or MRI and catheterisation for complex anatomy and surgical planning in a congenital cardiac centre.}}",
+      "keywords": [
+        "Echocardiography",
+        "Cardiac MRI"
+      ]
+    },
+    "treatment": {
+      "nonPharmacological": [],
+      "pharmacological": []
+    },
+    "management": "{{Stabilise heart failure or cyanosis, prostaglandin infusion if duct-dependent circulation is suspected, all under neonatal cardiology guidance (needs-review). Definitive treatment is surgical repair, from intraventricular tunnel or arterial switch-type operations to single-ventricle palliation in unsuitable anatomy.}}\n{{Lifelong congenital cardiology follow-up for outflow obstruction, valve regurgitation, arrhythmia and ventricular dysfunction, endocarditis prevention advice and transition to adult congenital services.}}",
+    "prognosis": "{{Survival after modern repair is good for straightforward anatomy, but reoperation and long-term complications are common in complex forms.}}",
+    "filters": {
+      "etiology": [
+        "Congenital heart disease",
+        "Trisomy 21"
+      ],
+      "clinical": [
+        "Cyanosis",
+        "Heart failure",
+        "Failure to thrive"
+      ],
+      "diagnosis": [
+        "Echocardiography",
+        "Cardiac MRI"
+      ],
+      "treatment": [
+        "Cardiac surgery",
+        "Prostaglandin"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "V47-ebstein-anomaly",
+    "name": "Ebstein anomaly",
+    "etiology": [
+      "{{Congenital malformation of tricuspid valve development, associated with maternal lithium exposure in early pregnancy in some reports and with genetic variants}}",
+      "{{Frequently associated with atrial septal defect and Wolff-Parkinson-White accessory pathways}}"
+    ],
+    "pathogenesis": "{{Apical displacement of the septal and posterior tricuspid leaflets atrialises part of the right ventricle, causing tricuspid regurgitation, right atrial enlargement, reduced functional right ventricular volume and a substrate for atrial and accessory-pathway arrhythmias.}}",
+    "morphology": "{{Downwardly displaced, dysplastic tricuspid valve, huge right atrium, small functional right ventricle and often an interatrial communication; severity ranges from near-normal to severe neonatal disease.}}",
+    "clinicalFeatures": "{{Many are asymptomatic until adulthood; exertional dyspnoea, fatigue, palpitations, syncope, cyanosis from right-to-left shunting and right heart failure occur with severity. A murmur of tricuspid regurgitation and wide splitting may be heard.}}",
+    "diagnosis": "{{ECG may show right bundle branch block, tall P waves and pre-excitation; echocardiography defines displacement, regurgitation and shunt, with cardiac MRI for right ventricular volumes and rhythm monitoring for palpitations.}}",
+    "treatment": "{{Treat heart failure and arrhythmia per cardiology guidance (needs-review), catheter ablation for accessory pathways, and surgical tricuspid repair or replacement with arrhythmia surgery and ASD closure in severe symptomatic disease.}}",
+    "management": "{{Lifelong cardiology follow-up, endocarditis and anticoagulation decisions individualised, pregnancy planning in specialist care, and urgent assessment for sustained palpitations, syncope or worsening cyanosis.}}",
+    "prognosis": "{{Mild disease has near-normal life expectancy; severe neonatal forms and progressive right heart failure or arrhythmia carry substantial risk without intervention.}}",
+    "notes": "{{Boundary: distinguish from tricuspid dysplasia without displacement, pulmonary hypertension with functional regurgitation and other causes of a giant right atrium.}}",
+    "filters": {
+      "etiology": [
+        "Congenital heart disease",
+        "Accessory pathway"
+      ],
+      "clinical": [
+        "Palpitations",
+        "Cyanosis",
+        "Exertional dyspnoea"
+      ],
+      "diagnosis": [
+        "Echocardiography",
+        "ECG",
+        "Cardiac MRI"
+      ],
+      "treatment": [
+        "Catheter ablation",
+        "Tricuspid valve surgery"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V47-ebstein-anomaly-PAEDS",
+    "name": "Ebstein anomaly",
+    "etiology": "{{Congenital malformation of tricuspid valve development, associated with maternal lithium exposure in early pregnancy in some reports and with genetic variants}} {{Frequently associated with atrial septal defect and Wolff-Parkinson-White accessory pathways}}",
+    "pathogenesis": "{{Apical displacement of the septal and posterior tricuspid leaflets atrialises part of the right ventricle, causing tricuspid regurgitation, right atrial enlargement, reduced functional right ventricular volume and a substrate for atrial and accessory-pathway arrhythmias.}}",
+    "clinicalFeatures": "{{Many are asymptomatic until adulthood; exertional dyspnoea, fatigue, palpitations, syncope, cyanosis from right-to-left shunting and right heart failure occur with severity. A murmur of tricuspid regurgitation and wide splitting may be heard.}}",
+    "diagnosis": {
+      "detailed": "{{ECG may show right bundle branch block, tall P waves and pre-excitation; echocardiography defines displacement, regurgitation and shunt, with cardiac MRI for right ventricular volumes and rhythm monitoring for palpitations.}}",
+      "keywords": [
+        "Echocardiography",
+        "ECG",
+        "Cardiac MRI"
+      ]
+    },
+    "treatment": {
+      "nonPharmacological": [],
+      "pharmacological": []
+    },
+    "management": "{{Treat heart failure and arrhythmia per cardiology guidance (needs-review), catheter ablation for accessory pathways, and surgical tricuspid repair or replacement with arrhythmia surgery and ASD closure in severe symptomatic disease.}}\n{{Lifelong cardiology follow-up, endocarditis and anticoagulation decisions individualised, pregnancy planning in specialist care, and urgent assessment for sustained palpitations, syncope or worsening cyanosis.}}",
+    "prognosis": "{{Mild disease has near-normal life expectancy; severe neonatal forms and progressive right heart failure or arrhythmia carry substantial risk without intervention.}}",
+    "filters": {
+      "etiology": [
+        "Congenital heart disease",
+        "Accessory pathway"
+      ],
+      "clinical": [
+        "Palpitations",
+        "Cyanosis",
+        "Exertional dyspnoea"
+      ],
+      "diagnosis": [
+        "Echocardiography",
+        "ECG",
+        "Cardiac MRI"
+      ],
+      "treatment": [
+        "Catheter ablation",
+        "Tricuspid valve surgery"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "V47-pulmonary-atresia",
+    "name": "Pulmonary atresia",
+    "etiology": [
+      "{{Congenital failure of pulmonary valve or outflow development, with intact ventricular septum or with ventricular septal defect}}",
+      "{{Associations include chromosomal abnormalities and maternal diabetes in some cases}}"
+    ],
+    "pathogenesis": "{{There is no antegrade flow from right ventricle to pulmonary arteries, so pulmonary blood flow depends on the ductus arteriosus or major aortopulmonary collaterals; duct closure causes profound cyanosis and acidosis.}}",
+    "morphology": "{{Atretic pulmonary valve or infundibulum, variable right ventricular hypoplasia and tricuspid size in the intact-septum form, or VSD with overriding aorta and collateral arteries in the tetralogy-type form.}}",
+    "clinicalFeatures": "{{Severe cyanosis from birth or as the duct closes, tachypnoea, poor feeding, metabolic acidosis and shock; murmur may be absent, with a continuous murmur if collaterals or duct flow are present.}}",
+    "diagnosis": "{{Immediate pulse oximetry, blood gas, ECG and chest X-ray, urgent echocardiography, and cardiac CT or catheterisation to map pulmonary arteries and collaterals before intervention.}}",
+    "treatment": "{{Start prostaglandin infusion to maintain duct patency and resuscitate under neonatal cardiology guidance (needs-review), avoiding excess oxygen that may promote duct closure. Then catheter or surgical creation of pulmonary blood flow, followed by staged repair or single-ventricle palliation depending on anatomy.}}",
+    "management": "{{Care in a congenital cardiac centre, staged imaging and operations through childhood, endocarditis precautions and lifelong adult congenital follow-up.}}",
+    "prognosis": "{{Survival has improved greatly with staged intervention but depends on right ventricular size, coronary anatomy and pulmonary artery development; repeated procedures are expected.}}",
+    "notes": "{{Boundary: distinguish from critical pulmonary stenosis, tricuspid atresia and transposition physiology; all duct-dependent cyanotic newborns need the same immediate stabilisation before anatomy is fully defined.}}",
+    "filters": {
+      "etiology": [
+        "Congenital heart disease",
+        "Duct-dependent circulation"
+      ],
+      "clinical": [
+        "Neonatal cyanosis",
+        "Tachypnoea"
+      ],
+      "diagnosis": [
+        "Echocardiography",
+        "Pulse oximetry",
+        "Cardiac catheterisation"
+      ],
+      "treatment": [
+        "Prostaglandin",
+        "Cardiac surgery"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V47-pulmonary-atresia-PAEDS",
+    "name": "Pulmonary atresia",
+    "etiology": "{{Congenital failure of pulmonary valve or outflow development, with intact ventricular septum or with ventricular septal defect}} {{Associations include chromosomal abnormalities and maternal diabetes in some cases}}",
+    "pathogenesis": "{{There is no antegrade flow from right ventricle to pulmonary arteries, so pulmonary blood flow depends on the ductus arteriosus or major aortopulmonary collaterals; duct closure causes profound cyanosis and acidosis.}}",
+    "clinicalFeatures": "{{Severe cyanosis from birth or as the duct closes, tachypnoea, poor feeding, metabolic acidosis and shock; murmur may be absent, with a continuous murmur if collaterals or duct flow are present.}}",
+    "diagnosis": {
+      "detailed": "{{Immediate pulse oximetry, blood gas, ECG and chest X-ray, urgent echocardiography, and cardiac CT or catheterisation to map pulmonary arteries and collaterals before intervention.}}",
+      "keywords": [
+        "Echocardiography",
+        "Pulse oximetry",
+        "Cardiac catheterisation"
+      ]
+    },
+    "treatment": {
+      "nonPharmacological": [],
+      "pharmacological": []
+    },
+    "management": "{{Start prostaglandin infusion to maintain duct patency and resuscitate under neonatal cardiology guidance (needs-review), avoiding excess oxygen that may promote duct closure. Then catheter or surgical creation of pulmonary blood flow, followed by staged repair or single-ventricle palliation depending on anatomy.}}\n{{Care in a congenital cardiac centre, staged imaging and operations through childhood, endocarditis precautions and lifelong adult congenital follow-up.}}",
+    "prognosis": "{{Survival has improved greatly with staged intervention but depends on right ventricular size, coronary anatomy and pulmonary artery development; repeated procedures are expected.}}",
+    "filters": {
+      "etiology": [
+        "Congenital heart disease",
+        "Duct-dependent circulation"
+      ],
+      "clinical": [
+        "Neonatal cyanosis",
+        "Tachypnoea"
+      ],
+      "diagnosis": [
+        "Echocardiography",
+        "Pulse oximetry",
+        "Cardiac catheterisation"
+      ],
+      "treatment": [
+        "Prostaglandin",
+        "Cardiac surgery"
       ]
     },
     "population": "paediatric"

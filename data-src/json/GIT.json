@@ -10829,5 +10829,42 @@
       ]
     },
     "population": "paediatric"
+  },
+  {
+    "id": "V47-chronic-mesenteric-ischaemia",
+    "name": "Chronic mesenteric ischaemia",
+    "etiology": [
+      "{{Atherosclerosis of the coeliac trunk and superior mesenteric artery, usually with disease in at least two visceral vessels before symptoms}}",
+      "{{Smoking, diabetes, hypertension, hyperlipidaemia and widespread cardiovascular disease}}"
+    ],
+    "pathogenesis": "{{Fixed stenoses cannot meet the increased postprandial gut blood-flow demand, causing intestinal angina; collateral failure and progressive malnutrition follow, and acute thrombosis on chronic disease can cause infarction.}}",
+    "morphology": "{{Ostial atherosclerotic stenoses of visceral arteries with collateral vessels; bowel is structurally normal between attacks unless ischaemic stricture or infarction supervenes.}}",
+    "clinicalFeatures": "{{Cramping epigastric or periumbilical pain starting shortly after meals, food fear, weight loss and altered bowel habit, often with an abdominal bruit and signs of atherosclerosis elsewhere. Constant pain, peritonism or bleeding suggests acute ischaemia.}}",
+    "diagnosis": "{{History with weight chart, nutritional assessment, duplex ultrasound as a screen and CT or MR angiography to define anatomy; exclude malignancy, peptic ulcer, pancreatitis and functional disease with endoscopy or imaging as indicated.}}",
+    "treatment": "{{Smoking cessation, antiplatelet and statin therapy and cardiovascular risk control per vascular guidance (needs-review), nutritional support, and endovascular stenting or surgical bypass for symptomatic disease after specialist assessment.}}",
+    "management": "{{Vascular surgery and dietetic follow-up, surveillance imaging after stenting, and urgent assessment if pain becomes constant or oral intake fails, since acute-on-chronic ischaemia is life-threatening.}}",
+    "prognosis": "{{Revascularisation usually relieves pain and restores weight; untreated disease causes progressive malnutrition and risks bowel infarction, and overall prognosis is governed by coexisting cardiovascular disease.}}",
+    "notes": "{{Boundary: distinguish from acute mesenteric ischaemia, median arcuate ligament syndrome in younger patients, and malignancy; single-vessel stenosis is often incidental and asymptomatic.}}",
+    "filters": {
+      "etiology": [
+        "Atherosclerosis",
+        "Smoking"
+      ],
+      "clinical": [
+        "Postprandial pain",
+        "Weight loss",
+        "Food fear"
+      ],
+      "diagnosis": [
+        "CT angiography",
+        "Duplex ultrasound"
+      ],
+      "treatment": [
+        "Endovascular stent",
+        "Bypass surgery",
+        "Statin"
+      ]
+    },
+    "population": "adult"
   }
 ]

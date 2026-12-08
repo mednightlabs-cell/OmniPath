@@ -7388,5 +7388,43 @@
       ]
     },
     "population": "adult"
+  },
+  {
+    "id": "V47-hypereosinophilic-syndrome",
+    "name": "Hypereosinophilic syndrome",
+    "etiology": [
+      "{{Clonal myeloid or lymphoid disorders, including FIP1L1-PDGFRA-rearranged myeloid neoplasm, or reactive causes such as parasites, allergy, drugs and malignancy that must be excluded}}",
+      "{{Idiopathic cases remain after full evaluation}}"
+    ],
+    "pathogenesis": "{{Persistently raised eosinophils, conventionally above 1.5 x 10^9/L on repeated testing, infiltrate tissues and release toxic granule proteins and cytokines, causing endomyocardial fibrosis, thrombosis, neuropathy, skin and lung damage.}}",
+    "morphology": "{{Eosinophilic infiltration of heart, skin, gut, lung and nerves, with endomyocardial thickening and mural thrombus in advanced cardiac disease.}}",
+    "clinicalFeatures": "{{Fatigue, cough, breathlessness, rash, itch, angioedema, abdominal pain, diarrhoea, neuropathy and signs of heart failure or embolism; some patients are asymptomatic and found on blood testing.}}",
+    "diagnosis": "{{Repeat full blood count and film, renal, liver and cardiac biomarkers, ECG, echocardiography, troponin, serum tryptase and vitamin B12, stool parasites and drug review, with bone-marrow examination, cytogenetics and FIP1L1-PDGFRA testing under haematology direction.}}",
+    "treatment": "{{Corticosteroids for organ-threatening disease and imatinib for PDGFRA-rearranged disease, with other targeted or cytotoxic therapy for refractory clonal disease, all specialist-led per local guidance (needs-review). Anticoagulation for mural thrombus or embolism as advised.}}",
+    "management": "{{Haematology-led organ surveillance with echocardiography and symptom review, treatment of reactive causes, and urgent assessment for chest pain, breathlessness or neurological symptoms suggesting thrombosis.}}",
+    "prognosis": "{{Prognosis depends on cause and cardiac involvement; PDGFRA-rearranged disease responds dramatically to imatinib, while established endomyocardial fibrosis is irreversible.}}",
+    "notes": "{{Boundary: hypereosinophilia is a laboratory finding, the syndrome requires attributable organ damage; always exclude parasites, drugs, allergy and eosinophilic granulomatosis with polyangiitis before calling it idiopathic.}}",
+    "filters": {
+      "etiology": [
+        "Myeloid neoplasm",
+        "Parasites",
+        "Drug reaction"
+      ],
+      "clinical": [
+        "Eosinophilia",
+        "Rash",
+        "Breathlessness"
+      ],
+      "diagnosis": [
+        "Echocardiography",
+        "Bone marrow examination",
+        "FIP1L1-PDGFRA testing"
+      ],
+      "treatment": [
+        "Corticosteroid",
+        "Imatinib"
+      ]
+    },
+    "population": "adult"
   }
 ]
