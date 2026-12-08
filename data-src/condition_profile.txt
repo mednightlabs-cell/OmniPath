@@ -4363,7 +4363,6 @@ CON:other-acute-postprocedural-pain | 1 | h | R | K |
 CON:chronic-post-thoracotomy-pain | 2 | a | S | L | 
 CON:other-chronic-postprocedural-pain | 3 | s | U | T | within 24 hours
 CON:other-chronic-pain | 4 | c | I | R | within 24 hours
-CON:chronic-pain-syndrome | 1 | h | R | P | 
 CON:complex-regional-pain-syndrome-i-of-right-upper-limb | 2 | a | S | K | 
 CON:complex-regional-pain-syndrome-i-of-left-upper-limb | 3 | s | U | L | within 24 hours
 CON:complex-regional-pain-syndrome-i-of-upper-limb-bilateral | 4 | c | I | T | within 24 hours
@@ -5187,3 +5186,175 @@ CON:pneumococcal-meningitis|4|a|I|T|antibiotics and adjunctive steroid decision 
 CON:spinal-epidural-abscess|3|a|I|T|emergency MRI, antibiotics and spinal surgical review at once
 CON:transient-ischaemic-attack|3|h|U|R|same-day specialist assessment and secondary prevention
 CON:tuberculous-meningitis|4|s|U|T|antituberculous therapy and steroids within hours once suspected
+
+# --- v45 additions ---
+CON:bicuspid-aortic-valve|2|c|S|P|echo surveillance and aortopathy screening
+CON:bundle-branch-block|3|a|U|P|exclude myocardial infarction if new with chest pain
+CON:chronic-coronary-syndrome|3|c|S|P|risk stratification and secondary prevention
+CON:chronic-venous-insufficiency|2|c|R|P|
+CON:constrictive-pericarditis|3|s|U|P|echo and cross-sectional imaging with specialist referral promptly
+CON:first-degree-atrioventricular-block|1|c|R|P|
+CON:heart-failure-with-preserved-ejection-fraction|3|c|S|P|confirm phenotype and treat congestion and comorbidity
+CON:heart-failure-with-reduced-ejection-fraction|3|c|S|P|start disease-modifying therapy after confirmation
+CON:orthostatic-hypotension|2|a|S|R|medication and falls review promptly
+CON:patent-foramen-ovale|1|c|R|L|
+CON:peripartum-cardiomyopathy|4|a|U|T|urgent echo and heart-failure treatment in pregnancy or postpartum
+CON:peripheral-arterial-disease|3|c|S|P|ABPI, secondary prevention and limb check
+CON:premature-atrial-complexes|1|a|R|R|
+CON:premature-ventricular-complexes|2|a|S|R|ECG, electrolytes and burden assessment
+CON:pulmonary-regurgitation|2|c|S|P|echo grading and right ventricular surveillance
+CON:second-degree-atrioventricular-block|3|a|U|R|monitor; pacing assessment if Mobitz II or symptomatic
+CON:sick-sinus-syndrome|3|s|S|P|ECG monitoring and pacing assessment
+CON:sinus-bradycardia|2|a|S|T|exclude drugs and ischaemia if symptomatic
+CON:sinus-tachycardia|2|a|U|T|find and treat the cause urgently
+CON:takotsubo-cardiomyopathy|4|a|U|T|exclude acute coronary syndrome; echo and monitoring
+CON:tricuspid-regurgitation|2|c|S|P|echo grading and cause treatment
+CON:venous-leg-ulcer|2|c|S|P|ABPI before compression and structured wound care
+CON:wolff-parkinson-white-syndrome|3|a|S|R|ECG risk stratification; avoid AV blockers in pre-excited AF
+CON:aphthous-ulcer|1|a|R|R|
+CON:dental-caries|1|c|R|P|
+CON:dental-trauma|3|h|U|T|reimplant avulsed permanent tooth immediately
+CON:gingivitis|1|c|R|P|
+CON:oral-candidiasis|2|a|S|T|check immune, diabetes and inhaler causes
+CON:oral-leukoplakia|2|c|S|P|urgent dental/oral-medicine referral and biopsy of persistent lesion
+CON:oral-squamous-cell-carcinoma|3|s|U|P|urgent suspected-cancer referral; biopsy and staging without delay
+CON:periapical-abscess|3|a|U|T|same-day dental drainage; emergency care if swelling threatens airway or eye
+CON:pericoronitis|2|a|U|T|same-day dental assessment if swelling, trismus or fever
+CON:periodontitis|2|c|R|P|
+CON:pulpitis|2|a|U|T|same-day dental care for severe or lingering pain
+CON:salivary-gland-stone|2|a|S|R|prompt dental/ENT review; urgent if gland infection or swelling persists
+CON:sialadenitis|3|a|U|T|same-day assessment; emergency if floor-of-mouth or airway swelling
+CON:temporomandibular-disorder|1|c|R|R|
+CON:xerostomia|1|c|R|P|
+CON:alcohol-intoxication|3|h|U|T|observe airway and consciousness until clearly recovering
+CON:benzodiazepine-overdose|3|h|U|T|airway observation; poison-centre advice for co-ingestants
+CON:beta-blocker-poisoning|4|h|I|T|immediate resuscitation and poison-centre advice
+CON:calcium-channel-blocker-poisoning|4|h|I|T|immediate resuscitation and poison-centre advice
+CON:digoxin-toxicity|4|a|I|T|stop digoxin, ECG monitoring and urgent poison-centre/cardiology advice
+CON:heat-exhaustion|3|h|U|T|cool and rehydrate promptly; escalate if temperature or consciousness worsens
+CON:iron-poisoning|4|h|I|T|immediate poison-centre advice; do not induce vomiting
+CON:rib-fracture|3|h|U|T|assess breathing and associated injury; analgesia to allow deep breathing
+CON:salicylate-poisoning|4|h|I|T|immediate poison-centre advice, serial levels and blood gases
+CON:smoke-inhalation-injury|4|h|I|T|airway assessment immediately; high-flow oxygen and burns/ICU referral
+CON:tricyclic-antidepressant-poisoning|4|h|I|T|immediate ECG monitoring, resuscitation and poison-centre advice
+CON:acromegaly|2|c|S|P|endocrine referral; urgent if visual loss or pituitary apoplexy
+CON:diabetic-foot-ulcer|3|s|U|P|urgent diabetic foot service; emergency if infection, ischaemia or sepsis
+CON:diabetic-gastroparesis|2|c|S|R|specialist review; urgent if vomiting, dehydration or ketosis
+CON:dyslipidaemia|2|c|R|P|
+CON:familial-hypercholesterolaemia|3|c|S|P|lipid specialist and cascade family testing
+CON:hirsutism|2|c|R|P|
+CON:hypermagnesaemia|4|a|I|T|stop magnesium source, ECG monitoring and urgent senior/critical-care advice if symptomatic
+CON:hypomagnesaemia|3|a|U|T|replace promptly if severe, symptomatic or ECG changes; recheck potassium and calcium
+CON:hypophosphataemia|3|a|U|T|replace promptly if severe or symptomatic; monitor closely in refeeding
+CON:lactic-acidosis|4|a|I|T|restore perfusion and treat cause at once; repeat lactate and blood gas
+CON:metabolic-acidosis|3|a|U|T|blood gas and cause search same day; urgent treatment if severe acidaemia
+CON:metabolic-alkalosis|2|a|S|T|correct chloride, potassium and volume; review vomiting and diuretics
+CON:nephrogenic-diabetes-insipidus|2|c|S|L|prevent dehydration and hypernatraemia; arrange specialist review
+CON:postpartum-thyroiditis|2|s|S|R|check thyroid function and symptoms; recheck for permanent hypothyroidism
+CON:secondary-adrenal-insufficiency|3|s|U|R|hydrocortisone at once if crisis suspected; do not wait for cortisol
+CON:severe-hypertriglyceridaemia|3|a|U|T|fast, stop alcohol, assess pancreatitis; lower triglycerides promptly if very high
+CON:subclinical-hyperthyroidism|1|c|R|R|
+CON:subclinical-hypothyroidism|1|c|R|R|
+CON:thyroid-eye-disease|3|s|U|P|same-day ophthalmology if vision loss, pain or corneal exposure; otherwise urgent referral
+CON:acute-laryngitis|1|a|S|T|voice rest; urgent airway assessment if stridor or drooling
+CON:benign-paroxysmal-positional-vertigo|2|a|S|R|positional testing and repositioning manoeuvre; urgent review if central signs
+CON:cerumen-impaction|1|c|R|T|
+CON:cholesteatoma|3|c|U|P|urgent ENT referral; same day if vertigo, facial weakness, fever or headache
+CON:chronic-laryngitis|2|c|S|R|ENT laryngoscopy if hoarseness persists beyond 3 weeks
+CON:chronic-suppurative-otitis-media|2|c|S|R|ENT and audiology referral; urgent if mastoid or neurological signs
+CON:conductive-hearing-loss|2|c|S|T|otoscopy and audiometry; urgent if sudden, painful or neurological
+CON:deviated-nasal-septum|1|c|R|L|
+CON:foreign-body-in-ear|2|a|S|T|remove promptly; urgent if battery, pain, discharge or hearing loss
+CON:foreign-body-in-nose|2|a|S|T|remove promptly; urgent if battery/magnet, bleeding or breathing difficulty
+CON:labyrinthitis|3|a|U|T|same-day assessment; urgent imaging/neurology if central signs
+CON:meniere-disease|2|s|S|R|ENT/audiology assessment; urgent if atypical neurology or sudden hearing loss
+CON:non-allergic-rhinitis|1|c|R|R|
+CON:otitis-externa|2|a|S|T|topical treatment and analgesia; urgent if spreading or diabetic/immunocompromised
+CON:sensorineural-hearing-loss|2|c|S|P|audiometry and ENT/audiology referral; same-day pathway if sudden loss
+CON:tinnitus|1|c|S|R|audiology assessment; urgent if pulsatile, unilateral with neurology, or sudden hearing loss
+CON:vertigo|3|a|U|T|exclude posterior-circulation stroke the same day if continuous, new or with any neurology
+CON:vestibular-neuritis|2|a|U|T|same-day assessment to exclude stroke; mobilise early once central cause excluded
+CON:vocal-cord-palsy|3|s|U|T|urgent ENT and airway assessment if stridor, aspiration or bilateral palsy; otherwise prompt laryngoscopy and cause search
+CON:age-related-macular-degeneration|2|c|S|T|urgent ophthalmology within days for new distortion or central blur suggesting wet disease
+CON:amblyopia|2|c|S|T|refer in early childhood; treatment works best while visual cortex is still plastic
+CON:anterior-uveitis|3|a|U|T|same-day ophthalmology; do not start steroid drops without slit-lamp assessment
+CON:blepharitis|1|c|R|T|
+CON:cataract|2|c|S|T|routine referral; urgent if sudden vision loss, pain or a white pupil in a child
+CON:chalazion|1|s|R|T|
+CON:conjunctivitis|1|a|S|T|same-day care if pain, photophobia, vision change, contact lens wear or neonatal discharge
+CON:corneal-ulcer|3|a|U|T|same-day ophthalmology; scrape and intensive topical therapy before vision is lost
+CON:dacryocystitis|2|a|U|T|same-day assessment if fever, spreading redness or orbital signs; definitive drainage surgery after acute episode
+CON:diabetic-retinopathy|3|c|S|T|structured retinal screening; urgent ophthalmology for sudden vision loss or proliferative disease
+CON:dry-eye-disease|1|c|R|T|
+CON:eye-foreign-body|3|a|U|T|same-day removal and corneal check; shield and urgent ophthalmology if penetrating injury is possible
+CON:hordeolum|1|a|R|T|
+CON:horner-syndrome|3|s|U|T|urgent imaging if acute, painful or with neurology; otherwise prompt cause search
+CON:hypertensive-retinopathy|2|c|S|T|same-day assessment if severe hypertension with visual symptoms or papilloedema
+CON:keratitis|3|a|U|T|same-day ophthalmology for painful red eye with corneal opacity or contact lens wear
+CON:open-angle-glaucoma|3|c|S|T|refer for confirmation and pressure lowering; urgent if pain, haloes or sudden blur suggest angle closure instead
+CON:ophthalmia-neonatorum|3|a|I|T|same-day neonatal and ophthalmology assessment; gonococcal disease can perforate the cornea rapidly
+CON:papilloedema|3|s|U|T|urgent neuroimaging and cause search; do not perform lumbar puncture before imaging
+CON:preseptal-cellulitis|2|a|U|T|same-day assessment; admit and image if orbital signs cannot be excluded
+CON:pterygium|1|c|R|T|
+CON:refractive-error|1|c|R|T|
+CON:retinal-vein-occlusion|3|a|U|T|urgent ophthalmology and cardiovascular risk assessment; macular oedema and ischaemia drive vision loss
+CON:strabismus|2|c|S|T|prompt childhood referral to protect vision; urgent if acute diplopia or neurology in an adult
+CON:trachoma|2|c|S|T|community SAFE strategy; refer trichiasis for surgery before corneal opacity blinds
+CON:traumatic-hyphema|3|h|U|T|same-day ophthalmology; shield eye, check pressure and globe
+CON:abnormal-uterine-bleeding|2|s|S|R|exclude pregnancy and malignancy; assess anaemia soon
+CON:atrophic-vaginitis|1|c|R|K|
+CON:bacterial-vaginosis|1|s|S|R|treat if symptomatic or pregnant at risk; screen for STI
+CON:bartholin-abscess|2|a|U|T|drainage promptly; antibiotics if cellulitis or sepsis
+CON:breast-abscess|2|a|U|T|ultrasound and drainage promptly; continue milk removal if lactating
+CON:breast-cancer|3|c|S|P|urgent suspected-cancer referral; tissue diagnosis before treatment
+CON:breech-presentation|2|s|S|T|confirm presentation late in pregnancy; plan birth with specialist
+CON:cephalopelvic-disproportion|3|a|U|T|recognise obstructed labour early; expedite caesarean if unsafe
+CON:cervical-cancer|3|c|S|P|urgent referral and biopsy; stage before treatment
+CON:dysmenorrhoea|1|c|R|R|
+CON:dyspareunia|1|c|R|R|
+CON:female-infertility|2|c|R|K|
+CON:fetal-growth-restriction|3|s|S|P|serial growth and Doppler; time birth before fetal compromise
+CON:gestational-diabetes-mellitus|2|s|S|T|screen and treat promptly; monitor glucose and fetal growth
+CON:gestational-hypertension|3|s|S|T|same-day assessment; escalate if severe or Pre-eclampsia features
+CON:heavy-menstrual-bleeding|2|c|S|R|check haemoglobin and iron; exclude structural cause
+CON:hyperemesis-gravidarum|3|a|U|T|rehydrate, give thiamine and correct electrolytes promptly
+CON:intrauterine-fetal-death|3|s|S|T|confirm by ultrasound; plan birth and bereavement care promptly
+CON:menopause|1|c|R|K|
+CON:miscarriage|2|a|S|T|confirm location and viability; urgent if heavy bleeding or sepsis
+CON:multiple-pregnancy|2|s|S|T|determine chorionicity early; specialist surveillance
+CON:oligohydramnios|2|s|S|T|assess membranes, growth and fetal urinary tract soon
+CON:ovarian-cancer|3|c|S|P|urgent referral; imaging and tissue diagnosis, avoid rupture
+CON:pelvic-organ-prolapse|2|c|R|K|
+CON:perineal-tear|2|h|U|T|repair promptly; identify sphincter injury before suturing
+CON:polycystic-ovary-syndrome|2|c|R|K|
+CON:polyhydramnios|2|s|S|T|assess glucose, fetal anatomy and preterm risk soon
+CON:premature-ovarian-insufficiency|2|c|R|K|
+CON:premenstrual-syndrome|2|c|R|R|
+CON:preterm-labour|3|a|U|T|assess mother and fetus at once; steroids and transfer before advanced labour
+CON:preterm-prelabour-rupture-of-membranes|3|a|U|T|same-day obstetric assessment; antibiotics and steroids per protocol, watch for infection
+CON:primary-amenorrhoea|2|c|R|K|
+CON:rectovaginal-fistula|3|c|S|K|specialist colorectal and gynaecology referral; urgent if sepsis or obstruction
+CON:recurrent-miscarriage|3|c|S|R|specialist recurrent-miscarriage clinic; urgent care for bleeding, pain or infection in any pregnancy
+CON:ruptured-ovarian-cyst|3|a|U|T|same-day assessment with pregnancy test and ultrasound; theatre at once if unstable
+CON:secondary-amenorrhoea|2|s|S|K|pregnancy test at once; endocrine work-up within weeks
+CON:stress-urinary-incontinence|2|c|R|K|
+CON:twin-to-twin-transfusion-syndrome|4|s|U|P|urgent fetal-medicine referral; laser therapy window is time-critical
+CON:vaginal-cancer|3|c|S|P|urgent gynaecological oncology referral for any suspicious vaginal lesion or bleeding
+CON:vaginismus|2|c|R|K|
+CON:vesicovaginal-fistula|3|c|S|K|specialist fistula referral; treat infection and protect skin while awaiting repair
+CON:vulvovaginal-candidiasis|1|a|S|R|treat promptly; test for diabetes and immune suppression if recurrent
+CON:cancer-cachexia|3|c|S|P|early dietitian and palliative assessment; treat reversible contributors
+CON:chronic-pain-syndrome|2|c|R|K|
+CON:falls-in-older-adults|3|a|S|R|assess injury and cause same day; urgent if head injury, fracture or syncope
+CON:frailty|3|c|S|K|comprehensive geriatric assessment; urgent review for delirium, falls or acute decline
+CON:sarcopenia|2|c|R|K|
+CON:acalculous-cholecystitis|4|a|I|T|antibiotics and surgical or drainage review at once; gallbladder gangrene can progress rapidly
+CON:alcoholic-hepatitis|4|s|U|T|same-day liver assessment; infection and renal failure drive early mortality
+CON:amoebic-liver-abscess|3|s|U|T|antiamoebic therapy promptly; drain large, left-lobe or ruptured abscesses
+CON:anal-fissure|2|a|S|R|stool softening and topical therapy; urgent review for abscess pain or bleeding
+CON:anal-fistula|2|c|S|K|colorectal referral; urgent drainage if abscess or sepsis
+CON:biliary-colic|2|a|S|R|analgesia and same-day assessment if pain persists or fever develops
+CON:choledocholithiasis|3|a|U|T|same-day assessment; antibiotics and drainage at once if cholangitis
+CON:chronic-diarrhoea|2|c|S|K|structured evaluation within weeks; urgent if dehydration, blood or weight loss
+CON:diverticulitis|3|a|U|T|same-day assessment; CT and antibiotics or surgery for complicated disease
+CON:drug-induced-liver-injury|3|s|U|T|stop culprit drug and assess urgently; immediate care if jaundice with coagulopathy or encephalopathy

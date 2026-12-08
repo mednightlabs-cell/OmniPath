@@ -2,34 +2,34 @@
  "repairs": {
   "adult_exact_duplicates_dropped": 0,
   "paediatrics_json": {
-   "records": 505,
+   "records": 576,
    "note": "clean JSON source; no repair step"
   },
   "pharma_json": {
-   "records": 1011,
+   "records": 1056,
    "note": "clean JSON source; no recovery step"
   }
  },
  "counts": {
-  "organisms": 306,
-  "adult_records": 837,
-  "paediatric_records": 505,
-  "paediatric_matched_to_adult": 215,
-  "drugs": 1011,
-  "drug_classes": 542,
-  "structured_paeds_drug_edges": 455,
-  "structured_organism_condition_edges": 164,
-  "inline_links": 25207,
-  "ambiguous_aliases_dropped": 58,
+  "organisms": 331,
+  "adult_records": 1007,
+  "paediatric_records": 576,
+  "paediatric_matched_to_adult": 286,
+  "drugs": 1056,
+  "drug_classes": 560,
+  "structured_paeds_drug_edges": 458,
+  "structured_organism_condition_edges": 359,
+  "inline_links": 31344,
+  "ambiguous_aliases_dropped": 63,
   "paths": {
-   "phases": 4867,
-   "attrs": 20885,
-   "summaries": 20884,
-   "steps": 16017,
-   "sources": 19754,
-   "doses": 2870,
-   "child_steps": 3149,
-   "findings": 621
+   "phases": 5591,
+   "attrs": 23525,
+   "summaries": 23524,
+   "steps": 17933,
+   "sources": 21890,
+   "doses": 3308,
+   "child_steps": 3558,
+   "findings": 678
   }
  },
  "matches": [
@@ -159,6 +159,83 @@
     "V44-ventricular-fibrillation-PAEDS Ventricular fibrillation (VF)"
    ],
    "adult": "Ventricular fibrillation (VF)",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V45-bicuspid-aortic-valve-PAEDS Bicuspid aortic valve"
+   ],
+   "adult": "Bicuspid aortic valve",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V45-first-degree-atrioventricular-block-PAEDS First-degree atrioventricular block"
+   ],
+   "adult": "First-degree atrioventricular block",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V45-patent-foramen-ovale-PAEDS Patent foramen ovale"
+   ],
+   "adult": "Patent foramen ovale",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V45-premature-atrial-complexes-PAEDS Premature atrial complexes"
+   ],
+   "adult": "Premature atrial complexes",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V45-premature-ventricular-complexes-PAEDS Premature ventricular complexes"
+   ],
+   "adult": "Premature ventricular complexes",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V45-pulmonary-regurgitation-PAEDS Pulmonary regurgitation"
+   ],
+   "adult": "Pulmonary regurgitation",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V45-second-degree-atrioventricular-block-PAEDS Second-degree atrioventricular block"
+   ],
+   "adult": "Second-degree atrioventricular block",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V45-sinus-bradycardia-PAEDS Sinus bradycardia"
+   ],
+   "adult": "Sinus bradycardia",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V45-sinus-tachycardia-PAEDS Sinus tachycardia"
+   ],
+   "adult": "Sinus tachycardia",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V45-tricuspid-regurgitation-PAEDS Tricuspid regurgitation"
+   ],
+   "adult": "Tricuspid regurgitation",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V45-wolff-parkinson-white-syndrome-PAEDS Wolff-Parkinson-White syndrome"
+   ],
+   "adult": "Wolff-Parkinson-White syndrome",
    "by": "name/abbreviation"
   },
   {
@@ -421,6 +498,69 @@
     "V44-hyponatraemia-PAEDS Hyponatraemia"
    ],
    "adult": "Hyponatraemia",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V45-familial-hypercholesterolaemia-PAEDS Familial hypercholesterolaemia"
+   ],
+   "adult": "Familial hypercholesterolaemia",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V45-hypermagnesaemia-PAEDS Hypermagnesaemia"
+   ],
+   "adult": "Hypermagnesaemia",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V45-hypomagnesaemia-PAEDS Hypomagnesaemia"
+   ],
+   "adult": "Hypomagnesaemia",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V45-hypophosphataemia-PAEDS Hypophosphataemia"
+   ],
+   "adult": "Hypophosphataemia",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V45-lactic-acidosis-PAEDS Lactic acidosis"
+   ],
+   "adult": "Lactic acidosis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V45-metabolic-acidosis-PAEDS Metabolic acidosis"
+   ],
+   "adult": "Metabolic acidosis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V45-metabolic-alkalosis-PAEDS Metabolic alkalosis"
+   ],
+   "adult": "Metabolic alkalosis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V45-nephrogenic-diabetes-insipidus-PAEDS Nephrogenic diabetes insipidus"
+   ],
+   "adult": "Nephrogenic diabetes insipidus",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V45-secondary-adrenal-insufficiency-PAEDS Secondary adrenal insufficiency"
+   ],
+   "adult": "Secondary adrenal insufficiency",
    "by": "name/abbreviation"
   },
   {
@@ -876,6 +1016,335 @@
   },
   {
    "paediatric": [
+    "V45-aphthous-ulcer-PAEDS Aphthous ulcer"
+   ],
+   "adult": "Aphthous ulcer",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V45-dental-caries-PAEDS Dental caries"
+   ],
+   "adult": "Dental caries",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V45-dental-trauma-PAEDS Dental trauma"
+   ],
+   "adult": "Dental trauma",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V45-gingivitis-PAEDS Gingivitis"
+   ],
+   "adult": "Gingivitis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V45-oral-candidiasis-PAEDS Oral candidiasis"
+   ],
+   "adult": "Oral candidiasis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V45-periapical-abscess-PAEDS Periapical abscess"
+   ],
+   "adult": "Periapical abscess",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V45-pulpitis-PAEDS Pulpitis"
+   ],
+   "adult": "Pulpitis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V45-sialadenitis-PAEDS Sialadenitis"
+   ],
+   "adult": "Sialadenitis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V45-alcohol-intoxication-PAEDS Alcohol intoxication"
+   ],
+   "adult": "Alcohol intoxication",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V45-benzodiazepine-overdose-PAEDS Benzodiazepine overdose"
+   ],
+   "adult": "Benzodiazepine overdose",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V45-heat-exhaustion-PAEDS Heat exhaustion"
+   ],
+   "adult": "Heat exhaustion",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V45-iron-poisoning-PAEDS Iron poisoning"
+   ],
+   "adult": "Iron poisoning",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V45-rib-fracture-PAEDS Rib fracture"
+   ],
+   "adult": "Rib fracture",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V45-salicylate-poisoning-PAEDS Salicylate poisoning"
+   ],
+   "adult": "Salicylate poisoning",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V45-smoke-inhalation-injury-PAEDS Smoke inhalation injury"
+   ],
+   "adult": "Smoke inhalation injury",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V45-acute-laryngitis-PAEDS Acute laryngitis"
+   ],
+   "adult": "Acute laryngitis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V45-cerumen-impaction-PAEDS Cerumen impaction"
+   ],
+   "adult": "Cerumen impaction",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V45-cholesteatoma-PAEDS Cholesteatoma"
+   ],
+   "adult": "Cholesteatoma",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V45-chronic-suppurative-otitis-media-PAEDS Chronic suppurative otitis media"
+   ],
+   "adult": "Chronic suppurative otitis media",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V45-conductive-hearing-loss-PAEDS Conductive hearing loss"
+   ],
+   "adult": "Conductive hearing loss",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V45-deviated-nasal-septum-PAEDS Deviated nasal septum"
+   ],
+   "adult": "Deviated nasal septum",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V45-foreign-body-in-ear-PAEDS Foreign body in ear"
+   ],
+   "adult": "Foreign body in ear",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V45-foreign-body-in-nose-PAEDS Foreign body in nose"
+   ],
+   "adult": "Foreign body in nose",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V45-labyrinthitis-PAEDS Labyrinthitis"
+   ],
+   "adult": "Labyrinthitis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V45-otitis-externa-PAEDS Otitis externa"
+   ],
+   "adult": "Otitis externa",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V45-sensorineural-hearing-loss-PAEDS Sensorineural hearing loss"
+   ],
+   "adult": "Sensorineural hearing loss",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V45-amblyopia-PAEDS Amblyopia"
+   ],
+   "adult": "Amblyopia",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V45-blepharitis-PAEDS Blepharitis"
+   ],
+   "adult": "Blepharitis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V45-cataract-PAEDS Cataract"
+   ],
+   "adult": "Cataract",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V45-chalazion-PAEDS Chalazion"
+   ],
+   "adult": "Chalazion",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V45-conjunctivitis-PAEDS Conjunctivitis"
+   ],
+   "adult": "Conjunctivitis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V45-corneal-ulcer-PAEDS Corneal ulcer"
+   ],
+   "adult": "Corneal ulcer",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V45-dacryocystitis-PAEDS Dacryocystitis"
+   ],
+   "adult": "Dacryocystitis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V45-eye-foreign-body-PAEDS Eye foreign body"
+   ],
+   "adult": "Eye foreign body",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V45-hordeolum-PAEDS Hordeolum"
+   ],
+   "adult": "Hordeolum",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V45-horner-syndrome-PAEDS Horner syndrome"
+   ],
+   "adult": "Horner syndrome",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V45-keratitis-PAEDS Keratitis"
+   ],
+   "adult": "Keratitis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V45-ophthalmia-neonatorum-PAEDS Ophthalmia neonatorum"
+   ],
+   "adult": "Ophthalmia neonatorum",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V45-papilloedema-PAEDS Papilloedema"
+   ],
+   "adult": "Papilloedema",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V45-preseptal-cellulitis-PAEDS Preseptal cellulitis"
+   ],
+   "adult": "Preseptal cellulitis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V45-refractive-error-PAEDS Refractive error"
+   ],
+   "adult": "Refractive error",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V45-strabismus-PAEDS Strabismus"
+   ],
+   "adult": "Strabismus",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V45-trachoma-PAEDS Trachoma"
+   ],
+   "adult": "Trachoma",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V45-traumatic-hyphema-PAEDS Traumatic hyphema"
+   ],
+   "adult": "Traumatic hyphema",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V45-dysmenorrhoea-PAEDS Dysmenorrhoea"
+   ],
+   "adult": "Dysmenorrhoea",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V45-primary-amenorrhoea-PAEDS Primary amenorrhoea"
+   ],
+   "adult": "Primary amenorrhoea",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V45-ruptured-ovarian-cyst-PAEDS Ruptured ovarian cyst"
+   ],
+   "adult": "Ruptured ovarian cyst",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
     "INF6 Tuberculosis"
    ],
    "adult": "Tuberculosis (TB)",
@@ -1124,6 +1593,34 @@
     "V44-strangulated-hernia-PAEDS Strangulated hernia"
    ],
    "adult": "Strangulated hernia",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V45-amoebic-liver-abscess-PAEDS Amoebic liver abscess"
+   ],
+   "adult": "Amoebic liver abscess",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V45-anal-fissure-PAEDS Anal fissure"
+   ],
+   "adult": "Anal fissure",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V45-chronic-diarrhoea-PAEDS Chronic diarrhoea"
+   ],
+   "adult": "Chronic diarrhoea",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V45-drug-induced-liver-injury-PAEDS Drug-induced liver injury"
+   ],
+   "adult": "Drug-induced liver injury",
    "by": "name/abbreviation"
   },
   {
@@ -1688,6 +2185,11 @@
    "overlap": 0.67
   },
   {
+   "paediatric": "RESPA14 Foreign Body Aspiration (Upper Airway)",
+   "adult": "Eye foreign body",
+   "overlap": 0.5
+  },
+  {
    "paediatric": "RESPA28 Chronic Lung Disease of Infancy (CLD)",
    "adult": "Anemia of Chronic Disease",
    "overlap": 0.5
@@ -1735,30 +2237,37 @@
  ],
  "paths": {
   "engine": "carepath-2.0 (in-pipeline; facts quote the bundled sources)",
-  "conditions": 1068,
+  "conditions": 1238,
   "coverage": {
-   "complication": 645,
-   "diagnosis": 1068,
-   "etiology": 1019,
-   "followup": 969,
+   "complication": 689,
+   "diagnosis": 1238,
+   "etiology": 1189,
+   "followup": 1139,
    "note": 63,
-   "pathogenesis": 1068,
-   "treatment": 1068
+   "pathogenesis": 1238,
+   "treatment": 1238
   },
   "truncated": [],
   "warnings": [],
-  "phases": 4867,
+  "phases": 5591,
   "steps": 0,
   "child_steps": 0,
-  "findings": 621,
-  "doses": 2870,
-  "complications": 2049,
+  "findings": 678,
+  "doses": 3308,
+  "complications": 2131,
   "notes": 107,
   "attrs": 1,
-  "sources": 19754,
-  "summaries": 20884
+  "sources": 21890,
+  "summaries": 23524
  },
  "ambiguous_alias_sample": [
+  [
+   "T pallidum",
+   [
+    "ORG:BACT084",
+    "ORG:BACT130"
+   ]
+  ],
   [
    "ASD",
    [
@@ -1922,6 +2431,20 @@
    ]
   ],
   [
+   "factor xa inhibitor",
+   [
+    "CLS:factor-xa-inhibitor",
+    "CLS:factor-xa-inhibitor-parenteral"
+   ]
+  ],
+  [
+   "factor xa inhibitors",
+   [
+    "CLS:factor-xa-inhibitor",
+    "CLS:factor-xa-inhibitor-parenteral"
+   ]
+  ],
+  [
    "betaloc",
    [
     "DRG:metoprolol",
@@ -2018,101 +2541,78 @@
     "DRG:aprepitant",
     "DRG:fosaprepitant"
    ]
-  ],
-  [
-   "axsain",
-   [
-    "DRG:capsaicin",
-    "DRG:capsaicin-cream"
-   ]
-  ],
-  [
-   "zostrix",
-   [
-    "DRG:capsaicin",
-    "DRG:capsaicin-cream"
-   ]
-  ],
-  [
-   "nicotine replacement therapy",
-   [
-    "DRG:nicotine-replacement-therapy",
-    "DRG:nicotine-replacement-therapy-2",
-    "DRG:nicotine-replacement-therapy-3",
-    "DRG:nicotine-replacement-therapy-4"
-   ]
   ]
  ],
- "build_id": "s7-09fa64aa40d18c29ade13909",
+ "build_id": "s7-af2c1c3cc2b5c979440e6929",
  "validation": {
   "dangling_edges": 0,
   "edges_missing_inverse": 0,
-  "link_rows": 40050,
-  "stored_edge_rows": 20025,
-  "link_rows_expected": 40050,
+  "link_rows": 47682,
+  "stored_edge_rows": 23841,
+  "link_rows_expected": 47682,
   "dangling_inline_links": 0,
   "orphans_no_edges": {
-   "CON": 41
+   "CON": 36
   },
   "entities_without_sections": 0,
   "edges_by_rel_how": {
-   "MENTIONED_IN/mention": 11519,
-   "MENTIONS/mention": 11519,
-   "INTERACTS_WITH/mention": 2358,
-   "HAS_MEMBER/structured": 2343,
-   "MEMBER_OF/structured": 2343,
-   "TREATED_BY/mention": 1681,
-   "TREATS/mention": 1681,
-   "ACTIVE_AGAINST/mention": 1262,
-   "TREATED_WITH/mention": 1262,
-   "TREATED_BY/indication": 800,
-   "TREATS/indication": 800,
-   "CAUSED_BY/mention": 650,
-   "CAUSES/mention": 650,
-   "TREATED_BY/structured": 427,
-   "TREATS/structured": 427,
-   "CAUSED_BY/structured": 164,
-   "CAUSES/structured": 164
+   "MENTIONED_IN/mention": 14169,
+   "MENTIONS/mention": 14169,
+   "INTERACTS_WITH/mention": 2558,
+   "HAS_MEMBER/structured": 2453,
+   "MEMBER_OF/structured": 2453,
+   "TREATED_BY/mention": 1962,
+   "TREATS/mention": 1962,
+   "ACTIVE_AGAINST/mention": 1488,
+   "TREATED_WITH/mention": 1488,
+   "TREATED_BY/indication": 973,
+   "TREATS/indication": 973,
+   "CAUSED_BY/mention": 728,
+   "CAUSES/mention": 728,
+   "TREATED_BY/structured": 430,
+   "TREATS/structured": 430,
+   "CAUSED_BY/structured": 359,
+   "CAUSES/structured": 359
   },
   "entities_by_type": {
-   "CLS": 542,
-   "CON": 1068,
-   "DRG": 1011,
-   "ORG": 306
+   "CLS": 560,
+   "CON": 1238,
+   "DRG": 1056,
+   "ORG": 331
   },
   "fts_rows_without_entity": 0,
   "organisms_without_doc": 0,
   "organisms_without_deep_text": 0,
   "entities_without_fts_row": 0,
-  "path_step_rows": 20884,
-  "path_conditions": 1068,
+  "path_step_rows": 23524,
+  "path_conditions": 1238,
   "path_steps_unknown_entity": 0,
   "path_steps_bad_ref": 0,
   "path_steps_orphan_parent": 0,
   "path_steps_missing_provenance": 0,
   "path_steps_missing_summary": 0,
   "path_child_rows": {
-   "finding": 621,
-   "dose": 2870,
-   "source": 19754,
-   "attr": 20885
+   "finding": 678,
+   "dose": 3308,
+   "source": 21890,
+   "attr": 23525
   },
   "path_pack": [
    "paths-v3",
    3,
-   "dccc48abfee96722208d2b739a503318"
+   "9287a7d6eca8db8d442c3243c7b14b88"
   ],
   "path_domain_coverage": {
-   "treatment": 5759,
-   "diagnosis": 3701,
-   "complication": 2049,
-   "etiology": 1456,
-   "pathogenesis": 1242,
-   "followup": 1111,
-   "management": 592,
+   "treatment": 6618,
+   "diagnosis": 4078,
+   "complication": 2131,
+   "etiology": 1671,
+   "pathogenesis": 1412,
+   "followup": 1281,
+   "management": 635,
    "note": 107
   },
   "scans": {},
-  "db_bytes": 34410496
+  "db_bytes": 38739968
  }
 }
