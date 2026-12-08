@@ -8330,5 +8330,1206 @@
       "treatment": []
     },
     "population": "adult"
+  },
+  {
+    "id": "V45-acromegaly",
+    "name": "Acromegaly",
+    "etiology": [
+      "{{Growth hormone-secreting pituitary adenoma in most cases}}",
+      "{{Ectopic growth hormone-releasing hormone from neuroendocrine tumour rarely}}",
+      "{{McCune-Albright syndrome and familial pituitary adenoma syndromes}}"
+    ],
+    "pathogenesis": "{{Excess growth hormone and IGF-1 cause soft-tissue and bone overgrowth, insulin resistance, hypertension, cardiomyopathy and sleep apnoea; tumour mass may compress optic chiasm.}}",
+    "morphology": "{{Pituitary macroadenoma commonly, enlarged jaw, hands, feet, tongue and internal organs; colonic polyps and arthropathy.}}",
+    "clinicalFeatures": "{{Gradual enlargement of hands/feet, prognathism, coarse facial features, sweating, oily skin, headache, visual field loss, carpal tunnel syndrome, snoring, Diabetes mellitus and hypertension. Danger: bitemporal hemianopia, pituitary apoplexy, heart failure. Differentials: hypothyroidism, pachydermoperiostosis, familial large features, insulin resistance alone.}}",
+    "diagnosis": "{{IGF-1 raised for age/sex, oral glucose tolerance test showing failure to suppress growth hormone, pituitary MRI, visual fields, pituitary hormone profile, HbA1c, blood pressure, ECG/echocardiogram and sleep apnoea assessment; compare old photographs.}}",
+    "treatment": "{{Transsphenoidal pituitary surgery by specialist centre is first-line for most adenomas; somatostatin analogues such as Octreotide, dopamine agonists or Pegvisomant when surgery incomplete/contraindicated, radiotherapy for selected residual tumour. Treat diabetes, hypertension and sleep apnoea.}}",
+    "management": "{{Long-term endocrine surveillance of IGF-1, pituitary function and MRI, cardiovascular and colon-polyp screening, joint and dental care.}}",
+    "prognosis": "{{Biochemical control improves symptoms and mortality; delayed diagnosis leaves irreversible bony and cardiac changes.}}",
+    "notes": "{{Cross-links: pituitary adenoma; Diabetes mellitus; Octreotide; Pegvisomant; hypertension. Ask about ring and shoe size change.}}",
+    "filters": {
+      "etiology": [
+        "Pituitary adenoma",
+        "Growth hormone excess"
+      ],
+      "clinical": [
+        "Enlarged hands",
+        "Prognathism",
+        "Sweating"
+      ],
+      "diagnosis": [
+        "IGF-1",
+        "Glucose suppression test",
+        "Pituitary MRI"
+      ],
+      "treatment": [
+        "Transsphenoidal surgery",
+        "Octreotide",
+        "Pegvisomant"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V45-diabetic-foot-ulcer",
+    "name": "Diabetic foot ulcer",
+    "etiology": [
+      "{{Diabetes mellitus with peripheral neuropathy and loss of protective sensation}}",
+      "{{Peripheral arterial disease, foot deformity, callus and ill-fitting footwear}}",
+      "{{Previous ulcer/amputation, renal disease, smoking and poor glycaemic control}}"
+    ],
+    "pathogenesis": "{{Neuropathy allows unnoticed pressure injury, deformity concentrates load, ischaemia impairs healing and infection spreads through tissue planes to bone.}}",
+    "morphology": "{{Ulcer over metatarsal heads, heel or toes with callus rim, granulation or necrosis, cellulitis, abscess, gangrene or osteomyelitis.}}",
+    "clinicalFeatures": "{{Painless or painful foot wound, callus, redness, swelling, discharge, odour, fever; ischaemic foot is pale/cold with absent pulses, neuropathic foot warm with bounding pulses. Danger: spreading Cellulitis, deep abscess, gangrene, Sepsis, critical ischaemia. Differentials: venous ulcer, arterial ulcer, pressure injury, gout, Charcot foot, vasculitis.}}",
+    "diagnosis": "{{Urgent diabetic foot assessment: probe-to-bone, neuropathy testing, pulses and ankle-brachial/toe pressures, wound culture after debridement, bloods/CRP, foot radiograph for osteomyelitis/gas/foreign body, MRI if deep infection suspected, vascular imaging if ischaemic; HbA1c and renal function.}}",
+    "treatment": "{{Offload pressure, debride callus/necrosis by specialist, moist wound dressings, treat infection with antibiotics per local protocol and severity, urgent surgery for abscess/necrosis and revascularisation assessment for ischaemia. Optimise glucose, smoking cessation and cardiovascular risk; avoid topical home remedies.}}",
+    "management": "{{Multidisciplinary foot clinic, therapeutic footwear/orthotics, daily foot inspection education, regular surveillance by risk category, early review for any new break in skin.}}",
+    "prognosis": "{{Healing is slow and recurrence/amputation risk high; early specialist care markedly reduces major amputation.}}",
+    "notes": "{{Cross-links: Diabetes mellitus; Cellulitis; Sepsis; peripheral arterial disease; osteomyelitis. A painless ulcer in diabetes is not a minor ulcer.}}",
+    "filters": {
+      "etiology": [
+        "Diabetes",
+        "Neuropathy",
+        "Peripheral arterial disease"
+      ],
+      "clinical": [
+        "Foot ulcer",
+        "Callus",
+        "Discharge"
+      ],
+      "diagnosis": [
+        "Probe-to-bone",
+        "Foot radiograph",
+        "Vascular assessment"
+      ],
+      "treatment": [
+        "Offloading",
+        "Debridement",
+        "Antibiotics"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V45-diabetic-gastroparesis",
+    "name": "Diabetic gastroparesis",
+    "etiology": [
+      "{{Long-standing Diabetes mellitus with autonomic neuropathy, type 1 more than type 2}}",
+      "{{Poor glycaemic control acutely worsening gastric motility}}",
+      "{{Medicines such as opioids, anticholinergics and GLP-1 receptor agonists}}"
+    ],
+    "pathogenesis": "{{Vagal and enteric nerve damage plus interstitial cell loss impair gastric accommodation and antral contractions, delaying emptying without mechanical obstruction.}}",
+    "morphology": "{{Retained food in dilated stomach, bezoar formation; no mucosal lesion explaining symptoms.}}",
+    "clinicalFeatures": "{{Early satiety, postprandial fullness, nausea, vomiting of undigested food, bloating, upper abdominal pain, weight loss and erratic glucose with hypoglycaemia after insulin. Danger: dehydration, electrolyte disturbance, aspiration, diabetic ketoacidosis, malnutrition. Differentials: peptic ulcer/gastric outlet obstruction, gastro-oesophageal reflux, functional dyspepsia, cannabinoid hyperemesis, medication effect.}}",
+    "diagnosis": "{{History, glucose/HbA1c, electrolytes, renal function, nutrition assessment; upper endoscopy or imaging to exclude obstruction, gastric emptying study showing delayed emptying, review medicines and thyroid function. Assess other autonomic features.}}",
+    "treatment": "{{Small frequent low-fat low-fibre meals, liquid calories, glucose optimisation avoiding hypoglycaemia, stop culprit medicines where possible; antiemetics and prokinetics such as Metoclopramide or Domperidone only with specialist caution for adverse effects, reference local protocol. IV fluids/electrolytes and insulin during acute vomiting.}}",
+    "management": "{{Dietitian and diabetes specialist follow-up, continuous glucose monitoring where available, psychological support; gastric electrical stimulation, pyloric intervention or feeding jejunostomy only in refractory specialist cases.}}",
+    "prognosis": "{{Chronic relapsing course; symptoms and glycaemic instability improve with diet and control but cure is uncommon.}}",
+    "notes": "{{Cross-links: Diabetes mellitus; Metoclopramide; Domperidone; diabetic ketoacidosis. Vomiting undigested food hours later is the clue.}}",
+    "filters": {
+      "etiology": [
+        "Diabetes",
+        "Autonomic neuropathy"
+      ],
+      "clinical": [
+        "Early satiety",
+        "Vomiting",
+        "Erratic glucose"
+      ],
+      "diagnosis": [
+        "Gastric emptying study",
+        "Endoscopy"
+      ],
+      "treatment": [
+        "Dietary modification",
+        "Prokinetics",
+        "Glucose optimisation"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V45-dyslipidaemia",
+    "name": "Dyslipidaemia",
+    "etiology": [
+      "{{Polygenic and lifestyle-related raised LDL cholesterol and triglycerides}}",
+      "{{Familial hypercholesterolaemia and other inherited lipid disorders}}",
+      "{{Secondary causes: hypothyroidism, Diabetes mellitus, nephrotic syndrome, cholestasis, alcohol and medicines}}"
+    ],
+    "pathogenesis": "{{Atherogenic lipoproteins deposit cholesterol in arterial walls causing atherosclerosis; severe hypertriglyceridaemia causes pancreatitis through chylomicron excess and pancreatic lipase injury.}}",
+    "morphology": "{{Atherosclerotic plaque in coronary, carotid and peripheral arteries; tendon xanthomata in Familial hypercholesterolaemia, eruptive xanthomata in severe hypertriglyceridaemia.}}",
+    "clinicalFeatures": "{{Usually asymptomatic until myocardial infarction, stroke or peripheral arterial disease; corneal arcus and xanthelasma are non-specific. Danger: chest pain, focal neurology, severe abdominal pain from pancreatitis. Differentials: Familial hypercholesterolaemia, hypothyroidism, nephrotic syndrome, cholestasis.}}",
+    "diagnosis": "{{Non-fasting lipid profile with LDL, HDL, triglycerides and non-HDL cholesterol, HbA1c, thyroid, renal and liver tests, urine protein, blood pressure, smoking and family history; calculate cardiovascular risk and check lipoprotein(a) where guideline-directed.}}",
+    "treatment": "{{Lifestyle: Mediterranean-style diet, weight, exercise, smoking cessation and alcohol reduction. Statin such as Atorvastatin for raised cardiovascular risk or LDL per guideline, add Ezetimibe or specialist PCSK9 therapy if targets not met; fibrate or specialist therapy for severe hypertriglyceridaemia, reference local protocol.}}",
+    "management": "{{Monitor lipids, liver enzymes and muscle symptoms, adherence support, treat hypertension and diabetes, cascade testing if inherited disorder suspected.}}",
+    "prognosis": "{{Lowering LDL reduces myocardial infarction and stroke; risk depends on cumulative exposure and other risk factors.}}",
+    "notes": "{{Cross-links: Familial hypercholesterolaemia; Atorvastatin; Ezetimibe; myocardial infarction; acute pancreatitis. Treat absolute cardiovascular risk, not cholesterol in isolation.}}",
+    "filters": {
+      "etiology": [
+        "Raised LDL",
+        "Hypertriglyceridaemia",
+        "Secondary causes"
+      ],
+      "clinical": [
+        "Asymptomatic",
+        "Xanthomata"
+      ],
+      "diagnosis": [
+        "Lipid profile",
+        "Cardiovascular risk score"
+      ],
+      "treatment": [
+        "Statin",
+        "Ezetimibe",
+        "Lifestyle"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V45-familial-hypercholesterolaemia",
+    "name": "Familial hypercholesterolaemia",
+    "etiology": [
+      "{{Autosomal dominant LDL receptor, APOB or PCSK9 pathogenic variants; heterozygous common, homozygous rare and severe}}",
+      "{{Founder populations and consanguinity increase homozygous disease}}",
+      "{{Secondary dyslipidaemia may coexist and worsen phenotype}}"
+    ],
+    "pathogenesis": "{{Defective hepatic LDL clearance causes lifelong very high LDL cholesterol and premature atherosclerosis from childhood.}}",
+    "morphology": "{{Tendon xanthomata, corneal arcus, xanthelasma and early coronary plaque; aortic valve/root disease in homozygous disease.}}",
+    "clinicalFeatures": "{{Often asymptomatic, family history of premature coronary disease or sudden death, tendon xanthomata over Achilles/knuckles, arcus before middle age. Danger: myocardial infarction at young age, angina, stroke. Differentials: polygenic Dyslipidaemia, hypothyroidism, nephrotic syndrome, cholestasis, sitosterolaemia.}}",
+    "diagnosis": "{{Markedly raised LDL cholesterol, lipid profile in relatives, clinical scoring criteria and genetic testing; exclude secondary causes with thyroid, renal, liver tests and urine protein. Blood pressure, HbA1c, smoking and lipoprotein(a) assessment; children of affected parents need testing.}}",
+    "treatment": "{{High-intensity Statin such as Atorvastatin or Rosuvastatin from diagnosis in adults and specialist-guided in children, add Ezetimibe and PCSK9 inhibitor or other specialist therapy to reach LDL target, reference local protocol. Lifestyle, smoking cessation and treatment of other risk factors; lipoprotein apheresis in severe homozygous disease.}}",
+    "management": "{{Cascade genetic/lipid testing of relatives, lifelong lipid clinic follow-up, cardiovascular imaging as directed, pregnancy planning advice regarding statins.}}",
+    "prognosis": "{{Early treatment greatly reduces premature coronary events; untreated heterozygous disease causes early myocardial infarction and homozygous disease can be fatal in youth.}}",
+    "notes": "{{Cross-links: Dyslipidaemia; Atorvastatin; Rosuvastatin; Ezetimibe; myocardial infarction. A young myocardial infarction should trigger family screening.}}",
+    "filters": {
+      "etiology": [
+        "LDL receptor mutation",
+        "Autosomal dominant"
+      ],
+      "clinical": [
+        "Tendon xanthomata",
+        "Premature coronary disease"
+      ],
+      "diagnosis": [
+        "LDL cholesterol",
+        "Genetic testing",
+        "Cascade screening"
+      ],
+      "treatment": [
+        "Statin",
+        "Ezetimibe",
+        "PCSK9 inhibitor"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V45-familial-hypercholesterolaemia-PAEDS",
+    "name": "Familial hypercholesterolaemia",
+    "etiology": "{{Autosomal dominant LDL receptor, APOB or PCSK9 pathogenic variants; heterozygous common, homozygous rare and severe}} {{Founder populations and consanguinity increase homozygous disease}} {{Secondary dyslipidaemia may coexist and worsen phenotype}}",
+    "pathogenesis": "{{Defective hepatic LDL clearance causes lifelong very high LDL cholesterol and premature atherosclerosis from childhood.}}",
+    "clinicalFeatures": "{{Often asymptomatic, family history of premature coronary disease or sudden death, tendon xanthomata over Achilles/knuckles, arcus before middle age. Danger: myocardial infarction at young age, angina, stroke. Differentials: polygenic Dyslipidaemia, hypothyroidism, nephrotic syndrome, cholestasis, sitosterolaemia.}}",
+    "diagnosis": {
+      "detailed": "{{Markedly raised LDL cholesterol, lipid profile in relatives, clinical scoring criteria and genetic testing; exclude secondary causes with thyroid, renal, liver tests and urine protein. Blood pressure, HbA1c, smoking and lipoprotein(a) assessment; children of affected parents need testing.}}",
+      "keywords": [
+        "LDL cholesterol",
+        "Genetic testing",
+        "Cascade screening"
+      ]
+    },
+    "treatment": {
+      "nonPharmacological": [],
+      "pharmacological": []
+    },
+    "management": "{{High-intensity Statin such as Atorvastatin or Rosuvastatin from diagnosis in adults and specialist-guided in children, add Ezetimibe and PCSK9 inhibitor or other specialist therapy to reach LDL target, reference local protocol. Lifestyle, smoking cessation and treatment of other risk factors; lipoprotein apheresis in severe homozygous disease.}}\n{{Cascade genetic/lipid testing of relatives, lifelong lipid clinic follow-up, cardiovascular imaging as directed, pregnancy planning advice regarding statins.}}",
+    "prognosis": "{{Early treatment greatly reduces premature coronary events; untreated heterozygous disease causes early myocardial infarction and homozygous disease can be fatal in youth.}}",
+    "filters": {
+      "etiology": [
+        "LDL receptor mutation",
+        "Autosomal dominant"
+      ],
+      "clinical": [
+        "Tendon xanthomata",
+        "Premature coronary disease"
+      ],
+      "diagnosis": [
+        "LDL cholesterol",
+        "Genetic testing",
+        "Cascade screening"
+      ],
+      "treatment": [
+        "Statin",
+        "Ezetimibe",
+        "PCSK9 inhibitor"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "V45-hirsutism",
+    "name": "Hirsutism",
+    "etiology": [
+      "{{Polycystic ovary syndrome is the commonest cause}}",
+      "{{Idiopathic increased hair-follicle androgen sensitivity}}",
+      "{{Androgen-secreting ovarian/adrenal tumour, congenital adrenal hyperplasia, Cushing syndrome, hyperprolactinaemia and androgenic medicines}}"
+    ],
+    "pathogenesis": "{{Excess androgen production or follicle sensitivity converts fine vellus hair to coarse terminal hair in male-pattern distribution; rapid virilisation suggests tumour or severe hyperandrogenism.}}",
+    "morphology": "{{Coarse terminal hair on face, chest, abdomen and back; acne, androgenic alopecia and clitoromegaly in virilisation.}}",
+    "clinicalFeatures": "{{Gradual excess hair growth, irregular periods, acne, weight gain and infertility in polycystic ovary syndrome. Danger signs: rapid onset, voice deepening, clitoromegaly, galactorrhoea, Cushingoid features, pelvic/abdominal mass. Differentials: polycystic ovary syndrome, hypertrichosis, hypothyroidism, Cushing syndrome, androgen-secreting tumour.}}",
+    "diagnosis": "{{History of menses, medicines, tempo and virilisation; BMI, blood pressure and examination. Testosterone and SHBG, DHEAS, 17-hydroxyprogesterone, prolactin, thyroid function, HbA1c/lipids as indicated; pelvic ultrasound and adrenal imaging only if tumour or marked androgen excess suspected.}}",
+    "treatment": "{{Treat cause and cardiovascular/metabolic risk; cosmetic hair removal, topical Eflornithine for facial hair, combined oral contraceptive and/or anti-androgen such as Spironolactone only specialist/guideline-directed with pregnancy precautions, reference local protocol. Weight management and diabetes prevention in polycystic ovary syndrome.}}",
+    "management": "{{Long-term follow-up of periods, fertility, mood, diabetes and lipids; urgent endocrine/gynaecology referral for virilisation or very high androgens.}}",
+    "prognosis": "{{Usually chronic and controllable; hair growth responds slowly over months and underlying tumour requires definitive treatment.}}",
+    "notes": "{{Cross-links: polycystic ovary syndrome; Cushing syndrome; Spironolactone; Eflornithine. Rapid virilisation is not ordinary polycystic ovary syndrome.}}",
+    "filters": {
+      "etiology": [
+        "Polycystic ovary syndrome",
+        "Androgen excess"
+      ],
+      "clinical": [
+        "Terminal hair",
+        "Acne",
+        "Irregular periods"
+      ],
+      "diagnosis": [
+        "Testosterone",
+        "DHEAS",
+        "17-hydroxyprogesterone"
+      ],
+      "treatment": [
+        "Combined oral contraceptive",
+        "Spironolactone",
+        "Hair removal"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V45-hypermagnesaemia",
+    "name": "Hypermagnesaemia",
+    "etiology": [
+      "{{Excess Magnesium sulfate therapy for eclampsia or asthma, magnesium-containing antacids/laxatives}}",
+      "{{Renal failure impairing magnesium excretion}}",
+      "{{Rhabdomyolysis, tumour lysis, adrenal insufficiency and hypothyroidism contributing}}"
+    ],
+    "pathogenesis": "{{High extracellular magnesium blocks calcium channels and neuromuscular transmission, causing vasodilation, bradycardia, respiratory depression and loss of reflexes.}}",
+    "morphology": "{{No specific structural change; ileus and urinary retention from smooth-muscle relaxation.}}",
+    "clinicalFeatures": "{{Nausea, flushing, hypotension, bradycardia, drowsiness, muscle weakness, absent deep tendon reflexes, respiratory depression and coma in severe toxicity; ECG shows PR/QRS/QT prolongation and heart block. Danger: cardiac arrest, hypoventilation. Differentials: Hypercalcaemia, hyperkalaemia, Beta-blocker poisoning, Calcium-channel blocker poisoning, sepsis, hypothyroidism.}}",
+    "diagnosis": "{{ABCDE, continuous ECG, blood pressure, respiratory rate and reflexes; serum magnesium, calcium, potassium, renal function, blood gas and medicine/infusion history. Check for coexisting electrolyte disturbance and renal failure.}}",
+    "treatment": "{{Stop all magnesium sources, airway and ventilatory support, IV Calcium salts as physiological antagonist per protocol for cardiorespiratory toxicity, IV fluids and loop diuretic only if renal function and volume status allow. Haemodialysis for severe toxicity or renal failure; treat bradycardia/hypotension with specialist support.}}",
+    "management": "{{Monitor magnesium, calcium, potassium and ECG until normalised, review prescribing and renal dosing, educate on over-the-counter magnesium products in kidney disease.}}",
+    "prognosis": "{{Mild elevation resolves after stopping source; severe hypermagnesaemia can cause fatal respiratory and cardiac depression.}}",
+    "notes": "{{Cross-links: Magnesium sulfate; eclampsia; renal failure; Calcium gluconate; haemodialysis. Absent reflexes during magnesium infusion are an early warning.}}",
+    "filters": {
+      "etiology": [
+        "Magnesium excess",
+        "Renal failure"
+      ],
+      "clinical": [
+        "Hypotension",
+        "Bradycardia",
+        "Absent reflexes"
+      ],
+      "diagnosis": [
+        "Serum magnesium",
+        "ECG",
+        "Renal function"
+      ],
+      "treatment": [
+        "Stop magnesium",
+        "Calcium salts",
+        "Haemodialysis"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V45-hypermagnesaemia-PAEDS",
+    "name": "Hypermagnesaemia",
+    "etiology": "{{Excess Magnesium sulfate therapy for eclampsia or asthma, magnesium-containing antacids/laxatives}} {{Renal failure impairing magnesium excretion}} {{Rhabdomyolysis, tumour lysis, adrenal insufficiency and hypothyroidism contributing}}",
+    "pathogenesis": "{{High extracellular magnesium blocks calcium channels and neuromuscular transmission, causing vasodilation, bradycardia, respiratory depression and loss of reflexes.}}",
+    "clinicalFeatures": "{{Nausea, flushing, hypotension, bradycardia, drowsiness, muscle weakness, absent deep tendon reflexes, respiratory depression and coma in severe toxicity; ECG shows PR/QRS/QT prolongation and heart block. Danger: cardiac arrest, hypoventilation. Differentials: Hypercalcaemia, hyperkalaemia, Beta-blocker poisoning, Calcium-channel blocker poisoning, sepsis, hypothyroidism.}}",
+    "diagnosis": {
+      "detailed": "{{ABCDE, continuous ECG, blood pressure, respiratory rate and reflexes; serum magnesium, calcium, potassium, renal function, blood gas and medicine/infusion history. Check for coexisting electrolyte disturbance and renal failure.}}",
+      "keywords": [
+        "Serum magnesium",
+        "ECG",
+        "Renal function"
+      ]
+    },
+    "treatment": {
+      "nonPharmacological": [],
+      "pharmacological": []
+    },
+    "management": "{{Stop all magnesium sources, airway and ventilatory support, IV Calcium salts as physiological antagonist per protocol for cardiorespiratory toxicity, IV fluids and loop diuretic only if renal function and volume status allow. Haemodialysis for severe toxicity or renal failure; treat bradycardia/hypotension with specialist support.}}\n{{Monitor magnesium, calcium, potassium and ECG until normalised, review prescribing and renal dosing, educate on over-the-counter magnesium products in kidney disease.}}",
+    "prognosis": "{{Mild elevation resolves after stopping source; severe hypermagnesaemia can cause fatal respiratory and cardiac depression.}}",
+    "filters": {
+      "etiology": [
+        "Magnesium excess",
+        "Renal failure"
+      ],
+      "clinical": [
+        "Hypotension",
+        "Bradycardia",
+        "Absent reflexes"
+      ],
+      "diagnosis": [
+        "Serum magnesium",
+        "ECG",
+        "Renal function"
+      ],
+      "treatment": [
+        "Stop magnesium",
+        "Calcium salts",
+        "Haemodialysis"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "V45-hypomagnesaemia",
+    "name": "Hypomagnesaemia",
+    "etiology": [
+      "{{Gastrointestinal loss: diarrhoea, vomiting, malabsorption, fistula}}",
+      "{{Renal loss: loop/thiazide diuretics, aminoglycosides, amphotericin, cisplatin, calcineurin inhibitors}}",
+      "{{Proton pump inhibitors}}",
+      "{{Alcohol use disorder and poor intake}}",
+      "{{Refeeding syndrome and hungry bone syndrome}}",
+      "{{Gitelman syndrome, Bartter syndrome and other renal tubular disorders}}"
+    ],
+    "pathogenesis": "{{Low serum magnesium impairs Na-K-ATPase and parathyroid hormone release/action and increases renal potassium wasting, so Hypokalaemia and Hypocalcaemia are often refractory until magnesium is corrected. It commonly coexists with other electrolyte disturbance in critical illness, alcohol use, diarrhoea and diuretic therapy rather than occurring alone.}}",
+    "morphology": "{{No specific structural lesion; neuromuscular and cardiac membrane excitability rises, with prolonged QT and torsades risk when severe or combined with Hypokalaemia/Hypocalcaemia.}}",
+    "clinicalFeatures": "{{Often asymptomatic when mild; nausea, weakness, tremor, cramps, tetany, Chvostek/Trousseau signs, seizures, confusion, palpitations and arrhythmia when severe. Danger signs are seizures, torsades/ventricular arrhythmia, prolonged QT, refractory Hypokalaemia or Hypocalcaemia, and inability to take oral replacement. Differentials for tetany/seizures include Hypocalcaemia, alkalosis, epilepsy and alcohol withdrawal.}}",
+    "diagnosis": "{{Serum magnesium below the local reference range (severe often below about 0.5 mmol/L), with potassium, calcium, phosphate, renal function and ECG; expect low potassium/calcium and prolonged QT in significant disease. Review drugs, alcohol, gastrointestinal losses and nutrition; urinary magnesium helps separate renal from gastrointestinal loss when the cause is unclear.}}",
+    "treatment": "{{Stop or review culprit drugs and treat the cause; oral magnesium for mild asymptomatic deficiency, intravenous Magnesium sulfate per local protocol (reference-only dosing) for severe, symptomatic, arrhythmic or non-absorbing patients, with cardiac monitoring. Correct potassium and calcium in parallel and recheck magnesium after replacement, watching for hypermagnesaemia in renal impairment.}}",
+    "management": "{{Monitor ECG, reflexes, blood pressure and renal function during IV replacement; escalate to critical care for arrhythmia, seizures or airway compromise. Arrange dietitian/alcohol support, review Proton pump inhibitors and diuretics, and repeat electrolytes until stable.}}",
+    "prognosis": "{{Usually fully reversible once cause and coexisting potassium/calcium deficits are corrected; untreated severe deficiency can cause fatal arrhythmia or seizures.}}",
+    "notes": "{{Refractory Hypokalaemia or Hypocalcaemia should prompt a magnesium check before simply giving more potassium or calcium.}}",
+    "filters": {
+      "etiology": [
+        "GI loss",
+        "Renal drug loss",
+        "Alcohol",
+        "PPI"
+      ],
+      "clinical": [
+        "Tetany",
+        "Cramps",
+        "Seizures",
+        "Arrhythmia"
+      ],
+      "diagnosis": [
+        "Serum magnesium",
+        "ECG",
+        "Potassium/calcium"
+      ],
+      "treatment": [
+        "Magnesium replacement",
+        "Stop culprit drug",
+        "Cardiac monitoring"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V45-hypomagnesaemia-PAEDS",
+    "name": "Hypomagnesaemia",
+    "etiology": "{{Gastrointestinal loss: diarrhoea, vomiting, malabsorption, fistula}} {{Renal loss: loop/thiazide diuretics, aminoglycosides, amphotericin, cisplatin, calcineurin inhibitors}} {{Proton pump inhibitors}} {{Alcohol use disorder and poor intake}} {{Refeeding syndrome and hungry bone syndrome}} {{Gitelman syndrome, Bartter syndrome and other renal tubular disorders}}",
+    "pathogenesis": "{{Low serum magnesium impairs Na-K-ATPase and parathyroid hormone release/action and increases renal potassium wasting, so Hypokalaemia and Hypocalcaemia are often refractory until magnesium is corrected. It commonly coexists with other electrolyte disturbance in critical illness, alcohol use, diarrhoea and diuretic therapy rather than occurring alone.}}",
+    "clinicalFeatures": "{{Often asymptomatic when mild; nausea, weakness, tremor, cramps, tetany, Chvostek/Trousseau signs, seizures, confusion, palpitations and arrhythmia when severe. Danger signs are seizures, torsades/ventricular arrhythmia, prolonged QT, refractory Hypokalaemia or Hypocalcaemia, and inability to take oral replacement. Differentials for tetany/seizures include Hypocalcaemia, alkalosis, epilepsy and alcohol withdrawal.}}",
+    "diagnosis": {
+      "detailed": "{{Serum magnesium below the local reference range (severe often below about 0.5 mmol/L), with potassium, calcium, phosphate, renal function and ECG; expect low potassium/calcium and prolonged QT in significant disease. Review drugs, alcohol, gastrointestinal losses and nutrition; urinary magnesium helps separate renal from gastrointestinal loss when the cause is unclear.}}",
+      "keywords": [
+        "Serum magnesium",
+        "ECG",
+        "Potassium/calcium"
+      ]
+    },
+    "treatment": {
+      "nonPharmacological": [],
+      "pharmacological": []
+    },
+    "management": "{{Stop or review culprit drugs and treat the cause; oral magnesium for mild asymptomatic deficiency, intravenous Magnesium sulfate per local protocol (reference-only dosing) for severe, symptomatic, arrhythmic or non-absorbing patients, with cardiac monitoring. Correct potassium and calcium in parallel and recheck magnesium after replacement, watching for hypermagnesaemia in renal impairment.}}\n{{Monitor ECG, reflexes, blood pressure and renal function during IV replacement; escalate to critical care for arrhythmia, seizures or airway compromise. Arrange dietitian/alcohol support, review Proton pump inhibitors and diuretics, and repeat electrolytes until stable.}}",
+    "prognosis": "{{Usually fully reversible once cause and coexisting potassium/calcium deficits are corrected; untreated severe deficiency can cause fatal arrhythmia or seizures.}}",
+    "filters": {
+      "etiology": [
+        "GI loss",
+        "Renal drug loss",
+        "Alcohol",
+        "PPI"
+      ],
+      "clinical": [
+        "Tetany",
+        "Cramps",
+        "Seizures",
+        "Arrhythmia"
+      ],
+      "diagnosis": [
+        "Serum magnesium",
+        "ECG",
+        "Potassium/calcium"
+      ],
+      "treatment": [
+        "Magnesium replacement",
+        "Stop culprit drug",
+        "Cardiac monitoring"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "V45-hypophosphataemia",
+    "name": "Hypophosphataemia",
+    "etiology": [
+      "{{Refeeding syndrome after starvation or malnutrition}}",
+      "{{Respiratory alkalosis and insulin/glucose-driven intracellular shift}}",
+      "{{Diabetic ketoacidosis treatment}}",
+      "{{Alcohol use disorder, poor intake and malabsorption}}",
+      "{{Phosphate binders and antacids}}",
+      "{{Renal wasting: hyperparathyroidism, Fanconi syndrome, tumour-induced osteomalacia}}"
+    ],
+    "pathogenesis": "{{Phosphate is required for ATP, 2,3-bisphosphoglycerate and cell membranes; total-body depletion or acute intracellular shift (refeeding, insulin, alkalosis) lowers serum phosphate and impairs muscle, respiratory, cardiac and red-cell function. In Diabetic ketoacidosis serum phosphate may look normal initially then fall during treatment.}}",
+    "morphology": "{{No single lesion; chronic depletion causes osteomalacia/rickets and proximal myopathy, while acute severe depletion causes diaphragmatic and skeletal muscle weakness and haemolysis.}}",
+    "clinicalFeatures": "{{Mild disease is silent; severe disease causes weakness, respiratory failure or failure to wean, cardiomyopathy, confusion, seizures, paraesthesia, haemolysis and rhabdomyolysis. Danger signs are ventilatory weakness, arrhythmia, seizures and rapid fall during refeeding. Differentials include Hypokalaemia, Hypomagnesaemia, sepsis and critical-illness myopathy.}}",
+    "diagnosis": "{{Serum phosphate below reference range (severe often below about 0.32 mmol/L), with potassium, magnesium, calcium, renal function, blood gas and creatine kinase if weak; expect concurrent low potassium/magnesium in refeeding. Check vitamin D, parathyroid hormone and urinary phosphate when chronic or unexplained.}}",
+    "treatment": "{{Treat cause and slow/adjust feeding in Refeeding syndrome with thiamine and electrolyte monitoring per protocol; oral phosphate for mild cases and intravenous phosphate per local protocol (reference-only) for severe/symptomatic disease, correcting potassium, magnesium and calcium alongside. Avoid over-rapid replacement causing Hypocalcaemia or calcium-phosphate precipitation, especially in renal impairment.}}",
+    "management": "{{Daily (or more frequent) electrolytes during refeeding or IV replacement, respiratory and cardiac monitoring if severe, dietitian involvement, and escalation to critical care for ventilatory failure. Review binders/antacids and investigate renal wasting if recurrent.}}",
+    "prognosis": "{{Acute shifts usually recover with replacement and cause control; chronic renal wasting causes bone disease and fractures if missed.}}",
+    "notes": "{{A falling phosphate in the first days of refeeding is an early warning of Refeeding syndrome, not a laboratory curiosity.}}",
+    "filters": {
+      "etiology": [
+        "Refeeding",
+        "Intracellular shift",
+        "Alcohol",
+        "Renal wasting"
+      ],
+      "clinical": [
+        "Weakness",
+        "Respiratory failure",
+        "Confusion",
+        "Haemolysis"
+      ],
+      "diagnosis": [
+        "Serum phosphate",
+        "Electrolytes",
+        "Blood gas"
+      ],
+      "treatment": [
+        "Phosphate replacement",
+        "Thiamine",
+        "Dietitian review"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V45-hypophosphataemia-PAEDS",
+    "name": "Hypophosphataemia",
+    "etiology": "{{Refeeding syndrome after starvation or malnutrition}} {{Respiratory alkalosis and insulin/glucose-driven intracellular shift}} {{Diabetic ketoacidosis treatment}} {{Alcohol use disorder, poor intake and malabsorption}} {{Phosphate binders and antacids}} {{Renal wasting: hyperparathyroidism, Fanconi syndrome, tumour-induced osteomalacia}}",
+    "pathogenesis": "{{Phosphate is required for ATP, 2,3-bisphosphoglycerate and cell membranes; total-body depletion or acute intracellular shift (refeeding, insulin, alkalosis) lowers serum phosphate and impairs muscle, respiratory, cardiac and red-cell function. In Diabetic ketoacidosis serum phosphate may look normal initially then fall during treatment.}}",
+    "clinicalFeatures": "{{Mild disease is silent; severe disease causes weakness, respiratory failure or failure to wean, cardiomyopathy, confusion, seizures, paraesthesia, haemolysis and rhabdomyolysis. Danger signs are ventilatory weakness, arrhythmia, seizures and rapid fall during refeeding. Differentials include Hypokalaemia, Hypomagnesaemia, sepsis and critical-illness myopathy.}}",
+    "diagnosis": {
+      "detailed": "{{Serum phosphate below reference range (severe often below about 0.32 mmol/L), with potassium, magnesium, calcium, renal function, blood gas and creatine kinase if weak; expect concurrent low potassium/magnesium in refeeding. Check vitamin D, parathyroid hormone and urinary phosphate when chronic or unexplained.}}",
+      "keywords": [
+        "Serum phosphate",
+        "Electrolytes",
+        "Blood gas"
+      ]
+    },
+    "treatment": {
+      "nonPharmacological": [],
+      "pharmacological": []
+    },
+    "management": "{{Treat cause and slow/adjust feeding in Refeeding syndrome with thiamine and electrolyte monitoring per protocol; oral phosphate for mild cases and intravenous phosphate per local protocol (reference-only) for severe/symptomatic disease, correcting potassium, magnesium and calcium alongside. Avoid over-rapid replacement causing Hypocalcaemia or calcium-phosphate precipitation, especially in renal impairment.}}\n{{Daily (or more frequent) electrolytes during refeeding or IV replacement, respiratory and cardiac monitoring if severe, dietitian involvement, and escalation to critical care for ventilatory failure. Review binders/antacids and investigate renal wasting if recurrent.}}",
+    "prognosis": "{{Acute shifts usually recover with replacement and cause control; chronic renal wasting causes bone disease and fractures if missed.}}",
+    "filters": {
+      "etiology": [
+        "Refeeding",
+        "Intracellular shift",
+        "Alcohol",
+        "Renal wasting"
+      ],
+      "clinical": [
+        "Weakness",
+        "Respiratory failure",
+        "Confusion",
+        "Haemolysis"
+      ],
+      "diagnosis": [
+        "Serum phosphate",
+        "Electrolytes",
+        "Blood gas"
+      ],
+      "treatment": [
+        "Phosphate replacement",
+        "Thiamine",
+        "Dietitian review"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "V45-lactic-acidosis",
+    "name": "Lactic acidosis",
+    "etiology": [
+      "{{Tissue hypoperfusion: Sepsis, Septic shock, Hypovolaemic shock, Cardiogenic shock}}",
+      "{{Mesenteric ischaemia and limb ischaemia}}",
+      "{{Seizures, severe asthma work of breathing and vigorous exercise}}",
+      "{{Metformin accumulation in acute kidney injury}}",
+      "{{Liver failure impairing lactate clearance}}",
+      "{{Thiamine deficiency, toxins and some antiretrovirals/linezolid}}"
+    ],
+    "pathogenesis": "{{Lactate rises when pyruvate production exceeds mitochondrial oxidation (type A, hypoperfusion/hypoxia) or when drugs, toxins, liver failure or thiamine deficiency impair metabolism without shock (type B). Acidaemia depresses myocardial contractility and vasopressor responsiveness, so lactate is both a marker of severity and a contributor to deterioration.}}",
+    "morphology": "{{No specific morphology; findings reflect the cause, such as ischaemic bowel, infected source or shock organ injury, with compensatory hyperventilation.}}",
+    "clinicalFeatures": "{{Features are those of the cause: tachycardia, hypotension, mottled/cool peripheries, oliguria, confusion, abdominal pain, dyspnoea/Kussmaul breathing and reduced consciousness. Danger signs are rising lactate despite resuscitation, severe acidaemia, shock, peritonism, chest pain or coma. Differentials include Diabetic ketoacidosis, renal failure, poisoning and other Metabolic acidosis causes.}}",
+    "diagnosis": "{{Venous/arterial blood gas showing raised lactate (above about 2 mmol/L, severe above 4) with low bicarbonate and raised anion gap; repeat serially to judge clearance. Seek cause with cultures, ECG, troponin as indicated, imaging for ischaemia/source, renal/liver function, glucose/ketones, drug history including Metformin, and toxicology where relevant.}}",
+    "treatment": "{{Resuscitate airway, breathing and circulation, give oxygen, balanced fluids and early vasopressors/antibiotics/source control for Sepsis per protocol, and treat ischaemia, seizures or poisoning specifically; stop Metformin in acute illness. Sodium bicarbonate is not routine and is specialist-led for severe acidaemia; dialysis may be needed for metformin-associated or refractory cases with renal failure.}}",
+    "management": "{{High-dependency/critical-care escalation for shock, severe acidaemia or rising lactate, with serial gases, urine output and perfusion reassessment. Do not chase lactate alone while missing bowel ischaemia, bleeding or an undrained source.}}",
+    "prognosis": "{{Prognosis tracks cause and lactate clearance; failure to clear or rising lactate predicts high mortality, while transient post-seizure lactate usually resolves.}}",
+    "notes": "{{Lactate is a danger signal, not a diagnosis: always name and treat the mechanism producing it.}}",
+    "filters": {
+      "etiology": [
+        "Shock/hypoperfusion",
+        "Ischaemia",
+        "Metformin",
+        "Liver failure"
+      ],
+      "clinical": [
+        "Hypotension",
+        "Tachypnoea",
+        "Confusion",
+        "Oliguria"
+      ],
+      "diagnosis": [
+        "Blood gas lactate",
+        "Anion gap",
+        "Source search"
+      ],
+      "treatment": [
+        "Resuscitation",
+        "Source control",
+        "Stop Metformin"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V45-lactic-acidosis-PAEDS",
+    "name": "Lactic acidosis",
+    "etiology": "{{Tissue hypoperfusion: Sepsis, Septic shock, Hypovolaemic shock, Cardiogenic shock}} {{Mesenteric ischaemia and limb ischaemia}} {{Seizures, severe asthma work of breathing and vigorous exercise}} {{Metformin accumulation in acute kidney injury}} {{Liver failure impairing lactate clearance}} {{Thiamine deficiency, toxins and some antiretrovirals/linezolid}}",
+    "pathogenesis": "{{Lactate rises when pyruvate production exceeds mitochondrial oxidation (type A, hypoperfusion/hypoxia) or when drugs, toxins, liver failure or thiamine deficiency impair metabolism without shock (type B). Acidaemia depresses myocardial contractility and vasopressor responsiveness, so lactate is both a marker of severity and a contributor to deterioration.}}",
+    "clinicalFeatures": "{{Features are those of the cause: tachycardia, hypotension, mottled/cool peripheries, oliguria, confusion, abdominal pain, dyspnoea/Kussmaul breathing and reduced consciousness. Danger signs are rising lactate despite resuscitation, severe acidaemia, shock, peritonism, chest pain or coma. Differentials include Diabetic ketoacidosis, renal failure, poisoning and other Metabolic acidosis causes.}}",
+    "diagnosis": {
+      "detailed": "{{Venous/arterial blood gas showing raised lactate (above about 2 mmol/L, severe above 4) with low bicarbonate and raised anion gap; repeat serially to judge clearance. Seek cause with cultures, ECG, troponin as indicated, imaging for ischaemia/source, renal/liver function, glucose/ketones, drug history including Metformin, and toxicology where relevant.}}",
+      "keywords": [
+        "Blood gas lactate",
+        "Anion gap",
+        "Source search"
+      ]
+    },
+    "treatment": {
+      "nonPharmacological": [],
+      "pharmacological": []
+    },
+    "management": "{{Resuscitate airway, breathing and circulation, give oxygen, balanced fluids and early vasopressors/antibiotics/source control for Sepsis per protocol, and treat ischaemia, seizures or poisoning specifically; stop Metformin in acute illness. Sodium bicarbonate is not routine and is specialist-led for severe acidaemia; dialysis may be needed for metformin-associated or refractory cases with renal failure.}}\n{{High-dependency/critical-care escalation for shock, severe acidaemia or rising lactate, with serial gases, urine output and perfusion reassessment. Do not chase lactate alone while missing bowel ischaemia, bleeding or an undrained source.}}",
+    "prognosis": "{{Prognosis tracks cause and lactate clearance; failure to clear or rising lactate predicts high mortality, while transient post-seizure lactate usually resolves.}}",
+    "filters": {
+      "etiology": [
+        "Shock/hypoperfusion",
+        "Ischaemia",
+        "Metformin",
+        "Liver failure"
+      ],
+      "clinical": [
+        "Hypotension",
+        "Tachypnoea",
+        "Confusion",
+        "Oliguria"
+      ],
+      "diagnosis": [
+        "Blood gas lactate",
+        "Anion gap",
+        "Source search"
+      ],
+      "treatment": [
+        "Resuscitation",
+        "Source control",
+        "Stop Metformin"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "V45-metabolic-acidosis",
+    "name": "Metabolic acidosis",
+    "etiology": [
+      "{{Lactic acidosis from shock or ischaemia}}",
+      "{{Diabetic ketoacidosis and starvation/alcoholic ketoacidosis}}",
+      "{{Renal failure with impaired acid excretion}}",
+      "{{Diarrhoea, ileostomy and renal tubular acidosis (normal anion gap)}}",
+      "{{Poisoning: methanol, ethylene glycol, salicylates}}",
+      "{{Hyperkalaemia and hypoaldosteronism (type 4 renal tubular acidosis)}}"
+    ],
+    "pathogenesis": "{{Metabolic acidosis is primary bicarbonate loss or acid gain lowering pH, with respiratory compensation by hyperventilation. The anion gap separates added-acid causes (lactate, ketones, renal failure, toxins) from bicarbonate-loss causes (diarrhoea, renal tubular acidosis), which directs the search.}}",
+    "morphology": "{{No specific lesion; chronic acidosis in renal failure contributes to bone demineralisation and muscle wasting, and severe acidaemia impairs cardiac contractility and enzyme function.}}",
+    "clinicalFeatures": "{{Kussmaul breathing, nausea, abdominal pain, confusion, hypotension and arrhythmia in severe disease, plus cause-specific features such as polyuria in Diabetic ketoacidosis or diarrhoea. Danger signs are pH severely low, reduced consciousness, shock, Hyperkalaemia and respiratory fatigue. Differentials include Respiratory acidosis and mixed disorders, so compensation must be checked.}}",
+    "diagnosis": "{{Blood gas with low pH and bicarbonate and appropriately low PaCO2, electrolytes and anion gap, glucose/ketones, lactate, renal function, osmolality/toxicology if indicated and urine pH/anion gap for renal tubular causes. Expected findings are a raised anion gap in lactate/ketoacidosis/renal failure and a normal gap with hyperchloraemia in diarrhoea/renal tubular acidosis.}}",
+    "treatment": "{{Treat the cause first: fluids/insulin for Diabetic ketoacidosis, perfusion/source control for Lactic acidosis, stopping toxin and antidote/dialysis pathways for poisoning, and alkali only for selected severe acidaemia or bicarbonate-loss states under specialist guidance. Correct potassium carefully, as acidosis correction shifts potassium intracellularly.}}",
+    "management": "{{Serial gases and electrolytes, cardiac monitoring if Hyperkalaemia or severe acidaemia, nephrology/critical-care escalation for refractory acidosis, renal failure or poisoning, and clear documentation of the identified mechanism.}}",
+    "prognosis": "{{Outcome depends on cause and severity; chronic renal acidosis needs long-term alkali/dietary management to protect bone and muscle.}}",
+    "notes": "{{Always calculate the anion gap and check whether respiratory compensation is appropriate; an unexpected PaCO2 means a second disorder.}}",
+    "filters": {
+      "etiology": [
+        "Lactate",
+        "Ketoacidosis",
+        "Renal failure",
+        "Bicarbonate loss"
+      ],
+      "clinical": [
+        "Kussmaul breathing",
+        "Confusion",
+        "Hypotension"
+      ],
+      "diagnosis": [
+        "Blood gas",
+        "Anion gap",
+        "Ketones/lactate"
+      ],
+      "treatment": [
+        "Treat cause",
+        "Fluids/insulin if DKA",
+        "Specialist alkali"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V45-metabolic-acidosis-PAEDS",
+    "name": "Metabolic acidosis",
+    "etiology": "{{Lactic acidosis from shock or ischaemia}} {{Diabetic ketoacidosis and starvation/alcoholic ketoacidosis}} {{Renal failure with impaired acid excretion}} {{Diarrhoea, ileostomy and renal tubular acidosis (normal anion gap)}} {{Poisoning: methanol, ethylene glycol, salicylates}} {{Hyperkalaemia and hypoaldosteronism (type 4 renal tubular acidosis)}}",
+    "pathogenesis": "{{Metabolic acidosis is primary bicarbonate loss or acid gain lowering pH, with respiratory compensation by hyperventilation. The anion gap separates added-acid causes (lactate, ketones, renal failure, toxins) from bicarbonate-loss causes (diarrhoea, renal tubular acidosis), which directs the search.}}",
+    "clinicalFeatures": "{{Kussmaul breathing, nausea, abdominal pain, confusion, hypotension and arrhythmia in severe disease, plus cause-specific features such as polyuria in Diabetic ketoacidosis or diarrhoea. Danger signs are pH severely low, reduced consciousness, shock, Hyperkalaemia and respiratory fatigue. Differentials include Respiratory acidosis and mixed disorders, so compensation must be checked.}}",
+    "diagnosis": {
+      "detailed": "{{Blood gas with low pH and bicarbonate and appropriately low PaCO2, electrolytes and anion gap, glucose/ketones, lactate, renal function, osmolality/toxicology if indicated and urine pH/anion gap for renal tubular causes. Expected findings are a raised anion gap in lactate/ketoacidosis/renal failure and a normal gap with hyperchloraemia in diarrhoea/renal tubular acidosis.}}",
+      "keywords": [
+        "Blood gas",
+        "Anion gap",
+        "Ketones/lactate"
+      ]
+    },
+    "treatment": {
+      "nonPharmacological": [],
+      "pharmacological": []
+    },
+    "management": "{{Treat the cause first: fluids/insulin for Diabetic ketoacidosis, perfusion/source control for Lactic acidosis, stopping toxin and antidote/dialysis pathways for poisoning, and alkali only for selected severe acidaemia or bicarbonate-loss states under specialist guidance. Correct potassium carefully, as acidosis correction shifts potassium intracellularly.}}\n{{Serial gases and electrolytes, cardiac monitoring if Hyperkalaemia or severe acidaemia, nephrology/critical-care escalation for refractory acidosis, renal failure or poisoning, and clear documentation of the identified mechanism.}}",
+    "prognosis": "{{Outcome depends on cause and severity; chronic renal acidosis needs long-term alkali/dietary management to protect bone and muscle.}}",
+    "filters": {
+      "etiology": [
+        "Lactate",
+        "Ketoacidosis",
+        "Renal failure",
+        "Bicarbonate loss"
+      ],
+      "clinical": [
+        "Kussmaul breathing",
+        "Confusion",
+        "Hypotension"
+      ],
+      "diagnosis": [
+        "Blood gas",
+        "Anion gap",
+        "Ketones/lactate"
+      ],
+      "treatment": [
+        "Treat cause",
+        "Fluids/insulin if DKA",
+        "Specialist alkali"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "V45-metabolic-alkalosis",
+    "name": "Metabolic alkalosis",
+    "etiology": [
+      "{{Vomiting or nasogastric suction losing hydrochloric acid}}",
+      "{{Loop and thiazide diuretics}}",
+      "{{Volume contraction and chloride depletion}}",
+      "{{Mineralocorticoid excess: primary aldosteronism, Cushing syndrome}}",
+      "{{Severe Hypokalaemia}}",
+      "{{Excess alkali or citrate load}}"
+    ],
+    "pathogenesis": "{{Loss of acid or gain of bicarbonate raises pH, and chloride/volume/potassium depletion prevents the kidney excreting the excess bicarbonate, maintaining the alkalosis. Hypokalaemia and Hypocalcaemia commonly coexist and drive symptoms and arrhythmia.}}",
+    "morphology": "{{No specific morphology; chronic mineralocorticoid excess causes hypertension and left ventricular hypertrophy, and severe alkalosis increases neuromuscular excitability.}}",
+    "clinicalFeatures": "{{Often mild and silent; muscle cramps, tetany, paraesthesia, weakness, confusion, seizures and arrhythmia when severe, with hypoventilation as compensation. Danger signs are tetany/seizures, arrhythmia, severe Hypokalaemia and depressed consciousness. Differentials include Respiratory alkalosis from hyperventilation and mixed vomiting plus lactic acidosis states.}}",
+    "diagnosis": "{{Blood gas with high pH/bicarbonate and compensatory raised PaCO2, low chloride and potassium, renal function and magnesium/calcium; urine chloride is low in vomiting/diuretic-responsive (chloride-responsive) alkalosis and high in mineralocorticoid excess. Check blood pressure, renin/aldosterone and cortisol only when hypertension and persistent Hypokalaemia suggest endocrine cause.}}",
+    "treatment": "{{Stop ongoing losses where possible, replace chloride with saline when volume/chloride depleted, correct potassium and magnesium, and review diuretics; acetazolamide or acid therapy is specialist-only for severe refractory cases. Treat primary aldosteronism or Cushing syndrome through endocrine pathways rather than repeated saline alone.}}",
+    "management": "{{Monitor electrolytes, ECG and fluid status, especially in heart failure where saline is hazardous, and escalate for seizures, arrhythmia or severe alkalosis. Reassess antiemetic, diuretic and laxative use.}}",
+    "prognosis": "{{Chloride-responsive alkalosis resolves with volume/potassium correction; untreated mineralocorticoid excess causes hypertension and cardiovascular harm.}}",
+    "notes": "{{Metabolic alkalosis will not correct until chloride and potassium deficits are repaired.}}",
+    "filters": {
+      "etiology": [
+        "Vomiting",
+        "Diuretics",
+        "Mineralocorticoid excess",
+        "Hypokalaemia"
+      ],
+      "clinical": [
+        "Cramps",
+        "Tetany",
+        "Weakness",
+        "Arrhythmia"
+      ],
+      "diagnosis": [
+        "Blood gas",
+        "Urine chloride",
+        "Potassium"
+      ],
+      "treatment": [
+        "Saline/chloride",
+        "Potassium replacement",
+        "Review diuretics"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V45-metabolic-alkalosis-PAEDS",
+    "name": "Metabolic alkalosis",
+    "etiology": "{{Vomiting or nasogastric suction losing hydrochloric acid}} {{Loop and thiazide diuretics}} {{Volume contraction and chloride depletion}} {{Mineralocorticoid excess: primary aldosteronism, Cushing syndrome}} {{Severe Hypokalaemia}} {{Excess alkali or citrate load}}",
+    "pathogenesis": "{{Loss of acid or gain of bicarbonate raises pH, and chloride/volume/potassium depletion prevents the kidney excreting the excess bicarbonate, maintaining the alkalosis. Hypokalaemia and Hypocalcaemia commonly coexist and drive symptoms and arrhythmia.}}",
+    "clinicalFeatures": "{{Often mild and silent; muscle cramps, tetany, paraesthesia, weakness, confusion, seizures and arrhythmia when severe, with hypoventilation as compensation. Danger signs are tetany/seizures, arrhythmia, severe Hypokalaemia and depressed consciousness. Differentials include Respiratory alkalosis from hyperventilation and mixed vomiting plus lactic acidosis states.}}",
+    "diagnosis": {
+      "detailed": "{{Blood gas with high pH/bicarbonate and compensatory raised PaCO2, low chloride and potassium, renal function and magnesium/calcium; urine chloride is low in vomiting/diuretic-responsive (chloride-responsive) alkalosis and high in mineralocorticoid excess. Check blood pressure, renin/aldosterone and cortisol only when hypertension and persistent Hypokalaemia suggest endocrine cause.}}",
+      "keywords": [
+        "Blood gas",
+        "Urine chloride",
+        "Potassium"
+      ]
+    },
+    "treatment": {
+      "nonPharmacological": [],
+      "pharmacological": []
+    },
+    "management": "{{Stop ongoing losses where possible, replace chloride with saline when volume/chloride depleted, correct potassium and magnesium, and review diuretics; acetazolamide or acid therapy is specialist-only for severe refractory cases. Treat primary aldosteronism or Cushing syndrome through endocrine pathways rather than repeated saline alone.}}\n{{Monitor electrolytes, ECG and fluid status, especially in heart failure where saline is hazardous, and escalate for seizures, arrhythmia or severe alkalosis. Reassess antiemetic, diuretic and laxative use.}}",
+    "prognosis": "{{Chloride-responsive alkalosis resolves with volume/potassium correction; untreated mineralocorticoid excess causes hypertension and cardiovascular harm.}}",
+    "filters": {
+      "etiology": [
+        "Vomiting",
+        "Diuretics",
+        "Mineralocorticoid excess",
+        "Hypokalaemia"
+      ],
+      "clinical": [
+        "Cramps",
+        "Tetany",
+        "Weakness",
+        "Arrhythmia"
+      ],
+      "diagnosis": [
+        "Blood gas",
+        "Urine chloride",
+        "Potassium"
+      ],
+      "treatment": [
+        "Saline/chloride",
+        "Potassium replacement",
+        "Review diuretics"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "V45-nephrogenic-diabetes-insipidus",
+    "name": "Nephrogenic diabetes insipidus",
+    "etiology": [
+      "{{Lithium therapy}}",
+      "{{Hypercalcaemia and Hypokalaemia}}",
+      "{{Chronic kidney disease and obstructive uropathy}}",
+      "{{Inherited AVPR2 or AQP2 mutations}}",
+      "{{Drugs including demeclocycline, amphotericin and ifosfamide}}",
+      "{{Sickle cell disease and other tubulointerstitial disease}}"
+    ],
+    "pathogenesis": "{{The collecting duct resists vasopressin (antidiuretic hormone), so urine cannot be concentrated despite rising plasma osmolality; large volumes of dilute urine cause thirst, dehydration and Hypernatraemia if water access is limited. It is distinct from central diabetes insipidus, where vasopressin secretion itself is deficient.}}",
+    "morphology": "{{Chronic polyuria may dilate the urinary tract; lithium causes tubulointerstitial injury, and inherited forms have normal kidneys early with risk of dehydration injury in infancy.}}",
+    "clinicalFeatures": "{{Polyuria, nocturia, intense thirst, dehydration, weight loss and, in infants, poor feeding, fever, irritability and failure to thrive. Danger signs are Hypernatraemia, confusion, seizures, acute kidney injury and inability to access water. Differentials include central diabetes insipidus, primary polydipsia, Diabetes mellitus osmotic diuresis and hypercalcaemia itself.}}",
+    "diagnosis": "{{Paired serum/urine osmolality showing high-normal/high serum osmolality with inappropriately dilute urine, sodium, calcium, potassium, renal function, glucose and drug review; water deprivation/desmopressin testing is specialist-supervised and shows little urine concentration after Desmopressin in nephrogenic disease. Genetic testing and renal ultrasound are for early-onset or structural clues.}}",
+    "treatment": "{{Ensure free water access, treat hypercalcaemia/Hypokalaemia/obstruction, and review Lithium with psychiatry rather than stopping abruptly; low-salt diet, Thiazide diuretics and sometimes Amiloride or NSAIDs are specialist options to reduce urine volume. Desmopressin has little effect in complete nephrogenic disease.}}",
+    "management": "{{Educate on sick-day water intake and seeking care when vomiting or unable to drink, monitor sodium, renal function, growth in children and lithium levels, and coordinate nephrology/endocrine and psychiatry care.}}",
+    "prognosis": "{{Acquired causes may partly reverse if removed early; lithium and inherited disease are often lifelong but manageable with water access and monitoring.}}",
+    "notes": "{{Never water-deprive a patient with suspected diabetes insipidus outside specialist supervision; dehydration and Hypernatraemia develop quickly.}}",
+    "filters": {
+      "etiology": [
+        "Lithium",
+        "Hypercalcaemia",
+        "Inherited AVPR2/AQP2",
+        "CKD"
+      ],
+      "clinical": [
+        "Polyuria",
+        "Polydipsia",
+        "Nocturia",
+        "Dehydration"
+      ],
+      "diagnosis": [
+        "Paired osmolalities",
+        "Sodium",
+        "Desmopressin response"
+      ],
+      "treatment": [
+        "Free water",
+        "Thiazide/Amiloride specialist",
+        "Review Lithium"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V45-nephrogenic-diabetes-insipidus-PAEDS",
+    "name": "Nephrogenic diabetes insipidus",
+    "etiology": "{{Lithium therapy}} {{Hypercalcaemia and Hypokalaemia}} {{Chronic kidney disease and obstructive uropathy}} {{Inherited AVPR2 or AQP2 mutations}} {{Drugs including demeclocycline, amphotericin and ifosfamide}} {{Sickle cell disease and other tubulointerstitial disease}}",
+    "pathogenesis": "{{The collecting duct resists vasopressin (antidiuretic hormone), so urine cannot be concentrated despite rising plasma osmolality; large volumes of dilute urine cause thirst, dehydration and Hypernatraemia if water access is limited. It is distinct from central diabetes insipidus, where vasopressin secretion itself is deficient.}}",
+    "clinicalFeatures": "{{Polyuria, nocturia, intense thirst, dehydration, weight loss and, in infants, poor feeding, fever, irritability and failure to thrive. Danger signs are Hypernatraemia, confusion, seizures, acute kidney injury and inability to access water. Differentials include central diabetes insipidus, primary polydipsia, Diabetes mellitus osmotic diuresis and hypercalcaemia itself.}}",
+    "diagnosis": {
+      "detailed": "{{Paired serum/urine osmolality showing high-normal/high serum osmolality with inappropriately dilute urine, sodium, calcium, potassium, renal function, glucose and drug review; water deprivation/desmopressin testing is specialist-supervised and shows little urine concentration after Desmopressin in nephrogenic disease. Genetic testing and renal ultrasound are for early-onset or structural clues.}}",
+      "keywords": [
+        "Paired osmolalities",
+        "Sodium",
+        "Desmopressin response"
+      ]
+    },
+    "treatment": {
+      "nonPharmacological": [],
+      "pharmacological": []
+    },
+    "management": "{{Ensure free water access, treat hypercalcaemia/Hypokalaemia/obstruction, and review Lithium with psychiatry rather than stopping abruptly; low-salt diet, Thiazide diuretics and sometimes Amiloride or NSAIDs are specialist options to reduce urine volume. Desmopressin has little effect in complete nephrogenic disease.}}\n{{Educate on sick-day water intake and seeking care when vomiting or unable to drink, monitor sodium, renal function, growth in children and lithium levels, and coordinate nephrology/endocrine and psychiatry care.}}",
+    "prognosis": "{{Acquired causes may partly reverse if removed early; lithium and inherited disease are often lifelong but manageable with water access and monitoring.}}",
+    "filters": {
+      "etiology": [
+        "Lithium",
+        "Hypercalcaemia",
+        "Inherited AVPR2/AQP2",
+        "CKD"
+      ],
+      "clinical": [
+        "Polyuria",
+        "Polydipsia",
+        "Nocturia",
+        "Dehydration"
+      ],
+      "diagnosis": [
+        "Paired osmolalities",
+        "Sodium",
+        "Desmopressin response"
+      ],
+      "treatment": [
+        "Free water",
+        "Thiazide/Amiloride specialist",
+        "Review Lithium"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "V45-postpartum-thyroiditis",
+    "name": "Postpartum thyroiditis",
+    "etiology": [
+      "{{Autoimmune thyroiditis unmasked by postpartum immune rebound}}",
+      "{{Positive thyroid peroxidase antibodies}}",
+      "{{Previous postpartum thyroiditis or Graves disease}}",
+      "{{Type 1 diabetes mellitus and other autoimmunity}}"
+    ],
+    "pathogenesis": "{{Within the first year after delivery, autoimmune thyroid destruction releases stored hormone causing a transient thyrotoxic phase, often followed by hypothyroidism and then recovery; some women develop permanent hypothyroidism. It is painless, unlike subacute thyroiditis.}}",
+    "morphology": "{{Diffuse lymphocytic thyroiditis without the tender, painful gland of subacute thyroiditis; ultrasound is heterogeneous with low vascularity in the destructive phase.}}",
+    "clinicalFeatures": "{{Thyrotoxic phase: palpitations, tremor, heat intolerance, anxiety, weight loss and fatigue that may be attributed to new parenthood; hypothyroid phase: fatigue, cold intolerance, weight gain, low mood and poor concentration. Danger signs are chest pain, Atrial fibrillation, severe depression/psychosis symptoms and confusion. Differentials include Graves disease relapse, Subclinical hyperthyroidism, anaemia and postpartum depression.}}",
+    "diagnosis": "{{Thyroid function tests showing suppressed TSH with raised free T4/T3 in the thyrotoxic phase, then raised TSH with low/low-normal free T4; thyroid peroxidase antibodies often positive and uptake, if ever done, is low. Check full blood count/ferritin and mood, and repeat thyroid tests through the first postpartum year.}}",
+    "treatment": "{{Beta-blocker such as Propranolol per protocol for troublesome thyrotoxic symptoms; antithyroid drugs do not help hormone leakage. Levothyroxine is used for symptomatic or marked hypothyroid phase and reviewed later for possible withdrawal, with endocrine advice in pregnancy planning.}}",
+    "management": "{{Schedule repeat thyroid function after each phase and annually thereafter, counsel recurrence in future pregnancies, screen mood and ensure contraception/pregnancy plans account for thyroid status.}}",
+    "prognosis": "{{Most recover within 12-18 months, but a substantial minority develop permanent hypothyroidism and recurrence after later pregnancies is common.}}",
+    "notes": "{{Painless postpartum thyrotoxicosis is usually destructive thyroiditis, so Carbimazole is not the treatment.}}",
+    "filters": {
+      "etiology": [
+        "Autoimmune thyroiditis",
+        "TPO antibodies",
+        "Postpartum immune rebound"
+      ],
+      "clinical": [
+        "Palpitations",
+        "Fatigue",
+        "Weight change",
+        "Low mood"
+      ],
+      "diagnosis": [
+        "Thyroid function tests",
+        "TPO antibodies"
+      ],
+      "treatment": [
+        "Beta-blocker",
+        "Levothyroxine if hypothyroid",
+        "Repeat TFTs"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V45-secondary-adrenal-insufficiency",
+    "name": "Secondary adrenal insufficiency",
+    "etiology": [
+      "{{Exogenous glucocorticoid suppression of the hypothalamic-pituitary-adrenal axis}}",
+      "{{Pituitary adenoma, surgery, radiotherapy or apoplexy}}",
+      "{{Sheehan syndrome after postpartum haemorrhage}}",
+      "{{Hypophysitis, infiltrative disease and traumatic brain injury}}",
+      "{{Opioid suppression and immune-checkpoint inhibitor hypophysitis}}"
+    ],
+    "pathogenesis": "{{ACTH deficiency lowers cortisol while aldosterone is largely preserved through the renin-angiotensin system, so hyperkalaemia and salt wasting are less prominent than in primary adrenal failure. Crisis is precipitated by infection, surgery, vomiting or abrupt steroid withdrawal.}}",
+    "morphology": "{{Pituitary/hypothalamic lesion may be present; adrenals are not primarily destroyed and there is no hyperpigmentation because ACTH is low.}}",
+    "clinicalFeatures": "{{Fatigue, weight loss, nausea, abdominal pain, dizziness, hypotension, hypoglycaemia and hyponatraemia; other pituitary deficits may cause amenorrhoea, infertility, hypothyroidism or visual field loss. Danger signs are shock, vomiting, confusion, severe Hyponatraemia/Hypoglycaemia and intercurrent illness in a steroid-dependent patient, signalling Adrenal crisis. Differentials include primary adrenal insufficiency, sepsis, hypothyroidism and chronic fatigue/depression.}}",
+    "diagnosis": "{{Morning cortisol with ACTH (low cortisol with low/inappropriately normal ACTH), electrolytes, glucose, other pituitary hormones and MRI pituitary when indicated; short Synacthen testing may be falsely reassuring early after pituitary insult. In suspected crisis take blood if it does not delay Hydrocortisone and fluids.}}",
+    "treatment": "{{Daily Hydrocortisone replacement per endocrine protocol (reference-only dosing), sick-day doubling and emergency injection training; no routine Fludrocortisone is needed. Treat pituitary cause, replace other hormone deficits in correct order (cortisol before Levothyroxine) and taper exogenous steroids only with a plan.}}",
+    "management": "{{Steroid emergency card/alert, written sick-day rules, MedicAlert-type identification, perioperative cover planning and endocrine follow-up; escalate immediately for vomiting, fever, trauma or inability to take oral steroids.}}",
+    "prognosis": "{{With replacement and sick-day education prognosis is good, but missed crisis remains life-threatening and recovery of the axis after steroid suppression may take months.}}",
+    "notes": "{{Absence of hyperpigmentation and hyperkalaemia does not exclude adrenal insufficiency when ACTH is deficient.}}",
+    "filters": {
+      "etiology": [
+        "Steroid suppression",
+        "Pituitary disease",
+        "Sheehan syndrome",
+        "Hypophysitis"
+      ],
+      "clinical": [
+        "Fatigue",
+        "Hypotension",
+        "Hyponatraemia",
+        "Hypoglycaemia"
+      ],
+      "diagnosis": [
+        "Cortisol/ACTH",
+        "Pituitary hormones",
+        "MRI pituitary"
+      ],
+      "treatment": [
+        "Hydrocortisone",
+        "Sick-day rules",
+        "Emergency injection"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V45-secondary-adrenal-insufficiency-PAEDS",
+    "name": "Secondary adrenal insufficiency",
+    "etiology": "{{Exogenous glucocorticoid suppression of the hypothalamic-pituitary-adrenal axis}} {{Pituitary adenoma, surgery, radiotherapy or apoplexy}} {{Sheehan syndrome after postpartum haemorrhage}} {{Hypophysitis, infiltrative disease and traumatic brain injury}} {{Opioid suppression and immune-checkpoint inhibitor hypophysitis}}",
+    "pathogenesis": "{{ACTH deficiency lowers cortisol while aldosterone is largely preserved through the renin-angiotensin system, so hyperkalaemia and salt wasting are less prominent than in primary adrenal failure. Crisis is precipitated by infection, surgery, vomiting or abrupt steroid withdrawal.}}",
+    "clinicalFeatures": "{{Fatigue, weight loss, nausea, abdominal pain, dizziness, hypotension, hypoglycaemia and hyponatraemia; other pituitary deficits may cause amenorrhoea, infertility, hypothyroidism or visual field loss. Danger signs are shock, vomiting, confusion, severe Hyponatraemia/Hypoglycaemia and intercurrent illness in a steroid-dependent patient, signalling Adrenal crisis. Differentials include primary adrenal insufficiency, sepsis, hypothyroidism and chronic fatigue/depression.}}",
+    "diagnosis": {
+      "detailed": "{{Morning cortisol with ACTH (low cortisol with low/inappropriately normal ACTH), electrolytes, glucose, other pituitary hormones and MRI pituitary when indicated; short Synacthen testing may be falsely reassuring early after pituitary insult. In suspected crisis take blood if it does not delay Hydrocortisone and fluids.}}",
+      "keywords": [
+        "Cortisol/ACTH",
+        "Pituitary hormones",
+        "MRI pituitary"
+      ]
+    },
+    "treatment": {
+      "nonPharmacological": [],
+      "pharmacological": []
+    },
+    "management": "{{Daily Hydrocortisone replacement per endocrine protocol (reference-only dosing), sick-day doubling and emergency injection training; no routine Fludrocortisone is needed. Treat pituitary cause, replace other hormone deficits in correct order (cortisol before Levothyroxine) and taper exogenous steroids only with a plan.}}\n{{Steroid emergency card/alert, written sick-day rules, MedicAlert-type identification, perioperative cover planning and endocrine follow-up; escalate immediately for vomiting, fever, trauma or inability to take oral steroids.}}",
+    "prognosis": "{{With replacement and sick-day education prognosis is good, but missed crisis remains life-threatening and recovery of the axis after steroid suppression may take months.}}",
+    "filters": {
+      "etiology": [
+        "Steroid suppression",
+        "Pituitary disease",
+        "Sheehan syndrome",
+        "Hypophysitis"
+      ],
+      "clinical": [
+        "Fatigue",
+        "Hypotension",
+        "Hyponatraemia",
+        "Hypoglycaemia"
+      ],
+      "diagnosis": [
+        "Cortisol/ACTH",
+        "Pituitary hormones",
+        "MRI pituitary"
+      ],
+      "treatment": [
+        "Hydrocortisone",
+        "Sick-day rules",
+        "Emergency injection"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "V45-severe-hypertriglyceridaemia",
+    "name": "Severe hypertriglyceridaemia",
+    "etiology": [
+      "{{Familial chylomicronaemia and other genetic lipid disorders}}",
+      "{{Uncontrolled Diabetes mellitus}}",
+      "{{Alcohol excess}}",
+      "{{Drugs: oestrogens, retinoids, protease inhibitors, some antipsychotics}}",
+      "{{Hypothyroidism, nephrotic syndrome and pregnancy}}",
+      "{{High-fat diet and obesity/insulin resistance}}"
+    ],
+    "pathogenesis": "{{Very high triglycerides, usually above about 10 mmol/L, saturate lipoprotein lipase and generate toxic free fatty acids in pancreatic capillaries, precipitating Acute pancreatitis; moderate elevation mainly signals cardiovascular and metabolic risk. Secondary causes often unmask genetic susceptibility.}}",
+    "morphology": "{{Lipaemic serum and eruptive xanthomata may be seen; pancreatic inflammation/necrosis occurs in pancreatitis, and retinal lipaemia can be present at extreme levels.}}",
+    "clinicalFeatures": "{{Often asymptomatic until abdominal pain, nausea and vomiting from Acute pancreatitis; eruptive xanthomata, lipaemia retinalis and hepatosplenomegaly in chylomicronaemia. Danger signs are severe epigastric pain, shock, respiratory failure and organ failure from pancreatitis. Differentials include other pancreatitis causes such as gallstones and alcohol, and diabetic ketoacidosis can coexist.}}",
+    "diagnosis": "{{Fasting lipid profile with triglycerides markedly raised, glucose/HbA1c, thyroid and renal function, liver enzymes, lipase/amylase and calcium; expect lipaemic sample interference and sometimes falsely low sodium. Assess pancreatitis severity and secondary causes, family history and cardiovascular risk.}}",
+    "treatment": "{{Fast initially if pancreatitis, stop alcohol and culprit drugs, control glucose (insulin infusion in selected severe/pancreatitis cases under specialist care), and start fibrate-based triglyceride lowering such as Fenofibrate per protocol with statin for cardiovascular risk once acute phase settles. Plasmapheresis is exceptional and specialist-led, not routine.}}",
+    "management": "{{Low-fat dietitian plan, diabetes and weight optimisation, alcohol abstinence support, repeat lipids, family screening for genetic disease and clear advice to seek care for abdominal pain.}}",
+    "prognosis": "{{Triglycerides usually fall quickly with fasting and cause control; recurrent pancreatitis and premature cardiovascular disease occur if severe elevation persists.}}",
+    "notes": "{{Check triglycerides in unexplained Acute pancreatitis, especially when serum looks milky.}}",
+    "filters": {
+      "etiology": [
+        "Genetic chylomicronaemia",
+        "Diabetes",
+        "Alcohol",
+        "Drugs"
+      ],
+      "clinical": [
+        "Abdominal pain",
+        "Eruptive xanthomata",
+        "Pancreatitis"
+      ],
+      "diagnosis": [
+        "Lipid profile",
+        "Lipase",
+        "Glucose/HbA1c"
+      ],
+      "treatment": [
+        "Fasting",
+        "Fenofibrate",
+        "Stop alcohol"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V45-subclinical-hyperthyroidism",
+    "name": "Subclinical hyperthyroidism",
+    "etiology": [
+      "{{Graves disease, early or partially treated}}",
+      "{{Toxic multinodular goitre or toxic adenoma}}",
+      "{{Excess Levothyroxine replacement}}",
+      "{{Thyroiditis recovery phase}}",
+      "{{Iodine load including Amiodarone}}"
+    ],
+    "pathogenesis": "{{TSH is suppressed while free T4 and T3 remain within reference range, indicating mild thyroid hormone excess or over-replacement. Risk rises with degree/duration of TSH suppression, especially Atrial fibrillation, osteoporosis and progression to overt hyperthyroidism.}}",
+    "morphology": "{{Goitre or nodules may be present in Graves disease/multinodular goitre; bone loss and atrial enlargement are the important end-organ effects.}}",
+    "clinicalFeatures": "{{Often asymptomatic or mild palpitations, tremor, heat intolerance, anxiety, weight loss and oligomenorrhoea. Danger signs are Atrial fibrillation, chest pain, heart failure, fragility fracture and progression to overt thyrotoxicosis. Differentials include non-thyroidal illness, pregnancy, glucocorticoid/dopamine suppression of TSH and assay interference.}}",
+    "diagnosis": "{{Repeat thyroid function to confirm persistent low TSH with normal free T4/T3, grade suppression (TSH below about 0.1 mIU/L is higher risk), ECG if palpitations, bone health assessment and cause work-up with antibodies/ultrasound or uptake as indicated. Review Levothyroxine dose and Amiodarone/iodine exposure.}}",
+    "treatment": "{{Treat cause and reduce Levothyroxine if over-replaced; antithyroid drug, radioiodine or surgery decisions are endocrine-led, favouring treatment when TSH is markedly suppressed, age/cardiac/bone risk is high or nodular disease is present. Beta-blocker per protocol for symptomatic palpitations.}}",
+    "management": "{{Periodic thyroid function, pulse/ECG and bone-density monitoring, calcium/vitamin D optimisation and counselling to report palpitations, tremor or weight loss.}}",
+    "prognosis": "{{Many mild cases normalise, but persistent marked suppression increases Atrial fibrillation, osteoporosis and overt hyperthyroidism risk.}}",
+    "notes": "{{A single low TSH during illness is not subclinical hyperthyroidism; persistence on repeat testing matters.}}",
+    "filters": {
+      "etiology": [
+        "Graves disease",
+        "Toxic nodules",
+        "Levothyroxine excess",
+        "Amiodarone"
+      ],
+      "clinical": [
+        "Palpitations",
+        "Tremor",
+        "Often asymptomatic"
+      ],
+      "diagnosis": [
+        "Repeat TFTs",
+        "ECG",
+        "Bone assessment"
+      ],
+      "treatment": [
+        "Adjust Levothyroxine",
+        "Endocrine treatment decision"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V45-subclinical-hypothyroidism",
+    "name": "Subclinical hypothyroidism",
+    "etiology": [
+      "{{Hashimoto thyroiditis}}",
+      "{{Previous thyroiditis including Postpartum thyroiditis}}",
+      "{{Iodine deficiency or excess}}",
+      "{{Drugs: Amiodarone, Lithium, immune-checkpoint inhibitors}}",
+      "{{Under-replacement after thyroid surgery/radioiodine}}",
+      "{{Recovery from non-thyroidal illness}}"
+    ],
+    "pathogenesis": "{{TSH is raised while free T4 remains normal, usually reflecting early thyroid failure, most often autoimmune. Cardiovascular and progression risk concentrate at higher TSH, commonly above about 10 mIU/L, and in pregnancy or antibody-positive disease.}}",
+    "morphology": "{{Hashimoto thyroiditis may give a firm goitre; otherwise morphology is normal and symptoms, if any, are non-specific.}}",
+    "clinicalFeatures": "{{Usually asymptomatic; fatigue, cold intolerance, weight gain, constipation, dry skin and low mood are common in the general population and poorly discriminating. Danger signs are pregnancy with raised TSH, marked TSH elevation, goitre/nodule and symptoms of overt hypothyroidism. Differentials include non-thyroidal illness recovery, assay interference, obesity-related mild TSH rise and depression/anaemia.}}",
+    "diagnosis": "{{Repeat TSH/free T4 after an interval to confirm persistence, thyroid peroxidase antibodies, lipids, full blood count and pregnancy status where relevant; expect normal free T4 by definition. Ultrasound only for goitre, nodule or asymmetry.}}",
+    "treatment": "{{Levothyroxine is generally favoured for TSH persistently above about 10 mIU/L, pregnancy/planning, symptomatic antibody-positive disease or goitre, per endocrine guidance; otherwise watchful repeat testing avoids lifelong unnecessary treatment. Correct iodine/drugs causes and recheck after dose changes.}}",
+    "management": "{{Periodic TSH monitoring, lipid and cardiovascular risk management, pregnancy-specific targets with specialist advice and counselling that treatment benefit for mild asymptomatic disease is limited.}}",
+    "prognosis": "{{Many mild cases revert; antibody-positive or higher-TSH disease more often progresses to overt hypothyroidism.}}",
+    "notes": "{{Do not label lifelong hypothyroidism from one mildly raised TSH without repeat testing.}}",
+    "filters": {
+      "etiology": [
+        "Hashimoto thyroiditis",
+        "Postpartum thyroiditis",
+        "Drugs",
+        "Iodine"
+      ],
+      "clinical": [
+        "Often asymptomatic",
+        "Fatigue",
+        "Cold intolerance"
+      ],
+      "diagnosis": [
+        "Repeat TSH/free T4",
+        "TPO antibodies"
+      ],
+      "treatment": [
+        "Levothyroxine if indicated",
+        "Watchful monitoring"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V45-thyroid-eye-disease",
+    "name": "Thyroid eye disease",
+    "etiology": [
+      "{{Graves disease autoimmunity to TSH receptor}}",
+      "{{Smoking, a major risk and severity factor}}",
+      "{{Radioiodine treatment without steroid cover in active disease}}",
+      "{{Poorly controlled hyperthyroidism or hypothyroidism}}"
+    ],
+    "pathogenesis": "{{Autoimmune inflammation and glycosaminoglycan deposition expand orbital fat and extraocular muscles within a rigid bony orbit, causing proptosis, lid retraction, diplopia and, in severe disease, optic nerve compression or corneal exposure. It may precede, accompany or follow Graves hyperthyroidism and can occur when euthyroid.}}",
+    "morphology": "{{Enlarged extraocular muscle bellies with tendon sparing on imaging, orbital fat expansion, lid retraction/oedema, conjunctival injection and proptosis; apical crowding threatens the optic nerve.}}",
+    "clinicalFeatures": "{{Grittiness, redness, watering, lid swelling/retraction, proptosis, diplopia and eye pain; danger signs are reduced visual acuity/colour vision, relative afferent pupillary defect, severe pain, corneal ulcer/exposure and rapidly progressive proptosis. Differentials include orbital cellulitis, allergy, carotid-cavernous fistula, orbital tumour and IgG4-related disease.}}",
+    "diagnosis": "{{Visual acuity, colour vision, pupils, eye movements, exophthalmometry, slit-lamp/fundus examination and thyroid function/antibodies; CT/MRI orbits when optic neuropathy, atypical features or surgical planning. Expected findings are muscle enlargement and proptosis, with normal imaging not excluding early disease.}}",
+    "treatment": "{{Urgent ophthalmology/endocrine co-management, smoking cessation, lubricants and head elevation, restore euthyroidism and avoid radioiodine or give steroid cover per specialist advice. Active moderate-severe disease may need glucocorticoids or other immunotherapy, orbital radiotherapy or decompression surgery; sight-threatening disease is an emergency.}}",
+    "management": "{{Regular vision/diplopia monitoring, selenium only where advised for mild disease, prism/occlusion support, psychological impact assessment and clear same-day return advice for vision change or eye pain.}}",
+    "prognosis": "{{Course is relapsing with an active inflammatory phase then fibrosis; early treatment and smoking cessation reduce permanent diplopia, proptosis and vision loss.}}",
+    "notes": "{{Thyroid eye disease can threaten sight even when thyroid hormone levels are normal.}}",
+    "filters": {
+      "etiology": [
+        "Graves disease",
+        "Smoking",
+        "Radioiodine"
+      ],
+      "clinical": [
+        "Proptosis",
+        "Diplopia",
+        "Lid retraction",
+        "Eye pain"
+      ],
+      "diagnosis": [
+        "Vision/colour/pupils",
+        "Orbital imaging",
+        "TFTs"
+      ],
+      "treatment": [
+        "Ophthalmology referral",
+        "Steroids specialist",
+        "Smoking cessation"
+      ]
+    },
+    "population": "adult"
   }
 ]

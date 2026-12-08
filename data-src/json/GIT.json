@@ -9254,5 +9254,582 @@
       ]
     },
     "population": "paediatric"
+  },
+  {
+    "id": "V45-acalculous-cholecystitis",
+    "name": "Acalculous cholecystitis",
+    "etiology": [
+      "{{Critical illness, major surgery, trauma, burns or prolonged fasting with gallbladder stasis}}",
+      "{{Sepsis, hypotension and gallbladder ischaemia}}",
+      "{{Total parenteral nutrition, opioids and immobility reducing gallbladder emptying}}",
+      "{{Rarely vasculitis or opportunistic infection in immunosuppression including HIV/AIDS}}"
+    ],
+    "pathogenesis": "{{Bile stasis, increased viscosity and gallbladder wall ischaemia cause inflammation without gallstones, progressing rapidly to gangrene, perforation and Peritonitis. It often complicates critical illness, so pain may be masked by sedation or ventilation and presentation is unexplained Sepsis.}}",
+    "morphology": "{{Distended gallbladder with thickened oedematous wall, pericholecystic fluid and sludge without stones on ultrasound; wall necrosis, emphysematous change or perforation in advanced disease.}}",
+    "clinicalFeatures": "{{Right upper quadrant pain and tenderness, fever, tachycardia and jaundice in an awake patient; in intensive care, unexplained fever, rising inflammatory markers, vasopressor requirement or feeding intolerance. Danger signs: peritonism, septic shock, rapidly rising lactate or organ failure. Differentials: Acute Cholecystitis with stones, Acute cholangitis, liver abscess, Acute Pancreatitis and other intra-abdominal Sepsis.}}",
+    "diagnosis": "{{Urgent blood cultures, full blood count, CRP, liver and renal function, lactate and coagulation; bedside ultrasound for gallbladder wall thickening, distension, pericholecystic fluid and absence of stones, with CT if ultrasound is equivocal or perforation is suspected. Expected finding: inflamed distended gallbladder without stones in a critically ill patient. Do not delay resuscitation or antibiotics for imaging.}}",
+    "treatment": "{{ABCDE resuscitation, nil by mouth, broad-spectrum intravenous antibiotics per local intra-abdominal sepsis policy such as Piperacillin with tazobactam adjusted locally (reference-only dosing, needs-review), analgesia and critical-care referral. Definitive source control is urgent cholecystectomy if fit, or percutaneous cholecystostomy drainage in patients too unstable for surgery, decided jointly by surgery, interventional radiology and intensive care.}}",
+    "management": "{{Escalate early to hepatobiliary or general surgery, interventional radiology and ICU; monitor lactate, urine output, vasopressor need and abdominal signs for gangrene or perforation. After recovery, review need for interval cholecystectomy and address nutrition and gallbladder stasis risks.}}",
+    "prognosis": "{{Mortality is high because of underlying critical illness and rapid gangrene risk; early recognition, antibiotics and source control substantially improve survival.}}",
+    "notes": "{{Cross-links: Acute Cholecystitis; Acute cholangitis; Sepsis; Septic shock; Peritonitis; Piperacillin with tazobactam. Absence of stones does not exclude life-threatening cholecystitis in critical illness.}}",
+    "filters": {
+      "etiology": [
+        "Critical illness",
+        "Gallbladder stasis",
+        "Ischaemia"
+      ],
+      "clinical": [
+        "Right upper quadrant pain",
+        "Fever",
+        "Sepsis"
+      ],
+      "diagnosis": [
+        "Ultrasound",
+        "CT abdomen",
+        "Lactate"
+      ],
+      "treatment": [
+        "Antibiotics",
+        "Cholecystectomy",
+        "Percutaneous cholecystostomy"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V45-alcoholic-hepatitis",
+    "name": "Alcoholic hepatitis",
+    "etiology": [
+      "{{Heavy prolonged alcohol use, often with recent increased intake}}",
+      "{{Malnutrition, obesity, female sex and genetic susceptibility increase risk}}",
+      "{{Superimposed infection, gastrointestinal bleeding or other decompensation triggers}}"
+    ],
+    "pathogenesis": "{{Alcohol metabolism, gut permeability and endotoxin-driven inflammation cause hepatocyte ballooning, neutrophil infiltration and cholestasis, often on a background of Alcoholic and Non-Alcoholic Fatty Liver Disease or Cirrhosis. Systemic inflammation, portal hypertension and susceptibility to infection lead to jaundice, coagulopathy, Ascites, Hepatic encephalopathy and Hepatorenal syndrome.}}",
+    "morphology": "{{Enlarged fatty liver with hepatocyte ballooning, Mallory-Denk bodies, neutrophilic infiltrate and cholestasis on biopsy where performed; ultrasound may show fatty liver, splenomegaly, Ascites and portal hypertension.}}",
+    "clinicalFeatures": "{{Rapid-onset jaundice, tender hepatomegaly, fever, anorexia, nausea, weight loss and muscle wasting in a heavy drinker; Ascites, oedema, bruising, spider naevi and Hepatic encephalopathy indicate decompensation. Danger signs: confusion, oliguria, gastrointestinal bleeding, fever or hypotension suggesting Sepsis, and severe coagulopathy. Differentials: Viral Hepatitis, Autoimmune Hepatitis, biliary obstruction, drug-induced liver injury and decompensated Cirrhosis without hepatitis.}}",
+    "diagnosis": "{{Alcohol history with collateral where possible, examination for chronic liver disease, full blood count, bilirubin, transaminases with AST greater than ALT usually under twice the upper limit ratio pattern, alkaline phosphatase, albumin, INR, renal function and electrolytes, glucose and infection screen including cultures and ascitic tap if Ascites present. Ultrasound excludes biliary obstruction; Maddrey discriminant function or MELD stratifies severity. Expected finding: jaundice and coagulopathy with AST-predominant hepatitis in heavy alcohol use.}}",
+    "treatment": "{{Complete alcohol abstinence with withdrawal monitoring linking to Alcohol withdrawal syndrome and Delirium tremens, thiamine replacement with Thiamine (Vitamin B1), nutritional support and treatment of infection, bleeding, Ascites and Hepatic encephalopathy (dosing reference-only, needs-review). Corticosteroid such as Prednisolone only for selected severe disease after infection exclusion and specialist assessment; pentoxifylline is not routinely recommended. Early transplant-centre discussion in severe disease not responding to therapy, per local criteria.}}",
+    "management": "{{Admit for monitoring of renal function, infection, encephalopathy and nutrition; involve hepatology, dietetics, addiction services and palliative care where appropriate. Escalate to critical care for organ failure, bleeding or sepsis. Long-term alcohol relapse prevention, vaccination and Cirrhosis surveillance follow recovery.}}",
+    "prognosis": "{{Severe alcoholic hepatitis has high short-term mortality, especially with infection or renal failure; abstinence is the strongest determinant of long-term survival, while continued drinking leads to progressive Cirrhosis.}}",
+    "notes": "{{Cross-links: Alcoholic and Non-Alcoholic Fatty Liver Disease; Cirrhosis; Hepatic encephalopathy; Hepatorenal syndrome; Ascites; Alcohol withdrawal syndrome; Thiamine (Vitamin B1). Fever may be hepatitis itself, but always exclude infection before steroids.}}",
+    "filters": {
+      "etiology": [
+        "Heavy alcohol use",
+        "Malnutrition"
+      ],
+      "clinical": [
+        "Jaundice",
+        "Tender hepatomegaly",
+        "Fever",
+        "Ascites"
+      ],
+      "diagnosis": [
+        "Liver function tests",
+        "INR",
+        "MELD score",
+        "Ultrasound"
+      ],
+      "treatment": [
+        "Alcohol abstinence",
+        "Thiamine",
+        "Nutritional support",
+        "Corticosteroid if selected"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V45-amoebic-liver-abscess",
+    "name": "Amoebic liver abscess",
+    "etiology": [
+      "{{Entamoeba histolytica infection from faecally contaminated food or water}}",
+      "{{Travel to or residence in endemic tropical regions, including parts of Africa and Asia}}",
+      "{{Alcohol use and male sex increase risk of liver involvement}}"
+    ],
+    "pathogenesis": "{{Entamoeba histolytica trophozoites invade colonic mucosa and travel via the portal vein to the liver, causing liquefactive necrosis, usually in the right lobe. Abscess contents are sterile necrotic material; rupture into peritoneum, pleura or pericardium causes life-threatening complications. Concurrent amoebic colitis may be absent.}}",
+    "morphology": "{{Single or multiple round hypoechoic liver lesions, often right-lobe and subcapsular, with necrotic centre and no significant wall enhancement pattern of pyogenic abscess; aspirate classically resembles anchovy paste but aspiration is not routinely needed.}}",
+    "clinicalFeatures": "{{Fever, right upper quadrant pain and tender hepatomegaly, often with weight loss, anorexia and right shoulder-tip pain; jaundice is uncommon and mild. Danger signs: peritonism suggesting rupture, breathlessness and pleuritic pain suggesting pleural rupture, chest pain and tamponade features from pericardial rupture, and Septic shock. Differentials: pyogenic liver abscess, Acute Cholecystitis, Acute cholangitis, hydatid cyst, hepatocellular carcinoma and Fever of unknown origin.}}",
+    "diagnosis": "{{Travel and exposure history, full blood count often showing leucocytosis, CRP, liver function with raised alkaline phosphatase, and ultrasound or CT defining lesion number, size and rupture risk. Amoebic serology or antigen and stool microscopy or PCR support diagnosis; blood cultures exclude pyogenic abscess. Expected finding: right-lobe abscess with positive amoebic serology and negative cultures.}}",
+    "treatment": "{{Tissue amoebicide such as Metronidazole followed by a luminal agent to eradicate intestinal carriage, per specialist and local guidance (reference-only dosing, needs-review), plus analgesia and supportive care. Percutaneous aspiration or drainage for large abscesses, left-lobe lesions threatening pericardium, diagnostic uncertainty, or failure to improve; surgery for rupture with Peritonitis. Antibiotics added only if secondary bacterial infection is suspected.}}",
+    "management": "{{Admit for monitoring, repeat imaging if pain or fever persists, and escalate to interventional radiology, hepatobiliary surgery or critical care for rupture or deterioration. Counsel on safe water and food hygiene and screen household contacts per public-health advice. Follow imaging until resolution, which may take months.}}",
+    "prognosis": "{{Excellent with prompt antiamoebic therapy; mortality rises sharply with rupture, pericardial involvement, multiple abscesses or delayed diagnosis.}}",
+    "notes": "{{Cross-links: Entamoeba histolytica; Metronidazole; Peritonitis; Septic shock; Fever of unknown origin. Record population is adult in this catalogue entry, but disease also affects children in endemic settings.}}",
+    "filters": {
+      "etiology": [
+        "Entamoeba histolytica",
+        "Endemic exposure"
+      ],
+      "clinical": [
+        "Fever",
+        "Right upper quadrant pain",
+        "Tender hepatomegaly"
+      ],
+      "diagnosis": [
+        "Ultrasound",
+        "Amoebic serology",
+        "CT liver"
+      ],
+      "treatment": [
+        "Metronidazole",
+        "Luminal amoebicide",
+        "Percutaneous drainage"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V45-amoebic-liver-abscess-PAEDS",
+    "name": "Amoebic liver abscess",
+    "etiology": "{{Entamoeba histolytica infection from faecally contaminated food or water}} {{Travel to or residence in endemic tropical regions, including parts of Africa and Asia}} {{Alcohol use and male sex increase risk of liver involvement}}",
+    "pathogenesis": "{{Entamoeba histolytica trophozoites invade colonic mucosa and travel via the portal vein to the liver, causing liquefactive necrosis, usually in the right lobe. Abscess contents are sterile necrotic material; rupture into peritoneum, pleura or pericardium causes life-threatening complications. Concurrent amoebic colitis may be absent.}}",
+    "clinicalFeatures": "{{Fever, right upper quadrant pain and tender hepatomegaly, often with weight loss, anorexia and right shoulder-tip pain; jaundice is uncommon and mild. Danger signs: peritonism suggesting rupture, breathlessness and pleuritic pain suggesting pleural rupture, chest pain and tamponade features from pericardial rupture, and Septic shock. Differentials: pyogenic liver abscess, Acute Cholecystitis, Acute cholangitis, hydatid cyst, hepatocellular carcinoma and Fever of unknown origin.}}",
+    "diagnosis": {
+      "detailed": "{{Travel and exposure history, full blood count often showing leucocytosis, CRP, liver function with raised alkaline phosphatase, and ultrasound or CT defining lesion number, size and rupture risk. Amoebic serology or antigen and stool microscopy or PCR support diagnosis; blood cultures exclude pyogenic abscess. Expected finding: right-lobe abscess with positive amoebic serology and negative cultures.}}",
+      "keywords": [
+        "Ultrasound",
+        "Amoebic serology",
+        "CT liver"
+      ]
+    },
+    "treatment": {
+      "nonPharmacological": [],
+      "pharmacological": []
+    },
+    "management": "{{Tissue amoebicide such as Metronidazole followed by a luminal agent to eradicate intestinal carriage, per specialist and local guidance (reference-only dosing, needs-review), plus analgesia and supportive care. Percutaneous aspiration or drainage for large abscesses, left-lobe lesions threatening pericardium, diagnostic uncertainty, or failure to improve; surgery for rupture with Peritonitis. Antibiotics added only if secondary bacterial infection is suspected.}}\n{{Admit for monitoring, repeat imaging if pain or fever persists, and escalate to interventional radiology, hepatobiliary surgery or critical care for rupture or deterioration. Counsel on safe water and food hygiene and screen household contacts per public-health advice. Follow imaging until resolution, which may take months.}}",
+    "prognosis": "{{Excellent with prompt antiamoebic therapy; mortality rises sharply with rupture, pericardial involvement, multiple abscesses or delayed diagnosis.}}",
+    "filters": {
+      "etiology": [
+        "Entamoeba histolytica",
+        "Endemic exposure"
+      ],
+      "clinical": [
+        "Fever",
+        "Right upper quadrant pain",
+        "Tender hepatomegaly"
+      ],
+      "diagnosis": [
+        "Ultrasound",
+        "Amoebic serology",
+        "CT liver"
+      ],
+      "treatment": [
+        "Metronidazole",
+        "Luminal amoebicide",
+        "Percutaneous drainage"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "V45-anal-fissure",
+    "name": "Anal fissure",
+    "etiology": [
+      "{{Hard stool and straining in Chronic Constipation, or diarrhoea}}",
+      "{{Anal trauma, childbirth, and increased anal sphincter tone with local ischaemia}}",
+      "{{Secondary causes: Crohn Disease, Tuberculosis (TB), syphilis, HIV/AIDS and anal malignancy}}"
+    ],
+    "pathogenesis": "{{A tear in the anoderm, usually posterior midline, exposes sphincter muscle and triggers spasm, pain and reduced blood flow, preventing healing and causing a chronic ulcer with sentinel tag and hypertrophied papilla. Pain leads to stool withholding and harder stools, perpetuating the cycle.}}",
+    "morphology": "{{Linear ulcer in the posterior midline anal canal; chronic fissures show rolled edges, exposed internal sphincter fibres, sentinel skin tag and anal papilla. Lateral, multiple or painless fissures suggest secondary disease such as Crohn Disease.}}",
+    "clinicalFeatures": "{{Severe sharp pain during and after defecation, often described as passing glass, with bright red blood on paper, itching and fear of opening bowels. Danger signs: fever, throbbing perianal pain and swelling suggesting abscess, heavy bleeding, weight loss, diarrhoea or abdominal pain suggesting Inflammatory Bowel Disease (IBD). Differentials: haemorrhoids, perianal abscess, anal fistula, Colorectal Carcinoma and sexually transmitted ulceration.}}",
+    "diagnosis": "{{History and gentle perianal inspection with consent, parting the buttocks to see the fissure; digital rectal examination is often too painful and not required initially. Investigate secondary causes if fissure is lateral, multiple, recurrent or accompanied by systemic features: full blood count, CRP, HIV and syphilis testing with consent, and colonoscopy where Inflammatory Bowel Disease (IBD) or malignancy is suspected. Expected finding: posterior midline tear with pain out of proportion to bleeding.}}",
+    "treatment": "{{Fibre, fluids and stool softeners such as Macrogol 3350 combinations or Senna with Ispaghula husk to avoid straining, warm baths and simple analgesia (dosing reference-only, needs-review). Topical Glyceryl trinitrate (for anal fissure) or a calcium-channel blocker ointment per local guidance relaxes sphincter spasm in chronic fissure. Botulinum toxin injection or lateral internal sphincterotomy are specialist options for refractory disease, balancing continence risk.}}",
+    "management": "{{Review healing, bowel habit and pain at follow-up; refer to colorectal surgery for chronic, recurrent or atypical fissures, and gastroenterology where Crohn Disease is suspected. Escalate urgently for abscess, uncontrolled bleeding or urinary retention from pain.}}",
+    "prognosis": "{{Acute fissures usually heal within weeks with stool softening; chronic fissures heal in most with topical therapy and in the great majority after sphincterotomy, with a small incontinence risk.}}",
+    "notes": "{{Cross-links: Chronic Constipation; Crohn Disease; Inflammatory Bowel Disease (IBD); Glyceryl trinitrate (for anal fissure); Macrogol 3350 combinations. Record population is adult in this catalogue entry, but fissures also occur in children with constipation.}}",
+    "filters": {
+      "etiology": [
+        "Hard stool",
+        "Sphincter spasm",
+        "Crohn Disease"
+      ],
+      "clinical": [
+        "Pain on defecation",
+        "Bright red bleeding",
+        "Sentinel tag"
+      ],
+      "diagnosis": [
+        "Perianal inspection"
+      ],
+      "treatment": [
+        "Stool softeners",
+        "Topical glyceryl trinitrate",
+        "Sphincterotomy"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V45-anal-fissure-PAEDS",
+    "name": "Anal fissure",
+    "etiology": "{{Hard stool and straining in Chronic Constipation, or diarrhoea}} {{Anal trauma, childbirth, and increased anal sphincter tone with local ischaemia}} {{Secondary causes: Crohn Disease, Tuberculosis (TB), syphilis, HIV/AIDS and anal malignancy}}",
+    "pathogenesis": "{{A tear in the anoderm, usually posterior midline, exposes sphincter muscle and triggers spasm, pain and reduced blood flow, preventing healing and causing a chronic ulcer with sentinel tag and hypertrophied papilla. Pain leads to stool withholding and harder stools, perpetuating the cycle.}}",
+    "clinicalFeatures": "{{Severe sharp pain during and after defecation, often described as passing glass, with bright red blood on paper, itching and fear of opening bowels. Danger signs: fever, throbbing perianal pain and swelling suggesting abscess, heavy bleeding, weight loss, diarrhoea or abdominal pain suggesting Inflammatory Bowel Disease (IBD). Differentials: haemorrhoids, perianal abscess, anal fistula, Colorectal Carcinoma and sexually transmitted ulceration.}}",
+    "diagnosis": {
+      "detailed": "{{History and gentle perianal inspection with consent, parting the buttocks to see the fissure; digital rectal examination is often too painful and not required initially. Investigate secondary causes if fissure is lateral, multiple, recurrent or accompanied by systemic features: full blood count, CRP, HIV and syphilis testing with consent, and colonoscopy where Inflammatory Bowel Disease (IBD) or malignancy is suspected. Expected finding: posterior midline tear with pain out of proportion to bleeding.}}",
+      "keywords": [
+        "Perianal inspection"
+      ]
+    },
+    "treatment": {
+      "nonPharmacological": [],
+      "pharmacological": []
+    },
+    "management": "{{Fibre, fluids and stool softeners such as Macrogol 3350 combinations or Senna with Ispaghula husk to avoid straining, warm baths and simple analgesia (dosing reference-only, needs-review). Topical Glyceryl trinitrate (for anal fissure) or a calcium-channel blocker ointment per local guidance relaxes sphincter spasm in chronic fissure. Botulinum toxin injection or lateral internal sphincterotomy are specialist options for refractory disease, balancing continence risk.}}\n{{Review healing, bowel habit and pain at follow-up; refer to colorectal surgery for chronic, recurrent or atypical fissures, and gastroenterology where Crohn Disease is suspected. Escalate urgently for abscess, uncontrolled bleeding or urinary retention from pain.}}",
+    "prognosis": "{{Acute fissures usually heal within weeks with stool softening; chronic fissures heal in most with topical therapy and in the great majority after sphincterotomy, with a small incontinence risk.}}",
+    "filters": {
+      "etiology": [
+        "Hard stool",
+        "Sphincter spasm",
+        "Crohn Disease"
+      ],
+      "clinical": [
+        "Pain on defecation",
+        "Bright red bleeding",
+        "Sentinel tag"
+      ],
+      "diagnosis": [
+        "Perianal inspection"
+      ],
+      "treatment": [
+        "Stool softeners",
+        "Topical glyceryl trinitrate",
+        "Sphincterotomy"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "V45-anal-fistula",
+    "name": "Anal fistula",
+    "etiology": [
+      "{{Cryptoglandular infection from an anal gland abscess, the commonest cause}}",
+      "{{Crohn Disease and Inflammatory Bowel Disease (IBD)}}",
+      "{{Tuberculosis (TB), HIV/AIDS, pelvic radiotherapy, malignancy and obstetric or surgical trauma}}"
+    ],
+    "pathogenesis": "{{Infection of an intersphincteric anal gland forms an abscess that drains to perianal skin, leaving an epithelialised tract between anal canal and skin. Persistent discharge and recurrent abscess occur because the internal opening remains; tract height relative to sphincter complex determines continence risk of surgery.}}",
+    "morphology": "{{External opening on perianal skin with granulation tissue, palpable cord-like tract, and internal opening at the dentate line; complex fistulae branch through sphincters or into ischiorectal fossae. Crohn Disease may show multiple openings, oedematous skin tags and proctitis.}}",
+    "clinicalFeatures": "{{Persistent perianal discharge, itching, soreness, recurrent swelling and pain when the tract blocks and abscess reforms, sometimes with fever. Danger signs: severe throbbing pain, fever, spreading cellulitis or Sepsis, especially in diabetes or immunosuppression, suggesting undrained abscess or Necrotising fasciitis. Differentials: pilonidal sinus, hidradenitis suppurativa, perianal Crohn Disease without fistula, and anal malignancy.}}",
+    "diagnosis": "{{Perianal inspection and palpation, digital rectal examination if tolerated, and proctoscopy to find the internal opening. Pelvic MRI maps complex, recurrent or Crohn-related tracts and sphincter involvement; endoanal ultrasound is an alternative. Colonoscopy and biopsy where Inflammatory Bowel Disease (IBD), Tuberculosis (TB) or malignancy is suspected. Expected finding: a demonstrable tract with internal and external openings.}}",
+    "treatment": "{{Definitive treatment is specialist surgery: fistulotomy for simple low tracts, seton drainage for complex or Crohn-related fistulae, and sphincter-preserving procedures such as advancement flap or ligation of intersphincteric tract in selected cases. Antibiotics such as Metronidazole or Ciprofloxacin only for cellulitis, abscess or Crohn perianal disease per guidance (reference-only dosing, needs-review); abscess needs urgent incision and drainage. Crohn Disease needs gastroenterology-led anti-inflammatory and biologic therapy.}}",
+    "management": "{{Refer to colorectal surgery, and gastroenterology where Crohn Disease is known or suspected; provide wound and skin care, continence assessment and smoking cessation advice. Escalate urgently for abscess pain, fever or sepsis. Counsel that complex fistulae often need staged procedures and recurrence is possible.}}",
+    "prognosis": "{{Simple fistulae usually heal after fistulotomy; complex, high or Crohn-related fistulae have higher recurrence and continence risk and may need long-term seton control.}}",
+    "notes": "{{Cross-links: Crohn Disease; Inflammatory Bowel Disease (IBD); Tuberculosis (TB); Sepsis; Necrotising fasciitis; Metronidazole. Discharge that stops with rising pain means blocked tract and abscess until proven otherwise.}}",
+    "filters": {
+      "etiology": [
+        "Cryptoglandular infection",
+        "Crohn Disease"
+      ],
+      "clinical": [
+        "Perianal discharge",
+        "Recurrent abscess",
+        "Perianal pain"
+      ],
+      "diagnosis": [
+        "Pelvic MRI",
+        "Endoanal ultrasound",
+        "Proctoscopy"
+      ],
+      "treatment": [
+        "Fistulotomy",
+        "Seton drainage",
+        "Abscess drainage"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V45-biliary-colic",
+    "name": "Biliary colic",
+    "etiology": [
+      "{{Cholelithiasis (Gallstones) temporarily obstructing the cystic duct}}",
+      "{{Fatty meals stimulating gallbladder contraction}}",
+      "{{Risk factors for gallstones: female sex, obesity, pregnancy, rapid weight loss and family history}}"
+    ],
+    "pathogenesis": "{{Gallbladder contraction against a stone impacted in the cystic duct raises intraluminal pressure and causes visceral pain; when the stone falls back or passes, pain resolves without gallbladder inflammation. Persistent obstruction progresses to Acute Cholecystitis, and stone migration to the common bile duct causes choledocholithiasis, Acute cholangitis or Acute Pancreatitis.}}",
+    "morphology": "{{Gallstones in a non-inflamed gallbladder with normal wall thickness on ultrasound; no pericholecystic fluid. Common bile duct is not dilated unless a duct stone coexists.}}",
+    "clinicalFeatures": "{{Episodic steady right upper quadrant or epigastric pain lasting 30 minutes to several hours, often after fatty food and at night, radiating to right shoulder or back, with nausea and restlessness; examination may show mild tenderness without fever or Murphy sign. Danger signs: pain beyond about 6 hours, fever, jaundice, vomiting or peritonism suggesting Acute Cholecystitis, Acute cholangitis or Acute Pancreatitis. Differentials: Acute Cholecystitis, peptic ulcer disease, Acute Pancreatitis, myocardial infarction and renal colic.}}",
+    "diagnosis": "{{History, examination, full blood count, CRP, liver function, amylase or lipase and ECG where cardiac pain is possible; ultrasound confirms gallstones and excludes gallbladder inflammation or duct dilatation. Expected finding: gallstones with normal inflammatory markers and liver function between attacks. MRCP if duct stone is suspected.}}",
+    "treatment": "{{Analgesia with Ibuprofen or Diclofenac where safe, or other analgesia per guidance, antiemetic such as Ondansetron or Cyclizine, and antispasmodic Hyoscine Butylbromide in selected patients (reference-only dosing, needs-review). Definitive treatment for recurrent biliary colic is elective laparoscopic cholecystectomy; low-fat diet may reduce attacks while awaiting surgery. Antibiotics are not indicated without infection.}}",
+    "management": "{{Safety-net to return for prolonged pain, fever, jaundice, dark urine, pale stools or vomiting; refer for surgical assessment after recurrent attacks. Escalate urgently if pain persists or systemic features develop, moving to Acute Cholecystitis or Acute cholangitis pathways.}}",
+    "prognosis": "{{Attacks tend to recur and a proportion progress to cholecystitis, duct stones or pancreatitis; cholecystectomy is usually curative for gallbladder-origin pain.}}",
+    "notes": "{{Cross-links: Cholelithiasis (Gallstones); Acute Cholecystitis; Acute cholangitis; Acute Pancreatitis; Diclofenac; Hyoscine Butylbromide. Biliary colic is steady pain, not true colic, and fever means it is no longer simple colic.}}",
+    "filters": {
+      "etiology": [
+        "Gallstones",
+        "Cystic duct obstruction"
+      ],
+      "clinical": [
+        "Right upper quadrant pain",
+        "Nausea",
+        "Pain after fatty food"
+      ],
+      "diagnosis": [
+        "Ultrasound",
+        "Liver function tests"
+      ],
+      "treatment": [
+        "NSAID analgesia",
+        "Laparoscopic cholecystectomy"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V45-choledocholithiasis",
+    "name": "Choledocholithiasis",
+    "etiology": [
+      "{{Gallstones migrating from gallbladder into the common bile duct in Cholelithiasis (Gallstones)}}",
+      "{{Primary duct stones forming with biliary stasis, strictures or Primary Sclerosing Cholangitis (PSC)}}",
+      "{{Retained stones after cholecystectomy}}"
+    ],
+    "pathogenesis": "{{Stones obstruct the common bile duct, causing cholestasis, jaundice and biliary pain; infected obstructed bile causes Acute cholangitis, and obstruction at the ampulla triggers Acute Pancreatitis. Chronic obstruction leads to secondary biliary cirrhosis.}}",
+    "morphology": "{{Dilated common bile duct with echogenic stone and acoustic shadowing on ultrasound, though duct stones are often missed; MRCP or endoscopic ultrasound shows filling defects. Liver may show cholestasis and duct dilatation.}}",
+    "clinicalFeatures": "{{Right upper quadrant pain, jaundice, dark urine, pale stools and itching, sometimes with fluctuating symptoms as stones move; fever and rigors indicate Acute cholangitis. Danger signs: Charcot triad of fever, pain and jaundice, hypotension or confusion suggesting septic shock, and severe epigastric pain suggesting Acute Pancreatitis. Differentials: Cholangiocarcinoma, Primary Biliary Cholangitis (PBC), Viral Hepatitis and drug-induced liver injury.}}",
+    "diagnosis": "{{Liver function showing cholestatic pattern with raised bilirubin, alkaline phosphatase and gamma-glutamyl transferase, full blood count, CRP, coagulation, amylase or lipase and blood cultures if febrile. Ultrasound first for gallstones and duct dilatation; MRCP or endoscopic ultrasound confirms duct stones. Expected finding: dilated duct with stone on MRCP and cholestatic liver tests.}}",
+    "treatment": "{{Nil by mouth if unwell, fluids, analgesia, correction of coagulopathy and vitamin K where indicated per guidance; antibiotics such as Piperacillin with tazobactam only for Acute cholangitis or infection (reference-only dosing, needs-review). Definitive treatment is stone extraction, usually ERCP with sphincterotomy, or surgical duct exploration, followed by cholecystectomy where gallbladder remains and patient is fit. Urgent biliary drainage if septic or not improving.}}",
+    "management": "{{Admit for monitoring where jaundiced, infected or in pain; involve gastroenterology, hepatobiliary surgery and interventional endoscopy. Escalate to critical care and urgent drainage for cholangitis with shock. After clearance, plan cholecystectomy and review stone risk factors.}}",
+    "prognosis": "{{Good after duct clearance; prognosis worsens with cholangitis, pancreatitis, cirrhosis or malignancy mimicking stone disease. Recurrence is possible, especially with a retained gallbladder.}}",
+    "notes": "{{Cross-links: Cholelithiasis (Gallstones); Acute cholangitis; Acute Pancreatitis; Cholangiocarcinoma; Primary Sclerosing Cholangitis (PSC). Jaundice with fever is cholangitis until proven otherwise, not simple duct stone.}}",
+    "filters": {
+      "etiology": [
+        "Migrated gallstones",
+        "Biliary stasis"
+      ],
+      "clinical": [
+        "Jaundice",
+        "Dark urine",
+        "Pale stools",
+        "Right upper quadrant pain"
+      ],
+      "diagnosis": [
+        "MRCP",
+        "Ultrasound",
+        "Cholestatic liver tests"
+      ],
+      "treatment": [
+        "ERCP stone extraction",
+        "Biliary drainage",
+        "Cholecystectomy"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V45-chronic-diarrhoea",
+    "name": "Chronic diarrhoea",
+    "etiology": [
+      "{{Inflammatory: Inflammatory Bowel Disease (IBD), microscopic colitis, chronic infection including Giardiasis and Tuberculosis (TB)}}",
+      "{{Malabsorptive: Celiac Disease, pancreatic insufficiency, bile acid diarrhoea, Lactose Intolerance}}",
+      "{{Functional and drug-induced: Irritable Bowel Syndrome (IBS), metformin, antibiotics, laxatives and magnesium-containing medicines}}",
+      "{{Endocrine and neoplastic: Hyperthyroidism, Colorectal Carcinoma, neuroendocrine tumours}}"
+    ],
+    "pathogenesis": "{{Diarrhoea lasting more than 4 weeks arises from osmotic, secretory, inflammatory, malabsorptive or motility mechanisms, often combined. Mucosal inflammation or villous atrophy impairs absorption; bile acids and unabsorbed solutes draw water into the lumen; rapid transit reduces contact time. Consequences include dehydration, electrolyte disturbance, Iron Deficiency Anemia and Protein-Energy Malnutrition.}}",
+    "morphology": "{{Findings depend on cause: colonic inflammation and ulceration in Ulcerative Colitis, skip lesions in Crohn Disease, villous atrophy in Celiac Disease, normal-looking colon with microscopic inflammation in microscopic colitis, or tumour in Colorectal Carcinoma.}}",
+    "clinicalFeatures": "{{Loose stools for over 4 weeks with urgency, nocturnal diarrhoea, blood or mucus, abdominal pain, bloating, weight loss or steatorrhoea pointing to organic disease; pain relieved by defecation without alarm features suggests Irritable Bowel Syndrome (IBS). Danger signs: dehydration, dizziness, reduced urine, blood loss, fever, severe pain, nocturnal symptoms and significant weight loss. Differentials are separated by stool pattern, alarm features and targeted testing rather than empiric treatment alone.}}",
+    "diagnosis": "{{History of stool frequency, nocturnal symptoms, blood, diet, medicines, travel, sexual and HIV risk, family history and weight change; examination including perianal and rectal assessment. Full blood count, CRP, electrolytes, renal and liver function, ferritin, Vitamin B12 Deficiency and folate assessment, thyroid function, coeliac serology while eating gluten, stool culture, ova and parasites, Giardiasis antigen and faecal calprotectin. Colonoscopy with biopsies and imaging where alarm features, raised calprotectin or persistent unexplained diarrhoea. Expected finding: a cause in most patients with alarm features after structured testing.}}",
+    "treatment": "{{Treat the cause: Mesalazine and specialist therapy for Ulcerative Colitis, gluten-free diet for Celiac Disease, Metronidazole or other antimicrobial for Giardiasis per guidance, bile acid sequestrant for bile acid diarrhoea, and stopping culprit medicines where safe (all dosing reference-only, needs-review). Oral rehydration, electrolyte correction and dietitian support; Loperamide only for symptom control where infection and inflammation are excluded.}}",
+    "management": "{{Refer to gastroenterology for alarm features, raised calprotectin, malabsorption or diagnostic uncertainty; monitor weight, nutrition, anaemia and electrolytes. Escalate urgently for dehydration, severe bleeding, fever, obstruction or toxic dilatation features. Safety-net for nocturnal diarrhoea, blood or weight loss developing during follow-up.}}",
+    "prognosis": "{{Depends on cause: functional diarrhoea is chronic but benign, while inflammatory, malabsorptive and neoplastic causes improve with specific treatment and worsen if diagnosis is delayed.}}",
+    "notes": "{{Cross-links: Inflammatory Bowel Disease (IBD); Crohn Disease; Ulcerative Colitis; Celiac Disease; Giardiasis; Irritable Bowel Syndrome (IBS); Colorectal Carcinoma; Persistent diarrhoea. Record population is adult in this catalogue entry, but chronic diarrhoea also affects children.}}",
+    "filters": {
+      "etiology": [
+        "Inflammatory bowel disease",
+        "Malabsorption",
+        "Chronic infection",
+        "Drug-induced"
+      ],
+      "clinical": [
+        "Loose stools over 4 weeks",
+        "Weight loss",
+        "Nocturnal diarrhoea"
+      ],
+      "diagnosis": [
+        "Faecal calprotectin",
+        "Coeliac serology",
+        "Stool studies",
+        "Colonoscopy"
+      ],
+      "treatment": [
+        "Cause-specific therapy",
+        "Rehydration",
+        "Dietitian support"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V45-chronic-diarrhoea-PAEDS",
+    "name": "Chronic diarrhoea",
+    "etiology": "{{Inflammatory: Inflammatory Bowel Disease (IBD), microscopic colitis, chronic infection including Giardiasis and Tuberculosis (TB)}} {{Malabsorptive: Celiac Disease, pancreatic insufficiency, bile acid diarrhoea, Lactose Intolerance}} {{Functional and drug-induced: Irritable Bowel Syndrome (IBS), metformin, antibiotics, laxatives and magnesium-containing medicines}} {{Endocrine and neoplastic: Hyperthyroidism, Colorectal Carcinoma, neuroendocrine tumours}}",
+    "pathogenesis": "{{Diarrhoea lasting more than 4 weeks arises from osmotic, secretory, inflammatory, malabsorptive or motility mechanisms, often combined. Mucosal inflammation or villous atrophy impairs absorption; bile acids and unabsorbed solutes draw water into the lumen; rapid transit reduces contact time. Consequences include dehydration, electrolyte disturbance, Iron Deficiency Anemia and Protein-Energy Malnutrition.}}",
+    "clinicalFeatures": "{{Loose stools for over 4 weeks with urgency, nocturnal diarrhoea, blood or mucus, abdominal pain, bloating, weight loss or steatorrhoea pointing to organic disease; pain relieved by defecation without alarm features suggests Irritable Bowel Syndrome (IBS). Danger signs: dehydration, dizziness, reduced urine, blood loss, fever, severe pain, nocturnal symptoms and significant weight loss. Differentials are separated by stool pattern, alarm features and targeted testing rather than empiric treatment alone.}}",
+    "diagnosis": {
+      "detailed": "{{History of stool frequency, nocturnal symptoms, blood, diet, medicines, travel, sexual and HIV risk, family history and weight change; examination including perianal and rectal assessment. Full blood count, CRP, electrolytes, renal and liver function, ferritin, Vitamin B12 Deficiency and folate assessment, thyroid function, coeliac serology while eating gluten, stool culture, ova and parasites, Giardiasis antigen and faecal calprotectin. Colonoscopy with biopsies and imaging where alarm features, raised calprotectin or persistent unexplained diarrhoea. Expected finding: a cause in most patients with alarm features after structured testing.}}",
+      "keywords": [
+        "Faecal calprotectin",
+        "Coeliac serology",
+        "Stool studies",
+        "Colonoscopy"
+      ]
+    },
+    "treatment": {
+      "nonPharmacological": [],
+      "pharmacological": []
+    },
+    "management": "{{Treat the cause: Mesalazine and specialist therapy for Ulcerative Colitis, gluten-free diet for Celiac Disease, Metronidazole or other antimicrobial for Giardiasis per guidance, bile acid sequestrant for bile acid diarrhoea, and stopping culprit medicines where safe (all dosing reference-only, needs-review). Oral rehydration, electrolyte correction and dietitian support; Loperamide only for symptom control where infection and inflammation are excluded.}}\n{{Refer to gastroenterology for alarm features, raised calprotectin, malabsorption or diagnostic uncertainty; monitor weight, nutrition, anaemia and electrolytes. Escalate urgently for dehydration, severe bleeding, fever, obstruction or toxic dilatation features. Safety-net for nocturnal diarrhoea, blood or weight loss developing during follow-up.}}",
+    "prognosis": "{{Depends on cause: functional diarrhoea is chronic but benign, while inflammatory, malabsorptive and neoplastic causes improve with specific treatment and worsen if diagnosis is delayed.}}",
+    "filters": {
+      "etiology": [
+        "Inflammatory bowel disease",
+        "Malabsorption",
+        "Chronic infection",
+        "Drug-induced"
+      ],
+      "clinical": [
+        "Loose stools over 4 weeks",
+        "Weight loss",
+        "Nocturnal diarrhoea"
+      ],
+      "diagnosis": [
+        "Faecal calprotectin",
+        "Coeliac serology",
+        "Stool studies",
+        "Colonoscopy"
+      ],
+      "treatment": [
+        "Cause-specific therapy",
+        "Rehydration",
+        "Dietitian support"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "V45-diverticulitis",
+    "name": "Diverticulitis",
+    "etiology": [
+      "{{Inflammation or microperforation of colonic diverticula in Diverticular Disease}}",
+      "{{Ageing, low-fibre diet, obesity, smoking, NSAIDs and immunosuppression increase risk}}",
+      "{{Faecalith obstruction of a diverticulum with bacterial overgrowth}}"
+    ],
+    "pathogenesis": "{{Increased intraluminal pressure herniates mucosa through the colonic wall forming diverticula, most often in the sigmoid colon; obstruction and microperforation cause pericolic inflammation ranging from uncomplicated phlegmon to abscess, fistula, obstruction and faecal Peritonitis.}}",
+    "morphology": "{{CT shows sigmoid wall thickening, pericolic fat stranding and diverticula, with abscess, extraluminal gas, fistula or free perforation in complicated disease. Colonoscopy after recovery may show diverticulosis and exclude Colorectal Carcinoma.}}",
+    "clinicalFeatures": "{{Left lower quadrant pain and tenderness, fever, altered bowel habit, nausea and urinary frequency from bladder irritation; a tender mass may be palpable. Danger signs: generalised peritonism, septic shock, pneumaturia or faecaluria suggesting colovesical fistula, vomiting and distension suggesting Bowel Obstruction, and heavy rectal bleeding. Differentials: Colorectal Carcinoma, Inflammatory Bowel Disease (IBD), ischaemic colitis, Acute Appendicitis in right-sided disease, and gynaecological or urinary infection.}}",
+    "diagnosis": "{{Vital signs, abdominal and rectal examination, full blood count, CRP, electrolytes, renal function, lactate and blood cultures if septic; urinalysis to exclude urinary infection. CT abdomen and pelvis with contrast confirms diagnosis and complications and is the expected test in moderate or severe presentations. Avoid colonoscopy and barium enema in acute inflammation.}}",
+    "treatment": "{{Uncomplicated disease in a well patient may be managed with fluids, analgesia, bowel rest or low-residue diet and oral antibiotics per local guidance such as Amoxicillin with clavulanic acid (Co-amoxiclav), with selected mild cases managed without antibiotics under specialist guidance (reference-only dosing, needs-review). Admit for intravenous antibiotics, fluids and monitoring if systemically unwell, immunocompromised or unable to tolerate oral intake. Abscess drainage, or surgery for perforation, Peritonitis, obstruction or failure to improve, with critical-care involvement.}}",
+    "management": "{{Escalate to general or colorectal surgery and interventional radiology for abscess, perforation, obstruction or deterioration. After recovery, arrange colonic evaluation to exclude Colorectal Carcinoma, advise fibre-rich diet, smoking cessation and weight management, and discuss elective surgery only for recurrent or complicated disease.}}",
+    "prognosis": "{{Most uncomplicated episodes resolve with conservative treatment; complicated disease with perforation or sepsis carries significant mortality, and recurrence occurs in a minority.}}",
+    "notes": "{{Cross-links: Diverticular Disease; Peritonitis; Bowel Obstruction; Colorectal Carcinoma; Inflammatory Bowel Disease (IBD); Sepsis. Left-sided pain with fever in an older adult is diverticulitis until proven otherwise, but cancer must be excluded after recovery.}}",
+    "filters": {
+      "etiology": [
+        "Diverticular Disease",
+        "Microperforation"
+      ],
+      "clinical": [
+        "Left lower quadrant pain",
+        "Fever",
+        "Altered bowel habit"
+      ],
+      "diagnosis": [
+        "CT abdomen pelvis",
+        "CRP"
+      ],
+      "treatment": [
+        "Antibiotics",
+        "Abscess drainage",
+        "Surgery if perforated"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V45-drug-induced-liver-injury",
+    "name": "Drug-induced liver injury",
+    "etiology": [
+      "{{Prescription medicines including antibiotics, antituberculous therapy, anticonvulsants, methotrexate and statins}}",
+      "{{Paracetamol poisoning with dose-dependent hepatocellular necrosis}}",
+      "{{Herbal supplements, bodybuilding products, recreational drugs and alcohol interactions}}",
+      "{{Idiosyncratic immune or metabolic reactions, unpredictable and not simply dose-related}}"
+    ],
+    "pathogenesis": "{{Drugs injure hepatocytes directly, via toxic metabolites, immune-mediated hepatitis, cholestasis from transporter inhibition, or vascular injury. Patterns are hepatocellular, cholestatic or mixed. Most cases resolve after drug withdrawal, but a minority progress to Acute Liver Failure with coagulopathy and Hepatic encephalopathy.}}",
+    "morphology": "{{Biopsy, where performed, may show hepatocyte necrosis, eosinophilic infiltrate, granulomas, cholestasis or duct loss depending on drug; imaging is often normal or shows fatty change, and excludes biliary obstruction. Ultrasound with Doppler assesses vessels and ducts.}}",
+    "clinicalFeatures": "{{Fatigue, nausea, anorexia, right upper quadrant discomfort, jaundice, dark urine, pale stools and itching in cholestatic injury; fever, rash and eosinophilia suggest hypersensitivity. Danger signs: confusion, vomiting, hypoglycaemia, bleeding or rapidly rising bilirubin and INR indicating Acute Liver Failure. Differentials: Viral Hepatitis, Autoimmune Hepatitis, biliary obstruction from choledocholithiasis, alcoholic hepatitis and ischaemic hepatitis.}}",
+    "diagnosis": "{{Detailed drug, supplement, alcohol and exposure timeline including start dates, doses and over-the-counter products; liver function pattern and R value, bilirubin, INR, albumin, full blood count with eosinophils, renal function and glucose. Viral hepatitis serology, autoimmune markers and ultrasound exclude other causes; causality scoring such as RUCAM supports assessment. Expected finding: liver injury temporally related to a culprit drug improving after withdrawal. Paracetamol level and timing where Paracetamol poisoning is possible.}}",
+    "treatment": "{{Stop the suspected culprit drug immediately and avoid rechallenge; do not stop essential medicines without specialist substitution planning. Acetylcysteine for Paracetamol poisoning per protocol and consideration in non-paracetamol Acute Liver Failure under specialist care (reference-only dosing, needs-review). Supportive care, correction of coagulopathy only for bleeding or procedures, and corticosteroid such as Prednisolone only for selected immune-mediated injury on hepatology advice. Early transplant-centre referral where INR rises, encephalopathy develops or Hy's law pattern is present.}}",
+    "management": "{{Admit where jaundiced, coagulopathic or symptomatic; monitor liver function, INR, glucose, renal function and mental state, and report the adverse reaction through pharmacovigilance systems. Document drug allergy prominently and counsel the patient to avoid the culprit and related compounds. Escalate to hepatology and critical care for any encephalopathy or organ failure.}}",
+    "prognosis": "{{Most drug-induced liver injury resolves within weeks to months of withdrawal; cholestatic injury may take longer, and progression to Acute Liver Failure carries high mortality without transplantation.}}",
+    "notes": "{{Cross-links: Acute Liver Failure; Hepatic encephalopathy; Paracetamol poisoning; Acetylcysteine; Viral Hepatitis; Autoimmune Hepatitis. Record population is adult in this catalogue entry, but drug-induced liver injury also affects children. Always ask about supplements and over-the-counter products.}}",
+    "filters": {
+      "etiology": [
+        "Prescription medicines",
+        "Paracetamol",
+        "Herbal supplements"
+      ],
+      "clinical": [
+        "Jaundice",
+        "Nausea",
+        "Itching",
+        "Dark urine"
+      ],
+      "diagnosis": [
+        "Drug timeline",
+        "Liver function pattern",
+        "INR",
+        "Viral serology"
+      ],
+      "treatment": [
+        "Stop culprit drug",
+        "Acetylcysteine if indicated",
+        "Transplant referral"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V45-drug-induced-liver-injury-PAEDS",
+    "name": "Drug-induced liver injury",
+    "etiology": "{{Prescription medicines including antibiotics, antituberculous therapy, anticonvulsants, methotrexate and statins}} {{Paracetamol poisoning with dose-dependent hepatocellular necrosis}} {{Herbal supplements, bodybuilding products, recreational drugs and alcohol interactions}} {{Idiosyncratic immune or metabolic reactions, unpredictable and not simply dose-related}}",
+    "pathogenesis": "{{Drugs injure hepatocytes directly, via toxic metabolites, immune-mediated hepatitis, cholestasis from transporter inhibition, or vascular injury. Patterns are hepatocellular, cholestatic or mixed. Most cases resolve after drug withdrawal, but a minority progress to Acute Liver Failure with coagulopathy and Hepatic encephalopathy.}}",
+    "clinicalFeatures": "{{Fatigue, nausea, anorexia, right upper quadrant discomfort, jaundice, dark urine, pale stools and itching in cholestatic injury; fever, rash and eosinophilia suggest hypersensitivity. Danger signs: confusion, vomiting, hypoglycaemia, bleeding or rapidly rising bilirubin and INR indicating Acute Liver Failure. Differentials: Viral Hepatitis, Autoimmune Hepatitis, biliary obstruction from choledocholithiasis, alcoholic hepatitis and ischaemic hepatitis.}}",
+    "diagnosis": {
+      "detailed": "{{Detailed drug, supplement, alcohol and exposure timeline including start dates, doses and over-the-counter products; liver function pattern and R value, bilirubin, INR, albumin, full blood count with eosinophils, renal function and glucose. Viral hepatitis serology, autoimmune markers and ultrasound exclude other causes; causality scoring such as RUCAM supports assessment. Expected finding: liver injury temporally related to a culprit drug improving after withdrawal. Paracetamol level and timing where Paracetamol poisoning is possible.}}",
+      "keywords": [
+        "Drug timeline",
+        "Liver function pattern",
+        "INR",
+        "Viral serology"
+      ]
+    },
+    "treatment": {
+      "nonPharmacological": [],
+      "pharmacological": []
+    },
+    "management": "{{Stop the suspected culprit drug immediately and avoid rechallenge; do not stop essential medicines without specialist substitution planning. Acetylcysteine for Paracetamol poisoning per protocol and consideration in non-paracetamol Acute Liver Failure under specialist care (reference-only dosing, needs-review). Supportive care, correction of coagulopathy only for bleeding or procedures, and corticosteroid such as Prednisolone only for selected immune-mediated injury on hepatology advice. Early transplant-centre referral where INR rises, encephalopathy develops or Hy's law pattern is present.}}\n{{Admit where jaundiced, coagulopathic or symptomatic; monitor liver function, INR, glucose, renal function and mental state, and report the adverse reaction through pharmacovigilance systems. Document drug allergy prominently and counsel the patient to avoid the culprit and related compounds. Escalate to hepatology and critical care for any encephalopathy or organ failure.}}",
+    "prognosis": "{{Most drug-induced liver injury resolves within weeks to months of withdrawal; cholestatic injury may take longer, and progression to Acute Liver Failure carries high mortality without transplantation.}}",
+    "filters": {
+      "etiology": [
+        "Prescription medicines",
+        "Paracetamol",
+        "Herbal supplements"
+      ],
+      "clinical": [
+        "Jaundice",
+        "Nausea",
+        "Itching",
+        "Dark urine"
+      ],
+      "diagnosis": [
+        "Drug timeline",
+        "Liver function pattern",
+        "INR",
+        "Viral serology"
+      ],
+      "treatment": [
+        "Stop culprit drug",
+        "Acetylcysteine if indicated",
+        "Transplant referral"
+      ]
+    },
+    "population": "paediatric"
   }
 ]

@@ -4311,5 +4311,2049 @@
       ]
     },
     "population": "paediatric"
+  },
+  {
+    "id": "V45-aphthous-ulcer-PAEDS",
+    "name": "Aphthous ulcer",
+    "etiology": "{{Idiopathic recurrent minor aphthous ulceration, minor trauma}} {{Iron, folate or vitamin B12 deficiency, coeliac disease}} {{Behcet disease, inflammatory bowel disease, HIV/immunodeficiency in severe cases}}",
+    "pathogenesis": "{{Immune-mediated mucosal ulceration with loss of epithelium and fibrinous base; recurrent minor ulcers heal without scar, major ulcers are larger/deeper and may scar.}}",
+    "clinicalFeatures": "{{Painful mouth ulcer affecting eating/speaking, usually under 1 cm healing in 7-14 days. Danger: ulcer over 3 weeks, induration, bleeding, weight loss, genital/eye inflammation, dysphagia - exclude malignancy/systemic disease. Differentials: herpes simplex stomatitis, Oral candidiasis, traumatic ulcer, squamous cell carcinoma, hand-foot-and-mouth disease.}}",
+    "diagnosis": {
+      "detailed": "{{Clinical diagnosis, size/number/site/duration, medication and systemic review; FBC, ferritin, folate/B12, coeliac serology if recurrent/severe, HIV test if risk, biopsy/referral for persistent indurated ulcer.}}",
+      "keywords": [
+        "Clinical diagnosis",
+        "Ferritin"
+      ]
+    },
+    "treatment": {
+      "nonPharmacological": [],
+      "pharmacological": []
+    },
+    "management": "{{Reassurance, avoid irritants, topical protective/anaesthetic or corticosteroid preparations per local formulary, correct deficiencies, treat systemic cause. Antibiotics/antifungals not indicated for uncomplicated aphthae.}}\n{{Trigger diary, dental hygiene, review if frequency/size increases, safety-net for non-healing ulcer beyond 3 weeks.}}",
+    "prognosis": "{{Minor aphthae self-limiting and recurrent; major/systemic forms cause nutritional and quality-of-life impact.}}",
+    "filters": {
+      "etiology": [
+        "Idiopathic",
+        "Nutrient deficiency"
+      ],
+      "clinical": [
+        "Painful mouth ulcer"
+      ],
+      "diagnosis": [
+        "Clinical diagnosis",
+        "Ferritin"
+      ],
+      "treatment": [
+        "Topical therapy",
+        "Correct deficiency"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "V45-dental-caries-PAEDS",
+    "name": "Dental caries",
+    "etiology": "{{Dental plaque bacteria metabolising free sugars to acid}} {{Frequent sugar intake, poor oral hygiene, low fluoride exposure}} {{Dry mouth, exposed roots, orthodontic appliances, socioeconomic barriers}}",
+    "pathogenesis": "{{Repeated acid demineralisation exceeds remineralisation, progressing from enamel white spot to cavitation into dentine/pulp, causing pulpitis and periapical infection if untreated.}}",
+    "clinicalFeatures": "{{Often painless early; sensitivity to sweet/cold, food trapping, visible hole, bad breath; severe throbbing night pain suggests irreversible pulpitis. Danger: facial swelling, fever, trismus, difficulty swallowing/breathing - spreading dental infection. Differentials: Gingivitis, dental erosion, cracked tooth, Aphthous ulcer, sinusitis pain.}}",
+    "diagnosis": {
+      "detailed": "{{Dental examination with drying/light, bitewing/periapical radiographs for approximal/periapical lesions, pulp vitality testing, diet/fluoride/saliva risk assessment.}}",
+      "keywords": [
+        "Dental examination",
+        "Bitewing radiograph"
+      ]
+    },
+    "treatment": {
+      "nonPharmacological": [],
+      "pharmacological": []
+    },
+    "management": "{{Fluoride toothpaste/varnish, diet sugar reduction, fissure sealants, minimally invasive restoration; pulp therapy or extraction for irreversible pulpitis/necrosis. Antibiotics only for spreading infection/systemic signs per protocol, not pain alone - definitive dental treatment required.}}\n{{Recall interval by risk, brushing/spit-not-rinse advice, smoking/alcohol review, dry-mouth management, school/workplace sugar exposure reduction.}}",
+    "prognosis": "{{Early lesions reversible; untreated caries leads to pain, tooth loss and occasionally life-threatening deep neck infection.}}",
+    "filters": {
+      "etiology": [
+        "Plaque",
+        "Sugar",
+        "Low fluoride"
+      ],
+      "clinical": [
+        "Tooth sensitivity",
+        "Cavity"
+      ],
+      "diagnosis": [
+        "Dental examination",
+        "Bitewing radiograph"
+      ],
+      "treatment": [
+        "Fluoride",
+        "Restoration",
+        "Extraction"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "V45-dental-trauma-PAEDS",
+    "name": "Dental trauma",
+    "etiology": "{{Falls, sport, road-traffic injury, assault}} {{Associated facial fracture, head injury, soft-tissue laceration}} {{Non-accidental injury in children with inconsistent history}}",
+    "pathogenesis": "{{Force fractures crown/root or displaces tooth in socket; avulsion tears periodontal ligament, and extra-oral dry time determines ligament cell survival and reimplantation success.}}",
+    "clinicalFeatures": "{{Tooth pain, bleeding, mobility, displacement, missing tooth, malocclusion. Danger: airway compromise, reduced consciousness, uncontrolled bleeding, aspirated tooth/fragment, eye/neurological injury. Differentials: facial fracture, temporomandibular dislocation, soft-tissue injury, Traumatic brain injury.}}",
+    "diagnosis": {
+      "detailed": "{{ABCDE and head/neck assessment, locate missing tooth/fragment, dental examination, periapical/panoramic radiographs, CT if facial fracture/aspiration suspected, tetanus status, safeguarding assessment in children.}}",
+      "keywords": [
+        "Dental radiograph",
+        "CT if indicated"
+      ]
+    },
+    "treatment": {
+      "nonPharmacological": [],
+      "pharmacological": []
+    },
+    "management": "{{Avulsed permanent tooth: handle by crown, rinse briefly if dirty, reimplant immediately or store in milk/saliva and urgent dental care - reference local protocol; do not reimplant primary tooth. Splint luxated/reimplanted teeth, pulp management, analgesia, antibiotics/tetanus per protocol, repair lacerations, refer oral surgery for alveolar/facial fractures.}}\n{{Dental follow-up for pulp necrosis, root resorption, ankylosis; mouthguard advice, document injury photographs/consent where appropriate, safeguarding referral if concern.}}",
+    "prognosis": "{{Prognosis best with immediate reimplantation and short dry time; delayed care risks tooth loss, infection and growth disturbance in children.}}",
+    "filters": {
+      "etiology": [
+        "Trauma",
+        "Sport",
+        "Assault"
+      ],
+      "clinical": [
+        "Missing tooth",
+        "Bleeding",
+        "Mobility"
+      ],
+      "diagnosis": [
+        "Dental radiograph",
+        "CT if indicated"
+      ],
+      "treatment": [
+        "Reimplantation",
+        "Splinting"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "V45-gingivitis-PAEDS",
+    "name": "Gingivitis",
+    "etiology": "{{Dental plaque accumulation at gum margin}} {{Smoking, Diabetes mellitus, hormonal change in pregnancy/puberty}} {{Mouth breathing, ill-fitting appliances, drugs causing gingival enlargement}}",
+    "pathogenesis": "{{Plaque biofilm triggers reversible gingival inflammation without attachment loss; persistent inflammation in susceptible hosts progresses to periodontitis with bone loss.}}",
+    "clinicalFeatures": "{{Bleeding on brushing, sore/red gums, halitosis, bad taste. Danger: fever, facial swelling, ulcerated necrotic gums, loose teeth, uncontrolled diabetes. Differentials: periodontitis, Oral candidiasis, Aphthous ulcer, leukaemia infiltration, scurvy.}}",
+    "diagnosis": {
+      "detailed": "{{Dental/periodontal examination, bleeding on probing, plaque score, periodontal charting and radiographs if attachment loss suspected; HbA1c/smoking review, medication review.}}",
+      "keywords": [
+        "Periodontal examination"
+      ]
+    },
+    "treatment": {
+      "nonPharmacological": [],
+      "pharmacological": []
+    },
+    "management": "{{Professional plaque/calculus removal, tailored brushing/interdental cleaning, fluoride toothpaste, smoking cessation, diabetes control; short-term chlorhexidine only dental advice. Antibiotics not for uncomplicated gingivitis.}}\n{{Maintenance recall, technique reinforcement, monitor progression to periodontitis, pregnancy dental care, review gingival-enlarging drugs with prescriber.}}",
+    "prognosis": "{{Fully reversible with plaque control; untreated susceptible patients progress to periodontitis and tooth loss.}}",
+    "filters": {
+      "etiology": [
+        "Plaque",
+        "Smoking",
+        "Diabetes mellitus"
+      ],
+      "clinical": [
+        "Bleeding gums",
+        "Halitosis"
+      ],
+      "diagnosis": [
+        "Periodontal examination"
+      ],
+      "treatment": [
+        "Plaque removal",
+        "Oral hygiene"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "V45-oral-candidiasis-PAEDS",
+    "name": "Oral candidiasis",
+    "etiology": "{{Candida albicans overgrowth after antibiotics or inhaled corticosteroids}} {{Diabetes mellitus, HIV/immunodeficiency, chemotherapy, dentures}} {{Dry mouth, iron deficiency, broad-spectrum antibiotics}}",
+    "pathogenesis": "{{Disrupted oral ecology/immunity allows Candida albicans pseudohyphae to invade superficial epithelium, forming removable white plaques or erythematous atrophic areas.}}",
+    "clinicalFeatures": "{{Sore mouth, altered taste, cottony feeling, dysphagia if oesophageal extension, denture discomfort. Danger: dysphagia/odynophagia, weight loss, fever, neutropenia, inability to swallow. Differentials: Aphthous ulcer, oral lichen planus, leukoplakia, herpes stomatitis, milk residue in infants.}}",
+    "diagnosis": {
+      "detailed": "{{Clinical appearance and scrape test, denture/inhaler/medication review, glucose/HbA1c, HIV test if unexplained/recurrent, FBC/immune review; swab/culture if refractory, endoscopy if oesophageal symptoms.}}",
+      "keywords": [
+        "Clinical diagnosis",
+        "HbA1c"
+      ]
+    },
+    "treatment": {
+      "nonPharmacological": [],
+      "pharmacological": []
+    },
+    "management": "{{Topical antifungal per local formulary for mild disease, systemic fluconazole for extensive/oesophageal/immunocompromised per protocol with interaction check; rinse mouth after inhaled steroids, denture hygiene/removal at night, correct hyperglycaemia. Reference-only dosing - verify local protocol.}}\n{{Review antibiotics/steroids necessity, oral hygiene, smoking, nutrition, follow-up if not resolving in 1-2 weeks, investigate underlying immunodeficiency if recurrent without cause.}}",
+    "prognosis": "{{Usually resolves with antifungal and cause correction; recurrence signals ongoing local/systemic predisposition.}}",
+    "filters": {
+      "etiology": [
+        "Candida albicans",
+        "Antibiotics",
+        "Immunodeficiency"
+      ],
+      "clinical": [
+        "White plaques",
+        "Sore mouth"
+      ],
+      "diagnosis": [
+        "Clinical diagnosis",
+        "HbA1c"
+      ],
+      "treatment": [
+        "Antifungal",
+        "Denture hygiene"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "V45-periapical-abscess-PAEDS",
+    "name": "Periapical abscess",
+    "etiology": "{{Dental caries with pulp necrosis and bacterial invasion of root apex}} {{Cracked tooth, deep restoration or dental trauma}} {{Failed root-canal treatment or periodontal-endodontic lesion}}",
+    "pathogenesis": "{{Polymicrobial oral bacteria, including streptococci and anaerobes, spread from necrotic pulp to periapical bone forming pus; infection can extend to facial spaces, orbit, cavernous sinus or neck.}}",
+    "clinicalFeatures": "{{Severe throbbing tooth pain, tenderness to biting/percussion, tooth feels raised, bad taste, gum swelling, fever and facial swelling. Danger: trismus, drooling, dysphagia, voice change, eye swelling/vision change, neck swelling, sepsis. Differentials: Pulpitis, Periodontitis, Pericoronitis, sinusitis, salivary gland infection.}}",
+    "diagnosis": {
+      "detailed": "{{Dental examination and periapical/panoramic radiograph showing widened periodontal ligament or periapical radiolucency; vitality testing often negative. CT neck/face with contrast if deep-space spread, eye involvement or airway concern; bloods/cultures if systemically unwell.}}",
+      "keywords": [
+        "Dental radiograph",
+        "CT if spreading"
+      ]
+    },
+    "treatment": {
+      "nonPharmacological": [],
+      "pharmacological": []
+    },
+    "management": "{{Definitive source control by dentist: drain abscess, root-canal treatment or extraction; analgesia with Paracetamol and Ibuprofen if safe. Antibiotics such as Amoxicillin, with Metronidazole for spreading/anaerobic infection, only as adjunct when systemic spread, immunocompromise or drainage delayed, per local protocol. Emergency airway/ENT/maxillofacial escalation for deep neck or orbital spread.}}\n{{Complete dental treatment, oral hygiene, fluoride and caries prevention, review if swelling or fever persists; admit for IV therapy and observation if spreading infection.}}",
+    "prognosis": "{{Usually resolves after drainage and tooth treatment; delayed care risks Ludwig angina, mediastinitis, cavernous sinus thrombosis and Sepsis.}}",
+    "filters": {
+      "etiology": [
+        "Dental caries",
+        "Pulp necrosis",
+        "Anaerobes"
+      ],
+      "clinical": [
+        "Tooth pain",
+        "Facial swelling",
+        "Fever"
+      ],
+      "diagnosis": [
+        "Dental radiograph",
+        "CT if spreading"
+      ],
+      "treatment": [
+        "Drainage",
+        "Extraction",
+        "Root canal"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "V45-pulpitis-PAEDS",
+    "name": "Pulpitis",
+    "etiology": "{{Deep dental caries reaching pulp}} {{Cracked tooth, leaking restoration, repeated dental procedures or trauma}} {{Severe attrition/erosion exposing dentine and pulp}}",
+    "pathogenesis": "{{Bacterial toxins and inflammation raise pressure inside rigid pulp chamber; reversible inflammation may settle, irreversible pulpitis progresses to necrosis and Periapical abscess.}}",
+    "clinicalFeatures": "{{Reversible: brief sharp pain to cold/sweet that settles quickly. Irreversible: spontaneous throbbing pain, lingering pain after cold, pain worse lying flat or at night, referred pain. Danger: facial swelling, fever, trismus suggests abscess spread. Differentials: Periapical abscess, dentine hypersensitivity, cracked tooth, sinusitis, Temporomandibular disorder, trigeminal neuralgia.}}",
+    "diagnosis": {
+      "detailed": "{{Dental history and examination, cold/electric vitality testing (lingering exaggerated response in irreversible pulpitis), percussion, bite test and radiograph for caries depth/periapical change. Identify the causative tooth before treatment.}}",
+      "keywords": [
+        "Vitality testing",
+        "Dental radiograph"
+      ]
+    },
+    "treatment": {
+      "nonPharmacological": [],
+      "pharmacological": []
+    },
+    "management": "{{Analgesia with Paracetamol and Ibuprofen if safe. Dentist removes caries and places restoration/pulp cap if reversible; irreversible pulpitis needs pulpotomy, root-canal treatment or extraction. Antibiotics do not treat pulpitis without spreading infection.}}\n{{Definitive dental restoration, fluoride and diet advice, review persistent pain for missed canal, crack or periapical disease.}}",
+    "prognosis": "{{Reversible pulpitis can heal; irreversible pulpitis does not resolve without dental intervention and may progress to abscess.}}",
+    "filters": {
+      "etiology": [
+        "Dental caries",
+        "Cracked tooth",
+        "Trauma"
+      ],
+      "clinical": [
+        "Lingering cold pain",
+        "Night pain"
+      ],
+      "diagnosis": [
+        "Vitality testing",
+        "Dental radiograph"
+      ],
+      "treatment": [
+        "Restoration",
+        "Root canal",
+        "Extraction"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "V45-sialadenitis-PAEDS",
+    "name": "Sialadenitis",
+    "etiology": "{{Bacterial infection, often Staphylococcus aureus, in dehydrated or postoperative patients}} {{Duct obstruction by Salivary gland stone or stricture}} {{Viral causes including mumps; autoimmune Sjögren syndrome predisposes}} {{Xerostomia from medicines, radiotherapy or Diabetes mellitus}}",
+    "pathogenesis": "{{Reduced salivary flow and duct obstruction allow oral bacteria to ascend into gland, causing acute suppurative inflammation and sometimes abscess.}}",
+    "clinicalFeatures": "{{Acute painful gland swelling, fever, malaise, dry mouth, foul taste and pus at duct opening; trismus or dysphagia in severe disease. Danger: floor-of-mouth swelling, drooling, airway compromise, sepsis, facial nerve weakness. Differentials: Salivary gland stone, mumps, lymphadenitis, dental abscess, salivary tumour, Sjögren syndrome flare.}}",
+    "diagnosis": {
+      "detailed": "{{Examine gland, duct orifice, mouth and hydration; ultrasound for stone/abscess, CT neck with contrast if deep spread or no improvement. Bloods, cultures of pus/blood if febrile; glucose and medicine review.}}",
+      "keywords": [
+        "Ultrasound",
+        "CT neck"
+      ]
+    },
+    "treatment": {
+      "nonPharmacological": [],
+      "pharmacological": []
+    },
+    "management": "{{Rehydration, warm compress, massage, sialogogues and oral hygiene; antibiotics covering staphylococci and oral anaerobes per local protocol, IV if severe. Drain abscess and remove obstructing stone by specialist; escalate airway swelling immediately.}}\n{{Correct dehydration and xerostomia causes, dental care, investigate recurrent episodes for stone, stricture or Sjögren syndrome.}}",
+    "prognosis": "{{Usually resolves with fluids, antibiotics and drainage of obstruction; abscess or deep-neck spread can be life-threatening.}}",
+    "filters": {
+      "etiology": [
+        "Staphylococcus aureus",
+        "Stone obstruction",
+        "Dehydration"
+      ],
+      "clinical": [
+        "Painful gland swelling",
+        "Pus from duct",
+        "Fever"
+      ],
+      "diagnosis": [
+        "Ultrasound",
+        "CT neck"
+      ],
+      "treatment": [
+        "Antibiotics",
+        "Hydration",
+        "Drainage"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "V45-alcohol-intoxication-PAEDS",
+    "name": "Alcohol intoxication",
+    "etiology": "{{Acute ethanol ingestion, often binge drinking; tolerance varies widely}} {{Co-ingestion of benzodiazepines, opioids or other sedatives}} {{Hypoglycaemia, head injury or infection mimicking or accompanying intoxication}}",
+    "pathogenesis": "{{Ethanol enhances GABA and inhibits NMDA signalling causing disinhibition, ataxia, vomiting, respiratory depression and coma; impaired gluconeogenesis can cause hypoglycaemia.}}",
+    "clinicalFeatures": "{{Slurred speech, ataxia, disinhibition or aggression, vomiting, hypothermia, reduced GCS and slow breathing in severe poisoning. Danger: airway obstruction, aspiration, hypoglycaemia, seizures, head injury, co-ingestants. Differentials: hypoglycaemia, opioid or Benzodiazepine overdose, stroke, head injury, sepsis, postictal state.}}",
+    "diagnosis": {
+      "detailed": "{{ABCDE, GCS, glucose immediately, temperature, pupils, trauma survey, alcohol and co-ingestant history, collateral history; blood gas, electrolytes, liver tests and ethanol level only if diagnostic uncertainty. CT head if focal signs, trauma, seizure or failure to improve as expected.}}",
+      "keywords": [
+        "Glucose",
+        "ABCDE",
+        "CT if indicated"
+      ]
+    },
+    "treatment": {
+      "nonPharmacological": [],
+      "pharmacological": []
+    },
+    "management": "{{Protect airway, recovery position if breathing adequately, suction and oxygen as needed, treat hypoglycaemia with glucose, warm patient, IV fluids if dehydrated, Thiamine for at-risk chronic drinkers per local protocol. No role for activated charcoal or flumazenil/naloxone unless specific co-ingestion. Escalate to airway support/ICU for coma or hypoventilation.}}\n{{Observe until sober, safe and ambulant; assess withdrawal risk, safeguarding, brief alcohol intervention and referral for alcohol dependence; do not discharge to unsafe setting.}}",
+    "prognosis": "{{Most recover with supportive care; aspiration, trauma and respiratory depression cause death.}}",
+    "filters": {
+      "etiology": [
+        "Ethanol",
+        "Sedative co-ingestion"
+      ],
+      "clinical": [
+        "Ataxia",
+        "Vomiting",
+        "Reduced GCS"
+      ],
+      "diagnosis": [
+        "Glucose",
+        "ABCDE",
+        "CT if indicated"
+      ],
+      "treatment": [
+        "Airway support",
+        "Glucose",
+        "Thiamine"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "V45-benzodiazepine-overdose-PAEDS",
+    "name": "Benzodiazepine overdose",
+    "etiology": "{{Intentional or accidental excess of Diazepam, Lorazepam, Clonazepam or related agents}} {{Co-ingestion with alcohol, opioids or other sedatives greatly increases risk}} {{Elderly, liver disease and sleep apnoea increase sensitivity}}",
+    "pathogenesis": "{{Positive modulation of GABA-A receptors depresses consciousness and respiratory drive, especially with other sedatives; pure benzodiazepine overdose is usually less lethal than mixed overdose.}}",
+    "clinicalFeatures": "{{Drowsiness, slurred speech, ataxia, nystagmus, reduced GCS, hypoventilation and hypotension in severe or mixed poisoning. Danger: airway obstruction, aspiration, co-ingestant toxicity, withdrawal seizures if reversed. Differentials: Alcohol intoxication, opioid overdose, hypoglycaemia, stroke, postictal state.}}",
+    "diagnosis": {
+      "detailed": "{{ABCDE, GCS, respiratory rate, oxygen saturation/capnography, glucose, temperature and ECG; history of agent, amount, timing and co-ingestants, collateral and prescription records. Blood gas and electrolytes; toxicology screens rarely change acute care.}}",
+      "keywords": [
+        "ABCDE",
+        "Glucose",
+        "Blood gas"
+      ]
+    },
+    "treatment": {
+      "nonPharmacological": [],
+      "pharmacological": []
+    },
+    "management": "{{Support airway and ventilation, oxygen, recovery position and observation; treat hypoglycaemia. Flumazenil only on specialist/poison-centre advice in selected pure benzodiazepine poisoning without dependence or proconvulsant co-ingestion, because it can precipitate seizures. Naloxone only if opioid co-ingestion suspected.}}\n{{Monitor until alert and breathing normally, assess self-harm risk and safeguarding, review prescribing and dependence, taper plan rather than abrupt cessation in chronic users.}}",
+    "prognosis": "{{Pure overdose usually recovers with supportive care; mixed sedative overdose can cause fatal respiratory depression.}}",
+    "filters": {
+      "etiology": [
+        "Benzodiazepines",
+        "Alcohol co-ingestion",
+        "Opioid co-ingestion"
+      ],
+      "clinical": [
+        "Sedation",
+        "Hypoventilation",
+        "Ataxia"
+      ],
+      "diagnosis": [
+        "ABCDE",
+        "Glucose",
+        "Blood gas"
+      ],
+      "treatment": [
+        "Ventilatory support",
+        "Observation",
+        "Flumazenil selected cases"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "V45-heat-exhaustion-PAEDS",
+    "name": "Heat exhaustion",
+    "etiology": "{{Exertion or prolonged exposure in hot humid environment}} {{Dehydration, alcohol, sleep deprivation and poor acclimatisation}} {{Medicines impairing sweating or circulation, obesity, cardiovascular disease and old age}}",
+    "pathogenesis": "{{Heat gain exceeds dissipation causing volume and salt depletion, peripheral vasodilation and cardiovascular strain; core temperature may be normal or moderately raised without the organ dysfunction of heat stroke.}}",
+    "clinicalFeatures": "{{Thirst, headache, dizziness, nausea, vomiting, muscle cramps, heavy sweating, pale clammy skin, tachycardia and postural hypotension; consciousness usually intact. Danger: confusion, hot dry skin, seizures or very high temperature indicates heat stroke. Differentials: heat stroke, sepsis, hypoglycaemia, Alcohol intoxication, thyrotoxicosis, gastroenteritis.}}",
+    "diagnosis": {
+      "detailed": "{{ABCDE, core temperature, pulse, blood pressure lying/standing, glucose, electrolytes, renal function, creatine kinase and urine output if unwell; history of exertion, fluids, medicines and co-morbidities. ECG if chest pain or syncope.}}",
+      "keywords": [
+        "Core temperature",
+        "Electrolytes",
+        "Renal function"
+      ]
+    },
+    "treatment": {
+      "nonPharmacological": [],
+      "pharmacological": []
+    },
+    "management": "{{Move to cool shade, loosen clothing, active cooling with fanning/wet towels, oral rehydration with electrolyte fluids if alert and not vomiting; IV isotonic fluids if hypotensive, vomiting or unable to drink, per protocol. Avoid Paracetamol for environmental hyperthermia. Escalate urgently and cool rapidly if heat stroke suspected.}}\n{{Observe until symptoms, pulse and blood pressure normalise; advise graded return to heat/exercise, hydration and medicine review; admit if AKI, electrolyte disturbance or persistent vomiting.}}",
+    "prognosis": "{{Usually recovers within hours; progression to heat stroke can cause multi-organ failure and death.}}",
+    "filters": {
+      "etiology": [
+        "Heat exposure",
+        "Exertion",
+        "Dehydration"
+      ],
+      "clinical": [
+        "Cramps",
+        "Dizziness",
+        "Tachycardia"
+      ],
+      "diagnosis": [
+        "Core temperature",
+        "Electrolytes",
+        "Renal function"
+      ],
+      "treatment": [
+        "Cooling",
+        "Oral rehydration",
+        "IV fluids"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "V45-iron-poisoning-PAEDS",
+    "name": "Iron poisoning",
+    "etiology": "{{Accidental ingestion of Ferrous sulfate or multivitamin iron tablets by children, mistaken for sweets}} {{Intentional overdose in adolescents/adults}} {{Chronic excess from repeated dosing or transfusion is a different syndrome}}",
+    "pathogenesis": "{{Free iron causes corrosive gastrointestinal injury, mitochondrial dysfunction, vasodilation, capillary leak, hepatic necrosis and metabolic acidosis.}}",
+    "clinicalFeatures": "{{Early vomiting, abdominal pain, diarrhoea and haematemesis; apparent recovery phase, then shock, metabolic acidosis, coagulopathy, liver failure and coma in severe poisoning. Danger: hypotension, reduced consciousness, severe acidosis, GI bleeding. Differentials: other corrosive ingestion, gastroenteritis, sepsis, Salicylate poisoning, diabetic ketoacidosis.}}",
+    "diagnosis": {
+      "detailed": "{{ABCDE, estimate elemental iron ingested per kilogram, timing and formulation, glucose, blood gas/lactate, electrolytes, renal/liver function, coagulation and serum iron timed per poison-centre advice; abdominal radiograph may show radiopaque tablets but absence does not exclude ingestion.}}",
+      "keywords": [
+        "Serum iron",
+        "Blood gas",
+        "Abdominal radiograph"
+      ]
+    },
+    "treatment": {
+      "nonPharmacological": [],
+      "pharmacological": []
+    },
+    "management": "{{Poison centre immediately, IV fluid resuscitation, correct acidosis/electrolytes, antiemetic and transfusion as needed; whole-bowel irrigation only specialist-directed for retained tablets. Desferrioxamine chelation for severe systemic toxicity per protocol, with monitoring for hypotension and infection; activated charcoal does not bind iron well.}}\n{{Observe for delayed hepatic and GI complications, safeguarding and safe-storage advice for children, psychiatric assessment after intentional overdose, follow-up liver function and gastric outlet symptoms.}}",
+    "prognosis": "{{Mild ingestion recovers; severe poisoning can cause shock, liver failure and death, and late GI strictures.}}",
+    "filters": {
+      "etiology": [
+        "Iron tablets",
+        "Accidental ingestion"
+      ],
+      "clinical": [
+        "Vomiting",
+        "Shock",
+        "Metabolic acidosis"
+      ],
+      "diagnosis": [
+        "Serum iron",
+        "Blood gas",
+        "Abdominal radiograph"
+      ],
+      "treatment": [
+        "Desferrioxamine",
+        "Fluid resuscitation",
+        "Whole-bowel irrigation"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "V45-rib-fracture-PAEDS",
+    "name": "Rib fracture",
+    "etiology": "{{Blunt chest trauma from falls, road-traffic collisions or assault}} {{Coughing, osteoporosis or metastatic bone disease causing pathological fracture}} {{Cardiopulmonary resuscitation and contact sports}}",
+    "pathogenesis": "{{Fractured ribs cause pain and splinting, reducing ventilation and cough, leading to atelectasis and pneumonia; underlying lung, pleura, spleen or liver may be injured.}}",
+    "clinicalFeatures": "{{Localised chest pain worse on breathing/coughing, tenderness, crepitus, bruising, shallow breathing and hypoxia. Danger: respiratory distress, flail chest, absent breath sounds, tracheal deviation, shock, haemoptysis, abdominal pain. Differentials: pneumothorax, pulmonary contusion, myocardial contusion, costochondritis, pneumonia, pulmonary embolism.}}",
+    "diagnosis": {
+      "detailed": "{{ABCDE, oxygen saturation, respiratory examination, analgesia assessment; chest radiograph and eFAST, CT chest if multiple fractures, high-energy trauma, hypoxia or associated injury. Blood gas, ECG and abdominal assessment as indicated; older adults need frailty and pneumonia risk assessment.}}",
+      "keywords": [
+        "Chest radiograph",
+        "CT chest",
+        "Blood gas"
+      ]
+    },
+    "treatment": {
+      "nonPharmacological": [],
+      "pharmacological": []
+    },
+    "management": "{{Oxygen if hypoxic, multimodal analgesia with Paracetamol and opioid if needed, regional anaesthetic block for severe/multiple fractures per protocol, physiotherapy and incentive spirometry. Treat pneumothorax/haemothorax, ventilatory support for flail/respiratory failure, surgical fixation in selected cases. No routine rib strapping.}}\n{{Early mobilisation, breathing exercises, vaccination review, osteoporosis assessment after low-trauma fracture, safety-net for fever, worsening breathlessness or uncontrolled pain.}}",
+    "prognosis": "{{Most heal in weeks; elderly and multiple fractures carry high pneumonia and mortality risk.}}",
+    "filters": {
+      "etiology": [
+        "Blunt trauma",
+        "Osteoporosis",
+        "Falls"
+      ],
+      "clinical": [
+        "Chest pain",
+        "Splinting",
+        "Hypoxia"
+      ],
+      "diagnosis": [
+        "Chest radiograph",
+        "CT chest",
+        "Blood gas"
+      ],
+      "treatment": [
+        "Analgesia",
+        "Physiotherapy",
+        "Regional block"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "V45-salicylate-poisoning-PAEDS",
+    "name": "Salicylate poisoning",
+    "etiology": "{{Intentional Aspirin overdose or accidental ingestion in children}} {{Chronic salicylism from repeated analgesic use, topical methyl salicylate or renal impairment}} {{Enteric-coated or modified-release preparations causing delayed absorption}}",
+    "pathogenesis": "{{Salicylate stimulates respiratory centre, uncouples oxidative phosphorylation and inhibits Krebs cycle enzymes, causing hyperventilation, fever, metabolic acidosis, cerebral and pulmonary oedema.}}",
+    "clinicalFeatures": "{{Tinnitus, deafness, nausea, vomiting, sweating, hyperventilation, fever, agitation, confusion, seizures and coma; children develop acidosis earlier. Danger: reduced consciousness, pulmonary oedema, severe acidosis, hypokalaemia, renal failure. Differentials: sepsis, diabetic ketoacidosis, Iron poisoning, methanol poisoning, thyrotoxicosis, anxiety hyperventilation.}}",
+    "diagnosis": {
+      "detailed": "{{ABCDE, glucose, serial salicylate concentrations, blood gas, electrolytes, renal function, coagulation and ECG; dose, formulation and timing, co-ingestants. ABG often shows respiratory alkalosis with metabolic acidosis; rising level suggests ongoing absorption.}}",
+      "keywords": [
+        "Serial salicylate level",
+        "Blood gas",
+        "Electrolytes"
+      ]
+    },
+    "treatment": {
+      "nonPharmacological": [],
+      "pharmacological": []
+    },
+    "management": "{{Poison centre and critical care; activated charcoal only if early, airway protected and advised. IV fluids, correct potassium and glucose, urinary alkalinisation with Sodium bicarbonate per specialist protocol to enhance elimination, avoid intubation if possible because loss of hyperventilation worsens acidosis; if ventilated match minute ventilation. Haemodialysis for severe acidosis, coma, pulmonary oedema, renal failure or very high levels.}}\n{{Serial levels/gases until falling and clinically well, monitor electrolytes and fluid balance, psychiatric assessment, review analgesic access and chronic pain management.}}",
+    "prognosis": "{{Early treatment usually recovers; severe poisoning causes cerebral/pulmonary oedema and death.}}",
+    "filters": {
+      "etiology": [
+        "Aspirin overdose",
+        "Chronic salicylism"
+      ],
+      "clinical": [
+        "Tinnitus",
+        "Hyperventilation",
+        "Fever"
+      ],
+      "diagnosis": [
+        "Serial salicylate level",
+        "Blood gas",
+        "Electrolytes"
+      ],
+      "treatment": [
+        "Urinary alkalinisation",
+        "Haemodialysis",
+        "Activated charcoal"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "V45-smoke-inhalation-injury-PAEDS",
+    "name": "Smoke inhalation injury",
+    "etiology": "{{Fire in enclosed space, prolonged smoke exposure and facial burns}} {{Carbon monoxide and hydrogen cyanide in combustion products}} {{Steam or hot gas inhalation; associated cutaneous burns}}",
+    "pathogenesis": "{{Heat injures upper airway causing oedema; soot and chemicals injure lower airways and alveoli; carbon monoxide and cyanide impair oxygen delivery and cellular respiration.}}",
+    "clinicalFeatures": "{{Soot around nose/mouth, singed nasal hairs, hoarseness, stridor, cough, wheeze, dyspnoea, headache, confusion and reduced consciousness. Danger: progressive airway oedema, hypoxia, carbon monoxide poisoning, cyanide toxicity, burns shock. Differentials: asthma, pulmonary oedema, carbon monoxide poisoning alone, anaphylaxis, pneumonia.}}",
+    "diagnosis": {
+      "detailed": "{{ABCDE, airway inspection, oxygen saturation may be falsely normal with carbon monoxide; carboxyhaemoglobin, blood gas/lactate, glucose, ECG, chest radiograph and bronchoscopy by specialists. Assess burn size/depth, exposure history, enclosed space and loss of consciousness.}}",
+      "keywords": [
+        "Carboxyhaemoglobin",
+        "Blood gas",
+        "Bronchoscopy"
+      ]
+    },
+    "treatment": {
+      "nonPharmacological": [],
+      "pharmacological": []
+    },
+    "management": "{{Remove from exposure, high-flow Oxygen, early anaesthetic/ENT assessment and intubation before oedema closes airway if signs progress; humidified oxygen, bronchodilators, suction and ventilation as needed. Treat carbon monoxide with oxygen and cyanide toxicity with specialist antidote such as Hydroxocobalamin per protocol; burns fluid resuscitation and referral to burns centre.}}\n{{ICU monitoring for delayed pulmonary oedema/ARDS and pneumonia, physiotherapy, eye and skin care, psychological support and fire-safety advice.}}",
+    "prognosis": "{{Ranges from mild irritation to fatal airway obstruction and ARDS; early airway decision is decisive.}}",
+    "filters": {
+      "etiology": [
+        "Enclosed-space fire",
+        "Carbon monoxide",
+        "Cyanide"
+      ],
+      "clinical": [
+        "Soot",
+        "Hoarseness",
+        "Stridor"
+      ],
+      "diagnosis": [
+        "Carboxyhaemoglobin",
+        "Blood gas",
+        "Bronchoscopy"
+      ],
+      "treatment": [
+        "High-flow oxygen",
+        "Early intubation",
+        "Hydroxocobalamin"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "V45-acute-laryngitis-PAEDS",
+    "name": "Acute laryngitis",
+    "etiology": "{{Viral upper respiratory infection}} {{Voice overuse, shouting and coughing}} {{Irritants: smoke, dust, reflux and inhaled steroids}} {{Bacterial superinfection, uncommon}} {{Allergy and angioedema mimics}}",
+    "pathogenesis": "{{Acute inflammation and oedema of the vocal cords impair vibration and closure, causing hoarseness and cough, usually self-limited over days to a few weeks. In children the narrower airway makes croup/laryngotracheitis more dangerous than adult laryngitis.}}",
+    "clinicalFeatures": "{{Hoarseness, weak/whispering voice, sore throat, dry cough, throat clearing and mild fever. Danger signs are stridor, drooling, dyspnoea, haemoptysis, neck swelling, immunocompromise and hoarseness persisting beyond about 3 weeks. Differentials include Laryngeal oedema, epiglottitis, croup, foreign body, reflux and laryngeal cancer when persistent.}}",
+    "diagnosis": {
+      "detailed": "{{Usually clinical from history and voice change with normal breathing; examine ears/nose/throat and neck, assess airway, and arrange laryngoscopy if persistent, recurrent, haemoptysis, smoking risk or airway concern. Cultures/imaging are not routine.}}",
+      "keywords": [
+        "Clinical assessment",
+        "Laryngoscopy if persistent"
+      ]
+    },
+    "treatment": {
+      "nonPharmacological": [],
+      "pharmacological": []
+    },
+    "management": "{{Voice rest, hydration, humidified air, Paracetamol per protocol, stop smoking/irritants and treat reflux/rhinitis; antibiotics and steroids are not routine for uncomplicated viral disease. Escalate urgently for airway compromise and refer ENT for persistent hoarseness.}}\n{{Safety-net for breathing difficulty, drooling or worsening fever, advise gentle voice use rather than whispering/shouting, review inhaler technique and spacer/rinse for inhaled steroids.}}",
+    "prognosis": "{{Most resolve within 1-3 weeks; persistent hoarseness needs exclusion of structural or malignant disease.}}",
+    "filters": {
+      "etiology": [
+        "Viral URTI",
+        "Voice overuse",
+        "Irritants",
+        "Reflux"
+      ],
+      "clinical": [
+        "Hoarseness",
+        "Sore throat",
+        "Dry cough"
+      ],
+      "diagnosis": [
+        "Clinical assessment",
+        "Laryngoscopy if persistent"
+      ],
+      "treatment": [
+        "Voice rest",
+        "Hydration",
+        "Analgesia"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "V45-cerumen-impaction-PAEDS",
+    "name": "Cerumen impaction",
+    "etiology": "{{Excess or hard cerumen production}} {{Cotton buds pushing wax deeper}} {{Narrow ear canal, hearing aids and earbuds}} {{Age-related drier wax}} {{Skin conditions of the ear canal}}",
+    "pathogenesis": "{{Cerumen normally migrates outwards; impaction occurs when production, canal anatomy or instrumentation blocks migration, occluding the canal and causing Conductive hearing loss. It also prevents tympanic membrane assessment.}}",
+    "clinicalFeatures": "{{Hearing reduction, fullness, tinnitus, itch, mild pain, dizziness or cough from vagal stimulation. Danger signs are severe pain, discharge, fever, bleeding, known perforation, previous ear surgery and hearing loss persisting after clearance. Differentials include Otitis externa, middle-ear effusion, Cholesteatoma and Sensorineural hearing loss.}}",
+    "diagnosis": {
+      "detailed": "{{Otoscopy showing occlusive wax; assess hearing before/after removal and inspect drum once clear. Audiometry if hearing loss persists, and microscopy/ENT referral for perforation, surgery history, only hearing ear or failed removal.}}",
+      "keywords": [
+        "Otoscopy",
+        "Audiometry if persists"
+      ]
+    },
+    "treatment": {
+      "nonPharmacological": [],
+      "pharmacological": []
+    },
+    "management": "{{Cerumenolytics such as olive oil or sodium bicarbonate drops per protocol, then irrigation, microsuction or manual removal by trained clinician; avoid irrigation with perforation, infection, previous surgery or severe pain. Do not use cotton buds or ear candling.}}\n{{Advise against inserting objects, hearing-aid hygiene, periodic clearance for recurrent impaction and return if pain, discharge or persistent hearing loss/tinnitus.}}",
+    "prognosis": "{{Usually immediately reversible; recurrence is common and complications are mainly from unsafe removal attempts.}}",
+    "filters": {
+      "etiology": [
+        "Hard wax",
+        "Cotton buds",
+        "Hearing aids",
+        "Narrow canal"
+      ],
+      "clinical": [
+        "Hearing reduction",
+        "Fullness",
+        "Tinnitus"
+      ],
+      "diagnosis": [
+        "Otoscopy",
+        "Audiometry if persists"
+      ],
+      "treatment": [
+        "Cerumenolytics",
+        "Irrigation/microsuction"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "V45-cholesteatoma-PAEDS",
+    "name": "Cholesteatoma",
+    "etiology": "{{Chronic suppurative otitis media with marginal perforation}} {{Retraction pocket of tympanic membrane}} {{Congenital epithelial rest, rare}} {{Previous ear surgery or trauma implanting epithelium}}",
+    "pathogenesis": "{{Keratinising squamous epithelium grows in the middle ear/mastoid and accumulates keratin debris, eroding ossicles and bone through pressure and inflammation. Expansion can invade labyrinth, facial nerve, dura and venous sinus, causing hearing loss and intracranial infection.}}",
+    "clinicalFeatures": "{{Foul otorrhoea, Conductive hearing loss, tinnitus and ear fullness, often painless; danger signs are vertigo, facial weakness, severe headache, fever, neck stiffness, mastoid swelling and sudden hearing loss. Differentials include Chronic suppurative otitis media without cholesteatoma, Otitis externa, cerumen and middle-ear tumour.}}",
+    "diagnosis": {
+      "detailed": "{{Otomicroscopy by ENT, audiometry, culture of discharge and high-resolution CT temporal bone for extent/surgical planning; MRI for intracranial/labyrinthine complications or residual disease surveillance. Expected findings are conductive loss early and sensorineural loss if inner ear is invaded.}}",
+      "keywords": [
+        "Otomicroscopy",
+        "Audiometry",
+        "CT temporal bone"
+      ]
+    },
+    "treatment": {
+      "nonPharmacological": [],
+      "pharmacological": []
+    },
+    "management": "{{Surgical excision/mastoidectomy is definitive and hearing preservation/reconstruction is planned by ENT; topical/systemic antibiotics treat infection but do not remove cholesteatoma. Emergency admission, IV antibiotics and imaging for mastoiditis, meningitis, brain abscess or facial palsy.}}\n{{Long-term ENT/audiology surveillance for recurrence, water precautions as advised, hearing rehabilitation and education that painless foul discharge still needs urgent assessment.}}",
+    "prognosis": "{{Without surgery it progressively destroys hearing and can cause life-threatening intracranial complications; recurrence requires follow-up even after successful surgery.}}",
+    "filters": {
+      "etiology": [
+        "CSOM",
+        "Retraction pocket",
+        "Congenital rest"
+      ],
+      "clinical": [
+        "Foul otorrhoea",
+        "Conductive hearing loss",
+        "Tinnitus"
+      ],
+      "diagnosis": [
+        "Otomicroscopy",
+        "Audiometry",
+        "CT temporal bone"
+      ],
+      "treatment": [
+        "ENT surgery",
+        "Antibiotics for infection"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "V45-chronic-suppurative-otitis-media-PAEDS",
+    "name": "Chronic suppurative otitis media",
+    "etiology": "{{Persistent tympanic membrane perforation after Acute otitis media}} {{Eustachian tube dysfunction}} {{Cholesteatoma in unsafe disease}} {{Organisms including Pseudomonas aeruginosa and Staphylococcus aureus}} {{Water contamination and poor access to care}}",
+    "pathogenesis": "{{Chronic middle-ear inflammation through a perforation causes recurrent otorrhoea and Conductive hearing loss; mucosal disease is usually safer than cholesteatomatous disease, which erodes bone. Persistent discharge impairs hearing, speech and schooling in children.}}",
+    "clinicalFeatures": "{{Recurrent/persistent otorrhoea, hearing loss, tinnitus and ear fullness, usually with little pain. Danger signs are fever, mastoid pain/swelling, vertigo, facial weakness, severe headache, neck stiffness and sudden hearing loss. Differentials include Otitis externa, Cholesteatoma, cerumen impaction and middle-ear effusion.}}",
+    "diagnosis": {
+      "detailed": "{{Otoscopy/microscopy to see perforation and exclude Cholesteatoma, audiometry for conductive loss, discharge culture in persistent disease and CT only for complications or surgical planning. Assess speech/development and the other ear in children.}}",
+      "keywords": [
+        "Otoscopy/microscopy",
+        "Audiometry",
+        "Culture"
+      ]
+    },
+    "treatment": {
+      "nonPharmacological": [],
+      "pharmacological": []
+    },
+    "management": "{{Aural toilet, topical antibiotic/steroid drops per ENT protocol, water precautions and treatment of rhinitis; systemic antibiotics for spreading infection or complications. Tympanoplasty/mastoid surgery is considered for persistent perforation, recurrent infection or Cholesteatoma, with hearing rehabilitation.}}\n{{ENT/audiology follow-up, hearing aids or classroom support if needed, keep ear dry, update immunisations and safety-net for mastoid/neurological symptoms.}}",
+    "prognosis": "{{Discharge often settles with topical care but perforation and hearing loss may persist; cholesteatomatous disease can cause intracranial complications.}}",
+    "filters": {
+      "etiology": [
+        "Perforation",
+        "Eustachian dysfunction",
+        "Pseudomonas aeruginosa"
+      ],
+      "clinical": [
+        "Otorrhoea",
+        "Hearing loss",
+        "Tinnitus"
+      ],
+      "diagnosis": [
+        "Otoscopy/microscopy",
+        "Audiometry",
+        "Culture"
+      ],
+      "treatment": [
+        "Topical drops",
+        "Aural toilet",
+        "ENT surgery"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "V45-conductive-hearing-loss-PAEDS",
+    "name": "Conductive hearing loss",
+    "etiology": "{{Cerumen impaction}} {{Otitis media with effusion}} {{Chronic suppurative otitis media and perforation}} {{Otosclerosis}} {{Cholesteatoma and ossicular erosion/fixation}} {{Foreign body in ear and canal stenosis}}",
+    "pathogenesis": "{{Sound transmission through external or middle ear is blocked or stiffened while inner ear/cochlea is relatively preserved, producing an air-bone gap on audiometry. Causes range from trivial wax to destructive Cholesteatoma, so the ear must be inspected.}}",
+    "clinicalFeatures": "{{Hearing reduction, fullness, tinnitus, autophony and difficulty in noise, often with ear discharge or recurrent infections. Danger signs are foul otorrhoea, vertigo, facial weakness, mastoid swelling, sudden loss and speech delay in children. Differentials include Sensorineural hearing loss and mixed loss, distinguished by tuning forks/audiometry.}}",
+    "diagnosis": {
+      "detailed": "{{Otoscopy, Weber/Rinne tuning forks, pure-tone audiometry showing air conduction worse than bone, tympanometry and speech assessment; CT temporal bone for Cholesteatoma, trauma or surgical planning. Expected Rinne is negative in the affected ear and Weber lateralises to that ear in unilateral conductive loss.}}",
+      "keywords": [
+        "Otoscopy",
+        "Audiometry",
+        "Tympanometry"
+      ]
+    },
+    "treatment": {
+      "nonPharmacological": [],
+      "pharmacological": []
+    },
+    "management": "{{Treat cause: wax removal, effusion watchful waiting/grommets in selected children, topical therapy/surgery for Chronic suppurative otitis media or Cholesteatoma, stapes surgery or hearing aid for otosclerosis. Antibiotics only for active infection, not effusion alone.}}\n{{Audiology/ENT follow-up, hearing support and classroom/workplace adjustments, water precautions with perforation and monitoring speech/language in children.}}",
+    "prognosis": "{{Often reversible when wax/effusion/infection is treated; ossicular destruction may need surgery or long-term hearing rehabilitation.}}",
+    "filters": {
+      "etiology": [
+        "Cerumen",
+        "Effusion",
+        "Perforation",
+        "Otosclerosis"
+      ],
+      "clinical": [
+        "Hearing reduction",
+        "Fullness",
+        "Tinnitus"
+      ],
+      "diagnosis": [
+        "Otoscopy",
+        "Audiometry",
+        "Tympanometry"
+      ],
+      "treatment": [
+        "Treat cause",
+        "Hearing aid",
+        "ENT surgery"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "V45-deviated-nasal-septum-PAEDS",
+    "name": "Deviated nasal septum",
+    "etiology": "{{Developmental septal growth asymmetry}} {{Nasal trauma/fracture}} {{Previous nasal surgery}} {{Congenital variation}}",
+    "pathogenesis": "{{Deviation or spur of the nasal septum narrows one nasal passage and alters airflow, causing obstruction and predisposing to rhinosinusitis, epistaxis and sleep-disordered breathing in some patients. Many deviations are incidental and asymptomatic.}}",
+    "clinicalFeatures": "{{Unilateral nasal blockage, mouth breathing, snoring, recurrent sinus infections, nosebleeds and reduced smell; pain is not typical from deviation alone. Danger signs are septal haematoma after trauma, clear watery discharge suggesting cerebrospinal fluid leak, orbital/neurological signs and severe epistaxis. Differentials include Non-allergic rhinitis, allergic rhinitis, nasal polyps, turbinate hypertrophy and tumour when unilateral mass/bleeding.}}",
+    "diagnosis": {
+      "detailed": "{{Nasal examination/endoscopy, allergy/rhinitis assessment, smell and sleep history; imaging only for complications, mass or operative planning. Expected finding is structural narrowing matching the symptomatic side, while mucosal swelling suggests rhinitis as co-driver.}}",
+      "keywords": [
+        "Nasal endoscopy",
+        "Rhinitis assessment"
+      ]
+    },
+    "treatment": {
+      "nonPharmacological": [],
+      "pharmacological": []
+    },
+    "management": "{{Treat rhinitis with intranasal corticosteroid/saline per protocol, manage epistaxis and sleep apnoea risk; septoplasty is for persistent symptomatic obstruction despite medical therapy or access for sinus surgery. Urgent drainage is needed for septal haematoma to prevent cartilage necrosis.}}\n{{ENT follow-up if surgery considered, counsel that surgery improves airflow not allergy, and safety-net after trauma for swelling, bleeding or clear discharge.}}",
+    "prognosis": "{{Stable lifelong anatomy in most; surgery usually improves obstruction but perforation, bleeding and persistent symptoms can occur.}}",
+    "filters": {
+      "etiology": [
+        "Developmental",
+        "Nasal trauma"
+      ],
+      "clinical": [
+        "Unilateral blockage",
+        "Mouth breathing",
+        "Epistaxis"
+      ],
+      "diagnosis": [
+        "Nasal endoscopy",
+        "Rhinitis assessment"
+      ],
+      "treatment": [
+        "Intranasal steroid",
+        "Septoplasty if indicated"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "V45-foreign-body-in-ear-PAEDS",
+    "name": "Foreign body in ear",
+    "etiology": "{{Beads, stones, food, insects and small toys in children}} {{Cotton bud tips and hearing-aid parts}} {{Button batteries and magnets, high-risk objects}} {{Self-insertion in developmental or psychiatric conditions}}",
+    "pathogenesis": "{{An object lodged in the external auditory canal causes occlusion, irritation and secondary Otitis externa; button batteries cause liquefactive necrosis and magnets/pressure can injure canal skin. Repeated blind attempts push objects deeper and injure the drum.}}",
+    "clinicalFeatures": "{{Ear fullness, hearing reduction, pain, itch, discharge, tinnitus or buzzing from an insect; young children may present only with pulling at ear or otorrhoea. Danger signs are button battery, severe pain, bleeding, discharge, vertigo, facial weakness and known perforation. Differentials include Cerumen impaction, Otitis externa and Acute otitis media.}}",
+    "diagnosis": {
+      "detailed": "{{Otoscopy with good light and immobilisation/sedation planning in children; assess hearing, drum and other ear/nose orifices. Imaging is rarely needed except battery/magnet uncertainty, deep penetration or complications.}}",
+      "keywords": [
+        "Otoscopy",
+        "Hearing check"
+      ]
+    },
+    "treatment": {
+      "nonPharmacological": [],
+      "pharmacological": []
+    },
+    "management": "{{Removal by trained clinician with hooks, forceps, suction or irrigation only when safe and drum intact; kill/immobilise live insect with oil/alcohol per protocol before removal. Urgent ENT for battery, sharp/deep object, failed attempt, perforation or need for general anaesthesia; do not irrigate vegetable matter that swells or battery.}}\n{{Inspect canal/drum after removal, treat Otitis externa if present, hearing check if loss persists, safe-storage counselling for batteries/magnets and safeguarding review if recurrent or neglect concerns.}}",
+    "prognosis": "{{Usually resolves after removal; delayed battery or traumatic attempts can cause canal stenosis, perforation and hearing loss.}}",
+    "filters": {
+      "etiology": [
+        "Beads/toys",
+        "Insects",
+        "Button battery"
+      ],
+      "clinical": [
+        "Ear fullness",
+        "Pain",
+        "Hearing reduction",
+        "Discharge"
+      ],
+      "diagnosis": [
+        "Otoscopy",
+        "Hearing check"
+      ],
+      "treatment": [
+        "ENT removal",
+        "No blind probing"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "V45-foreign-body-in-nose-PAEDS",
+    "name": "Foreign body in nose",
+    "etiology": "{{Beads, food, paper, stones and small toys in children}} {{Button batteries and paired magnets, high-risk objects}} {{Packing material after epistaxis/surgery}} {{Self-insertion in developmental or psychiatric conditions}}",
+    "pathogenesis": "{{An intranasal object obstructs one nostril and causes local inflammation, infection and pressure necrosis; button batteries rapidly cause septal perforation and magnets can trap septal tissue. Posterior displacement risks aspiration.}}",
+    "clinicalFeatures": "{{Unilateral foul purulent rhinorrhoea, nasal blockage, epistaxis, sneezing and mouth breathing; the classic presentation is one-sided offensive discharge in a child. Danger signs are button battery/magnet, breathing difficulty, severe bleeding, orbital swelling, fever and suspected aspiration. Differentials include rhinosinusitis, Non-allergic rhinitis, nasal polyp and choanal atresia in infants.}}",
+    "diagnosis": {
+      "detailed": "{{Inspect both nostrils with speculum/endoscope and good immobilisation, assess airway and septum, and check ears/throat for other objects. Imaging for battery/magnet, deep/non-visible object or complications; chest imaging if aspiration suspected.}}",
+      "keywords": [
+        "Rhinoscopy/endoscopy",
+        "Imaging if battery/deep"
+      ]
+    },
+    "treatment": {
+      "nonPharmacological": [],
+      "pharmacological": []
+    },
+    "management": "{{Removal with hook, forceps, suction or positive-pressure technique by trained clinician; urgent ENT for battery/magnet, posterior/deep object, failed attempt or bleeding, sometimes under general anaesthesia. Do not push blindly or delay battery removal for imaging when object is visible.}}\n{{Inspect septum/mucosa after removal, saline care, treat secondary infection, safe-storage counselling for batteries/magnets and safeguarding review if recurrent.}}",
+    "prognosis": "{{Usually resolves after removal; delayed battery/magnet injury can perforate septum and cause lasting deformity.}}",
+    "filters": {
+      "etiology": [
+        "Beads/toys",
+        "Button battery",
+        "Magnets"
+      ],
+      "clinical": [
+        "Unilateral foul discharge",
+        "Blockage",
+        "Epistaxis"
+      ],
+      "diagnosis": [
+        "Rhinoscopy/endoscopy",
+        "Imaging if battery/deep"
+      ],
+      "treatment": [
+        "ENT removal",
+        "Urgent battery removal"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "V45-labyrinthitis-PAEDS",
+    "name": "Labyrinthitis",
+    "etiology": "{{Viral infection following upper respiratory illness}} {{Bacterial spread from Acute otitis media or meningitis}} {{Autoimmune inner-ear disease}} {{Ototoxic drugs and temporal bone trauma}}",
+    "pathogenesis": "{{Inflammation of the labyrinth affects both vestibular and cochlear function, causing continuous vertigo with hearing loss/tinnitus, unlike vestibular neuritis where hearing is spared. Bacterial labyrinthitis can destroy hearing and signal mastoid/meningeal infection.}}",
+    "clinicalFeatures": "{{Acute continuous vertigo for hours-days, nausea/vomiting, imbalance, unilateral hearing loss, tinnitus and aural fullness, often after viral illness or ear infection. Danger signs are fever, mastoid swelling, neck stiffness, severe headache, focal neurology, direction-changing nystagmus and inability to walk. Differentials include Benign paroxysmal positional vertigo, Meniere disease, vestibular neuritis, posterior circulation stroke and perilymph fistula.}}",
+    "diagnosis": {
+      "detailed": "{{Ear/neurological examination, gait, nystagmus assessment, audiometry and infection screen; MRI/CT and ENT/neurology review for bacterial source, central signs or sudden severe hearing loss. Expected sensorineural loss distinguishes labyrinthitis from vestibular neuritis, while normal hearing with brief positional episodes points to BPPV.}}",
+      "keywords": [
+        "Audiometry",
+        "Neurological exam",
+        "MRI if indicated"
+      ]
+    },
+    "treatment": {
+      "nonPharmacological": [],
+      "pharmacological": []
+    },
+    "management": "{{Supportive antiemetics/vestibular suppressants short-term per protocol, hydration, early mobilisation/vestibular rehabilitation and treatment of otitis media/meningitis source with antibiotics and ENT care when bacterial. Steroids are specialist decisions, especially with sudden sensorineural loss pathways.}}\n{{Falls/driving advice, audiology follow-up and hearing rehabilitation, vestibular physiotherapy and safety-net for fever, worsening headache, weakness or persistent vomiting.}}",
+    "prognosis": "{{Vertigo usually improves over days-weeks with compensation, but hearing loss may persist, particularly after bacterial disease.}}",
+    "filters": {
+      "etiology": [
+        "Viral infection",
+        "Otitis media spread",
+        "Meningitis"
+      ],
+      "clinical": [
+        "Continuous vertigo",
+        "Hearing loss",
+        "Tinnitus",
+        "Vomiting"
+      ],
+      "diagnosis": [
+        "Audiometry",
+        "Neurological exam",
+        "MRI if indicated"
+      ],
+      "treatment": [
+        "Supportive care",
+        "Treat ear source",
+        "Vestibular rehab"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "V45-otitis-externa-PAEDS",
+    "name": "Otitis externa",
+    "etiology": "{{Pseudomonas aeruginosa and Staphylococcus aureus}} {{Water exposure and humid climate (swimmer's ear)}} {{Ear canal trauma from cotton buds or hearing aids}} {{Eczema/psoriasis of canal skin}} {{Fungal infection after topical antibiotics}}",
+    "pathogenesis": "{{Inflammation/infection of external auditory canal skin causes pain and swelling; loss of protective cerumen, moisture and microtrauma allow bacterial growth. In diabetes/immunocompromise, Pseudomonas can invade skull base as malignant/necrotising otitis externa.}}",
+    "clinicalFeatures": "{{Ear pain worsened by tragus pressure/pinna movement, itch, discharge, fullness and hearing reduction. Danger signs are fever, spreading cellulitis, mastoid/periauricular swelling, facial weakness, severe pain in diabetes/immunocompromise and vertigo. Differentials include Acute otitis media, Chronic suppurative otitis media, Cerumen impaction, Cholesteatoma and referred dental/TMJ pain.}}",
+    "diagnosis": {
+      "detailed": "{{Otoscopy showing canal inflammation, assess drum if visible, glucose/immune status in severe disease and culture for recurrent, treatment-resistant or immunocompromised cases. Expected pain on tragal pressure with canal swelling distinguishes externa from uncomplicated media.}}",
+      "keywords": [
+        "Otoscopy",
+        "Culture if resistant"
+      ]
+    },
+    "treatment": {
+      "nonPharmacological": [],
+      "pharmacological": []
+    },
+    "management": "{{Aural toilet, topical antibiotic/steroid or acidifying drops per protocol, analgesia with Paracetamol/Ibuprofen as appropriate, keep ear dry and avoid cotton buds; wick insertion if canal swollen shut. Systemic antibiotics and urgent ENT for spreading infection, diabetes/immunocompromise, fever or suspected necrotising disease.}}\n{{Review hearing-aid/earbud hygiene, swimming precautions until healed, eczema control and return if pain/discharge worsens or hearing does not recover.}}",
+    "prognosis": "{{Most resolve within a week with topical therapy; necrotising otitis externa can cause cranial nerve palsies and death if missed.}}",
+    "filters": {
+      "etiology": [
+        "Pseudomonas aeruginosa",
+        "Water exposure",
+        "Canal trauma",
+        "Eczema"
+      ],
+      "clinical": [
+        "Ear pain",
+        "Tragal tenderness",
+        "Discharge",
+        "Itch"
+      ],
+      "diagnosis": [
+        "Otoscopy",
+        "Culture if resistant"
+      ],
+      "treatment": [
+        "Topical drops",
+        "Aural toilet",
+        "Keep dry"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "V45-sensorineural-hearing-loss-PAEDS",
+    "name": "Sensorineural hearing loss",
+    "etiology": "{{Age-related presbycusis and noise exposure}} {{Ototoxic drugs: aminoglycosides, cisplatin, loop diuretics}} {{Meniere disease, Labyrinthitis and viral infection}} {{Vestibular schwannoma/acoustic neuroma}} {{Meningitis, head trauma and congenital/genetic causes}} {{Autoimmune inner-ear disease and otosclerosis with cochlear involvement}}",
+    "pathogenesis": "{{Cochlear hair cell, auditory nerve or central pathway damage reduces sound clarity, especially speech in noise, without an air-bone gap. Sudden sensorineural loss is an otological emergency because early steroid treatment may improve recovery and retrocochlear causes must be excluded.}}",
+    "clinicalFeatures": "{{Gradual bilateral loss in ageing/noise, tinnitus, difficulty with consonants/telephone and social withdrawal; unilateral/asymmetric loss, tinnitus or vertigo is more concerning. Danger signs are sudden loss within 72 hours, focal neurology, severe vertigo, otorrhoea/mastoid signs and rapidly progressive bilateral loss. Differentials include Conductive hearing loss, Cerumen impaction, Meniere disease and functional hearing loss.}}",
+    "diagnosis": {
+      "detailed": "{{Otoscopy, tuning forks, pure-tone/speech audiometry and tympanometry; MRI internal auditory meatus for asymmetric/unilateral sensorineural loss or tinnitus, and urgent ENT/audiology for sudden loss. Expected Weber lateralises away from affected ear and Rinne remains positive in sensorineural loss.}}",
+      "keywords": [
+        "Audiometry",
+        "MRI IAM if asymmetric"
+      ]
+    },
+    "treatment": {
+      "nonPharmacological": [],
+      "pharmacological": []
+    },
+    "management": "{{Hearing aids, cochlear implant assessment for severe-profound loss, noise protection, ototoxic drug review and tinnitus support; sudden loss needs urgent steroids per ENT protocol and cause search. Treat infection/autoimmune disease specifically and do not delay referral for wax removal alone when drum is clear.}}\n{{Audiology follow-up, communication strategies, workplace/classroom adjustments, cardiovascular/metabolic risk control and safety-net for sudden change, vertigo or neurology.}}",
+    "prognosis": "{{Age/noise-related loss is usually permanent and progressive; sudden loss recovery is variable and time-sensitive.}}",
+    "filters": {
+      "etiology": [
+        "Presbycusis/noise",
+        "Ototoxic drugs",
+        "Meniere disease",
+        "Vestibular schwannoma"
+      ],
+      "clinical": [
+        "Hearing reduction",
+        "Tinnitus",
+        "Poor speech clarity"
+      ],
+      "diagnosis": [
+        "Audiometry",
+        "MRI IAM if asymmetric"
+      ],
+      "treatment": [
+        "Hearing aids",
+        "Urgent steroids if sudden"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "V45-amblyopia-PAEDS",
+    "name": "Amblyopia",
+    "etiology": "{{Strabismus causing suppression of the deviating eye}} {{Uncorrected Refractive error, especially anisometropia with unequal focus between eyes}} {{Visual deprivation from congenital Cataract, ptosis covering the pupil, corneal opacity or vitreous haemorrhage}} {{Bilateral high refractive error causing bilateral amblyopia}}",
+    "pathogenesis": "{{During early visual development, a blurred, misaligned or deprived image from one eye is suppressed by the visual cortex, which then fails to develop normal acuity for that eye even though the eye itself may look structurally normal. The deficit becomes permanent if the cause is not corrected and the weaker eye is not forced into use during the sensitive period.}}",
+    "clinicalFeatures": "{{Often no complaint: the child uses the good eye and may only be detected at screening, or parents notice squint, head tilt, closing one eye in bright light or poor depth perception. Danger signs are leukocoria, a new squint, nystagmus, absent red reflex or any media opacity, which need urgent ophthalmology to exclude Cataract and intraocular tumour. Differentials: Refractive error alone, Strabismus without amblyopia, optic nerve or retinal disease and cortical visual impairment.}}",
+    "diagnosis": {
+      "detailed": "{{Age-appropriate visual acuity each eye separately, cover testing for Strabismus, red reflex, ocular movements, cycloplegic refraction and dilated fundus examination. Expect reduced acuity in the amblyopic eye beyond what refraction explains, with a normal fundus unless deprivation or retinal disease is the cause. Refer any child with suspected amblyopia, squint or abnormal red reflex to ophthalmology or orthoptics rather than reassuring from a normal-looking eye.}}",
+      "keywords": [
+        "Visual acuity testing",
+        "Cycloplegic refraction",
+        "Cover test"
+      ]
+    },
+    "treatment": {
+      "nonPharmacological": [],
+      "pharmacological": []
+    },
+    "management": "{{Correct Refractive error with glasses first and treat deprivation urgently, for example Cataract surgery referral without delay in infancy. Then force use of the weaker eye by patching the good eye or atropine penalisation under specialist supervision, with dose and duration reference-only and monitored to avoid reverse amblyopia. Strabismus surgery aligns the eyes but does not by itself restore acuity.}}\n{{Escalate urgently for leukocoria, absent red reflex, new constant squint in infancy or suspected congenital Cataract. Follow acuity, patching adherence, skin irritation, schooling and safety of the good eye, and stress protective eyewear because injury to the better eye would be devastating.}}",
+    "prognosis": "{{Prognosis is best when detected and treated early, often with substantial acuity recovery; late treatment after visual maturity gives limited improvement, and untreated amblyopia leaves lifelong monocular visual impairment.}}",
+    "filters": {
+      "etiology": [
+        "Strabismus",
+        "Anisometropia",
+        "Visual deprivation"
+      ],
+      "clinical": [
+        "Reduced acuity one eye",
+        "Squint",
+        "Poor depth perception"
+      ],
+      "diagnosis": [
+        "Visual acuity testing",
+        "Cycloplegic refraction",
+        "Cover test"
+      ],
+      "treatment": [
+        "Glasses",
+        "Patching",
+        "Atropine penalisation",
+        "Treat deprivation"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "V45-blepharitis-PAEDS",
+    "name": "Blepharitis",
+    "etiology": "{{Anterior blepharitis: staphylococcal colonisation and seborrhoeic dermatitis of the lid margin}} {{Posterior blepharitis: meibomian gland dysfunction with thickened, stagnant lipid secretion}} {{Rosacea, eczema, Demodex infestation and contact irritation contribute; associated Dry eye disease is common}}",
+    "pathogenesis": "{{Chronic lid-margin inflammation and meibomian gland obstruction destabilise the tear film, so tears evaporate quickly and the ocular surface becomes irritated. Bacterial lipases and inflammatory mediators perpetuate crusting, gland dropout and recurrent Hordeolum or Chalazion.}}",
+    "clinicalFeatures": "{{Bilateral gritty, burning, itchy or red lid margins, worse on waking, with crusting, flaking, intermittent blur that clears on blinking and recurrent styes. Danger signs: unilateral persistent lid lump or lash loss suggesting tumour, corneal pain or photophobia, vision loss, or ulceration. Differentials: Conjunctivitis, Dry eye disease, Chalazion, Hordeolum, allergic eye disease and lid malignancy masquerading as chronic blepharitis.}}",
+    "diagnosis": {
+      "detailed": "{{Clinical diagnosis with lid eversion and slit-lamp examination where available; assess tear film, cornea with fluorescein if pain or photophobia, and visual acuity. Expect bilateral symmetric lid-margin changes rather than a single tender abscess. Investigate only if atypical, unilateral, ulcerated or refractory, when biopsy or dermatology and ophthalmology referral exclude malignancy or cicatricial disease.}}",
+      "keywords": [
+        "Clinical examination",
+        "Slit-lamp examination",
+        "Fluorescein staining"
+      ]
+    },
+    "treatment": {
+      "nonPharmacological": [],
+      "pharmacological": []
+    },
+    "management": "{{Daily warm compresses, gentle lid-margin cleaning and meibomian massage are the mainstay, continued long term rather than for a few days. Lubricating drops for associated Dry eye disease, treatment of seborrhoeic dermatitis or rosacea, and short topical antibiotic such as Chloramphenicol only for infective exacerbation under local guidance (reference-only). Oral tetracycline-class therapy such as Doxycycline is a specialist option for posterior blepharitis or rosacea, with pregnancy and photosensitivity cautions.}}\n{{Review if pain, photophobia, corneal opacity, vision change, recurrent Chalazion or a non-healing unilateral lid lesion develops. Counsel that control rather than cure is the goal, contact lens hygiene matters during flares, and makeup and shared towels should be avoided while inflamed.}}",
+    "prognosis": "{{Prognosis is generally good for vision with sustained lid hygiene, but the condition is chronic and relapsing and can cause Dry eye disease, recurrent Hordeolum and Chalazion, and rarely corneal scarring.}}",
+    "filters": {
+      "etiology": [
+        "Staphylococcal",
+        "Seborrhoeic",
+        "Meibomian gland dysfunction"
+      ],
+      "clinical": [
+        "Crusted lashes",
+        "Gritty eyes",
+        "Lid-margin redness"
+      ],
+      "diagnosis": [
+        "Clinical examination",
+        "Slit-lamp examination",
+        "Fluorescein staining"
+      ],
+      "treatment": [
+        "Warm compress",
+        "Lid hygiene",
+        "Lubricating drops"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "V45-cataract-PAEDS",
+    "name": "Cataract",
+    "etiology": "{{Age-related nuclear, cortical or posterior subcapsular lens opacification}} {{Diabetes Mellitus, especially Type 2 Diabetes Mellitus and Type 1 Diabetes Mellitus, corticosteroid use, smoking, ultraviolet exposure and eye trauma}} {{Congenital and childhood causes: Rubella and other intrauterine infection, metabolic disease, hereditary lens opacity and uveitis}} {{Secondary to Anterior uveitis, high myopia, retinal surgery or radiation}}",
+    "pathogenesis": "{{Lens proteins aggregate and lens fibres swell or opacify, scattering light before it reaches the retina. Nuclear cataract shifts refraction toward myopia, cortical spokes cause glare, and posterior subcapsular opacity disproportionately affects near vision and bright-light vision; a swollen mature lens can block aqueous flow and cause secondary angle closure.}}",
+    "clinicalFeatures": "{{Gradual painless blurred vision, glare and haloes around lights, faded colours, difficulty driving at night, frequent spectacle changes and sometimes monocular double vision. Danger signs: sudden vision loss, painful red eye with nausea suggesting lens-induced glaucoma, leukocoria in a child, or vision loss out of proportion to lens opacity suggesting retinal disease. Differentials: Refractive error, Age-related macular degeneration, Diabetic retinopathy, corneal opacity and Open-angle glaucoma.}}",
+    "diagnosis": {
+      "detailed": "{{Visual acuity, refraction and pinhole, red reflex, slit-lamp grading of lens opacity, intraocular pressure and dilated fundus examination; expect acuity loss matching opacity and no pain or redness in uncomplicated cataract. Biometry calculates intraocular lens power before surgery, and B-scan ultrasound assesses the retina if the fundus cannot be seen. Check diabetes control and whether retinal disease limits expected benefit.}}",
+      "keywords": [
+        "Visual acuity",
+        "Slit-lamp examination",
+        "Biometry"
+      ]
+    },
+    "treatment": {
+      "nonPharmacological": [],
+      "pharmacological": []
+    },
+    "management": "{{No drops dissolve cataract; updated glasses, lighting, magnification and glare control help early disease. Definitive treatment is surgical lens extraction with intraocular lens implantation, usually phacoemulsification, timed by visual disability and patient need rather than a fixed acuity threshold. Congenital cataract needs urgent paediatric ophthalmology because delay causes Amblyopia. Optimise diabetes and stop smoking; perioperative drops are specialist reference-only.}}\n{{Escalate urgently for painful red eye, sudden blur, trauma or childhood leukocoria. Counsel on surgical risks including Endophthalmitis, Retinal detachment, posterior capsule opacification and refractive surprise, arrange postoperative drop adherence and follow-up, and assess driving and falls risk while waiting.}}",
+    "prognosis": "{{Prognosis after surgery is usually excellent with restored clarity if the retina and optic nerve are healthy; untreated cataract progresses to severe visual impairment and, in hypermature stages, inflammation or secondary glaucoma.}}",
+    "filters": {
+      "etiology": [
+        "Age-related",
+        "Diabetic",
+        "Steroid-induced",
+        "Traumatic",
+        "Congenital"
+      ],
+      "clinical": [
+        "Gradual painless blur",
+        "Glare",
+        "Faded colours"
+      ],
+      "diagnosis": [
+        "Visual acuity",
+        "Slit-lamp examination",
+        "Biometry"
+      ],
+      "treatment": [
+        "Cataract surgery",
+        "Intraocular lens",
+        "Glasses"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "V45-chalazion-PAEDS",
+    "name": "Chalazion",
+    "etiology": "{{Obstruction of a meibomian gland with retained lipid secretion and sterile granulomatous inflammation}} {{Predisposed by Blepharitis, rosacea and seborrhoeic dermatitis}} {{Recurrent lesions at the same site raise suspicion of sebaceous gland carcinoma or other lid tumour}}",
+    "pathogenesis": "{{Blocked meibomian secretion leaks into surrounding lid tissue and provokes a chronic lipogranulomatous reaction, forming a firm painless nodule within the tarsal plate rather than an acute bacterial abscess. Large upper-lid lesions can press on the cornea and induce astigmatism or blur.}}",
+    "clinicalFeatures": "{{Subacute painless or mildly tender eyelid lump developing over weeks, sometimes after a stye settles, with mild redness and occasional blur if large. Danger signs: rapid growth, ulceration, lash loss, bleeding, recurrence at exactly the same site in an older adult, vision change or spreading cellulitis. Differentials: Hordeolum, Blepharitis, Dacryocystitis for medial lesions, lid tumour and Preseptal cellulitis if diffusely red and tender.}}",
+    "diagnosis": {
+      "detailed": "{{Clinical examination with lid eversion, visual acuity and assessment for Blepharitis and corneal pressure effects; expect a localised tarsal nodule with a quiet eye. No routine imaging or culture. Persistent, recurrent or atypical lesions need ophthalmology referral and histology after excision to exclude malignancy.}}",
+      "keywords": [
+        "Clinical examination",
+        "Lid eversion",
+        "Histology if atypical"
+      ]
+    },
+    "treatment": {
+      "nonPharmacological": [],
+      "pharmacological": []
+    },
+    "management": "{{Warm compresses and gentle massage several times daily for a few weeks resolve many lesions, with lid hygiene for underlying Blepharitis. Antibiotics such as Chloramphenicol are not routine for a sterile chalazion unless secondary infection is present (reference-only). Persistent lesions are treated by ophthalmology with incision and curettage or intralesional steroid in selected cases; do not squeeze or attempt home drainage.}}\n{{Review sooner for increasing pain, spreading redness, fever, vision blur, corneal symptoms or failure to settle, and refer recurrent same-site lesions for biopsy. Counsel that resolution is slow and recurrence is common if Blepharitis is untreated.}}",
+    "prognosis": "{{Prognosis is excellent for vision and cosmesis in most cases, with spontaneous resolution common; the important exception is a malignant lid tumour mimicking recurrent chalazion.}}",
+    "filters": {
+      "etiology": [
+        "Meibomian gland obstruction",
+        "Blepharitis"
+      ],
+      "clinical": [
+        "Painless eyelid lump",
+        "Tarsal nodule"
+      ],
+      "diagnosis": [
+        "Clinical examination",
+        "Lid eversion",
+        "Histology if atypical"
+      ],
+      "treatment": [
+        "Warm compress",
+        "Incision and curettage",
+        "Lid hygiene"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "V45-conjunctivitis-PAEDS",
+    "name": "Conjunctivitis",
+    "etiology": "{{Viral, most often adenovirus, highly contagious with watery discharge and preauricular node}} {{Bacterial: Staphylococcus aureus, Streptococcus pneumoniae and Haemophilus species, with purulent discharge and morning crusting}} {{Allergic: pollen, dust mite and animal dander with itch as the dominant symptom}} {{Sexually transmitted: Neisseria gonorrhoeae causing hyperacute purulent disease and Chlamydia trachomatis causing chronic follicular disease; also chemical and irritant causes}}",
+    "pathogenesis": "{{Inflammation of the conjunctiva dilates superficial vessels and increases discharge without primarily involving cornea or intraocular structures. Viral and chlamydial disease produce a follicular response, bacterial disease a papillary response with pus, and allergy mast-cell mediated itching and chemosis; corneal involvement signals Keratitis rather than simple conjunctivitis.}}",
+    "clinicalFeatures": "{{Red eye with discharge, grittiness or itch, usually normal vision and no significant pain or photophobia; viral disease often starts in one eye with watery discharge, sore throat and tender preauricular node, bacterial disease gives yellow-green discharge and lids stuck on waking, allergy gives bilateral itch and sneezing. Danger signs: pain, photophobia, blurred vision, corneal opacity, contact lens wear, hyperacute copious pus, neonatal discharge, immunocompromise or failure to improve. Differentials: Anterior uveitis, Keratitis, Corneal ulcer, Acute angle-closure glaucoma, Blepharitis and Dry eye disease.}}",
+    "diagnosis": {
+      "detailed": "{{Visual acuity, pupil and eye movements, fluorescein staining to exclude corneal involvement, lid eversion and preauricular node palpation; expect normal acuity, round reactive pupil and no ciliary flush. Swabs for bacterial culture and nucleic acid testing for Neisseria gonorrhoeae and Chlamydia trachomatis if hyperacute, chronic, recurrent, neonatal or sexually transmitted infection is possible. Do not use a trial of steroid drops as a diagnostic test.}}",
+      "keywords": [
+        "Fluorescein staining",
+        "Conjunctival swab",
+        "Nucleic acid testing"
+      ]
+    },
+    "treatment": {
+      "nonPharmacological": [],
+      "pharmacological": []
+    },
+    "management": "{{Most viral and mild bacterial conjunctivitis is self-limiting: hygiene, hand washing, no shared towels, avoid contact lenses until settled, lubricants and cold compresses. Topical antibiotic such as Chloramphenicol may be used for bacterial disease under local guidance (reference-only) and is not needed for viral or allergic disease; allergy responds to allergen avoidance and topical or oral antihistamine or mast-cell stabiliser. Gonococcal conjunctivitis needs urgent ophthalmology, systemic Ceftriaxone and partner and sexual-health referral (reference-only dosing); chlamydial disease needs systemic Azithromycin or Doxycycline and partner treatment.}}\n{{Escalate same day for pain, photophobia, vision loss, corneal staining, contact-lens-related red eye, copious purulent discharge or a newborn with discharge, linking to Ophthalmia neonatorum. Advise school and work exclusion only per local infection-control guidance, and review if not improving within a few days or if discharge becomes purulent and severe.}}",
+    "prognosis": "{{Prognosis is excellent in uncomplicated viral, bacterial and allergic disease, with resolution over days to two weeks; gonococcal disease can perforate the cornea if untreated, and chlamydial disease can scar if systemic treatment and partner therapy are missed.}}",
+    "filters": {
+      "etiology": [
+        "Viral",
+        "Bacterial",
+        "Allergic",
+        "Sexually transmitted"
+      ],
+      "clinical": [
+        "Red eye",
+        "Discharge",
+        "Itch",
+        "Normal vision"
+      ],
+      "diagnosis": [
+        "Fluorescein staining",
+        "Conjunctival swab",
+        "Nucleic acid testing"
+      ],
+      "treatment": [
+        "Supportive care",
+        "Topical antibiotic",
+        "Antihistamine",
+        "Systemic antibiotic"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "V45-corneal-ulcer-PAEDS",
+    "name": "Corneal ulcer",
+    "etiology": "{{Bacterial infection, especially Pseudomonas aeruginosa in contact lens wearers and Staphylococcus aureus after trauma or ocular surface disease}} {{Herpes Simplex Virus 1 (HSV-1) epithelial keratitis progressing to ulceration, and herpes zoster ophthalmicus}} {{Fungal keratitis after vegetative trauma, common in agricultural settings, and Acanthamoeba in contact lens wearers using contaminated water}} {{Non-infective ulceration from exposure, severe Dry eye disease, Vitamin A Deficiency, neurotrophic cornea and autoimmune marginal ulceration}}",
+    "pathogenesis": "{{An epithelial defect allows organisms to invade corneal stroma, where neutrophilic inflammation and collagenolysis melt tissue and opacify the visual axis. Continued melting causes descemetocele and perforation, while healing by scar leaves permanent irregular astigmatism and vision loss even after infection is controlled.}}",
+    "clinicalFeatures": "{{Painful red eye with photophobia, tearing, discharge, blurred vision and a visible white spot on the cornea; contact lens wear, trauma with plant material, or previous cold sores are key history. Danger signs: thinning, hypopyon, marked vision loss, perforation with shallow anterior chamber, immunocompromise or a rapidly enlarging infiltrate. Differentials: Keratitis without ulceration, Anterior uveitis, Conjunctivitis, Chemical eye injury and Endophthalmitis if intraocular infection supervenes.}}",
+    "diagnosis": {
+      "detailed": "{{Same-day slit-lamp examination with fluorescein, visual acuity, ulcer size and depth, anterior chamber activity and intraocular pressure if safe; expect a staining epithelial defect over stromal infiltrate. Corneal scrape for Gram stain, bacterial and fungal culture and sensitivities, plus viral or Acanthamoeba testing as indicated, ideally before antibiotics but without delaying treatment. Remove and retain contact lens and case for culture, and photograph or diagram the ulcer for follow-up.}}",
+      "keywords": [
+        "Slit-lamp examination",
+        "Fluorescein staining",
+        "Corneal scrape culture"
+      ]
+    },
+    "treatment": {
+      "nonPharmacological": [],
+      "pharmacological": []
+    },
+    "management": "{{Urgent ophthalmology-led intensive topical antimicrobial therapy tailored to likely organism, for example fortified or fluoroquinolone drops such as Ofloxacin or Ciprofloxacin-based regimens for bacterial ulcer (reference-only dosing and frequency), antifungals for fungal disease and Valaciclovir for herpetic disease. Stop contact lenses, do not patch, and never start topical steroid before specialist assessment because it accelerates melting and fungal or herpetic disease. Cycloplegic drops ease ciliary spasm; perforation or descemetocele needs surgical glue, amniotic membrane or corneal graft.}}\n{{Escalate immediately for thinning, perforation, hypopyon, worsening pain or vision, or no improvement within a day of intensive therapy. Follow daily initially, monitor adherence to frequent drops, treat underlying Dry eye disease, exposure or Vitamin A Deficiency, and counsel on contact lens hygiene and never sleeping or swimming in lenses.}}",
+    "prognosis": "{{Prognosis depends on organism, ulcer size, centrality and delay: small peripheral bacterial ulcers often heal with a scar, while Pseudomonas aeruginosa, fungal and central ulcers can perforate and cause permanent severe vision loss despite treatment.}}",
+    "filters": {
+      "etiology": [
+        "Bacterial",
+        "Herpetic",
+        "Fungal",
+        "Contact lens related"
+      ],
+      "clinical": [
+        "Painful red eye",
+        "Photophobia",
+        "White corneal spot",
+        "Blurred vision"
+      ],
+      "diagnosis": [
+        "Slit-lamp examination",
+        "Fluorescein staining",
+        "Corneal scrape culture"
+      ],
+      "treatment": [
+        "Intensive topical antibiotic",
+        "Antifungal",
+        "Antiviral",
+        "Corneal surgery"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "V45-dacryocystitis-PAEDS",
+    "name": "Dacryocystitis",
+    "etiology": "{{Nasolacrimal duct obstruction with stagnant tears in the lacrimal sac, then bacterial superinfection}} {{Staphylococcus aureus, Streptococcus pneumoniae and other skin and nasal flora; chronic disease may involve mixed organisms}} {{Predisposed by chronic dacryocystitis, nasal disease, trauma, dacryoliths and, in infants, congenital nasolacrimal duct obstruction}}",
+    "pathogenesis": "{{Blocked tear drainage causes tears and mucus to stagnate in the lacrimal sac medial to the eye, forming a culture medium. Acute bacterial infection distends the sac and inflames overlying skin below the medial canthal tendon; rupture can create a fistula, and spread can cause Preseptal cellulitis or, rarely, Orbital cellulitis.}}",
+    "clinicalFeatures": "{{Pain, redness and swelling at the inner corner of the eye below the medial canthal tendon, epiphora, discharge and sometimes fever; chronic disease gives watering and recurrent discharge with little pain. Danger signs: proptosis, painful or restricted eye movements, vision change, fever, spreading cellulitis, immunocompromise or a neonate with swelling. Differentials: Preseptal cellulitis, Orbital cellulitis, Chalazion or Hordeolum of the medial lid, acute ethmoid sinusitis and lacrimal sac tumour if a painless mass with blood-stained tears.}}",
+    "diagnosis": {
+      "detailed": "{{Examine visual acuity, eye movements, proptosis, pupil and the swelling position relative to the medial canthal tendon; expect a localised tender sac with normal globe function in uncomplicated disease. Culture discharge if draining, bloods and blood culture if febrile, and CT orbits and sinuses urgently if orbital signs, severe swelling or failure to improve. Nasolacrimal probing is avoided during acute infection.}}",
+      "keywords": [
+        "Clinical examination",
+        "Discharge culture",
+        "CT orbits if orbital signs"
+      ]
+    },
+    "treatment": {
+      "nonPharmacological": [],
+      "pharmacological": []
+    },
+    "management": "{{Warm compresses, analgesia and systemic antibiotics covering skin flora per local guidance, for example a beta-lactam with or without additional cover as severity dictates (reference-only dosing), plus topical antibiotic for discharge. Incision and drainage is reserved for a pointing abscess by ophthalmology because of fistula risk. Definitive treatment after the acute episode settles is dacryocystorhinostomy to bypass the blocked duct; congenital obstruction in infants is managed with massage and probing referral if persistent.}}\n{{Escalate urgently for orbital signs, fever, spreading erythema, diabetes or immunocompromise, or no improvement within a day or two. Follow for recurrence, fistula and chronic epiphora, and arrange ENT or ophthalmology assessment of nasal causes and surgical planning.}}",
+    "prognosis": "{{Acute episodes usually settle with antibiotics, but recurrence is common until the drainage obstruction is corrected surgically; orbital spread is uncommon yet vision-threatening.}}",
+    "filters": {
+      "etiology": [
+        "Nasolacrimal duct obstruction",
+        "Bacterial infection"
+      ],
+      "clinical": [
+        "Medial canthal swelling",
+        "Epiphora",
+        "Purulent discharge"
+      ],
+      "diagnosis": [
+        "Clinical examination",
+        "Discharge culture",
+        "CT orbits if orbital signs"
+      ],
+      "treatment": [
+        "Systemic antibiotic",
+        "Warm compress",
+        "Dacryocystorhinostomy"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "V45-eye-foreign-body-PAEDS",
+    "name": "Eye foreign body",
+    "etiology": "{{Wind-blown dust, sand, metal or wood fragments, grinding and hammering injuries and contact lens related debris}} {{Vegetative matter carries fungal infection risk; high-velocity metal fragments may penetrate the globe}} {{Subtarsal foreign bodies lodge under the upper lid and abrade the cornea with each blink}}",
+    "pathogenesis": "{{A superficial particle abrades corneal or conjunctival epithelium and provokes tearing, blepharospasm and inflammation; retained iron forms a rust ring, organic material inoculates fungi or bacteria, and a penetrating fragment can cause Open globe injury, intraocular infection and Retinal detachment. Continued blinking over a subtarsal particle creates linear corneal abrasions.}}",
+    "clinicalFeatures": "{{Foreign-body sensation, pain, tearing, photophobia, redness and blurred vision after exposure, often with inability to keep the eye open. Danger signs: reduced vision, irregular or peaked pupil, blood in the eye, severe pain, nausea, a visible penetrating object, high-velocity mechanism or chemical exposure. Differentials: Corneal ulcer, Keratitis, Conjunctivitis, Chemical eye injury and Open globe injury.}}",
+    "diagnosis": {
+      "detailed": "{{Check visual acuity before manipulation, then examine with good light and fluorescein, evert the upper lid and inspect the fornices; expect a staining abrasion and, in subtarsal cases, vertical linear scratches. Do not press on the globe or remove an embedded penetrating object. CT orbits is expected for suspected intraocular foreign body or high-velocity injury; MRI is avoided until metallic foreign body is excluded. Assess tetanus status and chemical exposure, irrigating immediately for Chemical eye injury before detailed examination.}}",
+      "keywords": [
+        "Fluorescein staining",
+        "Lid eversion",
+        "CT orbits"
+      ]
+    },
+    "treatment": {
+      "nonPharmacological": [],
+      "pharmacological": []
+    },
+    "management": "{{Superficial loose particles are irrigated or removed with a moist cotton bud after topical anaesthesia by a trained clinician, and corneal foreign bodies are removed at the slit lamp with rust-ring management by ophthalmology. Topical antibiotic such as Chloramphenicol and lubricants are used after removal under local guidance (reference-only), contact lenses are stopped, and patching is generally avoided. Penetrating injury needs an eye shield, no pressure, nil by mouth, systemic antibiotics and urgent ophthalmology surgery; do not attempt removal outside theatre.}}\n{{Escalate urgently for retained sensation after removal, worsening pain or redness, discharge, white corneal spot, vision change or any penetrating mechanism, linking to Corneal ulcer and Endophthalmitis. Counsel on protective eyewear for grinding, hammering and agricultural work and review within a day if a corneal abrasion was present.}}",
+    "prognosis": "{{Superficial foreign bodies usually heal within days with minimal scarring; retained, organic or penetrating foreign bodies can cause ulceration, Endophthalmitis and permanent vision loss, so mechanism and vision determine urgency.}}",
+    "filters": {
+      "etiology": [
+        "Traumatic",
+        "Occupational",
+        "Contact lens related"
+      ],
+      "clinical": [
+        "Foreign-body sensation",
+        "Pain",
+        "Tearing",
+        "Photophobia"
+      ],
+      "diagnosis": [
+        "Fluorescein staining",
+        "Lid eversion",
+        "CT orbits"
+      ],
+      "treatment": [
+        "Irrigation",
+        "Foreign-body removal",
+        "Topical antibiotic",
+        "Eye shield"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "V45-hordeolum-PAEDS",
+    "name": "Hordeolum",
+    "etiology": "{{Acute bacterial infection, usually Staphylococcus aureus, of a lash follicle and gland of Zeis or Moll in external hordeolum}} {{Infection of a meibomian gland in internal hordeolum, predisposed by Blepharitis}}",
+    "pathogenesis": "{{Acute suppurative inflammation forms a small tender abscess at the lid margin or within the tarsal plate. It usually points and drains spontaneously, but may evolve into a Chalazion if inflammation becomes chronic and granulomatous, or spread to Preseptal cellulitis.}}",
+    "clinicalFeatures": "{{Acute painful red eyelid lump over days, tenderness, mild lid swelling and sometimes tearing; vision is normal and eye movements are painless. Danger signs: spreading redness, fever, proptosis, painful eye movements, vision change, immunocompromise or a lump that persists painlessly beyond a few weeks. Differentials: Chalazion, Blepharitis, Dacryocystitis for medial swelling, Preseptal cellulitis and Orbital cellulitis.}}",
+    "diagnosis": {
+      "detailed": "{{Clinical examination with lid eversion, visual acuity and eye movements; expect a localised tender lid lesion without orbital signs. No routine culture or imaging unless spreading infection, recurrence or atypical features suggest cellulitis or tumour.}}",
+      "keywords": [
+        "Clinical examination",
+        "Lid eversion"
+      ]
+    },
+    "treatment": {
+      "nonPharmacological": [],
+      "pharmacological": []
+    },
+    "management": "{{Warm compresses several times daily, gentle lid hygiene, analgesia such as Paracetamol and no squeezing or home lancing; most drain spontaneously. Topical antibiotic such as Chloramphenicol is optional for associated Blepharitis or discharge under local guidance (reference-only), and systemic antibiotics are reserved for spreading Preseptal cellulitis or immunocompromise. Ophthalmology may incise a persistent pointing lesion.}}\n{{Review sooner for spreading erythema, fever, eye pain, proptosis, vision change or failure to improve, and refer persistent or recurrent same-site lumps to exclude Chalazion or lid tumour. Counsel on hand hygiene, avoiding eye makeup and contact lenses while inflamed, and treating Blepharitis to reduce recurrence.}}",
+    "prognosis": "{{Prognosis is excellent with spontaneous drainage over days to a week or two; complications are uncommon but include Chalazion formation and Preseptal cellulitis.}}",
+    "filters": {
+      "etiology": [
+        "Staphylococcal infection",
+        "Blepharitis"
+      ],
+      "clinical": [
+        "Tender eyelid lump",
+        "Lid redness",
+        "Pustular head"
+      ],
+      "diagnosis": [
+        "Clinical examination",
+        "Lid eversion"
+      ],
+      "treatment": [
+        "Warm compress",
+        "Lid hygiene",
+        "Incision if persistent"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "V45-horner-syndrome-PAEDS",
+    "name": "Horner syndrome",
+    "etiology": "{{First-order central lesions: lateral medullary stroke, Multiple Sclerosis (MS), syringomyelia and hypothalamic or brainstem tumours}} {{Second-order preganglionic lesions: apical lung tumour, neck or thoracic surgery, trauma, subclavian aneurysm and birth injury}} {{Third-order postganglionic lesions: internal carotid artery dissection or aneurysm, cavernous sinus disease, cluster headache and skull-base tumours}} {{Idiopathic and congenital cases occur, but acquired Horner syndrome is a sign, not a final diagnosis}}",
+    "pathogenesis": "{{Interruption of the three-neuron oculosympathetic pathway removes sympathetic dilator tone to the iris and Muller's muscle in the lid, producing miosis that is more obvious in the dark, mild ptosis and, depending on lesion level, reduced sweating on the face. Postganglionic lesions often spare most facial sweating because sudomotor fibres travel with the external carotid artery.}}",
+    "clinicalFeatures": "{{Droopy lid and smaller pupil noticed by patient or clinician, sometimes with facial flushing or reduced sweating; vision is usually normal. Danger signs: acute neck, face or head pain suggesting carotid dissection, diplopia, dysarthria, limb weakness, ataxia, severe headache, neck mass or haemoptysis. Differentials: physiological anisocoria, third nerve palsy with a large pupil and more complete ptosis, Myasthenia Gravis, Anterior uveitis causing a small pupil and pharmacological miosis.}}",
+    "diagnosis": {
+      "detailed": "{{Confirm anisocoria greater in the dark with dilation lag, examine lids, eye movements, pupils, neurology, neck and chest, and check for other cranial nerve signs; pharmacological testing with apraclonidine or cocaine is specialist-only. Acute or painful Horner syndrome needs urgent CT or MR angiography of head and neck to exclude carotid dissection, MRI brain and neck for central or preganglionic signs, and chest imaging for apical lung tumour when no cause is found. Do not delay vascular imaging for eye-drop tests.}}",
+      "keywords": [
+        "CT angiography",
+        "MRI brain and neck",
+        "Chest imaging"
+      ]
+    },
+    "treatment": {
+      "nonPharmacological": [],
+      "pharmacological": []
+    },
+    "management": "{{Treat the underlying cause: stroke-pathway and vascular management for dissection under specialist direction, oncology referral for apical tumour, and neurology for central lesions. There is no routine drop treatment for the syndrome itself; ptosis surgery or apraclonidine for cosmesis is a specialist decision after the cause is addressed. Antiplatelet therapy such as Aspirin or Clopidogrel for dissection is specialist reference-only and must not be started before haemorrhage and dissection are assessed.}}\n{{Escalate immediately for acute pain, neurology, transient ischaemic symptoms or severe headache, and arrange prompt ophthalmology, neurology or vascular follow-up for unexplained acquired cases. Counsel patients to seek emergency care for weakness, speech change or vision loss, which may herald stroke after dissection.}}",
+    "prognosis": "{{Prognosis is that of the cause: idiopathic cases may persist harmlessly, while carotid dissection and apical malignancy carry stroke and cancer risks that make cause-finding the priority.}}",
+    "filters": {
+      "etiology": [
+        "Central lesion",
+        "Preganglionic lesion",
+        "Postganglionic lesion",
+        "Carotid dissection"
+      ],
+      "clinical": [
+        "Miosis",
+        "Mild ptosis",
+        "Anhidrosis"
+      ],
+      "diagnosis": [
+        "CT angiography",
+        "MRI brain and neck",
+        "Chest imaging"
+      ],
+      "treatment": [
+        "Treat cause",
+        "Vascular management",
+        "Oncology referral"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "V45-keratitis-PAEDS",
+    "name": "Keratitis",
+    "etiology": "{{Infective: bacterial, Herpes Simplex Virus 1 (HSV-1), herpes zoster, fungal and Acanthamoeba keratitis, often after trauma or contact lens misuse}} {{Exposure and neurotrophic keratitis from incomplete lid closure, reduced corneal sensation after herpes or surgery, and severe Dry eye disease}} {{Immune and marginal keratitis associated with Blepharitis, Rheumatoid Arthritis (RA) and other autoimmune disease, and ultraviolet photokeratitis}}",
+    "pathogenesis": "{{Corneal epithelial injury and inflammation, with or without stromal infection, cause pain from dense corneal innervation, photophobia and tearing. Infective keratitis can progress to Corneal ulcer, stromal melting and perforation, while recurrent herpetic disease scars the cornea and reduces sensation, perpetuating neurotrophic breakdown.}}",
+    "clinicalFeatures": "{{Painful red eye with photophobia, tearing, foreign-body sensation and blurred vision; contact lens wear, trauma, cold sores, shingles rash, welding exposure or inability to close the eye are discriminating history. Danger signs: white corneal infiltrate, hypopyon, marked vision loss, thinning, immunocompromise or pain out of proportion suggesting Acanthamoeba. Differentials: Conjunctivitis, Corneal ulcer, Anterior uveitis, Eye foreign body and Chemical eye injury.}}",
+    "diagnosis": {
+      "detailed": "{{Same-day visual acuity, fluorescein staining pattern, slit-lamp examination, corneal sensation and anterior chamber assessment; expect epithelial staining and, in infective disease, stromal infiltrate. Corneal scrape for culture and viral testing if infiltrate or ulcer is present, ideally before antimicrobials without delaying them. Remove contact lenses and retain lens and case for culture, and check lid closure, tear film and trigeminal function.}}",
+      "keywords": [
+        "Fluorescein staining",
+        "Slit-lamp examination",
+        "Corneal scrape culture"
+      ]
+    },
+    "treatment": {
+      "nonPharmacological": [],
+      "pharmacological": []
+    },
+    "management": "{{Treatment is cause-specific and ophthalmology-led: intensive topical antibiotics for bacterial keratitis, Valaciclovir for herpetic disease, antifungals for fungal disease and specialist anti-amoebic therapy, all reference-only regimens. Stop contact lenses, lubricate and protect an exposed cornea, and never start topical steroid or anaesthetic drops outside specialist care because steroids worsen infection and anaesthetics destroy epithelium. Photokeratitis is managed with analgesia such as Paracetamol, lubricants and rest.}}\n{{Escalate urgently for infiltrate, thinning, hypopyon, worsening pain or vision, or no improvement within a day, linking to Corneal ulcer and Endophthalmitis. Follow healing and scarring, treat Blepharitis and Dry eye disease, and counsel strictly on contact lens hygiene, no overnight wear and no water exposure.}}",
+    "prognosis": "{{Superficial keratitis often heals without scar if treated promptly; infective, herpetic and neurotrophic disease can scar, perforate and permanently reduce vision, especially with delayed presentation.}}",
+    "filters": {
+      "etiology": [
+        "Infective",
+        "Herpetic",
+        "Exposure",
+        "Immune"
+      ],
+      "clinical": [
+        "Painful red eye",
+        "Photophobia",
+        "Tearing",
+        "Blurred vision"
+      ],
+      "diagnosis": [
+        "Fluorescein staining",
+        "Slit-lamp examination",
+        "Corneal scrape culture"
+      ],
+      "treatment": [
+        "Topical antimicrobial",
+        "Antiviral",
+        "Lubricating drops",
+        "Stop contact lenses"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "V45-ophthalmia-neonatorum-PAEDS",
+    "name": "Ophthalmia neonatorum",
+    "etiology": "{{Neisseria gonorrhoeae acquired during birth, causing hyperacute purulent conjunctivitis in the first days of life}} {{Chlamydia trachomatis, typically presenting later in the first weeks, and also causing infant pneumonitis}} {{Other bacteria including Staphylococcus aureus and Streptococcus pneumoniae, Herpes Simplex Virus 1 (HSV-1) and Herpes Simplex Virus 2 (HSV-2), and chemical irritation from prophylactic drops}}",
+    "pathogenesis": "{{Organisms inoculated onto the newborn conjunctiva during passage through an infected birth canal, or shortly after birth, inflame conjunctiva and cornea in an immunologically naive infant. Gonococcal infection invades intact corneal epithelium and can ulcerate and perforate rapidly, while chlamydial infection may scar conjunctiva and coexist with nasopharyngeal colonisation and pneumonia.}}",
+    "clinicalFeatures": "{{Red eye with discharge and lid swelling in the first month of life; gonococcal disease is typically early with profuse pus and marked swelling, chlamydial disease later with mucopurulent discharge, and chemical irritation mild and transient. Danger signs: corneal opacity, copious purulent discharge, fever, poor feeding, respiratory distress, vesicles or a mother with untreated sexually transmitted infection. Differentials: congenital nasolacrimal duct obstruction with Dacryocystitis, Conjunctivitis from other causes and Keratitis.}}",
+    "diagnosis": {
+      "detailed": "{{Urgent examination of cornea, discharge and general neonatal state, with conjunctival swabs for Gram stain, bacterial culture and nucleic acid testing for Neisseria gonorrhoeae and Chlamydia trachomatis, plus viral testing if vesicles or keratitis; expect intracellular Gram-negative diplococci in gonococcal disease. Assess mother and partner for sexually transmitted infection, review birth and prophylaxis history, and evaluate for disseminated infection or pneumonitis. Do not delay treatment for results if gonococcal disease is possible.}}",
+      "keywords": [
+        "Conjunctival swab",
+        "Nucleic acid testing",
+        "Gram stain"
+      ]
+    },
+    "treatment": {
+      "nonPharmacological": [],
+      "pharmacological": []
+    },
+    "management": "{{Gonococcal ophthalmia needs immediate hospital admission, frequent saline irrigation, systemic Ceftriaxone under neonatal guidance and ophthalmology care, with caution in jaundiced or preterm infants; dosing is reference-only. Chlamydial disease needs systemic Azithromycin or Erythromycin because topical therapy alone does not eradicate nasopharyngeal infection, plus partner treatment and sexual-health referral. Herpetic disease needs systemic antiviral therapy and specialist care. Topical antibiotic alone is inadequate for gonococcal or chlamydial disease.}}\n{{Escalate immediately to neonatology and ophthalmology for corneal involvement, systemic illness or profuse discharge, and follow respiratory symptoms for chlamydial pneumonitis. Ensure maternal and partner testing and treatment, safeguarding-sensitive sexual-health care, and review until discharge and corneal clarity resolve.}}",
+    "prognosis": "{{Prognosis is excellent with prompt systemic treatment and corneal protection; delayed gonococcal treatment can perforate the cornea and blind, and untreated chlamydial infection can scar and cause pneumonia.}}",
+    "filters": {
+      "etiology": [
+        "Gonococcal",
+        "Chlamydial",
+        "Herpetic",
+        "Bacterial"
+      ],
+      "clinical": [
+        "Neonatal red eye",
+        "Purulent discharge",
+        "Lid swelling"
+      ],
+      "diagnosis": [
+        "Conjunctival swab",
+        "Nucleic acid testing",
+        "Gram stain"
+      ],
+      "treatment": [
+        "Systemic antibiotic",
+        "Saline irrigation",
+        "Partner treatment"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "V45-papilloedema-PAEDS",
+    "name": "Papilloedema",
+    "etiology": "{{Raised intracranial pressure from intracranial mass, Hydrocephalus, cerebral venous sinus thrombosis, meningitis or haemorrhage}} {{Intracranial Hypertension (Pseudotumor Cerebri), associated with obesity and drugs such as tetracyclines and vitamin A excess}} {{Malignant Hypertension causing disc swelling that mimics or coexists with raised intracranial pressure}}",
+    "pathogenesis": "{{Raised cerebrospinal fluid pressure is transmitted through the optic nerve sheath to the optic disc, impairing axoplasmic flow and causing disc swelling, venous congestion and peripapillary haemorrhages. Persistent pressure causes secondary optic atrophy and permanent field loss, while the underlying cause may itself be life-threatening.}}",
+    "clinicalFeatures": "{{Headache worse on waking, coughing or straining, transient visual obscurations on standing, pulsatile tinnitus, diplopia from sixth nerve palsy and nausea or vomiting; visual acuity is often normal early. Danger signs: reduced consciousness, focal neurology, seizures, severe hypertension, fever with neck stiffness, rapid vision loss or a unilateral swollen disc suggesting optic neuritis or ischaemia instead. Differentials: optic neuritis, ischaemic optic neuropathy, Hypertensive retinopathy, drusen of the optic disc and Anterior uveitis with disc swelling.}}",
+    "diagnosis": {
+      "detailed": "{{Urgent visual acuity, colour vision, pupils, dilated fundus examination and visual fields, blood pressure and full neurology; expect bilateral disc swelling with enlarged blind spots and preserved acuity early. MRI brain and venography, or CT with venography if MRI is unavailable, is expected before lumbar puncture to exclude mass, Hydrocephalus and venous sinus thrombosis. Lumbar puncture opening pressure and cerebrospinal fluid analysis follow imaging when safe; check drug history, weight change, pregnancy status and blood pressure for Intracranial Hypertension (Pseudotumor Cerebri) and malignant Hypertension.}}",
+      "keywords": [
+        "MRI brain and venography",
+        "Visual fields",
+        "Lumbar puncture after imaging"
+      ]
+    },
+    "treatment": {
+      "nonPharmacological": [],
+      "pharmacological": []
+    },
+    "management": "{{Treat the cause as an emergency: neurosurgical or neurology care for mass, Hydrocephalus or haemorrhage, anticoagulation for cerebral venous sinus thrombosis under specialist direction, antimicrobials for meningitis and controlled blood-pressure lowering for malignant Hypertension. For Intracranial Hypertension (Pseudotumor Cerebri), weight management and Acetazolamide under specialist care protect vision, with optic nerve sheath fenestration or cerebrospinal fluid shunting for fulminant vision loss; regimens are reference-only.}}\n{{Escalate immediately for reduced consciousness, focal signs, seizures, severe hypertension or deteriorating vision, and monitor fields and acuity closely because vision can be lost while headache improves. Counsel against driving with field loss and arrange neurology, ophthalmology and, where relevant, weight-management follow-up.}}",
+    "prognosis": "{{Prognosis depends on cause and speed of pressure control; early treatment can preserve vision, while prolonged papilloedema causes irreversible optic atrophy and blindness.}}",
+    "filters": {
+      "etiology": [
+        "Raised intracranial pressure",
+        "Intracranial mass",
+        "Venous sinus thrombosis",
+        "Malignant hypertension"
+      ],
+      "clinical": [
+        "Headache",
+        "Transient visual obscurations",
+        "Bilateral disc swelling",
+        "Diplopia"
+      ],
+      "diagnosis": [
+        "MRI brain and venography",
+        "Visual fields",
+        "Lumbar puncture after imaging"
+      ],
+      "treatment": [
+        "Treat cause",
+        "Acetazolamide",
+        "Neurosurgery"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "V45-preseptal-cellulitis-PAEDS",
+    "name": "Preseptal cellulitis",
+    "etiology": "{{Spread from Hordeolum, Chalazion, Blepharitis, skin wound, insect bite or impetigo anterior to the orbital septum}} {{Sinusitis, especially ethmoid, dental infection and Dacryocystitis can spread to preseptal tissues}} {{Staphylococcus aureus and Streptococcus pyogenes (Group A) predominate; Haemophilus influenzae is now less common where vaccination is established}}",
+    "pathogenesis": "{{Infection involves eyelid and periorbital soft tissues anterior to the orbital septum, which normally barriers spread to the orbit. Oedema and erythema can be dramatic and close the eye, but globe function remains normal unless infection breaches the septum to become Orbital cellulitis, with risk to vision and intracranial spread.}}",
+    "clinicalFeatures": "{{Acute red swollen eyelid, pain and sometimes fever, more common in children, with the eye itself white or mildly injected and vision normal. Danger signs that reclassify as possible Orbital cellulitis: proptosis, painful or restricted eye movements, diplopia, reduced vision or colour vision, relative afferent pupillary defect, severe headache, vomiting or toxic appearance. Differentials: Orbital cellulitis, allergic lid oedema, Chalazion, Hordeolum, Dacryocystitis and contact dermatitis.}}",
+    "diagnosis": {
+      "detailed": "{{Assess visual acuity, colour vision, pupils, proptosis, eye movements and pain on movement, temperature and source lesion; expect normal globe function in preseptal disease, but if the lid cannot be opened to examine the eye, orbital disease cannot be excluded clinically. Bloods and blood culture if febrile or toxic, and CT orbits and sinuses urgently for orbital signs, severe swelling, immunocompromise or failure to improve. Culture any draining lesion.}}",
+      "keywords": [
+        "Visual acuity",
+        "Eye movement assessment",
+        "CT orbits if uncertain"
+      ]
+    },
+    "treatment": {
+      "nonPharmacological": [],
+      "pharmacological": []
+    },
+    "management": "{{Systemic antibiotics covering skin flora per local guidance, oral for mild afebrile disease with reliable follow-up and intravenous for moderate, febrile, young or immunocompromised patients; agents and doses are reference-only. Warm compresses, analgesia such as Paracetamol, head elevation and treatment of the source lesion help, and tetanus status is checked after wounds. Do not use topical antibiotic alone for cellulitis.}}\n{{Escalate immediately to ophthalmology, ENT and paediatrics where relevant for orbital signs, inability to examine the globe, spreading erythema or no improvement within a day. Mark the erythema edge, review frequently, and counsel parents to return at once for eye bulging, pain on movement, vision change, fever or drowsiness.}}",
+    "prognosis": "{{Prognosis is excellent with prompt antibiotics and a normal globe; the danger is misclassifying early Orbital cellulitis, which can cause blindness and intracranial infection.}}",
+    "filters": {
+      "etiology": [
+        "Skin infection",
+        "Sinusitis",
+        "Dacryocystitis"
+      ],
+      "clinical": [
+        "Red swollen eyelid",
+        "Fever",
+        "Normal eye movements"
+      ],
+      "diagnosis": [
+        "Visual acuity",
+        "Eye movement assessment",
+        "CT orbits if uncertain"
+      ],
+      "treatment": [
+        "Systemic antibiotic",
+        "Warm compress",
+        "Analgesia"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "V45-refractive-error-PAEDS",
+    "name": "Refractive error",
+    "etiology": "{{Myopia from an elongated globe or excessive refractive power, increasingly common with education and near work}} {{Hypermetropia from a short globe, astigmatism from unequal corneal or lens curvature, and presbyopia from age-related lens stiffening}} {{Cataract, diabetes-related lens swelling and keratoconus can shift refraction secondarily}}",
+    "pathogenesis": "{{Light is focused in front of the retina in myopia, behind it in hypermetropia, and at differing focal lines in astigmatism, so the retinal image is blurred despite a healthy eye. Uncorrected error in childhood causes Amblyopia and Strabismus, while high myopia stretches retina and choroid and raises Retinal detachment, macular degeneration and Open-angle glaucoma risk.}}",
+    "clinicalFeatures": "{{Blurred distance vision in myopia, near strain and headache in hypermetropia and presbyopia, ghosting and eyestrain in astigmatism, squinting and holding material close in children. Danger signs: sudden refractive shift, monocular double vision, leukocoria, new Strabismus, flashes, floaters or curtain over vision in high myopia. Differentials: Cataract, Age-related macular degeneration, Diabetic retinopathy, Keratitis and neurological visual loss.}}",
+    "diagnosis": {
+      "detailed": "{{Visual acuity each eye, pinhole improvement suggesting refractive cause, objective and subjective refraction with cycloplegia in children, and dilated fundus examination in high myopia or unexplained loss; expect acuity to correct fully with lenses in simple error. Failure to correct prompts search for Cataract, retinal or optic nerve disease and Amblyopia. Check glucose if refraction fluctuates with diabetes symptoms.}}",
+      "keywords": [
+        "Refraction",
+        "Visual acuity",
+        "Pinhole test"
+      ]
+    },
+    "treatment": {
+      "nonPharmacological": [],
+      "pharmacological": []
+    },
+    "management": "{{Glasses are the mainstay, with contact lenses for selected patients who can maintain hygiene, and refractive laser or lens surgery only after specialist assessment of stability, corneal thickness and retinal risk. Children need full correction and follow-up for Amblyopia and Strabismus, presbyopia needs near addition, and high myopes need retinal surveillance and urgent advice for detachment symptoms. No drops correct simple refractive error.}}\n{{Escalate urgently for sudden blur, flashes and floaters, curtain effect, eye pain or childhood leukocoria, and refer children with squint or unequal refraction promptly. Counsel on contact lens hygiene linking to Keratitis and Corneal ulcer, protective eyewear and regular eye examinations.}}",
+    "prognosis": "{{Prognosis with correction is excellent for simple error; uncorrected childhood error causes Amblyopia, and high myopia carries lifelong retinal and glaucoma risk despite clear corrected vision.}}",
+    "filters": {
+      "etiology": [
+        "Myopia",
+        "Hypermetropia",
+        "Astigmatism",
+        "Presbyopia"
+      ],
+      "clinical": [
+        "Blurred vision",
+        "Eyestrain",
+        "Headache"
+      ],
+      "diagnosis": [
+        "Refraction",
+        "Visual acuity",
+        "Pinhole test"
+      ],
+      "treatment": [
+        "Glasses",
+        "Contact lenses",
+        "Refractive surgery"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "V45-strabismus-PAEDS",
+    "name": "Strabismus",
+    "etiology": "{{Childhood esotropia and exotropia from refractive error, especially hypermetropia, and disrupted binocular development}} {{Sensory strabismus from poor vision in one eye, including Cataract, retinal disease and optic nerve lesions}} {{Paralytic causes: third, fourth and sixth cranial nerve palsies from diabetes, hypertension, trauma, tumour, Multiple Sclerosis (MS) and raised intracranial pressure}} {{Restrictive and neuromuscular causes: thyroid eye disease, orbital fracture, Myasthenia Gravis and Duane syndrome}}",
+    "pathogenesis": "{{Misalignment of the visual axes prevents fusion of the two retinal images. In childhood the cortex suppresses the deviating eye, causing Amblyopia and loss of stereopsis without diplopia; in adults with mature binocular vision, acute misalignment causes diplopia unless suppression or head posture compensates. Paralytic squint varies with gaze direction, while concomitant childhood squint is similar in all gaze positions.}}",
+    "clinicalFeatures": "{{Visible eye turn in or out, intermittent squint when tired or in bright light, head tilt, closing one eye, poor depth perception in children, and diplopia in acute adult disease. Danger signs: leukocoria, absent red reflex, new constant squint in infancy, acute diplopia with ptosis or pupil involvement, headache, vomiting, ataxia or other neurology. Differentials: pseudostrabismus from epicanthal folds, Amblyopia without squint, Myasthenia Gravis with variable diplopia and ptosis, and internuclear ophthalmoplegia in Multiple Sclerosis (MS).}}",
+    "diagnosis": {
+      "detailed": "{{Visual acuity each eye, cover-uncover and alternate cover tests, corneal reflections, ocular movements in all gaze positions, pupils, cycloplegic refraction and dilated fundus examination; expect a manifest deviation and often unequal acuity or refractive error in childhood disease. Acute adult diplopia needs neurological examination and urgent neuroimaging if pupil-involving third nerve palsy, multiple cranial neuropathies, Papilloedema or other signs are present. Check glucose and blood pressure in vasculopathic palsies and thyroid status if restrictive disease is suspected.}}",
+      "keywords": [
+        "Cover test",
+        "Cycloplegic refraction",
+        "Ocular movement examination"
+      ]
+    },
+    "treatment": {
+      "nonPharmacological": [],
+      "pharmacological": []
+    },
+    "management": "{{Childhood treatment corrects Refractive error with glasses, treats Amblyopia with patching, and uses prisms, botulinum toxin or extraocular muscle surgery by ophthalmology to align the eyes; surgery improves alignment and binocular potential but does not replace amblyopia therapy. Acute paralytic squint treats the cause, uses prisms or occlusion for diplopia and observes for recovery before considering surgery. Myasthenia Gravis and thyroid eye disease need disease-specific specialist care.}}\n{{Escalate urgently for acute diplopia with neurology, pupil involvement, severe headache or trauma, and refer every child with manifest squint promptly even if it is intermittent. Follow acuity, alignment, stereopsis, schooling and psychosocial impact, and counsel that glasses must be worn as prescribed for the squint to be judged.}}",
+    "prognosis": "{{Prognosis for alignment and binocular vision is best with early childhood treatment; late treatment can still straighten the eyes cosmetically but Amblyopia and lost stereopsis may persist, while vasculopathic nerve palsies often recover over months.}}",
+    "filters": {
+      "etiology": [
+        "Refractive error",
+        "Sensory visual loss",
+        "Cranial nerve palsy",
+        "Restrictive orbit disease"
+      ],
+      "clinical": [
+        "Eye turn",
+        "Diplopia",
+        "Head tilt",
+        "Poor depth perception"
+      ],
+      "diagnosis": [
+        "Cover test",
+        "Cycloplegic refraction",
+        "Ocular movement examination"
+      ],
+      "treatment": [
+        "Glasses",
+        "Patching",
+        "Prisms",
+        "Strabismus surgery"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "V45-trachoma-PAEDS",
+    "name": "Trachoma",
+    "etiology": "{{Repeated infection with Chlamydia trachomatis serovars A, B and C, spread by eye and nasal discharge, fingers, fomites and eye-seeking flies}} {{Crowding, poor water access, inadequate facial cleanliness and limited sanitation sustain transmission, relevant to Sudan and other endemic settings}} {{Active inflammatory disease in children progresses to cicatricial disease and trichiasis in adults}}",
+    "pathogenesis": "{{Repeated chlamydial conjunctival infection provokes a chronic follicular and papillary inflammatory response. Healing by fibrosis scars the tarsal conjunctiva, shortens the lid and turns lashes inward as trichiasis, so lashes abrade the cornea with every blink, causing ulceration, opacity and irreversible blindness; dryness from destroyed goblet cells and lacrimal ducts compounds damage.}}",
+    "clinicalFeatures": "{{Children with active disease have red, discharging, irritated eyes and follicles on the everted upper lid, often with nasal discharge; adults present with in-turned lashes, pain, photophobia, tearing and progressive vision loss from corneal scarring. Danger signs: lashes touching the cornea, corneal ulcer or opacity, marked vision loss and secondary bacterial infection. Differentials: Conjunctivitis from other causes, allergic eye disease, Blepharitis with trichiasis from other scarring, and Ophthalmia neonatorum in newborns.}}",
+    "diagnosis": {
+      "detailed": "{{Clinical grading with lid eversion in endemic settings, visual acuity, torch examination for trichiasis and corneal opacity, and fluorescein staining if ulcer is suspected; expect tarsal follicles in active childhood disease and scarring with trichiasis in adults. Laboratory nucleic acid testing for Chlamydia trachomatis supports surveys and atypical cases but must not delay community treatment or trichiasis referral. Assess household contacts, water and sanitation access and facial cleanliness.}}",
+      "keywords": [
+        "Lid eversion",
+        "Clinical grading",
+        "Nucleic acid testing"
+      ]
+    },
+    "treatment": {
+      "nonPharmacological": [],
+      "pharmacological": []
+    },
+    "management": "{{Control follows the SAFE strategy: Surgery for trichiasis to rotate lashes away from the cornea, Antibiotics with Azithromycin mass drug administration in endemic communities and treatment of active cases and contacts per programme guidance (reference-only dosing), Facial cleanliness and Environmental improvement in water and sanitation. Epilation is only a temporary measure for trichiasis and lashes regrow; corneal opacity may need specialist graft assessment where feasible. Treat secondary Corneal ulcer urgently.}}\n{{Escalate promptly for trichiasis, corneal ulcer or opacity and vision loss, and link patients to community trachoma programmes rather than treating one eye in isolation. Follow surgical outcome and recurrence, household treatment coverage and hygiene measures, and counsel that antibiotics prevent transmission and progression but do not reverse established corneal scar.}}",
+    "prognosis": "{{Active infection is curable and blindness is preventable with SAFE measures; once corneal opacity is established, vision loss is largely irreversible, making trichiasis surgery before corneal damage the critical window.}}",
+    "filters": {
+      "etiology": [
+        "Chlamydia trachomatis",
+        "Poor sanitation",
+        "Repeated infection"
+      ],
+      "clinical": [
+        "Follicular conjunctivitis",
+        "Trichiasis",
+        "Corneal opacity"
+      ],
+      "diagnosis": [
+        "Lid eversion",
+        "Clinical grading",
+        "Nucleic acid testing"
+      ],
+      "treatment": [
+        "Azithromycin",
+        "Trichiasis surgery",
+        "Facial cleanliness",
+        "Environmental improvement"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "V45-traumatic-hyphema-PAEDS",
+    "name": "Traumatic hyphema",
+    "etiology": "{{Blunt ocular trauma tearing iris or ciliary-body vessels}} {{Penetrating injury, to be excluded as Open globe injury}} {{Anticoagulant or antiplatelet use and bleeding disorders worsening haemorrhage}} {{Sickle cell disease increasing risk from raised intraocular pressure}}",
+    "pathogenesis": "{{Blunt compression and rebound of the globe tear small vessels of the iris root and ciliary body, so blood layers in the anterior chamber and may obstruct aqueous outflow through the trabecular meshwork. Rebleeding, usually in the first few days, and secondary glaucoma are the main threats to vision; associated angle recession can cause glaucoma years later.}}",
+    "clinicalFeatures": "{{Pain, photophobia, blurred or reduced vision and a visible blood level after trauma are typical. Danger signs are worsening pain or vomiting suggesting raised pressure, falling vision, a peaked or irregular pupil, shallow chamber or prolapsed tissue suggesting Open globe injury, and proptosis or restricted eye movements suggesting orbital injury. Differentials include Chemical eye injury, Endophthalmitis, Orbital cellulitis, Retinal detachment and Acute angle-closure glaucoma, which can coexist rather than merely mimic.}}",
+    "diagnosis": {
+      "detailed": "{{Record visual acuity, pupils, eye movements and intraocular pressure unless Open globe injury is suspected, in which case shield the eye and do not press on it. Slit-lamp examination grades the hyphema and looks for iris, lens and angle injury; dilated fundus examination or ocular ultrasound when the view is obscured seeks Retinal detachment, and CT orbit is used for suspected fracture, foreign body or globe rupture, with expected findings guiding same-day ophthalmology care.}}",
+      "keywords": [
+        "Slit-lamp examination",
+        "Intraocular pressure",
+        "Ocular ultrasound",
+        "CT orbit"
+      ]
+    },
+    "treatment": {
+      "nonPharmacological": [],
+      "pharmacological": []
+    },
+    "management": "{{Protect with a shield, rest with head elevation, avoid eye rubbing, straining and non-essential anticoagulant or antiplatelet drugs only on specialist advice, and use analgesia and antiemetics as needed. Ophthalmology may add topical steroids or cycloplegics and pressure-lowering treatment (reference-only, needs-review); surgery is for uncontrolled pressure, corneal blood staining, total hyphema not clearing or associated globe injury.}}\n{{All but trivial cases need same-day ophthalmology and close review through the rebleed window, with explicit return advice for pain, vomiting or vision loss. Escalate immediately for raised pressure, rebleeding, sickle cell disease with pressure rise, or any sign of Open globe injury or Retinal detachment; document tetanus status, mechanism, safeguarding concerns and long-term glaucoma surveillance for angle recession.}}",
+    "prognosis": "{{Most small hyphemas clear with good vision, but rebleeding, secondary glaucoma, corneal staining and associated posterior-segment injury worsen outcome; larger and total hyphemas carry the highest risk.}}",
+    "filters": {
+      "etiology": [
+        "Blunt trauma",
+        "Iris vessel tear"
+      ],
+      "clinical": [
+        "Blood in anterior chamber",
+        "Reduced vision",
+        "Eye pain",
+        "Photophobia"
+      ],
+      "diagnosis": [
+        "Slit-lamp examination",
+        "Intraocular pressure",
+        "Ocular ultrasound",
+        "CT orbit"
+      ],
+      "treatment": [
+        "Eye shield",
+        "Head elevation",
+        "Ophthalmology review",
+        "Pressure-lowering treatment"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "V45-dysmenorrhoea-PAEDS",
+    "name": "Dysmenorrhoea",
+    "etiology": "{{Primary dysmenorrhoea from prostaglandin-mediated uterine contraction}} {{Endometriosis and adenomyosis}} {{Fibroids, polyps and pelvic inflammatory disease}} {{Copper intrauterine device and cervical stenosis}}",
+    "pathogenesis": "{{In primary dysmenorrhoea, prostaglandins from shedding endometrium cause strong uterine contractions, ischaemia and sensitised pain pathways, often with nausea, diarrhoea and headache. Secondary dysmenorrhoea reflects pelvic pathology such as endometriosis, where ectopic endometrial tissue bleeds and inflames, or adenomyosis and fibroids distorting the uterus.}}",
+    "clinicalFeatures": "{{Cramping lower abdominal pain starting just before or with menstruation, radiating to back and thighs, with nausea, loose stool, headache and school or work absence is typical. Danger signs are pain outside menstruation, Dyspareunia, infertility, abnormal bleeding, fever, discharge, a pelvic mass or pain beginning years after painless periods. Differentials include endometriosis, pelvic infection, Ovarian torsion for acute pain, Miscarriage, urinary infection and irritable bowel syndrome.}}",
+    "diagnosis": {
+      "detailed": "{{History of timing, severity, associated symptoms, contraception and red flags, with pregnancy test and pelvic examination when indicated, is expected to separate primary from secondary disease. Ultrasound seeks fibroids, endometrioma or Tubo-ovarian abscess; persistent, severe or infertility-associated pain needs gynaecology referral and sometimes laparoscopy, because normal imaging does not exclude endometriosis.}}",
+      "keywords": [
+        "Clinical history",
+        "Pelvic ultrasound",
+        "Pregnancy test"
+      ]
+    },
+    "treatment": {
+      "nonPharmacological": [],
+      "pharmacological": []
+    },
+    "management": "{{Heat, exercise, Paracetamol and a non-steroidal anti-inflammatory drug started early are first-line for primary pain, with hormonal contraception when acceptable and not contraindicated, per local protocol (needs-review reference). Secondary disease is treated by cause, including hormonal suppression or surgery for endometriosis and removal or change of an intrauterine device.}}\n{{Validate impact on schooling, work and mood, review analgesic safety and contraception, and escalate for red flags, treatment failure, Dyspareunia or Female infertility. Safety-net for acute severe pain, fever, vomiting or a positive pregnancy test.}}",
+    "prognosis": "{{Primary dysmenorrhoea usually improves with treatment and often with age or after childbirth; secondary prognosis depends on the underlying lesion and timely endometriosis care.}}",
+    "filters": {
+      "etiology": [
+        "Prostaglandin-mediated pain",
+        "Endometriosis",
+        "Adenomyosis"
+      ],
+      "clinical": [
+        "Menstrual cramping pain",
+        "Nausea",
+        "Back pain"
+      ],
+      "diagnosis": [
+        "Clinical history",
+        "Pelvic ultrasound",
+        "Pregnancy test"
+      ],
+      "treatment": [
+        "NSAID",
+        "Paracetamol",
+        "Hormonal contraception",
+        "Heat"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "V45-primary-amenorrhoea-PAEDS",
+    "name": "Primary amenorrhoea",
+    "etiology": "{{Outflow tract: imperforate hymen, transverse vaginal septum, Müllerian agenesis}} {{Ovarian: Turner Syndrome and other gonadal dysgenesis, premature ovarian insufficiency}} {{Central: constitutional delay, functional hypothalamic suppression, Prolactinoma, chronic systemic disease}} {{Androgen excess or insensitivity: Congenital Adrenal Hyperplasia (CAH), androgen-secreting tumour, complete androgen insensitivity}}",
+    "pathogenesis": "{{Menstruation requires an intact hypothalamic-pituitary-ovarian axis, responsive endometrium and patent outflow tract; failure at any level prevents menarche. Primary amenorrhoea is no menstruation by age 15 with secondary sexual development, or by 13 without it. Oestrogen deficiency impairs bone accrual during adolescence.}}",
+    "clinicalFeatures": "{{Absent periods with variable breast and pubic hair development; cyclical pelvic pain and urinary retention suggest outflow obstruction with haematocolpos. Danger signs: virilisation (clitoromegaly, deepening voice), galactorrhoea with headache or visual field loss suggesting Prolactinoma, and severe cyclical pain. Differentials include pregnancy (always exclude), Acquired Hypothyroidism and eating-disorder-related hypothalamic suppression.}}",
+    "diagnosis": {
+      "detailed": "{{Pregnancy test, puberty staging, growth chart, BMI, blood pressure and examination of external genitalia with consent and chaperone. FSH, LH, oestradiol, prolactin, TSH, and androgens where indicated: high FSH indicates ovarian failure, low or normal gonadotropins indicate central cause, normal hormones with absent uterus indicate anatomical cause. Pelvic ultrasound first; MRI pelvis, karyotype and specialist endocrine testing as directed.}}",
+      "keywords": [
+        "FSH and LH",
+        "Pelvic ultrasound",
+        "Karyotype"
+      ]
+    },
+    "treatment": {
+      "nonPharmacological": [],
+      "pharmacological": []
+    },
+    "management": "{{Treat the cause: surgical correction of imperforate hymen or septum by specialists, oestrogen induction of puberty and maintenance hormone therapy where oestrogen-deficient (reference-only dosing, needs-review), Cabergoline for Prolactinoma, and Levothyroxine sodium for hypothyroidism. Müllerian agenesis needs psychological support and specialist discussion of vaginal creation options; fertility counselling depends on anatomy and ovarian function.}}\n{{Refer to paediatric/adolescent gynaecology and endocrinology; protect bone health with calcium, vitamin D, exercise and timely oestrogen. Escalate urgently for urinary retention, severe pain from haematocolpos, virilisation or visual symptoms. Handle karyotype and androgen-insensitivity results sensitively with specialist counselling.}}",
+    "prognosis": "{{Depends on cause: outflow obstruction and central suppression often have excellent outcomes, while gonadal dysgenesis needs lifelong hormone therapy and fertility is usually impaired. Early oestrogen protects bone and uterine development.}}",
+    "filters": {
+      "etiology": [
+        "Outflow obstruction",
+        "Ovarian failure",
+        "Central suppression"
+      ],
+      "clinical": [
+        "Absent menarche",
+        "Cyclical pelvic pain",
+        "Virilisation"
+      ],
+      "diagnosis": [
+        "FSH and LH",
+        "Pelvic ultrasound",
+        "Karyotype"
+      ],
+      "treatment": [
+        "Oestrogen induction",
+        "Surgical correction",
+        "Cause-specific therapy"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "V45-ruptured-ovarian-cyst-PAEDS",
+    "name": "Ruptured ovarian cyst",
+    "etiology": "{{Functional follicular or corpus luteum cyst rupture, sometimes after intercourse or exercise}} {{Endometrioma rupture in Endometriosis and Adenomyosis}} {{Dermoid or other neoplastic cyst rupture, and cyst haemorrhage with anticoagulation or bleeding disorder}}",
+    "pathogenesis": "{{Cyst wall disruption spills fluid, blood or irritant contents into the peritoneum, causing chemical peritonitis and pain; corpus luteum rupture can bleed significantly into the abdomen. Most functional cyst ruptures settle with analgesia and observation, but ongoing haemorrhage causes Hypovolaemic shock.}}",
+    "clinicalFeatures": "{{Sudden unilateral lower abdominal or pelvic pain, often mid-cycle or after intercourse, with nausea, shoulder-tip pain if blood irritates the diaphragm, and mild vaginal bleeding. Danger signs: dizziness, syncope, tachycardia, hypotension, peritonism or falling haemoglobin indicating intraperitoneal bleeding. Differentials: Ectopic Pregnancy (exclude first), Ovarian torsion, Acute Appendicitis, pelvic infection including Tubo-ovarian abscess, and ureteric colic.}}",
+    "diagnosis": {
+      "detailed": "{{Pregnancy test in every case, vital signs, abdominal and pelvic examination, full blood count, group and save serum, and pelvic ultrasound looking for cyst, free fluid and ovarian blood flow. CT only if diagnosis is unclear and the patient is stable. Expected finding: free fluid with a collapsed cyst and negative pregnancy test; a positive test moves care to the Ectopic Pregnancy pathway.}}",
+      "keywords": [
+        "Pregnancy test",
+        "Pelvic ultrasound",
+        "Haemoglobin"
+      ]
+    },
+    "treatment": {
+      "nonPharmacological": [],
+      "pharmacological": []
+    },
+    "management": "{{Analgesia such as Paracetamol and Ibuprofen where appropriate, antiemetic, observation and serial observations and haemoglobin for stable patients (dosing reference-only). Admit for monitoring if pain is severe, free fluid is significant or haemoglobin falls. Laparoscopy with ovarian conservation and haemostasis for haemodynamic instability, ongoing bleeding or diagnostic doubt; transfusion per major-haemorrhage protocol if shocked.}}\n{{Escalate to gynaecology and theatre for instability, worsening peritonism or falling haemoglobin. Safety-net discharged patients to return for worsening pain, dizziness, fever or heavy bleeding, and arrange follow-up ultrasound to confirm cyst resolution and exclude neoplasia.}}",
+    "prognosis": "{{Most functional cyst ruptures resolve within days without surgery and fertility is preserved; prognosis worsens only with major haemorrhage, infection or underlying neoplasia.}}",
+    "filters": {
+      "etiology": [
+        "Functional cyst",
+        "Endometrioma",
+        "Corpus luteum haemorrhage"
+      ],
+      "clinical": [
+        "Sudden pelvic pain",
+        "Shoulder-tip pain",
+        "Syncope"
+      ],
+      "diagnosis": [
+        "Pregnancy test",
+        "Pelvic ultrasound",
+        "Haemoglobin"
+      ],
+      "treatment": [
+        "Analgesia",
+        "Observation",
+        "Laparoscopy if unstable"
+      ]
+    },
+    "population": "paediatric"
   }
 ]

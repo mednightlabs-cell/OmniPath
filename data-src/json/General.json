@@ -2107,5 +2107,211 @@
       ]
     },
     "population": "adult"
+  },
+  {
+    "id": "V45-cancer-cachexia",
+    "name": "Cancer cachexia",
+    "etiology": [
+      "{{Advanced malignancy, especially pancreatic, gastric, lung, colorectal and head and neck cancers including Colorectal Carcinoma}}",
+      "{{Tumour and host inflammatory cytokines, anorexia, malabsorption, obstruction and treatment side effects}}",
+      "{{Contributors: pain, nausea, depression, dysphagia, constipation and endocrine dysfunction}}"
+    ],
+    "pathogenesis": "{{A multifactorial metabolic syndrome of ongoing skeletal muscle loss, with or without fat loss, driven by systemic inflammation, increased proteolysis, insulin resistance and reduced intake, which cannot be fully reversed by nutrition alone. It causes weakness, treatment intolerance and reduced survival.}}",
+    "morphology": "{{Visible temporal and limb muscle wasting, loss of subcutaneous fat, low muscle mass on CT at L3 or DEXA, and oedema or ascites masking weight loss. Laboratory pattern often shows raised CRP, low albumin and anaemia of chronic disease.}}",
+    "clinicalFeatures": "{{Involuntary weight loss, anorexia, early satiety, fatigue, weakness, reduced exercise tolerance and declining performance status. Danger signs: bowel obstruction, uncontrolled vomiting, dehydration, Sepsis, hypercalcaemia or rapidly falling function needing urgent assessment. Differentials: simple starvation, malabsorption, Hyperthyroidism, depression and treatment-related nausea without cachexia.}}",
+    "diagnosis": "{{Weight-loss history (more than 5 percent over 6 months, or lower thresholds with low BMI or sarcopenia), BMI, dietary intake, performance status, grip strength or sit-to-stand testing, CRP, albumin, full blood count, renal and liver function, calcium and glucose. Review cancer stage, obstruction, malabsorption and reversible symptoms. Expected finding: muscle loss out of proportion to intake reduction with raised inflammatory markers.}}",
+    "treatment": "{{Treat the cancer where feasible and reverse contributors: antiemetics such as Ondansetron or Metoclopramide, analgesia, constipation treatment, pancreatic enzyme replacement where indicated, and diabetes or thyroid correction (dosing reference-only). Dietitian-led high-protein nutritional support, oral supplements and resistance exercise as tolerated; appetite stimulants such as Dexamethasone or progestogens only for selected patients per specialist or palliative guidance, weighing thrombosis and metabolic harms. Artificial nutrition rarely helps in refractory cachexia.}}",
+    "management": "{{Early palliative care, goals-of-care discussion, physiotherapy and occupational therapy, carer support around food-related distress, and regular weight, function and symptom review. Escalate for obstruction, dehydration, infection or uncontrolled symptoms. Avoid burdensome feeding interventions that do not improve comfort or function in refractory disease.}}",
+    "prognosis": "{{Cachexia predicts poorer chemotherapy tolerance, complications and survival; early-stage cachexia may stabilise with cancer control and multimodal support, while refractory cachexia signals advanced disease.}}",
+    "notes": "{{Cross-links: Colorectal Carcinoma; Protein-Energy Malnutrition; Severe acute malnutrition; Ondansetron; Dexamethasone. Weight alone underestimates cachexia when oedema or ascites is present; assess muscle and function.}}",
+    "filters": {
+      "etiology": [
+        "Advanced cancer",
+        "Systemic inflammation",
+        "Anorexia"
+      ],
+      "clinical": [
+        "Weight loss",
+        "Muscle wasting",
+        "Fatigue"
+      ],
+      "diagnosis": [
+        "BMI and weight history",
+        "CRP",
+        "Muscle mass assessment"
+      ],
+      "treatment": [
+        "Nutritional support",
+        "Resistance exercise",
+        "Palliative care"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V45-chronic-pain-syndrome",
+    "name": "Chronic pain syndrome",
+    "etiology": [
+      "{{Persistent nociceptive pain from Osteoarthritis (Degenerative Joint Disease), Rheumatoid Arthritis (RA) or Endometriosis and Adenomyosis}}",
+      "{{Neuropathic pain after nerve injury, diabetes or herpes zoster}}",
+      "{{Central sensitisation, deconditioning, sleep disturbance, depression and anxiety amplifying pain}}",
+      "{{Opioid tolerance or opioid-induced hyperalgesia in some long-term users}}"
+    ],
+    "pathogenesis": "{{Pain persisting beyond 3 months reflects peripheral drivers plus spinal and central sensitisation, altered descending modulation and psychosocial amplification, so pain severity correlates poorly with tissue damage. Disability, fear-avoidance and poor sleep maintain the cycle. It is a syndrome requiring biopsychosocial management, not simply escalating analgesia.}}",
+    "morphology": "{{Examination and imaging may show the underlying condition, such as joint degeneration or nerve injury, or be normal in central pain states; muscle wasting and deconditioning are common. Imaging findings must be matched to symptoms, as degenerative changes are common without pain.}}",
+    "clinicalFeatures": "{{Persistent or recurrent pain with fatigue, poor sleep, low mood, anxiety, reduced activity and work or social disability. Danger signs needing urgent reassessment: new weakness, bladder or bowel change suggesting Cauda equina syndrome, fever with back pain, unexplained weight loss, trauma, or suicidal thoughts linking to Suicidal behaviour and self-harm. Differentials: Complex Regional Pain Syndrome (CRPS) - Type I, inflammatory arthritis, malignancy and infection.}}",
+    "diagnosis": "{{Pain history including site, character, neuropathic features, triggers, function, sleep, mood, medicines and substance use; examination for red flags and neurological deficit. Investigations targeted to suspected cause rather than repeated imaging. Validated pain, function and mood scores track progress. Expected finding: pain with functional impact out of proportion to, or persisting beyond, tissue injury.}}",
+    "treatment": "{{Education, graded exercise and physiotherapy, cognitive behavioural or acceptance-based therapy, sleep and mood treatment, and self-management planning are core. Paracetamol and Ibuprofen or Diclofenac for nociceptive flares where safe; Amitriptyline, Duloxetine, Gabapentin or Pregabalin for neuropathic pain per guidance (reference-only dosing, needs-review). Avoid long-term opioid escalation for chronic primary pain; taper where harms outweigh benefit with specialist support. Treat the underlying disease, for example Rheumatoid Arthritis (RA).}}",
+    "management": "{{Multidisciplinary pain service referral for disabling or complex pain, medication review for dependence and adverse effects, occupational and social support, and flare planning. Escalate urgently for red-flag neurology, infection, fracture or mental-health crisis. Set functional goals rather than promising complete pain elimination.}}",
+    "prognosis": "{{Often long-term with fluctuations; function and quality of life usually improve with multidisciplinary rehabilitation even when pain persists. Prognosis worsens with untreated depression, deconditioning and high-dose opioid dependence.}}",
+    "notes": "{{Cross-links: Osteoarthritis (Degenerative Joint Disease); Rheumatoid Arthritis (RA); Complex Regional Pain Syndrome (CRPS) - Type I; Cauda equina syndrome; Amitriptyline; Gabapentin. Validate pain while avoiding investigations and opioids that cause net harm.}}",
+    "filters": {
+      "etiology": [
+        "Central sensitisation",
+        "Neuropathic pain",
+        "Deconditioning"
+      ],
+      "clinical": [
+        "Persistent pain",
+        "Poor sleep",
+        "Disability"
+      ],
+      "diagnosis": [
+        "Pain and function scores",
+        "Red-flag assessment"
+      ],
+      "treatment": [
+        "Graded exercise",
+        "Psychological therapy",
+        "Neuropathic pain medicines"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V45-falls-in-older-adults",
+    "name": "Falls in older adults",
+    "etiology": [
+      "{{Gait and balance impairment, muscle weakness, Osteoarthritis (Degenerative Joint Disease) and Parkinson Disease}}",
+      "{{Postural hypotension, Syncope, arrhythmia, anaemia and dehydration}}",
+      "{{Medicines: sedatives, antihypertensives, hypoglycaemics and polypharmacy}}",
+      "{{Visual impairment, cognitive impairment, alcohol, and home hazards such as poor lighting and loose rugs}}"
+    ],
+    "pathogenesis": "{{Falls are usually multifactorial geriatric syndromes where reduced physiological reserve, sensory and musculoskeletal impairment, cardiovascular instability and environmental hazards interact. Consequences include Hip fracture, Traumatic brain injury, fear of falling, deconditioning and loss of independence.}}",
+    "morphology": "{{Injuries range from bruising and lacerations to Hip fracture, wrist and vertebral fractures, subdural haematoma and rhabdomyolysis after a long lie. Examination may show gait instability, proximal weakness, postural blood pressure drop or focal neurology.}}",
+    "clinicalFeatures": "{{Recurrent falls, near-falls, unsteadiness, difficulty rising from a chair, or a long lie after falling. Danger signs: head injury especially on anticoagulants, focal neurology, chest pain or palpitations, syncope, fever or Delirium, inability to bear weight suggesting Hip fracture, and dark urine or muscle pain after a long lie. Differentials for collapse include Syncope, seizure, hypoglycaemia and stroke.}}",
+    "diagnosis": "{{History of each fall, prodrome, witnesses, injuries, medicines, alcohol, vision, cognition and home circumstances; lying and standing blood pressure, pulse rhythm, gait and balance testing such as Timed Up and Go, muscle strength, feet and footwear review. ECG, full blood count, electrolytes, renal function, glucose and vitamin D where indicated; imaging for suspected fracture or head injury. Expected finding: multiple contributory factors rather than a single cause.}}",
+    "treatment": "{{Treat injuries and acute causes, review and deprescribe culprit medicines, correct postural hypotension, anaemia, Vitamin D Deficiency and visual problems, and refer for strength and balance physiotherapy, occupational therapy home assessment and walking aids. Bone protection assessment for Osteoporosis after fragility fracture, with Alendronic acid or Denosumab per guidance (reference-only dosing). Hip protectors and personal alarms help selected patients.}}",
+    "management": "{{Multifactorial falls assessment after any injurious or recurrent fall, care plan shared with patient and carers, and follow-up of gait, confidence and home modifications. Escalate urgently for head injury, fracture, syncope with cardiac features, delirium or long-lie complications. Avoid bed rest, which worsens deconditioning.}}",
+    "prognosis": "{{Recurrence is common without intervention; multifactorial assessment, exercise and medication review reduce fall rates, while Hip fracture and head injury carry substantial mortality and disability.}}",
+    "notes": "{{Cross-links: Hip fracture; Traumatic brain injury; Syncope; Delirium; Osteoporosis; Parkinson Disease; Vitamin D Deficiency. Ask every older adult about falls; patients rarely volunteer them.}}",
+    "filters": {
+      "etiology": [
+        "Gait impairment",
+        "Postural hypotension",
+        "Polypharmacy",
+        "Home hazards"
+      ],
+      "clinical": [
+        "Recurrent falls",
+        "Unsteadiness",
+        "Long lie"
+      ],
+      "diagnosis": [
+        "Lying and standing BP",
+        "Gait assessment",
+        "ECG",
+        "Medication review"
+      ],
+      "treatment": [
+        "Strength and balance training",
+        "Deprescribing",
+        "Home assessment"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V45-frailty",
+    "name": "Frailty",
+    "etiology": [
+      "{{Ageing with cumulative deficits across musculoskeletal, cardiovascular, immune and neurological systems}}",
+      "{{Chronic diseases, Protein-Energy Malnutrition, sarcopenia, cognitive impairment and polypharmacy}}",
+      "{{Social isolation, poverty, inactivity and recurrent hospitalisation accelerating decline}}"
+    ],
+    "pathogenesis": "{{Frailty is reduced physiological reserve and vulnerability to stressors, so minor illness, a new medicine or a fall causes disproportionate Delirium, immobility, incontinence or functional collapse. Inflammation, sarcopenia, endocrine change and multimorbidity interact; it is distinct from disability and from ageing alone.}}",
+    "morphology": "{{Low muscle mass and strength, slow gait, weight loss and exhaustion in the physical phenotype; assessment may show Osteoporosis, anaemia, chronic kidney disease or cognitive impairment. No single biomarker defines frailty.}}",
+    "clinicalFeatures": "{{Weakness, slow walking, low activity, exhaustion, unintentional weight loss, recurrent falls, Delirium with minor illness, and increasing dependence in daily activities. Danger signs: acute confusion, fever, dehydration, pressure damage, inability to eat or drink, or carer breakdown. Differentials: depression, Acquired Hypothyroidism, malignancy, chronic infection and medication adverse effects mimicking frailty.}}",
+    "diagnosis": "{{Clinical Frailty Scale or Fried phenotype, gait speed, grip strength, weight and nutrition assessment, cognition and mood screening, medication review, falls and continence history, and social circumstances. Blood tests targeted to reversible contributors: full blood count, electrolytes, renal function, calcium, glucose, TSH, Vitamin B12 Deficiency and Vitamin D Deficiency. Expected finding: vulnerability across several domains, not one abnormal test.}}",
+    "treatment": "{{Comprehensive geriatric assessment with personalised care plan: resistance and balance exercise, protein-adequate nutrition, vitamin D correction, deprescribing, treatment of anaemia, pain and depression, vaccination, and advance care planning (drug dosing reference-only). Rehabilitation after illness, home adaptations and carer support preserve independence. Avoid burdensome interventions unlikely to benefit given goals and reserve.}}",
+    "management": "{{Coordinate primary care, geriatrics, therapy, pharmacy and social care; review after every fall, hospitalisation or functional decline. Escalate urgently for Delirium, sepsis, dehydration or safeguarding concerns. Discuss escalation preferences and resuscitation decisions sensitively before crisis.}}",
+    "prognosis": "{{Frailty predicts falls, hospitalisation, institutionalisation and mortality, but is partly reversible in early stages with exercise, nutrition and medication optimisation; severe frailty needs comfort-focused planning.}}",
+    "notes": "{{Cross-links: Delirium; Hip fracture; Protein-Energy Malnutrition; Osteoporosis; Vitamin D Deficiency; Acquired Hypothyroidism. Frailty grading informs, but never replaces, individual goals and clinical judgement.}}",
+    "filters": {
+      "etiology": [
+        "Multimorbidity",
+        "Sarcopenia",
+        "Malnutrition",
+        "Polypharmacy"
+      ],
+      "clinical": [
+        "Weakness",
+        "Slow gait",
+        "Exhaustion",
+        "Weight loss"
+      ],
+      "diagnosis": [
+        "Clinical Frailty Scale",
+        "Gait speed",
+        "Grip strength"
+      ],
+      "treatment": [
+        "Comprehensive geriatric assessment",
+        "Exercise",
+        "Deprescribing"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V45-sarcopenia",
+    "name": "Sarcopenia",
+    "etiology": [
+      "{{Ageing-related loss of muscle mass and function, accelerated by inactivity}}",
+      "{{Protein-Energy Malnutrition, chronic inflammation, cancer cachexia and chronic kidney, liver or lung disease}}",
+      "{{Endocrine factors, Vitamin D Deficiency, bed rest and hospitalisation}}"
+    ],
+    "pathogenesis": "{{Imbalance between muscle protein synthesis and breakdown, loss of motor units, mitochondrial dysfunction and inflammation reduce muscle mass, strength and physical performance. Sarcopenia drives falls, fractures, disability and poor recovery from illness, and may coexist with obesity as sarcopenic obesity.}}",
+    "morphology": "{{Reduced appendicular lean mass on DEXA or bioimpedance, low muscle area on CT, and visible limb wasting with preserved or increased fat mass in sarcopenic obesity. Grip strength and chair-stand performance are reduced.}}",
+    "clinicalFeatures": "{{Weakness, difficulty rising from a chair or climbing stairs, slow gait, recurrent falls, weight loss and reduced exercise tolerance. Danger signs: rapid weight loss, dysphagia, fever or other features suggesting malignancy, malabsorption or chronic infection rather than primary sarcopenia. Differentials: cachexia, Protein-Energy Malnutrition, neurological weakness, Osteoarthritis (Degenerative Joint Disease) limiting activity, and depression.}}",
+    "diagnosis": "{{Case-finding with SARC-F or clinical suspicion, then grip strength or chair-stand test for probable sarcopenia, DEXA or bioimpedance for muscle quantity, and gait speed or Short Physical Performance Battery for severity. Check full blood count, electrolytes, renal and liver function, calcium, glucose, TSH and Vitamin D Deficiency where indicated. Expected finding: low strength plus low muscle mass.}}",
+    "treatment": "{{Progressive resistance exercise is the core treatment, with adequate dietary protein and energy, vitamin D correction with Colecalciferol where deficient, and treatment of underlying disease and pain limiting activity (dosing reference-only, needs-review). Dietitian and physiotherapy referral, falls prevention and bone-health assessment accompany training. No drug is routinely approved specifically for sarcopenia.}}",
+    "management": "{{Review strength, gait, weight, nutrition and falls at follow-up; coordinate care for chronic disease, dentition, swallowing and food access. Escalate for rapid decline, fracture, Delirium or inability to eat. Set measurable functional goals such as chair-stand time and walking distance.}}",
+    "prognosis": "{{Progressive without intervention, increasing falls, fracture, hospitalisation and mortality; resistance training and nutrition can improve strength and function even in older adults.}}",
+    "notes": "{{Cross-links: Protein-Energy Malnutrition; Osteoporosis; Hip fracture; Vitamin D Deficiency; Colecalciferol. Low strength matters more than weight; sarcopenia can hide within obesity.}}",
+    "filters": {
+      "etiology": [
+        "Ageing",
+        "Inactivity",
+        "Malnutrition",
+        "Chronic disease"
+      ],
+      "clinical": [
+        "Weakness",
+        "Slow gait",
+        "Falls"
+      ],
+      "diagnosis": [
+        "Grip strength",
+        "DEXA lean mass",
+        "Gait speed"
+      ],
+      "treatment": [
+        "Resistance exercise",
+        "Protein nutrition",
+        "Vitamin D correction"
+      ]
+    },
+    "population": "adult"
   }
 ]

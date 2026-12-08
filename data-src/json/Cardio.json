@@ -4730,5 +4730,1302 @@
       "treatment": []
     },
     "population": "paediatric"
+  },
+  {
+    "id": "V45-bicuspid-aortic-valve",
+    "name": "Bicuspid aortic valve",
+    "etiology": [
+      "{{Congenital fusion of aortic valve cusps, often with NOTCH1-related familial disease}}",
+      "{{Associated coarctation of the aorta and Turner syndrome}}",
+      "{{Progressive calcific degeneration causing Aortic stenosis or Aortic regurgitation}}"
+    ],
+    "pathogenesis": "{{Two unequal cusps create turbulent flow and abnormal leaflet stress, accelerating fibrosis and calcification; intrinsic medial aortopathy dilates the ascending aorta independently of valve severity, predisposing to Aortic dissection.}}",
+    "morphology": "{{Two cusps with a raphe, eccentric systolic jet, leaflet thickening/calcification, dilated aortic root/ascending aorta; left ventricular hypertrophy if stenotic, dilatation if regurgitant.}}",
+    "clinicalFeatures": "{{Ejection systolic murmur, ejection click, radiation to carotids; exertional dyspnoea, angina, syncope or palpitations when severe. Danger: syncope, chest pain, Acute heart failure, tearing pain suggesting Aortic dissection. Differentials: Aortic stenosis, Aortic regurgitation, Hypertrophic cardiomyopathy, Mitral regurgitation.}}",
+    "diagnosis": "{{Transthoracic echocardiogram confirms two cusps, gradients, regurgitation, LV size/function and aortic dimensions; ECG for LVH/conduction disease; CT/MRI aorta if root dilated or echo windows poor; BP in both arms and femoral pulses for coarctation. Screen first-degree relatives by echo.}}",
+    "treatment": "{{No drug reverses the valve; treat Hypertension and lipids, dental hygiene and Infective endocarditis awareness. Refer cardiology; aortic valve replacement/repair and/or ascending aorta replacement when severe symptomatic disease, LV impairment or aortic dilatation reaches guideline thresholds - verify local protocol. Urgent surgery assessment for dissection.}}",
+    "management": "{{Lifelong echo surveillance interval by severity/aortic size, BP control, exercise advice individualised, pregnancy planning with cardiology, family screening, endocarditis prophylaxis only per current guidance.}}",
+    "prognosis": "{{Many remain asymptomatic for decades; risk is premature stenosis/regurgitation, Infective endocarditis, aneurysm and dissection, so surveillance determines outcome.}}",
+    "notes": "{{Cross-links: Aortic stenosis; Aortic regurgitation; Aortic dissection; Infective endocarditis; Heart Failure. A normal murmur examination does not exclude aortopathy.}}",
+    "filters": {
+      "etiology": [
+        "Congenital",
+        "Familial"
+      ],
+      "clinical": [
+        "Ejection murmur",
+        "Syncope"
+      ],
+      "diagnosis": [
+        "Echocardiogram",
+        "CT aorta"
+      ],
+      "treatment": [
+        "Valve replacement",
+        "Surveillance"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V45-bicuspid-aortic-valve-PAEDS",
+    "name": "Bicuspid aortic valve",
+    "etiology": "{{Congenital fusion of aortic valve cusps, often with NOTCH1-related familial disease}} {{Associated coarctation of the aorta and Turner syndrome}} {{Progressive calcific degeneration causing Aortic stenosis or Aortic regurgitation}}",
+    "pathogenesis": "{{Two unequal cusps create turbulent flow and abnormal leaflet stress, accelerating fibrosis and calcification; intrinsic medial aortopathy dilates the ascending aorta independently of valve severity, predisposing to Aortic dissection.}}",
+    "clinicalFeatures": "{{Ejection systolic murmur, ejection click, radiation to carotids; exertional dyspnoea, angina, syncope or palpitations when severe. Danger: syncope, chest pain, Acute heart failure, tearing pain suggesting Aortic dissection. Differentials: Aortic stenosis, Aortic regurgitation, Hypertrophic cardiomyopathy, Mitral regurgitation.}}",
+    "diagnosis": {
+      "detailed": "{{Transthoracic echocardiogram confirms two cusps, gradients, regurgitation, LV size/function and aortic dimensions; ECG for LVH/conduction disease; CT/MRI aorta if root dilated or echo windows poor; BP in both arms and femoral pulses for coarctation. Screen first-degree relatives by echo.}}",
+      "keywords": [
+        "Echocardiogram",
+        "CT aorta"
+      ]
+    },
+    "treatment": {
+      "nonPharmacological": [],
+      "pharmacological": []
+    },
+    "management": "{{No drug reverses the valve; treat Hypertension and lipids, dental hygiene and Infective endocarditis awareness. Refer cardiology; aortic valve replacement/repair and/or ascending aorta replacement when severe symptomatic disease, LV impairment or aortic dilatation reaches guideline thresholds - verify local protocol. Urgent surgery assessment for dissection.}}\n{{Lifelong echo surveillance interval by severity/aortic size, BP control, exercise advice individualised, pregnancy planning with cardiology, family screening, endocarditis prophylaxis only per current guidance.}}",
+    "prognosis": "{{Many remain asymptomatic for decades; risk is premature stenosis/regurgitation, Infective endocarditis, aneurysm and dissection, so surveillance determines outcome.}}",
+    "filters": {
+      "etiology": [
+        "Congenital",
+        "Familial"
+      ],
+      "clinical": [
+        "Ejection murmur",
+        "Syncope"
+      ],
+      "diagnosis": [
+        "Echocardiogram",
+        "CT aorta"
+      ],
+      "treatment": [
+        "Valve replacement",
+        "Surveillance"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "V45-bundle-branch-block",
+    "name": "Bundle branch block",
+    "etiology": [
+      "{{Ischaemic heart disease and ST-elevation myocardial infarction (STEMI)}}",
+      "{{Degenerative conduction fibrosis, Hypertension, cardiomyopathy}}",
+      "{{Hyperkalaemia, drug effect, myocarditis, pulmonary embolism for right bundle branch block}}"
+    ],
+    "pathogenesis": "{{Block in one bundle delays ventricular activation, widening QRS to at least 120 ms; left bundle branch block obscures ischaemic ST changes and causes dyssynchronous contraction, right bundle branch block reflects delayed right ventricular activation.}}",
+    "morphology": "{{Fibrosis/ischaemia of His-Purkinje system; underlying LV hypertrophy/dilatation or RV strain depending on cause.}}",
+    "clinicalFeatures": "{{Often asymptomatic incidental ECG finding; syncope, dyspnoea or chest pain point to cause. Danger: new left bundle branch block with ischaemic pain, hypotension, alternating bundle branch block, progression to complete heart block. Differentials: ventricular pacing, pre-excitation in Wolff-Parkinson-White syndrome, hyperkalaemia, ventricular rhythm.}}",
+    "diagnosis": "{{12-lead ECG: RBBB rsR prime in V1 with wide slurred S in I/V6; LBBB broad monophasic R in I/aVL/V5-V6, absent septal q, discordant ST-T. Compare old ECGs, troponin if pain, electrolytes, echocardiogram for LV/RV function; Sgarbossa criteria if LBBB with suspected STEMI.}}",
+    "treatment": "{{Treat cause urgently: reperfusion pathway if ischaemic symptoms with new LBBB/equivalent, correct potassium, stop culprit drugs. No treatment for isolated asymptomatic block; pacing assessment for syncope with bifascicular/alternating block or high-grade AV block; cardiac resynchronisation assessment in Heart Failure with reduced ejection fraction and wide LBBB.}}",
+    "management": "{{Cardiology follow-up, secondary prevention if ischaemic (Aspirin, Atorvastatin as indicated), repeat ECG, ambulatory monitoring if syncope/palpitations, driving advice if syncope.}}",
+    "prognosis": "{{Prognosis driven by underlying structural/ischaemic disease; isolated RBBB often benign, LBBB more often marks cardiomyopathy.}}",
+    "notes": "{{Cross-links: ST-elevation myocardial infarction (STEMI); Heart Failure; Wolff-Parkinson-White syndrome; Sick sinus syndrome. New block plus chest pain is ischaemia until proved otherwise.}}",
+    "filters": {
+      "etiology": [
+        "Ischaemia",
+        "Fibrosis",
+        "Hyperkalaemia"
+      ],
+      "clinical": [
+        "Wide QRS",
+        "Syncope"
+      ],
+      "diagnosis": [
+        "ECG",
+        "Echocardiogram",
+        "Troponin"
+      ],
+      "treatment": [
+        "Treat cause",
+        "Pacing assessment"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V45-chronic-coronary-syndrome",
+    "name": "Chronic coronary syndrome",
+    "etiology": [
+      "{{Atherosclerotic coronary artery disease, prior myocardial infarction or revascularisation}}",
+      "{{Hypertension, Diabetes mellitus, dyslipidaemia, smoking}}",
+      "{{Coronary microvascular or vasospastic angina in some phenotypes}}"
+    ],
+    "pathogenesis": "{{Fixed or dynamic coronary narrowing limits flow reserve so exertion causes supply-demand ischaemia; plaque rupture converts stable disease to acute coronary syndrome. Endothelial dysfunction and microvascular disease can cause angina without obstructive epicardial stenosis.}}",
+    "morphology": "{{Atherosclerotic plaques, healed infarct scar, LV hypertrophy or impairment; collaterals in chronic occlusion.}}",
+    "clinicalFeatures": "{{Exertional central chest tightness radiating to arm/jaw, relieved by rest or nitrate, predictable threshold; dyspnoea as angina equivalent. Danger: rest pain, crescendo pattern, sweating/vomiting, syncope - treat as acute coronary syndrome. Differentials: Gastro-oesophageal reflux disease, musculoskeletal pain, Pulmonary Embolism (PE), Aortic stenosis, anaemia.}}",
+    "diagnosis": "{{History and cardiovascular risk profile, ECG (often normal, may show prior infarct/ischaemia), BP, lipids, HbA1c, renal function, FBC; CT coronary angiography for new stable chest pain where appropriate, functional testing or invasive angiography by probability/risk. Echocardiogram if murmur, Heart Failure or prior infarct.}}",
+    "treatment": "{{Anti-anginal therapy per protocol (beta-blocker such as Bisoprolol, calcium-channel blocker, long-acting nitrate - verify formulation), short-acting nitrate for episodes with clear instructions, Aspirin and Atorvastatin for secondary prevention unless contraindicated, ACE inhibitor such as Ramipril if Hypertension/diabetes/LV impairment. Revascularisation by PCI/CABG for limiting symptoms or high-risk anatomy despite medical therapy.}}",
+    "management": "{{Smoking cessation, exercise/cardiac rehabilitation, Mediterranean-style diet, weight, BP/lipid/diabetes targets per guideline, influenza vaccination, review adherence and angina diary; escalate urgently if pattern changes.}}",
+    "prognosis": "{{Prognosis varies with LV function, extent of disease and risk-factor control; modern secondary prevention substantially lowers infarction/death.}}",
+    "notes": "{{Cross-links: Acute heart failure; Heart Failure; Hypertension; Diabetes mellitus. Stable does not mean low risk - document symptom class and ischaemic burden.}}",
+    "filters": {
+      "etiology": [
+        "Atherosclerosis",
+        "Smoking",
+        "Diabetes mellitus"
+      ],
+      "clinical": [
+        "Exertional angina",
+        "Dyspnoea"
+      ],
+      "diagnosis": [
+        "CT coronary angiography",
+        "ECG",
+        "Lipids"
+      ],
+      "treatment": [
+        "Aspirin",
+        "Atorvastatin",
+        "Revascularisation"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V45-chronic-venous-insufficiency",
+    "name": "Chronic venous insufficiency",
+    "etiology": [
+      "{{Primary venous valve incompetence and varicose veins}}",
+      "{{Post-thrombotic syndrome after Deep vein thrombosis}}",
+      "{{Obesity, prolonged standing, pregnancy, calf-muscle pump failure}}"
+    ],
+    "pathogenesis": "{{Valve reflux and/or outflow obstruction raise ambulatory venous pressure, causing capillary leakage, haemosiderin deposition, inflammation and skin breakdown at the gaiter area.}}",
+    "morphology": "{{Dilated tortuous superficial veins, oedema, eczema, lipodermatosclerosis, haemosiderin pigmentation, atrophie blanche and ulceration above medial malleolus.}}",
+    "clinicalFeatures": "{{End-of-day leg ache/heaviness, ankle swelling, itching, varicosities, skin discolouration; pain improves with elevation. Danger: rapidly increasing unilateral swelling/pain (Deep vein thrombosis), bleeding varix, cellulitis, non-healing ulcer. Differentials: Heart Failure, lymphoedema, dependency oedema, Peripheral arterial disease, Cellulitis.}}",
+    "diagnosis": "{{Clinical examination standing, distribution of oedema/skin change, arterial pulses and ankle-brachial pressure index before compression, venous duplex ultrasound for reflux/obstruction and intervention planning; assess ulcer size, exudate, infection. Bloods only if systemic cause suspected.}}",
+    "treatment": "{{Leg elevation, walking/calf exercises, weight management, emollients, compression hosiery/bandaging only after arterial assessment, treat eczema/cellulitis. Endovenous ablation, foam sclerotherapy or surgery for symptomatic varicose veins/ulceration per vascular assessment.}}",
+    "management": "{{Wound/skin care, compression adherence support, review oedema drugs, occupational standing advice, surveillance for Venous leg ulcer recurrence; refer vascular/dermatology for atypical or refractory disease.}}",
+    "prognosis": "{{Chronic relapsing course; compression and reflux correction heal many ulcers but recurrence is common without maintenance.}}",
+    "notes": "{{Cross-links: Venous leg ulcer; Deep vein thrombosis; Peripheral arterial disease; Cellulitis. Never compress a leg with significant arterial disease unassessed.}}",
+    "filters": {
+      "etiology": [
+        "Valve reflux",
+        "Post-thrombotic"
+      ],
+      "clinical": [
+        "Leg oedema",
+        "Lipodermatosclerosis"
+      ],
+      "diagnosis": [
+        "Venous duplex",
+        "ABPI"
+      ],
+      "treatment": [
+        "Compression",
+        "Endovenous ablation"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V45-constrictive-pericarditis",
+    "name": "Constrictive pericarditis",
+    "etiology": [
+      "{{Tuberculosis pericarditis, especially in endemic settings}}",
+      "{{Prior cardiac surgery, radiotherapy, viral/idiopathic pericarditis}}",
+      "{{Connective tissue disease, malignancy, uraemia}}"
+    ],
+    "pathogenesis": "{{Fibrotic, often calcified pericardium restricts diastolic filling, equalising pressures and causing systemic congestion with low forward output despite preserved ejection fraction; ventricular interdependence exaggerates respiratory variation.}}",
+    "morphology": "{{Thickened calcified pericardial shell, biatrial enlargement, dilated inferior vena cava and hepatic veins, small ventricles, pleural effusions and ascites.}}",
+    "clinicalFeatures": "{{Progressive dyspnoea, fatigue, raised JVP with Kussmaul sign, pericardial knock, hepatomegaly, ascites and peripheral oedema out of proportion to pulmonary oedema. Danger: hypotension, cachexia, hepatic dysfunction, Acute heart failure. Differentials: Heart failure with preserved ejection fraction, restrictive cardiomyopathy including amyloidosis, Tricuspid regurgitation, cirrhosis, Nephrotic syndrome.}}",
+    "diagnosis": "{{ECG low voltage/atrial fibrillation, chest X-ray pericardial calcification, echocardiogram septal bounce, respiratory inflow variation, annulus reversus; CT/MRI pericardial thickness/calcification and inflammation, cardiac catheterisation with simultaneous LV/RV pressures if uncertain. Investigate tuberculosis and systemic cause.}}",
+    "treatment": "{{Diuretics such as Furosemide cautiously for congestion, treat underlying cause including anti-tuberculous therapy where indicated per protocol. Definitive treatment is surgical pericardiectomy at specialist centre; anti-inflammatory therapy only if imaging shows active inflammation. Avoid excessive preload reduction.}}",
+    "management": "{{Cardiology/cardiac surgery referral, nutrition, liver/renal monitoring, anticoagulation only for Atrial fibrillation (AF)/thrombus, vaccination and rehabilitation after surgery.}}",
+    "prognosis": "{{Without surgery progressive right heart failure and death; earlier pericardiectomy before cachexia/hepatic failure gives best survival.}}",
+    "notes": "{{Cross-links: Acute heart failure; Heart failure with preserved ejection fraction; Tuberculosis; Atrial fibrillation (AF). Restriction mimics constriction - tissue diagnosis matters.}}",
+    "filters": {
+      "etiology": [
+        "Tuberculosis",
+        "Radiotherapy",
+        "Post-surgical"
+      ],
+      "clinical": [
+        "Kussmaul sign",
+        "Ascites",
+        "Pericardial knock"
+      ],
+      "diagnosis": [
+        "Echocardiogram",
+        "CT pericardium",
+        "Catheterisation"
+      ],
+      "treatment": [
+        "Pericardiectomy",
+        "Furosemide"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V45-first-degree-atrioventricular-block",
+    "name": "First-degree atrioventricular block",
+    "etiology": [
+      "{{Age-related AV nodal fibrosis, vagal tone in athletes}}",
+      "{{Beta-blockers, calcium-channel blockers, digoxin effect}}",
+      "{{Ischaemia, myocarditis, electrolyte disturbance, congenital heart disease}}"
+    ],
+    "pathogenesis": "{{Delayed conduction through AV node/His-Purkinje prolongs PR interval beyond 200 ms while every atrial impulse still conducts; usually benign but can mark conduction disease or drug toxicity.}}",
+    "morphology": "{{Often normal heart; fibrosis of conduction system or underlying cardiomyopathy in structural cases.}}",
+    "clinicalFeatures": "{{Usually asymptomatic incidental finding; fatigue or syncope suggests another rhythm problem or drug effect. Danger: syncope, progression to Second-degree atrioventricular block, very long PR with pacemaker-syndrome-like symptoms. Differentials: vagal bradycardia, Sinus bradycardia, drug effect.}}",
+    "diagnosis": "{{ECG PR over 200 ms with 1:1 conduction, compare prior traces, medication review, electrolytes, thyroid function if indicated; echocardiogram/ambulatory monitoring only if syncope, structural disease or progression suspected.}}",
+    "treatment": "{{No treatment if asymptomatic; reduce/stop culprit AV nodal blockers if symptomatic, treat ischaemia/electrolytes. Pacing rarely, only specialist decision for symptomatic marked prolongation or progression.}}",
+    "management": "{{Periodic ECG, counsel to report syncope/palpitations, review rate-slowing drugs at each visit, assess before starting AV nodal blockers.}}",
+    "prognosis": "{{Generally excellent; small risk of progression, higher with structural disease, bifascicular block or syncope.}}",
+    "notes": "{{Cross-links: Second-degree atrioventricular block; Sinus bradycardia; Sick sinus syndrome; Bisoprolol. Do not pace an ECG number without symptoms.}}",
+    "filters": {
+      "etiology": [
+        "Fibrosis",
+        "Beta-blocker",
+        "Vagal tone"
+      ],
+      "clinical": [
+        "Prolonged PR",
+        "Usually asymptomatic"
+      ],
+      "diagnosis": [
+        "ECG"
+      ],
+      "treatment": [
+        "Review drugs",
+        "Observation"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V45-first-degree-atrioventricular-block-PAEDS",
+    "name": "First-degree atrioventricular block",
+    "etiology": "{{Age-related AV nodal fibrosis, vagal tone in athletes}} {{Beta-blockers, calcium-channel blockers, digoxin effect}} {{Ischaemia, myocarditis, electrolyte disturbance, congenital heart disease}}",
+    "pathogenesis": "{{Delayed conduction through AV node/His-Purkinje prolongs PR interval beyond 200 ms while every atrial impulse still conducts; usually benign but can mark conduction disease or drug toxicity.}}",
+    "clinicalFeatures": "{{Usually asymptomatic incidental finding; fatigue or syncope suggests another rhythm problem or drug effect. Danger: syncope, progression to Second-degree atrioventricular block, very long PR with pacemaker-syndrome-like symptoms. Differentials: vagal bradycardia, Sinus bradycardia, drug effect.}}",
+    "diagnosis": {
+      "detailed": "{{ECG PR over 200 ms with 1:1 conduction, compare prior traces, medication review, electrolytes, thyroid function if indicated; echocardiogram/ambulatory monitoring only if syncope, structural disease or progression suspected.}}",
+      "keywords": [
+        "ECG"
+      ]
+    },
+    "treatment": {
+      "nonPharmacological": [],
+      "pharmacological": []
+    },
+    "management": "{{No treatment if asymptomatic; reduce/stop culprit AV nodal blockers if symptomatic, treat ischaemia/electrolytes. Pacing rarely, only specialist decision for symptomatic marked prolongation or progression.}}\n{{Periodic ECG, counsel to report syncope/palpitations, review rate-slowing drugs at each visit, assess before starting AV nodal blockers.}}",
+    "prognosis": "{{Generally excellent; small risk of progression, higher with structural disease, bifascicular block or syncope.}}",
+    "filters": {
+      "etiology": [
+        "Fibrosis",
+        "Beta-blocker",
+        "Vagal tone"
+      ],
+      "clinical": [
+        "Prolonged PR",
+        "Usually asymptomatic"
+      ],
+      "diagnosis": [
+        "ECG"
+      ],
+      "treatment": [
+        "Review drugs",
+        "Observation"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "V45-heart-failure-with-preserved-ejection-fraction",
+    "name": "Heart failure with preserved ejection fraction",
+    "etiology": [
+      "{{Hypertension, obesity, Diabetes mellitus, ageing}}",
+      "{{Atrial fibrillation (AF), Chronic kidney disease, coronary disease}}",
+      "{{Infiltrative disease such as amyloidosis, hypertrophic cardiomyopathy}}"
+    ],
+    "pathogenesis": "{{Stiff hypertrophied ventricle with impaired relaxation and raised filling pressures causes congestion despite ejection fraction at least 50 percent; systemic inflammation, microvascular dysfunction and comorbidity drive symptoms.}}",
+    "morphology": "{{Concentric LV hypertrophy, left atrial enlargement, diastolic dysfunction, pulmonary hypertension, often preserved cavity size.}}",
+    "clinicalFeatures": "{{Exertional dyspnoea, orthopnoea, fatigue, oedema, raised JVP, crackles; signs of Hypertension/obesity/AF. Danger: Acute heart failure, hypoxia, rapid AF, hypotension. Differentials: Chronic obstructive pulmonary disease, anaemia, obesity/deconditioning, Constrictive pericarditis, valvular disease.}}",
+    "diagnosis": "{{BNP/NT-proBNP raised (lower in obesity), ECG, echocardiogram EF at least 50 percent with diastolic indices, LA enlargement/LVH; chest X-ray congestion, FBC, renal function, iron, HbA1c, thyroid function; evaluate amyloidosis if red flags, ischaemia/valve disease as indicated.}}",
+    "treatment": "{{Decongest with Furosemide if fluid overloaded, SGLT2 inhibitor therapy per current guideline/protocol, rigorous BP control, rate/rhythm management of AF, treat diabetes/CKD/anaemia/iron deficiency. No routine beta-blocker/ACE inhibitor for HFpEF itself unless another indication.}}",
+    "management": "{{Weight, exercise rehabilitation, salt/fluid education, sleep apnoea assessment, diuretic self-management plan, comorbidity clinic follow-up, vaccination.}}",
+    "prognosis": "{{High morbidity and hospitalisation similar to reduced EF; mortality driven by comorbidity and congestion episodes.}}",
+    "notes": "{{Cross-links: Acute heart failure; Heart Failure; Hypertension; Atrial fibrillation (AF); Chronic kidney disease. Preserved EF does not mean mild disease.}}",
+    "filters": {
+      "etiology": [
+        "Hypertension",
+        "Obesity",
+        "Diabetes mellitus"
+      ],
+      "clinical": [
+        "Dyspnoea",
+        "Oedema"
+      ],
+      "diagnosis": [
+        "Echocardiogram",
+        "NT-proBNP"
+      ],
+      "treatment": [
+        "Furosemide",
+        "SGLT2 inhibitor",
+        "BP control"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V45-heart-failure-with-reduced-ejection-fraction",
+    "name": "Heart failure with reduced ejection fraction",
+    "etiology": [
+      "{{Ischaemic heart disease after myocardial infarction}}",
+      "{{Dilated cardiomyopathy, Hypertension, valvular disease}}",
+      "{{Alcohol, cardiotoxic drugs, myocarditis, tachycardia-induced cardiomyopathy}}"
+    ],
+    "pathogenesis": "{{Loss/dysfunction of myocardium reduces ejection fraction to 40 percent or less; neurohormonal activation, dilatation and mitral regurgitation perpetuate low output and congestion.}}",
+    "morphology": "{{Dilated thin-walled LV, regional scar after infarction, functional Mitral regurgitation, pleural effusions and pulmonary oedema when decompensated.}}",
+    "clinicalFeatures": "{{Dyspnoea, orthopnoea, paroxysmal nocturnal dyspnoea, fatigue, oedema, raised JVP, S3 gallop, displaced apex. Danger: Acute heart failure, Cardiogenic shock, ventricular arrhythmia, syncope. Differentials: Heart failure with preserved ejection fraction, COPD, anaemia, Pulmonary Embolism (PE).}}",
+    "diagnosis": "{{BNP/NT-proBNP, ECG, echocardiogram EF 40 percent or less and cause/valves, chest X-ray, FBC, U&E/creatinine, iron studies, HbA1c, thyroid function; ischaemia/viability assessment and cardiac MRI as indicated.}}",
+    "treatment": "{{Four-pillar disease-modifying therapy per guideline/protocol: ARNI or ACE inhibitor such as Ramipril, beta-blocker such as Bisoprolol, mineralocorticoid antagonist such as Spironolactone, and SGLT2 inhibitor, titrated with BP/renal/potassium monitoring; Furosemide for congestion. Device therapy (ICD/CRT), revascularisation or valve intervention by specialist criteria.}}",
+    "management": "{{Heart-failure clinic titration, daily weights, salt/fluid and adherence education, iron replacement if deficient, vaccination, rehabilitation, advance-care planning in advanced disease; escalate for shock/refractory congestion.}}",
+    "prognosis": "{{Without treatment high mortality/hospitalisation; modern therapy and devices markedly improve survival and symptoms.}}",
+    "notes": "{{Cross-links: Acute heart failure; Heart Failure; Cardiogenic shock; Bisoprolol; Ramipril; Spironolactone; Furosemide. Titrate therapy, do not leave on diuretic alone.}}",
+    "filters": {
+      "etiology": [
+        "Ischaemia",
+        "Dilated cardiomyopathy"
+      ],
+      "clinical": [
+        "Orthopnoea",
+        "S3 gallop",
+        "Oedema"
+      ],
+      "diagnosis": [
+        "Echocardiogram",
+        "NT-proBNP"
+      ],
+      "treatment": [
+        "Beta-blocker",
+        "ACE inhibitor",
+        "SGLT2 inhibitor",
+        "Device therapy"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V45-orthostatic-hypotension",
+    "name": "Orthostatic hypotension",
+    "etiology": [
+      "{{Antihypertensives, diuretics, antidepressants, alpha-blockers}}",
+      "{{Volume depletion, bleeding, autonomic failure including Parkinson disease and diabetes}}",
+      "{{Deconditioning, anaemia, adrenal insufficiency}}"
+    ],
+    "pathogenesis": "{{Failure of baroreceptor-mediated vasoconstriction and heart-rate response on standing drops systolic BP at least 20 mmHg or diastolic at least 10 mmHg within 3 minutes, reducing cerebral perfusion.}}",
+    "morphology": "{{No specific morphology; underlying autonomic neuropathy or volume depletion, injuries from falls.}}",
+    "clinicalFeatures": "{{Light-headedness, visual dimming, nausea, syncope on standing, falls especially in older adults. Danger: head injury/fracture, chest pain, melaena, persistent hypotension suggesting bleeding/Sepsis. Differentials: vasovagal syncope, arrhythmia, Aortic stenosis, Pulmonary Embolism (PE), hypoglycaemia.}}",
+    "diagnosis": "{{Supine and 1/3-minute standing BP and pulse, medication review, ECG, FBC, U&E, glucose, cortisol only if indicated; assess volume status, bleeding, autonomic features; tilt testing specialist-selected.}}",
+    "treatment": "{{Treat cause: stop/reduce culprit drugs, fluids if depleted and not contraindicated, rise slowly, leg crossing/muscle tensing, compression stockings, head-up sleep. Midodrine or fludrocortisone only specialist/protocol with supine Hypertension monitoring.}}",
+    "management": "{{Falls assessment, home safety, physiotherapy, review driving, deprescribing, monitor supine and standing BP after changes.}}",
+    "prognosis": "{{Recurrent falls and injury are main risks; prognosis reflects underlying autonomic/systemic disease.}}",
+    "notes": "{{Cross-links: Syncope; Diabetes mellitus; Parkinson disease; Sepsis. Measure lying-standing BP before attributing dizziness to vertigo.}}",
+    "filters": {
+      "etiology": [
+        "Drugs",
+        "Volume depletion",
+        "Autonomic failure"
+      ],
+      "clinical": [
+        "Postural dizziness",
+        "Syncope",
+        "Falls"
+      ],
+      "diagnosis": [
+        "Lying-standing BP",
+        "ECG"
+      ],
+      "treatment": [
+        "Deprescribing",
+        "Fluids",
+        "Counter-manoeuvres"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V45-patent-foramen-ovale",
+    "name": "Patent foramen ovale",
+    "etiology": [
+      "{{Persistent fetal interatrial channel, present in about a quarter of adults}}",
+      "{{Associated atrial septal aneurysm, Eustachian valve}}",
+      "{{Paradoxical embolism risk with venous thrombosis}}"
+    ],
+    "pathogenesis": "{{Flap-like opening between septum primum and secundum usually stays closed by higher left atrial pressure; transient right-to-left shunting during Valsalva can allow venous clot/air to reach systemic circulation.}}",
+    "morphology": "{{Probe-patent tunnel at fossa ovalis, no chamber enlargement in isolated PFO; larger shunt or atrial septal aneurysm in higher-risk anatomy.}}",
+    "clinicalFeatures": "{{Usually asymptomatic incidental finding; relevant after cryptogenic stroke/TIA, decompression illness, platypnoea-orthodeoxia rarely. Danger: focal neurology, hypoxia. Differentials: atrial septal defect, pulmonary arteriovenous malformation, other stroke causes including Atrial fibrillation (AF).}}",
+    "diagnosis": "{{Contrast echocardiogram with Valsalva showing right-to-left bubbles, transoesophageal echo for anatomy; after stroke, brain/vessel imaging, rhythm monitoring, thrombophilia only selected, leg imaging if DVT suspected.}}",
+    "treatment": "{{No closure or anticoagulation for incidental PFO alone. After selected cryptogenic stroke, specialist decision among antiplatelet therapy, anticoagulation if venous thrombosis/AF, or percutaneous closure in suitable younger patients per guideline.}}",
+    "management": "{{Stroke secondary prevention, risk-factor control, diving advice after decompression illness, document shunt and follow neurology/cardiology plan.}}",
+    "prognosis": "{{Incidental PFO prognosis excellent; recurrence risk after PFO-associated stroke depends on anatomy and competing causes.}}",
+    "notes": "{{Cross-links: Ischaemic stroke; Deep vein thrombosis; Atrial fibrillation (AF). Finding a PFO does not prove it caused the stroke.}}",
+    "filters": {
+      "etiology": [
+        "Congenital"
+      ],
+      "clinical": [
+        "Usually asymptomatic",
+        "Cryptogenic stroke"
+      ],
+      "diagnosis": [
+        "Contrast echocardiogram"
+      ],
+      "treatment": [
+        "Observation",
+        "Closure selected cases"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V45-patent-foramen-ovale-PAEDS",
+    "name": "Patent foramen ovale",
+    "etiology": "{{Persistent fetal interatrial channel, present in about a quarter of adults}} {{Associated atrial septal aneurysm, Eustachian valve}} {{Paradoxical embolism risk with venous thrombosis}}",
+    "pathogenesis": "{{Flap-like opening between septum primum and secundum usually stays closed by higher left atrial pressure; transient right-to-left shunting during Valsalva can allow venous clot/air to reach systemic circulation.}}",
+    "clinicalFeatures": "{{Usually asymptomatic incidental finding; relevant after cryptogenic stroke/TIA, decompression illness, platypnoea-orthodeoxia rarely. Danger: focal neurology, hypoxia. Differentials: atrial septal defect, pulmonary arteriovenous malformation, other stroke causes including Atrial fibrillation (AF).}}",
+    "diagnosis": {
+      "detailed": "{{Contrast echocardiogram with Valsalva showing right-to-left bubbles, transoesophageal echo for anatomy; after stroke, brain/vessel imaging, rhythm monitoring, thrombophilia only selected, leg imaging if DVT suspected.}}",
+      "keywords": [
+        "Contrast echocardiogram"
+      ]
+    },
+    "treatment": {
+      "nonPharmacological": [],
+      "pharmacological": []
+    },
+    "management": "{{No closure or anticoagulation for incidental PFO alone. After selected cryptogenic stroke, specialist decision among antiplatelet therapy, anticoagulation if venous thrombosis/AF, or percutaneous closure in suitable younger patients per guideline.}}\n{{Stroke secondary prevention, risk-factor control, diving advice after decompression illness, document shunt and follow neurology/cardiology plan.}}",
+    "prognosis": "{{Incidental PFO prognosis excellent; recurrence risk after PFO-associated stroke depends on anatomy and competing causes.}}",
+    "filters": {
+      "etiology": [
+        "Congenital"
+      ],
+      "clinical": [
+        "Usually asymptomatic",
+        "Cryptogenic stroke"
+      ],
+      "diagnosis": [
+        "Contrast echocardiogram"
+      ],
+      "treatment": [
+        "Observation",
+        "Closure selected cases"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "V45-peripartum-cardiomyopathy",
+    "name": "Peripartum cardiomyopathy",
+    "etiology": [
+      "{{Idiopathic dilated cardiomyopathy in late pregnancy or months postpartum}}",
+      "{{Pre-eclampsia, Hypertension, multiple pregnancy, older maternal age}}",
+      "{{Genetic cardiomyopathy, myocarditis, nutritional deficiency}}"
+    ],
+    "pathogenesis": "{{Pregnancy haemodynamic load plus vascular/angiogenic imbalance and possible prolactin fragment toxicity injure myocardium, causing LV systolic dysfunction with EF under 45 percent toward end of pregnancy or postpartum without another cause.}}",
+    "morphology": "{{Dilated LV with reduced EF, functional Mitral regurgitation, pulmonary oedema, pleural effusions, intracardiac thrombus risk.}}",
+    "clinicalFeatures": "{{Dyspnoea, orthopnoea, cough, oedema, tachycardia, raised JVP, crackles - easily mistaken for normal pregnancy. Danger: hypoxia, Acute heart failure, arrhythmia, thromboembolism, Cardiogenic shock. Differentials: Pre-eclampsia with pulmonary oedema, Pulmonary Embolism (PE), pneumonia, anaemia, valvular disease.}}",
+    "diagnosis": "{{ABCDE, oxygen saturation, ECG, BP/urinalysis, BNP/NT-proBNP, troponin, FBC, renal/liver function; urgent echocardiogram EF and thrombus, chest imaging with shielding as needed; exclude PE/ischaemia/valve disease.}}",
+    "treatment": "{{Obstetric-cardiology-critical care team, oxygen, Furosemide for congestion, vasodilator/rate therapy compatible with pregnancy per specialist protocol, anticoagulation assessment due thrombus risk. Avoid ACE inhibitor/ARNI/statin in pregnancy; after delivery guideline Heart Failure therapy. Delivery planning by maternal stability, not automatic caesarean.}}",
+    "management": "{{HDU/ICU monitoring, fluid balance, fetal monitoring, bromocriptine only specialist protocol, device/advanced therapy referral if refractory, contraception and future-pregnancy counselling, repeat echo.}}",
+    "prognosis": "{{Many recover LV function within months; persistent dysfunction, arrhythmia and recurrence in later pregnancy carry high risk.}}",
+    "notes": "{{Cross-links: Acute heart failure; Heart failure with reduced ejection fraction; Pre-eclampsia; Pulmonary Embolism (PE); Furosemide. Breathlessness lying flat postpartum is not normal recovery.}}",
+    "filters": {
+      "etiology": [
+        "Pregnancy",
+        "Pre-eclampsia",
+        "Genetic"
+      ],
+      "clinical": [
+        "Orthopnoea",
+        "Oedema",
+        "Tachycardia"
+      ],
+      "diagnosis": [
+        "Echocardiogram",
+        "NT-proBNP"
+      ],
+      "treatment": [
+        "Furosemide",
+        "Obstetric cardiology care"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V45-peripheral-arterial-disease",
+    "name": "Peripheral arterial disease",
+    "etiology": [
+      "{{Atherosclerosis with smoking, Diabetes mellitus, Hypertension, dyslipidaemia}}",
+      "{{Chronic kidney disease, older age}}",
+      "{{Less commonly vasculitis, embolism, fibromuscular dysplasia}}"
+    ],
+    "pathogenesis": "{{Progressive arterial stenosis limits leg perfusion; exertional demand exceeds supply causing claudication, and severe disease causes rest pain, ulceration and gangrene - chronic limb-threatening ischaemia.}}",
+    "morphology": "{{Atherosclerotic plaques, calcified tibial vessels in diabetes, non-healing distal ulcers, gangrene, muscle wasting.}}",
+    "clinicalFeatures": "{{Calf pain on walking relieved by rest, diminished pulses, cool pale foot, hair loss, dependent rubor/elevation pallor; rest pain, ulcer or gangrene is severe. Danger: Acute limb ischaemia six Ps, infected gangrene, Sepsis. Differentials: spinal stenosis, venous claudication in Chronic venous insufficiency, neuropathy, musculoskeletal pain.}}",
+    "diagnosis": "{{Pulse examination, ankle-brachial pressure index under 0.9 abnormal (falsely high in calcified diabetic vessels - toe pressures), duplex ultrasound, CT/MR angiography for intervention planning; ECG, lipids, HbA1c, renal function, foot/neuropathy assessment.}}",
+    "treatment": "{{Smoking cessation, supervised exercise, Aspirin or other antiplatelet per protocol, Atorvastatin high intensity, BP/diabetes control, ACE inhibitor such as Ramipril if indicated. Revascularisation by angioplasty/bypass for limb threat or disabling claudication; urgent vascular referral for rest pain/ulcer/gangrene, antibiotics and debridement for infected tissue.}}",
+    "management": "{{Foot care and ulcer surveillance especially Diabetes mellitus, cardiovascular risk reduction, walking programme, review antiplatelet/statin adherence, amputation prevention pathway.}}",
+    "prognosis": "{{Marker of systemic atherosclerosis with high myocardial infarction/stroke risk; limb prognosis worsens sharply with diabetes, rest pain and tissue loss.}}",
+    "notes": "{{Cross-links: Acute limb ischaemia; Diabetes mellitus; Chronic coronary syndrome; Aspirin; Atorvastatin. Check feet and pulses at every review.}}",
+    "filters": {
+      "etiology": [
+        "Atherosclerosis",
+        "Smoking",
+        "Diabetes mellitus"
+      ],
+      "clinical": [
+        "Claudication",
+        "Rest pain",
+        "Ulcer"
+      ],
+      "diagnosis": [
+        "ABPI",
+        "Duplex ultrasound"
+      ],
+      "treatment": [
+        "Antiplatelet",
+        "Statin",
+        "Revascularisation"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V45-premature-atrial-complexes",
+    "name": "Premature atrial complexes",
+    "etiology": [
+      "{{Normal atrial ectopy, caffeine, alcohol, stress, sleep deprivation}}",
+      "{{Hyperthyroidism, electrolyte disturbance, structural heart disease}}",
+      "{{Chronic lung disease, infection, sympathomimetic drugs}}"
+    ],
+    "pathogenesis": "{{Premature atrial depolarisation conducts to ventricles usually with normal QRS and resets sinus node, causing a pause; frequent ectopy can trigger Atrial fibrillation (AF) in susceptible atria.}}",
+    "morphology": "{{Usually normal heart; atrial enlargement/fibrosis in structural disease.}}",
+    "clinicalFeatures": "{{Palpitations, skipped beat, fluttering; often asymptomatic. Danger: sustained palpitations, syncope, chest pain, frequent ectopy with dyspnoea. Differentials: Premature ventricular complexes, Atrial fibrillation (AF), supraventricular tachycardia, anxiety/panic.}}",
+    "diagnosis": "{{ECG premature abnormal P wave with usually narrow QRS and non-compensatory pause; electrolytes, thyroid function, medication/substance review; ambulatory monitoring and echocardiogram if frequent, symptomatic or structural concern.}}",
+    "treatment": "{{Reassurance, reduce caffeine/alcohol, sleep, treat thyroid/electrolyte cause. Beta-blocker such as Bisoprolol only if troublesome symptoms and no contraindication; no anticoagulation for PACs alone.}}",
+    "management": "{{Return if sustained rapid palpitations/syncope, cardiovascular risk management, repeat monitoring if burden high or AF suspected.}}",
+    "prognosis": "{{Generally benign; very frequent PACs associate with later AF and stroke risk, warranting follow-up.}}",
+    "notes": "{{Cross-links: Atrial fibrillation (AF); Premature ventricular complexes; Hyperthyroidism. A skipped beat sensation is usually the pause after ectopy.}}",
+    "filters": {
+      "etiology": [
+        "Caffeine",
+        "Hyperthyroidism"
+      ],
+      "clinical": [
+        "Palpitations",
+        "Skipped beat"
+      ],
+      "diagnosis": [
+        "ECG",
+        "Thyroid function"
+      ],
+      "treatment": [
+        "Reassurance",
+        "Treat cause"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V45-premature-atrial-complexes-PAEDS",
+    "name": "Premature atrial complexes",
+    "etiology": "{{Normal atrial ectopy, caffeine, alcohol, stress, sleep deprivation}} {{Hyperthyroidism, electrolyte disturbance, structural heart disease}} {{Chronic lung disease, infection, sympathomimetic drugs}}",
+    "pathogenesis": "{{Premature atrial depolarisation conducts to ventricles usually with normal QRS and resets sinus node, causing a pause; frequent ectopy can trigger Atrial fibrillation (AF) in susceptible atria.}}",
+    "clinicalFeatures": "{{Palpitations, skipped beat, fluttering; often asymptomatic. Danger: sustained palpitations, syncope, chest pain, frequent ectopy with dyspnoea. Differentials: Premature ventricular complexes, Atrial fibrillation (AF), supraventricular tachycardia, anxiety/panic.}}",
+    "diagnosis": {
+      "detailed": "{{ECG premature abnormal P wave with usually narrow QRS and non-compensatory pause; electrolytes, thyroid function, medication/substance review; ambulatory monitoring and echocardiogram if frequent, symptomatic or structural concern.}}",
+      "keywords": [
+        "ECG",
+        "Thyroid function"
+      ]
+    },
+    "treatment": {
+      "nonPharmacological": [],
+      "pharmacological": []
+    },
+    "management": "{{Reassurance, reduce caffeine/alcohol, sleep, treat thyroid/electrolyte cause. Beta-blocker such as Bisoprolol only if troublesome symptoms and no contraindication; no anticoagulation for PACs alone.}}\n{{Return if sustained rapid palpitations/syncope, cardiovascular risk management, repeat monitoring if burden high or AF suspected.}}",
+    "prognosis": "{{Generally benign; very frequent PACs associate with later AF and stroke risk, warranting follow-up.}}",
+    "filters": {
+      "etiology": [
+        "Caffeine",
+        "Hyperthyroidism"
+      ],
+      "clinical": [
+        "Palpitations",
+        "Skipped beat"
+      ],
+      "diagnosis": [
+        "ECG",
+        "Thyroid function"
+      ],
+      "treatment": [
+        "Reassurance",
+        "Treat cause"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "V45-premature-ventricular-complexes",
+    "name": "Premature ventricular complexes",
+    "etiology": [
+      "{{Normal ectopy, caffeine, alcohol, stress}}",
+      "{{Ischaemia, cardiomyopathy, Heart Failure, myocarditis}}",
+      "{{Hypokalaemia, hypomagnesaemia, hyperthyroidism, QT-prolonging drugs}}"
+    ],
+    "pathogenesis": "{{Premature ventricular depolarisation produces wide bizarre QRS without preceding P wave and a compensatory pause; high burden can cause tachycardia-induced cardiomyopathy, scar-related ectopy can trigger ventricular tachycardia.}}",
+    "morphology": "{{Usually normal; infarct scar, dilated/hypertrophied ventricle or arrhythmogenic cardiomyopathy in pathological cases.}}",
+    "clinicalFeatures": "{{Palpitations, thump/skipped beat, dizziness; syncope, chest pain or dyspnoea are red flags. Danger: sustained ventricular tachycardia, syncope, frequent multifocal ectopy after infarction. Differentials: Premature atrial complexes with aberrancy, Atrial fibrillation (AF), supraventricular tachycardia.}}",
+    "diagnosis": "{{ECG wide QRS over 120 ms, discordant T wave; electrolytes including magnesium/calcium, thyroid function, troponin if ischaemic symptoms, echocardiogram, ambulatory monitoring for burden/morphology, exercise test or cardiac MRI specialist-selected.}}",
+    "treatment": "{{Treat cause and electrolytes, reduce stimulants; beta-blocker such as Bisoprolol for symptomatic ectopy if appropriate, other antiarrhythmics/catheter ablation only specialist for high burden, cardiomyopathy or refractory symptoms. Urgent resuscitation pathway for sustained VT/instability.}}",
+    "management": "{{Cardiology follow-up if burden high, syncope, family sudden death or structural disease; repeat echo if burden substantial; driving advice if syncope.}}",
+    "prognosis": "{{Isolated PVCs in normal heart benign; prognosis worsens with structural disease, high burden or ventricular tachycardia.}}",
+    "notes": "{{Cross-links: Premature atrial complexes; Heart failure with reduced ejection fraction; Hyperthyroidism; Bisoprolol. Count burden and look for scar, not just presence.}}",
+    "filters": {
+      "etiology": [
+        "Ischaemia",
+        "Electrolyte disturbance",
+        "Cardiomyopathy"
+      ],
+      "clinical": [
+        "Palpitations",
+        "Syncope"
+      ],
+      "diagnosis": [
+        "ECG",
+        "Holter monitor",
+        "Echocardiogram"
+      ],
+      "treatment": [
+        "Beta-blocker",
+        "Ablation selected cases"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V45-premature-ventricular-complexes-PAEDS",
+    "name": "Premature ventricular complexes",
+    "etiology": "{{Normal ectopy, caffeine, alcohol, stress}} {{Ischaemia, cardiomyopathy, Heart Failure, myocarditis}} {{Hypokalaemia, hypomagnesaemia, hyperthyroidism, QT-prolonging drugs}}",
+    "pathogenesis": "{{Premature ventricular depolarisation produces wide bizarre QRS without preceding P wave and a compensatory pause; high burden can cause tachycardia-induced cardiomyopathy, scar-related ectopy can trigger ventricular tachycardia.}}",
+    "clinicalFeatures": "{{Palpitations, thump/skipped beat, dizziness; syncope, chest pain or dyspnoea are red flags. Danger: sustained ventricular tachycardia, syncope, frequent multifocal ectopy after infarction. Differentials: Premature atrial complexes with aberrancy, Atrial fibrillation (AF), supraventricular tachycardia.}}",
+    "diagnosis": {
+      "detailed": "{{ECG wide QRS over 120 ms, discordant T wave; electrolytes including magnesium/calcium, thyroid function, troponin if ischaemic symptoms, echocardiogram, ambulatory monitoring for burden/morphology, exercise test or cardiac MRI specialist-selected.}}",
+      "keywords": [
+        "ECG",
+        "Holter monitor",
+        "Echocardiogram"
+      ]
+    },
+    "treatment": {
+      "nonPharmacological": [],
+      "pharmacological": []
+    },
+    "management": "{{Treat cause and electrolytes, reduce stimulants; beta-blocker such as Bisoprolol for symptomatic ectopy if appropriate, other antiarrhythmics/catheter ablation only specialist for high burden, cardiomyopathy or refractory symptoms. Urgent resuscitation pathway for sustained VT/instability.}}\n{{Cardiology follow-up if burden high, syncope, family sudden death or structural disease; repeat echo if burden substantial; driving advice if syncope.}}",
+    "prognosis": "{{Isolated PVCs in normal heart benign; prognosis worsens with structural disease, high burden or ventricular tachycardia.}}",
+    "filters": {
+      "etiology": [
+        "Ischaemia",
+        "Electrolyte disturbance",
+        "Cardiomyopathy"
+      ],
+      "clinical": [
+        "Palpitations",
+        "Syncope"
+      ],
+      "diagnosis": [
+        "ECG",
+        "Holter monitor",
+        "Echocardiogram"
+      ],
+      "treatment": [
+        "Beta-blocker",
+        "Ablation selected cases"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "V45-pulmonary-regurgitation",
+    "name": "Pulmonary regurgitation",
+    "etiology": [
+      "{{Pulmonary Hypertension and pulmonary valve dilatation}}",
+      "{{Repaired Tetralogy of Fallot or pulmonary valvotomy}}",
+      "{{Infective endocarditis, carcinoid, congenital pulmonary valve disease}}"
+    ],
+    "pathogenesis": "{{Incompetent pulmonary valve allows diastolic backflow into right ventricle, causing RV volume overload, dilatation, dysfunction and arrhythmia when severe/chronic.}}",
+    "morphology": "{{Dilated RV and pulmonary artery, leaflet destruction in endocarditis, post-surgical RV outflow patch aneurysm.}}",
+    "clinicalFeatures": "{{Often asymptomatic; exertional dyspnoea, fatigue, palpitations, oedema in severe disease; early diastolic murmur at left sternal edge increasing with inspiration. Danger: right Heart Failure, syncope, sustained arrhythmia, fever suggesting Infective endocarditis. Differentials: Aortic regurgitation, Pulmonary Hypertension, Tricuspid regurgitation.}}",
+    "diagnosis": "{{Echocardiogram jet width, RV size/function, estimated pulmonary pressure; ECG RV hypertrophy/conduction delay, cardiac MRI for RV volumes/regurgitant fraction after congenital repair, blood cultures if febrile.}}",
+    "treatment": "{{Treat cause, diuretic such as Furosemide for congestion, pulmonary valve replacement/repair for severe regurgitation with symptoms, RV dilatation/dysfunction or arrhythmia per congenital cardiology criteria; antibiotics/surgery pathway for endocarditis.}}",
+    "management": "{{Congenital/cardiology surveillance, exercise guidance, rhythm monitoring, endocarditis awareness, pregnancy planning in severe disease.}}",
+    "prognosis": "{{Mild regurgitation benign; severe chronic regurgitation causes progressive RV failure and arrhythmia if replacement delayed too long.}}",
+    "notes": "{{Cross-links: Pulmonary Hypertension; Infective endocarditis; Heart Failure; Furosemide. After Tetralogy repair, RV volume on MRI drives timing.}}",
+    "filters": {
+      "etiology": [
+        "Congenital repair",
+        "Pulmonary Hypertension",
+        "Endocarditis"
+      ],
+      "clinical": [
+        "Diastolic murmur",
+        "Dyspnoea"
+      ],
+      "diagnosis": [
+        "Echocardiogram",
+        "Cardiac MRI"
+      ],
+      "treatment": [
+        "Valve replacement",
+        "Diuretic"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V45-pulmonary-regurgitation-PAEDS",
+    "name": "Pulmonary regurgitation",
+    "etiology": "{{Pulmonary Hypertension and pulmonary valve dilatation}} {{Repaired Tetralogy of Fallot or pulmonary valvotomy}} {{Infective endocarditis, carcinoid, congenital pulmonary valve disease}}",
+    "pathogenesis": "{{Incompetent pulmonary valve allows diastolic backflow into right ventricle, causing RV volume overload, dilatation, dysfunction and arrhythmia when severe/chronic.}}",
+    "clinicalFeatures": "{{Often asymptomatic; exertional dyspnoea, fatigue, palpitations, oedema in severe disease; early diastolic murmur at left sternal edge increasing with inspiration. Danger: right Heart Failure, syncope, sustained arrhythmia, fever suggesting Infective endocarditis. Differentials: Aortic regurgitation, Pulmonary Hypertension, Tricuspid regurgitation.}}",
+    "diagnosis": {
+      "detailed": "{{Echocardiogram jet width, RV size/function, estimated pulmonary pressure; ECG RV hypertrophy/conduction delay, cardiac MRI for RV volumes/regurgitant fraction after congenital repair, blood cultures if febrile.}}",
+      "keywords": [
+        "Echocardiogram",
+        "Cardiac MRI"
+      ]
+    },
+    "treatment": {
+      "nonPharmacological": [],
+      "pharmacological": []
+    },
+    "management": "{{Treat cause, diuretic such as Furosemide for congestion, pulmonary valve replacement/repair for severe regurgitation with symptoms, RV dilatation/dysfunction or arrhythmia per congenital cardiology criteria; antibiotics/surgery pathway for endocarditis.}}\n{{Congenital/cardiology surveillance, exercise guidance, rhythm monitoring, endocarditis awareness, pregnancy planning in severe disease.}}",
+    "prognosis": "{{Mild regurgitation benign; severe chronic regurgitation causes progressive RV failure and arrhythmia if replacement delayed too long.}}",
+    "filters": {
+      "etiology": [
+        "Congenital repair",
+        "Pulmonary Hypertension",
+        "Endocarditis"
+      ],
+      "clinical": [
+        "Diastolic murmur",
+        "Dyspnoea"
+      ],
+      "diagnosis": [
+        "Echocardiogram",
+        "Cardiac MRI"
+      ],
+      "treatment": [
+        "Valve replacement",
+        "Diuretic"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "V45-second-degree-atrioventricular-block",
+    "name": "Second-degree atrioventricular block",
+    "etiology": [
+      "{{AV nodal/His-Purkinje fibrosis, ischaemia especially inferior infarction}}",
+      "{{Beta-blockers, calcium-channel blockers, digoxin}}",
+      "{{Myocarditis, hyperkalaemia, post-cardiac surgery, Lyme disease}}"
+    ],
+    "pathogenesis": "{{Intermittent failure of atrial impulses to conduct: Mobitz I progressive PR prolongation then dropped beat usually AV nodal and benign; Mobitz II sudden dropped beat without PR change usually infranodal and can progress to complete heart block.}}",
+    "morphology": "{{Conduction-system fibrosis or ischaemic injury; underlying structural heart disease in Mobitz II.}}",
+    "clinicalFeatures": "{{Dizziness, syncope, fatigue, dyspnoea, palpitations, or asymptomatic ECG finding. Danger: syncope/injury, hypotension, complete heart block, alternating bundle branch block. Differentials: blocked Premature atrial complexes, Sinus bradycardia, First-degree atrioventricular block, artefact.}}",
+    "diagnosis": "{{ECG pattern classification, compare old traces, continuous monitoring if symptomatic/Mobitz II, electrolytes, medication review, troponin if ischaemia, echocardiogram; ambulatory/event monitoring for intermittent symptoms.}}",
+    "treatment": "{{Stop culprit AV blockers, correct electrolytes/ischaemia, atropine/pacing pads and urgent cardiology if unstable per resuscitation protocol. Permanent pacemaker generally for Mobitz II, high-grade block or symptomatic Mobitz I; observation for asymptomatic nocturnal Mobitz I in athletes.}}",
+    "management": "{{Driving restriction after syncope/pacing per local rules, device follow-up, review rate-slowing drugs, fall precautions.}}",
+    "prognosis": "{{Mobitz I often benign; Mobitz II carries high risk of complete block and syncope without pacing.}}",
+    "notes": "{{Cross-links: First-degree atrioventricular block; Sick sinus syndrome; Sinus bradycardia; Bisoprolol. Mobitz II is a pacing problem until specialist says otherwise.}}",
+    "filters": {
+      "etiology": [
+        "Fibrosis",
+        "Ischaemia",
+        "Beta-blocker"
+      ],
+      "clinical": [
+        "Syncope",
+        "Dropped beats"
+      ],
+      "diagnosis": [
+        "ECG",
+        "Cardiac monitoring"
+      ],
+      "treatment": [
+        "Pacemaker",
+        "Stop culprit drugs"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V45-second-degree-atrioventricular-block-PAEDS",
+    "name": "Second-degree atrioventricular block",
+    "etiology": "{{AV nodal/His-Purkinje fibrosis, ischaemia especially inferior infarction}} {{Beta-blockers, calcium-channel blockers, digoxin}} {{Myocarditis, hyperkalaemia, post-cardiac surgery, Lyme disease}}",
+    "pathogenesis": "{{Intermittent failure of atrial impulses to conduct: Mobitz I progressive PR prolongation then dropped beat usually AV nodal and benign; Mobitz II sudden dropped beat without PR change usually infranodal and can progress to complete heart block.}}",
+    "clinicalFeatures": "{{Dizziness, syncope, fatigue, dyspnoea, palpitations, or asymptomatic ECG finding. Danger: syncope/injury, hypotension, complete heart block, alternating bundle branch block. Differentials: blocked Premature atrial complexes, Sinus bradycardia, First-degree atrioventricular block, artefact.}}",
+    "diagnosis": {
+      "detailed": "{{ECG pattern classification, compare old traces, continuous monitoring if symptomatic/Mobitz II, electrolytes, medication review, troponin if ischaemia, echocardiogram; ambulatory/event monitoring for intermittent symptoms.}}",
+      "keywords": [
+        "ECG",
+        "Cardiac monitoring"
+      ]
+    },
+    "treatment": {
+      "nonPharmacological": [],
+      "pharmacological": []
+    },
+    "management": "{{Stop culprit AV blockers, correct electrolytes/ischaemia, atropine/pacing pads and urgent cardiology if unstable per resuscitation protocol. Permanent pacemaker generally for Mobitz II, high-grade block or symptomatic Mobitz I; observation for asymptomatic nocturnal Mobitz I in athletes.}}\n{{Driving restriction after syncope/pacing per local rules, device follow-up, review rate-slowing drugs, fall precautions.}}",
+    "prognosis": "{{Mobitz I often benign; Mobitz II carries high risk of complete block and syncope without pacing.}}",
+    "filters": {
+      "etiology": [
+        "Fibrosis",
+        "Ischaemia",
+        "Beta-blocker"
+      ],
+      "clinical": [
+        "Syncope",
+        "Dropped beats"
+      ],
+      "diagnosis": [
+        "ECG",
+        "Cardiac monitoring"
+      ],
+      "treatment": [
+        "Pacemaker",
+        "Stop culprit drugs"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "V45-sick-sinus-syndrome",
+    "name": "Sick sinus syndrome",
+    "etiology": [
+      "{{Age-related sinus node fibrosis}}",
+      "{{Beta-blockers, calcium-channel blockers, digoxin, antiarrhythmics}}",
+      "{{Ischaemia, cardiomyopathy, hypothyroidism, sleep apnoea}}"
+    ],
+    "pathogenesis": "{{Sinus node dysfunction causes inappropriate bradycardia, pauses, sinoatrial exit block and tachy-brady alternation with Atrial fibrillation (AF); cerebral hypoperfusion causes syncope.}}",
+    "morphology": "{{Fibrosis of sinus node/atria, atrial enlargement, underlying cardiomyopathy.}}",
+    "clinicalFeatures": "{{Fatigue, dizziness, syncope, palpitations, dyspnoea, exercise intolerance; symptoms correlate with bradycardia/pauses. Danger: syncope with injury, prolonged pause, Heart Failure, rapid AF after pause. Differentials: Sinus bradycardia from drugs/fitness, Second-degree atrioventricular block, vasovagal syncope, hypothyroidism.}}",
+    "diagnosis": "{{ECG sinus bradycardia/pauses, ambulatory or implantable monitoring to correlate symptoms, medication review, thyroid function, electrolytes, echocardiogram; exercise test for chronotropic incompetence selected cases.}}",
+    "treatment": "{{Stop/reduce culprit drugs, treat thyroid/ischaemia/sleep apnoea. Permanent pacemaker for symptomatic sinus node dysfunction not reversible; rate control/anticoagulation for AF component per stroke risk, avoid AV blockers worsening pauses before pacing.}}",
+    "management": "{{Driving advice after syncope, falls assessment, device checks, review anticoagulation if AF, monitor for Heart Failure.}}",
+    "prognosis": "{{Symptoms and syncope improve with pacing; mortality reflects underlying cardiac disease and AF/stroke risk.}}",
+    "notes": "{{Cross-links: Sinus bradycardia; Atrial fibrillation (AF); Second-degree atrioventricular block; Hypothyroidism. Prove symptom-rhythm correlation where possible.}}",
+    "filters": {
+      "etiology": [
+        "Fibrosis",
+        "Drugs",
+        "Hypothyroidism"
+      ],
+      "clinical": [
+        "Syncope",
+        "Fatigue",
+        "Tachy-brady"
+      ],
+      "diagnosis": [
+        "ECG",
+        "Ambulatory monitoring"
+      ],
+      "treatment": [
+        "Pacemaker",
+        "Review drugs"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V45-sinus-bradycardia",
+    "name": "Sinus bradycardia",
+    "etiology": [
+      "{{Athletic fitness, vagal tone, sleep}}",
+      "{{Beta-blockers, calcium-channel blockers, digoxin}}",
+      "{{Inferior myocardial infarction, hypothyroidism, hyperkalaemia, raised intracranial pressure}}"
+    ],
+    "pathogenesis": "{{Sinus node discharge under 60 beats per minute; physiological when cardiac output maintained, pathological when node dysfunction, drugs or systemic illness reduce perfusion.}}",
+    "morphology": "{{Usually normal heart; infarct or conduction fibrosis in pathological cases.}}",
+    "clinicalFeatures": "{{Often asymptomatic; fatigue, dizziness, syncope, dyspnoea or chest pain if inadequate rate. Danger: hypotension, syncope, complete heart block, shock. Differentials: Sick sinus syndrome, Second-degree atrioventricular block, hypothyroidism, athletic heart.}}",
+    "diagnosis": "{{ECG regular rhythm, P before each QRS, rate under 60; BP/perfusion, medication review, electrolytes, thyroid function, troponin if ischaemic features, compare baseline; monitoring if intermittent syncope.}}",
+    "treatment": "{{No treatment if asymptomatic and perfusing. Stop culprit drugs, treat cause; atropine, chronotropic infusion or pacing per resuscitation protocol if unstable - verify local protocol. Permanent pacing only symptomatic irreversible node dysfunction.}}",
+    "management": "{{Observe after infarction/drug change, falls/driving advice if syncope, review rate-slowing therapy before discharge.}}",
+    "prognosis": "{{Physiological bradycardia excellent; symptomatic bradycardia prognosis depends on cause and response.}}",
+    "notes": "{{Cross-links: Sick sinus syndrome; First-degree atrioventricular block; Hypothyroidism; Bisoprolol. Treat perfusion and symptoms, not the number alone.}}",
+    "filters": {
+      "etiology": [
+        "Fitness",
+        "Beta-blocker",
+        "Hypothyroidism"
+      ],
+      "clinical": [
+        "Slow pulse",
+        "Syncope"
+      ],
+      "diagnosis": [
+        "ECG"
+      ],
+      "treatment": [
+        "Observation",
+        "Atropine if unstable"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V45-sinus-bradycardia-PAEDS",
+    "name": "Sinus bradycardia",
+    "etiology": "{{Athletic fitness, vagal tone, sleep}} {{Beta-blockers, calcium-channel blockers, digoxin}} {{Inferior myocardial infarction, hypothyroidism, hyperkalaemia, raised intracranial pressure}}",
+    "pathogenesis": "{{Sinus node discharge under 60 beats per minute; physiological when cardiac output maintained, pathological when node dysfunction, drugs or systemic illness reduce perfusion.}}",
+    "clinicalFeatures": "{{Often asymptomatic; fatigue, dizziness, syncope, dyspnoea or chest pain if inadequate rate. Danger: hypotension, syncope, complete heart block, shock. Differentials: Sick sinus syndrome, Second-degree atrioventricular block, hypothyroidism, athletic heart.}}",
+    "diagnosis": {
+      "detailed": "{{ECG regular rhythm, P before each QRS, rate under 60; BP/perfusion, medication review, electrolytes, thyroid function, troponin if ischaemic features, compare baseline; monitoring if intermittent syncope.}}",
+      "keywords": [
+        "ECG"
+      ]
+    },
+    "treatment": {
+      "nonPharmacological": [],
+      "pharmacological": []
+    },
+    "management": "{{No treatment if asymptomatic and perfusing. Stop culprit drugs, treat cause; atropine, chronotropic infusion or pacing per resuscitation protocol if unstable - verify local protocol. Permanent pacing only symptomatic irreversible node dysfunction.}}\n{{Observe after infarction/drug change, falls/driving advice if syncope, review rate-slowing therapy before discharge.}}",
+    "prognosis": "{{Physiological bradycardia excellent; symptomatic bradycardia prognosis depends on cause and response.}}",
+    "filters": {
+      "etiology": [
+        "Fitness",
+        "Beta-blocker",
+        "Hypothyroidism"
+      ],
+      "clinical": [
+        "Slow pulse",
+        "Syncope"
+      ],
+      "diagnosis": [
+        "ECG"
+      ],
+      "treatment": [
+        "Observation",
+        "Atropine if unstable"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "V45-sinus-tachycardia",
+    "name": "Sinus tachycardia",
+    "etiology": [
+      "{{Pain, anxiety, fever, infection and Sepsis}}",
+      "{{Hypovolaemia, bleeding, anaemia, hypoxia, Pulmonary Embolism (PE)}}",
+      "{{Hyperthyroidism, heart failure, sympathomimetic drugs, alcohol withdrawal}}"
+    ],
+    "pathogenesis": "{{Sinus node discharge over 100 beats per minute as physiological compensation or direct stimulation; sustained tachycardia increases myocardial oxygen demand and can worsen ischaemia/Heart Failure.}}",
+    "morphology": "{{No specific morphology; underlying infection, bleeding, thyroid or cardiac disease determines findings.}}",
+    "clinicalFeatures": "{{Palpitations, dyspnoea, chest discomfort, fever, pallor, dehydration or shock signs depending cause. Danger: hypotension, hypoxia, chest pain, altered mentation, lactate rise. Differentials: Atrial fibrillation (AF), supraventricular tachycardia, ventricular tachycardia, inappropriate sinus tachycardia.}}",
+    "diagnosis": "{{ABCDE, ECG sinus P before each QRS with gradual rate change, pulse oximetry, BP, temperature, FBC, U&E, lactate, glucose, thyroid function, cultures/infection screen, troponin/BNP if indicated, pregnancy test where relevant; seek bleeding/PE source.}}",
+    "treatment": "{{Treat cause first: oxygen if hypoxic, fluids/blood for hypovolaemia, antibiotics/source control for Sepsis, analgesia/antipyretic, correct electrolytes/thyroid storm pathway. Avoid beta-blocker such as Bisoprolol to mask compensatory tachycardia unless specialist indication and cause addressed.}}",
+    "management": "{{Monitor trend not single value, reassess perfusion/lactate, escalate if persistent unexplained tachycardia, document trigger and response.}}",
+    "prognosis": "{{Prognosis is that of underlying cause; persistent tachycardia is an early warning sign of deterioration.}}",
+    "notes": "{{Cross-links: Sepsis; Pulmonary Embolism (PE); Hyperthyroidism; Acute heart failure. Sinus tachycardia is a sign, not a diagnosis.}}",
+    "filters": {
+      "etiology": [
+        "Sepsis",
+        "Bleeding",
+        "Hyperthyroidism",
+        "Pain"
+      ],
+      "clinical": [
+        "Fast pulse",
+        "Palpitations"
+      ],
+      "diagnosis": [
+        "ECG",
+        "Lactate",
+        "FBC"
+      ],
+      "treatment": [
+        "Treat cause",
+        "Fluids",
+        "Antibiotics if sepsis"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V45-sinus-tachycardia-PAEDS",
+    "name": "Sinus tachycardia",
+    "etiology": "{{Pain, anxiety, fever, infection and Sepsis}} {{Hypovolaemia, bleeding, anaemia, hypoxia, Pulmonary Embolism (PE)}} {{Hyperthyroidism, heart failure, sympathomimetic drugs, alcohol withdrawal}}",
+    "pathogenesis": "{{Sinus node discharge over 100 beats per minute as physiological compensation or direct stimulation; sustained tachycardia increases myocardial oxygen demand and can worsen ischaemia/Heart Failure.}}",
+    "clinicalFeatures": "{{Palpitations, dyspnoea, chest discomfort, fever, pallor, dehydration or shock signs depending cause. Danger: hypotension, hypoxia, chest pain, altered mentation, lactate rise. Differentials: Atrial fibrillation (AF), supraventricular tachycardia, ventricular tachycardia, inappropriate sinus tachycardia.}}",
+    "diagnosis": {
+      "detailed": "{{ABCDE, ECG sinus P before each QRS with gradual rate change, pulse oximetry, BP, temperature, FBC, U&E, lactate, glucose, thyroid function, cultures/infection screen, troponin/BNP if indicated, pregnancy test where relevant; seek bleeding/PE source.}}",
+      "keywords": [
+        "ECG",
+        "Lactate",
+        "FBC"
+      ]
+    },
+    "treatment": {
+      "nonPharmacological": [],
+      "pharmacological": []
+    },
+    "management": "{{Treat cause first: oxygen if hypoxic, fluids/blood for hypovolaemia, antibiotics/source control for Sepsis, analgesia/antipyretic, correct electrolytes/thyroid storm pathway. Avoid beta-blocker such as Bisoprolol to mask compensatory tachycardia unless specialist indication and cause addressed.}}\n{{Monitor trend not single value, reassess perfusion/lactate, escalate if persistent unexplained tachycardia, document trigger and response.}}",
+    "prognosis": "{{Prognosis is that of underlying cause; persistent tachycardia is an early warning sign of deterioration.}}",
+    "filters": {
+      "etiology": [
+        "Sepsis",
+        "Bleeding",
+        "Hyperthyroidism",
+        "Pain"
+      ],
+      "clinical": [
+        "Fast pulse",
+        "Palpitations"
+      ],
+      "diagnosis": [
+        "ECG",
+        "Lactate",
+        "FBC"
+      ],
+      "treatment": [
+        "Treat cause",
+        "Fluids",
+        "Antibiotics if sepsis"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "V45-takotsubo-cardiomyopathy",
+    "name": "Takotsubo cardiomyopathy",
+    "etiology": [
+      "{{Emotional or physical stress trigger in many cases}}",
+      "{{Catecholamine surge, subarachnoid haemorrhage, phaeochromocytoma}}",
+      "{{More common in postmenopausal women; no culprit coronary occlusion}}"
+    ],
+    "pathogenesis": "{{Catecholamine-mediated myocardial stunning causes transient regional LV dysfunction extending beyond one coronary territory, typically apical ballooning, with microvascular dysfunction and possible outflow obstruction.}}",
+    "morphology": "{{Apical/mid-ventricular akinesis with basal hypercontractility, myocardial oedema without infarct scar, possible LV thrombus or dynamic outflow gradient.}}",
+    "clinicalFeatures": "{{Acute chest pain, dyspnoea, palpitations, syncope mimicking myocardial infarction; pulmonary oedema, hypotension or arrhythmia in severe cases. Danger: Cardiogenic shock, ventricular arrhythmia, QT prolongation, thromboembolism. Differentials: ST-elevation myocardial infarction (STEMI), Non-ST-elevation myocardial infarction (NSTEMI), myocarditis, Pulmonary Embolism (PE).}}",
+    "diagnosis": "{{ECG ST elevation/T inversion/QT prolongation, troponin modestly raised, BNP high, urgent echocardiogram regional pattern, coronary angiography/CT to exclude culprit occlusion as indicated, cardiac MRI oedema without late gadolinium infarct pattern; electrolytes and trigger review.}}",
+    "treatment": "{{Manage initially as acute coronary syndrome until excluded, monitoring, oxygen if hypoxic, Heart Failure therapy cautiously; avoid inotropes/catecholamines if outflow obstruction, specialist-guided fluids/beta-blockade only in selected obstruction. Anticoagulation if thrombus/severe akinesis per protocol, treat trigger.}}",
+    "management": "{{HDU/cardiac monitoring, repeat echo to document recovery, QT/drug review, psychological support, cardiology follow-up; investigate phaeochromocytoma/neurological trigger if clues.}}",
+    "prognosis": "{{LV function usually recovers in weeks, but acute complications and recurrence occur; long-term prognosis not entirely benign.}}",
+    "notes": "{{Cross-links: ST-elevation myocardial infarction (STEMI); Acute heart failure; Cardiogenic shock. Broken-heart syndrome can still kill in the acute phase.}}",
+    "filters": {
+      "etiology": [
+        "Stress",
+        "Catecholamine surge"
+      ],
+      "clinical": [
+        "Chest pain",
+        "Dyspnoea"
+      ],
+      "diagnosis": [
+        "Echocardiogram",
+        "Coronary angiography",
+        "Cardiac MRI"
+      ],
+      "treatment": [
+        "Monitoring",
+        "Heart failure therapy"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V45-tricuspid-regurgitation",
+    "name": "Tricuspid regurgitation",
+    "etiology": [
+      "{{Functional dilatation from Pulmonary Hypertension, RV dilatation, Atrial fibrillation (AF)}}",
+      "{{Infective endocarditis, rheumatic disease, Ebstein anomaly}}",
+      "{{Carcinoid, pacemaker lead impingement, trauma}}"
+    ],
+    "pathogenesis": "{{Incompetent tricuspid valve causes systolic backflow into right atrium, raising systemic venous pressure and causing hepatic congestion, ascites and oedema; functional disease reflects RV/annular dilatation rather than leaflet destruction.}}",
+    "morphology": "{{Dilated right atrium/RV, annular dilatation, leaflet tethering or vegetation/flail in primary disease, dilated inferior vena cava.}}",
+    "clinicalFeatures": "{{Fatigue, dyspnoea, oedema, ascites, pulsatile liver, raised JVP with giant v waves, pansystolic murmur louder on inspiration. Danger: right Heart Failure, hepatic/renal dysfunction, fever with Infective endocarditis. Differentials: Constrictive pericarditis, Heart failure with preserved ejection fraction, cirrhosis, Mitral regurgitation.}}",
+    "diagnosis": "{{Echocardiogram severity, RV size/function, pulmonary pressure, leaflet mechanism; ECG, liver/renal function, BNP; blood cultures if febrile, cardiac MRI/CT for RV and intervention planning selected cases.}}",
+    "treatment": "{{Treat cause and congestion with Furosemide, manage Pulmonary Hypertension/AF, antibiotics and surgical assessment for endocarditis. Tricuspid repair/replacement or transcatheter intervention for severe symptomatic disease per specialist heart-team criteria, ideally before irreversible RV/liver damage.}}",
+    "management": "{{Diuretic titration, salt/fluid education, liver/renal monitoring, rhythm management, endocarditis awareness, pregnancy planning in severe disease.}}",
+    "prognosis": "{{Mild TR common and benign; severe TR independently predicts Heart Failure hospitalisation and death.}}",
+    "notes": "{{Cross-links: Pulmonary Hypertension; Infective endocarditis; Atrial fibrillation (AF); Furosemide. Look for the driver of RV dilatation.}}",
+    "filters": {
+      "etiology": [
+        "Pulmonary Hypertension",
+        "Endocarditis",
+        "AF"
+      ],
+      "clinical": [
+        "Raised JVP",
+        "Oedema",
+        "Ascites"
+      ],
+      "diagnosis": [
+        "Echocardiogram"
+      ],
+      "treatment": [
+        "Diuretic",
+        "Valve repair"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V45-tricuspid-regurgitation-PAEDS",
+    "name": "Tricuspid regurgitation",
+    "etiology": "{{Functional dilatation from Pulmonary Hypertension, RV dilatation, Atrial fibrillation (AF)}} {{Infective endocarditis, rheumatic disease, Ebstein anomaly}} {{Carcinoid, pacemaker lead impingement, trauma}}",
+    "pathogenesis": "{{Incompetent tricuspid valve causes systolic backflow into right atrium, raising systemic venous pressure and causing hepatic congestion, ascites and oedema; functional disease reflects RV/annular dilatation rather than leaflet destruction.}}",
+    "clinicalFeatures": "{{Fatigue, dyspnoea, oedema, ascites, pulsatile liver, raised JVP with giant v waves, pansystolic murmur louder on inspiration. Danger: right Heart Failure, hepatic/renal dysfunction, fever with Infective endocarditis. Differentials: Constrictive pericarditis, Heart failure with preserved ejection fraction, cirrhosis, Mitral regurgitation.}}",
+    "diagnosis": {
+      "detailed": "{{Echocardiogram severity, RV size/function, pulmonary pressure, leaflet mechanism; ECG, liver/renal function, BNP; blood cultures if febrile, cardiac MRI/CT for RV and intervention planning selected cases.}}",
+      "keywords": [
+        "Echocardiogram"
+      ]
+    },
+    "treatment": {
+      "nonPharmacological": [],
+      "pharmacological": []
+    },
+    "management": "{{Treat cause and congestion with Furosemide, manage Pulmonary Hypertension/AF, antibiotics and surgical assessment for endocarditis. Tricuspid repair/replacement or transcatheter intervention for severe symptomatic disease per specialist heart-team criteria, ideally before irreversible RV/liver damage.}}\n{{Diuretic titration, salt/fluid education, liver/renal monitoring, rhythm management, endocarditis awareness, pregnancy planning in severe disease.}}",
+    "prognosis": "{{Mild TR common and benign; severe TR independently predicts Heart Failure hospitalisation and death.}}",
+    "filters": {
+      "etiology": [
+        "Pulmonary Hypertension",
+        "Endocarditis",
+        "AF"
+      ],
+      "clinical": [
+        "Raised JVP",
+        "Oedema",
+        "Ascites"
+      ],
+      "diagnosis": [
+        "Echocardiogram"
+      ],
+      "treatment": [
+        "Diuretic",
+        "Valve repair"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "V45-venous-leg-ulcer",
+    "name": "Venous leg ulcer",
+    "etiology": [
+      "{{Chronic venous insufficiency and post-thrombotic syndrome}}",
+      "{{Varicose veins, obesity, immobility, prior Deep vein thrombosis}}",
+      "{{Mixed arterial disease, diabetes and lymphoedema worsen healing}}"
+    ],
+    "pathogenesis": "{{Sustained venous hypertension causes capillary leakage, inflammation and skin breakdown, typically shallow irregular ulcer in gaiter area above medial malleolus with haemosiderin and lipodermatosclerosis.}}",
+    "morphology": "{{Shallow ulcer with granulation/slough, eczema, oedema, atrophie blanche; exposed tendon/bone or rolled edge suggests alternative pathology.}}",
+    "clinicalFeatures": "{{Aching leg, oedema, exudate, odour, itching; pain often improves with elevation/compression. Danger: spreading Cellulitis, bleeding, rapidly enlarging/painful ulcer, exposed structures, systemic Sepsis. Differentials: Peripheral arterial disease ulcer, diabetic foot ulcer, vasculitis, pyoderma gangrenosum, skin malignancy.}}",
+    "diagnosis": "{{Wound assessment size/depth/exudate, arterial pulses and ankle-brachial pressure index, venous duplex, swab only if infection suspected, biopsy atypical/non-healing ulcer, HbA1c/nutrition review, pain and mobility assessment.}}",
+    "treatment": "{{Compression bandaging/hosiery as mainstay only after arterial assessment, leg elevation, walking, wound dressings by exudate, emollients, treat Cellulitis with antibiotics per protocol, analgesia. Endovenous intervention for reflux to speed healing/reduce recurrence, specialist wound/vascular referral if not improving.}}",
+    "management": "{{Maintenance compression after healing, skin care, weight/activity, recurrence education, review dressing supply and adherence barriers, monitor for contact dermatitis.}}",
+    "prognosis": "{{Healing takes weeks to months; recurrence high without compression and reflux correction.}}",
+    "notes": "{{Cross-links: Chronic venous insufficiency; Cellulitis; Peripheral arterial disease; Deep vein thrombosis. Compression without ABPI can harm an arterial leg.}}",
+    "filters": {
+      "etiology": [
+        "Venous hypertension",
+        "Post-thrombotic"
+      ],
+      "clinical": [
+        "Gaiter ulcer",
+        "Oedema",
+        "Exudate"
+      ],
+      "diagnosis": [
+        "ABPI",
+        "Venous duplex"
+      ],
+      "treatment": [
+        "Compression",
+        "Wound care",
+        "Endovenous ablation"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V45-wolff-parkinson-white-syndrome",
+    "name": "Wolff-Parkinson-White syndrome",
+    "etiology": [
+      "{{Congenital accessory atrioventricular pathway}}",
+      "{{Associated Ebstein anomaly, hypertrophic cardiomyopathy}}",
+      "{{Pathway conduction properties determine sudden-death risk}}"
+    ],
+    "pathogenesis": "{{Accessory pathway bypasses AV node causing ventricular pre-excitation with short PR and delta wave; re-entrant tachycardia circuits form, and Atrial fibrillation (AF) can conduct rapidly to ventricles causing ventricular fibrillation.}}",
+    "morphology": "{{Accessory pathway at AV groove, otherwise normal heart or associated congenital/structural disease.}}",
+    "clinicalFeatures": "{{Palpitations, dizziness, syncope, chest discomfort; many asymptomatic with ECG pattern only. Danger: irregular wide-complex tachycardia, syncope, cardiac arrest, rapid pre-excited AF. Differentials: supraventricular tachycardia, ventricular tachycardia, Bundle branch block, Premature ventricular complexes.}}",
+    "diagnosis": "{{ECG short PR, delta wave, widened QRS; ambulatory monitoring, exercise test for abrupt pathway block, echocardiogram for structural disease, electrophysiology study for risk stratification/ablation planning.}}",
+    "treatment": "{{Stable regular narrow-complex AV re-entrant tachycardia: vagal manoeuvres, adenosine per protocol. Pre-excited AF/irregular wide-complex: urgent cardiology, procainamide or cardioversion per protocol, avoid AV nodal blockers such as beta-blocker, calcium-channel blocker, digoxin and adenosine. Catheter ablation is definitive for symptomatic/high-risk pathway.}}",
+    "management": "{{Cardiology/electrophysiology referral, driving/sport advice by risk, emergency plan for palpitations/syncope, family screening if structural disease, document pathway pattern.}}",
+    "prognosis": "{{Most have benign course; small sudden-death risk concentrated in rapid pathway conduction, syncope or pre-excited AF, greatly reduced by ablation.}}",
+    "notes": "{{Cross-links: Atrial fibrillation (AF); Bundle branch block; Premature ventricular complexes. In pre-excited AF, blocking the AV node can accelerate ventricular rate.}}",
+    "filters": {
+      "etiology": [
+        "Accessory pathway",
+        "Congenital"
+      ],
+      "clinical": [
+        "Palpitations",
+        "Delta wave",
+        "Syncope"
+      ],
+      "diagnosis": [
+        "ECG",
+        "Electrophysiology study"
+      ],
+      "treatment": [
+        "Catheter ablation",
+        "Cardioversion if unstable"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V45-wolff-parkinson-white-syndrome-PAEDS",
+    "name": "Wolff-Parkinson-White syndrome",
+    "etiology": "{{Congenital accessory atrioventricular pathway}} {{Associated Ebstein anomaly, hypertrophic cardiomyopathy}} {{Pathway conduction properties determine sudden-death risk}}",
+    "pathogenesis": "{{Accessory pathway bypasses AV node causing ventricular pre-excitation with short PR and delta wave; re-entrant tachycardia circuits form, and Atrial fibrillation (AF) can conduct rapidly to ventricles causing ventricular fibrillation.}}",
+    "clinicalFeatures": "{{Palpitations, dizziness, syncope, chest discomfort; many asymptomatic with ECG pattern only. Danger: irregular wide-complex tachycardia, syncope, cardiac arrest, rapid pre-excited AF. Differentials: supraventricular tachycardia, ventricular tachycardia, Bundle branch block, Premature ventricular complexes.}}",
+    "diagnosis": {
+      "detailed": "{{ECG short PR, delta wave, widened QRS; ambulatory monitoring, exercise test for abrupt pathway block, echocardiogram for structural disease, electrophysiology study for risk stratification/ablation planning.}}",
+      "keywords": [
+        "ECG",
+        "Electrophysiology study"
+      ]
+    },
+    "treatment": {
+      "nonPharmacological": [],
+      "pharmacological": []
+    },
+    "management": "{{Stable regular narrow-complex AV re-entrant tachycardia: vagal manoeuvres, adenosine per protocol. Pre-excited AF/irregular wide-complex: urgent cardiology, procainamide or cardioversion per protocol, avoid AV nodal blockers such as beta-blocker, calcium-channel blocker, digoxin and adenosine. Catheter ablation is definitive for symptomatic/high-risk pathway.}}\n{{Cardiology/electrophysiology referral, driving/sport advice by risk, emergency plan for palpitations/syncope, family screening if structural disease, document pathway pattern.}}",
+    "prognosis": "{{Most have benign course; small sudden-death risk concentrated in rapid pathway conduction, syncope or pre-excited AF, greatly reduced by ablation.}}",
+    "filters": {
+      "etiology": [
+        "Accessory pathway",
+        "Congenital"
+      ],
+      "clinical": [
+        "Palpitations",
+        "Delta wave",
+        "Syncope"
+      ],
+      "diagnosis": [
+        "ECG",
+        "Electrophysiology study"
+      ],
+      "treatment": [
+        "Catheter ablation",
+        "Cardioversion if unstable"
+      ]
+    },
+    "population": "paediatric"
   }
 ]

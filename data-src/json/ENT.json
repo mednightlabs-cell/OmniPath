@@ -243,5 +243,791 @@
       ]
     },
     "population": "adult"
+  },
+  {
+    "id": "V45-acute-laryngitis",
+    "name": "Acute laryngitis",
+    "etiology": [
+      "{{Viral upper respiratory infection}}",
+      "{{Voice overuse, shouting and coughing}}",
+      "{{Irritants: smoke, dust, reflux and inhaled steroids}}",
+      "{{Bacterial superinfection, uncommon}}",
+      "{{Allergy and angioedema mimics}}"
+    ],
+    "pathogenesis": "{{Acute inflammation and oedema of the vocal cords impair vibration and closure, causing hoarseness and cough, usually self-limited over days to a few weeks. In children the narrower airway makes croup/laryngotracheitis more dangerous than adult laryngitis.}}",
+    "morphology": "{{Erythematous swollen vocal cords with thick mucus; no focal lesion, and persistent focal change suggests another diagnosis.}}",
+    "clinicalFeatures": "{{Hoarseness, weak/whispering voice, sore throat, dry cough, throat clearing and mild fever. Danger signs are stridor, drooling, dyspnoea, haemoptysis, neck swelling, immunocompromise and hoarseness persisting beyond about 3 weeks. Differentials include Laryngeal oedema, epiglottitis, croup, foreign body, reflux and laryngeal cancer when persistent.}}",
+    "diagnosis": "{{Usually clinical from history and voice change with normal breathing; examine ears/nose/throat and neck, assess airway, and arrange laryngoscopy if persistent, recurrent, haemoptysis, smoking risk or airway concern. Cultures/imaging are not routine.}}",
+    "treatment": "{{Voice rest, hydration, humidified air, Paracetamol per protocol, stop smoking/irritants and treat reflux/rhinitis; antibiotics and steroids are not routine for uncomplicated viral disease. Escalate urgently for airway compromise and refer ENT for persistent hoarseness.}}",
+    "management": "{{Safety-net for breathing difficulty, drooling or worsening fever, advise gentle voice use rather than whispering/shouting, review inhaler technique and spacer/rinse for inhaled steroids.}}",
+    "prognosis": "{{Most resolve within 1-3 weeks; persistent hoarseness needs exclusion of structural or malignant disease.}}",
+    "notes": "{{Hoarseness lasting more than 3 weeks is not simple laryngitis until the larynx has been seen.}}",
+    "filters": {
+      "etiology": [
+        "Viral URTI",
+        "Voice overuse",
+        "Irritants",
+        "Reflux"
+      ],
+      "clinical": [
+        "Hoarseness",
+        "Sore throat",
+        "Dry cough"
+      ],
+      "diagnosis": [
+        "Clinical assessment",
+        "Laryngoscopy if persistent"
+      ],
+      "treatment": [
+        "Voice rest",
+        "Hydration",
+        "Analgesia"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V45-benign-paroxysmal-positional-vertigo",
+    "name": "Benign paroxysmal positional vertigo",
+    "etiology": [
+      "{{Displaced otoconia from utricle into semicircular canal, usually posterior}}",
+      "{{Head trauma}}",
+      "{{Vestibular neuritis or Labyrinthitis}}",
+      "{{Age-related otoconial degeneration}}",
+      "{{Prolonged bed rest and inner-ear disease}}"
+    ],
+    "pathogenesis": "{{Calcium carbonate crystals move within a semicircular canal during head position change, causing brief inappropriate vestibular firing and vertigo with nystagmus lasting seconds to under a minute. It is the commonest peripheral vertigo and is positional, not continuous.}}",
+    "morphology": "{{No structural lesion on routine imaging; Dix-Hallpike testing reproduces torsional/upbeating nystagmus for posterior canal disease after a short latency and fatigues with repetition.}}",
+    "clinicalFeatures": "{{Brief spinning on rolling over, looking up or bending, nausea, imbalance and falls, without hearing loss or tinnitus. Danger signs are continuous vertigo, direction-changing/vertical nystagmus, diplopia, dysarthria, weakness, severe headache, hearing loss or inability to walk, suggesting stroke or Labyrinthitis. Differentials include Meniere disease, vestibular migraine, posterior circulation stroke and orthostatic hypotension.}}",
+    "diagnosis": "{{Dix-Hallpike (and supine roll for lateral canal) with characteristic latency, direction and fatigability; neurological examination, gait, ear examination and blood pressure. Imaging is for central signs, atypical nystagmus, trauma or treatment failure, not classic cases.}}",
+    "treatment": "{{Canalith repositioning such as Epley manoeuvre for posterior canal disease, repeated as needed, with falls advice; vestibular suppressants are short-term only for severe nausea and do not cure crystal displacement. Refer ENT/audiology or vestibular physiotherapy for recurrent, bilateral or refractory disease.}}",
+    "management": "{{Teach home manoeuvres where appropriate, review driving/falls risk, vitamin D/bone health in recurrent disease per local practice and safety-net for central symptoms or new hearing loss.}}",
+    "prognosis": "{{Often resolves spontaneously or after manoeuvre but recurrence is common; persistent imbalance can cause falls and anxiety.}}",
+    "notes": "{{Brief positional vertigo with normal hearing is BPPV until proved otherwise; continuous vertigo is a different problem.}}",
+    "filters": {
+      "etiology": [
+        "Otoconia displacement",
+        "Head trauma",
+        "Ageing"
+      ],
+      "clinical": [
+        "Brief positional vertigo",
+        "Nausea",
+        "Imbalance"
+      ],
+      "diagnosis": [
+        "Dix-Hallpike",
+        "Neurological exam"
+      ],
+      "treatment": [
+        "Epley manoeuvre",
+        "Vestibular physiotherapy"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V45-cerumen-impaction",
+    "name": "Cerumen impaction",
+    "etiology": [
+      "{{Excess or hard cerumen production}}",
+      "{{Cotton buds pushing wax deeper}}",
+      "{{Narrow ear canal, hearing aids and earbuds}}",
+      "{{Age-related drier wax}}",
+      "{{Skin conditions of the ear canal}}"
+    ],
+    "pathogenesis": "{{Cerumen normally migrates outwards; impaction occurs when production, canal anatomy or instrumentation blocks migration, occluding the canal and causing Conductive hearing loss. It also prevents tympanic membrane assessment.}}",
+    "morphology": "{{Brown/yellow wax occluding the canal, sometimes with canal irritation; tympanic membrane cannot be seen until cleared.}}",
+    "clinicalFeatures": "{{Hearing reduction, fullness, tinnitus, itch, mild pain, dizziness or cough from vagal stimulation. Danger signs are severe pain, discharge, fever, bleeding, known perforation, previous ear surgery and hearing loss persisting after clearance. Differentials include Otitis externa, middle-ear effusion, Cholesteatoma and Sensorineural hearing loss.}}",
+    "diagnosis": "{{Otoscopy showing occlusive wax; assess hearing before/after removal and inspect drum once clear. Audiometry if hearing loss persists, and microscopy/ENT referral for perforation, surgery history, only hearing ear or failed removal.}}",
+    "treatment": "{{Cerumenolytics such as olive oil or sodium bicarbonate drops per protocol, then irrigation, microsuction or manual removal by trained clinician; avoid irrigation with perforation, infection, previous surgery or severe pain. Do not use cotton buds or ear candling.}}",
+    "management": "{{Advise against inserting objects, hearing-aid hygiene, periodic clearance for recurrent impaction and return if pain, discharge or persistent hearing loss/tinnitus.}}",
+    "prognosis": "{{Usually immediately reversible; recurrence is common and complications are mainly from unsafe removal attempts.}}",
+    "notes": "{{Clear wax before diagnosing hearing loss or middle-ear disease; the drum must be seen.}}",
+    "filters": {
+      "etiology": [
+        "Hard wax",
+        "Cotton buds",
+        "Hearing aids",
+        "Narrow canal"
+      ],
+      "clinical": [
+        "Hearing reduction",
+        "Fullness",
+        "Tinnitus"
+      ],
+      "diagnosis": [
+        "Otoscopy",
+        "Audiometry if persists"
+      ],
+      "treatment": [
+        "Cerumenolytics",
+        "Irrigation/microsuction"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V45-cholesteatoma",
+    "name": "Cholesteatoma",
+    "etiology": [
+      "{{Chronic suppurative otitis media with marginal perforation}}",
+      "{{Retraction pocket of tympanic membrane}}",
+      "{{Congenital epithelial rest, rare}}",
+      "{{Previous ear surgery or trauma implanting epithelium}}"
+    ],
+    "pathogenesis": "{{Keratinising squamous epithelium grows in the middle ear/mastoid and accumulates keratin debris, eroding ossicles and bone through pressure and inflammation. Expansion can invade labyrinth, facial nerve, dura and venous sinus, causing hearing loss and intracranial infection.}}",
+    "morphology": "{{White keratin debris in a retraction pocket/perforation with granulation and bone erosion; CT shows soft tissue with ossicular/scutum erosion and MRI diffusion sequences help distinguish cholesteatoma from effusion.}}",
+    "clinicalFeatures": "{{Foul otorrhoea, Conductive hearing loss, tinnitus and ear fullness, often painless; danger signs are vertigo, facial weakness, severe headache, fever, neck stiffness, mastoid swelling and sudden hearing loss. Differentials include Chronic suppurative otitis media without cholesteatoma, Otitis externa, cerumen and middle-ear tumour.}}",
+    "diagnosis": "{{Otomicroscopy by ENT, audiometry, culture of discharge and high-resolution CT temporal bone for extent/surgical planning; MRI for intracranial/labyrinthine complications or residual disease surveillance. Expected findings are conductive loss early and sensorineural loss if inner ear is invaded.}}",
+    "treatment": "{{Surgical excision/mastoidectomy is definitive and hearing preservation/reconstruction is planned by ENT; topical/systemic antibiotics treat infection but do not remove cholesteatoma. Emergency admission, IV antibiotics and imaging for mastoiditis, meningitis, brain abscess or facial palsy.}}",
+    "management": "{{Long-term ENT/audiology surveillance for recurrence, water precautions as advised, hearing rehabilitation and education that painless foul discharge still needs urgent assessment.}}",
+    "prognosis": "{{Without surgery it progressively destroys hearing and can cause life-threatening intracranial complications; recurrence requires follow-up even after successful surgery.}}",
+    "notes": "{{Painless foul otorrhoea with hearing loss is cholesteatoma until ENT microscopy proves otherwise.}}",
+    "filters": {
+      "etiology": [
+        "CSOM",
+        "Retraction pocket",
+        "Congenital rest"
+      ],
+      "clinical": [
+        "Foul otorrhoea",
+        "Conductive hearing loss",
+        "Tinnitus"
+      ],
+      "diagnosis": [
+        "Otomicroscopy",
+        "Audiometry",
+        "CT temporal bone"
+      ],
+      "treatment": [
+        "ENT surgery",
+        "Antibiotics for infection"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V45-chronic-laryngitis",
+    "name": "Chronic laryngitis",
+    "etiology": [
+      "{{Smoking and inhaled irritants}}",
+      "{{Laryngopharyngeal reflux}}",
+      "{{Chronic voice abuse}}",
+      "{{Chronic rhinosinusitis and postnasal drip}}",
+      "{{Inhaled corticosteroids and allergy}}",
+      "{{Tuberculosis, fungal infection or autoimmune disease in selected cases}}"
+    ],
+    "pathogenesis": "{{Persistent inflammation and oedema of the larynx from irritants, reflux and voice trauma thicken the vocal cords and impair vibration; ongoing exposure risks leukoplakia and malignant transformation in smokers. It is a diagnosis requiring visualisation when persistent.}}",
+    "morphology": "{{Diffuse erythema/oedema, thick mucus, interarytenoid pachydermia and sometimes leukoplakia; focal ulcer, mass or immobile cord is not simple chronic laryngitis.}}",
+    "clinicalFeatures": "{{Hoarseness for weeks, throat clearing, cough, globus, sore throat and voice fatigue. Danger signs are stridor, haemoptysis, dysphagia, referred ear pain, neck lump, weight loss and smoking/alcohol risk. Differentials include laryngeal cancer, vocal cord palsy, tuberculosis, reflux alone and functional voice disorder.}}",
+    "diagnosis": "{{Laryngoscopy is key for persistent hoarseness, with smoking/alcohol/reflux/inhaler history, neck examination and biopsy of focal lesions; imaging for mass, cord immobility or neck lump. Expected diffuse inflammation supports chronic laryngitis, while focal lesion needs cancer pathway.}}",
+    "treatment": "{{Stop smoking, voice therapy, hydration, treat reflux/rhinosinusitis, review inhaler technique and avoid irritants; antibiotics/steroids are not routine without specific indication. ENT/speech therapy follow-up and urgent cancer referral for suspicious lesions.}}",
+    "management": "{{Monitor voice recovery, reinforce smoking cessation and reflux measures, and safety-net for breathing difficulty, haemoptysis or neck swelling.}}",
+    "prognosis": "{{Improves over weeks-months when causes are removed; persistent leukoplakia or continued smoking carries malignancy risk.}}",
+    "notes": "{{Chronic hoarseness in a smoker needs the larynx seen, not repeated antibiotics.}}",
+    "filters": {
+      "etiology": [
+        "Smoking",
+        "Reflux",
+        "Voice abuse",
+        "Irritants"
+      ],
+      "clinical": [
+        "Persistent hoarseness",
+        "Cough",
+        "Globus"
+      ],
+      "diagnosis": [
+        "Laryngoscopy",
+        "Biopsy if focal lesion"
+      ],
+      "treatment": [
+        "Smoking cessation",
+        "Voice therapy",
+        "Treat reflux"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V45-chronic-suppurative-otitis-media",
+    "name": "Chronic suppurative otitis media",
+    "etiology": [
+      "{{Persistent tympanic membrane perforation after Acute otitis media}}",
+      "{{Eustachian tube dysfunction}}",
+      "{{Cholesteatoma in unsafe disease}}",
+      "{{Organisms including Pseudomonas aeruginosa and Staphylococcus aureus}}",
+      "{{Water contamination and poor access to care}}"
+    ],
+    "pathogenesis": "{{Chronic middle-ear inflammation through a perforation causes recurrent otorrhoea and Conductive hearing loss; mucosal disease is usually safer than cholesteatomatous disease, which erodes bone. Persistent discharge impairs hearing, speech and schooling in children.}}",
+    "morphology": "{{Perforated tympanic membrane with mucosal oedema/granulation and discharge; ossicular erosion and Cholesteatoma indicate complicated disease.}}",
+    "clinicalFeatures": "{{Recurrent/persistent otorrhoea, hearing loss, tinnitus and ear fullness, usually with little pain. Danger signs are fever, mastoid pain/swelling, vertigo, facial weakness, severe headache, neck stiffness and sudden hearing loss. Differentials include Otitis externa, Cholesteatoma, cerumen impaction and middle-ear effusion.}}",
+    "diagnosis": "{{Otoscopy/microscopy to see perforation and exclude Cholesteatoma, audiometry for conductive loss, discharge culture in persistent disease and CT only for complications or surgical planning. Assess speech/development and the other ear in children.}}",
+    "treatment": "{{Aural toilet, topical antibiotic/steroid drops per ENT protocol, water precautions and treatment of rhinitis; systemic antibiotics for spreading infection or complications. Tympanoplasty/mastoid surgery is considered for persistent perforation, recurrent infection or Cholesteatoma, with hearing rehabilitation.}}",
+    "management": "{{ENT/audiology follow-up, hearing aids or classroom support if needed, keep ear dry, update immunisations and safety-net for mastoid/neurological symptoms.}}",
+    "prognosis": "{{Discharge often settles with topical care but perforation and hearing loss may persist; cholesteatomatous disease can cause intracranial complications.}}",
+    "notes": "{{Chronic otorrhoea is not just wax or externa: the tympanic membrane and hearing must be assessed.}}",
+    "filters": {
+      "etiology": [
+        "Perforation",
+        "Eustachian dysfunction",
+        "Pseudomonas aeruginosa"
+      ],
+      "clinical": [
+        "Otorrhoea",
+        "Hearing loss",
+        "Tinnitus"
+      ],
+      "diagnosis": [
+        "Otoscopy/microscopy",
+        "Audiometry",
+        "Culture"
+      ],
+      "treatment": [
+        "Topical drops",
+        "Aural toilet",
+        "ENT surgery"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V45-conductive-hearing-loss",
+    "name": "Conductive hearing loss",
+    "etiology": [
+      "{{Cerumen impaction}}",
+      "{{Otitis media with effusion}}",
+      "{{Chronic suppurative otitis media and perforation}}",
+      "{{Otosclerosis}}",
+      "{{Cholesteatoma and ossicular erosion/fixation}}",
+      "{{Foreign body in ear and canal stenosis}}"
+    ],
+    "pathogenesis": "{{Sound transmission through external or middle ear is blocked or stiffened while inner ear/cochlea is relatively preserved, producing an air-bone gap on audiometry. Causes range from trivial wax to destructive Cholesteatoma, so the ear must be inspected.}}",
+    "morphology": "{{Findings depend on cause: occlusive wax, effusion with dull retracted drum, perforation/discharge, or normal drum in otosclerosis; tympanometry is flat with effusion/perforation patterns.}}",
+    "clinicalFeatures": "{{Hearing reduction, fullness, tinnitus, autophony and difficulty in noise, often with ear discharge or recurrent infections. Danger signs are foul otorrhoea, vertigo, facial weakness, mastoid swelling, sudden loss and speech delay in children. Differentials include Sensorineural hearing loss and mixed loss, distinguished by tuning forks/audiometry.}}",
+    "diagnosis": "{{Otoscopy, Weber/Rinne tuning forks, pure-tone audiometry showing air conduction worse than bone, tympanometry and speech assessment; CT temporal bone for Cholesteatoma, trauma or surgical planning. Expected Rinne is negative in the affected ear and Weber lateralises to that ear in unilateral conductive loss.}}",
+    "treatment": "{{Treat cause: wax removal, effusion watchful waiting/grommets in selected children, topical therapy/surgery for Chronic suppurative otitis media or Cholesteatoma, stapes surgery or hearing aid for otosclerosis. Antibiotics only for active infection, not effusion alone.}}",
+    "management": "{{Audiology/ENT follow-up, hearing support and classroom/workplace adjustments, water precautions with perforation and monitoring speech/language in children.}}",
+    "prognosis": "{{Often reversible when wax/effusion/infection is treated; ossicular destruction may need surgery or long-term hearing rehabilitation.}}",
+    "notes": "{{An air-bone gap localises the problem to external/middle ear and should trigger inspection for wax, effusion, perforation and cholesteatoma.}}",
+    "filters": {
+      "etiology": [
+        "Cerumen",
+        "Effusion",
+        "Perforation",
+        "Otosclerosis"
+      ],
+      "clinical": [
+        "Hearing reduction",
+        "Fullness",
+        "Tinnitus"
+      ],
+      "diagnosis": [
+        "Otoscopy",
+        "Audiometry",
+        "Tympanometry"
+      ],
+      "treatment": [
+        "Treat cause",
+        "Hearing aid",
+        "ENT surgery"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V45-deviated-nasal-septum",
+    "name": "Deviated nasal septum",
+    "etiology": [
+      "{{Developmental septal growth asymmetry}}",
+      "{{Nasal trauma/fracture}}",
+      "{{Previous nasal surgery}}",
+      "{{Congenital variation}}"
+    ],
+    "pathogenesis": "{{Deviation or spur of the nasal septum narrows one nasal passage and alters airflow, causing obstruction and predisposing to rhinosinusitis, epistaxis and sleep-disordered breathing in some patients. Many deviations are incidental and asymptomatic.}}",
+    "morphology": "{{Visible septal deviation/spur on anterior rhinoscopy/endoscopy, sometimes contacting turbinate; CT is reserved for surgical planning or sinus disease, not diagnosis alone.}}",
+    "clinicalFeatures": "{{Unilateral nasal blockage, mouth breathing, snoring, recurrent sinus infections, nosebleeds and reduced smell; pain is not typical from deviation alone. Danger signs are septal haematoma after trauma, clear watery discharge suggesting cerebrospinal fluid leak, orbital/neurological signs and severe epistaxis. Differentials include Non-allergic rhinitis, allergic rhinitis, nasal polyps, turbinate hypertrophy and tumour when unilateral mass/bleeding.}}",
+    "diagnosis": "{{Nasal examination/endoscopy, allergy/rhinitis assessment, smell and sleep history; imaging only for complications, mass or operative planning. Expected finding is structural narrowing matching the symptomatic side, while mucosal swelling suggests rhinitis as co-driver.}}",
+    "treatment": "{{Treat rhinitis with intranasal corticosteroid/saline per protocol, manage epistaxis and sleep apnoea risk; septoplasty is for persistent symptomatic obstruction despite medical therapy or access for sinus surgery. Urgent drainage is needed for septal haematoma to prevent cartilage necrosis.}}",
+    "management": "{{ENT follow-up if surgery considered, counsel that surgery improves airflow not allergy, and safety-net after trauma for swelling, bleeding or clear discharge.}}",
+    "prognosis": "{{Stable lifelong anatomy in most; surgery usually improves obstruction but perforation, bleeding and persistent symptoms can occur.}}",
+    "notes": "{{A deviated septum explains blockage only when symptoms and examination side agree; treat mucosal rhinitis too.}}",
+    "filters": {
+      "etiology": [
+        "Developmental",
+        "Nasal trauma"
+      ],
+      "clinical": [
+        "Unilateral blockage",
+        "Mouth breathing",
+        "Epistaxis"
+      ],
+      "diagnosis": [
+        "Nasal endoscopy",
+        "Rhinitis assessment"
+      ],
+      "treatment": [
+        "Intranasal steroid",
+        "Septoplasty if indicated"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V45-foreign-body-in-ear",
+    "name": "Foreign body in ear",
+    "etiology": [
+      "{{Beads, stones, food, insects and small toys in children}}",
+      "{{Cotton bud tips and hearing-aid parts}}",
+      "{{Button batteries and magnets, high-risk objects}}",
+      "{{Self-insertion in developmental or psychiatric conditions}}"
+    ],
+    "pathogenesis": "{{An object lodged in the external auditory canal causes occlusion, irritation and secondary Otitis externa; button batteries cause liquefactive necrosis and magnets/pressure can injure canal skin. Repeated blind attempts push objects deeper and injure the drum.}}",
+    "morphology": "{{Object visible on otoscopy with canal erythema/oedema or discharge; insect movement may be seen, and drum may be obscured or perforated after trauma.}}",
+    "clinicalFeatures": "{{Ear fullness, hearing reduction, pain, itch, discharge, tinnitus or buzzing from an insect; young children may present only with pulling at ear or otorrhoea. Danger signs are button battery, severe pain, bleeding, discharge, vertigo, facial weakness and known perforation. Differentials include Cerumen impaction, Otitis externa and Acute otitis media.}}",
+    "diagnosis": "{{Otoscopy with good light and immobilisation/sedation planning in children; assess hearing, drum and other ear/nose orifices. Imaging is rarely needed except battery/magnet uncertainty, deep penetration or complications.}}",
+    "treatment": "{{Removal by trained clinician with hooks, forceps, suction or irrigation only when safe and drum intact; kill/immobilise live insect with oil/alcohol per protocol before removal. Urgent ENT for battery, sharp/deep object, failed attempt, perforation or need for general anaesthesia; do not irrigate vegetable matter that swells or battery.}}",
+    "management": "{{Inspect canal/drum after removal, treat Otitis externa if present, hearing check if loss persists, safe-storage counselling for batteries/magnets and safeguarding review if recurrent or neglect concerns.}}",
+    "prognosis": "{{Usually resolves after removal; delayed battery or traumatic attempts can cause canal stenosis, perforation and hearing loss.}}",
+    "notes": "{{One careful attempt by a trained clinician is safer than repeated blind probing.}}",
+    "filters": {
+      "etiology": [
+        "Beads/toys",
+        "Insects",
+        "Button battery"
+      ],
+      "clinical": [
+        "Ear fullness",
+        "Pain",
+        "Hearing reduction",
+        "Discharge"
+      ],
+      "diagnosis": [
+        "Otoscopy",
+        "Hearing check"
+      ],
+      "treatment": [
+        "ENT removal",
+        "No blind probing"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V45-foreign-body-in-nose",
+    "name": "Foreign body in nose",
+    "etiology": [
+      "{{Beads, food, paper, stones and small toys in children}}",
+      "{{Button batteries and paired magnets, high-risk objects}}",
+      "{{Packing material after epistaxis/surgery}}",
+      "{{Self-insertion in developmental or psychiatric conditions}}"
+    ],
+    "pathogenesis": "{{An intranasal object obstructs one nostril and causes local inflammation, infection and pressure necrosis; button batteries rapidly cause septal perforation and magnets can trap septal tissue. Posterior displacement risks aspiration.}}",
+    "morphology": "{{Object visible on anterior rhinoscopy/endoscopy with unilateral mucosal oedema, purulent discharge or granulation; septal ulcer/perforation may follow battery injury.}}",
+    "clinicalFeatures": "{{Unilateral foul purulent rhinorrhoea, nasal blockage, epistaxis, sneezing and mouth breathing; the classic presentation is one-sided offensive discharge in a child. Danger signs are button battery/magnet, breathing difficulty, severe bleeding, orbital swelling, fever and suspected aspiration. Differentials include rhinosinusitis, Non-allergic rhinitis, nasal polyp and choanal atresia in infants.}}",
+    "diagnosis": "{{Inspect both nostrils with speculum/endoscope and good immobilisation, assess airway and septum, and check ears/throat for other objects. Imaging for battery/magnet, deep/non-visible object or complications; chest imaging if aspiration suspected.}}",
+    "treatment": "{{Removal with hook, forceps, suction or positive-pressure technique by trained clinician; urgent ENT for battery/magnet, posterior/deep object, failed attempt or bleeding, sometimes under general anaesthesia. Do not push blindly or delay battery removal for imaging when object is visible.}}",
+    "management": "{{Inspect septum/mucosa after removal, saline care, treat secondary infection, safe-storage counselling for batteries/magnets and safeguarding review if recurrent.}}",
+    "prognosis": "{{Usually resolves after removal; delayed battery/magnet injury can perforate septum and cause lasting deformity.}}",
+    "notes": "{{Unilateral foul nasal discharge in a child is a foreign body until the nose has been properly inspected.}}",
+    "filters": {
+      "etiology": [
+        "Beads/toys",
+        "Button battery",
+        "Magnets"
+      ],
+      "clinical": [
+        "Unilateral foul discharge",
+        "Blockage",
+        "Epistaxis"
+      ],
+      "diagnosis": [
+        "Rhinoscopy/endoscopy",
+        "Imaging if battery/deep"
+      ],
+      "treatment": [
+        "ENT removal",
+        "Urgent battery removal"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V45-labyrinthitis",
+    "name": "Labyrinthitis",
+    "etiology": [
+      "{{Viral infection following upper respiratory illness}}",
+      "{{Bacterial spread from Acute otitis media or meningitis}}",
+      "{{Autoimmune inner-ear disease}}",
+      "{{Ototoxic drugs and temporal bone trauma}}"
+    ],
+    "pathogenesis": "{{Inflammation of the labyrinth affects both vestibular and cochlear function, causing continuous vertigo with hearing loss/tinnitus, unlike vestibular neuritis where hearing is spared. Bacterial labyrinthitis can destroy hearing and signal mastoid/meningeal infection.}}",
+    "morphology": "{{Middle-ear infection/effusion may be present in bacterial disease; MRI can show labyrinthine enhancement, and audiometry shows Sensorineural hearing loss on the affected side.}}",
+    "clinicalFeatures": "{{Acute continuous vertigo for hours-days, nausea/vomiting, imbalance, unilateral hearing loss, tinnitus and aural fullness, often after viral illness or ear infection. Danger signs are fever, mastoid swelling, neck stiffness, severe headache, focal neurology, direction-changing nystagmus and inability to walk. Differentials include Benign paroxysmal positional vertigo, Meniere disease, vestibular neuritis, posterior circulation stroke and perilymph fistula.}}",
+    "diagnosis": "{{Ear/neurological examination, gait, nystagmus assessment, audiometry and infection screen; MRI/CT and ENT/neurology review for bacterial source, central signs or sudden severe hearing loss. Expected sensorineural loss distinguishes labyrinthitis from vestibular neuritis, while normal hearing with brief positional episodes points to BPPV.}}",
+    "treatment": "{{Supportive antiemetics/vestibular suppressants short-term per protocol, hydration, early mobilisation/vestibular rehabilitation and treatment of otitis media/meningitis source with antibiotics and ENT care when bacterial. Steroids are specialist decisions, especially with sudden sensorineural loss pathways.}}",
+    "management": "{{Falls/driving advice, audiology follow-up and hearing rehabilitation, vestibular physiotherapy and safety-net for fever, worsening headache, weakness or persistent vomiting.}}",
+    "prognosis": "{{Vertigo usually improves over days-weeks with compensation, but hearing loss may persist, particularly after bacterial disease.}}",
+    "notes": "{{Vertigo plus new hearing loss is labyrinthine or central until assessed; do not dismiss as simple BPPV.}}",
+    "filters": {
+      "etiology": [
+        "Viral infection",
+        "Otitis media spread",
+        "Meningitis"
+      ],
+      "clinical": [
+        "Continuous vertigo",
+        "Hearing loss",
+        "Tinnitus",
+        "Vomiting"
+      ],
+      "diagnosis": [
+        "Audiometry",
+        "Neurological exam",
+        "MRI if indicated"
+      ],
+      "treatment": [
+        "Supportive care",
+        "Treat ear source",
+        "Vestibular rehab"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V45-meniere-disease",
+    "name": "Meniere disease",
+    "etiology": [
+      "{{Endolymphatic hydrops of inner ear}}",
+      "{{Autoimmune and allergic associations}}",
+      "{{Genetic susceptibility}}",
+      "{{Prior inner-ear injury or viral infection}}"
+    ],
+    "pathogenesis": "{{Excess endolymph distends inner-ear membranes and episodic rupture/mixing of fluids disturbs cochlear and vestibular function, causing attacks of vertigo with fluctuating aural symptoms. Over time hearing loss becomes permanent, usually low-frequency sensorineural first.}}",
+    "morphology": "{{Endolymphatic hydrops on specialised MRI in some cases; routine imaging mainly excludes retrocochlear lesions, and audiometry shows fluctuating low-frequency Sensorineural hearing loss early.}}",
+    "clinicalFeatures": "{{Episodes lasting about 20 minutes to 12 hours of spinning vertigo, nausea, unilateral tinnitus, aural fullness and fluctuating hearing loss, with imbalance between attacks. Danger signs are continuous vertigo, focal neurology, sudden persistent hearing loss, bilateral rapidly progressive loss and drop attacks causing injury. Differentials include Benign paroxysmal positional vertigo, Labyrinthitis, vestibular migraine, acoustic neuroma and posterior circulation ischaemia.}}",
+    "diagnosis": "{{History pattern plus audiometry documenting sensorineural loss, ear/neurological examination and MRI internal auditory meatus for unilateral audiovestibular symptoms to exclude vestibular schwannoma. Expected early audiogram is low-frequency sensorineural loss that fluctuates, later flattening.}}",
+    "treatment": "{{Acute attack antiemetic/vestibular suppressant per protocol and safety advice; long-term low-salt diet, Betahistine or thiazide-type therapy and intratympanic/surgical options are ENT-led for frequent disabling attacks. Hearing aids and tinnitus support address auditory symptoms.}}",
+    "management": "{{Attack diary, driving/falls counselling, audiology surveillance, psychological support for unpredictability and safety-net for central symptoms or sudden hearing change.}}",
+    "prognosis": "{{Relapsing course with variable attack frequency; hearing and balance often deteriorate over years but many patients stabilise.}}",
+    "notes": "{{Meniere disease is episodic vertigo with fluctuating unilateral ear symptoms, not any dizziness with tinnitus.}}",
+    "filters": {
+      "etiology": [
+        "Endolymphatic hydrops",
+        "Autoimmune association"
+      ],
+      "clinical": [
+        "Episodic vertigo",
+        "Tinnitus",
+        "Aural fullness",
+        "Fluctuating hearing loss"
+      ],
+      "diagnosis": [
+        "Audiometry",
+        "MRI IAM"
+      ],
+      "treatment": [
+        "Acute antiemetic",
+        "ENT long-term therapy"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V45-non-allergic-rhinitis",
+    "name": "Non-allergic rhinitis",
+    "etiology": [
+      "{{Vasomotor triggers: cold air, odours, smoke and weather change}}",
+      "{{Drug-induced: topical decongestant overuse, some antihypertensives}}",
+      "{{Hormonal rhinitis in pregnancy}}",
+      "{{Occupational irritants}}",
+      "{{Age-related and gustatory rhinitis}}"
+    ],
+    "pathogenesis": "{{Nasal mucosal hyperreactivity without IgE-mediated allergy causes congestion and watery discharge in response to irritants, temperature or autonomic triggers. It often coexists with allergic rhinitis and Deviated nasal septum, so mixed disease is common.}}",
+    "morphology": "{{Pale/boggy or erythematous turbinates without polyps in many cases; allergy tests are negative in pure disease and imaging is normal unless sinus disease coexists.}}",
+    "clinicalFeatures": "{{Chronic nasal blockage, watery rhinorrhoea, postnasal drip, sneezing less prominent than allergy, reduced smell and trigger-related flares. Danger signs are unilateral mass/bleeding, orbital swelling, severe headache, anosmia with polyps and cerebrospinal fluid leak after trauma. Differentials include allergic rhinitis, chronic rhinosinusitis with/without polyps, Deviated nasal septum and rhinitis medicamentosa.}}",
+    "diagnosis": "{{Nasal examination/endoscopy, allergy history/testing where it changes management, medication review including decongestant sprays and smell assessment. Expected negative allergy tests with trigger-driven symptoms support non-allergic disease, while polyps/pus suggest rhinosinusitis.}}",
+    "treatment": "{{Trigger avoidance, saline irrigation and intranasal corticosteroid per protocol; intranasal antihistamine or ipratropium for watery discharge are specialist/primary-care options. Stop prolonged topical decongestants gradually with support, and refer ENT for polyps, structural blockage or refractory disease.}}",
+    "management": "{{Review inhaler/nasal spray technique, smoking/occupational exposure, sleep and asthma control, and safety-net for epistaxis, orbital symptoms or unilateral obstruction.}}",
+    "prognosis": "{{Chronic relapsing but controllable; untreated congestion impairs sleep, smell and asthma/rhinosinusitis control.}}",
+    "notes": "{{Negative allergy tests do not mean symptoms are imagined; non-allergic rhinitis is a real hyperreactivity disorder.}}",
+    "filters": {
+      "etiology": [
+        "Irritant triggers",
+        "Decongestant overuse",
+        "Hormonal"
+      ],
+      "clinical": [
+        "Nasal blockage",
+        "Watery rhinorrhoea",
+        "Postnasal drip"
+      ],
+      "diagnosis": [
+        "Nasal endoscopy",
+        "Allergy testing"
+      ],
+      "treatment": [
+        "Saline",
+        "Intranasal steroid",
+        "Trigger avoidance"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V45-otitis-externa",
+    "name": "Otitis externa",
+    "etiology": [
+      "{{Pseudomonas aeruginosa and Staphylococcus aureus}}",
+      "{{Water exposure and humid climate (swimmer's ear)}}",
+      "{{Ear canal trauma from cotton buds or hearing aids}}",
+      "{{Eczema/psoriasis of canal skin}}",
+      "{{Fungal infection after topical antibiotics}}"
+    ],
+    "pathogenesis": "{{Inflammation/infection of external auditory canal skin causes pain and swelling; loss of protective cerumen, moisture and microtrauma allow bacterial growth. In diabetes/immunocompromise, Pseudomonas can invade skull base as malignant/necrotising otitis externa.}}",
+    "morphology": "{{Erythematous oedematous canal with debris/discharge and tragal/pinna tenderness; tympanic membrane may be obscured, and granulation tissue in a diabetic patient is a red flag.}}",
+    "clinicalFeatures": "{{Ear pain worsened by tragus pressure/pinna movement, itch, discharge, fullness and hearing reduction. Danger signs are fever, spreading cellulitis, mastoid/periauricular swelling, facial weakness, severe pain in diabetes/immunocompromise and vertigo. Differentials include Acute otitis media, Chronic suppurative otitis media, Cerumen impaction, Cholesteatoma and referred dental/TMJ pain.}}",
+    "diagnosis": "{{Otoscopy showing canal inflammation, assess drum if visible, glucose/immune status in severe disease and culture for recurrent, treatment-resistant or immunocompromised cases. Expected pain on tragal pressure with canal swelling distinguishes externa from uncomplicated media.}}",
+    "treatment": "{{Aural toilet, topical antibiotic/steroid or acidifying drops per protocol, analgesia with Paracetamol/Ibuprofen as appropriate, keep ear dry and avoid cotton buds; wick insertion if canal swollen shut. Systemic antibiotics and urgent ENT for spreading infection, diabetes/immunocompromise, fever or suspected necrotising disease.}}",
+    "management": "{{Review hearing-aid/earbud hygiene, swimming precautions until healed, eczema control and return if pain/discharge worsens or hearing does not recover.}}",
+    "prognosis": "{{Most resolve within a week with topical therapy; necrotising otitis externa can cause cranial nerve palsies and death if missed.}}",
+    "notes": "{{Pain on pressing the tragus points to the canal; severe ear pain in a diabetic patient needs same-day ENT thinking.}}",
+    "filters": {
+      "etiology": [
+        "Pseudomonas aeruginosa",
+        "Water exposure",
+        "Canal trauma",
+        "Eczema"
+      ],
+      "clinical": [
+        "Ear pain",
+        "Tragal tenderness",
+        "Discharge",
+        "Itch"
+      ],
+      "diagnosis": [
+        "Otoscopy",
+        "Culture if resistant"
+      ],
+      "treatment": [
+        "Topical drops",
+        "Aural toilet",
+        "Keep dry"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V45-sensorineural-hearing-loss",
+    "name": "Sensorineural hearing loss",
+    "etiology": [
+      "{{Age-related presbycusis and noise exposure}}",
+      "{{Ototoxic drugs: aminoglycosides, cisplatin, loop diuretics}}",
+      "{{Meniere disease, Labyrinthitis and viral infection}}",
+      "{{Vestibular schwannoma/acoustic neuroma}}",
+      "{{Meningitis, head trauma and congenital/genetic causes}}",
+      "{{Autoimmune inner-ear disease and otosclerosis with cochlear involvement}}"
+    ],
+    "pathogenesis": "{{Cochlear hair cell, auditory nerve or central pathway damage reduces sound clarity, especially speech in noise, without an air-bone gap. Sudden sensorineural loss is an otological emergency because early steroid treatment may improve recovery and retrocochlear causes must be excluded.}}",
+    "morphology": "{{Ear examination is often normal; audiometry shows bone and air conduction equally reduced, and MRI may show vestibular schwannoma in asymmetric disease.}}",
+    "clinicalFeatures": "{{Gradual bilateral loss in ageing/noise, tinnitus, difficulty with consonants/telephone and social withdrawal; unilateral/asymmetric loss, tinnitus or vertigo is more concerning. Danger signs are sudden loss within 72 hours, focal neurology, severe vertigo, otorrhoea/mastoid signs and rapidly progressive bilateral loss. Differentials include Conductive hearing loss, Cerumen impaction, Meniere disease and functional hearing loss.}}",
+    "diagnosis": "{{Otoscopy, tuning forks, pure-tone/speech audiometry and tympanometry; MRI internal auditory meatus for asymmetric/unilateral sensorineural loss or tinnitus, and urgent ENT/audiology for sudden loss. Expected Weber lateralises away from affected ear and Rinne remains positive in sensorineural loss.}}",
+    "treatment": "{{Hearing aids, cochlear implant assessment for severe-profound loss, noise protection, ototoxic drug review and tinnitus support; sudden loss needs urgent steroids per ENT protocol and cause search. Treat infection/autoimmune disease specifically and do not delay referral for wax removal alone when drum is clear.}}",
+    "management": "{{Audiology follow-up, communication strategies, workplace/classroom adjustments, cardiovascular/metabolic risk control and safety-net for sudden change, vertigo or neurology.}}",
+    "prognosis": "{{Age/noise-related loss is usually permanent and progressive; sudden loss recovery is variable and time-sensitive.}}",
+    "notes": "{{Sudden hearing loss with a clear ear canal is sensorineural until proved otherwise and needs same-day ENT/audiology contact.}}",
+    "filters": {
+      "etiology": [
+        "Presbycusis/noise",
+        "Ototoxic drugs",
+        "Meniere disease",
+        "Vestibular schwannoma"
+      ],
+      "clinical": [
+        "Hearing reduction",
+        "Tinnitus",
+        "Poor speech clarity"
+      ],
+      "diagnosis": [
+        "Audiometry",
+        "MRI IAM if asymmetric"
+      ],
+      "treatment": [
+        "Hearing aids",
+        "Urgent steroids if sudden"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V45-tinnitus",
+    "name": "Tinnitus",
+    "etiology": [
+      "{{Sensorineural hearing loss from ageing or noise}}",
+      "{{Cerumen impaction and middle-ear disease}}",
+      "{{Meniere disease and Labyrinthitis}}",
+      "{{Ototoxic drugs including aminoglycosides and high-dose salicylates}}",
+      "{{Vestibular schwannoma in unilateral disease}}",
+      "{{Vascular causes in pulsatile tinnitus}}"
+    ],
+    "pathogenesis": "{{Tinnitus is perception of sound without external source, usually from altered auditory pathway gain after cochlear injury, though conductive and vascular causes occur. Distress, sleep loss and concentration problems often matter more than loudness.}}",
+    "morphology": "{{Examination may show wax, perforation or normal ears; audiometry often reveals high-frequency Sensorineural hearing loss, and pulsatile tinnitus may have a bruit or vascular imaging abnormality.}}",
+    "clinicalFeatures": "{{Ringing, buzzing or hissing, unilateral or bilateral, worse in quiet, with hearing loss, hyperacusis, anxiety and insomnia. Danger signs are pulsatile tinnitus, unilateral persistent tinnitus with asymmetric hearing loss, sudden hearing loss, vertigo/focal neurology, suicidal distress and objective bruit. Differentials include Meniere disease, vestibular schwannoma, arteriovenous fistula, carotid stenosis and intracranial hypertension in pulsatile cases.}}",
+    "diagnosis": "{{Ear examination, audiometry, blood pressure, medication/noise history and mood/sleep assessment; MRI internal auditory meatus for unilateral/asymmetric sensorineural loss and vascular imaging/ENT referral for pulsatile tinnitus. Expected bilateral high-frequency loss supports age/noise-related tinnitus, while normal audiogram does not exclude it.}}",
+    "treatment": "{{Treat wax/middle-ear disease, hearing aids for hearing loss, sound enrichment, tinnitus counselling/CBT-based therapy and sleep/anxiety management; no drug reliably abolishes chronic tinnitus. Urgent pathways for sudden hearing loss, pulsatile or neurological presentations, and review ototoxic drugs.}}",
+    "management": "{{Audiology follow-up, noise protection, hearing rehabilitation, mental-health support and safety-net for sudden hearing change, vertigo, weakness or worsening distress.}}",
+    "prognosis": "{{Often persists but habituation improves impact over time; underlying asymmetric or vascular causes need exclusion to avoid missed tumour/vascular disease.}}",
+    "notes": "{{Unilateral or pulsatile tinnitus is not managed as simple age-related tinnitus until imaging/referral decisions are made.}}",
+    "filters": {
+      "etiology": [
+        "Sensorineural hearing loss",
+        "Noise",
+        "Cerumen",
+        "Vascular"
+      ],
+      "clinical": [
+        "Ringing/buzzing",
+        "Hearing loss",
+        "Insomnia"
+      ],
+      "diagnosis": [
+        "Audiometry",
+        "MRI IAM if unilateral"
+      ],
+      "treatment": [
+        "Hearing aids",
+        "Sound therapy",
+        "Counselling"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V45-vertigo",
+    "name": "Vertigo",
+    "etiology": [
+      "{{Peripheral vestibular causes: benign paroxysmal positional vertigo, Vestibular neuritis, labyrinthitis, Meniere disease, perilymph fistula}}",
+      "{{Central causes: posterior-circulation stroke or transient ischaemia, Migraine, Multiple Sclerosis (MS), posterior fossa tumour or haemorrhage}}",
+      "{{Drugs and toxins: aminoglycosides, alcohol, anticonvulsants; also post-traumatic and post-infective vestibular loss}}",
+      "{{Mimics to separate: Syncope, postural hypotension, anaemia, hypoglycaemia and anxiety-related dizziness}}"
+    ],
+    "pathogenesis": "{{Vertigo is an illusion of movement from asymmetry of vestibular input from the semicircular canals, otoliths, vestibular nerve or its brainstem and cerebellar connections. Peripheral lesions usually cause brief or episodic spinning with nausea and direction-fixed nystagmus suppressed by visual fixation; central lesions may cause persistent vertigo, gaze-evoked or vertical nystagmus, skew deviation and other neurology, and may have little nausea relative to gait failure.}}",
+    "morphology": "{{No single lesion; findings follow the cause, from displaced otoconia in a semicircular canal to vestibular nerve inflammation, endolymphatic hydrops, or infarction and demyelination in the brainstem and cerebellum.}}",
+    "clinicalFeatures": "{{Ask timing and triggers first: seconds on rolling over or looking up suggests benign paroxysmal positional vertigo; hours with tinnitus and aural fullness suggests Meniere disease; continuous vertigo for days with nausea and gait unsteadiness is an acute vestibular syndrome from Vestibular neuritis or stroke. Danger signs: diplopia, dysarthria, dysphagia, limb weakness or numbness, severe occipital headache, inability to stand or walk unaided, direction-changing or vertical nystagmus, skew deviation, new hearing loss with vascular risk, and vertigo after head or neck trauma. Differentials: Syncope, Migraine, labyrinthitis, Vestibular neuritis and posterior-circulation stroke.}}",
+    "diagnosis": "{{Check vitals, postural blood pressure, glucose, gait and a full neurological and ear examination; document nystagmus direction and whether fixation suppresses it. In continuous acute vertigo, a trained HINTS examination (head impulse, nystagmus, test of skew) helps separate peripheral from central causes, but an untrained or equivocal HINTS must not reassure. Dix-Hallpike testing is for brief positional episodes and typically reproduces vertigo with fatigable torsional upbeat nystagmus. ECG, bloods and audiometry as indicated; urgent MRI brain with diffusion imaging, or CT if MRI is unavailable or haemorrhage is suspected, for any central sign, severe headache, trauma or inability to walk.}}",
+    "treatment": "{{Treat the cause and do not sedate away the assessment: repositioning manoeuvres such as Epley for confirmed benign paroxysmal positional vertigo, short-course vestibular suppressant or antiemetic such as Prochlorperazine or Cinnarizine only for severe nausea in acute peripheral vertigo (reference-only dosing), and stroke pathway treatment for central causes. Stop or review culprit ototoxic drugs. Avoid prolonged vestibular suppressants, which delay compensation.}}",
+    "management": "{{Escalate immediately to emergency, neurology or stroke services for central signs, severe headache, vomiting with dehydration, falls or inability to mobilise; ENT or audiology for recurrent episodes, hearing loss or tinnitus. Give falls and driving safety advice, encourage early mobilisation and vestibular rehabilitation after the acute phase, and safety-net for weakness, speech change, diplopia or worsening headache.}}",
+    "prognosis": "{{Prognosis depends on cause: benign positional vertigo often resolves or responds to repositioning but recurs, vestibular neuritis improves over weeks with compensation, and missed posterior-circulation stroke can progress to major disability or death.}}",
+    "notes": "{{Cross-links: Vestibular neuritis; Migraine; Multiple Sclerosis (MS); Syncope; Betahistine; Prochlorperazine; Cinnarizine. Continuous vertigo plus inability to walk is central until proven otherwise, even if nausea is prominent.}}",
+    "filters": {
+      "etiology": [
+        "Peripheral vestibular",
+        "Central vestibular",
+        "Drug-induced"
+      ],
+      "clinical": [
+        "Spinning sensation",
+        "Nystagmus",
+        "Gait ataxia",
+        "Nausea"
+      ],
+      "diagnosis": [
+        "HINTS examination",
+        "Dix-Hallpike",
+        "MRI brain",
+        "Audiometry"
+      ],
+      "treatment": [
+        "Repositioning manoeuvre",
+        "Vestibular suppressant",
+        "Stroke pathway",
+        "Vestibular rehabilitation"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V45-vestibular-neuritis",
+    "name": "Vestibular neuritis",
+    "etiology": [
+      "{{Presumed viral or post-viral inflammation of the vestibular nerve, often after an upper respiratory illness}}",
+      "{{Herpes Simplex Virus 1 (HSV-1) reactivation is proposed but not proven in most cases}}",
+      "{{Vascular ischaemia of the vestibular nerve or labyrinth can mimic it, especially with vascular risk factors}}"
+    ],
+    "pathogenesis": "{{Inflammation selectively impairs vestibular nerve signalling, usually the superior division, creating acute asymmetry between the two labyrinths. The brain reads this as continuous spinning with nausea and imbalance, then gradually compensates centrally over days to weeks; hearing is spared because the cochlear division is not involved, unlike labyrinthitis.}}",
+    "morphology": "{{No visible lesion on routine imaging; the affected horizontal canal response is reduced, shown by a corrective saccade on head-impulse testing toward the affected side, with spontaneous horizontal nystagmus beating away from the lesion.}}",
+    "clinicalFeatures": "{{Acute onset continuous vertigo lasting days, worse with head movement, with nausea, vomiting, pallor and unsteadiness veering toward the affected side, but no hearing loss, tinnitus, diplopia, dysarthria or limb signs. Danger signs that argue against simple neuritis: inability to stand, vertical or direction-changing nystagmus, skew deviation, normal head impulse in continuous vertigo, severe headache, new hearing loss, or any focal neurology. Differentials: posterior-circulation stroke, labyrinthitis, Meniere disease, Migraine and benign paroxysmal positional vertigo.}}",
+    "diagnosis": "{{History of timing and triggers, gait, neurological examination, ear examination and HINTS by a trained examiner; expect an abnormal head impulse toward the lesion, unidirectional horizontal nystagmus suppressed by fixation and no skew. Check glucose, vitals and postural blood pressure; audiometry if any hearing symptom. MRI brain urgently if HINTS is central, equivocal or untrained, if vascular risk is high, or if the patient cannot walk; CT is insensitive for early posterior fossa infarction.}}",
+    "treatment": "{{Supportive care, hydration and a short course of vestibular suppressant or antiemetic such as Prochlorperazine only while vomiting is severe (reference-only dosing), then stop to allow compensation. Corticosteroids such as Prednisolone are used by some specialists early but benefit is uncertain and they must not delay stroke exclusion. Antibiotics and antivirals are not routine without a specific indication.}}",
+    "management": "{{Escalate to emergency or neurology for any central feature, dehydration, falls or failure to improve; ENT or audiology if hearing loss, tinnitus or recurrence develops. Encourage early mobilisation, gaze-stabilisation and vestibular rehabilitation exercises, falls precautions and no driving while vertiginous.}}",
+    "prognosis": "{{Most patients improve substantially over weeks, though residual imbalance, motion sensitivity or later benign positional vertigo can occur; incomplete compensation is more likely if mobilisation is delayed or sedatives are continued.}}",
+    "notes": "{{Cross-links: Vertigo; Migraine; Multiple Sclerosis (MS); Prochlorperazine; Cinnarizine; Prednisolone. Hearing loss moves the diagnosis toward labyrinthitis or labyrinthine infarction and needs urgent assessment.}}",
+    "filters": {
+      "etiology": [
+        "Post-viral",
+        "Vestibular nerve inflammation"
+      ],
+      "clinical": [
+        "Continuous vertigo",
+        "Nausea",
+        "Unidirectional nystagmus",
+        "No hearing loss"
+      ],
+      "diagnosis": [
+        "HINTS examination",
+        "Head impulse test",
+        "MRI brain"
+      ],
+      "treatment": [
+        "Supportive care",
+        "Antiemetic",
+        "Vestibular rehabilitation"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V45-vocal-cord-palsy",
+    "name": "Vocal cord palsy",
+    "etiology": [
+      "{{Recurrent laryngeal nerve injury from thyroid, neck, thoracic or skull-base surgery, intubation trauma or neck injury}}",
+      "{{Malignancy along the vagus or recurrent laryngeal nerve course, especially Laryngeal Carcinoma, lung, thyroid and mediastinal tumours}}",
+      "{{Neurological causes: stroke, Multiple Sclerosis (MS), Myasthenia Gravis, motor neuron disease and post-viral neuropathy}}",
+      "{{Inflammatory, infective and idiopathic causes; left recurrent laryngeal nerve is more vulnerable because of its long intrathoracic course}}"
+    ],
+    "pathogenesis": "{{Loss of vagus or recurrent laryngeal nerve function prevents normal abduction and adduction of the vocal fold. A unilateral palsy causes a breathy hoarse voice, weak cough and aspiration risk because the glottis cannot close fully; bilateral palsy, especially with folds near the midline, obstructs the airway and causes stridor despite a sometimes near-normal voice.}}",
+    "morphology": "{{On laryngoscopy the affected fold is immobile or hypomobile, often bowed with a glottic gap; chronic denervation causes muscle atrophy, and the arytenoid may prolapse. Imaging may show a tumour or enlarged nodes compressing the nerve pathway from skull base to mediastinum.}}",
+    "clinicalFeatures": "{{Hoarseness, breathy weak voice, voice fatigue, ineffective cough, choking on liquids, recurrent chest infection from aspiration, and dyspnoea or stridor if bilateral or if oedema supervenes. Danger signs: stridor, respiratory distress, drooling, haemoptysis, neck mass, weight loss, dysphagia, other cranial nerve signs or hoarseness persisting beyond a few weeks. Differentials: Laryngitis, Laryngeal Carcinoma, Laryngeal oedema, Myasthenia Gravis and functional voice disorder.}}",
+    "diagnosis": "{{Urgent airway assessment first if stridor or distress. Flexible nasendoscopy or laryngoscopy confirms fold mobility and excludes a laryngeal lesion; stroboscopy and speech and language therapy assessment grade voice and swallow, with instrumental swallow assessment if aspiration is suspected. CT neck and chest along the vagus and recurrent laryngeal course is expected when no surgical cause explains a unilateral palsy; MRI brain or skull base and neurology review for multiple cranial neuropathies. Check thyroid status and review operative and intubation history.}}",
+    "treatment": "{{Treat the underlying cause; do not attribute persistent hoarseness to Laryngitis without visualisation. Speech and language therapy, voice hygiene and aspiration precautions are first line for unilateral palsy, with temporary injection medialisation or thyroplasty by ENT for persistent glottic insufficiency. Bilateral palsy with airway obstruction needs urgent ENT and anaesthetic care and may need tracheostomy or later lateralisation procedures; corticosteroids only for a specific inflammatory cause under specialist direction.}}",
+    "management": "{{Escalate immediately for stridor, hypoxia, aspiration pneumonia or rapidly progressive neurology. Follow voice, swallow, nutrition and chest infections, arrange cancer-pathway referral for unexplained palsy or neck mass, and counsel that recovery after nerve injury may take months and may be incomplete.}}",
+    "prognosis": "{{Prognosis depends on cause and whether the nerve is stretched, compressed or divided; idiopathic and post-viral palsies often recover over months, malignant compression carries the prognosis of the tumour, and bilateral palsy can be life-threatening without an airway plan.}}",
+    "notes": "{{Cross-links: Laryngeal Carcinoma; Laryngitis; Laryngeal oedema; Myasthenia Gravis; Multiple Sclerosis (MS). An unexplained left vocal cord palsy is a chest and mediastinal problem until imaging proves otherwise.}}",
+    "filters": {
+      "etiology": [
+        "Recurrent laryngeal nerve injury",
+        "Malignancy",
+        "Neurological"
+      ],
+      "clinical": [
+        "Hoarseness",
+        "Weak cough",
+        "Aspiration",
+        "Stridor"
+      ],
+      "diagnosis": [
+        "Laryngoscopy",
+        "CT neck and chest",
+        "Swallow assessment"
+      ],
+      "treatment": [
+        "Speech therapy",
+        "Medialisation",
+        "Tracheostomy",
+        "Treat cause"
+      ]
+    },
+    "population": "adult"
   }
 ]

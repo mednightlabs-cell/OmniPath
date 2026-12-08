@@ -1,1 +1,582 @@
-[]
+[
+  {
+    "id": "V45-aphthous-ulcer",
+    "name": "Aphthous ulcer",
+    "etiology": [
+      "{{Idiopathic recurrent minor aphthous ulceration, minor trauma}}",
+      "{{Iron, folate or vitamin B12 deficiency, coeliac disease}}",
+      "{{Behcet disease, inflammatory bowel disease, HIV/immunodeficiency in severe cases}}"
+    ],
+    "pathogenesis": "{{Immune-mediated mucosal ulceration with loss of epithelium and fibrinous base; recurrent minor ulcers heal without scar, major ulcers are larger/deeper and may scar.}}",
+    "morphology": "{{Round/oval shallow ulcer with yellow-grey pseudomembrane and erythematous halo on non-keratinised mucosa; no vesicles.}}",
+    "clinicalFeatures": "{{Painful mouth ulcer affecting eating/speaking, usually under 1 cm healing in 7-14 days. Danger: ulcer over 3 weeks, induration, bleeding, weight loss, genital/eye inflammation, dysphagia - exclude malignancy/systemic disease. Differentials: herpes simplex stomatitis, Oral candidiasis, traumatic ulcer, squamous cell carcinoma, hand-foot-and-mouth disease.}}",
+    "diagnosis": "{{Clinical diagnosis, size/number/site/duration, medication and systemic review; FBC, ferritin, folate/B12, coeliac serology if recurrent/severe, HIV test if risk, biopsy/referral for persistent indurated ulcer.}}",
+    "treatment": "{{Reassurance, avoid irritants, topical protective/anaesthetic or corticosteroid preparations per local formulary, correct deficiencies, treat systemic cause. Antibiotics/antifungals not indicated for uncomplicated aphthae.}}",
+    "management": "{{Trigger diary, dental hygiene, review if frequency/size increases, safety-net for non-healing ulcer beyond 3 weeks.}}",
+    "prognosis": "{{Minor aphthae self-limiting and recurrent; major/systemic forms cause nutritional and quality-of-life impact.}}",
+    "notes": "{{Cross-links: Oral candidiasis; Coeliac disease; Inflammatory bowel disease. A single non-healing indurated ulcer is not aphthous until proved otherwise.}}",
+    "filters": {
+      "etiology": [
+        "Idiopathic",
+        "Nutrient deficiency"
+      ],
+      "clinical": [
+        "Painful mouth ulcer"
+      ],
+      "diagnosis": [
+        "Clinical diagnosis",
+        "Ferritin"
+      ],
+      "treatment": [
+        "Topical therapy",
+        "Correct deficiency"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V45-dental-caries",
+    "name": "Dental caries",
+    "etiology": [
+      "{{Dental plaque bacteria metabolising free sugars to acid}}",
+      "{{Frequent sugar intake, poor oral hygiene, low fluoride exposure}}",
+      "{{Dry mouth, exposed roots, orthodontic appliances, socioeconomic barriers}}"
+    ],
+    "pathogenesis": "{{Repeated acid demineralisation exceeds remineralisation, progressing from enamel white spot to cavitation into dentine/pulp, causing pulpitis and periapical infection if untreated.}}",
+    "morphology": "{{White/brown spot, cavitated lesion, dentine softening, pulp exposure, periapical radiolucency in advanced disease.}}",
+    "clinicalFeatures": "{{Often painless early; sensitivity to sweet/cold, food trapping, visible hole, bad breath; severe throbbing night pain suggests irreversible pulpitis. Danger: facial swelling, fever, trismus, difficulty swallowing/breathing - spreading dental infection. Differentials: Gingivitis, dental erosion, cracked tooth, Aphthous ulcer, sinusitis pain.}}",
+    "diagnosis": "{{Dental examination with drying/light, bitewing/periapical radiographs for approximal/periapical lesions, pulp vitality testing, diet/fluoride/saliva risk assessment.}}",
+    "treatment": "{{Fluoride toothpaste/varnish, diet sugar reduction, fissure sealants, minimally invasive restoration; pulp therapy or extraction for irreversible pulpitis/necrosis. Antibiotics only for spreading infection/systemic signs per protocol, not pain alone - definitive dental treatment required.}}",
+    "management": "{{Recall interval by risk, brushing/spit-not-rinse advice, smoking/alcohol review, dry-mouth management, school/workplace sugar exposure reduction.}}",
+    "prognosis": "{{Early lesions reversible; untreated caries leads to pain, tooth loss and occasionally life-threatening deep neck infection.}}",
+    "notes": "{{Cross-links: Gingivitis; Dental trauma; Oral candidiasis. Antibiotics do not cure a carious tooth.}}",
+    "filters": {
+      "etiology": [
+        "Plaque",
+        "Sugar",
+        "Low fluoride"
+      ],
+      "clinical": [
+        "Tooth sensitivity",
+        "Cavity"
+      ],
+      "diagnosis": [
+        "Dental examination",
+        "Bitewing radiograph"
+      ],
+      "treatment": [
+        "Fluoride",
+        "Restoration",
+        "Extraction"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V45-dental-trauma",
+    "name": "Dental trauma",
+    "etiology": [
+      "{{Falls, sport, road-traffic injury, assault}}",
+      "{{Associated facial fracture, head injury, soft-tissue laceration}}",
+      "{{Non-accidental injury in children with inconsistent history}}"
+    ],
+    "pathogenesis": "{{Force fractures crown/root or displaces tooth in socket; avulsion tears periodontal ligament, and extra-oral dry time determines ligament cell survival and reimplantation success.}}",
+    "morphology": "{{Crown/root fracture, luxation, intrusion/extrusion, avulsed tooth, alveolar fracture, lip/gingival laceration, embedded tooth fragments.}}",
+    "clinicalFeatures": "{{Tooth pain, bleeding, mobility, displacement, missing tooth, malocclusion. Danger: airway compromise, reduced consciousness, uncontrolled bleeding, aspirated tooth/fragment, eye/neurological injury. Differentials: facial fracture, temporomandibular dislocation, soft-tissue injury, Traumatic brain injury.}}",
+    "diagnosis": "{{ABCDE and head/neck assessment, locate missing tooth/fragment, dental examination, periapical/panoramic radiographs, CT if facial fracture/aspiration suspected, tetanus status, safeguarding assessment in children.}}",
+    "treatment": "{{Avulsed permanent tooth: handle by crown, rinse briefly if dirty, reimplant immediately or store in milk/saliva and urgent dental care - reference local protocol; do not reimplant primary tooth. Splint luxated/reimplanted teeth, pulp management, analgesia, antibiotics/tetanus per protocol, repair lacerations, refer oral surgery for alveolar/facial fractures.}}",
+    "management": "{{Dental follow-up for pulp necrosis, root resorption, ankylosis; mouthguard advice, document injury photographs/consent where appropriate, safeguarding referral if concern.}}",
+    "prognosis": "{{Prognosis best with immediate reimplantation and short dry time; delayed care risks tooth loss, infection and growth disturbance in children.}}",
+    "notes": "{{Cross-links: Dental caries; Gingivitis; Traumatic brain injury. Minutes matter for an avulsed permanent tooth.}}",
+    "filters": {
+      "etiology": [
+        "Trauma",
+        "Sport",
+        "Assault"
+      ],
+      "clinical": [
+        "Missing tooth",
+        "Bleeding",
+        "Mobility"
+      ],
+      "diagnosis": [
+        "Dental radiograph",
+        "CT if indicated"
+      ],
+      "treatment": [
+        "Reimplantation",
+        "Splinting"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V45-gingivitis",
+    "name": "Gingivitis",
+    "etiology": [
+      "{{Dental plaque accumulation at gum margin}}",
+      "{{Smoking, Diabetes mellitus, hormonal change in pregnancy/puberty}}",
+      "{{Mouth breathing, ill-fitting appliances, drugs causing gingival enlargement}}"
+    ],
+    "pathogenesis": "{{Plaque biofilm triggers reversible gingival inflammation without attachment loss; persistent inflammation in susceptible hosts progresses to periodontitis with bone loss.}}",
+    "morphology": "{{Red swollen gingiva, bleeding on probing, plaque/calculus; no periodontal pocketing/attachment loss in gingivitis alone.}}",
+    "clinicalFeatures": "{{Bleeding on brushing, sore/red gums, halitosis, bad taste. Danger: fever, facial swelling, ulcerated necrotic gums, loose teeth, uncontrolled diabetes. Differentials: periodontitis, Oral candidiasis, Aphthous ulcer, leukaemia infiltration, scurvy.}}",
+    "diagnosis": "{{Dental/periodontal examination, bleeding on probing, plaque score, periodontal charting and radiographs if attachment loss suspected; HbA1c/smoking review, medication review.}}",
+    "treatment": "{{Professional plaque/calculus removal, tailored brushing/interdental cleaning, fluoride toothpaste, smoking cessation, diabetes control; short-term chlorhexidine only dental advice. Antibiotics not for uncomplicated gingivitis.}}",
+    "management": "{{Maintenance recall, technique reinforcement, monitor progression to periodontitis, pregnancy dental care, review gingival-enlarging drugs with prescriber.}}",
+    "prognosis": "{{Fully reversible with plaque control; untreated susceptible patients progress to periodontitis and tooth loss.}}",
+    "notes": "{{Cross-links: Dental caries; Diabetes mellitus; Oral candidiasis. Bleeding gums are inflammation, not a reason to stop brushing.}}",
+    "filters": {
+      "etiology": [
+        "Plaque",
+        "Smoking",
+        "Diabetes mellitus"
+      ],
+      "clinical": [
+        "Bleeding gums",
+        "Halitosis"
+      ],
+      "diagnosis": [
+        "Periodontal examination"
+      ],
+      "treatment": [
+        "Plaque removal",
+        "Oral hygiene"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V45-oral-candidiasis",
+    "name": "Oral candidiasis",
+    "etiology": [
+      "{{Candida albicans overgrowth after antibiotics or inhaled corticosteroids}}",
+      "{{Diabetes mellitus, HIV/immunodeficiency, chemotherapy, dentures}}",
+      "{{Dry mouth, iron deficiency, broad-spectrum antibiotics}}"
+    ],
+    "pathogenesis": "{{Disrupted oral ecology/immunity allows Candida albicans pseudohyphae to invade superficial epithelium, forming removable white plaques or erythematous atrophic areas.}}",
+    "morphology": "{{Creamy white curd-like plaques that scrape off leaving erythematous/bleeding base; angular cheilitis, denture stomatitis, median rhomboid glossitis variants.}}",
+    "clinicalFeatures": "{{Sore mouth, altered taste, cottony feeling, dysphagia if oesophageal extension, denture discomfort. Danger: dysphagia/odynophagia, weight loss, fever, neutropenia, inability to swallow. Differentials: Aphthous ulcer, oral lichen planus, leukoplakia, herpes stomatitis, milk residue in infants.}}",
+    "diagnosis": "{{Clinical appearance and scrape test, denture/inhaler/medication review, glucose/HbA1c, HIV test if unexplained/recurrent, FBC/immune review; swab/culture if refractory, endoscopy if oesophageal symptoms.}}",
+    "treatment": "{{Topical antifungal per local formulary for mild disease, systemic fluconazole for extensive/oesophageal/immunocompromised per protocol with interaction check; rinse mouth after inhaled steroids, denture hygiene/removal at night, correct hyperglycaemia. Reference-only dosing - verify local protocol.}}",
+    "management": "{{Review antibiotics/steroids necessity, oral hygiene, smoking, nutrition, follow-up if not resolving in 1-2 weeks, investigate underlying immunodeficiency if recurrent without cause.}}",
+    "prognosis": "{{Usually resolves with antifungal and cause correction; recurrence signals ongoing local/systemic predisposition.}}",
+    "notes": "{{Cross-links: Candida albicans; Aphthous ulcer; Diabetes mellitus; HIV infection. White plaques that do not scrape off need dental/oral medicine review.}}",
+    "filters": {
+      "etiology": [
+        "Candida albicans",
+        "Antibiotics",
+        "Immunodeficiency"
+      ],
+      "clinical": [
+        "White plaques",
+        "Sore mouth"
+      ],
+      "diagnosis": [
+        "Clinical diagnosis",
+        "HbA1c"
+      ],
+      "treatment": [
+        "Antifungal",
+        "Denture hygiene"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V45-oral-leukoplakia",
+    "name": "Oral leukoplakia",
+    "etiology": [
+      "{{Tobacco smoking or chewing and heavy alcohol use}}",
+      "{{Chronic mucosal trauma from sharp tooth, denture or cheek biting}}",
+      "{{Human papillomavirus and chronic Candida infection in some lesions}}",
+      "{{Idiopathic; proliferative verrucous leukoplakia is a high-risk subtype}}"
+    ],
+    "pathogenesis": "{{Chronic carcinogen and inflammatory injury causes keratinocyte hyperplasia and hyperkeratosis; a subset develops epithelial dysplasia and progresses to Oral squamous cell carcinoma.}}",
+    "morphology": "{{White plaque that cannot be wiped off, homogeneous flat or non-homogeneous speckled, nodular or verrucous; red areas (erythroleukoplakia) suggest dysplasia.}}",
+    "clinicalFeatures": "{{Usually painless persistent white patch on tongue, floor of mouth, buccal mucosa or gingiva; may be rough or sore. Danger signs: induration, ulceration, red speckling, rapid growth, bleeding, fixation, neck lump. Differentials: oral candidiasis (wipes off), lichen planus, frictional keratosis, white sponge naevus, Oral squamous cell carcinoma.}}",
+    "diagnosis": "{{Examine whole mouth and neck, photograph/measure, document tobacco, alcohol, betel/areca and denture history. Persistent unexplained lesion needs specialist assessment and incisional biopsy; histology ranges from hyperkeratosis to severe dysplasia/carcinoma in situ. No blood test excludes malignancy.}}",
+    "treatment": "{{Remove cause: stop tobacco/areca, reduce alcohol, smooth sharp tooth and adjust denture. Specialist may excise or laser-ablate dysplastic or high-risk lesions; antifungal treatment only if Candida confirmed. Do not watch a suspicious lesion without biopsy.}}",
+    "management": "{{Long-term oral-medicine/dental surveillance because recurrence and malignant transformation can occur years later; reinforce cessation, oral hygiene and prompt review of ulcer, lump or colour change.}}",
+    "prognosis": "{{Most lesions remain benign, but transformation risk rises with non-homogeneous appearance, tongue/floor-of-mouth site and dysplasia grade.}}",
+    "notes": "{{Cross-links: Oral squamous cell carcinoma; oral candidiasis; lichen planus. A white patch persisting beyond about two weeks after removing irritation needs referral.}}",
+    "filters": {
+      "etiology": [
+        "Tobacco",
+        "Alcohol",
+        "Chronic trauma"
+      ],
+      "clinical": [
+        "White plaque",
+        "Painless",
+        "Dysplasia risk"
+      ],
+      "diagnosis": [
+        "Biopsy",
+        "Histology"
+      ],
+      "treatment": [
+        "Excision",
+        "Tobacco cessation",
+        "Surveillance"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V45-oral-squamous-cell-carcinoma",
+    "name": "Oral squamous cell carcinoma",
+    "etiology": [
+      "{{Tobacco smoking/chewing, betel/areca nut and heavy alcohol, acting synergistically}}",
+      "{{Human papillomavirus in a minority of oral-cavity tumours}}",
+      "{{Chronic trauma, poor dentition and pre-existing Oral leukoplakia or erythroplakia}}",
+      "{{Immunosuppression, prior head-neck radiation and inherited DNA-repair disorders}}"
+    ],
+    "pathogenesis": "{{Accumulated genetic damage in mucosal squamous cells produces invasive carcinoma with local destruction and lymphatic spread to cervical nodes; distant spread is usually late.}}",
+    "morphology": "{{Non-healing ulcer with rolled/everted indurated edges, exophytic mass, red-white speckled plaque, loosening teeth or non-healing extraction socket; histology shows invasive squamous nests and keratin pearls.}}",
+    "clinicalFeatures": "{{Painless or painful persistent mouth ulcer/lump, bleeding, foul taste, dysphagia, odynophagia, speech change, referred ear pain, trismus, weight loss and neck lump. Danger: airway obstruction, major bleeding, rapid growth, fixation. Differentials: traumatic/aphthous ulcer, tuberculosis, syphilis, deep fungal infection, lymphoma, salivary gland tumour.}}",
+    "diagnosis": "{{Urgent head-neck/oral-maxillofacial referral, full oral and neck examination, flexible nasendoscopy where indicated, incisional biopsy for histology, MRI/CT for local extent and nodes, chest imaging/PET-CT for staging as directed; dental, nutrition, speech-swallow and anaesthetic assessment.}}",
+    "treatment": "{{Specialist multidisciplinary treatment: surgical excision with margins and neck dissection for many resectable tumours, reconstruction as needed, adjuvant radiotherapy with or without Cisplatin for adverse features; definitive chemoradiation or systemic therapy for selected unresectable disease. Analgesia, nutrition and airway protection meanwhile.}}",
+    "management": "{{Smoking/alcohol cessation, dental rehabilitation, speech and swallowing therapy, surveillance for recurrence and second primary tumours, palliative care integration for advanced disease.}}",
+    "prognosis": "{{Early small node-negative tumours are often curable; nodal spread, deep invasion and continued smoking worsen survival substantially.}}",
+    "notes": "{{Cross-links: Oral leukoplakia; Cisplatin; dysphagia. Any unexplained oral ulcer or lump persisting beyond three weeks is cancer until proven otherwise.}}",
+    "filters": {
+      "etiology": [
+        "Tobacco",
+        "Alcohol",
+        "Areca nut"
+      ],
+      "clinical": [
+        "Non-healing ulcer",
+        "Neck lump",
+        "Induration"
+      ],
+      "diagnosis": [
+        "Biopsy",
+        "MRI",
+        "CT staging"
+      ],
+      "treatment": [
+        "Surgery",
+        "Radiotherapy",
+        "Chemotherapy"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V45-periapical-abscess",
+    "name": "Periapical abscess",
+    "etiology": [
+      "{{Dental caries with pulp necrosis and bacterial invasion of root apex}}",
+      "{{Cracked tooth, deep restoration or dental trauma}}",
+      "{{Failed root-canal treatment or periodontal-endodontic lesion}}"
+    ],
+    "pathogenesis": "{{Polymicrobial oral bacteria, including streptococci and anaerobes, spread from necrotic pulp to periapical bone forming pus; infection can extend to facial spaces, orbit, cavernous sinus or neck.}}",
+    "morphology": "{{Periapical radiolucency around root apex, localised fluctuant gingival swelling, facial cellulitis in spreading infection.}}",
+    "clinicalFeatures": "{{Severe throbbing tooth pain, tenderness to biting/percussion, tooth feels raised, bad taste, gum swelling, fever and facial swelling. Danger: trismus, drooling, dysphagia, voice change, eye swelling/vision change, neck swelling, sepsis. Differentials: Pulpitis, Periodontitis, Pericoronitis, sinusitis, salivary gland infection.}}",
+    "diagnosis": "{{Dental examination and periapical/panoramic radiograph showing widened periodontal ligament or periapical radiolucency; vitality testing often negative. CT neck/face with contrast if deep-space spread, eye involvement or airway concern; bloods/cultures if systemically unwell.}}",
+    "treatment": "{{Definitive source control by dentist: drain abscess, root-canal treatment or extraction; analgesia with Paracetamol and Ibuprofen if safe. Antibiotics such as Amoxicillin, with Metronidazole for spreading/anaerobic infection, only as adjunct when systemic spread, immunocompromise or drainage delayed, per local protocol. Emergency airway/ENT/maxillofacial escalation for deep neck or orbital spread.}}",
+    "management": "{{Complete dental treatment, oral hygiene, fluoride and caries prevention, review if swelling or fever persists; admit for IV therapy and observation if spreading infection.}}",
+    "prognosis": "{{Usually resolves after drainage and tooth treatment; delayed care risks Ludwig angina, mediastinitis, cavernous sinus thrombosis and Sepsis.}}",
+    "notes": "{{Cross-links: Pulpitis; Periodontitis; Sepsis; Amoxicillin; Metronidazole. Antibiotics alone do not cure a closed dental abscess.}}",
+    "filters": {
+      "etiology": [
+        "Dental caries",
+        "Pulp necrosis",
+        "Anaerobes"
+      ],
+      "clinical": [
+        "Tooth pain",
+        "Facial swelling",
+        "Fever"
+      ],
+      "diagnosis": [
+        "Dental radiograph",
+        "CT if spreading"
+      ],
+      "treatment": [
+        "Drainage",
+        "Extraction",
+        "Root canal"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V45-pericoronitis",
+    "name": "Pericoronitis",
+    "etiology": [
+      "{{Partially erupted lower third molar with operculum trapping plaque and food}}",
+      "{{Poor oral hygiene and local trauma from opposing upper tooth}}",
+      "{{Immunosuppression or diabetes increasing spread risk}}"
+    ],
+    "pathogenesis": "{{Bacterial infection under the gum flap over an erupting wisdom tooth causes local inflammation and pus; spread can involve submandibular and parapharyngeal spaces.}}",
+    "morphology": "{{Swollen erythematous operculum over partially erupted molar, pus on pressure, regional lymphadenopathy; radiograph shows tooth position and bone.}}",
+    "clinicalFeatures": "{{Posterior jaw pain, bad taste, halitosis, sore swollen gum, trismus, dysphagia, ear pain and fever. Danger: drooling, inability to open mouth or swallow, neck swelling, voice change, sepsis. Differentials: Periapical abscess, Pulpitis, tonsillitis, temporomandibular disorder, salivary gland stone.}}",
+    "diagnosis": "{{Oral examination, assess mouth opening, swallowing and airway; dental radiograph/panoramic imaging for eruption, caries and roots. CT neck if deep-space spread suspected; bloods if systemically unwell.}}",
+    "treatment": "{{Irrigate and clean under operculum, remove debris, analgesia, warm saline mouthwash and oral hygiene; dentist may remove opposing tooth trauma or plan wisdom-tooth extraction after acute inflammation settles, or urgently if source control needed. Antibiotics such as Amoxicillin with or without Metronidazole for spreading infection/fever per local protocol.}}",
+    "management": "{{Definitive extraction of recurrently infected or non-functional third molar, smoking cessation, review until trismus and swelling resolve; escalate to maxillofacial surgery for deep-space infection.}}",
+    "prognosis": "{{Usually settles in days with local care; recurrence is common until the tooth erupts fully or is removed.}}",
+    "notes": "{{Cross-links: Periapical abscess; Temporomandibular disorder; Amoxicillin; Metronidazole. Trismus plus drooling is an airway warning, not simple toothache.}}",
+    "filters": {
+      "etiology": [
+        "Erupting wisdom tooth",
+        "Operculum",
+        "Plaque"
+      ],
+      "clinical": [
+        "Jaw pain",
+        "Trismus",
+        "Bad taste"
+      ],
+      "diagnosis": [
+        "Dental radiograph"
+      ],
+      "treatment": [
+        "Irrigation",
+        "Extraction",
+        "Analgesia"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V45-periodontitis",
+    "name": "Periodontitis",
+    "etiology": [
+      "{{Dental plaque biofilm in a susceptible host; smoking is a major modifier}}",
+      "{{Diabetes mellitus, obesity and genetic susceptibility}}",
+      "{{Poor oral hygiene, calculus, overhanging restorations and xerostomia}}",
+      "{{Immunosuppression and certain drugs causing gingival enlargement}}"
+    ],
+    "pathogenesis": "{{Chronic dysbiotic plaque triggers host inflammatory destruction of periodontal ligament and alveolar bone, forming pockets, attachment loss and eventual tooth mobility.}}",
+    "morphology": "{{Gingival inflammation, deep periodontal pockets, calculus, alveolar bone loss on radiographs, root exposure and drifting teeth.}}",
+    "clinicalFeatures": "{{Often painless bleeding gums, halitosis, receding gums, sensitivity, loose or drifting teeth and recurrent gum abscesses; acute pain suggests abscess. Differentials: gingivitis without attachment loss, Periapical abscess, oral lichen planus, scurvy, leukaemic gum infiltration.}}",
+    "diagnosis": "{{Dental probing depths, bleeding on probing, attachment levels, mobility and radiographs showing bone loss; assess smoking, Diabetes mellitus control (HbA1c), medicines and cardiovascular risk. Microbiological testing is rarely needed.}}",
+    "treatment": "{{Professional plaque/calculus removal and root surface debridement, tailored oral hygiene and interdental cleaning, smoking cessation and diabetes optimisation; periodontal surgery or regenerative procedures for selected deep defects. Systemic antibiotics are not routine and only specialist-directed.}}",
+    "management": "{{Regular periodontal maintenance, fluoride, risk-factor control and monitoring pocket depths; treat acute abscess by drainage and local debridement.}}",
+    "prognosis": "{{Controllable but lost attachment rarely fully regrows; untreated disease causes tooth loss and is associated with worse glycaemic and cardiovascular outcomes.}}",
+    "notes": "{{Cross-links: Diabetes mellitus; Xerostomia; smoking cessation. Bleeding gums are a sign to treat, not a reason to stop brushing.}}",
+    "filters": {
+      "etiology": [
+        "Plaque",
+        "Smoking",
+        "Diabetes"
+      ],
+      "clinical": [
+        "Bleeding gums",
+        "Loose teeth",
+        "Halitosis"
+      ],
+      "diagnosis": [
+        "Periodontal probing",
+        "Dental radiograph"
+      ],
+      "treatment": [
+        "Scaling",
+        "Root debridement",
+        "Maintenance"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V45-pulpitis",
+    "name": "Pulpitis",
+    "etiology": [
+      "{{Deep dental caries reaching pulp}}",
+      "{{Cracked tooth, leaking restoration, repeated dental procedures or trauma}}",
+      "{{Severe attrition/erosion exposing dentine and pulp}}"
+    ],
+    "pathogenesis": "{{Bacterial toxins and inflammation raise pressure inside rigid pulp chamber; reversible inflammation may settle, irreversible pulpitis progresses to necrosis and Periapical abscess.}}",
+    "morphology": "{{Inflamed hyperaemic pulp, deep carious lesion close to pulp chamber; later pulp necrosis with periapical change.}}",
+    "clinicalFeatures": "{{Reversible: brief sharp pain to cold/sweet that settles quickly. Irreversible: spontaneous throbbing pain, lingering pain after cold, pain worse lying flat or at night, referred pain. Danger: facial swelling, fever, trismus suggests abscess spread. Differentials: Periapical abscess, dentine hypersensitivity, cracked tooth, sinusitis, Temporomandibular disorder, trigeminal neuralgia.}}",
+    "diagnosis": "{{Dental history and examination, cold/electric vitality testing (lingering exaggerated response in irreversible pulpitis), percussion, bite test and radiograph for caries depth/periapical change. Identify the causative tooth before treatment.}}",
+    "treatment": "{{Analgesia with Paracetamol and Ibuprofen if safe. Dentist removes caries and places restoration/pulp cap if reversible; irreversible pulpitis needs pulpotomy, root-canal treatment or extraction. Antibiotics do not treat pulpitis without spreading infection.}}",
+    "management": "{{Definitive dental restoration, fluoride and diet advice, review persistent pain for missed canal, crack or periapical disease.}}",
+    "prognosis": "{{Reversible pulpitis can heal; irreversible pulpitis does not resolve without dental intervention and may progress to abscess.}}",
+    "notes": "{{Cross-links: Periapical abscess; Paracetamol; Ibuprofen. Lingering night pain is the classic clue to irreversible pulpitis.}}",
+    "filters": {
+      "etiology": [
+        "Dental caries",
+        "Cracked tooth",
+        "Trauma"
+      ],
+      "clinical": [
+        "Lingering cold pain",
+        "Night pain"
+      ],
+      "diagnosis": [
+        "Vitality testing",
+        "Dental radiograph"
+      ],
+      "treatment": [
+        "Restoration",
+        "Root canal",
+        "Extraction"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V45-salivary-gland-stone",
+    "name": "Salivary gland stone",
+    "etiology": [
+      "{{Sialolithiasis, most often submandibular gland due to viscous alkaline saliva and upward duct course}}",
+      "{{Dehydration, Xerostomia and reduced salivary flow}}",
+      "{{Duct stricture, chronic Sialadenitis and gout or calcium disorders rarely}}"
+    ],
+    "pathogenesis": "{{Calcium phosphate deposits around a mucus nidus obstruct the duct; saliva backs up at meals causing gland swelling and predisposing to bacterial Sialadenitis.}}",
+    "morphology": "{{Hard calculus in Wharton or Stensen duct, dilated duct and swollen gland; stone may be palpable in floor of mouth.}}",
+    "clinicalFeatures": "{{Meal-related painful swelling under jaw or in cheek that settles over hours, dry mouth, bad taste if pus drains. Danger: persistent swelling, fever, floor-of-mouth swelling, trismus or drooling suggests infection/abscess. Differentials: Sialadenitis without stone, lymphadenitis, dental abscess, salivary tumour, mumps.}}",
+    "diagnosis": "{{Bimanual palpation of gland and duct, inspect duct orifice for pus; ultrasound often shows stone and duct dilatation, CT or sialography/MR sialography for deep or radiolucent stones. Assess hydration and medicines causing dry mouth.}}",
+    "treatment": "{{Hydration, warm compress, gland massage toward duct, sour sweets/sialogogues if not infected, analgesia; antibiotics only for Sialadenitis. Specialist sialendoscopy, duct dilation or stone removal; gland excision for recurrent destructive disease.}}",
+    "management": "{{Treat Xerostomia and dehydration, oral hygiene, review recurrent swelling to exclude stricture or tumour.}}",
+    "prognosis": "{{Small stones may pass spontaneously; recurrent obstruction can permanently damage gland function.}}",
+    "notes": "{{Cross-links: Sialadenitis; Xerostomia. Swelling that balloons at meals is obstruction until proven otherwise.}}",
+    "filters": {
+      "etiology": [
+        "Sialolithiasis",
+        "Dehydration",
+        "Xerostomia"
+      ],
+      "clinical": [
+        "Meal-related swelling",
+        "Jaw pain"
+      ],
+      "diagnosis": [
+        "Ultrasound",
+        "CT",
+        "Sialography"
+      ],
+      "treatment": [
+        "Massage",
+        "Sialendoscopy",
+        "Stone removal"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V45-sialadenitis",
+    "name": "Sialadenitis",
+    "etiology": [
+      "{{Bacterial infection, often Staphylococcus aureus, in dehydrated or postoperative patients}}",
+      "{{Duct obstruction by Salivary gland stone or stricture}}",
+      "{{Viral causes including mumps; autoimmune Sjögren syndrome predisposes}}",
+      "{{Xerostomia from medicines, radiotherapy or Diabetes mellitus}}"
+    ],
+    "pathogenesis": "{{Reduced salivary flow and duct obstruction allow oral bacteria to ascend into gland, causing acute suppurative inflammation and sometimes abscess.}}",
+    "morphology": "{{Enlarged tender parotid or submandibular gland, erythema, pus expressed from duct orifice, duct dilatation or abscess on imaging.}}",
+    "clinicalFeatures": "{{Acute painful gland swelling, fever, malaise, dry mouth, foul taste and pus at duct opening; trismus or dysphagia in severe disease. Danger: floor-of-mouth swelling, drooling, airway compromise, sepsis, facial nerve weakness. Differentials: Salivary gland stone, mumps, lymphadenitis, dental abscess, salivary tumour, Sjögren syndrome flare.}}",
+    "diagnosis": "{{Examine gland, duct orifice, mouth and hydration; ultrasound for stone/abscess, CT neck with contrast if deep spread or no improvement. Bloods, cultures of pus/blood if febrile; glucose and medicine review.}}",
+    "treatment": "{{Rehydration, warm compress, massage, sialogogues and oral hygiene; antibiotics covering staphylococci and oral anaerobes per local protocol, IV if severe. Drain abscess and remove obstructing stone by specialist; escalate airway swelling immediately.}}",
+    "management": "{{Correct dehydration and xerostomia causes, dental care, investigate recurrent episodes for stone, stricture or Sjögren syndrome.}}",
+    "prognosis": "{{Usually resolves with fluids, antibiotics and drainage of obstruction; abscess or deep-neck spread can be life-threatening.}}",
+    "notes": "{{Cross-links: Salivary gland stone; Xerostomia; Staphylococcus aureus; Sepsis. Pus from the duct orifice confirms bacterial sialadenitis.}}",
+    "filters": {
+      "etiology": [
+        "Staphylococcus aureus",
+        "Stone obstruction",
+        "Dehydration"
+      ],
+      "clinical": [
+        "Painful gland swelling",
+        "Pus from duct",
+        "Fever"
+      ],
+      "diagnosis": [
+        "Ultrasound",
+        "CT neck"
+      ],
+      "treatment": [
+        "Antibiotics",
+        "Hydration",
+        "Drainage"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V45-temporomandibular-disorder",
+    "name": "Temporomandibular disorder",
+    "etiology": [
+      "{{Bruxism, jaw clenching, stress and sleep disturbance}}",
+      "{{Malocclusion, tooth loss, prolonged dental opening or jaw trauma}}",
+      "{{Arthritis of temporomandibular joint and myofascial pain syndromes}}",
+      "{{Hypermobility and disc displacement with or without reduction}}"
+    ],
+    "pathogenesis": "{{Muscle overuse, joint disc displacement and central pain sensitisation produce jaw pain and dysfunction; most cases are musculoskeletal rather than destructive joint disease.}}",
+    "morphology": "{{Usually normal joint; disc displacement, joint effusion or degenerative change in a minority on MRI/CT.}}",
+    "clinicalFeatures": "{{Jaw, temple or ear pain worse with chewing/yawning, clicking or locking, limited opening, headache and tender masseter/temporalis muscles. Danger: inability to close mouth after dislocation, swelling/fever, trauma, neurological signs. Differentials: Pulpitis, Pericoronitis, otitis media, trigeminal neuralgia, giant cell arteritis, parotid disease.}}",
+    "diagnosis": "{{History of bruxism, stress, trauma and dental symptoms; examine opening, deviation, joint sounds and muscle tenderness, teeth and ears. Imaging only for trauma, locking, swelling, degenerative disease or failure to improve.}}",
+    "treatment": "{{Education, soft diet, jaw rest, heat, physiotherapy and habit reversal; short-course Paracetamol or Ibuprofen if safe. Dentist-fitted occlusal splint for bruxism; avoid irreversible bite changes. Urgent reduction for jaw dislocation.}}",
+    "management": "{{Stress and sleep management, physiotherapy exercises, dental review, chronic-pain support; specialist oral-maxillofacial referral for persistent locking or structural disease.}}",
+    "prognosis": "{{Most improve with conservative care over weeks to months; a minority develop chronic facial pain.}}",
+    "notes": "{{Cross-links: Pulpitis; Pericoronitis; bruxism. Clicking without pain usually needs reassurance, not surgery.}}",
+    "filters": {
+      "etiology": [
+        "Bruxism",
+        "Stress",
+        "Disc displacement"
+      ],
+      "clinical": [
+        "Jaw pain",
+        "Clicking",
+        "Limited opening"
+      ],
+      "diagnosis": [
+        "Clinical examination",
+        "MRI if indicated"
+      ],
+      "treatment": [
+        "Physiotherapy",
+        "Occlusal splint",
+        "Analgesia"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V45-xerostomia",
+    "name": "Xerostomia",
+    "etiology": [
+      "{{Medicines: anticholinergics, tricyclic antidepressants, antihistamines, opioids and diuretics}}",
+      "{{Sjögren syndrome and other autoimmune disease}}",
+      "{{Head-neck radiotherapy and salivary gland surgery}}",
+      "{{Diabetes mellitus, dehydration, anxiety and mouth breathing}}"
+    ],
+    "pathogenesis": "{{Reduced salivary production or altered saliva composition impairs lubrication, taste, swallowing and antimicrobial protection, accelerating caries and candidiasis.}}",
+    "morphology": "{{Dry glazed mucosa, frothy saliva, fissured tongue, dental caries at gumline and angular cheilitis; gland atrophy in chronic autoimmune disease.}}",
+    "clinicalFeatures": "{{Persistent dry mouth, difficulty eating dry food or speaking, altered taste, halitosis, denture discomfort, recurrent caries and oral thrush. Danger: rapid dental destruction, dysphagia with weight loss, parotid swelling. Differentials: dehydration, anxiety, Diabetes mellitus, Sjögren syndrome, medication effect.}}",
+    "diagnosis": "{{Medicine review, oral/dental examination, glucose/HbA1c, hydration assessment; anti-Ro/La, ANA, Schirmer test and salivary flow or gland biopsy via specialist if Sjögren syndrome suspected. Assess eyes, joints and systemic autoimmune features.}}",
+    "treatment": "{{Treat cause, review/stop culprit medicines where safe, frequent water sips, sugar-free gum/lozenges, saliva substitutes, high-fluoride toothpaste and dental fluoride. Pilocarpine only specialist-directed; treat candidiasis with antifungal therapy.}}",
+    "management": "{{Regular dental surveillance, diet low in sugar/acid, humidified air, monitor autoimmune disease and lymphoma risk in Sjögren syndrome.}}",
+    "prognosis": "{{Drug-induced dryness may reverse; autoimmune or radiation damage is usually permanent but complications are preventable.}}",
+    "notes": "{{Cross-links: Sjögren syndrome; Periodontitis; Sialadenitis; Pilocarpine. Dry mouth is a dental emergency in slow motion because caries accelerates.}}",
+    "filters": {
+      "etiology": [
+        "Anticholinergic medicines",
+        "Sjögren syndrome",
+        "Radiotherapy"
+      ],
+      "clinical": [
+        "Dry mouth",
+        "Caries",
+        "Oral thrush"
+      ],
+      "diagnosis": [
+        "Medicine review",
+        "Anti-Ro/La",
+        "Salivary flow"
+      ],
+      "treatment": [
+        "Saliva substitutes",
+        "Fluoride",
+        "Pilocarpine"
+      ]
+    },
+    "population": "adult"
+  }
+]

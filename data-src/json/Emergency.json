@@ -1317,5 +1317,440 @@
       ]
     },
     "population": "adult"
+  },
+  {
+    "id": "V45-alcohol-intoxication",
+    "name": "Alcohol intoxication",
+    "etiology": [
+      "{{Acute ethanol ingestion, often binge drinking; tolerance varies widely}}",
+      "{{Co-ingestion of benzodiazepines, opioids or other sedatives}}",
+      "{{Hypoglycaemia, head injury or infection mimicking or accompanying intoxication}}"
+    ],
+    "pathogenesis": "{{Ethanol enhances GABA and inhibits NMDA signalling causing disinhibition, ataxia, vomiting, respiratory depression and coma; impaired gluconeogenesis can cause hypoglycaemia.}}",
+    "morphology": "{{No specific structural change; aspiration, trauma and rhabdomyolysis are complications.}}",
+    "clinicalFeatures": "{{Slurred speech, ataxia, disinhibition or aggression, vomiting, hypothermia, reduced GCS and slow breathing in severe poisoning. Danger: airway obstruction, aspiration, hypoglycaemia, seizures, head injury, co-ingestants. Differentials: hypoglycaemia, opioid or Benzodiazepine overdose, stroke, head injury, sepsis, postictal state.}}",
+    "diagnosis": "{{ABCDE, GCS, glucose immediately, temperature, pupils, trauma survey, alcohol and co-ingestant history, collateral history; blood gas, electrolytes, liver tests and ethanol level only if diagnostic uncertainty. CT head if focal signs, trauma, seizure or failure to improve as expected.}}",
+    "treatment": "{{Protect airway, recovery position if breathing adequately, suction and oxygen as needed, treat hypoglycaemia with glucose, warm patient, IV fluids if dehydrated, Thiamine for at-risk chronic drinkers per local protocol. No role for activated charcoal or flumazenil/naloxone unless specific co-ingestion. Escalate to airway support/ICU for coma or hypoventilation.}}",
+    "management": "{{Observe until sober, safe and ambulant; assess withdrawal risk, safeguarding, brief alcohol intervention and referral for alcohol dependence; do not discharge to unsafe setting.}}",
+    "prognosis": "{{Most recover with supportive care; aspiration, trauma and respiratory depression cause death.}}",
+    "notes": "{{Cross-links: Benzodiazepine overdose; hypoglycaemia; Thiamine; alcohol withdrawal. Never assume reduced consciousness is just alcohol without checking glucose and injury.}}",
+    "filters": {
+      "etiology": [
+        "Ethanol",
+        "Sedative co-ingestion"
+      ],
+      "clinical": [
+        "Ataxia",
+        "Vomiting",
+        "Reduced GCS"
+      ],
+      "diagnosis": [
+        "Glucose",
+        "ABCDE",
+        "CT if indicated"
+      ],
+      "treatment": [
+        "Airway support",
+        "Glucose",
+        "Thiamine"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V45-benzodiazepine-overdose",
+    "name": "Benzodiazepine overdose",
+    "etiology": [
+      "{{Intentional or accidental excess of Diazepam, Lorazepam, Clonazepam or related agents}}",
+      "{{Co-ingestion with alcohol, opioids or other sedatives greatly increases risk}}",
+      "{{Elderly, liver disease and sleep apnoea increase sensitivity}}"
+    ],
+    "pathogenesis": "{{Positive modulation of GABA-A receptors depresses consciousness and respiratory drive, especially with other sedatives; pure benzodiazepine overdose is usually less lethal than mixed overdose.}}",
+    "morphology": "{{No specific structural change; aspiration and pressure injury from prolonged immobility may occur.}}",
+    "clinicalFeatures": "{{Drowsiness, slurred speech, ataxia, nystagmus, reduced GCS, hypoventilation and hypotension in severe or mixed poisoning. Danger: airway obstruction, aspiration, co-ingestant toxicity, withdrawal seizures if reversed. Differentials: Alcohol intoxication, opioid overdose, hypoglycaemia, stroke, postictal state.}}",
+    "diagnosis": "{{ABCDE, GCS, respiratory rate, oxygen saturation/capnography, glucose, temperature and ECG; history of agent, amount, timing and co-ingestants, collateral and prescription records. Blood gas and electrolytes; toxicology screens rarely change acute care.}}",
+    "treatment": "{{Support airway and ventilation, oxygen, recovery position and observation; treat hypoglycaemia. Flumazenil only on specialist/poison-centre advice in selected pure benzodiazepine poisoning without dependence or proconvulsant co-ingestion, because it can precipitate seizures. Naloxone only if opioid co-ingestion suspected.}}",
+    "management": "{{Monitor until alert and breathing normally, assess self-harm risk and safeguarding, review prescribing and dependence, taper plan rather than abrupt cessation in chronic users.}}",
+    "prognosis": "{{Pure overdose usually recovers with supportive care; mixed sedative overdose can cause fatal respiratory depression.}}",
+    "notes": "{{Cross-links: Alcohol intoxication; Diazepam; Lorazepam; Flumazenil; Naloxone. Flumazenil is not a routine antidote.}}",
+    "filters": {
+      "etiology": [
+        "Benzodiazepines",
+        "Alcohol co-ingestion",
+        "Opioid co-ingestion"
+      ],
+      "clinical": [
+        "Sedation",
+        "Hypoventilation",
+        "Ataxia"
+      ],
+      "diagnosis": [
+        "ABCDE",
+        "Glucose",
+        "Blood gas"
+      ],
+      "treatment": [
+        "Ventilatory support",
+        "Observation",
+        "Flumazenil selected cases"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V45-beta-blocker-poisoning",
+    "name": "Beta-blocker poisoning",
+    "etiology": [
+      "{{Intentional overdose of Atenolol, Bisoprolol, Metoprolol, Propranolol or Sotalol}}",
+      "{{Accidental excess in renal impairment, elderly or interacting medicines}}",
+      "{{Co-ingestion with Calcium-channel blocker poisoning agents or digoxin}}"
+    ],
+    "pathogenesis": "{{Beta-1 blockade reduces heart rate and contractility causing bradycardia and shock; beta-2 blockade causes bronchospasm and hypoglycaemia, while membrane-stabilising agents cause seizures and QRS widening.}}",
+    "morphology": "{{No specific structural change; end-organ ischaemia from prolonged shock.}}",
+    "clinicalFeatures": "{{Bradycardia, hypotension, dizziness, syncope, reduced consciousness, bronchospasm, hypoglycaemia and heart block; Sotalol causes QT prolongation and torsades. Danger: cardiogenic shock, seizures, cardiac arrest. Differentials: Calcium-channel blocker poisoning, Digoxin toxicity, myocardial infarction, hyperkalaemia, hypothyroidism.}}",
+    "diagnosis": "{{ABCDE, continuous ECG, blood pressure, glucose, temperature, blood gas, electrolytes, renal function and ECG intervals; agent, dose, timing, modified-release formulation and co-ingestants. Echocardiography if shock phenotype unclear.}}",
+    "treatment": "{{Stop drug, call poison centre/critical care, Atropine and vasopressors/inotropes such as Noradrenaline/norepinephrine or Adrenaline/epinephrine per protocol; Glucagon and high-dose Insulin euglycaemic therapy are specialist treatments, with glucose and potassium monitoring. Treat bronchospasm, hypoglycaemia, seizures and torsades; pacing, lipid emulsion or ECMO only specialist-directed in refractory shock.}}",
+    "management": "{{ICU/HDU monitoring for delayed or prolonged toxicity, especially modified-release preparations; psychiatric assessment after intentional overdose and medication review.}}",
+    "prognosis": "{{Early aggressive support usually allows recovery; refractory shock and arrhythmia can be fatal.}}",
+    "notes": "{{Cross-links: Calcium-channel blocker poisoning; Digoxin toxicity; Glucagon; Insulin; Atropine. Hypoglycaemia distinguishes beta-blocker from calcium-channel blocker poisoning.}}",
+    "filters": {
+      "etiology": [
+        "Beta-blocker overdose",
+        "Sotalol",
+        "Co-ingestants"
+      ],
+      "clinical": [
+        "Bradycardia",
+        "Shock",
+        "Hypoglycaemia"
+      ],
+      "diagnosis": [
+        "ECG",
+        "Glucose",
+        "Blood gas"
+      ],
+      "treatment": [
+        "Glucagon",
+        "Insulin euglycaemic therapy",
+        "Vasopressors"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V45-calcium-channel-blocker-poisoning",
+    "name": "Calcium-channel blocker poisoning",
+    "etiology": [
+      "{{Overdose of Amlodipine, Diltiazem, Verapamil or Nifedipine, often modified-release}}",
+      "{{Accidental accumulation in liver disease or interacting medicines}}",
+      "{{Co-ingestion with Beta-blocker poisoning agents or digoxin}}"
+    ],
+    "pathogenesis": "{{L-type calcium channel blockade impairs myocardial contractility, nodal conduction and vascular tone, causing vasodilatory and cardiogenic shock; pancreatic blockade causes hyperglycaemia.}}",
+    "morphology": "{{No specific structural change; bowel ischaemia and end-organ injury from prolonged shock.}}",
+    "clinicalFeatures": "{{Hypotension, bradycardia or reflex tachycardia with dihydropyridines, dizziness, flushing, reduced consciousness, hyperglycaemia, lactic acidosis and pulmonary oedema. Danger: refractory shock, heart block, cardiac arrest, delayed deterioration from modified-release tablets. Differentials: Beta-blocker poisoning, Digoxin toxicity, sepsis, cardiogenic shock, anaphylaxis.}}",
+    "diagnosis": "{{ABCDE, continuous ECG and blood pressure, glucose, lactate/blood gas, electrolytes, calcium, renal function; identify agent, formulation, dose and timing. Echocardiography and invasive monitoring in shock as directed.}}",
+    "treatment": "{{Poison centre and critical care immediately; IV Calcium salts, vasopressors/inotropes, Atropine or pacing for bradycardia, and high-dose Insulin euglycaemic therapy per specialist protocol with glucose/potassium monitoring. Activated charcoal only if early, airway protected and advised. Lipid emulsion, glucagon, methylene blue or ECMO are specialist rescue options.}}",
+    "management": "{{Prolonged ICU observation for modified-release toxicity, correct electrolytes and glucose, psychiatric assessment and medication review.}}",
+    "prognosis": "{{Can deteriorate late and cause refractory shock; early escalation improves survival.}}",
+    "notes": "{{Cross-links: Beta-blocker poisoning; Amlodipine; Verapamil; Insulin; Calcium gluconate. Hyperglycaemia is a useful clue.}}",
+    "filters": {
+      "etiology": [
+        "Calcium-channel blocker overdose",
+        "Modified-release"
+      ],
+      "clinical": [
+        "Shock",
+        "Bradycardia",
+        "Hyperglycaemia"
+      ],
+      "diagnosis": [
+        "ECG",
+        "Lactate",
+        "Glucose"
+      ],
+      "treatment": [
+        "Calcium salts",
+        "Insulin euglycaemic therapy",
+        "Vasopressors"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V45-digoxin-toxicity",
+    "name": "Digoxin toxicity",
+    "etiology": [
+      "{{Accumulation in renal impairment, dehydration or old age}}",
+      "{{Hypokalaemia, hypomagnesaemia, hypercalcaemia or hypothyroidism increasing sensitivity}}",
+      "{{Interacting medicines such as Amiodarone, Verapamil, Clarithromycin or Ciclosporin; acute overdose}}"
+    ],
+    "pathogenesis": "{{Digoxin inhibits Na/K ATPase increasing intracellular calcium and vagal tone; toxicity causes ectopy, conduction block and almost any arrhythmia.}}",
+    "morphology": "{{No specific structural change; underlying heart failure or atrial fibrillation often present.}}",
+    "clinicalFeatures": "{{Nausea, vomiting, anorexia, diarrhoea, confusion, yellow-green visual disturbance, palpitations, syncope, bradycardia or tachyarrhythmia. Danger: ventricular arrhythmia, complete heart block, hyperkalaemia in acute poisoning, cardiac arrest. Differentials: Beta-blocker poisoning, Calcium-channel blocker poisoning, hyperkalaemia, myocardial ischaemia, gastroenteritis.}}",
+    "diagnosis": "{{ABCDE, continuous ECG, blood pressure, electrolytes including potassium/magnesium/calcium, renal function, blood gas and digoxin concentration timed after distribution; medicine and renal history. ECG may show scooped ST segments in therapy, but ectopy, bidirectional VT or block with atrial tachycardia suggests toxicity.}}",
+    "treatment": "{{Stop Digoxin and interacting drugs, correct potassium/magnesium cautiously, Atropine or pacing for symptomatic bradycardia, treat arrhythmias with specialist advice avoiding cardioversion if possible. Digoxin-specific antibody fragments for life-threatening arrhythmia, severe hyperkalaemia or major acute poisoning per poison-centre protocol; no precise dose here, verify local protocol.}}",
+    "management": "{{Monitor ECG and electrolytes, review indication and renal dose, educate on dehydration and interacting medicines, cardiology follow-up.}}",
+    "prognosis": "{{Chronic toxicity often reverses after stopping drug and correcting electrolytes; severe arrhythmia can be fatal without antibody fragments.}}",
+    "notes": "{{Cross-links: Digoxin; Amiodarone; Verapamil; hyperkalaemia; atrial fibrillation. A therapeutic level does not exclude toxicity when potassium is low.}}",
+    "filters": {
+      "etiology": [
+        "Renal impairment",
+        "Hypokalaemia",
+        "Drug interactions"
+      ],
+      "clinical": [
+        "Vomiting",
+        "Visual disturbance",
+        "Arrhythmia"
+      ],
+      "diagnosis": [
+        "ECG",
+        "Electrolytes",
+        "Digoxin level"
+      ],
+      "treatment": [
+        "Stop digoxin",
+        "Antibody fragments",
+        "Electrolyte correction"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V45-heat-exhaustion",
+    "name": "Heat exhaustion",
+    "etiology": [
+      "{{Exertion or prolonged exposure in hot humid environment}}",
+      "{{Dehydration, alcohol, sleep deprivation and poor acclimatisation}}",
+      "{{Medicines impairing sweating or circulation, obesity, cardiovascular disease and old age}}"
+    ],
+    "pathogenesis": "{{Heat gain exceeds dissipation causing volume and salt depletion, peripheral vasodilation and cardiovascular strain; core temperature may be normal or moderately raised without the organ dysfunction of heat stroke.}}",
+    "morphology": "{{No specific structural change; dehydration, electrolyte disturbance and acute kidney injury may develop.}}",
+    "clinicalFeatures": "{{Thirst, headache, dizziness, nausea, vomiting, muscle cramps, heavy sweating, pale clammy skin, tachycardia and postural hypotension; consciousness usually intact. Danger: confusion, hot dry skin, seizures or very high temperature indicates heat stroke. Differentials: heat stroke, sepsis, hypoglycaemia, Alcohol intoxication, thyrotoxicosis, gastroenteritis.}}",
+    "diagnosis": "{{ABCDE, core temperature, pulse, blood pressure lying/standing, glucose, electrolytes, renal function, creatine kinase and urine output if unwell; history of exertion, fluids, medicines and co-morbidities. ECG if chest pain or syncope.}}",
+    "treatment": "{{Move to cool shade, loosen clothing, active cooling with fanning/wet towels, oral rehydration with electrolyte fluids if alert and not vomiting; IV isotonic fluids if hypotensive, vomiting or unable to drink, per protocol. Avoid Paracetamol for environmental hyperthermia. Escalate urgently and cool rapidly if heat stroke suspected.}}",
+    "management": "{{Observe until symptoms, pulse and blood pressure normalise; advise graded return to heat/exercise, hydration and medicine review; admit if AKI, electrolyte disturbance or persistent vomiting.}}",
+    "prognosis": "{{Usually recovers within hours; progression to heat stroke can cause multi-organ failure and death.}}",
+    "notes": "{{Cross-links: heat stroke; dehydration; Acute Kidney Injury (AKI). Altered consciousness in heat illness is heat stroke until proven otherwise.}}",
+    "filters": {
+      "etiology": [
+        "Heat exposure",
+        "Exertion",
+        "Dehydration"
+      ],
+      "clinical": [
+        "Cramps",
+        "Dizziness",
+        "Tachycardia"
+      ],
+      "diagnosis": [
+        "Core temperature",
+        "Electrolytes",
+        "Renal function"
+      ],
+      "treatment": [
+        "Cooling",
+        "Oral rehydration",
+        "IV fluids"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V45-iron-poisoning",
+    "name": "Iron poisoning",
+    "etiology": [
+      "{{Accidental ingestion of Ferrous sulfate or multivitamin iron tablets by children, mistaken for sweets}}",
+      "{{Intentional overdose in adolescents/adults}}",
+      "{{Chronic excess from repeated dosing or transfusion is a different syndrome}}"
+    ],
+    "pathogenesis": "{{Free iron causes corrosive gastrointestinal injury, mitochondrial dysfunction, vasodilation, capillary leak, hepatic necrosis and metabolic acidosis.}}",
+    "morphology": "{{Haemorrhagic gastritis, bowel necrosis/perforation in severe cases, hepatic centrilobular necrosis and scarring of stomach outlet later.}}",
+    "clinicalFeatures": "{{Early vomiting, abdominal pain, diarrhoea and haematemesis; apparent recovery phase, then shock, metabolic acidosis, coagulopathy, liver failure and coma in severe poisoning. Danger: hypotension, reduced consciousness, severe acidosis, GI bleeding. Differentials: other corrosive ingestion, gastroenteritis, sepsis, Salicylate poisoning, diabetic ketoacidosis.}}",
+    "diagnosis": "{{ABCDE, estimate elemental iron ingested per kilogram, timing and formulation, glucose, blood gas/lactate, electrolytes, renal/liver function, coagulation and serum iron timed per poison-centre advice; abdominal radiograph may show radiopaque tablets but absence does not exclude ingestion.}}",
+    "treatment": "{{Poison centre immediately, IV fluid resuscitation, correct acidosis/electrolytes, antiemetic and transfusion as needed; whole-bowel irrigation only specialist-directed for retained tablets. Desferrioxamine chelation for severe systemic toxicity per protocol, with monitoring for hypotension and infection; activated charcoal does not bind iron well.}}",
+    "management": "{{Observe for delayed hepatic and GI complications, safeguarding and safe-storage advice for children, psychiatric assessment after intentional overdose, follow-up liver function and gastric outlet symptoms.}}",
+    "prognosis": "{{Mild ingestion recovers; severe poisoning can cause shock, liver failure and death, and late GI strictures.}}",
+    "notes": "{{Cross-links: Ferrous sulfate; Desferrioxamine; metabolic acidosis. The quiet interval after vomiting can be falsely reassuring.}}",
+    "filters": {
+      "etiology": [
+        "Iron tablets",
+        "Accidental ingestion"
+      ],
+      "clinical": [
+        "Vomiting",
+        "Shock",
+        "Metabolic acidosis"
+      ],
+      "diagnosis": [
+        "Serum iron",
+        "Blood gas",
+        "Abdominal radiograph"
+      ],
+      "treatment": [
+        "Desferrioxamine",
+        "Fluid resuscitation",
+        "Whole-bowel irrigation"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V45-rib-fracture",
+    "name": "Rib fracture",
+    "etiology": [
+      "{{Blunt chest trauma from falls, road-traffic collisions or assault}}",
+      "{{Coughing, osteoporosis or metastatic bone disease causing pathological fracture}}",
+      "{{Cardiopulmonary resuscitation and contact sports}}"
+    ],
+    "pathogenesis": "{{Fractured ribs cause pain and splinting, reducing ventilation and cough, leading to atelectasis and pneumonia; underlying lung, pleura, spleen or liver may be injured.}}",
+    "morphology": "{{Single or multiple rib fractures, flail segment if consecutive ribs fractured in two places, pulmonary contusion, haemothorax or pneumothorax.}}",
+    "clinicalFeatures": "{{Localised chest pain worse on breathing/coughing, tenderness, crepitus, bruising, shallow breathing and hypoxia. Danger: respiratory distress, flail chest, absent breath sounds, tracheal deviation, shock, haemoptysis, abdominal pain. Differentials: pneumothorax, pulmonary contusion, myocardial contusion, costochondritis, pneumonia, pulmonary embolism.}}",
+    "diagnosis": "{{ABCDE, oxygen saturation, respiratory examination, analgesia assessment; chest radiograph and eFAST, CT chest if multiple fractures, high-energy trauma, hypoxia or associated injury. Blood gas, ECG and abdominal assessment as indicated; older adults need frailty and pneumonia risk assessment.}}",
+    "treatment": "{{Oxygen if hypoxic, multimodal analgesia with Paracetamol and opioid if needed, regional anaesthetic block for severe/multiple fractures per protocol, physiotherapy and incentive spirometry. Treat pneumothorax/haemothorax, ventilatory support for flail/respiratory failure, surgical fixation in selected cases. No routine rib strapping.}}",
+    "management": "{{Early mobilisation, breathing exercises, vaccination review, osteoporosis assessment after low-trauma fracture, safety-net for fever, worsening breathlessness or uncontrolled pain.}}",
+    "prognosis": "{{Most heal in weeks; elderly and multiple fractures carry high pneumonia and mortality risk.}}",
+    "notes": "{{Cross-links: pneumothorax; pneumonia; Chest trauma; Paracetamol. Pain control is respiratory treatment, not just comfort.}}",
+    "filters": {
+      "etiology": [
+        "Blunt trauma",
+        "Osteoporosis",
+        "Falls"
+      ],
+      "clinical": [
+        "Chest pain",
+        "Splinting",
+        "Hypoxia"
+      ],
+      "diagnosis": [
+        "Chest radiograph",
+        "CT chest",
+        "Blood gas"
+      ],
+      "treatment": [
+        "Analgesia",
+        "Physiotherapy",
+        "Regional block"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V45-salicylate-poisoning",
+    "name": "Salicylate poisoning",
+    "etiology": [
+      "{{Intentional Aspirin overdose or accidental ingestion in children}}",
+      "{{Chronic salicylism from repeated analgesic use, topical methyl salicylate or renal impairment}}",
+      "{{Enteric-coated or modified-release preparations causing delayed absorption}}"
+    ],
+    "pathogenesis": "{{Salicylate stimulates respiratory centre, uncouples oxidative phosphorylation and inhibits Krebs cycle enzymes, causing hyperventilation, fever, metabolic acidosis, cerebral and pulmonary oedema.}}",
+    "morphology": "{{No specific structural change; pulmonary oedema, cerebral oedema and hepatic/renal injury in severe toxicity.}}",
+    "clinicalFeatures": "{{Tinnitus, deafness, nausea, vomiting, sweating, hyperventilation, fever, agitation, confusion, seizures and coma; children develop acidosis earlier. Danger: reduced consciousness, pulmonary oedema, severe acidosis, hypokalaemia, renal failure. Differentials: sepsis, diabetic ketoacidosis, Iron poisoning, methanol poisoning, thyrotoxicosis, anxiety hyperventilation.}}",
+    "diagnosis": "{{ABCDE, glucose, serial salicylate concentrations, blood gas, electrolytes, renal function, coagulation and ECG; dose, formulation and timing, co-ingestants. ABG often shows respiratory alkalosis with metabolic acidosis; rising level suggests ongoing absorption.}}",
+    "treatment": "{{Poison centre and critical care; activated charcoal only if early, airway protected and advised. IV fluids, correct potassium and glucose, urinary alkalinisation with Sodium bicarbonate per specialist protocol to enhance elimination, avoid intubation if possible because loss of hyperventilation worsens acidosis; if ventilated match minute ventilation. Haemodialysis for severe acidosis, coma, pulmonary oedema, renal failure or very high levels.}}",
+    "management": "{{Serial levels/gases until falling and clinically well, monitor electrolytes and fluid balance, psychiatric assessment, review analgesic access and chronic pain management.}}",
+    "prognosis": "{{Early treatment usually recovers; severe poisoning causes cerebral/pulmonary oedema and death.}}",
+    "notes": "{{Cross-links: Aspirin; Sodium bicarbonate; haemodialysis; metabolic acidosis. Tinnitus plus hyperventilation after analgesic overdose is salicylate until proven otherwise.}}",
+    "filters": {
+      "etiology": [
+        "Aspirin overdose",
+        "Chronic salicylism"
+      ],
+      "clinical": [
+        "Tinnitus",
+        "Hyperventilation",
+        "Fever"
+      ],
+      "diagnosis": [
+        "Serial salicylate level",
+        "Blood gas",
+        "Electrolytes"
+      ],
+      "treatment": [
+        "Urinary alkalinisation",
+        "Haemodialysis",
+        "Activated charcoal"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V45-smoke-inhalation-injury",
+    "name": "Smoke inhalation injury",
+    "etiology": [
+      "{{Fire in enclosed space, prolonged smoke exposure and facial burns}}",
+      "{{Carbon monoxide and hydrogen cyanide in combustion products}}",
+      "{{Steam or hot gas inhalation; associated cutaneous burns}}"
+    ],
+    "pathogenesis": "{{Heat injures upper airway causing oedema; soot and chemicals injure lower airways and alveoli; carbon monoxide and cyanide impair oxygen delivery and cellular respiration.}}",
+    "morphology": "{{Soot in airway, mucosal erythema/oedema/ulceration, casts, atelectasis and acute respiratory distress syndrome in severe injury.}}",
+    "clinicalFeatures": "{{Soot around nose/mouth, singed nasal hairs, hoarseness, stridor, cough, wheeze, dyspnoea, headache, confusion and reduced consciousness. Danger: progressive airway oedema, hypoxia, carbon monoxide poisoning, cyanide toxicity, burns shock. Differentials: asthma, pulmonary oedema, carbon monoxide poisoning alone, anaphylaxis, pneumonia.}}",
+    "diagnosis": "{{ABCDE, airway inspection, oxygen saturation may be falsely normal with carbon monoxide; carboxyhaemoglobin, blood gas/lactate, glucose, ECG, chest radiograph and bronchoscopy by specialists. Assess burn size/depth, exposure history, enclosed space and loss of consciousness.}}",
+    "treatment": "{{Remove from exposure, high-flow Oxygen, early anaesthetic/ENT assessment and intubation before oedema closes airway if signs progress; humidified oxygen, bronchodilators, suction and ventilation as needed. Treat carbon monoxide with oxygen and cyanide toxicity with specialist antidote such as Hydroxocobalamin per protocol; burns fluid resuscitation and referral to burns centre.}}",
+    "management": "{{ICU monitoring for delayed pulmonary oedema/ARDS and pneumonia, physiotherapy, eye and skin care, psychological support and fire-safety advice.}}",
+    "prognosis": "{{Ranges from mild irritation to fatal airway obstruction and ARDS; early airway decision is decisive.}}",
+    "notes": "{{Cross-links: carbon monoxide poisoning; Hydroxocobalamin; Oxygen; burns; acute respiratory distress syndrome. A normal pulse oximeter reading does not exclude carbon monoxide poisoning.}}",
+    "filters": {
+      "etiology": [
+        "Enclosed-space fire",
+        "Carbon monoxide",
+        "Cyanide"
+      ],
+      "clinical": [
+        "Soot",
+        "Hoarseness",
+        "Stridor"
+      ],
+      "diagnosis": [
+        "Carboxyhaemoglobin",
+        "Blood gas",
+        "Bronchoscopy"
+      ],
+      "treatment": [
+        "High-flow oxygen",
+        "Early intubation",
+        "Hydroxocobalamin"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V45-tricyclic-antidepressant-poisoning",
+    "name": "Tricyclic antidepressant poisoning",
+    "etiology": [
+      "{{Intentional overdose of Amitriptyline, Dosulepin, Imipramine or Nortriptyline}}",
+      "{{Accidental ingestion by children, where small numbers of tablets can be dangerous}}",
+      "{{Co-ingestion with alcohol or other sedatives and cardiotoxic drugs}}"
+    ],
+    "pathogenesis": "{{Fast sodium-channel blockade slows cardiac conduction, anticholinergic effects cause tachycardia and delirium, alpha blockade causes hypotension, and seizures worsen acidosis and cardiotoxicity.}}",
+    "morphology": "{{No specific structural change; aspiration and hypoxic brain injury are complications.}}",
+    "clinicalFeatures": "{{Drowsiness, coma, seizures, dry mouth, dilated pupils, urinary retention, ileus, sinus tachycardia, hypotension and wide-QRS arrhythmias. Danger: ventricular arrhythmia, refractory hypotension, status epilepticus, acidosis. Differentials: Beta-blocker poisoning, Calcium-channel blocker poisoning, anticholinergic poisoning, sepsis, hypoglycaemia.}}",
+    "diagnosis": "{{ABCDE, continuous ECG looking for QRS widening and terminal R wave in aVR, blood pressure, glucose, blood gas/electrolytes, temperature; agent, dose and timing, co-ingestants. Serum levels do not guide acute management.}}",
+    "treatment": "{{Poison centre/critical care, airway and ventilation support, activated charcoal only if early and airway protected. Sodium bicarbonate per specialist protocol for wide QRS, arrhythmia or hypotension; treat seizures with Benzodiazepine therapy such as Lorazepam, avoid Phenytoin and physostigmine. Vasopressors, magnesium and lipid emulsion/ECMO only specialist-directed.}}",
+    "management": "{{Monitor until ECG normalises and consciousness recovers, correct electrolytes/acidosis, psychiatric assessment, review antidepressant choice and safe storage.}}",
+    "prognosis": "{{Most recover with early support; arrhythmia and seizures can cause sudden death, especially in children.}}",
+    "notes": "{{Cross-links: Amitriptyline; Sodium bicarbonate; Lorazepam; seizures. Wide QRS after overdose is a treatment trigger, not just an observation.}}",
+    "filters": {
+      "etiology": [
+        "Tricyclic overdose",
+        "Amitriptyline"
+      ],
+      "clinical": [
+        "Coma",
+        "Seizures",
+        "Wide QRS"
+      ],
+      "diagnosis": [
+        "ECG",
+        "Blood gas",
+        "Electrolytes"
+      ],
+      "treatment": [
+        "Sodium bicarbonate",
+        "Benzodiazepine",
+        "Ventilatory support"
+      ]
+    },
+    "population": "adult"
   }
 ]
