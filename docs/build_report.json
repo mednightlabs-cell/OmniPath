@@ -2,34 +2,34 @@
  "repairs": {
   "adult_exact_duplicates_dropped": 0,
   "paediatrics_json": {
-   "records": 690,
+   "records": 770,
    "note": "clean JSON source; no repair step"
   },
   "pharma_json": {
-   "records": 1101,
+   "records": 1150,
    "note": "clean JSON source; no recovery step"
   }
  },
  "counts": {
-  "organisms": 357,
-  "adult_records": 1177,
-  "paediatric_records": 690,
-  "paediatric_matched_to_adult": 400,
-  "drugs": 1101,
-  "drug_classes": 614,
-  "structured_paeds_drug_edges": 459,
-  "structured_organism_condition_edges": 445,
-  "inline_links": 38495,
-  "ambiguous_aliases_dropped": 70,
+  "organisms": 405,
+  "adult_records": 1325,
+  "paediatric_records": 770,
+  "paediatric_matched_to_adult": 480,
+  "drugs": 1150,
+  "drug_classes": 668,
+  "structured_paeds_drug_edges": 460,
+  "structured_organism_condition_edges": 664,
+  "inline_links": 44367,
+  "ambiguous_aliases_dropped": 76,
   "paths": {
-   "phases": 6309,
-   "attrs": 26456,
-   "summaries": 26455,
-   "steps": 20146,
-   "sources": 24320,
-   "doses": 4001,
-   "child_steps": 4207,
-   "findings": 944
+   "phases": 6927,
+   "attrs": 28686,
+   "summaries": 28685,
+   "steps": 21758,
+   "sources": 26098,
+   "doses": 4376,
+   "child_steps": 4625,
+   "findings": 1121
   }
  },
  "matches": [
@@ -240,6 +240,27 @@
   },
   {
    "paediatric": [
+    "V47-double-outlet-right-ventricle-PAEDS Double outlet right ventricle"
+   ],
+   "adult": "Double outlet right ventricle",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V47-ebstein-anomaly-PAEDS Ebstein anomaly"
+   ],
+   "adult": "Ebstein anomaly",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V47-pulmonary-atresia-PAEDS Pulmonary atresia"
+   ],
+   "adult": "Pulmonary atresia",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
     "CNS7 Status Epilepticus"
    ],
    "adult": "Status Epilepticus",
@@ -384,6 +405,27 @@
     "V46-juvenile-myoclonic-epilepsy-PAEDS Juvenile myoclonic epilepsy"
    ],
    "adult": "Juvenile myoclonic epilepsy",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V47-narcolepsy-PAEDS Narcolepsy"
+   ],
+   "adult": "Narcolepsy",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V47-sixth-cranial-nerve-palsy-PAEDS Sixth cranial nerve palsy"
+   ],
+   "adult": "Sixth cranial nerve palsy",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V47-subdural-empyema-PAEDS Subdural empyema"
+   ],
+   "adult": "Subdural empyema",
    "by": "name/abbreviation"
   },
   {
@@ -632,6 +674,55 @@
     "V44-severe-acute-malnutrition-PAEDS Severe acute malnutrition"
    ],
    "adult": "Severe acute malnutrition",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V47-childhood-obesity-PAEDS Childhood obesity"
+   ],
+   "adult": "Childhood obesity",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V47-moderate-acute-malnutrition-PAEDS Moderate acute malnutrition"
+   ],
+   "adult": "Moderate acute malnutrition",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V47-refeeding-syndrome-PAEDS Refeeding syndrome"
+   ],
+   "adult": "Refeeding syndrome",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V47-underweight-PAEDS Underweight"
+   ],
+   "adult": "Underweight",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V47-vitamin-b2-deficiency-PAEDS Vitamin B2 deficiency"
+   ],
+   "adult": "Vitamin B2 deficiency",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V47-vitamin-b6-deficiency-PAEDS Vitamin B6 deficiency"
+   ],
+   "adult": "Vitamin B6 deficiency",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V47-vitamin-e-deficiency-PAEDS Vitamin E deficiency"
+   ],
+   "adult": "Vitamin E deficiency",
    "by": "name/abbreviation"
   },
   {
@@ -1611,6 +1702,426 @@
   },
   {
    "paediatric": [
+    "V47-cleft-lip-and-palate-PAEDS Cleft lip and palate"
+   ],
+   "adult": "Cleft lip and palate",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V47-congenital-diaphragmatic-hernia-PAEDS Congenital diaphragmatic hernia"
+   ],
+   "adult": "Congenital diaphragmatic hernia",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V47-developmental-regression-PAEDS Developmental regression"
+   ],
+   "adult": "Developmental regression",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V47-encopresis-PAEDS Encopresis"
+   ],
+   "adult": "Encopresis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V47-enuresis-PAEDS Enuresis"
+   ],
+   "adult": "Enuresis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V47-functional-constipation-PAEDS Functional constipation"
+   ],
+   "adult": "Functional constipation",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V47-gastroschisis-PAEDS Gastroschisis"
+   ],
+   "adult": "Gastroschisis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V47-low-birth-weight-PAEDS Low birth weight"
+   ],
+   "adult": "Low birth weight",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V47-neglect-of-child-PAEDS Neglect of child"
+   ],
+   "adult": "Neglect of child",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V47-omphalocele-PAEDS Omphalocele"
+   ],
+   "adult": "Omphalocele",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V47-speech-and-language-delay-PAEDS Speech and language delay"
+   ],
+   "adult": "Speech and language delay",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V47-acute-stress-disorder-PAEDS Acute stress disorder"
+   ],
+   "adult": "Acute stress disorder",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V47-adjustment-disorder-PAEDS Adjustment disorder"
+   ],
+   "adult": "Adjustment disorder",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V47-anorexia-nervosa-PAEDS Anorexia nervosa"
+   ],
+   "adult": "Anorexia nervosa",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V47-binge-eating-disorder-PAEDS Binge-eating disorder"
+   ],
+   "adult": "Binge-eating disorder",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V47-bipolar-disorder-PAEDS Bipolar disorder"
+   ],
+   "adult": "Bipolar disorder",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V47-bulimia-nervosa-PAEDS Bulimia nervosa"
+   ],
+   "adult": "Bulimia nervosa",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V47-cannabis-use-disorder-PAEDS Cannabis use disorder"
+   ],
+   "adult": "Cannabis use disorder",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V47-conduct-disorder-PAEDS Conduct disorder"
+   ],
+   "adult": "Conduct disorder",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V47-functional-neurological-disorder-PAEDS Functional neurological disorder"
+   ],
+   "adult": "Functional neurological disorder",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V47-generalised-anxiety-disorder-PAEDS Generalised anxiety disorder"
+   ],
+   "adult": "Generalised anxiety disorder",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V47-insomnia-disorder-PAEDS Insomnia disorder"
+   ],
+   "adult": "Insomnia disorder",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V47-major-depressive-disorder-PAEDS Major depressive disorder"
+   ],
+   "adult": "Major depressive disorder",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V47-nicotine-dependence-PAEDS Nicotine dependence"
+   ],
+   "adult": "Nicotine dependence",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V47-obsessive-compulsive-disorder-PAEDS Obsessive-compulsive disorder"
+   ],
+   "adult": "Obsessive-compulsive disorder",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V47-oppositional-defiant-disorder-PAEDS Oppositional defiant disorder"
+   ],
+   "adult": "Oppositional defiant disorder",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V47-panic-disorder-PAEDS Panic disorder"
+   ],
+   "adult": "Panic disorder",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V47-post-traumatic-stress-disorder-PAEDS Post-traumatic stress disorder"
+   ],
+   "adult": "Post-traumatic stress disorder",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V47-selective-mutism-PAEDS Selective mutism"
+   ],
+   "adult": "Selective mutism",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V47-separation-anxiety-disorder-PAEDS Separation anxiety disorder"
+   ],
+   "adult": "Separation anxiety disorder",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V47-social-anxiety-disorder-PAEDS Social anxiety disorder"
+   ],
+   "adult": "Social anxiety disorder",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V47-somatic-symptom-disorder-PAEDS Somatic symptom disorder"
+   ],
+   "adult": "Somatic symptom disorder",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V47-specific-phobia-PAEDS Specific phobia"
+   ],
+   "adult": "Specific phobia",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V47-cystitis-PAEDS Cystitis"
+   ],
+   "adult": "Cystitis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V47-glomerulonephritis-PAEDS Glomerulonephritis"
+   ],
+   "adult": "Glomerulonephritis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V47-lupus-nephritis-PAEDS Lupus nephritis"
+   ],
+   "adult": "Lupus nephritis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V47-neurogenic-bladder-PAEDS Neurogenic bladder"
+   ],
+   "adult": "Neurogenic bladder",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V47-pelviureteric-junction-obstruction-PAEDS Pelviureteric junction obstruction"
+   ],
+   "adult": "Pelviureteric junction obstruction",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V47-perinephric-abscess-PAEDS Perinephric abscess"
+   ],
+   "adult": "Perinephric abscess",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V47-posterior-urethral-valves-PAEDS Posterior urethral valves"
+   ],
+   "adult": "Posterior urethral valves",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V47-recurrent-urinary-tract-infection-PAEDS Recurrent urinary tract infection"
+   ],
+   "adult": "Recurrent urinary tract infection",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V47-renal-abscess-PAEDS Renal abscess"
+   ],
+   "adult": "Renal abscess",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V47-acne-vulgaris-PAEDS Acne vulgaris"
+   ],
+   "adult": "Acne vulgaris",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V47-allergic-contact-dermatitis-PAEDS Allergic contact dermatitis"
+   ],
+   "adult": "Allergic contact dermatitis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V47-alopecia-areata-PAEDS Alopecia areata"
+   ],
+   "adult": "Alopecia areata",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V47-atopic-eczema-PAEDS Atopic eczema"
+   ],
+   "adult": "Atopic eczema",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V47-ecthyma-PAEDS Ecthyma"
+   ],
+   "adult": "Ecthyma",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V47-folliculitis-PAEDS Folliculitis"
+   ],
+   "adult": "Folliculitis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V47-granuloma-annulare-PAEDS Granuloma annulare"
+   ],
+   "adult": "Granuloma annulare",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V47-ingrown-toenail-PAEDS Ingrown toenail"
+   ],
+   "adult": "Ingrown toenail",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V47-irritant-contact-dermatitis-PAEDS Irritant contact dermatitis"
+   ],
+   "adult": "Irritant contact dermatitis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V47-morbilliform-drug-eruption-PAEDS Morbilliform drug eruption"
+   ],
+   "adult": "Morbilliform drug eruption",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V47-paronychia-PAEDS Paronychia"
+   ],
+   "adult": "Paronychia",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V47-pityriasis-versicolor-PAEDS Pityriasis versicolor"
+   ],
+   "adult": "Pityriasis versicolor",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V47-post-inflammatory-hyperpigmentation-PAEDS Post-inflammatory hyperpigmentation"
+   ],
+   "adult": "Post-inflammatory hyperpigmentation",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V47-xeroderma-PAEDS Xeroderma"
+   ],
+   "adult": "Xeroderma",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V47-abdominal-compartment-syndrome-PAEDS Abdominal compartment syndrome"
+   ],
+   "adult": "Abdominal compartment syndrome",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V47-fat-embolism-syndrome-PAEDS Fat embolism syndrome"
+   ],
+   "adult": "Fat embolism syndrome",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V47-radiation-injury-PAEDS Radiation injury"
+   ],
+   "adult": "Radiation injury",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V47-failure-to-pass-meconium-PAEDS Failure to pass meconium"
+   ],
+   "adult": "Failure to pass meconium",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
     "INF6 Tuberculosis"
    ],
    "adult": "Tuberculosis (TB)",
@@ -2206,6 +2717,27 @@
   },
   {
    "paediatric": [
+    "V47-buruli-ulcer-PAEDS Buruli ulcer"
+   ],
+   "adult": "Buruli ulcer",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V47-dracunculiasis-PAEDS Dracunculiasis"
+   ],
+   "adult": "Dracunculiasis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V47-sporotrichosis-PAEDS Sporotrichosis"
+   ],
+   "adult": "Sporotrichosis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
     "GIT1 Gastroesophageal Reflux Disease (GERD)"
    ],
    "adult": "Gastroesophageal Reflux Disease (GERD) / Reflux Esophagitis",
@@ -2725,6 +3257,34 @@
   },
   {
    "paediatric": [
+    "V47-meconium-aspiration-syndrome-PAEDS Meconium aspiration syndrome"
+   ],
+   "adult": "Meconium aspiration syndrome",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V47-persistent-pulmonary-hypertension-of-the-newborn-PAEDS Persistent pulmonary hypertension of the newborn"
+   ],
+   "adult": "Persistent pulmonary hypertension of the newborn",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V47-respiratory-acidosis-PAEDS Respiratory acidosis"
+   ],
+   "adult": "Respiratory acidosis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V47-respiratory-alkalosis-PAEDS Respiratory alkalosis"
+   ],
+   "adult": "Respiratory alkalosis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
     "RHEUM1 Juvenile Idiopathic Arthritis (JIA) - Oligoarticular"
    ],
    "adult": "Juvenile Idiopathic Arthritis",
@@ -2938,6 +3498,11 @@
    "overlap": 0.6
   },
   {
+   "paediatric": "GIT14 Meconium Plug Syndrome",
+   "adult": "Meconium aspiration syndrome",
+   "overlap": 0.5
+  },
+  {
    "paediatric": "HEME8 Sickle Cell Anemia (HbSS)",
    "adult": "Sickle Cell Disease",
    "overlap": 0.5
@@ -3035,28 +3600,28 @@
  ],
  "paths": {
   "engine": "carepath-2.0 (in-pipeline; facts quote the bundled sources)",
-  "conditions": 1408,
+  "conditions": 1556,
   "coverage": {
-   "complication": 727,
-   "diagnosis": 1408,
-   "etiology": 1359,
-   "followup": 1309,
+   "complication": 753,
+   "diagnosis": 1556,
+   "etiology": 1507,
+   "followup": 1457,
    "note": 63,
-   "pathogenesis": 1408,
-   "treatment": 1408
+   "pathogenesis": 1556,
+   "treatment": 1556
   },
   "truncated": [],
   "warnings": [],
-  "phases": 6309,
+  "phases": 6927,
   "steps": 0,
   "child_steps": 0,
-  "findings": 944,
-  "doses": 4001,
-  "complications": 2214,
+  "findings": 1121,
+  "doses": 4376,
+  "complications": 2271,
   "notes": 107,
   "attrs": 1,
-  "sources": 24320,
-  "summaries": 26455
+  "sources": 26098,
+  "summaries": 28685
  },
  "ambiguous_alias_sample": [
   [
@@ -3067,10 +3632,18 @@
    ]
   ],
   [
+   "R mucilaginosa",
+   [
+    "ORG:BACT141",
+    "ORG:FUNG048"
+   ]
+  ],
+  [
    "T pallidum",
    [
     "ORG:BACT084",
-    "ORG:BACT130"
+    "ORG:BACT130",
+    "ORG:BACT159"
    ]
   ],
   [
@@ -3078,6 +3651,27 @@
    [
     "ORG:PAR021",
     "ORG:PAR060"
+   ]
+  ],
+  [
+   "P spp",
+   [
+    "ORG:BACT111",
+    "ORG:FUNG093"
+   ]
+  ],
+  [
+   "O virus",
+   [
+    "ORG:VIR067",
+    "ORG:VIR075"
+   ]
+  ],
+  [
+   "S spp",
+   [
+    "ORG:PAR066",
+    "ORG:PAR073"
    ]
   ],
   [
@@ -3311,106 +3905,78 @@
     "DRG:promethazine",
     "DRG:promethazine-hydrochloride"
    ]
-  ],
-  [
-   "venomil",
-   [
-    "DRG:bee-venom-extract",
-    "DRG:wasp-venom-extract"
-   ]
-  ],
-  [
-   "pharmalgen",
-   [
-    "DRG:bee-venom-extract",
-    "DRG:wasp-venom-extract"
-   ]
-  ],
-  [
-   "synacthen",
-   [
-    "DRG:cosyntropin",
-    "DRG:tetracosactide"
-   ]
-  ],
-  [
-   "dantrium",
-   [
-    "DRG:dantrolene",
-    "DRG:dantrolene-sodium"
-   ]
   ]
  ],
- "build_id": "s7-1aae0e086afa4a7cc5e0e585",
+ "build_id": "s7-786afde21af958ea51a1c3c5",
  "validation": {
   "dangling_edges": 0,
   "edges_missing_inverse": 0,
-  "link_rows": 55780,
-  "stored_edge_rows": 27890,
-  "link_rows_expected": 55780,
+  "link_rows": 63270,
+  "stored_edge_rows": 31635,
+  "link_rows_expected": 63270,
   "dangling_inline_links": 0,
   "orphans_no_edges": {
    "CON": 34
   },
   "entities_without_sections": 0,
   "edges_by_rel_how": {
-   "MENTIONED_IN/mention": 17022,
-   "MENTIONS/mention": 17022,
-   "INTERACTS_WITH/mention": 2648,
-   "HAS_MEMBER/structured": 2582,
-   "MEMBER_OF/structured": 2582,
-   "TREATED_BY/mention": 2404,
-   "TREATS/mention": 2404,
-   "ACTIVE_AGAINST/mention": 1629,
-   "TREATED_WITH/mention": 1629,
-   "TREATED_BY/indication": 1124,
-   "TREATS/indication": 1124,
-   "CAUSED_BY/mention": 929,
-   "CAUSES/mention": 929,
-   "CAUSED_BY/structured": 445,
-   "CAUSES/structured": 445,
-   "TREATED_BY/structured": 431,
-   "TREATS/structured": 431
+   "MENTIONED_IN/mention": 19465,
+   "MENTIONS/mention": 19465,
+   "INTERACTS_WITH/mention": 2782,
+   "TREATED_BY/mention": 2724,
+   "TREATS/mention": 2724,
+   "HAS_MEMBER/structured": 2722,
+   "MEMBER_OF/structured": 2722,
+   "ACTIVE_AGAINST/mention": 1898,
+   "TREATED_WITH/mention": 1898,
+   "TREATED_BY/indication": 1318,
+   "TREATS/indication": 1318,
+   "CAUSED_BY/mention": 1021,
+   "CAUSES/mention": 1021,
+   "CAUSED_BY/structured": 664,
+   "CAUSES/structured": 664,
+   "TREATED_BY/structured": 432,
+   "TREATS/structured": 432
   },
   "entities_by_type": {
-   "CLS": 614,
-   "CON": 1408,
-   "DRG": 1101,
-   "ORG": 357
+   "CLS": 668,
+   "CON": 1556,
+   "DRG": 1150,
+   "ORG": 405
   },
   "fts_rows_without_entity": 0,
   "organisms_without_doc": 0,
   "organisms_without_deep_text": 0,
   "entities_without_fts_row": 0,
-  "path_step_rows": 26455,
-  "path_conditions": 1408,
+  "path_step_rows": 28685,
+  "path_conditions": 1556,
   "path_steps_unknown_entity": 0,
   "path_steps_bad_ref": 0,
   "path_steps_orphan_parent": 0,
   "path_steps_missing_provenance": 0,
   "path_steps_missing_summary": 0,
   "path_child_rows": {
-   "finding": 944,
-   "dose": 4001,
-   "source": 24320,
-   "attr": 26456
+   "finding": 1121,
+   "dose": 4376,
+   "source": 26098,
+   "attr": 28686
   },
   "path_pack": [
    "paths-v3",
    3,
-   "dfaed02824f03e7dcd013bdff5fe928f"
+   "93e2b9c8254ad08c44ba1c286079b5f9"
   ],
   "path_domain_coverage": {
-   "treatment": 7698,
-   "diagnosis": 4458,
-   "complication": 2214,
-   "etiology": 1964,
-   "pathogenesis": 1582,
-   "followup": 1451,
-   "management": 672,
+   "treatment": 8464,
+   "diagnosis": 4757,
+   "complication": 2271,
+   "etiology": 2137,
+   "pathogenesis": 1730,
+   "followup": 1599,
+   "management": 693,
    "note": 107
   },
   "scans": {},
-  "db_bytes": 43364352
+  "db_bytes": 47661056
  }
 }

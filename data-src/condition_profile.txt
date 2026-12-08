@@ -4782,7 +4782,6 @@ CON:lymphoid-interstitial-pneumonia | 1 | h | R | K |
 CON:abscess-of-lung-with-pneumonia | 2 | a | S | L | 
 CON:abscess-of-lung-without-pneumonia | 3 | s | U | T | within 24 hours
 CON:infection-of-tracheostomy-stoma | 4 | c | I | R | within 24 hours
-CON:ventilator-associated-pneumonia | 1 | h | R | P | 
 CON:fractured-dental-restorative-material-without-loss-of-material | 2 | a | S | K | 
 CON:fractured-dental-restorative-material-with-loss-of-material | 3 | s | U | L | within 24 hours
 CON:allergy-to-existing-dental-restorative-material | 4 | c | I | T | within 24 hours
@@ -5530,3 +5529,153 @@ CON:fourth-cranial-nerve-palsy|2|a|S|T|Assess soon; urgent imaging if pupil, oth
 CON:fungal-meningitis|4|s|U|T|Antifungal therapy and pressure management urgently once suspected; involve infection specialists
 CON:generalised-tonic-clonic-epilepsy|3|c|S|R|First-seizure assessment soon; emergency care for prolonged convulsions
 CON:juvenile-myoclonic-epilepsy|2|c|S|R|Specialist assessment soon after first convulsion; counsel on sleep and triggers
+
+# --- v47 additions ---
+CON:medication-overuse-headache|2|c|S|R|structured withdrawal plan within days; urgent review for red flags
+CON:meningioma|3|c|S|P|specialist assessment within days if symptomatic; emergency care for herniation or status epilepticus
+CON:mild-cognitive-impairment|2|c|R|P|
+CON:narcolepsy|2|c|R|K|
+CON:neuromyelitis-optica-spectrum-disorder|3|a|U|R|high-dose steroids and plasma-exchange assessment urgently in relapse
+CON:normal-pressure-hydrocephalus|2|c|S|P|specialist assessment within days; urgent review for rapid decline or falls
+CON:optic-neuritis|3|a|U|R|same-day eye and neurology assessment; urgent treatment if severe or bilateral
+CON:peripheral-neuropathy|2|c|S|P|assessment within days; urgent review if rapidly progressive, asymmetric or autonomic
+CON:restless-legs-syndrome|1|c|R|K|
+CON:sixth-cranial-nerve-palsy|2|a|U|T|same-day assessment to exclude raised intracranial pressure and cavernous sinus disease
+CON:subdural-empyema|4|a|I|T|antibiotics and neurosurgical drainage at once; do not delay for lumbar puncture
+CON:third-cranial-nerve-palsy|3|a|U|T|emergency vascular imaging if pupil involved, painful or progressive
+CON:trigeminal-neuralgia|2|c|S|R|assessment within days; urgent review if unable to eat, drink or take medicines
+CON:ulnar-neuropathy|2|c|S|P|assessment within days; sooner for progressive weakness or muscle wasting
+CON:childhood-obesity|2|c|R|K|
+CON:moderate-acute-malnutrition|3|s|S|T|nutrition and infection assessment within days; immediate care if ill, oedematous or not eating
+CON:refeeding-syndrome|4|a|U|T|check and replace electrolytes before and during refeeding; cardiac monitoring if severe
+CON:underweight|2|c|S|P|assess cause within days if losing weight or systemically unwell
+CON:vitamin-b2-deficiency|1|s|S|T|replace and assess diet within days; urgent review if unable to eat or severe malnutrition
+CON:vitamin-b6-deficiency|2|s|S|T|replace and review culprit drugs within days; urgent care for seizures or severe neuropathy
+CON:vitamin-e-deficiency|2|c|S|P|specialist assessment within days; sooner for ataxia, weakness or visual loss
+CON:cleft-lip-and-palate|2|g|S|K|airway and feeding assessment at birth; specialist cleft referral within days
+CON:congenital-diaphragmatic-hernia|4|g|I|T|avoid bag-mask ventilation; intubate, decompress stomach and transfer to neonatal surgery at once
+CON:developmental-regression|3|s|S|P|urgent paediatric and neurology assessment within days; emergency care for seizures or encephalopathy
+CON:encopresis|1|c|R|T|
+CON:enuresis|1|c|R|T|
+CON:functional-constipation|1|c|S|T|same-day assessment for obstruction, vomiting, blood or severe pain
+CON:gastroschisis|4|g|I|T|cover bowel, stop feeds, fluids and neonatal surgical review at once
+CON:low-birth-weight|3|g|U|K|warmth, glucose and feeding assessment immediately after birth
+CON:neglect-of-child|3|c|S|R|safeguarding referral within days; immediately if the child is in immediate danger
+CON:omphalocele|4|g|I|T|protect the sac, nil by mouth and neonatal surgical review immediately
+CON:speech-and-language-delay|2|c|R|K|
+CON:acute-stress-disorder|2|a|S|R|review within days and safety assessment at first contact
+CON:adjustment-disorder|2|s|S|L|review within days to weeks; sooner if suicide risk
+CON:agoraphobia|2|c|R|K|
+CON:alcohol-use-disorder|3|c|S|R|withdrawal-risk, thiamine and safety assessment within days
+CON:anorexia-nervosa|3|c|S|R|medical and suicide-risk assessment within days; immediately if unstable
+CON:antisocial-personality-disorder|2|c|R|K|
+CON:binge-eating-disorder|2|c|R|R|
+CON:bipolar-disorder|3|c|S|R|mood, sleep and safety review within days of relapse signs
+CON:borderline-personality-disorder|3|c|S|R|safety and crisis-plan review within days of presentation
+CON:brief-psychotic-disorder|3|a|U|T|same-day psychiatric and medical assessment
+CON:bulimia-nervosa|2|c|S|R|electrolyte and suicide-risk assessment within days where purging is frequent
+CON:cannabis-use-disorder|2|c|R|R|
+CON:conduct-disorder|2|c|S|K|early family and school intervention within weeks
+CON:delusional-disorder|3|c|S|K|risk assessment within days where delusions involve others
+CON:functional-neurological-disorder|2|s|S|K|positive-sign diagnosis and explanation within days to weeks
+CON:generalised-anxiety-disorder|2|c|R|K|
+CON:illness-anxiety-disorder|2|c|R|K|
+CON:insomnia-disorder|2|c|R|K|
+CON:major-depressive-disorder|3|s|S|R|suicide-risk and safety assessment at presentation and review within days to weeks
+CON:mania|3|a|U|R|same-day psychiatric assessment; immediately if risk or exhaustion
+CON:nicotine-dependence|2|c|R|R|
+CON:obsessive-compulsive-disorder|2|c|R|K|
+CON:opioid-use-disorder|3|c|S|R|overdose prevention and substitution assessment within days
+CON:opioid-withdrawal-syndrome|2|a|U|L|symptom control and substitution assessment within hours
+CON:oppositional-defiant-disorder|2|c|S|K|
+CON:panic-disorder|2|h|S|R|
+CON:persistent-depressive-disorder|2|c|S|K|
+CON:post-traumatic-stress-disorder|3|s|S|K|
+CON:postpartum-depression|3|s|S|T|
+CON:postpartum-psychosis|4|a|I|T|
+CON:premenstrual-dysphoric-disorder|2|c|S|R|
+CON:schizoaffective-disorder|3|c|S|R|
+CON:schizophrenia|3|c|S|K|
+CON:selective-mutism|2|c|S|K|
+CON:separation-anxiety-disorder|2|c|S|T|
+CON:social-anxiety-disorder|2|c|R|K|
+CON:somatic-symptom-disorder|2|c|R|K|
+CON:specific-phobia|2|c|R|T|
+CON:stimulant-use-disorder|3|c|S|R|
+CON:acute-kidney-injury-on-chronic-kidney-disease|3|a|U|T|find and reverse precipitant within hours
+CON:bladder-cancer|3|c|S|P|
+CON:chronic-kidney-disease-mineral-and-bone-disorder|2|c|R|P|
+CON:chronic-urinary-retention|2|c|S|K|catheterise promptly if AKI, infection or painful retention
+CON:cystitis|2|a|S|T|
+CON:emphysematous-pyelonephritis|4|a|I|T|antibiotics, resuscitation and drainage assessment immediately
+CON:glomerulonephritis|3|s|U|P|urgent nephrology if AKI, severe hypertension or oliguria
+CON:lupus-nephritis|3|s|U|R|urgent nephrology; biopsy and immunosuppression decision promptly
+CON:neurogenic-bladder|2|c|S|K|
+CON:overactive-bladder|1|c|R|K|
+CON:pelviureteric-junction-obstruction|2|g|S|K|decompress urgently if infected, AKI or solitary kidney
+CON:perinephric-abscess|3|a|U|T|antibiotics and drainage assessment within hours
+CON:peritoneal-dialysis-peritonitis|3|a|U|T|intraperitoneal antibiotics promptly; do not delay for culture
+CON:posterior-urethral-valves|3|g|U|P|drain bladder and urgent paediatric urology/nephrology if obstructed, septic or AKI
+CON:recurrent-urinary-tract-infection|2|c|S|R|confirm episodes with culture; review prevention and red flags within days
+CON:renal-abscess|3|a|U|T|antibiotics promptly; drain if large, obstructed or not improving
+CON:simple-renal-cyst|1|c|R|K|
+CON:ureteric-colic|2|h|U|T|analgesia promptly; decompress urgently if infected, AKI or solitary kidney
+CON:urge-urinary-incontinence|1|c|R|K|
+CON:central-sleep-apnoea|2|c|S|K|sleep study and cause review within days; urgent if hypoventilation or heart failure
+CON:meconium-aspiration-syndrome|4|h|I|T|resuscitate and support oxygenation/ventilation at birth
+CON:obesity-hypoventilation-syndrome|3|c|U|K|ABG urgently if drowsy/hypercapnic; start ventilatory support assessment
+CON:occupational-asthma|2|c|S|R|remove/reduce exposure and occupational-health review soon
+CON:persistent-pulmonary-hypertension-of-the-newborn|4|h|I|T|oxygenation, ventilation and neonatal intensive care at once
+CON:respiratory-acidosis|3|a|U|T|correct hypoventilation urgently with ABG-guided support
+CON:respiratory-alkalosis|2|a|S|T|find and treat cause soon; urgent if severe, hypoxic or altered
+CON:ventilator-associated-pneumonia|4|a|U|T|cultures and antibiotics promptly; review ventilation and source
+CON:fibromyalgia|1|c|R|K|
+CON:polymyalgia-rheumatica|2|s|S|R|steroids promptly once assessed; same-day urgent review if visual symptoms
+CON:acne-vulgaris|1|c|R|R|
+CON:allergic-contact-dermatitis|1|s|R|R|
+CON:alopecia-areata|1|c|R|R|
+CON:androgenetic-alopecia|1|c|R|P|
+CON:arterial-leg-ulcer|2|c|S|P|vascular assessment soon; urgent if rest pain, infection or gangrene
+CON:atopic-eczema|2|c|R|R|
+CON:drug-reaction-with-eosinophilia-and-systemic-symptoms|4|s|U|T|stop culprit drug at once; urgent specialist and organ assessment
+CON:ecthyma|2|s|S|T|antibiotics and wound care within days; sooner if spreading or immunocompromised
+CON:folliculitis|1|a|R|T|
+CON:granuloma-annulare|1|c|R|L|
+CON:hidradenitis-suppurativa|2|c|R|R|
+CON:ingrown-toenail|1|s|S|T|review soon if infected, diabetic, immunocompromised or not settling
+CON:irritant-contact-dermatitis|2|s|S|R|remove or reduce irritant exposure promptly; review within days
+CON:morbilliform-drug-eruption|2|a|S|T|stop the suspected drug promptly; review daily for danger signs
+CON:neuropathic-foot-ulcer|3|c|S|T|assess perfusion, infection and offloading within days; urgent if infected
+CON:onychomycosis|1|c|R|T|
+CON:paronychia|2|a|S|T|assess for abscess and start treatment within days
+CON:pilonidal-disease|2|s|S|T|assess abscess urgently; plan definitive treatment within days
+CON:pityriasis-versicolor|1|s|R|T|
+CON:post-inflammatory-hyperpigmentation|1|s|R|L|
+CON:pressure-injury|3|c|S|T|stage, offload and assess infection within days; urgent if necrotic or infected
+CON:pyoderma-gangrenosum|3|s|U|T|urgent dermatology assessment; exclude infection before immunosuppression
+CON:rosacea|2|c|R|K|
+CON:squamous-cell-carcinoma-of-skin|3|c|S|T|urgent skin-cancer referral and excision planning within days to weeks
+CON:telogen-effluvium|1|s|R|L|
+CON:xeroderma|1|c|R|R|
+CON:coronary-vasospasm|3|h|U|T|treat attack at once; start preventive therapy urgently
+CON:double-outlet-right-ventricle|3|g|U|T|urgent paediatric cardiology assessment; plan surgery in infancy
+CON:ebstein-anomaly|2|g|S|K|cardiology assessment within days; urgent if arrhythmia or cyanosis
+CON:pulmonary-atresia|4|g|I|T|prostaglandin and neonatal cardiology at once if duct-dependent
+CON:abdominal-compartment-syndrome|4|a|I|T|measure intra-abdominal pressure and involve surgery/critical care at once
+CON:altitude-illness|3|a|U|T|descend and give oxygen at once for cerebral or pulmonary oedema
+CON:fat-embolism-syndrome|3|a|U|T|oxygen and supportive care urgently; exclude thromboembolism
+CON:radiation-injury|4|a|I|T|decontaminate, resuscitate and seek specialist radiation advice at once
+CON:porphyria|3|a|U|T|urgent urine porphobilinogen testing and specialist advice in an attack
+CON:vasa-praevia|4|h|I|T|emergency caesarean at once if ruptured with fetal compromise
+CON:chronic-mesenteric-ischaemia|3|c|S|T|urgent vascular assessment; revascularisation planning within days
+CON:hypereosinophilic-syndrome|3|s|U|T|urgent haematology assessment for organ damage
+CON:buruli-ulcer|2|s|S|T|start antibiotics and wound care promptly; review healing weekly
+CON:chagas-disease|3|c|S|K|confirm diagnosis and stage cardiac disease within weeks
+CON:dracunculiasis|2|s|S|T|slow worm extraction, wound care and eradication-programme notification
+CON:sporotrichosis|2|s|S|T|antifungal treatment and review within days; urgent review if disseminated or immunocompromised
+CON:syringomyelia|3|c|R|P|
+CON:failure-to-pass-meconium|3|g|U|T|neonatal and paediatric surgical assessment the same day; sooner if distended, vomiting or unwell
+CON:avoidant-personality-disorder|2|c|R|K|
+CON:gambling-disorder|2|c|R|R|
+CON:dialysis-vascular-access-infection|3|a|U|T|cultures and antibiotics promptly; urgent nephrology and access-surgery review
+CON:lung-carcinoid-tumour|3|c|S|P|respiratory and thoracic oncology referral for staging and resection assessment
