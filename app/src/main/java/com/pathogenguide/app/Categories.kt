@@ -932,7 +932,7 @@ internal fun MainActivity.renderKbFilters(restoreOptionFocus: Boolean) {
         )
         val matching = FilterHierarchy.search(live, kbFilterQuery)
         val limit = 18
-        val shown = if (kbShowAll || needle.isNotBlank() || matching.size <= limit) matching else matching.take(limit)
+        val shown = if (kbShowAll || kbFilterQuery.isNotBlank() || matching.size <= limit) matching else matching.take(limit)
         val optionBox = LinearLayout(this@renderKbFilters).apply { orientation = LinearLayout.VERTICAL }
         if (matching.isEmpty()) {
             optionBox.addView(noTags("No options match your search."))
