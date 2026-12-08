@@ -178,7 +178,14 @@ def read_profile(path, condition_ids):
     # conservative; they prevent the old 0/1 placeholder timings while keeping
     # the entry visibly provisional until an editor replaces it with a condition-
     # specific target from CMDT/NICE/BNF/CDC or the relevant specialty guideline.
-    for missing in sorted(set(condition_ids) - set(rows)):
+    manifest_path = os.path.join(ROOT, 'data-src', 'v44_p1_manifest.json')
+    manifest_ids = set()
+    if os.path.exists(manifest_path):
+        manifest = json.load(open(manifest_path, encoding='utf-8'))
+        manifest_ids = {x['entity_id'] for x in manifest.get('conditions', [])}
+        for missing in sorted(manifest_ids - set(rows)):
+            problems.append(f'v44 manifest condition {missing} has no explicit condition_profile.txt row')
+    for missing in sorted(set(condition_ids) - set(rows) - manifest_ids):
         name = missing.split(':', 1)[-1].replace('-', ' ')
         low = name.lower()
         if any(x in low for x in ('cardiac arrest', 'ventricular fibrillation', 'aortic dissection',

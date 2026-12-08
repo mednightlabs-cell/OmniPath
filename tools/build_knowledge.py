@@ -26,7 +26,8 @@ ADULT_FILES = [('Cardio', 'cardio', 'Cardiovascular'), ('CNS', 'nervous', 'Nervo
                ('Female', 'female', 'Female reproductive'), ('General', 'general', 'General pathology'), ('GIT', 'gi', 'Gastrointestinal'),
                ('Heme', 'haem', 'Haematology'), ('Immune', 'immune', 'Immunology'), ('Male', 'male', 'Male reproductive'),
                ('MSK', 'msk', 'Musculoskeletal'), ('Renal', 'renal', 'Renal & urinary'), ('Respa', 'resp', 'Respiratory'), ('Skin', 'skin', 'Skin'),
-               ('GeneralPaediatrics', 'paed-general', 'General paediatrics'), ('Infectious', 'infectious', 'Infectious diseases'), ('Nutrition', 'nutrition', 'Nutrition & metabolism'), ('Rheum', 'rheum', 'Rheumatology')]
+               ('GeneralPaediatrics', 'paed-general', 'General paediatrics'), ('Infectious', 'infectious', 'Infectious diseases'), ('Nutrition', 'nutrition', 'Nutrition & metabolism'), ('Rheum', 'rheum', 'Rheumatology'),
+               ('Psychiatry', 'psychiatry', 'Psychiatry'), ('ENT', 'ent', 'Ear, nose & throat'), ('Eye', 'eye', 'Eye'), ('Dental', 'dental', 'Dental'), ('Emergency', 'emergency', 'Emergency, toxicology & trauma')]
 
 # Order of the old Combined paediatrics.json system blocks
 # (Cardio, CNS, ENDO, NUT, GEN, INF, GIT, HEME, RESPA, RHEUM). The paediatric

@@ -1,5 +1,9 @@
 # Changelog
 
+## v44 (app 9.7.0, versionCode 106) - P1 common-entries expansion
+
+Adds 240 priority-1 entries selected by clinical worth: 150 conditions, 77 drugs and 13 organisms. New psychiatry, ENT, eye, dental and emergency/toxicology/trauma system codes are introduced. Newly authored clinical text is marked needs-review; context-dependent dosing is reference-only and must be checked against current local guidance. Every new condition has an explicit severity/timing profile, and a manifest test guards the v44 counts and profiles.
+
 ## v43 (app 9.6.0, versionCode 105) - clinical tools overhaul
 
 Tools are reorganised into five tabs: Scores, Calculators, Dosing, Interactions and Bedside. Dose and Infusion are merged into segmented Dosing, Procedures is replaced, and its four procedure texts are preserved in Bedside. The new Interactions checker uses class membership, verbatim Interactions/Contraindications text, name matches and mention-labelled links with runtime-measured coverage; no severity grades are invented.

@@ -2,34 +2,34 @@
  "repairs": {
   "adult_exact_duplicates_dropped": 0,
   "paediatrics_json": {
-   "records": 407,
+   "records": 505,
    "note": "clean JSON source; no repair step"
   },
   "pharma_json": {
-   "records": 934,
+   "records": 1011,
    "note": "clean JSON source; no recovery step"
   }
  },
  "counts": {
-  "organisms": 293,
-  "adult_records": 687,
-  "paediatric_records": 407,
-  "paediatric_matched_to_adult": 117,
-  "drugs": 934,
-  "drug_classes": 492,
-  "structured_paeds_drug_edges": 411,
-  "structured_organism_condition_edges": 47,
-  "inline_links": 17671,
-  "ambiguous_aliases_dropped": 55,
+  "organisms": 306,
+  "adult_records": 837,
+  "paediatric_records": 505,
+  "paediatric_matched_to_adult": 215,
+  "drugs": 1011,
+  "drug_classes": 542,
+  "structured_paeds_drug_edges": 455,
+  "structured_organism_condition_edges": 164,
+  "inline_links": 25207,
+  "ambiguous_aliases_dropped": 58,
   "paths": {
-   "phases": 4231,
-   "attrs": 18116,
-   "summaries": 18115,
-   "steps": 13884,
-   "sources": 17457,
-   "doses": 1851,
-   "child_steps": 2442,
-   "findings": 257
+   "phases": 4867,
+   "attrs": 20885,
+   "summaries": 20884,
+   "steps": 16017,
+   "sources": 19754,
+   "doses": 2870,
+   "child_steps": 3149,
+   "findings": 621
   }
  },
  "matches": [
@@ -149,6 +149,20 @@
   },
   {
    "paediatric": [
+    "V44-cardiogenic-shock-PAEDS Cardiogenic shock"
+   ],
+   "adult": "Cardiogenic shock",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V44-ventricular-fibrillation-PAEDS Ventricular fibrillation (VF)"
+   ],
+   "adult": "Ventricular fibrillation (VF)",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
     "CNS7 Status Epilepticus"
    ],
    "adult": "Status Epilepticus",
@@ -202,6 +216,41 @@
     "CNS31 Migraine (with and without Aura)"
    ],
    "adult": "Migraine",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V44-cerebral-venous-thrombosis-PAEDS Cerebral venous thrombosis"
+   ],
+   "adult": "Cerebral venous thrombosis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V44-herpes-simplex-encephalitis-PAEDS Herpes simplex encephalitis"
+   ],
+   "adult": "Herpes simplex encephalitis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V44-meningococcal-meningitis-PAEDS Meningococcal meningitis"
+   ],
+   "adult": "Meningococcal meningitis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V44-pneumococcal-meningitis-PAEDS Pneumococcal meningitis"
+   ],
+   "adult": "Pneumococcal meningitis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V44-tuberculous-meningitis-PAEDS Tuberculous meningitis"
+   ],
+   "adult": "Tuberculous meningitis",
    "by": "name/abbreviation"
   },
   {
@@ -327,10 +376,66 @@
   },
   {
    "paediatric": [
+    "V44-adrenal-crisis-PAEDS Adrenal crisis"
+   ],
+   "adult": "Adrenal crisis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V44-diabetic-ketoacidosis-PAEDS Diabetic ketoacidosis (DKA)"
+   ],
+   "adult": "Diabetic ketoacidosis (DKA)",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V44-hyperkalaemia-PAEDS Hyperkalaemia"
+   ],
+   "adult": "Hyperkalaemia",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V44-hypernatraemia-PAEDS Hypernatraemia"
+   ],
+   "adult": "Hypernatraemia",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V44-hypoglycaemia-PAEDS Hypoglycaemia"
+   ],
+   "adult": "Hypoglycaemia",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V44-hypokalaemia-PAEDS Hypokalaemia"
+   ],
+   "adult": "Hypokalaemia",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V44-hyponatraemia-PAEDS Hyponatraemia"
+   ],
+   "adult": "Hyponatraemia",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
     "NUT5 Iron Deficiency Anemia",
     "HEME17 Iron Deficiency Anemia"
    ],
    "adult": "Iron Deficiency Anemia",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V44-severe-acute-malnutrition-PAEDS Severe acute malnutrition"
+   ],
+   "adult": "Severe acute malnutrition",
    "by": "name/abbreviation"
   },
   {
@@ -379,6 +484,398 @@
   },
   {
    "paediatric": [
+    "V44-nephritic-syndrome-PAEDS Nephritic syndrome"
+   ],
+   "adult": "Nephritic syndrome",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V44-nephrotic-syndrome-PAEDS Nephrotic syndrome"
+   ],
+   "adult": "Nephrotic syndrome",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V44-obstructive-uropathy-PAEDS Obstructive uropathy"
+   ],
+   "adult": "Obstructive uropathy",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V44-abdominal-trauma-PAEDS Abdominal trauma"
+   ],
+   "adult": "Abdominal trauma",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V44-airway-obstruction-PAEDS Airway obstruction"
+   ],
+   "adult": "Airway obstruction",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V44-asystole-PAEDS Asystole"
+   ],
+   "adult": "Asystole",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V44-burn-injury-PAEDS Burn injury"
+   ],
+   "adult": "Burn injury",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V44-carbon-monoxide-poisoning-PAEDS Carbon monoxide poisoning"
+   ],
+   "adult": "Carbon monoxide poisoning",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V44-cardiac-arrest-PAEDS Cardiac arrest"
+   ],
+   "adult": "Cardiac arrest",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V44-chest-trauma-PAEDS Chest trauma"
+   ],
+   "adult": "Chest trauma",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V44-coma-PAEDS Coma"
+   ],
+   "adult": "Coma",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V44-concussion-PAEDS Concussion"
+   ],
+   "adult": "Concussion",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V44-corrosive-ingestion-PAEDS Corrosive ingestion"
+   ],
+   "adult": "Corrosive ingestion",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V44-crush-syndrome-PAEDS Crush syndrome"
+   ],
+   "adult": "Crush syndrome",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V44-distributive-shock-PAEDS Distributive shock"
+   ],
+   "adult": "Distributive shock",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V44-drowning-PAEDS Drowning"
+   ],
+   "adult": "Drowning",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V44-electrocution-injury-PAEDS Electrocution injury"
+   ],
+   "adult": "Electrocution injury",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V44-haemothorax-PAEDS Haemothorax"
+   ],
+   "adult": "Haemothorax",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V44-heat-stroke-PAEDS Heat stroke"
+   ],
+   "adult": "Heat stroke",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V44-hypothermia-PAEDS Hypothermia"
+   ],
+   "adult": "Hypothermia",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V44-hypovolaemic-shock-PAEDS Hypovolaemic shock"
+   ],
+   "adult": "Hypovolaemic shock",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V44-obstructive-shock-PAEDS Obstructive shock"
+   ],
+   "adult": "Obstructive shock",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V44-opioid-overdose-PAEDS Opioid overdose"
+   ],
+   "adult": "Opioid overdose",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V44-organophosphate-poisoning-PAEDS Organophosphate poisoning"
+   ],
+   "adult": "Organophosphate poisoning",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V44-paracetamol-poisoning-PAEDS Paracetamol poisoning"
+   ],
+   "adult": "Paracetamol poisoning",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V44-pelvic-fracture-PAEDS Pelvic fracture"
+   ],
+   "adult": "Pelvic fracture",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V44-polytrauma-PAEDS Polytrauma"
+   ],
+   "adult": "Polytrauma",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V44-pulseless-electrical-activity-PAEDS Pulseless electrical activity"
+   ],
+   "adult": "Pulseless electrical activity",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V44-scorpion-sting-envenoming-PAEDS Scorpion sting envenoming"
+   ],
+   "adult": "Scorpion sting envenoming",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V44-serotonin-syndrome-PAEDS Serotonin syndrome"
+   ],
+   "adult": "Serotonin syndrome",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V44-snakebite-envenoming-PAEDS Snakebite envenoming"
+   ],
+   "adult": "Snakebite envenoming",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V44-spinal-cord-injury-PAEDS Spinal cord injury"
+   ],
+   "adult": "Spinal cord injury",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V44-traumatic-amputation-PAEDS Traumatic amputation"
+   ],
+   "adult": "Traumatic amputation",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V44-traumatic-brain-injury-PAEDS Traumatic brain injury"
+   ],
+   "adult": "Traumatic brain injury",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V44-ovarian-torsion-PAEDS Ovarian torsion"
+   ],
+   "adult": "Ovarian torsion",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V44-catatonia-PAEDS Catatonia"
+   ],
+   "adult": "Catatonia",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V44-suicidal-behaviour-and-self-harm-PAEDS Suicidal behaviour and self-harm"
+   ],
+   "adult": "Suicidal behaviour and self-harm",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V44-acute-otitis-media-PAEDS Acute otitis media"
+   ],
+   "adult": "Acute otitis media",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V44-laryngeal-oedema-PAEDS Laryngeal oedema"
+   ],
+   "adult": "Laryngeal oedema",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V44-mastoiditis-PAEDS Mastoiditis"
+   ],
+   "adult": "Mastoiditis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V44-peritonsillar-abscess-PAEDS Peritonsillar abscess"
+   ],
+   "adult": "Peritonsillar abscess",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V44-retropharyngeal-abscess-PAEDS Retropharyngeal abscess"
+   ],
+   "adult": "Retropharyngeal abscess",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V44-chemical-eye-injury-PAEDS Chemical eye injury"
+   ],
+   "adult": "Chemical eye injury",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V44-open-globe-injury-PAEDS Open globe injury"
+   ],
+   "adult": "Open globe injury",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V44-orbital-cellulitis-PAEDS Orbital cellulitis"
+   ],
+   "adult": "Orbital cellulitis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V44-compartment-syndrome-PAEDS Compartment syndrome"
+   ],
+   "adult": "Compartment syndrome",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V44-open-fracture-PAEDS Open fracture"
+   ],
+   "adult": "Open fracture",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V44-birth-asphyxia-PAEDS Birth asphyxia"
+   ],
+   "adult": "Birth asphyxia",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V44-child-physical-abuse-PAEDS Child physical abuse"
+   ],
+   "adult": "Child physical abuse",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V44-kernicterus-PAEDS Kernicterus"
+   ],
+   "adult": "Kernicterus",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V44-neonatal-jaundice-PAEDS Neonatal jaundice"
+   ],
+   "adult": "Neonatal jaundice",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V44-persistent-diarrhoea-PAEDS Persistent diarrhoea"
+   ],
+   "adult": "Persistent diarrhoea",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V44-preterm-birth-PAEDS Preterm birth"
+   ],
+   "adult": "Preterm birth",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V44-sudden-infant-death-syndrome-PAEDS Sudden infant death syndrome"
+   ],
+   "adult": "Sudden infant death syndrome",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V44-fever-of-unknown-origin-PAEDS Fever of unknown origin"
+   ],
+   "adult": "Fever of unknown origin",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V44-anaphylaxis-PAEDS Anaphylaxis"
+   ],
+   "adult": "Anaphylaxis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
     "INF6 Tuberculosis"
    ],
    "adult": "Tuberculosis (TB)",
@@ -410,6 +907,97 @@
     "INF31 Pneumocystis jirovecii Pneumonia"
    ],
    "adult": "Pneumocystis jirovecii Pneumonia (PCP)",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V44-cerebral-malaria-PAEDS Cerebral malaria"
+   ],
+   "adult": "Cerebral malaria",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V44-cholera-PAEDS Cholera"
+   ],
+   "adult": "Cholera",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V44-dengue-fever-PAEDS Dengue fever"
+   ],
+   "adult": "Dengue fever",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V44-gas-gangrene-PAEDS Gas gangrene"
+   ],
+   "adult": "Gas gangrene",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V44-meningococcal-disease-PAEDS Meningococcal disease"
+   ],
+   "adult": "Meningococcal disease",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V44-necrotising-fasciitis-PAEDS Necrotising fasciitis"
+   ],
+   "adult": "Necrotising fasciitis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V44-neonatal-sepsis-PAEDS Neonatal sepsis"
+   ],
+   "adult": "Neonatal sepsis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V44-rabies-PAEDS Rabies"
+   ],
+   "adult": "Rabies",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V44-sepsis-PAEDS Sepsis"
+   ],
+   "adult": "Sepsis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V44-septic-shock-PAEDS Septic shock"
+   ],
+   "adult": "Septic shock",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V44-severe-malaria-PAEDS Severe malaria"
+   ],
+   "adult": "Severe malaria",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V44-tetanus-PAEDS Tetanus"
+   ],
+   "adult": "Tetanus",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V44-typhoid-fever-PAEDS Typhoid fever"
+   ],
+   "adult": "Typhoid fever",
    "by": "name/abbreviation"
   },
   {
@@ -501,6 +1089,41 @@
     "GIT48 Ascites"
    ],
    "adult": "Ascites",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V44-acute-gastroenteritis-with-dehydration-PAEDS Acute gastroenteritis with dehydration"
+   ],
+   "adult": "Acute gastroenteritis with dehydration",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V44-ileus-PAEDS Ileus"
+   ],
+   "adult": "Ileus",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V44-intussusception-PAEDS Intussusception"
+   ],
+   "adult": "Intussusception",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V44-peritonitis-PAEDS Peritonitis"
+   ],
+   "adult": "Peritonitis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V44-strangulated-hernia-PAEDS Strangulated hernia"
+   ],
+   "adult": "Strangulated hernia",
    "by": "name/abbreviation"
   },
   {
@@ -702,6 +1325,41 @@
   },
   {
    "paediatric": [
+    "V44-acute-chest-syndrome-PAEDS Acute chest syndrome"
+   ],
+   "adult": "Acute chest syndrome",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V44-febrile-neutropenia-PAEDS Febrile neutropenia"
+   ],
+   "adult": "Febrile neutropenia",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V44-sickle-cell-vaso-occlusive-crisis-PAEDS Sickle cell vaso-occlusive crisis"
+   ],
+   "adult": "Sickle cell vaso-occlusive crisis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V44-splenic-sequestration-crisis-PAEDS Splenic sequestration crisis"
+   ],
+   "adult": "Splenic sequestration crisis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V44-tumour-lysis-syndrome-PAEDS Tumour lysis syndrome"
+   ],
+   "adult": "Tumour lysis syndrome",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
     "RESPA1 Allergic Rhinitis"
    ],
    "adult": "Allergic Rhinitis",
@@ -740,6 +1398,34 @@
     "RESPA40 Respiratory Distress Syndrome (RDS) of the Newborn"
    ],
    "adult": "Respiratory Distress Syndrome of the Newborn (RDS)",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V44-acute-respiratory-failure-PAEDS Acute respiratory failure"
+   ],
+   "adult": "Acute respiratory failure",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V44-aspiration-pneumonia-PAEDS Aspiration pneumonia"
+   ],
+   "adult": "Aspiration pneumonia",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V44-asthma-exacerbation-PAEDS Asthma exacerbation"
+   ],
+   "adult": "Asthma exacerbation",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V44-tension-pneumothorax-PAEDS Tension pneumothorax"
+   ],
+   "adult": "Tension pneumothorax",
    "by": "name/abbreviation"
   },
   {
@@ -866,6 +1552,11 @@
  ],
  "warnings": [],
  "paediatric_near_matches_not_merged": [
+  {
+   "paediatric": "Cardio14 Heart Failure",
+   "adult": "Acute heart failure",
+   "overlap": 0.67
+  },
   {
    "paediatric": "Cardio18 Atrioventricular Septal Defect (AVSD)",
    "adult": "Atrial Septal Defect (ASD)",
@@ -1044,28 +1735,28 @@
  ],
  "paths": {
   "engine": "carepath-2.0 (in-pipeline; facts quote the bundled sources)",
-  "conditions": 918,
+  "conditions": 1068,
   "coverage": {
-   "complication": 609,
-   "diagnosis": 918,
-   "etiology": 869,
-   "followup": 819,
+   "complication": 645,
+   "diagnosis": 1068,
+   "etiology": 1019,
+   "followup": 969,
    "note": 63,
-   "pathogenesis": 918,
-   "treatment": 918
+   "pathogenesis": 1068,
+   "treatment": 1068
   },
   "truncated": [],
   "warnings": [],
-  "phases": 4231,
+  "phases": 4867,
   "steps": 0,
   "child_steps": 0,
-  "findings": 257,
-  "doses": 1851,
-  "complications": 1973,
+  "findings": 621,
+  "doses": 2870,
+  "complications": 2049,
   "notes": 107,
   "attrs": 1,
-  "sources": 17457,
-  "summaries": 18115
+  "sources": 19754,
+  "summaries": 20884
  },
  "ambiguous_alias_sample": [
   [
@@ -1352,76 +2043,76 @@
    ]
   ]
  ],
- "build_id": "s7-9eadf3bdf0a8956fd684bdb7",
+ "build_id": "s7-09fa64aa40d18c29ade13909",
  "validation": {
   "dangling_edges": 0,
   "edges_missing_inverse": 0,
-  "link_rows": 30646,
-  "stored_edge_rows": 15323,
-  "link_rows_expected": 30646,
+  "link_rows": 40050,
+  "stored_edge_rows": 20025,
+  "link_rows_expected": 40050,
   "dangling_inline_links": 0,
   "orphans_no_edges": {
-   "CON": 42
+   "CON": 41
   },
   "entities_without_sections": 0,
   "edges_by_rel_how": {
-   "MENTIONED_IN/mention": 8462,
-   "MENTIONS/mention": 8462,
-   "HAS_MEMBER/structured": 2147,
-   "MEMBER_OF/structured": 2147,
-   "INTERACTS_WITH/mention": 1920,
-   "TREATED_BY/mention": 1179,
-   "TREATS/mention": 1179,
-   "ACTIVE_AGAINST/mention": 1013,
-   "TREATED_WITH/mention": 1013,
-   "TREATED_BY/indication": 641,
-   "TREATS/indication": 641,
-   "CAUSED_BY/mention": 490,
-   "CAUSES/mention": 490,
-   "TREATED_BY/structured": 384,
-   "TREATS/structured": 384,
-   "CAUSED_BY/structured": 47,
-   "CAUSES/structured": 47
+   "MENTIONED_IN/mention": 11519,
+   "MENTIONS/mention": 11519,
+   "INTERACTS_WITH/mention": 2358,
+   "HAS_MEMBER/structured": 2343,
+   "MEMBER_OF/structured": 2343,
+   "TREATED_BY/mention": 1681,
+   "TREATS/mention": 1681,
+   "ACTIVE_AGAINST/mention": 1262,
+   "TREATED_WITH/mention": 1262,
+   "TREATED_BY/indication": 800,
+   "TREATS/indication": 800,
+   "CAUSED_BY/mention": 650,
+   "CAUSES/mention": 650,
+   "TREATED_BY/structured": 427,
+   "TREATS/structured": 427,
+   "CAUSED_BY/structured": 164,
+   "CAUSES/structured": 164
   },
   "entities_by_type": {
-   "CLS": 492,
-   "CON": 918,
-   "DRG": 934,
-   "ORG": 293
+   "CLS": 542,
+   "CON": 1068,
+   "DRG": 1011,
+   "ORG": 306
   },
   "fts_rows_without_entity": 0,
   "organisms_without_doc": 0,
   "organisms_without_deep_text": 0,
   "entities_without_fts_row": 0,
-  "path_step_rows": 18115,
-  "path_conditions": 918,
+  "path_step_rows": 20884,
+  "path_conditions": 1068,
   "path_steps_unknown_entity": 0,
   "path_steps_bad_ref": 0,
   "path_steps_orphan_parent": 0,
   "path_steps_missing_provenance": 0,
   "path_steps_missing_summary": 0,
   "path_child_rows": {
-   "finding": 257,
-   "dose": 1851,
-   "source": 17457,
-   "attr": 18116
+   "finding": 621,
+   "dose": 2870,
+   "source": 19754,
+   "attr": 20885
   },
   "path_pack": [
    "paths-v3",
    3,
-   "f8a3ab28002d297c3938ce540fd68a02"
+   "dccc48abfee96722208d2b739a503318"
   ],
   "path_domain_coverage": {
-   "treatment": 4616,
-   "diagnosis": 3352,
-   "complication": 1973,
-   "etiology": 1213,
-   "pathogenesis": 1092,
-   "followup": 961,
-   "management": 570,
+   "treatment": 5759,
+   "diagnosis": 3701,
+   "complication": 2049,
+   "etiology": 1456,
+   "pathogenesis": 1242,
+   "followup": 1111,
+   "management": 592,
    "note": 107
   },
   "scans": {},
-  "db_bytes": 29868032
+  "db_bytes": 34410496
  }
 }

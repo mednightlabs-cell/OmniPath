@@ -3456,7 +3456,6 @@ CON:amebic-nondysenteric-colitis | 3 | s | U | K | within 24 hours
 CON:amebic-liver-abscess | 4 | c | I | L | within 24 hours
 CON:other-amebic-genitourinary-infections | 1 | h | R | T | 
 CON:other-amebic-infections | 2 | a | S | R | 
-CON:tuberculous-meningitis | 3 | s | U | P | within 24 hours
 CON:tuberculous-arthritis-of-other-joints | 4 | c | I | K | within 24 hours
 CON:tuberculosis-of-kidney-and-ureter | 1 | h | R | L | 
 CON:tuberculosis-of-adrenal-glands | 2 | a | S | T | 
@@ -3476,7 +3475,6 @@ CON:listerial-meningitis | 3 | s | U | K | within 24 hours
 CON:listerial-sepsis | 4 | c | I | L | within 24 hours
 CON:diphtheritic-conjunctivitis | 1 | h | R | T | 
 CON:scarlet-fever-with-otitis-media | 2 | a | S | R | 
-CON:meningococcal-meningitis | 3 | s | U | P | within 24 hours
 CON:meningococcal-arthritis | 4 | c | I | K | within 24 hours
 CON:postmeningococcal-arthritis | 1 | h | R | L | 
 CON:other-meningococcal-infections | 2 | a | S | T | 
@@ -4340,7 +4338,6 @@ CON:pain-disorder-exclusively-related-to-psychological-factors | 3 | s | U | P |
 CON:pain-disorder-with-related-psychological-factors | 4 | c | I | K | within 24 hours
 CON:separation-anxiety-disorder-of-childhood | 1 | h | R | L | 
 CON:hemophilus-meningitis | 2 | a | S | T | 
-CON:pneumococcal-meningitis | 3 | s | U | R | within 24 hours
 CON:streptococcal-meningitis | 4 | c | I | P | within 24 hours
 CON:staphylococcal-meningitis | 1 | h | R | K | 
 CON:other-bacterial-meningitis | 2 | a | S | L | 
@@ -4857,7 +4854,6 @@ CON:fatty-liver-not-elsewhere-classified | 4 | c | I | L | within 24 hours
 CON:chronic-passive-congestion-of-liver | 1 | h | R | T | 
 CON:central-hemorrhagic-necrosis-of-liver | 2 | a | S | R | 
 CON:infarction-of-liver | 3 | s | U | P | within 24 hours
-CON:hepatorenal-syndrome | 4 | c | I | K | within 24 hours
 CON:liver-disorders-in-diseases-classified-elsewhere | 1 | h | R | L | 
 CON:idiopathic-acute-pancreatitis-without-necrosis-or-infection | 2 | a | S | T | 
 CON:biliary-acute-pancreatitis-without-necrosis-or-infection | 3 | s | U | R | within 24 hours
@@ -5038,4 +5034,156 @@ CON:non-pressure-chronic-ulcer-of-left-heel-and-midfoot-with-necrosis-of-muscle 
 CON:non-pressure-chronic-ulcer-of-left-heel-and-midfoot-with-necrosis-of-bone | 2 | a | S | R | 
 CON:non-pressure-chronic-ulcer-of-left-heel-and-midfoot-with-muscle-involvement-without-evidence-of-necrosis | 3 | s | U | P | within 24 hours
 CON:non-pressure-chronic-ulcer-of-left-heel-and-midfoot-with-bone-involvement-without-evidence-of-necrosis | 4 | c | I | K | within 24 hours
-CON:non-pressure-chronic-ulcer-of-other-part-of-right-foot-limited-to-breakdown-of-skin | 1 | h | R | L | 
+CON:non-pressure-chronic-ulcer-of-other-part-of-right-foot-limited-to-breakdown-of-skin | 1 | h | R | L |
+
+# --- v44 P1 additions ---
+CON:acute-heart-failure|4|a|U|T|treat hypoxia and congestion at once
+CON:acute-limb-ischaemia|4|h|I|T|revascularise within hours; muscle dies by about 6 hours
+CON:atrial-fibrillation|3|a|U|R|cardiovert at once if haemodynamically unstable
+CON:atrial-flutter|3|a|U|R|cardiovert at once if haemodynamically unstable
+CON:cardiogenic-shock|4|h|I|T|restore perfusion and treat cause at once
+CON:hypertensive-emergency|4|a|I|T|controlled BP lowering within the first hour
+CON:non-st-elevation-myocardial-infarction|4|a|U|T|risk-stratified angiography; immediate if unstable
+CON:st-elevation-myocardial-infarction|4|h|I|T|primary PCI within 90 min of first contact where available
+CON:unstable-angina|3|a|U|T|same-day ACS assessment and monitoring
+CON:ventricular-fibrillation|4|h|I|T|defibrillate within 3 to 5 min
+CON:adrenal-crisis|4|a|I|T|hydrocortisone at once; do not wait for cortisol
+CON:diabetic-ketoacidosis|4|a|U|T|fluids and insulin within the first hour
+CON:hyperkalaemia|4|a|I|T|treat at once if ECG changes or severe level
+CON:hypernatraemia|3|a|U|T|start controlled correction promptly; avoid rapid fall
+CON:hyperosmolar-hyperglycaemic-state|4|s|U|T|fluids first; insulin cautiously
+CON:hypoglycaemia|3|h|I|T|give glucose at once if symptomatic
+CON:hypokalaemia|3|a|U|T|replace and monitor if severe or ECG changes
+CON:hyponatraemia|3|a|U|T|hypertonic saline at once if severe symptoms
+CON:myxoedema-coma|4|s|I|T|levothyroxine and hydrocortisone promptly
+CON:thyroid-storm|4|a|I|T|block synthesis, release and adrenergic effects promptly
+CON:acute-urinary-retention|2|a|U|T|catheterise promptly to relieve pain and protect kidneys
+CON:nephritic-syndrome|3|s|U|P|urgent assessment if AKI, severe hypertension or oliguria
+CON:nephrotic-syndrome|3|g|S|R|
+CON:obstructive-uropathy|3|a|U|T|decompress urgently if infected, AKI or solitary kidney
+CON:acute-respiratory-failure|4|a|I|T|correct hypoxia and ventilation at once
+CON:aspiration-pneumonia|3|a|U|T|antibiotics and airway protection promptly if hypoxic/septic
+CON:asthma-exacerbation|4|a|U|T|bronchodilator and steroids at once in severe attack
+CON:copd-exacerbation|3|a|U|R|controlled oxygen and bronchodilators promptly
+CON:hospital-acquired-pneumonia|3|a|U|T|cultures and antibiotics promptly; within hours if septic
+CON:tension-pneumothorax|4|h|I|T|decompress at once; do not wait for X-ray
+CON:abdominal-trauma|4|h|I|T|control bleeding; do not delay theatre if unstable
+CON:airway-obstruction|4|h|I|T|open airway at once; call anaesthetics/ENT early
+CON:asystole|4|h|I|T|CPR at once; confirm in another lead without pausing
+CON:burn-injury|4|h|I|T|cool burn; assess airway and burn size early
+CON:carbon-monoxide-poisoning|4|h|I|T|remove from source; high-flow oxygen at once
+CON:cardiac-arrest|4|h|I|T|CPR and defibrillation without delay
+CON:chest-trauma|4|h|I|T|treat tension pneumothorax/haemothorax immediately
+CON:coma|4|h|I|T|protect airway; check glucose immediately
+CON:concussion|2|h|U|L|exclude intracranial injury; safety-net head-injury advice
+CON:corrosive-ingestion|4|h|I|T|protect airway; do not induce vomiting or neutralise
+CON:crush-syndrome|4|a|U|T|fluids before/around release; monitor potassium and kidneys
+CON:distributive-shock|4|h|I|T|treat cause; fluids and vasopressor early
+CON:drowning|4|h|I|T|oxygenate and ventilate; treat hypothermia and arrest
+CON:electrocution-injury|4|h|I|T|make scene safe; ECG and deep-tissue assessment
+CON:haemothorax|4|h|I|T|drain blood; resuscitate and seek surgical control
+CON:heat-stroke|4|h|I|T|cool rapidly; do not delay for investigations
+CON:hypothermia|4|a|U|T|rewarm gently; handle carefully and monitor rhythm
+CON:hypovolaemic-shock|4|h|I|T|stop bleeding/fluid loss; restore perfusion early
+CON:obstructive-shock|4|h|I|T|relieve obstruction immediately
+CON:opioid-overdose|4|h|I|T|ventilate; naloxone titrated to breathing
+CON:organophosphate-poisoning|4|h|I|T|decontaminate; atropine for bronchorrhoea/bradycardia
+CON:paracetamol-poisoning|3|a|U|T|timed level; acetylcysteine without delay if indicated
+CON:pelvic-fracture|4|h|I|T|binder and blood early; do not repeatedly spring pelvis
+CON:polytrauma|4|h|I|T|primary survey; control catastrophic bleeding first
+CON:pulseless-electrical-activity|4|h|I|T|CPR; search for reversible obstructive/hypoxic cause
+CON:scorpion-sting-envenoming|3|h|U|T|monitor cardiorespiratory effects; antivenom only specialist-led
+CON:serotonin-syndrome|4|h|I|T|stop serotonergic drugs; cool and sedate
+CON:snakebite-envenoming|4|h|I|T|immobilise limb; antivenom only for systemic envenoming
+CON:spinal-cord-injury|4|h|I|K|protect spine; treat neurogenic shock and hypoxia
+CON:traumatic-amputation|4|h|I|K|tourniquet for catastrophic bleeding; preserve amputated part
+CON:traumatic-brain-injury|4|h|I|T|prevent secondary brain injury; urgent CT/neurosurgery if indicated
+CON:antepartum-haemorrhage|4|h|I|T|resuscitate and assess mother and fetus at once
+CON:chorioamnionitis|3|a|U|T|antibiotics promptly; plan birth
+CON:eclampsia|4|h|I|T|stop seizure, control BP, plan birth
+CON:hellp-syndrome|4|a|U|T|stabilise and plan birth urgently
+CON:obstructed-labour|4|a|I|T|relieve obstruction urgently; protect mother and fetus
+CON:ovarian-torsion|3|h|U|T|laparoscopy without delay
+CON:placenta-praevia|3|c|S|T|no digital vaginal exam; planned birth before labour
+CON:placental-abruption|4|h|I|T|resuscitate; expedite birth if mother/fetus compromised
+CON:postpartum-haemorrhage|4|h|I|T|call help; uterotonic and Tranexamic Acid early per protocol
+CON:pre-eclampsia|3|s|S|T|same-day assessment; escalate at once if severe features
+CON:puerperal-sepsis|4|a|I|T|antibiotics within 1 h of recognition
+CON:retained-placenta|3|h|U|T|remove promptly; treat bleeding in parallel
+CON:septic-abortion|4|a|I|T|antibiotics and evacuation urgently
+CON:shoulder-dystocia|4|h|I|T|call help; resolve within minutes, avoid fundal pressure
+CON:tubo-ovarian-abscess|3|a|U|T|antibiotics promptly; drain if large, ruptured or not improving
+CON:umbilical-cord-prolapse|4|h|I|T|relieve cord compression; expedite birth immediately
+CON:uterine-rupture|4|h|I|T|laparotomy at once if suspected
+CON:alcohol-withdrawal-syndrome|3|a|U|T|benzodiazepine and thiamine early; monitor for seizures/DTs
+CON:catatonia|3|s|U|T|lorazepam challenge; exclude medical causes urgently
+CON:delirium|3|a|U|T|find and treat cause same day
+CON:delirium-tremens|4|a|I|T|high-dose benzodiazepine and critical-care assessment
+CON:neuroleptic-malignant-syndrome|4|a|I|T|stop dopamine blocker at once; cool and support
+CON:suicidal-behaviour-and-self-harm|3|a|U|R|immediate safety assessment if intent, plan or access to means
+CON:acute-otitis-media|2|a|S|T|review promptly if severe, bilateral in young child, or not improving
+CON:laryngeal-oedema|4|h|I|T|secure airway first; do not leave unattended
+CON:ludwig-angina|4|a|I|T|secure airway; drain and antibiotics urgently
+CON:mastoiditis|3|a|U|T|same-day ENT; antibiotics and imaging if complicated
+CON:peritonsillar-abscess|3|a|U|T|drain promptly; protect airway
+CON:retropharyngeal-abscess|4|a|I|T|protect airway; ENT drainage urgently
+CON:acute-angle-closure-glaucoma|3|h|I|T|lower intraocular pressure immediately; same-day ophthalmology
+CON:central-retinal-artery-occlusion|3|h|I|T|ocular stroke pathway immediately
+CON:chemical-eye-injury|3|h|I|T|irrigate immediately before detailed examination
+CON:endophthalmitis|3|a|I|T|same-day vitreous tap/inject; do not watch and wait
+CON:open-globe-injury|3|h|I|T|shield eye; no pressure, urgent ophthalmology
+CON:orbital-cellulitis|3|a|U|T|admit, IV antibiotics and CT; ENT/ophthalmology same day
+CON:retinal-detachment|3|a|U|T|same-day ophthalmology; macula-on is urgent
+CON:acute-cholangitis|4|a|I|T|Antibiotics immediately; biliary drainage within hours if septic or not improving
+CON:acute-gastroenteritis-with-dehydration|4|a|I|T|Rehydration assessment and fluids immediately
+CON:acute-mesenteric-ischaemia|4|h|I|T|CT angiography and surgical review immediately; bowel viability lost within hours
+CON:hepatic-encephalopathy|4|a|I|R|Treat precipitant and protect airway immediately
+CON:hepatorenal-syndrome|4|s|U|P|Exclude other causes and start specialist therapy within hours
+CON:ileus|3|a|U|T|Exclude obstruction and correct electrolytes within hours
+CON:intussusception|4|a|I|T|Ultrasound and reduction/surgery within hours
+CON:oesophageal-variceal-bleeding|4|h|I|R|Resuscitate, vasoactive drug and endoscopy immediately
+CON:peritonitis|4|a|I|T|Antibiotics and surgical source control within hours
+CON:strangulated-hernia|4|h|I|T|Emergency surgical review immediately
+CON:acute-chest-syndrome|4|a|I|R|Oxygen, antibiotics and haematology review immediately
+CON:febrile-neutropenia|4|h|I|R|Blood cultures and IV antibiotics immediately, within the first hour where possible
+CON:malignant-spinal-cord-compression|4|s|I|P|MRI whole spine and steroids/oncology review immediately
+CON:sickle-cell-vaso-occlusive-crisis|3|a|U|R|Analgesia, fluids and exclusion of complications within hours
+CON:splenic-sequestration-crisis|4|h|I|R|Resuscitation and transfusion assessment immediately
+CON:superior-vena-cava-obstruction|4|s|U|P|Airway assessment and imaging/oncology review within hours
+CON:tumour-lysis-syndrome|4|a|I|R|Fluids, electrolytes and oncology/nephrology review immediately
+CON:compartment-syndrome|4|h|I|T|Fasciotomy assessment immediately; muscle injury within hours
+CON:hip-fracture|3|h|U|T|Surgery usually within a day after optimisation
+CON:open-fracture|4|h|I|T|Antibiotics, wound cover and orthopaedic review immediately
+CON:vertebral-osteomyelitis|3|s|U|T|MRI and cultures within hours if neurology or sepsis
+CON:severe-acute-malnutrition|4|s|U|T|Stabilisation, glucose/temperature and infection screen immediately
+CON:birth-asphyxia|4|h|I|T|Resuscitation at birth immediately
+CON:child-physical-abuse|4|a|I|R|Safeguarding referral and medical assessment immediately
+CON:kernicterus|4|a|I|P|Bilirubin lowering and neonatal review immediately
+CON:neonatal-jaundice|3|a|U|T|Bilirubin measurement and treatment threshold check within hours
+CON:persistent-diarrhoea|3|s|U|T|Nutrition, hydration and infection assessment within days, sooner if malnourished
+CON:preterm-birth|4|h|I|K|Neonatal resuscitation and thermal care immediately
+CON:sudden-infant-death-syndrome|4|h|I|L|Resuscitation and safeguarding-aware assessment immediately
+CON:fever-of-unknown-origin|2|s|S|T|structured review within days; immediate review if unstable
+CON:anaphylaxis|4|h|I|T|Adrenaline/epinephrine at once; observe for biphasic reaction
+CON:cerebral-malaria|4|a|I|T|antimalarial treatment at once after rapid testing; do not delay resuscitation
+CON:cholera|4|h|I|T|rehydrate at once; reassess perfusion and stool losses frequently
+CON:dengue-fever|3|a|U|T|assess warning signs daily around defervescence
+CON:gas-gangrene|4|h|I|T|emergency surgery and antibiotics at once
+CON:meningococcal-disease|4|h|I|T|antibiotics and resuscitation at once; notify public health urgently
+CON:necrotising-fasciitis|4|h|I|T|emergency surgical exploration at once
+CON:neonatal-sepsis|4|a|I|T|antibiotics within the first hour of recognition where possible
+CON:rabies|4|s|U|P|post-exposure prophylaxis at once after exposure; urgent isolation and palliation if symptomatic
+CON:sepsis|4|a|I|T|antimicrobials and resuscitation within the first hour of recognition
+CON:septic-shock|4|h|I|T|vasopressor and source control at once when fluids fail to restore perfusion
+CON:severe-malaria|4|a|I|T|parenteral antimalarial at once after rapid testing
+CON:tetanus|4|a|I|T|airway protection and spasm control at once; immunoglobulin and wound care urgently
+CON:typhoid-fever|3|s|U|T|antimicrobial treatment within hours once suspected; urgent review for abdominal danger signs
+CON:cauda-equina-syndrome|3|a|I|T|emergency MRI and spinal surgical review at once
+CON:cerebral-venous-thrombosis|3|s|U|T|anticoagulation within hours once confirmed, sooner if deteriorating
+CON:herpes-simplex-encephalitis|4|a|I|T|Aciclovir at once when suspected; do not wait for PCR
+CON:meningococcal-meningitis|4|h|I|T|antibiotics at once; lumbar puncture must not delay treatment
+CON:myasthenic-crisis|4|a|I|T|airway and ventilatory support at once; disease-modifying therapy urgently
+CON:pneumococcal-meningitis|4|a|I|T|antibiotics and adjunctive steroid decision at once under guidance
+CON:spinal-epidural-abscess|3|a|I|T|emergency MRI, antibiotics and spinal surgical review at once
+CON:transient-ischaemic-attack|3|h|U|R|same-day specialist assessment and secondary prevention
+CON:tuberculous-meningitis|4|s|U|T|antituberculous therapy and steroids within hours once suspected
