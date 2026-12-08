@@ -2,7 +2,7 @@
 
 OmniPath is a native Kotlin Android app that brings conditions, drugs, organisms and bedside clinical tools together in one fast, fully offline knowledge graph.
 
-**Current catalogue:** 1,556 conditions · 1,150 drugs · 405 organisms · 668 drug classes · 3,779 linked entities.
+**Current catalogue:** 1,556 conditions · 1,170 drugs · 405 organisms · 691 drug classes · 3,822 linked entities.
 
 ## What it does
 
@@ -17,7 +17,7 @@ OmniPath is a native Kotlin Android app that brings conditions, drugs, organisms
 
 Condition, drug and organism records are cross-linked so differentials, causative organisms, treatments, dosing references, contraindications, interactions and monitoring can be reached from the entry being read.
 
-Content added to fill catalogue gaps is marked with dotted **needs-review** text until clinically reviewed. Uncertain or context-dependent dosing is shown as reference text rather than a calculated recommendation. OmniPath supports clinical learning and bedside reference; it does not replace current guidelines, local protocols, formularies or patient-specific clinical judgement.
+Content added to fill catalogue gaps remains **needs-review** in structured reference metadata until clinically reviewed; raw review markers and provenance filler are not rendered in clinical text. Uncertain or context-dependent dosing is shown as reference text rather than a calculated recommendation. OmniPath supports clinical learning and bedside reference; it does not replace current guidelines, local protocols, formularies or patient-specific clinical judgement.
 
 ## Data and architecture
 
@@ -53,4 +53,4 @@ Open the project in Android Studio, let Gradle sync, then build or run the `app`
 
 ## Status
 
-The v44–v47 catalogue expansion added 966 clinically worthwhile common entries. v48 then audited and normalized the full data structure, rebuilt filtering as contextual hierarchies, and added curated emergency timelines.
+The v44–v47 catalogue expansion added 966 clinically worthwhile common entries. v48 then audited and normalized the full data structure, rebuilt filtering as contextual hierarchies, and added curated emergency timelines. v49 makes the care path primary with prose behind Reference details, removes filler/raw review markers from rendered text, expands class treatments to ranked specific drugs, completes drug fields, adds References sections, and rebuilds filters as sliding dynamic hierarchies.

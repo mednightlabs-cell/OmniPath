@@ -273,7 +273,41 @@ internal fun MainActivity.renderCategories() {
 internal fun MainActivity.hierarchyColumns(): Int =
     if (buttonsPerRow in 1..4) buttonsPerRow else if (resources.configuration.screenWidthDp >= 720) 3 else 2
 
-internal fun MainActivity.hierarchyGrid(chips: List<View>): View = chipGrid(chips, hierarchyColumns())
+internal fun MainActivity.hierarchyGrid(chips: List<View>): View = slidingOptions(chips)
+
+/**
+ * v49 sliding option container: one compact horizontally sliding row per hierarchy
+ * level. Only related non-zero options are supplied by callers; the selected path
+ * remains pinned above in pathBar(), so levels never list everything at once.
+ */
+internal fun MainActivity.slidingOptions(chips: List<View>): View {
+    val row = LinearLayout(this).apply {
+        orientation = LinearLayout.HORIZONTAL
+        gravity = Gravity.CENTER_VERTICAL
+        setPadding(dp(2), dp(4), dp(2), dp(4))
+    }
+    chips.forEachIndexed { index, chip ->
+        row.addView(chip, LinearLayout.LayoutParams(-2, -2).apply {
+            if (index > 0) marginStart = dp(7)
+        })
+    }
+    val scroll = HorizontalScrollView(this).apply {
+        isHorizontalScrollBarEnabled = true
+        overScrollMode = View.OVER_SCROLL_IF_CONTENT_SCROLLS
+        background = rounded(surfaceSoft(), lineColor(), 14)
+        setPadding(dp(6), dp(4), dp(6), dp(4))
+        addView(row, ViewGroup.LayoutParams(-2, -2))
+    }
+    // Keep the selected option visible after a level change/rebuild.
+    val selectedIndex = chips.indexOfFirst { it.isSelected }
+    if (selectedIndex > 0) {
+        scroll.post {
+            val target = chips[selectedIndex]
+            scroll.smoothScrollTo((target.left - dp(24)).coerceAtLeast(0), 0)
+        }
+    }
+    return scroll
+}
 
 internal fun MainActivity.sectionChips(label: String, chips: List<View>): View {
     val group = LinearLayout(this).apply {
@@ -281,7 +315,7 @@ internal fun MainActivity.sectionChips(label: String, chips: List<View>): View {
         setPadding(0, dp(12), 0, 0)
     }
     group.addView(categoryLabelView(label))
-    group.addView(hierarchyGrid(chips))
+    group.addView(slidingOptions(chips))
     return group
 }
 
@@ -439,11 +473,11 @@ private fun MainActivity.buildConditionChips(d: ConditionChipData) {
                     PathSegment("Emergencies", emergencySystem == null) {
                         emergencySystem = null; renderHome(false)
                     },
-                    PathSegment("$emergencyAge  ${d.emergencyAgeCounts[emergencyAge] ?: 0}", true) { },
                     PathSegment(
                         selectedEmergencySystem?.let { "${it.label}  ${it.count}" } ?: "All systems",
                         emergencySystem != null
-                    ) { emergencySystem = null; renderHome(false) }
+                    ) { emergencySystem = null; renderHome(false) },
+                    PathSegment("$emergencyAge  ${d.emergencyAgeCounts[emergencyAge] ?: 0}", true) { }
                 ),
                 clearAction = { emergencyMode = false; emergencySystem = null; renderHome(false) }
             )
@@ -453,32 +487,23 @@ private fun MainActivity.buildConditionChips(d: ConditionChipData) {
                 emergencyAge = age; emergencySystem = null; renderHome(false)
             }
         }
-        categoryRow.addView(sectionChips("1 · EMERGENCY AGE GROUP", ageChips))
-        val systemSection = LinearLayout(this).apply {
+                val systemSection = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(0, dp(12), 0, 0)
         }
-        systemSection.addView(categoryLabelView("2 · EMERGENCY SYSTEM — ${emergencyAge.uppercase(Locale.US)}"))
-        systemSection.addView(
-            hierarchyGrid(
-                listOf(
-                    categoryChip("All emergencies  ${d.emergencyAgeCounts[emergencyAge] ?: 0}", emergencySystem == null) {
-                        emergencySystem = null; renderHome(false)
-                    }
-                )
-            )
-        )
-        FilterHierarchy.conditionSystemGroups(d.emergencySystems).forEach { group ->
-            systemSection.addView(hierarchyGroupHeading(group.label))
-            systemSection.addView(
-                hierarchyGrid(group.options.map { system ->
-                    categoryChip("${system.label}  ${system.count}", emergencySystem == system.id) {
-                        emergencySystem = system.id; renderHome(false)
-                    }
-                })
-            )
+        systemSection.addView(categoryLabelView("1 · EMERGENCY SYSTEM"))
+        val emergencySystemChips = ArrayList<View>()
+        emergencySystemChips.add(categoryChip("All emergencies  ${d.emergencyAgeCounts[emergencyAge] ?: 0}", emergencySystem == null) {
+            emergencySystem = null; renderHome(false)
+        })
+        FilterHierarchy.conditionSystemGroups(d.emergencySystems).flatMap { it.options }.forEach { system ->
+            emergencySystemChips.add(categoryChip("${system.label}  ${system.count}", emergencySystem == system.id) {
+                emergencySystem = system.id; renderHome(false)
+            })
         }
+        systemSection.addView(slidingOptions(emergencySystemChips))
         categoryRow.addView(systemSection)
+        categoryRow.addView(sectionChips("2 · AGE GROUP — EMERGENCIES", ageChips))
         return
     }
 
@@ -510,33 +535,24 @@ private fun MainActivity.buildConditionChips(d: ConditionChipData) {
     }
     systemSection.addView(categoryLabelView("1 · BODY SYSTEM"))
     val emergencyEntryAge = d.ageSel ?: emergencyAge
-    systemSection.addView(
-        hierarchyGrid(
-            listOf(
-                categoryChip("All systems  ${d.allCon}", kbSystem == null) {
-                    kbSystem = null; renderHome(false)
-                },
-                categoryChip("Emergencies  ${d.emergencyAgeCounts[emergencyEntryAge] ?: 0}", false) {
-                    emergencyMode = true
-                    emergencyAge = emergencyEntryAge
-                    kbSystem = null
-                    setKbSingle("CON", "age", null)
-                    emergencySystem = null
-                    renderHome(false)
-                }
-            )
-        )
-    )
-    FilterHierarchy.conditionSystemGroups(d.systems).forEach { group ->
-        systemSection.addView(hierarchyGroupHeading(group.label))
-        systemSection.addView(
-            hierarchyGrid(group.options.map { system ->
-                categoryChip("${system.label}  ${system.count}", kbSystem == system.id) {
-                    kbSystem = system.id; renderHome(false)
-                }
-            })
-        )
+    val systemChips = ArrayList<View>()
+    systemChips.add(categoryChip("All systems  ${d.allCon}", kbSystem == null) {
+        kbSystem = null; renderHome(false)
+    })
+    systemChips.add(categoryChip("Emergencies  ${d.emergencyAgeCounts[emergencyEntryAge] ?: 0}", false) {
+        emergencyMode = true
+        emergencyAge = emergencyEntryAge
+        kbSystem = null
+        setKbSingle("CON", "age", null)
+        emergencySystem = null
+        renderHome(false)
+    })
+    FilterHierarchy.conditionSystemGroups(d.systems).flatMap { it.options }.forEach { system ->
+        systemChips.add(categoryChip("${system.label}  ${system.count}", kbSystem == system.id) {
+            kbSystem = system.id; renderHome(false)
+        })
     }
+    systemSection.addView(slidingOptions(systemChips))
     categoryRow.addView(systemSection)
 
     val ageScope = selectedSystem?.label?.uppercase(Locale.US) ?: "ALL SYSTEMS"

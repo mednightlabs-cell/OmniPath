@@ -159,6 +159,23 @@ try:
     else:
         skip('derived-content share', 'no path_node/care_path tables in this asset')
 
+    # ───── v49 gates: concise clinical rendering ─────
+    if 'path_node' in tables():
+        filler = one("""SELECT COUNT(*) FROM path_node WHERE
+            lower(title || ' ' || detail || ' ' || timing_label) LIKE '%recorded clinical feature%'
+            OR lower(title || ' ' || detail || ' ' || timing_label) LIKE '%listed in the database%'
+            OR lower(title || ' ' || detail || ' ' || timing_label) LIKE '%listed as used%'
+            OR lower(title || ' ' || detail || ' ' || timing_label) LIKE '%derived from mentions%'
+            OR lower(title || ' ' || detail || ' ' || timing_label) LIKE '%not established%'""")
+        check('no filler/provenance sentences in care-path text', filler == 0, f'{filler} nodes')
+        braces = one("SELECT COUNT(*) FROM path_node WHERE title LIKE '%{{%' OR title LIKE '%}}%' OR detail LIKE '%{{%' OR detail LIKE '%}}%' OR timing_label LIKE '%{{%' OR timing_label LIKE '%}}%'")
+        check('no raw review braces in care-path text', braces == 0, f'{braces} nodes')
+        class_tx = one("SELECT COUNT(*) FROM path_node WHERE domain='treatment' AND ref_entity_id LIKE 'CLS:%'")
+        check('no class-only treatment nodes', class_tx == 0, f'{class_tx} nodes')
+    if 'path_node_dose' in tables():
+        dose_braces = one("SELECT COUNT(*) FROM path_node_dose WHERE dose_text LIKE '%{{%' OR dose_text LIKE '%}}%' OR COALESCE(frequency_text,'') LIKE '%{{%' OR COALESCE(duration_text,'') LIKE '%{{%'")
+        check('no raw review braces in dose text', dose_braces == 0, f'{dose_braces} rows')
+
     # ───── report ─────
     print('\n'.join(notes))
     if skipped:

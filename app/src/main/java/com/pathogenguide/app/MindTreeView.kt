@@ -536,7 +536,7 @@ internal fun MainActivity.renderMindTree(container: LinearLayout, model: PathMod
     bar.addView(detailAction("Trunk only") { mtOpen.clear(); stages.indices.forEach { mtOpen.add("t$it") }; rebuild() })
     (toolbarHost ?: container).addView(bar, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(7) })
     (toolbarHost ?: container).addView(TextView(this).apply {
-        text = mtText("Plain text is from the database; {{dotted text}} was added to fill a gap and needs review. Tap a name for its card, the circle for sub-branches. Pinch to zoom, drag to move.", false)
+        text = "Tap a name for its card, the circle for sub-branches. Pinch to zoom, drag to move."
         textSize = ts(TypeScale.SP_CAPTION_LG)
         setTextColor(muted())
         setLineSpacing(0f, 1.22f)
@@ -556,7 +556,7 @@ private fun MainActivity.buildCell(
     card.background = cellShape(if (b.warn) blend(cardBg(), warnLine, if (dark) 0.20f else 0.14f) else fill, stroke, left)
     card.elevation = dp(1).toFloat()
     val lb = TextView(this).apply {
-        text = (if (b.warn) "\u26a0 " else "") + b.label
+        text = (if (b.warn) "\u26a0 " else "") + cleanDisplayText(b.label)
         textSize = ts(labSp)
         setTypeface(typeface, if (open) Typeface.BOLD else Typeface.NORMAL)
         setTextColor(if (open) cardBg() else fg())
@@ -572,8 +572,9 @@ private fun MainActivity.buildCell(
     card.addView(lb, LinearLayout.LayoutParams(-1, -2))
     if (open) {
         card.addView(View(this).apply { setBackgroundColor(blend(lineColor(), tone, 0.45f)) }, LinearLayout.LayoutParams(-1, dp(1)))
+        if (cleanDisplayText(b.body).isNotBlank()) {
         val body = TextView(this).apply {
-            text = mtText(b.body, b.src.startsWith("Added"))
+            text = mtText(b.body, false)
             textSize = ts(bodySp)
             setTextColor(fg())
             setLineSpacing(0f, 1.28f)
@@ -582,8 +583,9 @@ private fun MainActivity.buildCell(
             linksClickable = true
         }
         card.addView(body, LinearLayout.LayoutParams(-1, -2))
-        card.addView(TextView(this).apply {
-            text = b.src
+        }
+        if (b.src.isNotBlank()) card.addView(TextView(this).apply {
+            text = cleanDisplayText(b.src)
             textSize = ts(TypeScale.SP_NANO_LG)
             setTextColor(muted())
             setPadding(dp(11), 0, dp(11), dp(7))

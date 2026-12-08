@@ -52,17 +52,16 @@ internal fun buildMindStagesCached(model: PathModel): List<MtStage> =
 internal fun invalidateMindStages(conditionId: String) { mtStageCache.remove(conditionId) }
 
 internal fun MtBuildCtx.srcOf(s: PathStep, body: String): String = when {
-    body.contains("{{") -> "Database + added"
-    attr(s, "added") == "1" -> "Added \u00b7 needs review"
-    else -> "Database"
+    body.isNotBlank() && attr(s, "added") == "1" -> "Needs review"
+    attr(s, "added") == "1" -> "Needs review"
+    else -> ""
 }
 
 /** The card text of a step: its detail, then role/switch, then dated timing and expected findings. */
 
 internal fun MtBuildCtx.bodyOf(s: PathStep, withTiming: Boolean): String {
     val sb = StringBuilder()
-    var d = s.detail.trim()
-    d = d.replace("structured dosing rows are not available in the bundled drug data (gap).", "no dose rows are in the bundled data for this entry.")
+    var d = cleanDisplayText(s.detail)
     if (d.length > MT_CARD_BODY_MAX_CHARS) d = d.take(MT_CARD_BODY_MAX_CHARS - 1).trimEnd() + "\u2026"
     if (d.isNotBlank()) sb.append(d)
     when (attr(s, "role")) {
@@ -72,11 +71,10 @@ internal fun MtBuildCtx.bodyOf(s: PathStep, withTiming: Boolean): String {
     if (withTiming) {
         val t = timeOf(s)
         if (t.isNotBlank()) {
-            val derived = attr(s, "timing_src") == "derived"
-            sb.append("\n<b>When:</b> ").append(if (derived) "{{$t}}" else t)
+            sb.append("\n<b>When:</b> ").append(cleanDisplayText(t))
         }
     }
-    model.findings[s.id]?.takeIf { it.isNotEmpty() }?.forEach { sb.append("\n\u2022 ").append(it.text) }
+    model.findings[s.id]?.take(3)?.forEach { sb.append("\n\u2022 ").append(it.text) }
     s.refEntityId?.let { r -> model.names[r]?.let { n -> if (!d.contains(n)) sb.append("\n\u27e6").append(r).append('|').append(n).append(" \u203a\u27e7") } }
     return sb.toString().trim()
 }
@@ -84,16 +82,16 @@ internal fun MtBuildCtx.bodyOf(s: PathStep, withTiming: Boolean): String {
 internal fun MtBuildCtx.doseSubs(s: PathStep): List<MtBranch> = (model.doses[s.id] ?: emptyList()).take(6).map { d ->
     val txt = buildString {
         if (!d.route.isNullOrBlank()) append(d.route).append(' ')
-        append(d.doseText)
+        append(cleanDisplayText(d.doseText))
         d.frequencyText?.takeIf { it.isNotBlank() }?.let { append(", ").append(it) }
         d.durationText?.takeIf { it.isNotBlank() }?.let { append(" \u2014 ").append(it) }
     }
-    MtBranch(popLabel(d.population), txt, if (txt.contains("{{")) "Database + added" else (d.sourceTag?.takeIf { t -> t.isNotBlank() } ?: "Database"))
+    MtBranch(popLabel(d.population), cleanDisplayText(txt), d.sourceTag?.takeIf { t -> t.isNotBlank() } ?: "")
 }
 
 internal fun MtBuildCtx.branchOf(s: PathStep, label: String = mtClean(s.title), subs: List<MtBranch> = emptyList(), withTiming: Boolean = false): MtBranch {
     val b = bodyOf(s, withTiming)
-    return MtBranch(label, b.ifBlank { "Recorded for this condition." }, srcOf(s, b), subs)
+    return MtBranch(label, b, srcOf(s, b), subs)
 }
 
 internal fun MtBuildCtx.leafDesc(s: PathStep): String = mtShort(s.detail.ifBlank { mtClean(s.title) }, 30)
@@ -107,7 +105,7 @@ internal fun MtBuildCtx.stageCause(out: MutableList<MtStage>) {
             if (xs.isEmpty()) return emptyList()
             val head = xs.first()
             val rest = xs.drop(1).map { s -> branchOf(s, label = if (s.refEntityId != null) (model.names[s.refEntityId] ?: mtClean(s.title)) else leafDesc(s)) }
-            return listOf(MtBranch(name, bodyOf(head, false).ifBlank { "Recorded for this condition." }, srcOf(head, head.detail), rest))
+            return listOf(MtBranch(name, bodyOf(head, false), srcOf(head, head.detail), rest))
         }
         val l = side("etiology", "Aetiology")
         val r = side("pathogenesis", "Pathogenesis")
@@ -126,9 +124,9 @@ internal fun MtBuildCtx.stagePresentation(out: MutableList<MtStage>) {
             val branches = mutableListOf<MtBranch>()
             groups.forEach { (g, xs) ->
                 val subs = xs.map { s -> branchOf(s, withTiming = true) }
-                branches.add(MtBranch(g, "${xs.size} feature${if (xs.size == 1) "" else "s"}. Open the sub-branches for each, with timing.", "Database + added", subs))
+                branches.add(MtBranch(g, xs.joinToString(" · ") { mtClean(it.title) }.take(140), "", subs))
             }
-            if (groups.size == 1) branches.add(MtBranch("Onset", "{{${ph.timingLabel.ifBlank { "Onset varies" }}}}", "Database + added"))
+            if (groups.size == 1) branches.add(MtBranch("Onset", cleanDisplayText(ph.timingLabel.ifBlank { "Onset varies" }), ""))
             val l = branches.filterIndexed { i, _ -> i % 2 == 0 }
             val r = branches.filterIndexed { i, _ -> i % 2 == 1 }
             out.add(MtStage("pat", "Presentation", "Clinical presentation", ph.timingLabel, l, r))
@@ -146,9 +144,9 @@ internal fun MtBuildCtx.stageDiagnosis(out: MutableList<MtStage>) {
             val ls = steps.filter { it !in rs }.sortedBy { if (it.category == "gold_standard") 0 else 1 }
             val l = if (ls.isEmpty()) emptyList() else listOf(MtBranch("Investigations",
                 (if (ls.first().category == "gold_standard") "<b>Gold standard:</b> " else "") + mtShort(ls.first().detail.ifBlank { mtClean(ls.first().title) }, 160),
-                "Database", ls.map { s -> branchOf(s, label = leafDesc(s)) }))
+                "", ls.map { s -> branchOf(s, label = leafDesc(s)) }))
             val r = if (rs.isEmpty()) emptyList() else listOf(MtBranch("Criteria",
-                mtShort(rs.first().detail.ifBlank { mtClean(rs.first().title) }, 220), "Database", rs.map { s -> branchOf(s, label = leafDesc(s)) }))
+                mtShort(rs.first().detail.ifBlank { mtClean(rs.first().title) }, 220), "", rs.map { s -> branchOf(s, label = leafDesc(s)) }))
             if (l.isNotEmpty() || r.isNotEmpty()) out.add(MtStage("dx", "Diagnosis", "Diagnose", ph.timingLabel, l, r))
         }
     }
@@ -220,7 +218,7 @@ internal fun MtBuildCtx.stageFollowup(out: MutableList<MtStage>) {
             val prog = steps.filter { it.title.startsWith("Prognosis", true) }
             val fol = steps.filter { it !in prog }
             fun side(name: String, xs: List<PathStep>): List<MtBranch> =
-                if (xs.isEmpty()) emptyList() else listOf(MtBranch(name, bodyOf(xs.first(), false).ifBlank { "Recorded for this condition." }, srcOf(xs.first(), xs.first().detail),
+                if (xs.isEmpty()) emptyList() else listOf(MtBranch(name, bodyOf(xs.first(), false), srcOf(xs.first(), xs.first().detail),
                     xs.drop(1).map { s -> branchOf(s, label = leafDesc(s)) }))
             out.add(MtStage("exp", "Follow-up", "Follow-up and prognosis", ph.timingLabel, side("Prognosis", prog), side("Follow-up", fol)))
         }
@@ -264,11 +262,11 @@ private fun localBranch(s: PathStep, kidsByParent: Map<Long, List<PathStep>>): M
  * shipped maps (findings, doses, attributes), whose ids collide with local ids. */
 private fun localBody(s: PathStep): String {
     val sb = StringBuilder()
-    val d = s.detail.trim()
+    val d = cleanDisplayText(s.detail)
     if (d.length > MT_CARD_BODY_MAX_CHARS) sb.append(d.take(MT_CARD_BODY_MAX_CHARS - 1).trimEnd()).append("…")
     else if (d.isNotBlank()) sb.append(d)
     val t = s.timingLabel.trim()
     if (t.isNotBlank()) sb.append("\n<b>When:</b> ").append(t)
-    return sb.toString().trim().ifBlank { "Recorded for this condition." }
+    return cleanDisplayText(sb.toString())
 }
 

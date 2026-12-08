@@ -88,11 +88,11 @@ internal fun shippedChildren(model: PathModel): Map<Long, List<PathStep>> =
  *  a synthesized fallback (title + timing + lead of the notes) so Summary mode works for
  *  user-authored rows too. */
 internal fun PathModel.summaryOf(step: PathStep): String {
-    if (step.shipped) attrs[step.id]?.firstOrNull { it.key == "summary" }?.let { return it.value }
+    if (step.shipped) attrs[step.id]?.firstOrNull { it.key == "summary" }?.let { return cleanDisplayText(it.value) }
     val lead = step.detail.noAdded().trim().replace(Regex("\\s+"), " ")
     return buildString {
-        append(step.title)
-        if (step.timingLabel.isNotBlank()) append("  [").append(step.timingLabel).append(']')
+        append(cleanDisplayText(step.title))
+        if (step.timingLabel.isNotBlank()) append("  [").append(cleanDisplayText(step.timingLabel)).append(']')
         if (lead.isNotEmpty()) append(" — ").append(if (lead.length > 140) lead.take(139).trimEnd() + "…" else lead)
     }
 }
@@ -106,8 +106,8 @@ internal fun MainActivity.pathPhaseCell(model: PathModel, phase: PathStep, full:
         val pad = "  ".repeat(depth)
         val head = StringBuilder(pad).append(if (depth == 0) "• " else "– ")
         if (full) {
-            head.append(step.title)
-            if (step.timingLabel.isNotBlank()) head.append("  [").append(step.timingLabel).append(']')
+            head.append(cleanDisplayText(step.title))
+            if (step.timingLabel.isNotBlank()) head.append("  [").append(cleanDisplayText(step.timingLabel)).append(']')
             if (step.category.isNotBlank()) head.append("  (").append(carePathCategoryLabel(step.category)).append(')')
             if (step.line.isNotBlank()) head.append("  (").append(lineDisplay(step.line)).append(')')
             out.add(head.toString())
@@ -256,7 +256,7 @@ internal fun MainActivity.carePathContent(container: LinearLayout, model: PathMo
                 setTextColor(accent())
             })
             addView(TextView(this@carePathContent).apply {
-                text = "This timeline was derived automatically from the bundled sources (each step quotes the text it came from). It is not a reviewed guideline: check the timing and content, confirm the steps you trust and correct the rest against local protocols before clinical use."
+                text = "Needs review — confirm against local protocols before clinical use. References are packed at the end of the detail page."
                 textSize = ts(TypeScale.SP_LABEL_LG)
                 setTextColor(fg())
                 setLineSpacing(0f, 1.25f)
@@ -272,12 +272,6 @@ internal fun MainActivity.carePathContent(container: LinearLayout, model: PathMo
     foot.addView(detailAction("Add top-level step") { showStepEditor(model, null, null, "step") })
     if (model.local.isNotEmpty()) foot.addView(detailAction("Rebuild draft") { confirmRebuild(model) })
     container.addView(foot, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(6) })
-    container.addView(TextView(this).apply {
-        text = "Bundled steps ship with the database and cannot be edited; your own steps are stored on this device only and appear under them."
-        textSize = ts(TypeScale.SP_NANO_LG)
-        setTextColor(muted())
-        setPadding(0, dp(10), 0, 0)
-    }, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(12) })
 }
 
 // ───────────── tree rendering ─────────────
@@ -561,7 +555,7 @@ private fun MainActivity.stepRow(step: PathStep, depth: Int, childCount: Int, mo
         }, LinearLayout.LayoutParams(dp(34), dp(34)).apply { marginEnd = dp(5) })
     }
     headRow.addView(TextView(this).apply {
-        text = step.title
+        text = cleanDisplayText(step.title)
         textSize = ts(if (step.isPhase) TypeScale.SP_BODY_MD else TypeScale.SP_BODY_SM)
         setTypeface(typeface, if (step.isPhase) Typeface.BOLD else Typeface.NORMAL)
         setTextColor(fg())
@@ -577,11 +571,7 @@ private fun MainActivity.stepRow(step: PathStep, depth: Int, childCount: Int, mo
         val refName = model.names[step.refEntityId] ?: step.refEntityId ?: ""
         tags.addView(refChip(step.refEntityId ?: "", refName))
     }
-    if (step.domain.isNotBlank()) tags.addView(miniTag(domainDisplay(step.domain), muted()))
-    if (step.category.isNotBlank()) tags.addView(miniTag(carePathCategoryLabel(step.category), primary()))
     if (step.line.isNotBlank()) tags.addView(miniTag(lineDisplay(step.line), primary()))
-    if (step.severity.isNotBlank()) tags.addView(miniTag(severityDisplay(step.severity),
-        if (step.severity == "life_threatening") catAccent() else muted()))
     if (step.population.isNotBlank() && step.population != "any") tags.addView(miniTag(populationDisplay(step.population), muted()))
     tags.addView(miniTag(
         when {
@@ -595,10 +585,9 @@ private fun MainActivity.stepRow(step: PathStep, depth: Int, childCount: Int, mo
         },
         if (step.shipped && step.reviewStatus == 1) catAccent() else muted()
     ))
-    if (step.refRelation.isNotBlank() && step.refRelation != "manual") tags.addView(miniTag("derived from ${step.refRelation}", muted()))
     card.addView(tags, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(7) })
 
-    if (step.detail.isNotBlank()) {
+    if (cleanDisplayText(step.detail).isNotBlank()) {
         card.addView(TextView(this).apply {
             text = step.detail.noAdded()
             textSize = ts(TypeScale.SP_LABEL_LG)
@@ -614,7 +603,7 @@ private fun MainActivity.stepRow(step: PathStep, depth: Int, childCount: Int, mo
     val findings = model.findings[step.id]
     if (!findings.isNullOrEmpty()) {
         card.addView(TextView(this).apply {
-            text = "Expected findings\n" + findings.joinToString("\n") { "\u2022 " + it.text }
+            text = "Expected findings\n" + findings.joinToString("\n") { "\u2022 " + cleanDisplayText(it.text) }
             textSize = ts(TypeScale.SP_LABEL)
             setTextColor(fg())
             setLineSpacing(0f, 1.2f)
@@ -627,12 +616,12 @@ private fun MainActivity.stepRow(step: PathStep, depth: Int, childCount: Int, mo
             val pop = populationDisplay(d.population)
             buildString {
                 append("\u2022 ")
-                if (pop.isNotBlank()) append(pop).append(": ")
-                if (!d.route.isNullOrBlank()) append(d.route).append(" ")
-                append(d.doseText.noAdded())
-                d.frequencyText?.takeIf { it.isNotBlank() }?.let { append(", ").append(it.noAdded()) }
-                d.durationText?.takeIf { it.isNotBlank() }?.let { append(" \u2014 ").append(it.noAdded()) }
-                d.sourceTag?.takeIf { it.isNotBlank() }?.let { append("  (").append(it).append(')') }
+                if (pop.isNotBlank()) append(pop).append(" · ")
+                if (!d.route.isNullOrBlank()) append(cleanDisplayText(d.route)).append(" · ")
+                append(cleanDisplayText(d.doseText))
+                d.frequencyText?.takeIf { it.isNotBlank() }?.let { append(" · ").append(it.noAdded()) }
+                d.durationText?.takeIf { it.isNotBlank() }?.let { append(" · ").append(it.noAdded()) }
+                if (d.maxDaily != null) append(" · max ").append(d.maxDaily).append(" ").append(d.maxUnit.orEmpty())
             }
         }
         card.addView(TextView(this).apply {
@@ -653,25 +642,6 @@ private fun MainActivity.stepRow(step: PathStep, depth: Int, childCount: Int, mo
             setPadding(0, dp(5), 0, 0)
         }, LinearLayout.LayoutParams(-1, -2))
     }
-    val provs = model.sources[step.id]
-    if (!provs.isNullOrEmpty()) {
-        val lines = provs.take(3).map { p ->
-            buildString {
-                append("\u2022 ").append(p.source)
-                p.quote?.takeIf { it.isNotBlank() }?.let { append(" — \u201c").append(if (it.length > 220) it.take(219) + "…" else it).append('\u201d') }
-            }
-        }
-        val extra = provs.size - 3
-        card.addView(TextView(this).apply {
-            text = "Source" + (if (provs.size == 1) "" else "s (" + provs.size + ")") + "\n" +
-                lines.joinToString("\n") + (if (extra > 0) "\n\u2022 +$extra more" else "")
-            textSize = ts(TypeScale.SP_CAPTION)
-            setTextColor(muted())
-            setLineSpacing(0f, 1.15f)
-            setPadding(0, dp(6), 0, 0)
-        }, LinearLayout.LayoutParams(-1, -2))
-    }
-
     if (!step.shipped) {
         val acts = FlowLayout(this).apply { horizontalGap = dp(5); verticalGap = dp(4) }
         acts.addView(detailAction("Edit") { showStepEditor(model, step, step.parentId, step.kind) })
@@ -686,13 +656,6 @@ private fun MainActivity.stepRow(step: PathStep, depth: Int, childCount: Int, mo
         })
         acts.addView(detailAction("Delete") { pathDelete(step.id, step.title) })
         card.addView(acts, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(7) })
-    } else {
-        card.addView(TextView(this).apply {
-            text = "Bundled step — read-only."
-            textSize = ts(TypeScale.SP_NANO)
-            setTextColor(muted())
-            setPadding(0, dp(6), 0, 0)
-        }, LinearLayout.LayoutParams(-1, -2))
     }
 
     row.addView(card, LinearLayout.LayoutParams(0, -2, 1f))

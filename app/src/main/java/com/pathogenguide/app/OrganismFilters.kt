@@ -172,7 +172,7 @@ private fun MainActivity.buildOrganismChips(d: OrganismChipData) {
             renderHome(false)
         })
     }
-    categoryRow.addView(sectionChips("1 · PATHOGEN GROUP", pathogenChips))
+    categoryRow.addView(sectionChips("1 · ORGANISM GROUP", pathogenChips))
 
     val categorySection = LinearLayout(this).apply {
         orientation = LinearLayout.VERTICAL
@@ -180,33 +180,22 @@ private fun MainActivity.buildOrganismChips(d: OrganismChipData) {
     }
     val scope = selectedPathogen?.label?.uppercase(Locale.US) ?: "ALL PATHOGENS"
     categorySection.addView(categoryLabelView("2 · SUBCATEGORY — $scope"))
-    categorySection.addView(
-        hierarchyGrid(
-            listOf(
-                categoryChip("All categories  ${d.allCategories}", category == "All") {
-                    category = "All"; renderHome(false)
-                }
-            )
-        )
-    )
     if (d.categories.isEmpty()) {
         categorySection.addView(noTags("No subcategories match the current filters."))
     } else {
+        val categoryChips = ArrayList<View>()
+        categoryChips.add(categoryChip("All categories  ${d.allCategories}", category == "All") {
+            category = "All"; renderHome(false)
+        })
         FilterHierarchy.organismCategoryGroups(d.categories, d.parents, pathogenType, typeLabels)
-            .forEach { group ->
-                categorySection.addView(hierarchyGroupHeading(group.label))
-                categorySection.addView(
-                    hierarchyGrid(group.options.map { option ->
-                        categoryChip("${option.label}  ${option.count}", category == option.id) {
-                            category = option.id
-                            // Selecting a subcategory also selects its pathogen group, so the
-                            // path always reads group › subcategory.
-                            d.parents[option.id]?.let { pathogenType = it }
-                            renderHome(false)
-                        }
-                    })
-                )
+            .flatMap { it.options }.forEach { option ->
+                categoryChips.add(categoryChip("${option.label}  ${option.count}", category == option.id) {
+                    category = option.id
+                    d.parents[option.id]?.let { pathogenType = it }
+                    renderHome(false)
+                })
             }
+        categorySection.addView(slidingOptions(categoryChips))
     }
     categoryRow.addView(categorySection)
 }

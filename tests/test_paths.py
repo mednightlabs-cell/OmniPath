@@ -246,7 +246,8 @@ class ShippedDatabaseTests(unittest.TestCase):
         # v34: step summaries are derived by the app (PathModel.summaryOf), so none are stored.
         # v38: only the gap-fill keys may exist (added / timing_src / role / switch / group)
         # v40 (item 21): confidence scoring adds 'confidence' and 'source_quality' on gap-filled nodes.
-        self.assertEqual(q("SELECT COUNT(*) FROM path_attr WHERE key NOT IN ('added','timing_src','role','switch','group','confidence','source_quality')"), 0)
+        # v49: ranked class expansion adds 'rank' and 'expanded_from_class' provenance attrs.
+        self.assertEqual(q("SELECT COUNT(*) FROM path_attr WHERE key NOT IN ('added','timing_src','role','switch','group','confidence','source_quality','rank','expanded_from_class')"), 0)
         # v34: every condition is either graded (severity + timing) or an ungraded concept.
         graded = q("SELECT COUNT(DISTINCT entity_id) FROM facet WHERE kind = 'severity'")
         self.assertEqual(q("SELECT COUNT(*) FROM entity WHERE type = 'CON'") - graded, 55)

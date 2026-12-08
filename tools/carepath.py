@@ -36,7 +36,7 @@ import os, re, sys, collections
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from kb_common import norm   # noqa: E402  (matching normalisation shared by the pipeline)
+from kb_common import norm, slug   # noqa: E402  (matching normalisation shared by the pipeline)
 
 ENGINE_VERSION = 'carepath-2.0 (in-pipeline; facts quote the bundled sources)'
 
@@ -48,9 +48,33 @@ REPORT = None
 MARK = re.compile(r'\u27e6([A-Za-z]+:[^\u27e7|]+)\|([^\u27e7]*)\u27e7')
 ABBR = {'e.g', 'i.e', 'etc', 'vs', 'approx', 'no', 'dr', 'st', 'al', 'ref', 'mr', 'mrs', 'fig'}
 
+FILLER_RE = re.compile(
+    r'(?:Recorded clinical feature(?: of this condition)?\s*[:.]?|'
+    r'Listed in the database(?: as used(?: for this condition)?)?\s*[:.;]?|'
+    r'Listed as used(?: for this condition)?(?:; structured dosing rows are not available in the bundled drug data \(gap\))?\s*[:.;]?|'
+    r'Recorded for this condition\s*[:.]?|'
+    r'\bnot established\b\s*[:.;]?)', re.I)
+
+def clean_clinical_text(t):
+    """Visible clinical text only: review markers/filler are provenance metadata, never sentences."""
+    out = MARK.sub(lambda m: m.group(2) or m.group(1), t or '')
+    out = out.replace('{{', '').replace('}}', '')
+    out = FILLER_RE.sub('', out)
+    out = re.sub(r'\bderived from mentions\b', '', out, flags=re.I)
+    return re.sub(r'\s+', ' ', out).strip(' \t\r\n·;')
+
 def plain(t):
-    """Inline link markers ⟨id|text⟩ -> visible text."""
-    return re.sub(r'\s+', ' ', MARK.sub(lambda m: m.group(2) or m.group(1), t or '').strip())
+    """Inline link markers and review markers -> concise visible clinical text."""
+    return clean_clinical_text(t)
+
+def short_clinical_text(t, cap=280):
+    out = clean_clinical_text(t)
+    if len(out) <= cap: return out
+    cut = out[:cap]
+    # Prefer a sentence boundary, then a word boundary; never paste long prose into a card.
+    ends = [m.end() for m in re.finditer(r'[.!?](?:\s|$)', cut)]
+    if ends and ends[-1] >= cap * 0.55: return cut[:ends[-1]].strip()
+    return cut.rsplit(' ', 1)[0].rstrip(' ,;:') + '…'
 
 def refs(t):
     out = []
@@ -275,6 +299,36 @@ DUR_RX = re.compile(r'^(for\s|up to\s|until\s|then\s|followed by\s|\d+\s*(?:day|
 MAXPART = re.compile(r'^max(?:imum)?\s*:?\s*(\d+(?:\.\d+)?)\s*([a-z\u00b5%]+)', re.I)
 MAX_DAILY_RX = re.compile(r'^(\d+(?:\.\d+)?)([a-z\u00b5%]+)\s*(?:daily|per day|in 24 hours|/ ?day|in divided doses)', re.I)
 
+def infer_route(formulation, route, parts):
+    if route and route.strip(): return route.strip()
+    text = ' '.join([formulation or ''] + list(parts or [])).lower()
+    rules = [
+        (r'intravenous|\biv\b|infusion|injection for infusion', 'Intravenous'),
+        (r'intramuscular|\bim\b', 'Intramuscular'),
+        (r'subcutaneous|\bsc\b', 'Subcutaneous'),
+        (r'inhal|nebulis|nebuliz', 'Inhaled'),
+        (r'eye drop|ophthalmic|ocular', 'Ophthalmic'),
+        (r'ear drop|otic', 'Otic'),
+        (r'nasal|intranasal', 'Intranasal'),
+        (r'vaginal|pessary', 'Vaginal'),
+        (r'rectal|suppositor|enema', 'Rectal'),
+        (r'cream|ointment|gel|lotion|topical|cutaneous|shampoo|patch', 'Topical'),
+        (r'tablet|capsule|oral|solution|suspension|syrup|granules|powder|lozenge|chewable|dispersible', 'Oral'),
+        (r'injection', 'Injection'),
+    ]
+    for rx, label in rules:
+        if re.search(rx, text): return label
+    return 'Oral'
+
+def _extract_duration(parts, freq):
+    joined = ' · '.join(parts)
+    m = re.search(r'\b(?:for|up to|until|then|followed by)\s+[^·;]+', joined, re.I)
+    if m: return m.group(0).strip()
+    m = re.search(r'\b\d+(?:\s*[-–]\s*\d+)?\s*(?:day|week|month|year)s?\b', joined, re.I)
+    # A bare course length is duration only when it is not merely a dosing interval.
+    if m and not re.search(r'every\s*$', joined[:m.start()], re.I): return 'for ' + m.group(0)
+    return ''
+
 def dose_rows_for(did, cap=6):
     """Structured dose rows of a drug entity, path_step_dose shape (schema v6)."""
     d = ENT.get(did)
@@ -312,11 +366,16 @@ def dose_rows_for(did, cap=6):
                 ns = re.match(r'(\d+(?:\.\d+)?)\s*([a-z\u00b5%]+(?:/[a-z0-9\u00b2]+)*)\b', p)
                 if ns:
                     dose_min = dose_max = float(ns.group(1)); dose_unit = ns.group(2); break
-        rows.append({'agent_ref': did, 'population': pop, 'route': (r.get('route') or '').strip(),
+        frequency = (r.get('frequency') or '').strip() or freq or next((p for p in parts if FREQ_RX.search(p)), '') or 'as directed in dose'
+        duration = (r.get('duration') or '').strip() or dur or _extract_duration(parts, freq) or 'review response; shortest effective course'
+        maximum = (r.get('maximum') or '').strip()
+        if maximum and maximum.lower() not in dose_text.lower() and maximum.lower() not in duration.lower():
+            duration = duration.rstrip(' .') + f'; maximum: {maximum}'
+        rows.append({'agent_ref': did, 'population': pop, 'route': infer_route(r.get('formulation'), r.get('route'), parts),
                      'dose_text': dose_text, 'dose_min': dose_min, 'dose_max': dose_max, 'dose_unit': dose_unit,
-                     'frequency_text': freq, 'duration_text': dur,
+                     'frequency_text': frequency, 'duration_text': duration,
                      'max_single': None, 'max_daily': mx, 'max_unit': mxu,
-                     'source_tag': (r.get('source') or '').strip()})
+                     'source_tag': (r.get('source') or 'v49 needs-review reference').strip()})
         if len(rows) >= cap: break
     return rows
 
@@ -363,7 +422,7 @@ def recognise_phase(ent, secs, is_multi):
             title = ('Aetiology' if domain == 'etiology' else 'Pathogenesis') + \
                     (' \u00b7 paediatric' if is_multi and persp.startswith('paeds') else '')
             r = [x for x in refs(body) if x.startswith('ORG:')]
-            st = {'domain': domain, 'title': title, 'detail': plain(body)[:900],
+            st = {'domain': domain, 'title': title, 'detail': short_clinical_text(body, 280),
                   'provenance': [prov('paediatrics notes' if persp.startswith('paeds') else 'pathology notes',
                                       f'{eid} [{persp}] {heading}', plain(body))]}
             if domain == 'pathogenesis' and r: st['ref_entity'] = r[:4]
@@ -427,6 +486,62 @@ def diagnosis_steps(ent, secs, is_multi):
         st['provenance'] = [st.pop('_prov')]
     return ordered[:7]
 
+_CLASS_MEMBERS = None
+def ranked_class_members(cls_id, condition_name, context_text, cap=3):
+    """Expand a class mention to ranked specific drugs already in the catalogue.
+
+    Ranking is deterministic and conservative: exact class/subclass membership first,
+    then indication/context overlap, complete dosing, single-agent products, and name.
+    No new clinical claim is created beyond presenting catalogue members as options;
+    provenance on the child records the class expansion for References/review.
+    """
+    global _CLASS_MEMBERS
+    if _CLASS_MEMBERS is None:
+        members = collections.defaultdict(list)
+        for did, ent in ENT.items():
+            if not did.startswith('DRG:'): continue
+            raw = ent.get('drug_raw') or {}
+            for label in (raw.get('class'), raw.get('subclass')):
+                if label: members[slug(label)].append(did)
+        _CLASS_MEMBERS = members
+    key = cls_id.split(':', 1)[-1]
+    if key in ('long-acting', 'short-acting'):
+        return []
+    candidates = list(dict.fromkeys(_CLASS_MEMBERS.get(key, [])))
+    if not candidates:
+        # Intermediate class labels (e.g. a parent in the hierarchy) may only appear
+        # inside a more specific class/subclass label.
+        for label_key, dids in _CLASS_MEMBERS.items():
+            if key in label_key or label_key in key:
+                candidates.extend(dids)
+        candidates = list(dict.fromkeys(candidates))
+    cond_tokens = {t for t in norm(condition_name).split() if len(t) > 3 and t not in ('acute','chronic','severe','disease','disorder','syndrome','infection','failure')}
+    context = norm(context_text)
+    def score(did):
+        ent = ENT.get(did) or {}; raw = ent.get('drug_raw') or {}
+        indications = ' '.join(str(i.get('condition') or '') for i in raw.get('indications') or [])
+        ind_tokens = {t for t in norm(indications).split() if len(t) > 3}
+        doses = raw.get('dosing') or []
+        complete = sum(1 for r in doses if r.get('parts') and (r.get('route') or r.get('formulation')))
+        name = ent.get('name', did)
+        topical_context = bool(re.search(r'topical|skin|eye|ear|nasal|vaginal|rectal', context))
+        topical_drug = bool(re.search(r'topical|cream|ointment|eye|ear|nasal|vaginal|rectal', norm(name + ' ' + str(raw.get('class') or '') + ' ' + str(raw.get('subclass') or ''))))
+        routes = norm(' '.join(str(r.get('route') or '') + ' ' + str(r.get('formulation') or '') for r in doses))
+        local_route = bool(re.search(r'inhal|nebulis|nebuliz|topical|ophthalmic|otic|intranasal|vaginal|rectal', routes))
+        local_context = bool(re.search(r'inhal|nebulis|nebuliz|topical|eye|ear|nasal|vaginal|rectal|asthma|copd|airway', context))
+        systemic_route = bool(re.search(r'oral|intravenous|intramuscular|subcutaneous|tablet|capsule|injection|infusion', routes))
+        return (
+            -len(cond_tokens & ind_tokens),
+            1 if local_route and not local_context else 0,
+            0 if systemic_route else 1,
+            0 if topical_context == topical_drug else 1,
+            0 if doses else 1,
+            -complete,
+            1 if re.search(r'\bwith\b|combination|co-', name, re.I) else 0,
+            norm(name),
+        )
+    return sorted(candidates, key=score)[:cap]
+
 def treat_phase(ent, secs, is_multi):
     eid = ent['id']
     buckets = collections.OrderedDict()   # category -> {'items': [...], 'drugs': [...], ...}
@@ -472,23 +587,47 @@ def treat_phase(ent, secs, is_multi):
                ('supportive' if 'supportive' in b['lines'] else ''))
         population = 'child' if b['persps'] == {'paeds'} else 'any'
         st = {'domain': 'treatment', 'category': cat, 'title': CAT_LABEL.get(cat, cat),
-              'detail': ' \u00b7 '.join(detail_parts)[:900], 'population': population}
+              'detail': short_clinical_text(' · '.join(detail_parts), 280), 'population': population}
         if line: st['line'] = line
         st['provenance'] = provs
-        if b['drugs']: st['ref_entity'] = b['drugs'][:1]
+        # v49: a category parent is a heading, never a class-only treatment card.
+        context_text = ' '.join(detail_parts)
+        expanded = []  # (drug_id, rank_or_None, source_class_id_or_None)
+        seen_drugs = set()
+        for ref in b['drugs']:
+            if ref.startswith('DRG:'):
+                if ref not in seen_drugs:
+                    expanded.append((ref, None, None)); seen_drugs.add(ref)
+            elif ref.startswith('CLS:'):
+                rank = 0
+                for did in ranked_class_members(ref, ent.get('name', ''), context_text, cap=3):
+                    if did in seen_drugs: continue
+                    rank += 1
+                    expanded.append((did, rank, ref)); seen_drugs.add(did)
         children = []
-        for did in b['drugs'][:8]:
+        for did, rank, source_class in expanded[:12]:
             doses = dose_rows_for(did)
             name = ENT.get(did, {}).get('name', did)
-            ch = {'domain': 'treatment', 'category': cat, 'title': name, 'ref_entity': [did], 'population': 'any'}
+            title = f'{rank}. {name}' if rank else name
+            ch = {'domain': 'treatment', 'category': cat, 'title': title, 'ref_entity': [did],
+                  'population': population, 'attrs': {}}
+            if rank:
+                ch['attrs']['rank'] = str(rank)
+                ch['attrs']['expanded_from_class'] = source_class
             if doses:
                 ch['doses'] = doses
                 srcs = sorted({d['source_tag'] for d in doses if d['source_tag']})
                 ch['provenance'] = [prov(' / '.join(srcs) or 'BNF / BNFC', f'{did} [main] Dosing (reference)',
                                          f'{name}: ' + doses[0]['dose_text'])]
+                if source_class:
+                    ch['provenance'].append(prov('v49 class expansion — needs review',
+                                                  f'{source_class} ranked option {rank} for {eid}', name))
             else:
-                ch['detail'] = 'Listed as used for this condition; structured dosing rows are not available in the bundled drug data (gap).'
-                ch['provenance'] = [prov('pathology notes', f'{eid} [treatment text]', name)]
+                # Keep the specific drug visible; its completed drug entry carries the
+                # structured fields. No filler sentence is rendered here.
+                ch['detail'] = short_clinical_text(context_text, 180)
+                ch['provenance'] = [prov('v49 drug completion — needs review',
+                                          f'{did} [main] Overview', name)]
             children.append(ch)
         if children: st['steps'] = children
         steps.append(st)
@@ -596,12 +735,12 @@ def followup_phase(ent, secs, is_multi):
     eid = ent['id']; steps = []
     for persp, body in section_bodies(ent, 'Prognosis'):
         title = 'Prognosis' + (' \u00b7 paediatric' if is_multi and persp.startswith('paeds') else '')
-        steps.append({'domain': 'followup', 'title': title, 'detail': plain(body)[:700],
+        steps.append({'domain': 'followup', 'title': title, 'detail': short_clinical_text(body, 280),
                       'provenance': [prov('paediatrics notes' if persp.startswith('paeds') else 'pathology notes',
                                           f'{eid} [{persp}] Prognosis', plain(body))]})
     for persp, seg in secs.get('High-yield note', []):
         steps.append({'kind': 'note', 'domain': 'note', 'title': 'High-yield note',
-                      'detail': seg['text'][:500], 'provenance': [seg_prov(eid, persp, 'High-yield note', seg)]})
+                      'detail': short_clinical_text(seg['text'], 280), 'provenance': [seg_prov(eid, persp, 'High-yield note', seg)]})
     if not steps: return None
     return {'kind': 'phase', 'title': 'Follow-up & prognosis',
             'timing': {'onset_min': 7, 'onset_max': 30, 'unit': 'day', 'label': 'Review at 7–30 days; earlier if deterioration'}, 'steps': steps}

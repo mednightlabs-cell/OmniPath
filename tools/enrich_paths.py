@@ -6,6 +6,12 @@ data-src/condition_timeline.json. Anything derived or added is flagged ({{..}} t
 attr added=1 / timing_src=derived|curated) so the UI shows it with dotted underline."""
 import hashlib, json, os, re
 
+def clean_text(t):
+    out = (t or '').replace('{{', '').replace('}}', '')
+    out = re.sub(r'Recorded clinical feature(?: of this condition)?\s*[:.]?|Listed in the database(?: as used(?: for this condition)?)?\s*[:.;]?|Listed as used(?: for this condition)?(?:; structured dosing rows are not available in the bundled drug data \(gap\))?\s*[:.;]?|\bnot established\b\s*[:.;]?', '', out, flags=re.I)
+    return re.sub(r'\s+', ' ', out).strip(' ·;')
+
+
 SRC = 'omni-fill-v41'
 
 # v40 (item 21): a 0–1 confidence for each gap-filled node, packed into path_node_attr (option B:
@@ -61,9 +67,9 @@ class W:
         d.execute('INSERT INTO path_node(node_id,node_key,path_id,parent_id,kind,title,detail,ref_entity_id,'
                   'timing_label,timing_sort,line,review_status,domain,category,population,onset_min,onset_max,'
                   "time_unit,severity,attrs,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,'','draft',?,?,'any',?,?,?,'','{}',0,0)",
-                  (nid, key, pid, parent, kind, title, detail, ref, label, sort, domain, cat, omin, omax, unit))
+                  (nid, key, pid, parent, kind, clean_text(title), clean_text(detail), ref, clean_text(label), sort, domain, cat, omin, omax, unit))
         for k, v in (attrs or {}).items():
-            d.execute('INSERT OR REPLACE INTO path_node_attr VALUES (?,?,?)', (nid, k, str(v)))
+            d.execute('INSERT OR REPLACE INTO path_node_attr VALUES (?,?,?)', (nid, k, clean_text(str(v))))
         sid = SRC if prov[0] == 'omni-fill' else prov[0]
         d.execute('INSERT INTO path_node_source VALUES (?,?,?,?)', (nid, 0, sid, prov[1]))
         self.new += 1
@@ -71,13 +77,13 @@ class W:
 
     def timing(self, nid, label, omin, omax, unit, src):
         self.d.execute('UPDATE path_node SET timing_label=?,onset_min=?,onset_max=?,time_unit=? WHERE node_id=?',
-                       (label, omin, omax, unit, nid))
+                       (clean_text(label), omin, omax, unit, nid))
         self.d.execute('INSERT OR REPLACE INTO path_node_attr VALUES (?,?,?)', (nid, 'timing_src', src))
 
     def dose(self, nid, agent, pop, route, text, freq, dur, ordn, tag='Omni Path v38 (added)'):
         self.d.execute('INSERT INTO path_node_dose(node_id,agent_ref,population,route,dose_text,frequency_text,'
                        'duration_text,source_tag,ord) VALUES (?,?,?,?,?,?,?,?,?)',
-                       (nid, agent, pop, route, text, freq, dur, tag, ordn))
+                       (nid, agent, pop, route, clean_text(text), clean_text(freq), clean_text(dur), tag, ordn))
 
 
 def assert_timeline_keys_exist(timeline, condition_ids, report):
@@ -96,6 +102,73 @@ def assert_timeline_keys_exist(timeline, condition_ids, report):
                          + '\n  '.join(unknown))
 
 
+def _pharma_dosing(timeline_path):
+    """Map canonical drug name -> structured pharma dosing rows (v49 backfill)."""
+    root = os.path.dirname(os.path.dirname(os.path.abspath(timeline_path)))
+    path = os.path.join(root, 'data-src', 'pharma.json')
+    if not os.path.exists(path):
+        return {}
+    try:
+        data = json.load(open(path, encoding='utf-8'))
+    except Exception:
+        return {}
+    return {d.get('generic_name', '').strip().lower(): d.get('dosing') or []
+            for d in data.get('drugs') or []}
+
+def _pharma_records(timeline_path):
+    root = os.path.dirname(os.path.dirname(os.path.abspath(timeline_path)))
+    path = os.path.join(root, 'data-src', 'pharma.json')
+    if not os.path.exists(path): return {}
+    try: data = json.load(open(path, encoding='utf-8'))
+    except Exception: return {}
+    return {d.get('generic_name','').strip().lower(): d for d in data.get('drugs') or []}
+
+def _backfill_drug_doses(d, w, pharma):
+    """Every rendered specific-drug treatment gets structured dose rows.
+
+    Carepath/enrich may create a DRG treatment from a TREATS edge before any
+    path dose row exists for that agent. The completed pharma entry is the
+    source of truth, so copy its first rows here instead of rendering a
+    drug name with no dose/route/frequency/duration/maximum/population.
+    """
+    added = 0
+    nodes = d.execute(
+        "SELECT n.node_id,n.ref_entity_id,e.canonical_name FROM path_node n "
+        "LEFT JOIN k_entity e ON e.entity_id=n.ref_entity_id "
+        "WHERE n.domain='treatment' AND n.ref_entity_id LIKE 'DRG:%' "
+        "AND NOT EXISTS (SELECT 1 FROM path_node_dose x WHERE x.node_id=n.node_id)").fetchall()
+    for nid, did, name in nodes:
+        rows = pharma.get((name or '').strip().lower()) or []
+        # Fallback: copy any existing path dose row for the same agent.
+        if not rows:
+            existing = d.execute(
+                'SELECT population,route,dose_text,frequency_text,duration_text,source_tag '
+                'FROM path_node_dose WHERE agent_ref=? ORDER BY dose_id LIMIT 3', (did,)).fetchall()
+            for k, r in enumerate(existing):
+                w.dose(nid, did, r[0] or 'any', r[1] or 'Oral', r[2],
+                       r[3] or 'as directed in dose',
+                       r[4] or 'review response; shortest effective course', k,
+                       r[5] or 'v49 needs-review reference')
+                added += 1
+            continue
+        for k, r in enumerate(rows[:3]):
+            parts = [str(x).strip() for x in (r.get('parts') or []) if str(x).strip()]
+            if not parts:
+                continue
+            duration = (r.get('duration') or '').strip() or 'review response; shortest effective course'
+            maximum = (r.get('maximum') or '').strip()
+            dose_text = ' · '.join(parts)
+            if maximum and maximum.lower() not in dose_text.lower() and maximum.lower() not in duration.lower():
+                duration = duration.rstrip(' .') + f'; maximum: {maximum}'
+            pop = (r.get('population') or 'any').strip().lower()
+            pop = 'child' if 'child' in pop or 'paediatric' in pop else ('neonate' if 'neonate' in pop else ('adult' if 'adult' in pop else 'any'))
+            w.dose(nid, did, pop, (r.get('route') or 'Oral').strip(), dose_text,
+                   (r.get('frequency') or '').strip() or 'as directed in dose', duration, k,
+                   (r.get('source') or 'v49 needs-review reference').strip())
+            added += 1
+    return added
+
+
 def enrich(d, timeline_path, report):
     d.execute('INSERT OR IGNORE INTO source VALUES (?,?,?,?,?,?,?,?)',
               (SRC, 'omni-fill', '', 'Omni Path v41 gap-fill (derived rules and added entries; unreviewed)', 'v41', '', '2026-12-07', None))
@@ -106,6 +179,7 @@ def enrich(d, timeline_path, report):
         fac.setdefault(e, {}).setdefault(k, []).append(v)
     tl = json.load(open(timeline_path, encoding='utf-8')) if os.path.exists(timeline_path) else {}
     # v41: fail loudly on a mistyped CON: slug rather than shipping an invisible timeline.
+    pharma_records = _pharma_records(timeline_path)
     cond_ids = {r[0] for r in d.execute("SELECT entity_id FROM k_entity WHERE type = 'CON'")}
     assert_timeline_keys_exist(tl, cond_ids, report)
     stats = dict(paths=0, present=0, treat_added=0, doses_copied=0, phase_timing=0, comp_timing=0, curated=0, roles=0)
@@ -148,7 +222,7 @@ def enrich(d, timeline_path, report):
                 if v.lower() in seen or v.lower().startswith('asymptomatic'):
                     continue
                 seen.add(v.lower())
-                w.add(pid, pre, 'step', v, '{{Recorded clinical feature of this condition.}}', ons[0], 150 + len(seen),
+                w.add(pid, pre, 'step', v, '', ons[0], 150 + len(seen),
                       'clinical', 'feature', None, ons[1], ons[2], ons[3],
                       {'added': 1, 'timing_src': 'derived',
                        'confidence': _confidence('derived'), 'source_quality': _quality('derived')})
@@ -175,12 +249,55 @@ def enrich(d, timeline_path, report):
                 if role == 'first-line' and first is None:
                     first = have[src]
                 continue
-            if how == 'mention' and src.startswith('CLS:'):
+            if src.startswith('CLS:'):
+                if src in ('CLS:long-acting', 'CLS:short-acting'):
+                    continue
+                # v49: never render a class-only treatment. Expand to ranked catalogue
+                # members (transitive MEMBER_OF), preferring drugs with dose rows.
+                members = [r[0] for r in d.execute(
+                    'WITH RECURSIVE members(id) AS ('
+                    ' SELECT src FROM k_edge WHERE rel=\'MEMBER_OF\' AND dst=? '
+                    ' UNION SELECT e.src FROM k_edge e JOIN members m ON e.dst=m.id WHERE e.rel=\'MEMBER_OF\') '
+                    'SELECT id FROM members WHERE id LIKE \'DRG:%\'', (src,))]
+                cond_name = names_cache(d, cid).lower()
+                cond_tokens = {t for t in re.split(r'[^a-z0-9]+', cond_name) if len(t) > 3 and t not in ('acute','chronic','severe','disease','disorder','syndrome','infection','failure')}
+                def member_rank(did):
+                    name = names_cache(d, did)
+                    rec = pharma_records.get(name.strip().lower()) or {}
+                    indications = ' '.join(str(i.get('condition') or '') for i in rec.get('indications') or []).lower()
+                    ind_tokens = {t for t in re.split(r'[^a-z0-9]+', indications) if len(t) > 3}
+                    doses = rec.get('dosing') or []
+                    routes = ' '.join(str(r.get('route') or '') + ' ' + str(r.get('formulation') or '') for r in doses).lower()
+                    local_route = bool(re.search(r'inhal|nebulis|nebuliz|topical|ophthalmic|otic|intranasal|vaginal|rectal|cream|ointment', routes))
+                    systemic = bool(re.search(r'oral|intravenous|intramuscular|subcutaneous|tablet|capsule|injection|infusion', routes))
+                    has_dose = bool(doses) or d.execute('SELECT 1 FROM path_node_dose WHERE agent_ref=? LIMIT 1', (did,)).fetchone()
+                    return (-len(cond_tokens & ind_tokens), 1 if local_route else 0,
+                            0 if systemic else 1, 0 if has_dose else 1,
+                            1 if re.search(r'\bwith\b|combination|co-', name, re.I) else 0,
+                            name.lower())
+                rank = 0
+                for did in sorted(set(members), key=member_rank)[:3]:
+                    if did in have: continue
+                    rank += 1
+                    rows = d.execute('SELECT population,route,dose_text,frequency_text,duration_text FROM path_node_dose WHERE agent_ref=? ORDER BY dose_id LIMIT 30', (did,)).fetchall()
+                    nid = w.add(pid, trp, 'step', f'{rank}. {names_cache(d, did)}', clean_text(note) if note.lower() not in ('indications', 'treatment') else '',
+                                'If first line fails: ' + urg[4].lower(), 520, 'treatment', 'option', did,
+                                urg[1], urg[2], urg[3],
+                                {'added': 1, 'timing_src': 'derived', 'role': role, 'rank': rank,
+                                 'expanded_from_class': src,
+                                 'confidence': _confidence('derived', bool(rows), role),
+                                 'source_quality': _quality('derived', bool(rows))},
+                                ('omni-fill', f'v49 class expansion {src} ranked option {rank} — needs review'))
+                    have[did] = nid; stats['treat_added'] += 1
+                    seen, k = set(), 0
+                    for r in rows:
+                        if tuple(r) in seen or k >= 6: continue
+                        seen.add(tuple(r)); w.dose(nid, did, r[0], r[1], r[2], r[3], r[4], k, 'copied from drug entry'); k += 1; stats['doses_copied'] += 1
                 continue
             nm = names_cache(d, src)
             rows = d.execute('SELECT population,route,dose_text,frequency_text,duration_text FROM path_node_dose WHERE agent_ref=? ORDER BY dose_id LIMIT 30', (src,)).fetchall()
             grounded = len(rows) > 0
-            nid = w.add(pid, trp, 'step', nm, '{{Listed in the database as used for this condition.}} ' + note, 'If first line fails: ' + urg[4].lower(), 520,
+            nid = w.add(pid, trp, 'step', nm, clean_text(note) if note.lower() not in ('indications', 'treatment') else '', 'If first line fails: ' + urg[4].lower(), 520,
                         'treatment', 'option', src, urg[1], urg[2], urg[3],
                         {'added': 1, 'timing_src': 'derived', 'role': role,
                          'confidence': _confidence('derived', grounded, role),
@@ -198,9 +315,6 @@ def enrich(d, timeline_path, report):
         # step-level timing for treatments without one, and switch text
         for nid, title, role in d.execute("SELECT n.node_id,n.title,COALESCE(a.value,'option') FROM path_node n LEFT JOIN path_node_attr a ON a.node_id=n.node_id AND a.key='role' "
                                           "WHERE n.path_id=? AND n.domain='treatment' AND n.kind='step' AND n.ref_entity_id IS NOT NULL", (pid,)).fetchall():
-            if role != 'first-line':
-                d.execute('INSERT OR IGNORE INTO path_node_attr VALUES (?,?,?)', (nid, 'switch',
-                          '{{Use when the first-line drug is contraindicated, not tolerated or fails. Check age, pregnancy, renal and hepatic function and allergy first.}}'))
             if not d.execute('SELECT 1 FROM path_node WHERE node_id=? AND timing_label<>\'\'', (nid,)).fetchone():
                 lab = ('Start ' + urg[0]) if role == 'first-line' else ('If first line fails: ' + urg[4].lower())
                 w.timing(nid, lab, urg[1], urg[2], urg[3], 'derived')
@@ -228,12 +342,12 @@ def enrich(d, timeline_path, report):
             old = d.execute("SELECT node_id FROM path_node WHERE path_id=? AND parent_id=? AND lower(title) LIKE ?", (pid, cmp_, '%' + s['title'].split(' →')[0].lower() + '%')).fetchone()
             if old:   # enrich the existing database complication instead of duplicating it
                 on = old[0]
-                d.execute('UPDATE path_node SET title=?,detail=? WHERE node_id=?', (s['title'], s['detail'], on))
+                d.execute('UPDATE path_node SET title=?,detail=? WHERE node_id=?', (clean_text(s['title']), clean_text(s['detail']), on))
                 w.timing(on, s['timing'], s.get('min'), s.get('max'), s.get('unit', ''), 'curated')
                 w.add(pid, on, 'step', 'Caused by', s['cause'], s['timing'], 1, 'complication', 'cause', None, attrs={'added': 1})
                 ch = d.execute('SELECT node_id,detail FROM path_node WHERE parent_id=? ORDER BY node_id LIMIT 1', (on,)).fetchone()
                 if ch:
-                    d.execute("UPDATE path_node SET title='Best treated by', detail=? WHERE node_id=?", ((ch[1] + ' ' if ch[1] else '') + s['treat'], ch[0]))
+                    d.execute("UPDATE path_node SET title='Best treated by', detail=? WHERE node_id=?", (clean_text(((ch[1] + ' ') if ch[1] else '') + s['treat']), ch[0]))
                 else:
                     w.add(pid, on, 'step', 'Best treated by', s['treat'], s['timing'], 2, 'complication', 'treatment', None, attrs={'added': 1})
                 continue
@@ -243,6 +357,7 @@ def enrich(d, timeline_path, report):
             w.add(pid, cn, 'step', 'Caused by', s['cause'], s['timing'], 1, 'complication', 'cause', None, attrs={'added': 1})
             w.add(pid, cn, 'step', 'Best treated by', s['treat'], s['timing'], 2, 'complication', 'treatment', None, attrs={'added': 1})
         ph(cmp_, 'Ordered by onset: days to years')
+    stats['dose_backfilled'] = _backfill_drug_doses(d, w, _pharma_dosing(timeline_path))
     report['enrich'] = dict(stats, new_nodes=w.new)
     return stats
 

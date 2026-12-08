@@ -630,6 +630,14 @@ def validate(d, out_path, src):
                                            "WHERE ps.node_id = n.node_id)")[0][0]
     rep['nodes_bad_ref'] = q(d, 'SELECT COUNT(*) FROM path_node n WHERE n.ref_entity_id IS NOT NULL '
                                 'AND n.ref_entity_id NOT IN (SELECT entity_id FROM k_entity)')[0][0]
+    rep['v49_filler_nodes'] = q(d, """SELECT COUNT(*) FROM path_node WHERE
+        lower(title || ' ' || detail || ' ' || timing_label) LIKE '%recorded clinical feature%'
+        OR lower(title || ' ' || detail || ' ' || timing_label) LIKE '%listed in the database%'
+        OR lower(title || ' ' || detail || ' ' || timing_label) LIKE '%listed as used%'
+        OR lower(title || ' ' || detail || ' ' || timing_label) LIKE '%derived from mentions%'
+        OR lower(title || ' ' || detail || ' ' || timing_label) LIKE '%not established%'""")[0][0]
+    rep['v49_raw_brace_nodes'] = q(d, "SELECT COUNT(*) FROM path_node WHERE title LIKE '%{{%' OR title LIKE '%}}%' OR detail LIKE '%{{%' OR detail LIKE '%}}%' OR timing_label LIKE '%{{%' OR timing_label LIKE '%}}%'")[0][0]
+    rep['v49_class_treatment_nodes'] = q(d, "SELECT COUNT(*) FROM path_node WHERE domain='treatment' AND ref_entity_id LIKE 'CLS:%'")[0][0]
     rep['edges_missing_inverse'] = q(d, 'SELECT COUNT(*) FROM link a WHERE NOT EXISTS '
                                         '(SELECT 1 FROM link b JOIN rel_inverse i ON i.rel = a.rel '
                                         'WHERE b.src = a.dst AND b.dst = a.src AND b.rel = i.inverse)')[0][0]
@@ -699,7 +707,7 @@ def validate(d, out_path, src):
         got[name] = b
         if a != b:
             ok = False
-    got['path_attr'] = q(d, "SELECT COUNT(*) FROM path_node_attr WHERE key NOT IN ('added','timing_src','role','switch','group','confidence','source_quality')")[0][0]   # v38 keys are intentional     # summaries are derived by the app now
+    got['path_attr'] = q(d, "SELECT COUNT(*) FROM path_node_attr WHERE key NOT IN ('added','timing_src','role','switch','group','confidence','source_quality','rank','expanded_from_class','accuracy')")[0][0]   # v38 keys are intentional     # summaries are derived by the app now
     ok = ok and got['path_attr'] == 0
     rep['compat_view_counts'] = got
     rep['compat_view_counts_match'] = ok
@@ -997,6 +1005,9 @@ def main():
         'app_query_mismatches': len(suite['mismatched']),
         'derived_over_limit': v['derived_over_limit'],
         'added_nodes_without_confidence': v['added_nodes_without_confidence'],
+        'v49_filler_nodes': v['v49_filler_nodes'],
+        'v49_raw_brace_nodes': v['v49_raw_brace_nodes'],
+        'v49_class_treatment_nodes': v['v49_class_treatment_nodes'],
     }
     if args.determinism:
         det_ok = determinism_check(args.src, args.out)

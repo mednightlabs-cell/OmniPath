@@ -2,7 +2,7 @@
 
 These guard the shape the builders rely on; they deliberately do not assert
 clinical correctness. Counts are the 9.10.0 catalogue (1,556 conditions /
-1,150 drugs / 405 organisms as entities; condition source records are more
+1,170 drugs / 405 organisms as entities; condition source records are more
 numerous because adult and paediatric records merge into one entity).
 """
 import glob
@@ -54,8 +54,8 @@ class DrugSourceTests(unittest.TestCase):
         cls.drugs = cls.data['drugs']
 
     def test_counts_and_class_coverage(self):
-        self.assertEqual(len(self.drugs), 1150)
-        self.assertEqual(self.data['count'], 1150)
+        self.assertEqual(len(self.drugs), 1170)
+        self.assertEqual(self.data['count'], 1170)
         self.assertTrue(all(d['generic_name'] and d['class'] for d in self.drugs))
 
     def test_subfield_shapes(self):

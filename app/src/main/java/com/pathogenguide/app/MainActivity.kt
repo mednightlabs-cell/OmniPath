@@ -185,10 +185,10 @@ class MainActivity : AppCompatActivity() {
         "epidemiology" to "Epidemiology"
     )
     internal val typeLabels = mapOf(
-        "virology" to "Virology",
-        "mycology" to "Mycology",
-        "bacteriology" to "Bacteriology",
-        "parasitology" to "Parasitology"
+        "virology" to "Viruses",
+        "mycology" to "Fungi",
+        "bacteriology" to "Bacteria",
+        "parasitology" to "Parasites"
     )
     internal val categoryLabels = mapOf(
         "envelopedDNAViruses" to "Enveloped DNA Viruses",
@@ -824,6 +824,7 @@ class MainActivity : AppCompatActivity() {
     internal var entityRenderGen = 0
     internal val perspChoice = HashMap<String, String>()
     internal val expandedRel = HashSet<String>()
+    internal val referenceDetailsOpen = HashSet<String>()
 
     // Care path / timeline screen (PathScreen.kt): the overlay state and its async render guard.
     // pathCollapsed keys are layer-prefixed row ids ("s<id>" shipped, "l<id>" local) so the two

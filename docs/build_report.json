@@ -28,13 +28,13 @@
    }
   },
   "pharma_json": {
-   "records": 1150,
+   "records": 1170,
    "note": "clean JSON source; no recovery step"
   },
   "drug_class_canonicalisation": {
-   "class_names": 214,
-   "subclass_names": 484,
-   "canonical_classes": 668
+   "class_names": 225,
+   "subclass_names": 537,
+   "canonical_classes": 691
   }
  },
  "counts": {
@@ -42,20 +42,20 @@
   "adult_records": 1325,
   "paediatric_records": 770,
   "paediatric_matched_to_adult": 480,
-  "drugs": 1150,
-  "drug_classes": 668,
-  "structured_paeds_drug_edges": 460,
+  "drugs": 1170,
+  "drug_classes": 691,
+  "structured_paeds_drug_edges": 490,
   "structured_organism_condition_edges": 664,
-  "inline_links": 44367,
-  "ambiguous_aliases_dropped": 76,
+  "inline_links": 44640,
+  "ambiguous_aliases_dropped": 79,
   "paths": {
-   "phases": 6927,
-   "attrs": 28687,
-   "summaries": 28686,
-   "steps": 21759,
-   "sources": 26101,
-   "doses": 4376,
-   "child_steps": 4625,
+   "phases": 6942,
+   "attrs": 36983,
+   "summaries": 30502,
+   "steps": 23560,
+   "sources": 31158,
+   "doses": 12157,
+   "child_steps": 6407,
    "findings": 1121
   }
  },
@@ -3629,7 +3629,7 @@
   "engine": "carepath-2.0 (in-pipeline; facts quote the bundled sources)",
   "conditions": 1556,
   "coverage": {
-   "complication": 753,
+   "complication": 768,
    "diagnosis": 1556,
    "etiology": 1507,
    "followup": 1457,
@@ -3639,16 +3639,16 @@
   },
   "truncated": [],
   "warnings": [],
-  "phases": 6927,
+  "phases": 6942,
   "steps": 0,
   "child_steps": 0,
   "findings": 1121,
-  "doses": 4376,
-  "complications": 2271,
+  "doses": 12157,
+  "complications": 2287,
   "notes": 107,
-  "attrs": 1,
-  "sources": 26101,
-  "summaries": 28686
+  "attrs": 6481,
+  "sources": 31158,
+  "summaries": 30502
  },
  "ambiguous_alias_sample": [
   [
@@ -3934,48 +3934,48 @@
    ]
   ]
  ],
- "build_id": "s7-9817055e3f92e45fa1962c4e",
+ "build_id": "s7-41e852cf29a6a8676924177c",
  "validation": {
   "dangling_edges": 0,
   "edges_missing_inverse": 0,
-  "link_rows": 63270,
-  "stored_edge_rows": 31635,
-  "link_rows_expected": 63270,
+  "link_rows": 63794,
+  "stored_edge_rows": 31897,
+  "link_rows_expected": 63794,
   "dangling_inline_links": 0,
   "orphans_no_edges": {
    "CON": 34
   },
   "entities_without_sections": 0,
   "edges_by_rel_how": {
-   "MENTIONED_IN/mention": 19465,
-   "MENTIONS/mention": 19465,
-   "INTERACTS_WITH/mention": 2782,
-   "TREATED_BY/mention": 2724,
-   "TREATS/mention": 2724,
-   "HAS_MEMBER/structured": 2722,
-   "MEMBER_OF/structured": 2722,
-   "ACTIVE_AGAINST/mention": 1898,
-   "TREATED_WITH/mention": 1898,
-   "TREATED_BY/indication": 1318,
-   "TREATS/indication": 1318,
+   "MENTIONED_IN/mention": 19574,
+   "MENTIONS/mention": 19574,
+   "INTERACTS_WITH/mention": 2804,
+   "HAS_MEMBER/structured": 2778,
+   "MEMBER_OF/structured": 2778,
+   "TREATED_BY/mention": 2766,
+   "TREATS/mention": 2766,
+   "ACTIVE_AGAINST/mention": 1902,
+   "TREATED_WITH/mention": 1902,
+   "TREATED_BY/indication": 1330,
+   "TREATS/indication": 1330,
    "CAUSED_BY/mention": 1021,
    "CAUSES/mention": 1021,
    "CAUSED_BY/structured": 664,
    "CAUSES/structured": 664,
-   "TREATED_BY/structured": 432,
-   "TREATS/structured": 432
+   "TREATED_BY/structured": 460,
+   "TREATS/structured": 460
   },
   "entities_by_type": {
-   "CLS": 668,
+   "CLS": 691,
    "CON": 1556,
-   "DRG": 1150,
+   "DRG": 1170,
    "ORG": 405
   },
   "fts_rows_without_entity": 0,
   "organisms_without_doc": 0,
   "organisms_without_deep_text": 0,
   "entities_without_fts_row": 0,
-  "path_step_rows": 28686,
+  "path_step_rows": 30502,
   "path_conditions": 1556,
   "path_steps_unknown_entity": 0,
   "path_steps_bad_ref": 0,
@@ -3984,26 +3984,26 @@
   "path_steps_missing_summary": 0,
   "path_child_rows": {
    "finding": 1121,
-   "dose": 4376,
-   "source": 26101,
-   "attr": 28687
+   "dose": 12157,
+   "source": 31158,
+   "attr": 36983
   },
   "path_pack": [
    "paths-v3",
    3,
-   "ad857fea1c1cda36a4bfbeafbfbd9bc5"
+   "e2213936a3fd1d91e129d421bd6f80ce"
   ],
   "path_domain_coverage": {
-   "treatment": 8465,
+   "treatment": 10241,
    "diagnosis": 4757,
-   "complication": 2271,
+   "complication": 2287,
    "etiology": 2137,
    "pathogenesis": 1730,
    "followup": 1599,
-   "management": 693,
+   "management": 702,
    "note": 107
   },
   "scans": {},
-  "db_bytes": 48955392
+  "db_bytes": 52924416
  }
 }

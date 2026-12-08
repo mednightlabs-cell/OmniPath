@@ -27,14 +27,33 @@ internal data class MtStage(
     val right: List<MtBranch>
 )
 
-/** Strips the {{added}} markers for the plain-text views (Summary, Full tree, exports). */
-internal fun String.noAdded(): String = replace("{{", "").replace("}}", "")
+private val DISPLAY_FILLER = Regex(
+    "Recorded clinical feature of this condition\\.|" +
+        "Listed in the database as used for this condition\\.|" +
+        "Listed as used for this condition; structured dosing rows are not available in the bundled drug data \\(gap\\)\\.|" +
+        "Recorded for this condition\\.|derived from mentions|not established",
+    RegexOption.IGNORE_CASE
+)
+
+/**
+ * v49 display boundary: provenance/review state is structured metadata packed into
+ * References, so generated filler and raw review braces never reach clinical text.
+ * Link markup is preserved for linked()/mtText() to parse after cleaning.
+ */
+internal fun cleanDisplayText(raw: String): String =
+    DISPLAY_FILLER.replace(raw.replace("{{", "").replace("}}", ""), "")
+        .replace(Regex("[ \t]+"), " ")
+        .replace(Regex("\n{3,}"), "\n\n")
+        .trim(' ', '\n', '·', ';')
+
+/** Strips markers/filler for plain-text views (Summary, Full tree, exports). */
+internal fun String.noAdded(): String = cleanDisplayText(this)
 
 /** v38 bookkeeping attributes that drive the tree but are not shown as step details. */
-internal val MT_HIDDEN_ATTRS = setOf("added", "timing_src", "role", "group", "switch", "confidence", "source_quality")
+internal val MT_HIDDEN_ATTRS = setOf("added", "timing_src", "role", "group", "switch", "confidence", "source_quality", "rank", "expanded_from_class")
 
 /** Longest card body drawn in a mind-tree cell before it is cut at a word boundary with an ellipsis. */
-internal const val MT_CARD_BODY_MAX_CHARS = 520
+internal const val MT_CARD_BODY_MAX_CHARS = 300
 
 // ───────────── theme accessors (Theme Studio: "Omni path tree") ─────────────
 
@@ -72,7 +91,7 @@ internal fun MainActivity.treeRoleDefault(role: String): Int = when (role) {
 private val PAED = Regex("\\s*(\u00b7|\\()\\s*paediatric\\)?\\s*$", RegexOption.IGNORE_CASE)
 
 internal fun mtClean(t: String): String {
-    var s = PAED.replace(t.trim(), "")
+    var s = PAED.replace(cleanDisplayText(t), "")
     val open = s.count { it == '(' }
     val close = s.count { it == ')' }
     if (open > close) s += ")"
@@ -80,7 +99,7 @@ internal fun mtClean(t: String): String {
 }
 
 internal fun mtShort(s: String, n: Int): String {
-    val t = s.trim().replace(Regex("\\s+"), " ")
+    val t = cleanDisplayText(s).replace(Regex("\\s+"), " ")
     if (t.length <= n) return t
     val cut = t.take(n).substringBeforeLast(' ', t.take(n))
     return cut.trimEnd(',', ';', ':', '.', ' ') + "\u2026"

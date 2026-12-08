@@ -48,7 +48,7 @@ private val LINK_MARK = Regex("\u27e6[^|\u27e7]*\\|([^\u27e7]*)\u27e7")
 
 /** Card text: links stay tappable, "{{added}}" segments (or the whole [raw] when [wholeAdded]) get dotted underlines. */
 internal fun MainActivity.mtText(raw: String, wholeAdded: Boolean): CharSequence {
-    val plainRaw = raw.replace("<b>", "").replace("</b>", "")
+    val plainRaw = cleanDisplayText(raw.replace("<b>", "").replace("</b>", ""))
     val src = if (wholeAdded && !plainRaw.contains("{{")) "{{$plainRaw}}" else plainRaw
     val sb = SpannableStringBuilder()
     val dotColor = dottedColor()
@@ -58,9 +58,22 @@ internal fun MainActivity.mtText(raw: String, wholeAdded: Boolean): CharSequence
         val o = src.indexOf("{{", i)
         if (o < 0) { sb.append(linked(src.substring(i))); break }
         sb.append(linked(src.substring(i, o)))
-        val c = src.indexOf("}}", o + 2)
+        var depth = 1
+        var scan = o + 2
+        var c = -1
+        while (scan < src.length - 1) {
+            when {
+                src.startsWith("{{", scan) -> { depth++; scan += 2 }
+                src.startsWith("}}", scan) -> {
+                    depth--
+                    if (depth == 0) { c = scan; break }
+                    scan += 2
+                }
+                else -> scan++
+            }
+        }
         val end = if (c < 0) src.length else c
-        val seg = LINK_MARK.replace(src.substring(o + 2, end), "$1")
+        val seg = cleanDisplayText(LINK_MARK.replace(src.substring(o + 2, end), "$1"))
         val start = sb.length
         sb.append(seg)
         Regex("\\S+\\s*").findAll(seg).forEach { m ->

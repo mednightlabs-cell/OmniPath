@@ -78,7 +78,8 @@ internal fun MainActivity.typeColor(type: String): Int = when (type) {
 }
 
 /** Turns "⟦TYPE:id|label⟧" markup (written by the build pipeline) into tappable spans. */
-internal fun MainActivity.linked(markup: String): CharSequence {
+internal fun MainActivity.linked(rawMarkup: String): CharSequence {
+    val markup = cleanDisplayText(rawMarkup)
     val sb = android.text.SpannableStringBuilder()
     var i = 0
     while (i < markup.length) {
@@ -316,7 +317,8 @@ internal class EntityPageData(
     val buildId: String,
     val disclaimer: String,
     val pathModel: PathModel? = null,
-    val profile: Map<String, String> = emptyMap()
+    val profile: Map<String, String> = emptyMap(),
+    val references: List<String> = emptyList()
 )
 
 /** Chip label for a care-path step category; the one vocabulary shared by the entity page and the path timeline. */
@@ -382,6 +384,16 @@ private fun MainActivity.loadEntityPageData(k: KnowledgeDb, id: String): EntityP
     val pathModel = if (e.type == "CON") {
         loadPathModel(k, paths(), e).takeIf { it.shipped.isNotEmpty() || it.local.isNotEmpty() }
     } else null
+    val references = LinkedHashSet<String>()
+    references.addAll(k.entityReferences(id))
+    // Existing source labels in section text (BNF/BNFC/NICE etc.), packed as references.
+    val sourceLabel = Regex("\\b(?:BNFC?|NICE)(?:\\s+\\d{2,4}(?:[-–]\\d{2,4})?)?\\b")
+    sections.forEach { section -> sourceLabel.findAll(section.body).forEach { references.add(it.value) } }
+    if (references.isEmpty()) {
+        val perspectiveLabel = persps.firstOrNull { it.key == chosen }?.label?.takeIf { it.isNotBlank() } ?: "Overview"
+        val headings = sections.map { it.heading }.distinct().joinToString(", ")
+        references.add("Supplied teaching dataset — $perspectiveLabel" + if (headings.isNotBlank()) ": $headings" else "")
+    }
     return EntityPageData(
         e = e,
         crumbNames = crumbNames,
@@ -394,8 +406,36 @@ private fun MainActivity.loadEntityPageData(k: KnowledgeDb, id: String): EntityP
         buildId = if (wantsFooter) k.meta("build_id") else "",
         disclaimer = if (e.type == "DRG" || e.type == "CON") k.meta("disclaimer") else "",
         pathModel = pathModel,
-        profile = if (e.type == "CON") k.profile(id) else emptyMap()
+        profile = if (e.type == "CON") k.profile(id) else emptyMap(),
+        references = references.toList()
     )
+}
+
+/** References packed at the end of every detail page from existing source metadata. */
+private fun MainActivity.addReferences(body: LinearLayout, data: EntityPageData): View {
+    val card = detailCardContainer("References")
+    card.tag = "anchor:references"
+    val refs = data.references.map { cleanDisplayText(it) }.filter { it.isNotBlank() }.distinct()
+    if (refs.isEmpty()) {
+        card.content.addView(TextView(this).apply {
+            text = "Supplied teaching dataset."
+            textSize = ts(TypeScale.SP_BODY_SM)
+            setTextColor(fg())
+            setLineSpacing(0f, 1.2f)
+        })
+    } else {
+        refs.forEachIndexed { index, ref ->
+            card.content.addView(TextView(this).apply {
+                text = "${index + 1}. $ref"
+                textSize = ts(TypeScale.SP_BODY_SM)
+                setTextColor(fg())
+                setLineSpacing(0f, 1.2f)
+                setPadding(0, if (index == 0) 0 else dp(5), 0, 0)
+            })
+        }
+    }
+    body.addView(card)
+    return card
 }
 
 private fun MainActivity.buildEntityPage(id: String, data: EntityPageData, keepY: Int) {
@@ -490,7 +530,7 @@ private fun MainActivity.buildEntityPage(id: String, data: EntityPageData, keepY
     body.addView(chips, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8) })
     if (e.summary.isNotBlank()) {
         body.addView(TextView(this).apply {
-            text = e.summary
+            text = cleanDisplayText(e.summary)
             textSize = ts(TypeScale.SP_BODY)
             setTextColor(muted())
             setLineSpacing(0f, 1.28f)
@@ -543,7 +583,8 @@ private fun MainActivity.buildEntityPage(id: String, data: EntityPageData, keepY
     if (persps.size > 1) {
         body.addView(segmented(persps.map { it.label }, persps.indexOfFirst { it.key == chosen }) { i ->
             perspChoice[id] = persps[i].key
-            renderEntity(false)
+            if (e.type == "CON") referenceDetailsOpen.add(id)
+            renderEntity(true)
         }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(12); bottomMargin = dp(4) })
     }
     body.addView(View(this), LinearLayout.LayoutParams(-1, dp(10)))
@@ -586,18 +627,36 @@ private fun MainActivity.buildEntityPage(id: String, data: EntityPageData, keepY
         }
         body.addView(essentials)
     }
+    var referenceDetailsAnchor: View? = null
     if (e.type == "CON") {
-        body.addView(TextView(this).apply {
+        val details = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            tag = "anchor:reference-details"
+            visibility = if (referenceDetailsOpen.contains(id)) View.VISIBLE else View.GONE
+        }
+        referenceDetailsAnchor = details
+        details.addView(TextView(this).apply {
             text = "CLINICAL READING ORDER  ·  Clinical features → diagnosis → treatment → aetiology → prognosis → pathogenesis → morphology"
             textSize = ts(TypeScale.SP_CAPTION)
             setTypeface(typeface, Typeface.BOLD)
             setTextColor(primary())
             setPadding(0, dp(8), 0, dp(8))
         })
+        sectionCards.forEach { details.addView(it) }
+        lateinit var toggle: View
+        toggle = detailAction(if (details.visibility == View.VISIBLE) "Reference details ▾" else "Reference details ▸") {
+            val open = details.visibility != View.VISIBLE
+            details.visibility = if (open) View.VISIBLE else View.GONE
+            if (open) referenceDetailsOpen.add(id) else referenceDetailsOpen.remove(id)
+            (toggle as TextView).text = if (open) "Reference details ▾" else "Reference details ▸"
+        }
+        body.addView(toggle, LinearLayout.LayoutParams(-1, dp(42)).apply { topMargin = dp(8); bottomMargin = dp(8) })
+        body.addView(details)
+    } else {
+        sectionCards.forEach { body.addView(it) }
     }
-    sectionCards.forEach { body.addView(it) }
-    // Clinical reading is deliberately single-column: cards remain scannable and section anchors stay accurate.
     addConnections(body, e, data)
+    val referencesAnchor = addReferences(body, data)
     if (e.type == "DRG" || e.type == "CON" || e.type == "ORG") {
         body.addView(TextView(this).apply {
             text = "Offline reference database${if (data.built.isNotBlank()) " · built ${data.built}" else ""}${if (data.buildId.isNotBlank()) " · ${data.buildId.take(14)}" else ""}"
@@ -634,7 +693,20 @@ private fun MainActivity.buildEntityPage(id: String, data: EntityPageData, keepY
                 scroll.post { scroll.smoothScrollTo(0, y.coerceAtLeast(0)) }
             }, LinearLayout.LayoutParams(-2, -2).apply { marginEnd = dp(6) })
         }
-        sectionViews.forEachIndexed { index, view ->
+        if (e.type == "CON") {
+            referenceDetailsAnchor?.let { anchor ->
+                nav.addView(categoryChip("Reference details", false) {
+                    referenceDetailsOpen.add(id)
+                    renderEntity(true)
+                    val y = anchor.top - dp(12)
+                    scroll.post { scroll.smoothScrollTo(0, y.coerceAtLeast(0)) }
+                }, LinearLayout.LayoutParams(-2, -2).apply { marginEnd = dp(6) })
+            }
+            nav.addView(categoryChip("References", false) {
+                val y = referencesAnchor.top - dp(12)
+                scroll.post { scroll.smoothScrollTo(0, y.coerceAtLeast(0)) }
+            }, LinearLayout.LayoutParams(-2, -2).apply { marginEnd = dp(6) })
+        } else sectionViews.forEachIndexed { index, view ->
             val rawLabel = navLabels.getOrNull(index)?.takeIf { it.isNotBlank() } ?: return@forEachIndexed
             val label = shownHeading[rawLabel]?.takeIf { it != rawLabel } ?: clinicalSectionLabel(e.type, rawLabel)
             nav.addView(categoryChip(label, false) {

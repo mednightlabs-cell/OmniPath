@@ -119,6 +119,32 @@ class KnowledgeDb private constructor(private val db: SQLiteDatabase) {
         query("SELECT body, dict_id FROM section_pack WHERE entity_id = ?", listOf(id)) { c -> c.getBlob(0) to c.getInt(1) }
             .firstOrNull()?.let { (blob, dictId) -> TextPack.unpack(blob, dictionary(dictId)) } ?: emptyList()
 
+    /**
+     * Structured references packed for the end of a detail page. These are existing
+     * source tags/locators only; no bibliographic detail is invented.
+     */
+    fun entityReferences(id: String): List<String> {
+        val refs = LinkedHashSet<String>()
+        runCatching {
+            query(
+                "SELECT DISTINCT s.tag, s.title, s.edition, pns.locator FROM path_node_source pns " +
+                    "JOIN path_node n ON n.node_id = pns.node_id JOIN care_path cp ON cp.path_id = n.path_id " +
+                    "JOIN source s ON s.source_id = pns.source_id WHERE cp.condition_id = ? ORDER BY s.tag, pns.locator",
+                listOf(id)
+            ) { c -> listOf(str(c, 0), str(c, 1), str(c, 2), str(c, 3)) }
+        }.getOrDefault(emptyList()).forEach { parts ->
+            val label = parts.filter { it.isNotBlank() }.distinct().joinToString(" — ")
+            if (label.isNotBlank()) refs.add(label)
+        }
+        runCatching {
+            query(
+                "SELECT DISTINCT source_tag FROM path_node_dose WHERE agent_ref = ? AND source_tag IS NOT NULL AND TRIM(source_tag) <> '' ORDER BY source_tag",
+                listOf(id)
+            ) { c -> str(c, 0) }
+        }.getOrDefault(emptyList()).forEach { refs.add(it) }
+        return refs.toList()
+    }
+
     /** Severity and timing of a condition (facet kinds written from data-src/condition_profile.txt); empty for concepts. */
     fun profile(id: String): Map<String, String> = query(
         "SELECT kind, value FROM facet WHERE entity_id = ? AND kind IN ('severity','onset','urgency','course','window')", listOf(id)

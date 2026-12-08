@@ -1,6 +1,7 @@
 package com.pathogenguide.app
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -38,6 +39,19 @@ class MindStagesTest {
 
     private fun allBodies(b: MtBranch): List<String> =
         listOf(b.body) + b.subs.flatMap { allBodies(it) }
+
+    @Test fun `display cleaning removes filler and raw review braces`() {
+        val cleaned = cleanDisplayText(
+            "Recorded clinical feature: {{Fever}} Listed in the database as used; not established"
+        )
+        assertFalse(cleaned.contains("{{"))
+        assertFalse(cleaned.contains("}}"))
+        assertFalse(cleaned.contains("Recorded clinical feature"))
+        assertFalse(cleaned.contains("Listed in the database"))
+        assertFalse(cleaned.contains("not established"))
+        assertTrue(cleaned.contains("Fever"))
+        assertTrue(MT_CARD_BODY_MAX_CHARS <= 300)
+    }
 
     @Test fun `empty path yields no stages`() {
         assertTrue(buildMindStages(model(emptyList())).isEmpty())
