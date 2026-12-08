@@ -8919,5 +8919,938 @@
       ]
     },
     "population": "paediatric"
+  },
+  {
+    "id": "V46-acute-flaccid-paralysis",
+    "name": "Acute flaccid paralysis",
+    "etiology": [
+      "{{Poliovirus infection, wild or vaccine-derived.}}",
+      "{{Guillain-Barre Syndrome following infection.}}",
+      "{{Transverse myelitis or other spinal cord inflammation.}}",
+      "{{Traumatic neuritis, diphtheria or enterovirus infection.}}"
+    ],
+    "pathogenesis": "{{Acute flaccid paralysis is a syndrome, not a single disease: anterior horn cell destruction, peripheral nerve demyelination or cord inflammation interrupts lower motor neuron output, causing floppy weakness with reduced reflexes and a risk of respiratory failure.}}",
+    "morphology": "{{Findings depend on cause, from anterior horn signal change on spinal MRI in poliomyelitis-like illness to normal imaging in early Guillain-Barre Syndrome; muscle denervation appears later.}}",
+    "clinicalFeatures": "{{Child with rapid onset of floppy limb weakness, reduced tone and reflexes, often asymmetric in poliomyelitis and ascending and symmetric in Guillain-Barre Syndrome, with possible bulbar or respiratory involvement. Fever at onset, recent injections, travel, vaccination status and sick contacts are key history.}}",
+    "diagnosis": "{{Emergency assessment of airway, breathing and autonomic stability, urgent neurology and public-health notification, and stool specimens for poliovirus surveillance per reference protocol. MRI spine, lumbar puncture and nerve conduction studies are directed by specialists. Differentials: Guillain-Barré Syndrome (GBS), transverse myelitis, tick paralysis, hypokalaemic periodic paralysis and functional weakness.}}",
+    "treatment": "{{Supportive care with respiratory monitoring and ventilation if needed, physiotherapy and rehabilitation, and disease-specific therapy such as immunoglobulin or plasma exchange for Guillain-Barre Syndrome per reference dosing and specialist advice. There is no antiviral cure for poliomyelitis, so prevention and surveillance dominate.}}",
+    "management": "{{Long-term rehabilitation, orthotics and surveillance for residual weakness; every case contributes to polio eradication surveillance even where polio is eliminated. Vaccination review for the child and contacts follows public-health advice.}}",
+    "prognosis": "{{Depends on cause: many Guillain-Barre cases recover substantially, whereas poliomyelitis can leave permanent asymmetric paralysis.}}",
+    "notes": "{{Cross-link: Guillain-Barré Syndrome (GBS), Fungal meningitis. Any acute flaccid paralysis in a child is a public-health emergency until polio is excluded.}}",
+    "filters": {
+      "etiology": [
+        "Poliovirus",
+        "Guillain Barre Syndrome",
+        "Transverse Myelitis"
+      ],
+      "clinical": [
+        "Flaccid Weakness",
+        "Reduced Reflexes",
+        "Respiratory Weakness"
+      ],
+      "diagnosis": [
+        "Stool Virology",
+        "MRI Spine",
+        "Lumbar Puncture",
+        "Nerve Conduction Studies"
+      ],
+      "treatment": [
+        "Respiratory Support",
+        "Rehabilitation",
+        "Public Health Notification"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V46-acute-flaccid-paralysis-PAEDS",
+    "name": "Acute flaccid paralysis",
+    "etiology": "{{Poliovirus infection, wild or vaccine-derived.}} {{Guillain-Barre Syndrome following infection.}} {{Transverse myelitis or other spinal cord inflammation.}} {{Traumatic neuritis, diphtheria or enterovirus infection.}}",
+    "pathogenesis": "{{Acute flaccid paralysis is a syndrome, not a single disease: anterior horn cell destruction, peripheral nerve demyelination or cord inflammation interrupts lower motor neuron output, causing floppy weakness with reduced reflexes and a risk of respiratory failure.}}",
+    "clinicalFeatures": "{{Child with rapid onset of floppy limb weakness, reduced tone and reflexes, often asymmetric in poliomyelitis and ascending and symmetric in Guillain-Barre Syndrome, with possible bulbar or respiratory involvement. Fever at onset, recent injections, travel, vaccination status and sick contacts are key history.}}",
+    "diagnosis": {
+      "detailed": "{{Emergency assessment of airway, breathing and autonomic stability, urgent neurology and public-health notification, and stool specimens for poliovirus surveillance per reference protocol. MRI spine, lumbar puncture and nerve conduction studies are directed by specialists. Differentials: Guillain-Barré Syndrome (GBS), transverse myelitis, tick paralysis, hypokalaemic periodic paralysis and functional weakness.}}",
+      "keywords": [
+        "Stool Virology",
+        "MRI Spine",
+        "Lumbar Puncture",
+        "Nerve Conduction Studies"
+      ]
+    },
+    "treatment": {
+      "nonPharmacological": [],
+      "pharmacological": []
+    },
+    "management": "{{Supportive care with respiratory monitoring and ventilation if needed, physiotherapy and rehabilitation, and disease-specific therapy such as immunoglobulin or plasma exchange for Guillain-Barre Syndrome per reference dosing and specialist advice. There is no antiviral cure for poliomyelitis, so prevention and surveillance dominate.}}\n{{Long-term rehabilitation, orthotics and surveillance for residual weakness; every case contributes to polio eradication surveillance even where polio is eliminated. Vaccination review for the child and contacts follows public-health advice.}}",
+    "prognosis": "{{Depends on cause: many Guillain-Barre cases recover substantially, whereas poliomyelitis can leave permanent asymmetric paralysis.}}",
+    "filters": {
+      "etiology": [
+        "Poliovirus",
+        "Guillain Barre Syndrome",
+        "Transverse Myelitis"
+      ],
+      "clinical": [
+        "Flaccid Weakness",
+        "Reduced Reflexes",
+        "Respiratory Weakness"
+      ],
+      "diagnosis": [
+        "Stool Virology",
+        "MRI Spine",
+        "Lumbar Puncture",
+        "Nerve Conduction Studies"
+      ],
+      "treatment": [
+        "Respiratory Support",
+        "Rehabilitation",
+        "Public Health Notification"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "V46-bell-palsy",
+    "name": "Bell palsy",
+    "etiology": [
+      "{{Idiopathic facial nerve inflammation, presumed viral.}}",
+      "{{Herpes simplex reactivation implicated.}}",
+      "{{Diabetes and pregnancy increasing susceptibility.}}",
+      "{{Lyme disease, otitis media or parotid disease as secondary causes.}}"
+    ],
+    "pathogenesis": "{{Inflammation and oedema of the facial nerve within the narrow facial canal compress the nerve, causing a lower motor neuron palsy of the whole face including the forehead; recovery depends on whether axons degenerate.}}",
+    "morphology": "{{No routine imaging finding; MRI may show facial nerve enhancement and is reserved for atypical, recurrent or non-recovering cases.}}",
+    "clinicalFeatures": "{{Acute unilateral weakness of the entire face over hours to days, with inability to close the eye, drooping mouth, loss of forehead wrinkling, hyperacusis, altered taste and postauricular pain. Forehead sparing suggests stroke instead; vesicles suggest Ramsay Hunt syndrome, and bilateral palsy suggests Guillain-Barre or Lyme disease.}}",
+    "diagnosis": "{{Clinical diagnosis after excluding stroke and ear, parotid and skull-base disease; examine the ear, parotid, other cranial nerves and limbs. Test glucose and consider Lyme serology by exposure; image if atypical, progressive beyond the expected window or recurrent. Differentials: stroke, Ramsay Hunt syndrome, Lyme disease, Guillain-Barré Syndrome (GBS) and parotid tumour.}}",
+    "treatment": "{{Corticosteroid started early per reference dosing improves complete recovery; add antiviral therapy only where guidance or vesicular disease indicates, using reference dosing. Lubricating eye drops, ointment and taping or patching at night prevent corneal exposure.}}",
+    "management": "{{Review recovery over weeks, facial physiotherapy and psychological support for visible asymmetry; refer to ENT, neurology or ophthalmology if eye closure fails, recovery stalls or synkinesis develops. Safety-net for corneal pain or visual change.}}",
+    "prognosis": "{{Most recover fully within weeks to months; older age, diabetes, complete paralysis and no early recovery predict residual weakness or synkinesis.}}",
+    "notes": "{{Cross-link: Guillain-Barré Syndrome (GBS), Fourth cranial nerve palsy. Forehead involvement separates it from a central facial weakness.}}",
+    "filters": {
+      "etiology": [
+        "Facial Nerve Inflammation",
+        "Viral Reactivation",
+        "Diabetes Mellitus"
+      ],
+      "clinical": [
+        "Facial Weakness",
+        "Eye Closure Failure",
+        "Hyperacusis"
+      ],
+      "diagnosis": [
+        "Clinical Diagnosis",
+        "MRI Brain"
+      ],
+      "treatment": [
+        "Corticosteroid",
+        "Eye Protection",
+        "Physiotherapy"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V46-bell-palsy-PAEDS",
+    "name": "Bell palsy",
+    "etiology": "{{Idiopathic facial nerve inflammation, presumed viral.}} {{Herpes simplex reactivation implicated.}} {{Diabetes and pregnancy increasing susceptibility.}} {{Lyme disease, otitis media or parotid disease as secondary causes.}}",
+    "pathogenesis": "{{Inflammation and oedema of the facial nerve within the narrow facial canal compress the nerve, causing a lower motor neuron palsy of the whole face including the forehead; recovery depends on whether axons degenerate.}}",
+    "clinicalFeatures": "{{Acute unilateral weakness of the entire face over hours to days, with inability to close the eye, drooping mouth, loss of forehead wrinkling, hyperacusis, altered taste and postauricular pain. Forehead sparing suggests stroke instead; vesicles suggest Ramsay Hunt syndrome, and bilateral palsy suggests Guillain-Barre or Lyme disease.}}",
+    "diagnosis": {
+      "detailed": "{{Clinical diagnosis after excluding stroke and ear, parotid and skull-base disease; examine the ear, parotid, other cranial nerves and limbs. Test glucose and consider Lyme serology by exposure; image if atypical, progressive beyond the expected window or recurrent. Differentials: stroke, Ramsay Hunt syndrome, Lyme disease, Guillain-Barré Syndrome (GBS) and parotid tumour.}}",
+      "keywords": [
+        "Clinical Diagnosis",
+        "MRI Brain"
+      ]
+    },
+    "treatment": {
+      "nonPharmacological": [],
+      "pharmacological": []
+    },
+    "management": "{{Corticosteroid started early per reference dosing improves complete recovery; add antiviral therapy only where guidance or vesicular disease indicates, using reference dosing. Lubricating eye drops, ointment and taping or patching at night prevent corneal exposure.}}\n{{Review recovery over weeks, facial physiotherapy and psychological support for visible asymmetry; refer to ENT, neurology or ophthalmology if eye closure fails, recovery stalls or synkinesis develops. Safety-net for corneal pain or visual change.}}",
+    "prognosis": "{{Most recover fully within weeks to months; older age, diabetes, complete paralysis and no early recovery predict residual weakness or synkinesis.}}",
+    "filters": {
+      "etiology": [
+        "Facial Nerve Inflammation",
+        "Viral Reactivation",
+        "Diabetes Mellitus"
+      ],
+      "clinical": [
+        "Facial Weakness",
+        "Eye Closure Failure",
+        "Hyperacusis"
+      ],
+      "diagnosis": [
+        "Clinical Diagnosis",
+        "MRI Brain"
+      ],
+      "treatment": [
+        "Corticosteroid",
+        "Eye Protection",
+        "Physiotherapy"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "V46-carotid-artery-stenosis",
+    "name": "Carotid artery stenosis",
+    "etiology": [
+      "{{Atherosclerosis at the carotid bifurcation.}}",
+      "{{Hypertension, smoking, diabetes and hyperlipidaemia.}}",
+      "{{Age and prior cardiovascular disease.}}",
+      "{{Rarely dissection, vasculitis or radiation arteriopathy.}}"
+    ],
+    "pathogenesis": "{{Plaque at the internal carotid origin narrows the lumen and, more importantly, sheds emboli or thromboses, causing ipsilateral retinal or cerebral ischaemia; degree of stenosis and recent symptoms together determine stroke risk and benefit from intervention.}}",
+    "morphology": "{{Atheromatous plaque with measured percentage stenosis on duplex ultrasound, CT or MR angiography; ulceration and echolucency suggest unstable plaque.}}",
+    "clinicalFeatures": "{{Often asymptomatic and found by bruit or imaging; symptomatic disease causes transient monocular blindness, transient ischaemic attack or stroke in the ipsilateral carotid territory. A bruit neither confirms nor excludes significant stenosis, and atrial fibrillation or other embolic sources may coexist.}}",
+    "diagnosis": "{{Duplex ultrasound first, confirmed by CT or MR angiography before intervention, with brain imaging and rhythm assessment after any cerebral event. Grade stenosis by the local reference method and record symptom timing precisely. Differentials: cardioembolic stroke, small-vessel disease, vertebral artery stenosis and migraine mimicking transient ischaemia.}}",
+    "treatment": "{{Antiplatelet therapy, high-intensity statin, blood-pressure and diabetes control and smoking cessation per reference dosing and stroke guidance. Carotid endarterectomy or stenting is offered to selected symptomatic patients with severe stenosis, ideally early after the event, and to few asymptomatic patients after specialist risk assessment.}}",
+    "management": "{{Stroke-prevention follow-up, duplex surveillance after intervention and aggressive vascular risk management; educate on transient ischaemic attack symptoms needing emergency care. Avoid attributing every dizzy spell to carotid disease.}}",
+    "prognosis": "{{Without treatment, recently symptomatic severe stenosis carries a high early stroke risk; timely intervention plus medical therapy reduces it substantially.}}",
+    "notes": "{{Cross-link: Atherosclerosis, Hypertension, Focal epilepsy as a stroke mimic. Symptomatic status and timing drive urgency more than the bruit.}}",
+    "filters": {
+      "etiology": [
+        "Atherosclerosis",
+        "Hypertension",
+        "Smoking",
+        "Hyperlipidaemia"
+      ],
+      "clinical": [
+        "Transient Ischaemic Attack",
+        "Amaurosis Fugax",
+        "Carotid Bruit"
+      ],
+      "diagnosis": [
+        "Carotid Duplex Ultrasound",
+        "CT Angiography",
+        "MR Angiography"
+      ],
+      "treatment": [
+        "Antiplatelet Therapy",
+        "Statin",
+        "Carotid Endarterectomy"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V46-cervical-myelopathy",
+    "name": "Cervical myelopathy",
+    "etiology": [
+      "{{Degenerative cervical spondylosis with disc and osteophyte compression.}}",
+      "{{Congenitally narrow cervical canal.}}",
+      "{{Ossification of the posterior longitudinal ligament.}}",
+      "{{Disc herniation or instability adding dynamic cord compression.}}"
+    ],
+    "pathogenesis": "{{Chronic compression and ischaemia of the cervical cord cause demyelination and neuronal loss, producing upper motor neuron signs in the legs and mixed signs in the hands; damage is often irreversible, so early recognition matters more than late rescue.}}",
+    "morphology": "{{Canal narrowing with cord flattening and sometimes T2 signal change indicating myelomalacia; multilevel spondylotic change is typical.}}",
+    "clinicalFeatures": "{{Insidious hand clumsiness, dropping objects, difficulty with buttons, gait unsteadiness and leg stiffness, with brisk reflexes, Hoffmann sign, upgoing plantars and sometimes a sensory level or bladder change. Neck pain may be minor; wasting of hand muscles and fasciculation can mislead toward motor neuron disease.}}",
+    "diagnosis": "{{Urgent MRI cervical spine for suspected myelopathy, with neurology and spinal surgery referral; bloods to exclude vitamin B12 deficiency and other mimics, and neurophysiology where diagnosis is uncertain. Differentials: vitamin B12 deficiency, Multiple Sclerosis (MS), motor neuron disease, Cervical radiculopathy and normal-pressure hydrocephalus gait disorder.}}",
+    "treatment": "{{Surgical decompression is the definitive treatment for progressive or moderate to severe myelopathy and is offered to halt deterioration rather than guarantee recovery, per specialist assessment. Physiotherapy, occupational therapy and falls prevention support function; avoid neck manipulation and high-risk activities.}}",
+    "management": "{{Long-term rehabilitation, spasticity and bladder management, and monitoring for deterioration that should prompt re-referral. Counsel that early surgery gives the best chance of preserving hand and gait function.}}",
+    "prognosis": "{{Untreated disease tends to progress stepwise; surgery stabilises most patients, with recovery inversely related to duration and severity before operation.}}",
+    "notes": "{{Cross-link: Cervical radiculopathy, Spinal stenosis, Multiple Sclerosis (MS). Clumsy hands plus unsteady gait is myelopathy until proven otherwise.}}",
+    "filters": {
+      "etiology": [
+        "Cervical Spondylosis",
+        "Congenital Narrow Canal",
+        "Disc Herniation"
+      ],
+      "clinical": [
+        "Hand Clumsiness",
+        "Gait Unsteadiness",
+        "Brisk Reflexes"
+      ],
+      "diagnosis": [
+        "MRI Cervical Spine",
+        "Neurological Examination"
+      ],
+      "treatment": [
+        "Spinal Decompression",
+        "Physiotherapy",
+        "Occupational Therapy"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V46-cervical-radiculopathy",
+    "name": "Cervical radiculopathy",
+    "etiology": [
+      "{{Cervical disc herniation compressing a nerve root.}}",
+      "{{Foraminal stenosis from facet and uncovertebral osteophytes.}}",
+      "{{Acute disc prolapse after neck strain.}}",
+      "{{Rarely tumour, infection or herpes zoster affecting the root.}}"
+    ],
+    "pathogenesis": "{{Compression and inflammation of a cervical nerve root in the foramen produce dermatomal arm pain, paraesthesia and myotomal weakness; C6 and C7 roots are most often affected, and most episodes improve as inflammation settles.}}",
+    "morphology": "{{Disc protrusion or foraminal narrowing contacting the exiting root; degenerative changes are common in asymptomatic people and must match the clinical level.}}",
+    "clinicalFeatures": "{{Neck pain radiating into the arm in a root distribution, often with tingling in specific fingers, weakness such as wrist extension or elbow flexion, and a reduced corresponding reflex; Spurling manoeuvre may reproduce arm pain. Check for myelopathy signs, which change urgency completely.}}",
+    "diagnosis": "{{Clinical diagnosis in uncomplicated cases; MRI cervical spine for progressive weakness, myelopathy, red flags or persistent disabling pain where intervention is considered. Differentials: Rotator cuff tear, Carpal Tunnel Syndrome, brachial plexitis, herpes zoster and cardiac pain radiating to the arm.}}",
+    "treatment": "{{Stay active, simple analgesia and an NSAID per reference dosing if safe, physiotherapy and posture and workstation advice; a collar is at most brief. Neuropathic agents only per reference guidance for persistent radicular pain, and surgical referral for progressive deficit or refractory disabling symptoms.}}",
+    "management": "{{Review strength and pain trajectory over weeks and safety-net for hand clumsiness, gait change or bladder symptoms suggesting Cervical myelopathy. Epidural or foraminal injection is a specialist option in selected persistent cases.}}",
+    "prognosis": "{{Most improve within weeks to months without surgery; persistent weakness or chronic pain occurs in a minority.}}",
+    "notes": "{{Cross-link: Cervical myelopathy, Sciatica, Rotator cuff tear, Carpal Tunnel Syndrome. Arm pain in a dermatome with a matching reflex change localises the root.}}",
+    "filters": {
+      "etiology": [
+        "Disc Herniation",
+        "Foraminal Stenosis",
+        "Cervical Spondylosis"
+      ],
+      "clinical": [
+        "Arm Pain",
+        "Paraesthesia",
+        "Myotomal Weakness"
+      ],
+      "diagnosis": [
+        "Clinical Diagnosis",
+        "MRI Cervical Spine"
+      ],
+      "treatment": [
+        "Physiotherapy",
+        "Analgesia",
+        "Spinal Surgery Referral"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V46-common-peroneal-neuropathy",
+    "name": "Common peroneal neuropathy",
+    "etiology": [
+      "{{Compression at the fibular head from leg crossing or prolonged squatting.}}",
+      "{{Plaster cast, brace or prolonged bed rest pressure.}}",
+      "{{Trauma or fibular fracture.}}",
+      "{{Diabetes, vasculitis or weight loss increasing susceptibility.}}"
+    ],
+    "pathogenesis": "{{The common peroneal nerve winds subcutaneously around the fibular neck, where compression causes demyelination and, if prolonged, axonal loss affecting ankle dorsiflexion and eversion and sensation over the dorsum of the foot.}}",
+    "morphology": "{{Nerve swelling at the fibular head on ultrasound in some cases; imaging mainly excludes ganglion, tumour or fracture compressing the nerve.}}",
+    "clinicalFeatures": "{{Foot drop with tripping and a high-stepping gait, weak dorsiflexion and eversion with preserved inversion and plantarflexion, and numbness over the lateral leg and dorsum of the foot. Preserved inversion separates it from an L5 radiculopathy, where hip abduction is also weak.}}",
+    "diagnosis": "{{Neurological examination localising the lesion, with nerve conduction studies to confirm site and severity and predict recovery; image the knee if a mass or trauma is suspected, and check glucose. Differentials: Sciatica from L5 root compression, lumbosacral plexopathy, motor neuron disease and stroke.}}",
+    "treatment": "{{Remove compression, pad the fibular head, physiotherapy and an ankle-foot orthosis to prevent falls and equinus contracture. Treat diabetes and other causes per reference guidance; surgical decompression is considered for a compressive lesion or failure to recover within the specialist timeframe.}}",
+    "management": "{{Monitor dorsiflexion recovery over months, falls risk and skin integrity under orthoses; driving and occupational advice may be needed. Re-refer if weakness spreads or pain suggests an alternative lesion.}}",
+    "prognosis": "{{Compression demyelination often recovers in weeks to months; axonal injury recovers slowly and sometimes incompletely.}}",
+    "notes": "{{Cross-link: Sciatica, Diabetic Neuropathy, Cervical radiculopathy. Weak eversion with strong inversion points to the fibular head, not the spine.}}",
+    "filters": {
+      "etiology": [
+        "Nerve Compression",
+        "Fibular Head Pressure",
+        "Diabetes Mellitus"
+      ],
+      "clinical": [
+        "Foot Drop",
+        "Weak Dorsiflexion",
+        "Dorsal Foot Numbness"
+      ],
+      "diagnosis": [
+        "Nerve Conduction Studies",
+        "Ultrasound Nerve"
+      ],
+      "treatment": [
+        "Remove Compression",
+        "Ankle Foot Orthosis",
+        "Physiotherapy"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V46-dementia",
+    "name": "Dementia",
+    "etiology": [
+      "{{Alzheimer disease as the commonest neurodegenerative cause.}}",
+      "{{Vascular brain injury causing vascular dementia.}}",
+      "{{Lewy body disease and frontotemporal degeneration.}}",
+      "{{Mixed pathology, alcohol, and rarer reversible causes.}}"
+    ],
+    "pathogenesis": "{{Dementia is a syndrome of acquired cognitive decline severe enough to impair daily function, arising from neurodegeneration, vascular injury or both; identifying the subtype and excluding delirium and reversible contributors determines treatment and prognosis.}}",
+    "morphology": "{{Brain atrophy patterns vary by subtype, from hippocampal atrophy in Alzheimer disease to infarcts and white-matter disease in vascular dementia; imaging supports rather than replaces clinical diagnosis.}}",
+    "clinicalFeatures": "{{Progressive memory, language, executive or visuospatial decline with functional impairment, often noticed by family before the patient, plus possible apathy, depression, hallucinations or disinhibition by subtype. Acute fluctuation, inattention and altered consciousness suggest delirium superimposed on dementia.}}",
+    "diagnosis": "{{History from patient and informant, cognitive testing, medication and alcohol review, bloods for reversible causes and brain imaging per reference guidance; specialist memory-service assessment for subtype and treatment eligibility. Differentials: delirium, depression, mild cognitive impairment, hypothyroidism, vitamin B12 deficiency and normal-pressure hydrocephalus.}}",
+    "treatment": "{{Treat reversible contributors, optimise vascular risk, hearing and vision, and offer cognitive stimulation, exercise and carer support. Cholinesterase inhibitors or memantine are used for specific subtypes and stages per reference dosing and specialist advice; antipsychotics carry increased stroke and mortality risk and are last-resort, time-limited.}}",
+    "management": "{{Advance care planning, driving and safety assessment, legal and financial planning while capacity remains, and regular review for delirium, depression, falls and carer strain. Vaccination and infection prevention reduce delirium episodes.}}",
+    "prognosis": "{{Progressive over years in most subtypes, with rate and survival varying by cause, age and comorbidity; early diagnosis allows planning and treatment of complications.}}",
+    "notes": "{{Cross-link: Alzheimer Disease, Vascular (Multi-Infarct) Dementia, Lewy Body Dementia, Frontotemporal Dementia (Pick Disease), Parkinson Disease. Dementia is the syndrome; always seek the subtype and exclude delirium.}}",
+    "filters": {
+      "etiology": [
+        "Neurodegeneration",
+        "Vascular Brain Injury",
+        "Mixed Pathology"
+      ],
+      "clinical": [
+        "Memory Loss",
+        "Cognitive Decline",
+        "Functional Impairment"
+      ],
+      "diagnosis": [
+        "Cognitive Testing",
+        "Brain Imaging",
+        "Blood Tests"
+      ],
+      "treatment": [
+        "Cognitive Stimulation",
+        "Cholinesterase Inhibitor",
+        "Carer Support"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V46-dystonia",
+    "name": "Dystonia",
+    "etiology": [
+      "{{Idiopathic or genetic isolated dystonia.}}",
+      "{{Drug-induced dystonia from dopamine blockers.}}",
+      "{{Brain injury, stroke or neurodegenerative disease.}}",
+      "{{Metabolic causes such as Wilson disease in young patients.}}"
+    ],
+    "pathogenesis": "{{Abnormal basal ganglia and cerebellar network signalling causes sustained or intermittent muscle contractions, producing twisting movements and abnormal postures that worsen with voluntary action and may improve with a sensory trick.}}",
+    "morphology": "{{Often normal imaging in isolated dystonia; structural lesions, basal ganglia signal change or calcification appear in secondary causes.}}",
+    "clinicalFeatures": "{{Focal forms include cervical dystonia with head turning, blepharospasm, writer cramp and laryngeal dystonia; generalised dystonia affects trunk and limbs and impairs gait and speech. Acute drug-induced dystonia causes torticollis, oculogyric crisis or opisthotonus shortly after a dopamine blocker.}}",
+    "diagnosis": "{{Neurology assessment with medication review, examination for other movement or pyramidal signs, and investigation for Wilson disease and structural causes in young or atypical patients. Differentials: Essential tremor, Parkinson Disease, functional movement disorder, tetanus and seizure activity.}}",
+    "treatment": "{{Botulinum toxin injection is first line for focal dystonia, given by specialists per reference dosing; oral agents such as anticholinergics or baclofen help selected generalised cases. Acute drug-induced dystonia is treated by stopping the culprit and giving an anticholinergic or antihistamine per reference dosing.}}",
+    "management": "{{Physiotherapy, speech and occupational therapy, psychological support and monitoring for spread to other body parts. Deep brain stimulation is an option for refractory generalised or cervical dystonia in specialist centres.}}",
+    "prognosis": "{{Chronic and fluctuating; focal dystonia often responds well to repeated botulinum toxin, while generalised genetic forms need lifelong multidisciplinary care.}}",
+    "notes": "{{Cross-link: Essential tremor, Parkinson Disease, Focal epilepsy as a mimic. A sensory trick easing the posture is a classic dystonia clue.}}",
+    "filters": {
+      "etiology": [
+        "Genetic Dystonia",
+        "Dopamine Blocker Drugs",
+        "Brain Injury",
+        "Wilson Disease"
+      ],
+      "clinical": [
+        "Abnormal Posture",
+        "Twisting Movements",
+        "Sensory Trick"
+      ],
+      "diagnosis": [
+        "Neurological Examination",
+        "MRI Brain",
+        "Copper Studies"
+      ],
+      "treatment": [
+        "Botulinum Toxin",
+        "Anticholinergic Therapy",
+        "Physiotherapy"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V46-dystonia-PAEDS",
+    "name": "Dystonia",
+    "etiology": "{{Idiopathic or genetic isolated dystonia.}} {{Drug-induced dystonia from dopamine blockers.}} {{Brain injury, stroke or neurodegenerative disease.}} {{Metabolic causes such as Wilson disease in young patients.}}",
+    "pathogenesis": "{{Abnormal basal ganglia and cerebellar network signalling causes sustained or intermittent muscle contractions, producing twisting movements and abnormal postures that worsen with voluntary action and may improve with a sensory trick.}}",
+    "clinicalFeatures": "{{Focal forms include cervical dystonia with head turning, blepharospasm, writer cramp and laryngeal dystonia; generalised dystonia affects trunk and limbs and impairs gait and speech. Acute drug-induced dystonia causes torticollis, oculogyric crisis or opisthotonus shortly after a dopamine blocker.}}",
+    "diagnosis": {
+      "detailed": "{{Neurology assessment with medication review, examination for other movement or pyramidal signs, and investigation for Wilson disease and structural causes in young or atypical patients. Differentials: Essential tremor, Parkinson Disease, functional movement disorder, tetanus and seizure activity.}}",
+      "keywords": [
+        "Neurological Examination",
+        "MRI Brain",
+        "Copper Studies"
+      ]
+    },
+    "treatment": {
+      "nonPharmacological": [],
+      "pharmacological": []
+    },
+    "management": "{{Botulinum toxin injection is first line for focal dystonia, given by specialists per reference dosing; oral agents such as anticholinergics or baclofen help selected generalised cases. Acute drug-induced dystonia is treated by stopping the culprit and giving an anticholinergic or antihistamine per reference dosing.}}\n{{Physiotherapy, speech and occupational therapy, psychological support and monitoring for spread to other body parts. Deep brain stimulation is an option for refractory generalised or cervical dystonia in specialist centres.}}",
+    "prognosis": "{{Chronic and fluctuating; focal dystonia often responds well to repeated botulinum toxin, while generalised genetic forms need lifelong multidisciplinary care.}}",
+    "filters": {
+      "etiology": [
+        "Genetic Dystonia",
+        "Dopamine Blocker Drugs",
+        "Brain Injury",
+        "Wilson Disease"
+      ],
+      "clinical": [
+        "Abnormal Posture",
+        "Twisting Movements",
+        "Sensory Trick"
+      ],
+      "diagnosis": [
+        "Neurological Examination",
+        "MRI Brain",
+        "Copper Studies"
+      ],
+      "treatment": [
+        "Botulinum Toxin",
+        "Anticholinergic Therapy",
+        "Physiotherapy"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "V46-essential-tremor",
+    "name": "Essential tremor",
+    "etiology": [
+      "{{Genetic predisposition with autosomal dominant pattern in many families.}}",
+      "{{Cerebellar and brainstem oscillatory network dysfunction.}}",
+      "{{Age-related expression, often worsening over decades.}}",
+      "{{Exacerbated by caffeine, stress, fatigue and some drugs.}}"
+    ],
+    "pathogenesis": "{{Abnormal rhythmic activity in cerebello-thalamo-cortical circuits produces a postural and action tremor, typically of the hands and sometimes head or voice, without the rest tremor and bradykinesia of Parkinson disease.}}",
+    "morphology": "{{No structural lesion on routine imaging; diagnosis is clinical and imaging is used only to exclude mimics when features are atypical.}}",
+    "clinicalFeatures": "{{Bilateral, fairly symmetric hand tremor on holding a posture and during action such as writing, drinking or using cutlery, often with a family history and temporary improvement with alcohol. No rigidity, bradykinesia or gait freezing; check thyroid status and drug causes.}}",
+    "diagnosis": "{{Clinical diagnosis from tremor phenomenology and family history; check thyroid function and review tremor-inducing drugs such as salbutamol, valproate and lithium. Differentials: Parkinson Disease, enhanced physiological tremor, hyperthyroidism, Dystonia and functional tremor.}}",
+    "treatment": "{{Reassurance, caffeine reduction, weighted utensils and occupational therapy for function; propranolol or primidone may reduce tremor per reference dosing and contraindications. Botulinum toxin helps selected head or voice tremor under specialist care.}}",
+    "management": "{{Monitor functional impact rather than tremor amplitude alone, and review drug adverse effects such as fatigue, bradycardia or sedation. MRI-guided focused ultrasound or deep brain stimulation is reserved for severe refractory cases.}}",
+    "prognosis": "{{Slowly progressive over years and rarely life-limiting, but can cause major disability with eating, writing and work.}}",
+    "notes": "{{Cross-link: Parkinson Disease, Dystonia. Action tremor without bradykinesia, plus family history, favours essential tremor.}}",
+    "filters": {
+      "etiology": [
+        "Genetic Predisposition",
+        "Cerebellar Network Dysfunction"
+      ],
+      "clinical": [
+        "Action Tremor",
+        "Postural Tremor",
+        "Head Tremor"
+      ],
+      "diagnosis": [
+        "Clinical Diagnosis",
+        "Thyroid Function Tests"
+      ],
+      "treatment": [
+        "Propranolol",
+        "Primidone",
+        "Occupational Therapy"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V46-focal-epilepsy",
+    "name": "Focal epilepsy",
+    "etiology": [
+      "{{Structural brain lesion such as stroke, tumour or cortical malformation.}}",
+      "{{Prior head injury, CNS infection or hippocampal sclerosis.}}",
+      "{{Genetic focal epilepsy syndromes.}}",
+      "{{Unknown cause in a substantial proportion.}}"
+    ],
+    "pathogenesis": "{{Focal epilepsy arises from a localised cortical network that generates seizures beginning in one hemisphere, with symptoms determined by the region involved and possible spread to bilateral tonic-clonic seizures.}}",
+    "morphology": "{{MRI may show hippocampal sclerosis, cortical dysplasia, tumour, vascular malformation or old infarct; many scans are normal and EEG may show focal epileptiform discharges.}}",
+    "clinicalFeatures": "{{Seizures with focal motor jerking, sensory, visual, language or autonomic symptoms, with or without impaired awareness, often stereotyped for the individual; postictal weakness or aphasia may follow. A detailed witness account is essential, including triggers, duration and recovery.}}",
+    "diagnosis": "{{First-seizure pathway with history, neurological examination, ECG, bloods as indicated, MRI brain with epilepsy protocol and EEG, all interpreted by specialists. Differentials: syncope, migraine aura, transient ischaemic attack, functional seizures and Generalised tonic-clonic epilepsy of generalised onset.}}",
+    "treatment": "{{Antiseizure medication chosen by seizure type, comorbidity, interactions and childbearing potential per reference dosing, started after specialist assessment; rescue medication and a seizure plan are provided where indicated. Driving, bathing, heights and occupational safety advice is mandatory and documented.}}",
+    "management": "{{Epilepsy specialist follow-up, medication adherence and adverse-effect review, bone health and mood screening, and pre-conception counselling where relevant. Drug-resistant focal epilepsy should be referred for surgical evaluation, including lesionectomy or neuromodulation.}}",
+    "prognosis": "{{Many achieve seizure freedom on medication; a substantial minority are drug-resistant, where early surgical referral improves outcomes.}}",
+    "notes": "{{Cross-link: Epilepsy, Generalised tonic-clonic epilepsy, Juvenile myoclonic epilepsy, Carotid artery stenosis as a mimic. Stereotyped focal symptoms localise the seizure onset zone.}}",
+    "filters": {
+      "etiology": [
+        "Structural Brain Lesion",
+        "Hippocampal Sclerosis",
+        "Head Injury",
+        "Genetic Cause"
+      ],
+      "clinical": [
+        "Focal Seizure",
+        "Impaired Awareness",
+        "Postictal Weakness"
+      ],
+      "diagnosis": [
+        "MRI Brain",
+        "EEG",
+        "ECG"
+      ],
+      "treatment": [
+        "Antiseizure Medication",
+        "Seizure Safety Plan",
+        "Epilepsy Surgery Referral"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V46-focal-epilepsy-PAEDS",
+    "name": "Focal epilepsy",
+    "etiology": "{{Structural brain lesion such as stroke, tumour or cortical malformation.}} {{Prior head injury, CNS infection or hippocampal sclerosis.}} {{Genetic focal epilepsy syndromes.}} {{Unknown cause in a substantial proportion.}}",
+    "pathogenesis": "{{Focal epilepsy arises from a localised cortical network that generates seizures beginning in one hemisphere, with symptoms determined by the region involved and possible spread to bilateral tonic-clonic seizures.}}",
+    "clinicalFeatures": "{{Seizures with focal motor jerking, sensory, visual, language or autonomic symptoms, with or without impaired awareness, often stereotyped for the individual; postictal weakness or aphasia may follow. A detailed witness account is essential, including triggers, duration and recovery.}}",
+    "diagnosis": {
+      "detailed": "{{First-seizure pathway with history, neurological examination, ECG, bloods as indicated, MRI brain with epilepsy protocol and EEG, all interpreted by specialists. Differentials: syncope, migraine aura, transient ischaemic attack, functional seizures and Generalised tonic-clonic epilepsy of generalised onset.}}",
+      "keywords": [
+        "MRI Brain",
+        "EEG",
+        "ECG"
+      ]
+    },
+    "treatment": {
+      "nonPharmacological": [],
+      "pharmacological": []
+    },
+    "management": "{{Antiseizure medication chosen by seizure type, comorbidity, interactions and childbearing potential per reference dosing, started after specialist assessment; rescue medication and a seizure plan are provided where indicated. Driving, bathing, heights and occupational safety advice is mandatory and documented.}}\n{{Epilepsy specialist follow-up, medication adherence and adverse-effect review, bone health and mood screening, and pre-conception counselling where relevant. Drug-resistant focal epilepsy should be referred for surgical evaluation, including lesionectomy or neuromodulation.}}",
+    "prognosis": "{{Many achieve seizure freedom on medication; a substantial minority are drug-resistant, where early surgical referral improves outcomes.}}",
+    "filters": {
+      "etiology": [
+        "Structural Brain Lesion",
+        "Hippocampal Sclerosis",
+        "Head Injury",
+        "Genetic Cause"
+      ],
+      "clinical": [
+        "Focal Seizure",
+        "Impaired Awareness",
+        "Postictal Weakness"
+      ],
+      "diagnosis": [
+        "MRI Brain",
+        "EEG",
+        "ECG"
+      ],
+      "treatment": [
+        "Antiseizure Medication",
+        "Seizure Safety Plan",
+        "Epilepsy Surgery Referral"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "V46-fourth-cranial-nerve-palsy",
+    "name": "Fourth cranial nerve palsy",
+    "etiology": [
+      "{{Microvascular ischaemia in diabetes or hypertension.}}",
+      "{{Head trauma, given the long intracranial course of the nerve.}}",
+      "{{Congenital superior oblique weakness decompensating in adulthood.}}",
+      "{{Rarely tumour, aneurysm or raised intracranial pressure.}}"
+    ],
+    "pathogenesis": "{{Trochlear nerve palsy weakens the superior oblique, impairing depression and intorsion of the eye and causing vertical and torsional diplopia that patients compensate for with a head tilt away from the affected side.}}",
+    "morphology": "{{Imaging is often normal in microvascular palsy; MRI may show a lesion along the nerve course or orbital superior oblique atrophy in chronic cases.}}",
+    "clinicalFeatures": "{{Vertical double vision worse on looking down and toward the opposite side, difficulty reading or descending stairs, and a compensatory head tilt; hypertropia increases on gaze away from and head tilt toward the affected side in the Parks-Bielschowsky test. Check pupils, other cranial nerves and longstanding head tilt in old photographs.}}",
+    "diagnosis": "{{Orthoptic and ophthalmic assessment, blood pressure and glucose testing, and MRI brain and orbits if traumatic, bilateral, progressive or accompanied by other neurology. Differentials: skew deviation, myasthenia gravis, thyroid eye disease, orbital fracture and Bell palsy as another cranial neuropathy.}}",
+    "treatment": "{{Prism glasses, occlusion for troublesome diplopia and treatment of vascular risk factors per reference guidance; microvascular palsies often recover spontaneously. Strabismus surgery is considered for persistent, stable deviation after specialist measurement.}}",
+    "management": "{{Monitor recovery over months, driving safety with diplopia, and falls risk on stairs. Refer urgently if new neurology, pupil involvement or worsening headache suggests a structural cause.}}",
+    "prognosis": "{{Microvascular and decompensated congenital cases often improve or adapt well; traumatic bilateral palsies may need surgery and leave residual torsional symptoms.}}",
+    "notes": "{{Cross-link: Bell palsy, Myasthenia Gravis, Dementia as a falls-risk comorbidity. Vertical diplopia with a head tilt is fourth nerve palsy until proven otherwise.}}",
+    "filters": {
+      "etiology": [
+        "Microvascular Ischaemia",
+        "Head Trauma",
+        "Congenital Weakness"
+      ],
+      "clinical": [
+        "Vertical Diplopia",
+        "Head Tilt",
+        "Hypertropia"
+      ],
+      "diagnosis": [
+        "Orthoptic Assessment",
+        "MRI Brain",
+        "Blood Glucose"
+      ],
+      "treatment": [
+        "Prism Glasses",
+        "Occlusion",
+        "Strabismus Surgery"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V46-fourth-cranial-nerve-palsy-PAEDS",
+    "name": "Fourth cranial nerve palsy",
+    "etiology": "{{Microvascular ischaemia in diabetes or hypertension.}} {{Head trauma, given the long intracranial course of the nerve.}} {{Congenital superior oblique weakness decompensating in adulthood.}} {{Rarely tumour, aneurysm or raised intracranial pressure.}}",
+    "pathogenesis": "{{Trochlear nerve palsy weakens the superior oblique, impairing depression and intorsion of the eye and causing vertical and torsional diplopia that patients compensate for with a head tilt away from the affected side.}}",
+    "clinicalFeatures": "{{Vertical double vision worse on looking down and toward the opposite side, difficulty reading or descending stairs, and a compensatory head tilt; hypertropia increases on gaze away from and head tilt toward the affected side in the Parks-Bielschowsky test. Check pupils, other cranial nerves and longstanding head tilt in old photographs.}}",
+    "diagnosis": {
+      "detailed": "{{Orthoptic and ophthalmic assessment, blood pressure and glucose testing, and MRI brain and orbits if traumatic, bilateral, progressive or accompanied by other neurology. Differentials: skew deviation, myasthenia gravis, thyroid eye disease, orbital fracture and Bell palsy as another cranial neuropathy.}}",
+      "keywords": [
+        "Orthoptic Assessment",
+        "MRI Brain",
+        "Blood Glucose"
+      ]
+    },
+    "treatment": {
+      "nonPharmacological": [],
+      "pharmacological": []
+    },
+    "management": "{{Prism glasses, occlusion for troublesome diplopia and treatment of vascular risk factors per reference guidance; microvascular palsies often recover spontaneously. Strabismus surgery is considered for persistent, stable deviation after specialist measurement.}}\n{{Monitor recovery over months, driving safety with diplopia, and falls risk on stairs. Refer urgently if new neurology, pupil involvement or worsening headache suggests a structural cause.}}",
+    "prognosis": "{{Microvascular and decompensated congenital cases often improve or adapt well; traumatic bilateral palsies may need surgery and leave residual torsional symptoms.}}",
+    "filters": {
+      "etiology": [
+        "Microvascular Ischaemia",
+        "Head Trauma",
+        "Congenital Weakness"
+      ],
+      "clinical": [
+        "Vertical Diplopia",
+        "Head Tilt",
+        "Hypertropia"
+      ],
+      "diagnosis": [
+        "Orthoptic Assessment",
+        "MRI Brain",
+        "Blood Glucose"
+      ],
+      "treatment": [
+        "Prism Glasses",
+        "Occlusion",
+        "Strabismus Surgery"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "V46-fungal-meningitis",
+    "name": "Fungal meningitis",
+    "etiology": [
+      "{{Cryptococcus neoformans in advanced HIV or immunosuppression.}}",
+      "{{Candida species after neurosurgery or in disseminated candidiasis.}}",
+      "{{Coccidioides and other endemic fungi by exposure.}}",
+      "{{Immunosuppressive drugs, transplantation or haematological malignancy.}}"
+    ],
+    "pathogenesis": "{{Fungal invasion of the meninges causes chronic basilar meningitis with impaired cerebrospinal fluid resorption and raised intracranial pressure; in cryptococcal disease the polysaccharide capsule evades host immunity, especially with low CD4 counts.}}",
+    "morphology": "{{Thickened enhancing basal meninges, hydrocephalus, gelatinous pseudocysts in cryptococcal disease and possible infarcts from vasculitis; imaging may be near-normal early.}}",
+    "clinicalFeatures": "{{Subacute headache, fever, neck stiffness, photophobia, confusion, visual change or cranial nerve palsies over days to weeks, often in an immunocompromised patient; signs of meningism may be absent in advanced HIV. Raised pressure causes vomiting, papilloedema and reduced consciousness.}}",
+    "diagnosis": "{{Urgent HIV testing and immune assessment, blood cultures and fungal markers, brain imaging before lumbar puncture if focal signs or reduced consciousness, then cerebrospinal fluid opening pressure, microscopy, culture, cryptococcal antigen and other fungal tests per reference protocol. Differentials: Tuberculous meningitis, Bacterial Meningitis, Viral Meningitis and carcinomatous meningitis.}}",
+    "treatment": "{{Infection-specialist directed antifungal therapy, such as amphotericin-based induction with flucytosine for cryptococcal disease, all per reference dosing with renal, electrolyte and blood-count monitoring. Repeated therapeutic lumbar punctures or shunting control raised pressure, which drives early mortality.}}",
+    "management": "{{Step-down and maintenance antifungal therapy, antiretroviral timing decisions in HIV, visual and hearing monitoring and rehabilitation. Immune reconstitution inflammatory syndrome must be distinguished from relapse during follow-up.}}",
+    "prognosis": "{{Serious with significant mortality, especially with delayed diagnosis, raised pressure or advanced immunosuppression; survivors may have visual, hearing or cognitive sequelae.}}",
+    "notes": "{{Cross-link: HIV/AIDS, Tuberculous meningitis, Acute Bacterial Meningitis, Acute flaccid paralysis. Subacute meningitis in immunosuppression is fungal or tuberculous until proven otherwise.}}",
+    "filters": {
+      "etiology": [
+        "Cryptococcus",
+        "Candida",
+        "Immunosuppression",
+        "HIV Infection"
+      ],
+      "clinical": [
+        "Subacute Headache",
+        "Fever",
+        "Neck Stiffness",
+        "Raised Intracranial Pressure"
+      ],
+      "diagnosis": [
+        "Lumbar Puncture",
+        "Cryptococcal Antigen",
+        "MRI Brain",
+        "HIV Test"
+      ],
+      "treatment": [
+        "Antifungal Therapy",
+        "Therapeutic Lumbar Puncture",
+        "Infection Specialist Care"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V46-fungal-meningitis-PAEDS",
+    "name": "Fungal meningitis",
+    "etiology": "{{Cryptococcus neoformans in advanced HIV or immunosuppression.}} {{Candida species after neurosurgery or in disseminated candidiasis.}} {{Coccidioides and other endemic fungi by exposure.}} {{Immunosuppressive drugs, transplantation or haematological malignancy.}}",
+    "pathogenesis": "{{Fungal invasion of the meninges causes chronic basilar meningitis with impaired cerebrospinal fluid resorption and raised intracranial pressure; in cryptococcal disease the polysaccharide capsule evades host immunity, especially with low CD4 counts.}}",
+    "clinicalFeatures": "{{Subacute headache, fever, neck stiffness, photophobia, confusion, visual change or cranial nerve palsies over days to weeks, often in an immunocompromised patient; signs of meningism may be absent in advanced HIV. Raised pressure causes vomiting, papilloedema and reduced consciousness.}}",
+    "diagnosis": {
+      "detailed": "{{Urgent HIV testing and immune assessment, blood cultures and fungal markers, brain imaging before lumbar puncture if focal signs or reduced consciousness, then cerebrospinal fluid opening pressure, microscopy, culture, cryptococcal antigen and other fungal tests per reference protocol. Differentials: Tuberculous meningitis, Bacterial Meningitis, Viral Meningitis and carcinomatous meningitis.}}",
+      "keywords": [
+        "Lumbar Puncture",
+        "Cryptococcal Antigen",
+        "MRI Brain",
+        "HIV Test"
+      ]
+    },
+    "treatment": {
+      "nonPharmacological": [],
+      "pharmacological": []
+    },
+    "management": "{{Infection-specialist directed antifungal therapy, such as amphotericin-based induction with flucytosine for cryptococcal disease, all per reference dosing with renal, electrolyte and blood-count monitoring. Repeated therapeutic lumbar punctures or shunting control raised pressure, which drives early mortality.}}\n{{Step-down and maintenance antifungal therapy, antiretroviral timing decisions in HIV, visual and hearing monitoring and rehabilitation. Immune reconstitution inflammatory syndrome must be distinguished from relapse during follow-up.}}",
+    "prognosis": "{{Serious with significant mortality, especially with delayed diagnosis, raised pressure or advanced immunosuppression; survivors may have visual, hearing or cognitive sequelae.}}",
+    "filters": {
+      "etiology": [
+        "Cryptococcus",
+        "Candida",
+        "Immunosuppression",
+        "HIV Infection"
+      ],
+      "clinical": [
+        "Subacute Headache",
+        "Fever",
+        "Neck Stiffness",
+        "Raised Intracranial Pressure"
+      ],
+      "diagnosis": [
+        "Lumbar Puncture",
+        "Cryptococcal Antigen",
+        "MRI Brain",
+        "HIV Test"
+      ],
+      "treatment": [
+        "Antifungal Therapy",
+        "Therapeutic Lumbar Puncture",
+        "Infection Specialist Care"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "V46-generalised-tonic-clonic-epilepsy",
+    "name": "Generalised tonic-clonic epilepsy",
+    "etiology": [
+      "{{Genetic generalised epilepsy syndromes.}}",
+      "{{Structural or metabolic brain disease causing secondary convulsions.}}",
+      "{{Sleep deprivation, alcohol withdrawal and missed medication as triggers.}}",
+      "{{Focal seizure spreading to bilateral tonic-clonic activity.}}"
+    ],
+    "pathogenesis": "{{Generalised tonic-clonic seizures involve synchronous bilateral cortical networks from onset in genetic generalised epilepsy, or rapid spread from a focal onset; either way there is loss of consciousness with tonic stiffening then clonic jerking and a postictal phase.}}",
+    "morphology": "{{MRI is normal in genetic generalised epilepsy and shows a causative lesion in secondary cases; EEG may show generalised spike-wave discharges, best captured with sleep deprivation.}}",
+    "clinicalFeatures": "{{Sudden loss of consciousness, fall, tonic stiffening, rhythmic jerking, tongue biting, incontinence and postictal confusion, headache and muscle pain; witness description and recovery pattern separate seizures from syncope. Ask about myoclonus, absences, triggers, alcohol, drugs and family history.}}",
+    "diagnosis": "{{First-seizure pathway with ECG, glucose and electrolytes as indicated, MRI brain and EEG under specialist direction; classify as generalised or focal-to-bilateral because drug choice differs. Differentials: syncope, functional seizures, Focal epilepsy, alcohol withdrawal seizures and hypoglycaemia.}}",
+    "treatment": "{{Antiseizure medication appropriate for generalised seizures per reference dosing and childbearing considerations, with rescue therapy and an emergency plan where indicated; prolonged convulsions are treated under status epilepticus protocols using reference dosing. Safety, driving and supervision advice is essential.}}",
+    "management": "{{Specialist epilepsy follow-up, adherence support, trigger management including sleep and alcohol, mood and bone-health review, and pre-conception counselling. Reassess diagnosis if seizures continue despite adequate trials of medication.}}",
+    "prognosis": "{{Many achieve long seizure freedom, especially in genetic generalised epilepsy, but relapse on medication withdrawal is common and sudden unexpected death in epilepsy is a rare, counselled risk.}}",
+    "notes": "{{Cross-link: Epilepsy, Focal epilepsy, Juvenile myoclonic epilepsy, Absence Epilepsy (Childhood). Classification as generalised versus focal-to-bilateral determines drug choice.}}",
+    "filters": {
+      "etiology": [
+        "Genetic Generalised Epilepsy",
+        "Structural Brain Disease",
+        "Sleep Deprivation"
+      ],
+      "clinical": [
+        "Tonic Clonic Seizure",
+        "Loss Of Consciousness",
+        "Postictal Confusion"
+      ],
+      "diagnosis": [
+        "EEG",
+        "MRI Brain",
+        "ECG"
+      ],
+      "treatment": [
+        "Antiseizure Medication",
+        "Rescue Medication Plan",
+        "Safety Counselling"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V46-generalised-tonic-clonic-epilepsy-PAEDS",
+    "name": "Generalised tonic-clonic epilepsy",
+    "etiology": "{{Genetic generalised epilepsy syndromes.}} {{Structural or metabolic brain disease causing secondary convulsions.}} {{Sleep deprivation, alcohol withdrawal and missed medication as triggers.}} {{Focal seizure spreading to bilateral tonic-clonic activity.}}",
+    "pathogenesis": "{{Generalised tonic-clonic seizures involve synchronous bilateral cortical networks from onset in genetic generalised epilepsy, or rapid spread from a focal onset; either way there is loss of consciousness with tonic stiffening then clonic jerking and a postictal phase.}}",
+    "clinicalFeatures": "{{Sudden loss of consciousness, fall, tonic stiffening, rhythmic jerking, tongue biting, incontinence and postictal confusion, headache and muscle pain; witness description and recovery pattern separate seizures from syncope. Ask about myoclonus, absences, triggers, alcohol, drugs and family history.}}",
+    "diagnosis": {
+      "detailed": "{{First-seizure pathway with ECG, glucose and electrolytes as indicated, MRI brain and EEG under specialist direction; classify as generalised or focal-to-bilateral because drug choice differs. Differentials: syncope, functional seizures, Focal epilepsy, alcohol withdrawal seizures and hypoglycaemia.}}",
+      "keywords": [
+        "EEG",
+        "MRI Brain",
+        "ECG"
+      ]
+    },
+    "treatment": {
+      "nonPharmacological": [],
+      "pharmacological": []
+    },
+    "management": "{{Antiseizure medication appropriate for generalised seizures per reference dosing and childbearing considerations, with rescue therapy and an emergency plan where indicated; prolonged convulsions are treated under status epilepticus protocols using reference dosing. Safety, driving and supervision advice is essential.}}\n{{Specialist epilepsy follow-up, adherence support, trigger management including sleep and alcohol, mood and bone-health review, and pre-conception counselling. Reassess diagnosis if seizures continue despite adequate trials of medication.}}",
+    "prognosis": "{{Many achieve long seizure freedom, especially in genetic generalised epilepsy, but relapse on medication withdrawal is common and sudden unexpected death in epilepsy is a rare, counselled risk.}}",
+    "filters": {
+      "etiology": [
+        "Genetic Generalised Epilepsy",
+        "Structural Brain Disease",
+        "Sleep Deprivation"
+      ],
+      "clinical": [
+        "Tonic Clonic Seizure",
+        "Loss Of Consciousness",
+        "Postictal Confusion"
+      ],
+      "diagnosis": [
+        "EEG",
+        "MRI Brain",
+        "ECG"
+      ],
+      "treatment": [
+        "Antiseizure Medication",
+        "Rescue Medication Plan",
+        "Safety Counselling"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "V46-juvenile-myoclonic-epilepsy",
+    "name": "Juvenile myoclonic epilepsy",
+    "etiology": [
+      "{{Genetic generalised epilepsy with adolescent onset.}}",
+      "{{Polygenic inheritance with family history in many cases.}}",
+      "{{Sleep deprivation and early-morning awakening as triggers.}}",
+      "{{Alcohol, flashing lights and missed medication precipitating seizures.}}"
+    ],
+    "pathogenesis": "{{A hyperexcitable thalamocortical network generates brief myoclonic jerks, typically on awakening, with generalised tonic-clonic seizures and sometimes absences; brain structure is normal and the syndrome is defined by age, seizure types and EEG pattern.}}",
+    "morphology": "{{Normal MRI; EEG shows generalised polyspike-and-wave discharges, often photosensitive, correlating with myoclonic jerks.}}",
+    "clinicalFeatures": "{{Adolescent with morning myoclonic jerks of shoulders and arms causing dropped objects or spilled drinks, often dismissed as clumsiness, plus generalised tonic-clonic seizures after sleep deprivation or alcohol. Development and examination are normal; ask directly about jerks, which patients rarely volunteer.}}",
+    "diagnosis": "{{Specialist history targeting myoclonus, sleep-deprived EEG and MRI to exclude structural disease; review triggers, alcohol and medication adherence. Differentials: Focal epilepsy, Generalised tonic-clonic epilepsy of other cause, tics, functional jerks and progressive myoclonus epilepsies if cognition declines.}}",
+    "treatment": "{{Broad-spectrum antiseizure medication chosen with particular care for childbearing potential, all per reference dosing and specialist guidance; some sodium-channel agents can worsen myoclonus and are avoided. Sleep hygiene, alcohol moderation and trigger management are as important as tablets.}}",
+    "management": "{{Long-term specialist follow-up with adherence support, driving and safety advice, mood screening and pre-conception counselling; medication withdrawal usually leads to relapse, so treatment is often lifelong.}}",
+    "prognosis": "{{Seizures are usually well controlled with medication and trigger management, but relapse is common if treatment stops, distinguishing it from self-limited childhood epilepsies.}}",
+    "notes": "{{Cross-link: Generalised tonic-clonic epilepsy, Focal epilepsy, Absence Epilepsy (Childhood), Epilepsy. Morning myoclonus in an adolescent is the diagnostic clue.}}",
+    "filters": {
+      "etiology": [
+        "Genetic Generalised Epilepsy",
+        "Sleep Deprivation",
+        "Photosensitivity"
+      ],
+      "clinical": [
+        "Morning Myoclonus",
+        "Tonic Clonic Seizure",
+        "Adolescent Onset"
+      ],
+      "diagnosis": [
+        "EEG",
+        "MRI Brain",
+        "Clinical History"
+      ],
+      "treatment": [
+        "Antiseizure Medication",
+        "Sleep Hygiene",
+        "Trigger Management"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V46-juvenile-myoclonic-epilepsy-PAEDS",
+    "name": "Juvenile myoclonic epilepsy",
+    "etiology": "{{Genetic generalised epilepsy with adolescent onset.}} {{Polygenic inheritance with family history in many cases.}} {{Sleep deprivation and early-morning awakening as triggers.}} {{Alcohol, flashing lights and missed medication precipitating seizures.}}",
+    "pathogenesis": "{{A hyperexcitable thalamocortical network generates brief myoclonic jerks, typically on awakening, with generalised tonic-clonic seizures and sometimes absences; brain structure is normal and the syndrome is defined by age, seizure types and EEG pattern.}}",
+    "clinicalFeatures": "{{Adolescent with morning myoclonic jerks of shoulders and arms causing dropped objects or spilled drinks, often dismissed as clumsiness, plus generalised tonic-clonic seizures after sleep deprivation or alcohol. Development and examination are normal; ask directly about jerks, which patients rarely volunteer.}}",
+    "diagnosis": {
+      "detailed": "{{Specialist history targeting myoclonus, sleep-deprived EEG and MRI to exclude structural disease; review triggers, alcohol and medication adherence. Differentials: Focal epilepsy, Generalised tonic-clonic epilepsy of other cause, tics, functional jerks and progressive myoclonus epilepsies if cognition declines.}}",
+      "keywords": [
+        "EEG",
+        "MRI Brain",
+        "Clinical History"
+      ]
+    },
+    "treatment": {
+      "nonPharmacological": [],
+      "pharmacological": []
+    },
+    "management": "{{Broad-spectrum antiseizure medication chosen with particular care for childbearing potential, all per reference dosing and specialist guidance; some sodium-channel agents can worsen myoclonus and are avoided. Sleep hygiene, alcohol moderation and trigger management are as important as tablets.}}\n{{Long-term specialist follow-up with adherence support, driving and safety advice, mood screening and pre-conception counselling; medication withdrawal usually leads to relapse, so treatment is often lifelong.}}",
+    "prognosis": "{{Seizures are usually well controlled with medication and trigger management, but relapse is common if treatment stops, distinguishing it from self-limited childhood epilepsies.}}",
+    "filters": {
+      "etiology": [
+        "Genetic Generalised Epilepsy",
+        "Sleep Deprivation",
+        "Photosensitivity"
+      ],
+      "clinical": [
+        "Morning Myoclonus",
+        "Tonic Clonic Seizure",
+        "Adolescent Onset"
+      ],
+      "diagnosis": [
+        "EEG",
+        "MRI Brain",
+        "Clinical History"
+      ],
+      "treatment": [
+        "Antiseizure Medication",
+        "Sleep Hygiene",
+        "Trigger Management"
+      ]
+    },
+    "population": "paediatric"
   }
 ]

@@ -1955,5 +1955,260 @@
       ]
     },
     "population": "adult"
+  },
+  {
+    "id": "V46-anca-associated-vasculitis",
+    "name": "ANCA-associated vasculitis",
+    "etiology": [
+      "{{Granulomatosis with Polyangiitis (Wegener's), Microscopic Polyangiitis (MPA) and Eosinophilic Granulomatosis with Polyangiitis (EGPA)}}",
+      "{{PR3-ANCA or MPO-ANCA autoimmunity, sometimes drug-induced by agents such as propylthiouracil, hydralazine or cocaine contaminated with levamisole}}",
+      "{{Infection, silica exposure and genetic susceptibility as contributory factors}}",
+      "{{Asthma and eosinophilia characterise Eosinophilic Granulomatosis with Polyangiitis (EGPA)}}"
+    ],
+    "pathogenesis": "{{ANCA activate primed neutrophils, causing necrotising small-vessel vasculitis with little immune-complex deposition; glomerular crescents, alveolar capillaritis, destructive sinonasal disease, neuropathy and skin lesions follow, and untreated organ-threatening disease progresses rapidly.}}",
+    "morphology": "{{Pauci-immune necrotising glomerulonephritis with crescents, pulmonary capillaritis and haemorrhage, granulomatous inflammation in Granulomatosis with Polyangiitis (Wegener's), eosinophilic tissue infiltration in EGPA, and palpable purpura or mononeuritis multiplex clinically.}}",
+    "clinicalFeatures": "{{Fatigue, fever, weight loss, arthralgia, purpuric rash, epistaxis, sinus pain, otitis, cough, haemoptysis, breathlessness, haematuria, oedema, hypertension, foot or wrist drop and eye inflammation; EGPA adds Asthma, nasal polyps and eosinophilia. Danger: diffuse alveolar haemorrhage with hypoxia, rapidly rising creatinine or oliguria, visual loss, bowel ischaemia, mononeuritis and sepsis after immunosuppression. Differentials: infection including endocarditis and Tuberculosis (TB), Systemic Lupus Erythematosus (SLE), IgA Vasculitis (Henoch-Schönlein Purpura), anti-GBM disease, malignancy, cholesterol emboli and cocaine-induced midline destruction.}}",
+    "diagnosis": "{{Urgent urinalysis and microscopy expecting dysmorphic red cells or casts, urine protein quantification, creatinine trend, FBC, CRP, ANCA with PR3 and MPO specificity, anti-GBM, complement, immunoglobulins, eosinophil count, infection screen and hepatitis or HIV testing before immunosuppression. Chest imaging or CT for nodules, infiltrates or haemorrhage, sinus imaging, nerve studies and biopsy of kidney, skin, nerve or respiratory tissue where safe, expecting pauci-immune necrotising vasculitis. ANCA can be negative, especially in EGPA or limited disease, so biopsy and phenotype matter.}}",
+    "treatment": "{{Organ-threatening disease needs immediate rheumatology, nephrology and respiratory involvement, high-dose glucocorticoid such as Methylprednisolone or Prednisolone plus Rituximab or Cyclophosphamide per specialist protocol — doses reference-only — with plasma exchange only in selected severe renal or anti-GBM overlap cases under specialist advice. Support oxygen, ventilation, dialysis, blood pressure and transfusion as needed, stop culprit drugs, and give infection, bone, gastric and Pneumocystis prophylaxis as advised. Maintenance uses Rituximab, Azathioprine or Mycophenolate Mofetil by phenotype and relapse risk.}}",
+    "management": "{{Monitor creatinine, urine, blood pressure, blood counts, infection, glucose, bone health and relapse symptoms, vaccinate before or between immunosuppression as advised, and provide a fever action plan. Escalate immediately for haemoptysis, breathlessness, falling urine output, visual change, new weakness, severe rash or fever; long-term follow-up watches renal recovery, damage and malignancy or infection risk from therapy.}}",
+    "prognosis": "{{Early induction has transformed survival, but renal failure, alveolar haemorrhage, infection and relapse still cause major morbidity; EGPA prognosis worsens with cardiac involvement.}}",
+    "notes": "{{Do not wait for ANCA or biopsy if alveolar haemorrhage or rapidly progressive glomerulonephritis is likely — take samples, involve specialists and start the emergency pathway. Haematuria with rising creatinine is renal vasculitis until proven otherwise.}}",
+    "filters": {
+      "etiology": [
+        "PR3 ANCA",
+        "MPO ANCA",
+        "Drug-induced vasculitis"
+      ],
+      "clinical": [
+        "Haemoptysis",
+        "Haematuria",
+        "Purpuric rash",
+        "Sinusitis",
+        "Mononeuritis"
+      ],
+      "diagnosis": [
+        "ANCA PR3 and MPO",
+        "Urinalysis",
+        "Kidney biopsy",
+        "Chest CT"
+      ],
+      "treatment": [
+        "Glucocorticoids",
+        "Rituximab or cyclophosphamide",
+        "Dialysis if needed"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V46-angioedema",
+    "name": "Angioedema",
+    "etiology": [
+      "{{Allergic or anaphylactic reactions to foods, drugs, venom or latex, often with Urticaria (Hives)}}",
+      "{{ACE inhibitors and other drugs causing bradykinin accumulation, sometimes years after starting}}",
+      "{{Hereditary C1-esterase inhibitor deficiency or acquired C1 inhibitor deficiency}}",
+      "{{NSAIDs, infection, trauma, stress and idiopathic histaminergic or bradykinin-mediated episodes}}"
+    ],
+    "pathogenesis": "{{Histamine-mediated angioedema increases vascular permeability with mast-cell activation and often urticaria or bronchospasm; bradykinin-mediated angioedema from C1 inhibitor deficiency or ACE inhibition causes deeper swelling without itch or hives and responds poorly to antihistamines and steroids.}}",
+    "morphology": "{{Non-pitting swelling of lips, tongue, face, genitals, hands or bowel wall; laryngeal oedema narrows the airway, and intestinal wall oedema can mimic an acute abdomen with ascites on imaging.}}",
+    "clinicalFeatures": "{{Rapid swelling of lips, tongue, eyelids, face or genitals, hoarseness, stridor, drooling, difficulty swallowing or breathing, abdominal pain and vomiting in bowel involvement; itch and Urticaria (Hives) suggest histamine-mediated disease, while absent hives and family history suggest bradykinin disease. Danger: airway obstruction, hypoxia, hypotension and anaphylaxis, severe abdominal pain with hypovolaemia, or swelling after ACE inhibitor with tongue involvement. Differentials: cellulitis, contact dermatitis, superior vena cava obstruction, hypothyroid myxoedema, granulomatous cheilitis, hereditary or acquired C1 inhibitor deficiency and Drug allergy.}}",
+    "diagnosis": "{{ABCDE and airway examination first, observations, trigger and drug history especially ACE inhibitors, NSAIDs and recent allergens, and assessment for urticaria, bronchospasm and hypotension. Tryptase supports anaphylaxis when timed correctly; C4, C1 inhibitor level and function and C1q are specialist tests for recurrent non-urticarial episodes, expecting low C4 and low or dysfunctional C1 inhibitor in hereditary disease. Imaging only after airway safety for abdominal attacks or alternative causes; do not delay Adrenaline/epinephrine for tests in anaphylaxis.}}",
+    "treatment": "{{Call emergency and anaesthetic or ENT help early for tongue, voice change, stridor or drooling; give Adrenaline/epinephrine immediately for anaphylaxis or airway compromise per local reference, oxygen, IV fluids and positioning, with antihistamine such as Cetirizine Hydrochloride or Chlorphenamine Maleate (Chlorpheniramine) and corticosteroid such as Hydrocortisone only as adjuncts — doses reference-only. Stop ACE inhibitor permanently and document allergy or intolerance. Bradykinin-mediated attacks need specialist therapy such as C1-esterase Inhibitor, Icatibant or other approved agents where available, and early airway intervention because drug response may be slow.}}",
+    "management": "{{Observe for biphasic or progressive swelling, provide an emergency plan and adrenaline auto-injector training where anaphylaxis risk exists, refer allergy or immunology for recurrent, hereditary or unexplained episodes, and counsel family screening in hereditary disease. Escalate immediately for voice change, tongue swelling, stridor, drooling, breathing difficulty, faintness or severe abdominal pain.}}",
+    "prognosis": "{{Histamine-mediated episodes usually resolve within hours to a day, whereas bradykinin attacks last longer and can kill by airway obstruction; long-term prophylaxis with agents such as Lanadelumab or Berotralstat is specialist-led in hereditary disease.}}",
+    "notes": "{{Angioedema without hives, especially with abdominal attacks or family history, is bradykinin-mediated until proven otherwise and may not respond to antihistamines, steroids or Adrenaline/epinephrine. Never rechallenge an ACE inhibitor after angioedema.}}",
+    "filters": {
+      "etiology": [
+        "Allergic reaction",
+        "ACE inhibitor",
+        "C1 inhibitor deficiency"
+      ],
+      "clinical": [
+        "Lip and tongue swelling",
+        "Stridor",
+        "Abdominal pain"
+      ],
+      "diagnosis": [
+        "Airway assessment",
+        "C4 and C1 inhibitor testing",
+        "Tryptase if anaphylaxis"
+      ],
+      "treatment": [
+        "Adrenaline if anaphylaxis",
+        "Stop ACE inhibitor",
+        "C1 inhibitor or icatibant if bradykinin-mediated"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V46-drug-allergy",
+    "name": "Drug allergy",
+    "etiology": [
+      "{{Penicillin and other beta-lactams, Cephalosporin agents, sulfonamides, NSAIDs and anticonvulsants}}",
+      "{{Radiocontrast, anaesthetic agents, biologics, vaccines and latex as triggers}}",
+      "{{IgE-mediated, T-cell-mediated, immune-complex and direct mast-cell activation mechanisms}}",
+      "{{Prior sensitisation, atopy, viral infection and genetic HLA associations for selected severe reactions}}"
+    ],
+    "pathogenesis": "{{Immune recognition of a drug or metabolite causes immediate mast-cell degranulation, delayed T-cell skin or organ injury, serum-sickness-like immune complexes, or cytopenias; severe cutaneous adverse reactions involve cytotoxic T-cell killing of keratinocytes and multiorgan inflammation.}}",
+    "morphology": "{{Urticaria (Hives), Angioedema, bronchospasm and hypotension in immediate reactions; morbilliform rash, DRESS with eosinophilia and hepatitis, Stevens-Johnson syndrome or toxic epidermal necrolysis with mucosal erosions and skin detachment, and interstitial nephritis or hepatitis in delayed disease.}}",
+    "clinicalFeatures": "{{Timing is key: minutes to hours for itch, hives, swelling, wheeze, vomiting or collapse; days to weeks for rash, fever, facial swelling, lymphadenopathy, jaundice, dark urine, mouth or eye sores and skin pain. Danger: anaphylaxis, airway swelling, blistering or mucosal ulceration, skin detachment, hepatitis, renal failure, cytopenias or fever with eosinophilia suggesting DRESS. Differentials: viral exanthem, Urticaria (Hives) from infection, cellulitis, vasculitis, serum sickness, drug intolerance or predictable adverse effects such as nausea, and Angioedema from ACE inhibitors.}}",
+    "diagnosis": "{{Detailed timeline of every prescription, over-the-counter, herbal and recent antibiotic or anaesthetic exposure, reaction phenotype, treatment and tolerance since; examine skin, mucosa, airway, chest, liver, nodes and urine output. Acute tryptase supports anaphylaxis, FBC with eosinophils, renal and liver function, urinalysis and skin biopsy in severe delayed reactions; allergy testing, specific IgE, patch testing or supervised challenge are specialist decisions after recovery, expecting risk stratification rather than a single universal test.}}",
+    "treatment": "{{Stop the suspected culprit immediately and do not rechallenge after anaphylaxis or severe cutaneous or organ injury without specialist advice. Anaphylaxis needs Adrenaline/epinephrine at once, airway and circulation support, oxygen and fluids per local reference, with antihistamine such as Cetirizine Hydrochloride and corticosteroid only as adjuncts — doses reference-only. Mild delayed rash may need drug withdrawal, emollients, antihistamine and monitoring; DRESS, Stevens-Johnson syndrome, toxic epidermal necrolysis or organ injury needs urgent dermatology, allergy and organ-specialist care, wound and eye care and immunosuppression only as advised.}}",
+    "management": "{{Document drug, reaction, timing and severity clearly, inform patient, pharmacy and primary care, provide medical alert information where appropriate, and refer allergy for delabelling or safe alternatives, especially inaccurate Penicillin labels that drive broader antibiotics. Escalate immediately for breathing difficulty, tongue swelling, faintness, blistering, mouth sores, eye pain, jaundice, reduced urine or fever with rash.}}",
+    "prognosis": "{{Most mild reactions resolve after withdrawal, but anaphylaxis and severe cutaneous adverse reactions can be fatal or cause lasting eye, skin, liver or kidney damage; accurate labels prevent both recurrence and unnecessary avoidance.}}",
+    "notes": "{{Allergy is not the same as intolerance: nausea from an antibiotic is not Penicillin allergy. Conversely, mucosal sores, skin pain or blistering after a new drug is an emergency even if the rash looks mild at first.}}",
+    "filters": {
+      "etiology": [
+        "Penicillin allergy",
+        "NSAID hypersensitivity",
+        "Anticonvulsant reaction"
+      ],
+      "clinical": [
+        "Urticaria",
+        "Angioedema",
+        "Rash with fever",
+        "Mucosal ulceration"
+      ],
+      "diagnosis": [
+        "Drug timeline",
+        "Tryptase if anaphylaxis",
+        "Allergy specialist testing"
+      ],
+      "treatment": [
+        "Stop culprit drug",
+        "Adrenaline if anaphylaxis",
+        "Allergy referral and delabelling"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V46-multisystem-inflammatory-syndrome-in-children",
+    "name": "Multisystem inflammatory syndrome in children",
+    "etiology": [
+      "{{Post-infectious hyperinflammation after SARS-CoV-2 (COVID-19), typically weeks after infection}}",
+      "{{Immune dysregulation with cytokine excess and endothelial injury in susceptible children}}",
+      "{{Often no active respiratory COVID-19 at presentation; exposure or serology may be the clue}}",
+      "{{Overlap with Kawasaki Disease, toxic shock and macrophage activation pathways}}"
+    ],
+    "pathogenesis": "{{Delayed dysregulated immune response to SARS-CoV-2 (COVID-19) causes systemic vasculitis and hyperinflammation affecting heart, gut, skin, eyes and brain; myocardial dysfunction, coronary dilatation, shock and coagulopathy can develop rapidly.}}",
+    "morphology": "{{Fever with rash, conjunctivitis, mucosal changes, swollen hands or feet, lymphadenopathy, abdominal pain or diarrhoea, myocardial dysfunction, coronary artery dilatation or aneurysm, pleural or pericardial effusion and raised inflammatory markers.}}",
+    "clinicalFeatures": "{{Persistent fever, rash, red eyes, cracked lips, strawberry tongue, hand or foot swelling, severe abdominal pain, vomiting, diarrhoea, headache, irritability, breathlessness, chest pain, hypotension or poor perfusion; many have prominent gastrointestinal symptoms mimicking appendicitis. Danger: shock, arrhythmia, Heart Failure, coronary aneurysm, macrophage activation, stroke or rapid deterioration. Differentials: Kawasaki Disease, bacterial sepsis, toxic shock syndrome, viral infection, Acute Appendicitis, Inflammatory Bowel Disease (IBD), systemic juvenile arthritis and COVID-19 (SARS-CoV-2) Pneumonia.}}",
+    "diagnosis": "{{ABCDE, observations and perfusion, ECG, blood pressure and oxygen saturation; FBC, CRP, ferritin, D-dimer, fibrinogen, troponin, BNP or NT-proBNP, renal and liver function, albumin, lactate, blood cultures and SARS-CoV-2 (COVID-19) PCR or serology and exposure history, expecting marked inflammation, lymphopenia, thrombocytopenia or thrombocytosis by phase and cardiac biomarker rise. Echocardiogram assesses ventricular function and coronaries; abdominal imaging only as indicated and must not delay resuscitation or paediatric, cardiology and intensive-care referral.}}",
+    "treatment": "{{Admit for monitoring, resuscitate shock cautiously with fluids and vasoactive support in paediatric intensive care, give broad-spectrum antibiotics until sepsis is excluded per local protocol, and start immunomodulation under specialist guidance, commonly intravenous immunoglobulin and corticosteroid such as Methylprednisolone, with Aspirin, anticoagulation or biologic therapy by cardiac and thrombotic risk — doses reference-only. Treat arrhythmia, Heart Failure and coronary changes with cardiology, and avoid delaying transfer to a centre with paediatric intensive care and echocardiography.}}",
+    "management": "{{Serial observations, ECG, inflammatory and cardiac markers and repeat echocardiograms monitor coronary and ventricular recovery; plan antiplatelet or anticoagulant duration, activity restriction and cardiology follow-up by cardiac findings. Escalate immediately for hypotension, chest pain, breathlessness, altered consciousness, severe abdominal pain, rash with mucosal involvement or fever recurrence after initial improvement.}}",
+    "prognosis": "{{Most children recover with prompt immunomodulation and intensive support, but shock, coronary aneurysm and myocardial injury can cause lasting cardiac disease or death if recognition is delayed.}}",
+    "notes": "{{Prominent abdominal pain and shock after recent COVID-19 exposure should trigger MIS-C assessment even without respiratory symptoms.}}",
+    "filters": {
+      "etiology": [
+        "Recent SARS-CoV-2 infection",
+        "Post-infectious hyperinflammation"
+      ],
+      "clinical": [
+        "Persistent fever",
+        "Rash and conjunctivitis",
+        "Abdominal pain",
+        "Shock"
+      ],
+      "diagnosis": [
+        "Inflammatory markers",
+        "Echocardiogram",
+        "Troponin and BNP",
+        "SARS-CoV-2 testing"
+      ],
+      "treatment": [
+        "Intravenous immunoglobulin",
+        "Corticosteroids",
+        "Paediatric intensive care"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V46-secondary-immunodeficiency",
+    "name": "Secondary immunodeficiency",
+    "etiology": [
+      "{{HIV/AIDS, malnutrition and Protein-Energy Malnutrition, diabetes and chronic kidney or liver disease}}",
+      "{{Corticosteroid therapy, chemotherapy, Rituximab, Cyclophosphamide, Azathioprine, Mycophenolate Mofetil and other immunosuppressants}}",
+      "{{Haematological malignancy, Chronic lymphocytic leukaemia, Multiple Myeloma (Cast Nephropathy), splenectomy and protein loss}}",
+      "{{Ageing, alcohol excess, indwelling devices and disrupted skin or mucosal barriers}}"
+    ],
+    "pathogenesis": "{{Acquired loss or suppression of neutrophils, antibodies, T cells, complement or splenic function impairs pathogen clearance; the pattern of infection points to the defect, from encapsulated bacteria after splenectomy or antibody failure to Pneumocystis, fungi and viruses with T-cell suppression.}}",
+    "morphology": "{{Recurrent sinopulmonary infection, bronchiectasis, opportunistic infection, persistent viral infection, poor vaccine response, hypogammaglobulinaemia, neutropenia or lymphopenia by cause; underlying malignancy, nephrotic syndrome or malnutrition may dominate examination.}}",
+    "clinicalFeatures": "{{Recurrent, severe, unusual or poorly resolving infections, chronic diarrhoea, weight loss, thrush, shingles, non-healing wounds, fever without localising signs, or infection with organisms such as Pneumocystis jirovecii, Aspergillus, Cytomegalovirus or encapsulated bacteria. Danger: febrile neutropenia, sepsis, respiratory failure, meningitis, disseminated fungal or viral disease and rapid deterioration with blunted inflammatory signs. Differentials: Common Variable Immunodeficiency (CVID), Severe Combined Immunodeficiency (SCID) in infants, cystic fibrosis, anatomical obstruction, uncontrolled diabetes, malignancy and primary ciliary or phagocyte defects.}}",
+    "diagnosis": "{{History of infections, organisms, drugs, chemotherapy, steroids, splenectomy, HIV risks, nutrition, alcohol, diabetes and vaccination; FBC and differential, immunoglobulins, lymphocyte subsets, HIV test with consent, glucose or HbA1c, renal and liver function, urine protein, serum protein electrophoresis where indicated and cultures or imaging during infection. Expected patterns include low immunoglobulins in antibody failure, neutropenia after chemotherapy, low CD4 cells in HIV/AIDS and absent splenic function after splenectomy; vaccine responses and specialist immunology testing refine the defect.}}",
+    "treatment": "{{Treat infections early and broadly according to severity, immune defect and local protocol, with urgent antibiotics and resuscitation for febrile neutropenia or sepsis — agents and doses reference-only. Reverse the cause where possible: antiretroviral therapy for HIV/AIDS, nutrition support, diabetes control, review or reduce immunosuppression with the prescribing team, immunoglobulin replacement for proven antibody failure with recurrent infection, antimicrobial prophylaxis in selected T-cell or neutropenic states, and vaccination including pneumococcal, meningococcal, Hib and influenza after splenectomy or immunodeficiency as advised. Avoid live vaccines during significant immunosuppression unless specialist advice permits.}}",
+    "management": "{{Provide a fever and infection action plan, dental and skin care, food and water precautions during profound neutropenia, household vaccination advice, and monitoring of immunoglobulins, blood counts, lung health and underlying disease. Escalate immediately for fever during chemotherapy, rigors, breathlessness, confusion, rash, reduced urine or infection not improving within the expected window; coordinate haematology, immunology, infectious disease and primary care.}}",
+    "prognosis": "{{Prognosis depends on reversibility and underlying disease: drug, nutrition and HIV-related defects can improve greatly, whereas marrow failure, advanced malignancy and permanent splenectomy need lifelong prevention and rapid infection treatment.}}",
+    "notes": "{{Secondary causes are far more common than primary immunodeficiency in adults. Always review steroids and immunosuppressants, HIV risk, malignancy, protein loss, diabetes, nutrition and splenectomy before labelling a primary defect.}}",
+    "filters": {
+      "etiology": [
+        "HIV infection",
+        "Immunosuppressive drugs",
+        "Haematological malignancy",
+        "Splenectomy",
+        "Malnutrition"
+      ],
+      "clinical": [
+        "Recurrent infections",
+        "Opportunistic infection",
+        "Poor wound healing"
+      ],
+      "diagnosis": [
+        "Immunoglobulins",
+        "Lymphocyte subsets",
+        "HIV test",
+        "Full blood count"
+      ],
+      "treatment": [
+        "Treat underlying cause",
+        "Antimicrobial prophylaxis",
+        "Immunoglobulin replacement if indicated",
+        "Vaccination"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "clinicalFeatures": "{{Fever, intensely itchy Urticaria (Hives) or serpiginous rash, arthralgia or arthritis, myalgia, lymphadenopathy and facial or hand oedema beginning days to two weeks after exposure. Danger: airway oedema, hypotension, oliguria, haematuria, severe abdominal pain, neuropathy or purpura. Children often have prominent joint pain and refusal to walk. Differentials: Anaphylaxis, viral exanthem including Measles and Rubella, IgA Vasculitis (Henoch-Schönlein Purpura), Systemic Lupus Erythematosus (SLE) flare and other drug eruptions.}}",
+    "diagnosis": "{{Careful drug, antivenom, vaccine and immunoglobulin timeline; examine airway, skin, joints, urine and blood pressure. Tests as severity dictates: full blood count, renal function, urinalysis and urine protein, complement, inflammatory markers and liver tests. Skin or kidney biopsy only for atypical, purpuric or renal disease. No test proves the diagnosis.}}",
+    "etiology": [
+      "{{Immune-complex reaction 7-14 days after foreign serum, antivenom or other animal-derived immunoglobulin}}",
+      "{{Drugs including some beta-lactam antibiotics, sulfonamides and biologics; a serum-sickness-like drug reaction is more common than true serum sickness}}",
+      "{{Repeat exposure may cause faster onset; distinguish from immediate Anaphylaxis}}"
+    ],
+    "filters": {
+      "clinical": [
+        "Fever",
+        "Rash",
+        "Arthralgia",
+        "Lymphadenopathy"
+      ],
+      "diagnosis": [
+        "Exposure timeline",
+        "Urinalysis",
+        "Complement"
+      ],
+      "etiology": [
+        "Immune complex",
+        "Drug reaction",
+        "Antivenom"
+      ],
+      "treatment": [
+        "Stop culprit",
+        "Antihistamine",
+        "Corticosteroid"
+      ]
+    },
+    "id": "V46-serum-sickness",
+    "management": "{{Observe for progression, monitor urine output, blood pressure and renal function, and arrange follow-up until rash, joints and urine normalise. Counsel that re-exposure can recur faster and more severely, provide an allergy record, and seek alternatives before future antivenom or biologics. Escalate to allergy/immunology, nephrology or rheumatology for organ involvement.}}",
+    "morphology": "{{Urticarial or morbilliform eruption, periarticular oedema and lymphadenopathy; biopsy, if done, shows leukocytoclastic small-vessel vasculitis resembling Leukocytoclastic Vasculitis (LCV), and kidney involvement may resemble an immune-complex glomerulonephritis.}}",
+    "name": "Serum sickness",
+    "notes": "{{Cross-links: Anaphylaxis; Urticaria (Hives); Leukocytoclastic Vasculitis (LCV); Snakebite envenoming; Scorpion sting envenoming. Timing separates serum sickness from immediate IgE-mediated reactions.}}",
+    "pathogenesis": "{{Antigen-antibody immune complexes deposit in small vessels, joints, skin and glomeruli and activate complement, producing a type III hypersensitivity vasculitis. Fever, rash and arthralgia dominate; renal and neurologic injury occur in severe disease.}}",
+    "population": "adult",
+    "prognosis": "{{Usually self-limiting over days to a few weeks after antigen clearance; prognosis is excellent without renal or neurologic injury, but recurrence on re-exposure is a lasting risk.}}",
+    "treatment": "{{Stop or avoid the culprit and document allergy. Mild disease: Paracetamol or an NSAID such as Ibuprofen and an antihistamine such as Cetirizine Hydrochloride, dosing per local reference (needs-review). Moderate or severe disease, renal involvement or disabling arthritis needs specialist-guided Prednisolone or equivalent (reference-only dosing). Treat airway compromise or shock as Anaphylaxis with Adrenaline/epinephrine and resuscitation.}}"
   }
 ]

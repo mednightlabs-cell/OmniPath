@@ -967,5 +967,405 @@
       ]
     },
     "population": "adult"
+  },
+  {
+    "id": "V46-acute-prostatitis",
+    "name": "Acute prostatitis",
+    "etiology": [
+      "{{Escherichia coli and other urinary organisms ascending from the urethra or refluxing into prostatic ducts}}",
+      "{{Urinary Tract Infections, urinary retention, catheterisation, prostate biopsy or instrumentation and Benign Prostatic Hyperplasia (BPH)}}",
+      "{{Sexually transmitted organisms such as Neisseria gonorrhoeae and Chlamydia trachomatis in younger sexually active men}}"
+    ],
+    "pathogenesis": "{{Acute bacterial invasion causes prostatic oedema and microabscess formation, obstructing urine flow and seeding the bloodstream; vigorous prostate massage can precipitate bacteraemia and must be avoided.}}",
+    "morphology": "{{Swollen, tense, exquisitely tender prostate with neutrophilic infiltrate and microabscesses; larger abscess, urinary retention and bladder distension in complicated disease.}}",
+    "clinicalFeatures": "{{Fever, rigors, perineal, rectal or lower back pain, dysuria, frequency, urgency, poor stream, haematuria and sometimes Acute urinary retention; the prostate is hot, swollen and tender if examined gently. Danger signs are hypotension, confusion, retention with a palpable bladder, diabetes or immunodeficiency and failure to improve, suggesting abscess or Sepsis.}}",
+    "diagnosis": "{{Take urine culture and blood cultures if febrile, check full blood count, inflammatory markers, renal function and glucose, assess post-void residual, and test for Neisseria gonorrhoeae and Chlamydia trachomatis where sexually transmitted infection is possible. Image with ultrasound or CT if abscess, retention or obstruction is suspected; defer prostate-specific antigen testing because inflammation raises it.}}",
+    "treatment": "{{Start antibiotics with good prostate penetration per local policy and culture, for example Ciprofloxacin or Trimethoprim-based therapy, with intravenous Ceftriaxone or Gentamicin-based cover for Sepsis under local guidance (reference-only, needs-review; no dose stated), and continue for a prolonged course as specialists advise. Relieve retention preferably by suprapubic catheter where urethral catheterisation is difficult or advised against, drain abscess and give fluids and Paracetamol.}}",
+    "management": "{{Review culture results, urine flow and fever until resolution, treat Benign Prostatic Hyperplasia (BPH) and sexually transmitted infection partners where relevant, and warn that incomplete treatment risks chronic bacterial prostatitis and relapse.}}",
+    "prognosis": "{{With prompt antibiotics most patients recover fully; delayed treatment risks abscess, retention, Sepsis and chronic infection.}}",
+    "notes": "{{Boundary: acute bacterial disease, distinct from Prostatitis as an umbrella and from Chronic prostatitis. Do not massage an acutely inflamed prostate.}}",
+    "filters": {
+      "etiology": [
+        "Escherichia coli",
+        "Urinary Tract Infections",
+        "Catheterisation"
+      ],
+      "clinical": [
+        "Fever",
+        "Perineal pain",
+        "Dysuria",
+        "Acute urinary retention"
+      ],
+      "diagnosis": [
+        "Urine culture",
+        "Blood culture",
+        "Post-void residual"
+      ],
+      "treatment": [
+        "Antibiotics",
+        "Bladder drainage",
+        "Abscess drainage"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V46-chronic-prostatitis",
+    "name": "Chronic prostatitis",
+    "etiology": [
+      "{{Chronic bacterial prostatitis from persistent Escherichia coli or other urinary organisms, often after Acute prostatitis}}",
+      "{{Chronic pelvic pain syndrome without proven infection, with pelvic floor, neuropathic, psychological and bladder contributors}}",
+      "{{Urinary reflux, prostate calculi, Benign Prostatic Hyperplasia (BPH) and previous urinary instrumentation may perpetuate symptoms}}"
+    ],
+    "pathogenesis": "{{Persistent bacterial foci protected in prostatic ducts or calculi cause relapsing urinary infection in the bacterial form; in chronic pelvic pain syndrome, pelvic floor hypertonia, nerve sensitisation and bladder dysfunction maintain pain without ongoing infection.}}",
+    "morphology": "{{Chronic inflammatory infiltrate and fibrosis around prostatic ducts, sometimes with calculi; in pain syndrome the prostate may look normal, so morphology does not explain symptom severity.}}",
+    "clinicalFeatures": "{{Perineal, pelvic, penile, testicular or lower back pain lasting months, urinary frequency, urgency, hesitancy, painful ejaculation and sexual dysfunction, with recurrent Urinary Tract Infections in bacterial disease. Danger signs are fever, retention, haematuria, weight loss, neurological symptoms or a hard irregular prostate, which need exclusion of abscess, malignancy and spinal disease.}}",
+    "diagnosis": "{{Take urine culture during symptoms, sexually transmitted infection tests where indicated, flow rate and post-void residual, and examine prostate and pelvic floor; localised urine or expressed secretion cultures are specialist tests. Check glucose and review medicines, and investigate haematuria or an abnormal prostate through urology pathways rather than attributing all symptoms to prostatitis.}}",
+    "treatment": "{{Treat proven bacterial disease with a prolonged prostate-penetrating antibiotic such as Ciprofloxacin or Trimethoprim per culture and local policy (reference-only, needs-review; no dose stated); avoid repeated antibiotics without evidence of infection. Use Paracetamol, alpha-blocker therapy such as Tamsulosin where voiding symptoms predominate, pelvic-floor physiotherapy and pain-management strategies under specialist guidance (reference-only, needs-review).}}",
+    "management": "{{Set expectations for gradual improvement, address sleep, mood, sexual function and catastrophising, review voiding and pain scores, and refer to urology, physiotherapy or pain services for persistent symptoms. Reassess promptly for fever, retention or recurrent documented infection.}}",
+    "prognosis": "{{Symptoms often fluctuate and improve slowly with multimodal care; bacterial disease can be cured, while pain syndrome may persist and needs long-term self-management.}}",
+    "notes": "{{Boundary: includes chronic bacterial prostatitis and chronic pelvic pain syndrome, distinct from Acute prostatitis and from Benign Prostatic Hyperplasia (BPH), although they may coexist.}}",
+    "filters": {
+      "etiology": [
+        "Escherichia coli",
+        "Pelvic floor dysfunction",
+        "Benign Prostatic Hyperplasia (BPH)"
+      ],
+      "clinical": [
+        "Pelvic pain",
+        "Dysuria",
+        "Painful ejaculation"
+      ],
+      "diagnosis": [
+        "Urine culture",
+        "Flow rate",
+        "Post-void residual"
+      ],
+      "treatment": [
+        "Antibiotics if bacterial",
+        "Tamsulosin",
+        "Pelvic-floor physiotherapy"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V46-erectile-dysfunction",
+    "name": "Erectile dysfunction",
+    "etiology": [
+      "{{Vascular disease from Hypertension, diabetes, dyslipidaemia, smoking and atherosclerosis}}",
+      "{{Neurological disease, pelvic surgery or radiotherapy, Peyronie-type fibrosis and lower urinary tract symptoms}}",
+      "{{Endocrine causes including Male hypogonadism and Prolactinoma, medicines, alcohol, depression and relationship stress}}"
+    ],
+    "pathogenesis": "{{Erection requires nitric-oxide-mediated arterial inflow, sinusoidal relaxation and veno-occlusion under neural and hormonal control; endothelial dysfunction, nerve injury, low testosterone, medicines or psychogenic inhibition of arousal disrupt one or more steps, and erectile dysfunction often precedes symptomatic cardiovascular disease.}}",
+    "morphology": "{{No single lesion; penile arterial narrowing, cavernosal fibrosis, plaques, or normal anatomy in psychogenic and early vascular disease.}}",
+    "clinicalFeatures": "{{Inability to achieve or maintain an erection sufficient for sexual activity, with reduced morning erections in organic disease and situational failure in psychogenic disease; assess libido, ejaculation, penile curvature, urinary symptoms, chest pain on exertion, mood and partner concerns. Danger signs are priapism, penile trauma, new neurological deficit, chest pain and suicidal thoughts.}}",
+    "diagnosis": "{{Take cardiovascular, diabetes, medicine, alcohol, smoking and sexual history; measure blood pressure, body mass index, glucose or glycated haemoglobin, lipids and morning testosterone where indicated, adding prolactin and thyroid tests if libido is low or galactorrhoea is present. Examine genitalia, pulses, neurology and prostate as appropriate, and assess cardiovascular risk before resuming sexual activity or prescribing therapy.}}",
+    "treatment": "{{Treat reversible causes, optimise Hypertension, diabetes and lipids, stop smoking, reduce alcohol, increase exercise and review culprit medicines without stopping essential therapy abruptly. A phosphodiesterase inhibitor such as Sildenafil may be used where cardiovascular status and nitrate use permit, per local guidance (reference-only, needs-review; no dose stated), with vacuum devices, intracavernosal therapy or prosthesis through urology for non-response.}}",
+    "management": "{{Offer psychosexual counselling where relevant, involve the partner with consent, screen for depression and cardiovascular disease, and follow blood pressure, glucose and testosterone treatment response. Warn that combining Sildenafil with nitrate therapy can cause dangerous hypotension.}}",
+    "prognosis": "{{Prognosis depends on cause; lifestyle and risk-factor control can improve function and cardiovascular outcomes, while fixed vascular or nerve injury may need device or surgical options.}}",
+    "notes": "{{Cross-links: Hypertension; Type 2 Diabetes Mellitus; Male hypogonadism; Sildenafil; Prolactinoma. New erectile dysfunction is a cardiovascular risk marker, not only a sexual complaint.}}",
+    "filters": {
+      "etiology": [
+        "Hypertension",
+        "Type 2 Diabetes Mellitus",
+        "Smoking",
+        "Male hypogonadism"
+      ],
+      "clinical": [
+        "Erectile failure",
+        "Reduced morning erections",
+        "Low libido"
+      ],
+      "diagnosis": [
+        "Blood pressure and glucose",
+        "Lipids",
+        "Morning testosterone"
+      ],
+      "treatment": [
+        "Risk-factor control",
+        "Sildenafil",
+        "Psychosexual counselling"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V46-gynaecomastia",
+    "name": "Gynaecomastia",
+    "etiology": [
+      "{{Physiological oestrogen-androgen imbalance in neonates, puberty and older age}}",
+      "{{Medicines including Spironolactone, Cimetidine, Finasteride, some antipsychotics, antiretrovirals and anabolic steroid withdrawal}}",
+      "{{Cirrhosis, Chronic Kidney Disease (CKD), Hyperthyroidism, Male hypogonadism, Prolactinoma and oestrogen- or human chorionic gonadotropin-secreting tumours}}"
+    ],
+    "pathogenesis": "{{Breast ductal tissue proliferates when oestrogen action exceeds androgen action, through increased oestrogen production or aromatisation, reduced testosterone, raised prolactin effects or drug receptor blockade; longstanding disease becomes fibrotic and less reversible.}}",
+    "morphology": "{{Concentric subareolar glandular disc, usually bilateral but sometimes unilateral, with ductal hyperplasia early and fibrosis late; this differs from diffuse fatty pseudogynaecomastia in obesity.}}",
+    "clinicalFeatures": "{{Tender subareolar swelling in adolescents or adults, sometimes with nipple discharge, reduced libido, erectile dysfunction, small testes, galactorrhoea or features of Cirrhosis, Hyperthyroidism or Chronic Kidney Disease (CKD). Danger signs are a hard eccentric fixed lump, skin change, nipple retraction or bloody discharge, rapid enlargement, a testicular mass and weight loss, which need exclusion of breast or testicular malignancy.}}",
+    "diagnosis": "{{Take drug, alcohol, supplement and sexual history, examine breast tissue, testes, thyroid, liver and visual fields, and check testosterone, oestradiol, luteinising hormone, follicle-stimulating hormone, prolactin, human chorionic gonadotropin, thyroid, liver and renal tests as indicated. Ultrasound or mammography and biopsy are for suspicious, unilateral or hard lumps; testicular ultrasound is for a mass or raised tumour markers.}}",
+    "treatment": "{{Reassure in physiological pubertal disease, stop or substitute culprit medicines such as Spironolactone, Cimetidine or Finasteride only with the prescriber, treat the underlying endocrine, liver, kidney or thyroid cause and avoid anabolic steroids. Persistent painful or psychologically distressing disease may need endocrine therapy or surgery through specialist assessment (reference-only, needs-review).}}",
+    "management": "{{Review size, pain and hormone results, support body-image distress, and safety-net for lump change, discharge or testicular swelling. Document medicines and supplements at every review because new culprits are common.}}",
+    "prognosis": "{{Pubertal and drug-induced disease often regresses once the imbalance resolves; fibrotic longstanding tissue may persist and need surgery, while tumour causes depend on early detection.}}",
+    "notes": "{{Cross-links: Spironolactone; Cimetidine; Finasteride; Cirrhosis; Hyperthyroidism; Male hypogonadism; Prolactinoma. A concentric tender disc is gynaecomastia; an eccentric hard lump is malignancy until proven otherwise.}}",
+    "filters": {
+      "etiology": [
+        "Spironolactone",
+        "Cirrhosis",
+        "Male hypogonadism",
+        "Hyperthyroidism"
+      ],
+      "clinical": [
+        "Subareolar breast swelling",
+        "Breast tenderness"
+      ],
+      "diagnosis": [
+        "Hormone profile",
+        "Breast imaging if suspicious",
+        "Testicular ultrasound"
+      ],
+      "treatment": [
+        "Stop culprit drug",
+        "Treat underlying cause",
+        "Surgery if persistent"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V46-hypospadias",
+    "name": "Hypospadias",
+    "etiology": [
+      "{{Incomplete fusion of the urethral folds during fetal development, producing a ventral urethral opening}}",
+      "{{Genetic, hormonal and environmental influences on androgen action in early gestation}}",
+      "{{Associated undescended testis, inguinal hernia and, in proximal forms, disorders of sex development}}"
+    ],
+    "pathogenesis": "{{The urethral meatus opens on the ventral penis, scrotum or perineum instead of the glans tip, often with ventral curvature called chordee and a hooded foreskin; proximal forms imply more severe developmental disruption and possible associated anomalies.}}",
+    "morphology": "{{Distal, midshaft or proximal meatus with chordee, deficient ventral foreskin and sometimes a small penis, bifid scrotum or undescended testes in severe forms.}}",
+    "clinicalFeatures": "{{Abnormal urinary stream, spraying, needing to sit to void, ventral curvature and cosmetic concern; newborn examination shows the ectopic meatus and hooded foreskin. Danger signs are urinary retention, recurrent Urinary Tract Infections, undescended testes, ambiguous genitalia and poor stream suggesting meatal stenosis.}}",
+    "diagnosis": "{{Examine meatal position, chordee, foreskin, penile size, scrotum and testes, observe voiding where possible and check for hernia; renal ultrasound and endocrine or genetic assessment are for proximal hypospadias, undescended testis or ambiguous genitalia. Do not circumcise before surgical review because foreskin tissue may be needed for repair.}}",
+    "treatment": "{{Refer to paediatric urology for planned repair, usually in infancy or early childhood as specialist guidance directs, correcting chordee, constructing the urethra and repositioning the meatus; mild distal forms without functional problems may need no surgery. Treat urinary infection and relieve retention urgently if present.}}",
+    "management": "{{Follow voiding, fistula, meatal stenosis, curvature and cosmetic outcome through childhood and puberty, support parents with clear explanation, and assess sexual and urinary function in adolescence after proximal repair.}}",
+    "prognosis": "{{Most distal repairs give normal voiding and appearance; proximal disease more often needs staged surgery and long-term follow-up for fistula, stricture and curvature.}}",
+    "notes": "{{Boundary: a congenital structural anomaly, distinct from acquired urethral stricture. Proximal hypospadias with undescended testis needs assessment for a disorder of sex development before assumptions about sex assignment or surgery.}}",
+    "filters": {
+      "etiology": [
+        "Incomplete urethral fusion",
+        "Androgen action disturbance"
+      ],
+      "clinical": [
+        "Ventral meatus",
+        "Chordee",
+        "Hooded foreskin"
+      ],
+      "diagnosis": [
+        "Genital examination",
+        "Renal ultrasound if proximal"
+      ],
+      "treatment": [
+        "Paediatric urology repair",
+        "Avoid circumcision before review"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V46-male-hypogonadism",
+    "name": "Male hypogonadism",
+    "etiology": [
+      "{{Primary testicular failure from Klinefelter Syndrome, undescended testes, orchitis, chemotherapy, radiotherapy, trauma or testicular torsion}}",
+      "{{Secondary hypothalamic-pituitary disease from Prolactinoma, pituitary tumours, iron overload, opioids, glucocorticoids and severe systemic illness}}",
+      "{{Ageing, obesity, Type 2 Diabetes Mellitus, Chronic Kidney Disease (CKD) and Cirrhosis commonly lower testosterone}}"
+    ],
+    "pathogenesis": "{{Low testosterone with impaired spermatogenesis results from testicular failure with raised gonadotropins, or inadequate hypothalamic-pituitary stimulation with low or inappropriately normal gonadotropins; androgen deficiency affects libido, erection, muscle, bone, mood, body composition and fertility.}}",
+    "morphology": "{{Small firm testes in Klinefelter Syndrome, small soft testes in secondary disease, reduced body hair, gynaecomastia and low bone density; pituitary adenoma or iron deposition in relevant causes.}}",
+    "clinicalFeatures": "{{Low libido, Erectile dysfunction, infertility, fatigue, low mood, reduced muscle and body hair, gynaecomastia, hot flushes and fractures; delayed or incomplete puberty in adolescents. Danger signs are visual field loss, severe headache, galactorrhoea, a testicular mass and suicidal thoughts, suggesting pituitary or testicular disease needing urgent assessment.}}",
+    "diagnosis": "{{Confirm with repeat early-morning fasting testosterone on separate days, with luteinising hormone, follicle-stimulating hormone, prolactin, iron studies, glucose and other pituitary hormones as indicated; examine testes, body hair, visual fields and prostate risk. Semen analysis, karyotype, testicular ultrasound and pituitary imaging are directed by the pattern and examination.}}",
+    "treatment": "{{Treat the cause, review opioids and glucocorticoids, manage obesity, diabetes and sleep apnoea, and refer endocrine disease such as Prolactinoma for specific therapy. Testosterone replacement with Testosterone or Testosterone esters may be used for confirmed symptomatic hypogonadism where fertility is not sought, per specialist guidance (reference-only, needs-review; no dose stated); it suppresses spermatogenesis, so men seeking fertility need gonadotropin-based specialist options.}}",
+    "management": "{{Monitor symptoms, testosterone, haematocrit, prostate assessment, bone health, mood, sleep apnoea and cardiovascular risk during replacement, and support fertility planning and partner assessment. Reassess whether treatment remains indicated if the underlying illness or obesity resolves.}}",
+    "prognosis": "{{Symptoms and bone and body-composition effects usually improve with correct treatment; fertility and pubertal outcomes depend on cause and timing, and untreated disease increases fracture and metabolic risk.}}",
+    "notes": "{{Cross-links: Klinefelter Syndrome; Prolactinoma; Testosterone; Erectile dysfunction; Male infertility. A single low afternoon testosterone does not diagnose hypogonadism.}}",
+    "filters": {
+      "etiology": [
+        "Klinefelter Syndrome",
+        "Prolactinoma",
+        "Obesity",
+        "Type 2 Diabetes Mellitus"
+      ],
+      "clinical": [
+        "Low libido",
+        "Erectile dysfunction",
+        "Infertility",
+        "Small testes"
+      ],
+      "diagnosis": [
+        "Repeat morning testosterone",
+        "Gonadotropins and prolactin"
+      ],
+      "treatment": [
+        "Treat underlying cause",
+        "Testosterone replacement",
+        "Fertility referral"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V46-male-infertility",
+    "name": "Male infertility",
+    "etiology": [
+      "{{Impaired spermatogenesis from varicocele, undescended testis, orchitis, chemotherapy, radiotherapy, heat, smoking, alcohol and anabolic steroids}}",
+      "{{Obstruction of epididymis or vas deferens from infection, surgery, congenital absence or cystic fibrosis-related disease}}",
+      "{{Male hypogonadism, Prolactinoma, genetic causes such as Klinefelter Syndrome, ejaculatory dysfunction and unexplained semen abnormalities}}"
+    ],
+    "pathogenesis": "{{Fertility fails through reduced sperm number, motility or normal morphology, failure of sperm transport, or failure of delivery during intercourse; because spermatogenesis takes weeks, fever, illness and exposures affect semen results after a delay, and female factors often coexist.}}",
+    "morphology": "{{Small testes and absent vas deferens in relevant causes, dilated pampiniform veins in varicocele, epididymal thickening after infection, and normal examination in many idiopathic cases.}}",
+    "clinicalFeatures": "{{Failure to conceive after a year of regular unprotected intercourse, sometimes with low libido, Erectile dysfunction, ejaculatory problems, testicular pain or swelling, gynaecomastia or previous undescended testis and hernia surgery. Danger signs are a testicular mass, absent vas deferens, very small testes, visual symptoms and severe distress or relationship breakdown.}}",
+    "diagnosis": "{{Take a joint fertility history and examine testes, vas deferens, epididymis, varicocele and secondary sexual characteristics; obtain semen analysis with repeat testing where abnormal, and check testosterone, gonadotropins and prolactin if semen is severely abnormal or libido is low. Genetic testing, scrotal ultrasound and post-ejaculate urine are directed by findings, and the partner needs parallel assessment.}}",
+    "treatment": "{{Treat reversible causes: stop anabolic steroids and smoking, reduce alcohol and heat exposure, review medicines, treat infection and endocrine disease, and refer varicocele, obstruction or absent vas for urology options. Assisted reproduction, including intracytoplasmic sperm injection and surgical sperm retrieval where needed, is arranged through fertility services; empirical hormones or antioxidants should not delay referral (reference-only, needs-review).}}",
+    "management": "{{Support the couple psychologically, discuss timelines, costs and success limits honestly, optimise weight, diabetes and cardiovascular health, and follow semen and hormone results after interventions. Offer genetic counselling where Klinefelter Syndrome, Y-chromosome microdeletion or congenital vas absence is found.}}",
+    "prognosis": "{{Many couples conceive with treatment of reversible causes or assisted reproduction; prognosis depends on sperm availability, partner age and fertility, and genetic cause.}}",
+    "notes": "{{Cross-links: Male hypogonadism; Klinefelter Syndrome; Prolactinoma; Hydrocele, Spermatocele, Varicocele; Epididymitis and Orchitis. Testosterone replacement worsens sperm production and must not be used to treat infertility.}}",
+    "filters": {
+      "etiology": [
+        "Varicocele",
+        "Male hypogonadism",
+        "Klinefelter Syndrome",
+        "Obstruction"
+      ],
+      "clinical": [
+        "Failure to conceive",
+        "Abnormal semen analysis"
+      ],
+      "diagnosis": [
+        "Semen analysis",
+        "Hormone profile",
+        "Scrotal examination"
+      ],
+      "treatment": [
+        "Treat reversible causes",
+        "Urology referral",
+        "Assisted reproduction"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V46-penile-cancer",
+    "name": "Penile cancer",
+    "etiology": [
+      "{{Human papillomavirus (HPV) infection, especially high-risk types}}",
+      "{{Phimosis and chronic balanitis / lichen sclerosus}}",
+      "{{Smoking, poor hygiene under a non-retractile foreskin, prior condyloma}}",
+      "{{Immunosuppression; older age}}"
+    ],
+    "pathogenesis": "{{Mostly squamous cell carcinoma arising from glans/preputial epithelium, often HPV-driven or via chronic inflammation and precursor penile intraepithelial neoplasia; spreads first to inguinal then pelvic nodes, haematogenous spread late.}}",
+    "morphology": "{{Ulcerated, exophytic or warty glans/foreskin lesion, indurated plaque, bleeding or discharge; histology shows invasive squamous carcinoma with depth, grade and lymphovascular invasion guiding nodal risk.}}",
+    "clinicalFeatures": "{{Painless or painful penile lump/ulcer that does not heal, bleeding, discharge, phimosis, palpable inguinal nodes. Danger: rapidly enlarging mass, urinary obstruction, fungating infected tumour, fixed groin nodes. Differentials: condyloma acuminatum, Balanitis, lichen sclerosus, syphilitic chancre, herpes ulcer, basal cell carcinoma.}}",
+    "diagnosis": "{{Urgent urology referral; examination of penis and both groins, photograph/measure lesion, biopsy for histology (expected: squamous cell carcinoma), HPV/p16 where available, HIV and syphilis testing, MRI penis for local extent if organ-sparing surgery planned, CT chest/abdomen/pelvis and groin ultrasound/FNAC if nodes palpable or high-risk primary.}}",
+    "treatment": "{{Specialist-led: topical Fluorouracil or Imiquimod / laser / circumcision only for carcinoma in situ or very superficial disease; organ-sparing excision or glans resurfacing where margins allow, partial/total penectomy for advanced disease; dynamic sentinel node biopsy or inguinal lymphadenectomy for nodal risk/disease; Cisplatin-based chemotherapy and radiotherapy for nodal/metastatic disease. Escalate urgently for retention, bleeding or sepsis.}}",
+    "management": "{{Smoking cessation, treat phimosis/lichen sclerosus, HPV vaccination of eligible contacts per local policy, psychosexual and urinary-function support, surveillance of penis and groins because most recurrences occur early, palliative care if metastatic.}}",
+    "prognosis": "{{Excellent for localised node-negative disease; prognosis falls sharply with inguinal/pelvic nodal spread and is poor with distant metastases, so nodal status is the key determinant.}}",
+    "notes": "{{Do not repeatedly treat a non-healing penile ulcer as infection without biopsy/referral. Cross-links: Balanitis, phimosis, HPV vaccination, Squamous cell carcinoma.}}",
+    "filters": {
+      "etiology": [],
+      "clinical": [],
+      "diagnosis": [],
+      "treatment": []
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V46-peyronie-disease",
+    "name": "Peyronie disease",
+    "etiology": [
+      "{{Repetitive penile microtrauma during intercourse}}",
+      "{{Genetic predisposition, Dupuytren contracture association}}",
+      "{{Diabetes mellitus, smoking, hypertension, prior penile/prostate surgery}}"
+    ],
+    "pathogenesis": "{{Fibrotic plaque forms in the tunica albuginea after microtrauma and disordered wound healing; inelastic scar causes curvature, shortening and indentation on erection, with an early inflammatory then stable phase.}}",
+    "morphology": "{{Palpable dorsal/lateral plaque in the shaft; imaging may show calcified plaque; no malignant change.}}",
+    "clinicalFeatures": "{{Penile curvature on erection, palpable lump, pain in active phase, shortening/hourglass deformity, Erectile dysfunction and distress. Danger: none usually; sudden painful swelling after trauma suggests penile fracture, not Peyronie. Differentials: congenital curvature, penile fracture, chordee, penile cancer plaque.}}",
+    "diagnosis": "{{History of onset, pain, curvature direction/angle (patient photographs of erection help), palpation for plaque, erectile function assessment, glucose/lipids/BP for vascular risk; penile Doppler ultrasound if surgery planned or Erectile dysfunction assessment needed (expected: plaque +/- calcification, no tumour).}}",
+    "treatment": "{{Reassure in active phase, avoid traumatic intercourse, analgesia with Paracetamol or NSAID such as Ibuprofen if suitable; intralesional collagenase or Verapamil and traction devices in selected specialist cases; surgery (plication, plaque incision/grafting or prosthesis) only when disease stable, pain-free and curvature prevents intercourse. Escalate same day if acute fracture suspected.}}",
+    "management": "{{Address Erectile dysfunction, diabetes and smoking, psychosexual counselling, review curvature stability over months before surgery, warn oral vitamin E etc. have weak evidence.}}",
+    "prognosis": "{{Pain usually settles within 12-18 months; curvature stabilises in most, improves in a minority and progresses in some; surgery straightens but may shorten or worsen erections.}}",
+    "notes": "{{Distinguish acquired Peyronie curvature from lifelong congenital curvature. Cross-links: Erectile dysfunction, Dupuytren contracture, Diabetes mellitus.}}",
+    "filters": {
+      "etiology": [],
+      "clinical": [],
+      "diagnosis": [],
+      "treatment": []
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V46-premature-ejaculation",
+    "name": "Premature ejaculation",
+    "etiology": [
+      "{{Lifelong: neurobiological serotonergic sensitivity, genetic factors}}",
+      "{{Acquired: Erectile dysfunction, prostatitis, hyperthyroidism, anxiety}}",
+      "{{Relationship stress, infrequent intercourse, performance anxiety}}"
+    ],
+    "pathogenesis": "{{Ejaculation occurs with minimal stimulation and poor perceived control, typically within about a minute of penetration in lifelong type; central serotonergic pathways and penile sensitivity, plus anxiety and erectile difficulty, lower the ejaculatory threshold.}}",
+    "morphology": "{{No structural penile abnormality; examination usually normal.}}",
+    "clinicalFeatures": "{{Ejaculation before or shortly after penetration, inability to delay, distress/avoidance; distinguish lifelong vs acquired and situational vs generalised. Danger: none directly; new acquired symptoms may signal prostatitis, thyroid disease or Erectile dysfunction. Differentials: Erectile dysfunction (rushing before losing erection), prostatitis, hyperthyroidism, normal variation.}}",
+    "diagnosis": "{{Sexual history including intravaginal ejaculatory latency, control and distress, erectile function, urinary/prostate symptoms, thyroid symptoms, medicines and relationship context; examination and tests only if acquired or symptoms suggest cause (expected: normal examination; TSH/urinalysis abnormal only if underlying cause).}}",
+    "treatment": "{{Psychoeducation and behavioural techniques (stop-start, squeeze), treat Erectile dysfunction/prostatitis/thyroid disease if present, topical anaesthetic preparations, or specialist use of short-acting SSRI therapy such as Dapoxetine where licensed, or off-label daily SSRI such as Sertraline/Fluoxetine with counselling on adverse effects and interactions. Escalate/refer if distress severe or cause unclear.}}",
+    "management": "{{Partner-inclusive counselling, manage anxiety/depression, review alcohol and recreational drugs, follow up latency/control/distress rather than time alone, warn against unregulated online products.}}",
+    "prognosis": "{{Often improves with combined behavioural and pharmacological treatment; lifelong type tends to recur when treatment stops, acquired type may resolve when cause treated.}}",
+    "notes": "{{Do not label normal variation as disease without distress/poor control. Cross-links: Erectile dysfunction, Anxiety, Hyperthyroidism, prostatitis.}}",
+    "filters": {
+      "etiology": [],
+      "clinical": [],
+      "diagnosis": [],
+      "treatment": []
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V46-testicular-cancer",
+    "name": "Testicular cancer",
+    "etiology": [
+      "{{Cryptorchidism (undescended testis), even after orchidopexy}}",
+      "{{Previous testicular cancer, family history, testicular dysgenesis/infertility}}",
+      "{{Germ-cell neoplasia in situ; peak in young/middle-aged men}}"
+    ],
+    "pathogenesis": "{{Umbrella for germ-cell tumours (seminoma and non-seminomatous types such as embryonal carcinoma, yolk sac, choriocarcinoma, teratoma) and rarer stromal tumours; spreads via lymphatics to retroperitoneal nodes, then lungs/mediastinum.}}",
+    "morphology": "{{Firm intratesticular mass replacing testis; histology and markers define subtype; seminoma sheets of uniform cells, non-seminoma mixed elements.}}",
+    "clinicalFeatures": "{{Painless firm testicular lump/heaviness is classic; dull ache, hydrocele, gynaecomastia (hCG), back pain or cough/haemoptysis if metastatic. Danger: acute pain may be torsion or haemorrhage into tumour — do not assume cancer excludes torsion. Differentials: Epididymitis, Hydrocele, Varicocele, testicular torsion, haematoma, lymphoma in older men.}}",
+    "diagnosis": "{{Urgent scrotal ultrasound (expected: solid intratesticular vascular mass), tumour markers AFP, beta-hCG and LDH before orchidectomy, examination of other testis/abdomen/nodes, CT chest/abdomen/pelvis for staging after specialist advice, fertility discussion/sperm banking before treatment where time allows.}}",
+    "treatment": "{{Urgent urology/oncology: radical inguinal orchidectomy (not trans-scrotal biopsy), then surveillance, adjuvant chemotherapy (often Cisplatin-based, e.g. BEP regimen), radiotherapy for selected seminoma, or retroperitoneal node surgery depending on stage/histology/markers. Escalate immediately if torsion cannot be excluded or metastatic breathlessness/neurology.}}",
+    "management": "{{Long-term surveillance with markers/imaging, testosterone and fertility monitoring, cardiovascular/metabolic and second-malignancy awareness after chemotherapy, self-examination of remaining testis, psychological support.}}",
+    "prognosis": "{{One of the most curable solid cancers; localised disease cure >95%, and even many metastatic cases cured with chemotherapy, but delayed presentation worsens burden of treatment.}}",
+    "notes": "{{Any solid intratesticular mass is cancer until proven otherwise; a hydrocele can hide it. Cross-links: Cryptorchidism, Hydrocele, Epididymitis, testicular torsion.}}",
+    "filters": {
+      "etiology": [],
+      "clinical": [],
+      "diagnosis": [],
+      "treatment": []
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V46-torsion-of-appendix-testis",
+    "name": "Torsion of appendix testis",
+    "etiology": [
+      "{{Torsion of the pedunculated appendix testis (Mullerian duct remnant)}}",
+      "{{Prepubertal boys, minor trauma or vigorous activity sometimes reported}}"
+    ],
+    "pathogenesis": "{{The small appendix testis twists on its stalk, infarcts and causes localised upper-pole inflammation; the testis itself remains perfused, unlike testicular torsion.}}",
+    "morphology": "{{Small infarcted blue-black appendage at upper pole of testis ('blue dot') with local oedema; testicular tissue normal.}}",
+    "clinicalFeatures": "{{Gradual-onset scrotal pain in a prepubertal boy, localised upper-pole tenderness, blue dot sign, mild swelling, usually no vomiting and normal cremasteric reflex. Danger: testicular torsion can look identical early and loses the testis within hours. Differentials: testicular torsion, Epididymitis, incarcerated inguinal hernia, trauma, Henoch-Schonlein/IgA vasculitis.}}",
+    "diagnosis": "{{Same-day surgical/urology assessment; examination and urinalysis, scrotal Doppler ultrasound only if it does not delay exploration when torsion is possible (expected: normal/increased testicular flow, enlarged appendix, reactive hydrocele). Absence of blue dot does not exclude it.}}",
+    "treatment": "{{If diagnosis confident and torsion excluded: reassurance, scrotal support, Paracetamol/Ibuprofen analgesia, activity as tolerated; symptoms settle over days. Surgical exploration/excision if pain severe, diagnosis uncertain, or torsion cannot be excluded — escalate immediately rather than observe an equivocal acute scrotum.}}",
+    "management": "{{Safety-net to return at once for worsening pain/swelling/vomiting, document torsion exclusion, no antibiotics unless infection diagnosed, follow up if pain persists beyond a week.}}",
+    "prognosis": "{{Excellent; infarcted appendix is reabsorbed and testicular function is unaffected.}}",
+    "notes": "{{This is a diagnosis made only after excluding testicular torsion. Cross-links: testicular torsion, Epididymitis, acute scrotum.}}",
+    "filters": {
+      "etiology": [],
+      "clinical": [],
+      "diagnosis": [],
+      "treatment": []
+    },
+    "population": "adult"
   }
 ]

@@ -7038,5 +7038,355 @@
       ]
     },
     "population": "paediatric"
+  },
+  {
+    "id": "V46-acquired-bleeding-disorder",
+    "name": "Acquired bleeding disorder",
+    "etiology": [
+      "{{Anticoagulants such as Warfarin Sodium, Apixaban, Rivaroxaban, Dabigatran Etexilate or Heparin (unfractionated)}}",
+      "{{Antiplatelet drugs such as Aspirin or Clopidogrel, NSAIDs, alcohol and uraemia}}",
+      "{{Liver disease, Vitamin K Deficiency, Disseminated Intravascular Coagulation (DIC) and sepsis}}",
+      "{{Acquired von Willebrand syndrome, acquired haemophilia, paraproteinaemia and massive transfusion dilution}}"
+    ],
+    "pathogenesis": "{{Acquired defects in platelets, clotting factors, fibrinogen or vessel integrity impair primary or secondary haemostasis; inhibitors against factor VIII or von Willebrand factor cause spontaneous deep bleeding, while DIC consumes factors and platelets with simultaneous microthrombosis.}}",
+    "morphology": "{{Findings follow cause: ecchymoses, mucosal bleeding, haemarthrosis or muscle haematoma in factor deficiency, petechiae and purpura in platelet failure, schistocytes and organ ischaemia in DIC, or cholestatic and cirrhotic changes in liver disease.}}",
+    "clinicalFeatures": "{{Easy bruising, epistaxis, gum bleeding, menorrhagia, haematuria, melaena, prolonged bleeding after procedures, muscle or joint pain from deep haematoma, or shock from major haemorrhage. Danger: intracranial, airway, gastrointestinal or retroperitoneal bleeding, compartment syndrome, falling haemoglobin, hypotension or DIC with organ failure. Differentials: von Willebrand Disease (vWD), inherited haemophilia, Immune Thrombocytopenia (ITP), Heparin-Induced Thrombocytopenia (HIT), vasculitis, scurvy and non-accidental injury where relevant.}}",
+    "diagnosis": "{{ABCDE, bleeding history, drug and alcohol review, examination for petechiae, jaundice, splenomegaly and haematomas; FBC, blood film, PT/INR, APTT, fibrinogen, D-dimer where DIC is considered, renal and liver function, group-and-crossmatch, calcium and lactate in major bleeding. Mixing studies, factor assays, von Willebrand studies and inhibitor titres are haematology-directed, expecting correction or non-correction patterns by cause; imaging for suspected internal bleeding.}}",
+    "treatment": "{{Apply pressure, resuscitate, activate major-haemorrhage protocol when indicated, stop or reverse culprit anticoagulants with specialist advice using agents such as Vitamin K (Phytomenadione), Human prothrombin complex, Fresh frozen plasma, Human fibrinogen or Tranexamic Acid only where indicated and per reference — doses reference-only. Treat sepsis, liver failure, uraemia or malignancy, replace platelets or factors by cause and procedure risk, and use bypassing or immunosuppressive therapy for acquired haemophilia only under haematology care.}}",
+    "management": "{{Monitor haemoglobin, coagulation, calcium, temperature and bleeding sites, avoid IM injections and NSAIDs, plan procedures with haematology, and review long-term anticoagulant or antiplatelet need with cardiology or stroke teams. Escalate immediately for expanding haematoma, neurological symptoms, airway swelling, chest or abdominal pain, or haemodynamic instability.}}",
+    "prognosis": "{{Prognosis depends on cause and bleeding site: drug and vitamin K causes often reverse, whereas DIC, liver failure and acquired inhibitors carry high morbidity without rapid specialist treatment.}}",
+    "notes": "{{Normal platelet count does not exclude platelet dysfunction from Aspirin, uraemia or von Willebrand defects. A prolonged APTT with new deep bleeding in an older adult suggests acquired haemophilia until proven otherwise.}}",
+    "filters": {
+      "etiology": [
+        "Anticoagulant therapy",
+        "Liver disease",
+        "Disseminated intravascular coagulation",
+        "Acquired factor inhibitor"
+      ],
+      "clinical": [
+        "Easy bruising",
+        "Mucosal bleeding",
+        "Deep haematoma"
+      ],
+      "diagnosis": [
+        "Coagulation studies",
+        "Fibrinogen",
+        "Factor inhibitor assay"
+      ],
+      "treatment": [
+        "Major haemorrhage protocol",
+        "Anticoagulant reversal",
+        "Haematology-directed replacement"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V46-acquired-bleeding-disorder-PAEDS",
+    "name": "Acquired bleeding disorder",
+    "etiology": "{{Anticoagulants such as Warfarin Sodium, Apixaban, Rivaroxaban, Dabigatran Etexilate or Heparin (unfractionated)}} {{Antiplatelet drugs such as Aspirin or Clopidogrel, NSAIDs, alcohol and uraemia}} {{Liver disease, Vitamin K Deficiency, Disseminated Intravascular Coagulation (DIC) and sepsis}} {{Acquired von Willebrand syndrome, acquired haemophilia, paraproteinaemia and massive transfusion dilution}}",
+    "pathogenesis": "{{Acquired defects in platelets, clotting factors, fibrinogen or vessel integrity impair primary or secondary haemostasis; inhibitors against factor VIII or von Willebrand factor cause spontaneous deep bleeding, while DIC consumes factors and platelets with simultaneous microthrombosis.}}",
+    "clinicalFeatures": "{{Easy bruising, epistaxis, gum bleeding, menorrhagia, haematuria, melaena, prolonged bleeding after procedures, muscle or joint pain from deep haematoma, or shock from major haemorrhage. Danger: intracranial, airway, gastrointestinal or retroperitoneal bleeding, compartment syndrome, falling haemoglobin, hypotension or DIC with organ failure. Differentials: von Willebrand Disease (vWD), inherited haemophilia, Immune Thrombocytopenia (ITP), Heparin-Induced Thrombocytopenia (HIT), vasculitis, scurvy and non-accidental injury where relevant.}}",
+    "diagnosis": {
+      "detailed": "{{ABCDE, bleeding history, drug and alcohol review, examination for petechiae, jaundice, splenomegaly and haematomas; FBC, blood film, PT/INR, APTT, fibrinogen, D-dimer where DIC is considered, renal and liver function, group-and-crossmatch, calcium and lactate in major bleeding. Mixing studies, factor assays, von Willebrand studies and inhibitor titres are haematology-directed, expecting correction or non-correction patterns by cause; imaging for suspected internal bleeding.}}",
+      "keywords": [
+        "Coagulation studies",
+        "Fibrinogen",
+        "Factor inhibitor assay"
+      ]
+    },
+    "treatment": {
+      "nonPharmacological": [],
+      "pharmacological": []
+    },
+    "management": "{{Apply pressure, resuscitate, activate major-haemorrhage protocol when indicated, stop or reverse culprit anticoagulants with specialist advice using agents such as Vitamin K (Phytomenadione), Human prothrombin complex, Fresh frozen plasma, Human fibrinogen or Tranexamic Acid only where indicated and per reference — doses reference-only. Treat sepsis, liver failure, uraemia or malignancy, replace platelets or factors by cause and procedure risk, and use bypassing or immunosuppressive therapy for acquired haemophilia only under haematology care.}}\n{{Monitor haemoglobin, coagulation, calcium, temperature and bleeding sites, avoid IM injections and NSAIDs, plan procedures with haematology, and review long-term anticoagulant or antiplatelet need with cardiology or stroke teams. Escalate immediately for expanding haematoma, neurological symptoms, airway swelling, chest or abdominal pain, or haemodynamic instability.}}",
+    "prognosis": "{{Prognosis depends on cause and bleeding site: drug and vitamin K causes often reverse, whereas DIC, liver failure and acquired inhibitors carry high morbidity without rapid specialist treatment.}}",
+    "filters": {
+      "etiology": [
+        "Anticoagulant therapy",
+        "Liver disease",
+        "Disseminated intravascular coagulation",
+        "Acquired factor inhibitor"
+      ],
+      "clinical": [
+        "Easy bruising",
+        "Mucosal bleeding",
+        "Deep haematoma"
+      ],
+      "diagnosis": [
+        "Coagulation studies",
+        "Fibrinogen",
+        "Factor inhibitor assay"
+      ],
+      "treatment": [
+        "Major haemorrhage protocol",
+        "Anticoagulant reversal",
+        "Haematology-directed replacement"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "V46-anaemia",
+    "name": "Anaemia",
+    "etiology": [
+      "{{Blood loss: Gastrointestinal Bleeding (upper and lower), menorrhagia, haemolysis or frequent donation}}",
+      "{{Iron Deficiency Anemia, Folic Acid Deficiency and Vitamin B12 Deficiency}}",
+      "{{Anemia of Chronic Disease, chronic kidney disease, malignancy and inflammation}}",
+      "{{Aplastic Anemia, Myelodysplastic Syndromes (MDS), leukaemia, thalassaemias and Sickle Cell Anemia (HbSS)}}"
+    ],
+    "pathogenesis": "{{Reduced red-cell mass or haemoglobin lowers oxygen delivery; mechanisms are decreased production, increased destruction or blood loss, with compensatory tachycardia and increased cardiac output that can precipitate Heart Failure or myocardial ischaemia in vulnerable patients.}}",
+    "morphology": "{{Depends on cause: microcytic hypochromic cells in iron deficiency, macrocytes and hypersegmented neutrophils in B12 or folate deficiency, spherocytes or schistocytes in haemolysis, blasts or dysplasia in marrow disease, and pallor with koilonychia, glossitis or jaundice clinically.}}",
+    "clinicalFeatures": "{{Fatigue, exertional dyspnoea, palpitations, dizziness, headache, pallor, tinnitus and reduced exercise tolerance; specific clues include pica, restless legs, glossitis, neuropathy, jaundice, dark urine, bleeding, weight loss or lymphadenopathy. Danger: chest pain, severe dyspnoea, syncope, hypotension, active bleeding, Heart Failure or neurological symptoms from Vitamin B12 Deficiency. Differentials: hypothyroidism, chronic lung or heart disease, deconditioning, depression, and the many specific causes including Haemolytic anaemia and Iron Deficiency Anemia.}}",
+    "diagnosis": "{{FBC with MCV, reticulocyte count, blood film, ferritin and iron studies, B12 and folate, renal and liver function, CRP, haemolysis markers and urinalysis as indicated; stool blood testing does not replace endoscopy when iron deficiency or alarm features exist. Expected patterns: low ferritin in iron deficiency, high reticulocytes in bleeding or haemolysis, low reticulocytes in marrow failure or deficiency, macrocytosis in B12 or folate deficiency. Endoscopy, gynaecological assessment, haemoglobinopathy testing, bone marrow examination and imaging are directed by clues, age and severity.}}",
+    "treatment": "{{Treat the cause and replace deficiencies with preparations such as Ferrous Sulfate, Folic Acid or Hydroxocobalamin per reference, stop or review culprit drugs, treat bleeding source, infection, kidney disease or malignancy, and use erythropoiesis-stimulating therapy only in selected specialist settings. Transfuse by symptoms, haemodynamics, active bleeding, comorbidity and local threshold rather than a number alone, with consent and monitoring for Transfusion Reactions; doses and thresholds reference-only.}}",
+    "management": "{{Recheck haemoglobin and indices after treatment, confirm iron or vitamin repletion, investigate recurrence, and safety-net for bleeding, chest pain, breathlessness or black stool. Escalate urgently for instability, rapid fall, pancytopenia, blasts, severe haemolysis or neurological signs; refer haematology, gastroenterology or gynaecology by cause.}}",
+    "prognosis": "{{Prognosis follows cause and speed of onset: deficiency and blood-loss anaemia often recover fully, whereas marrow failure, malignancy and chronic disease need long-term management and carry higher risk.}}",
+    "notes": "{{Anaemia is a sign, not a final diagnosis. Iron deficiency in an older adult needs gastrointestinal evaluation even if diet seems poor.}}",
+    "filters": {
+      "etiology": [
+        "Blood loss",
+        "Iron deficiency",
+        "Vitamin B12 or folate deficiency",
+        "Chronic disease"
+      ],
+      "clinical": [
+        "Fatigue",
+        "Pallor",
+        "Exertional dyspnoea"
+      ],
+      "diagnosis": [
+        "Full blood count",
+        "Reticulocyte count",
+        "Ferritin",
+        "Blood film"
+      ],
+      "treatment": [
+        "Treat underlying cause",
+        "Iron or vitamin replacement",
+        "Transfusion if indicated"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V46-anaemia-PAEDS",
+    "name": "Anaemia",
+    "etiology": "{{Blood loss: Gastrointestinal Bleeding (upper and lower), menorrhagia, haemolysis or frequent donation}} {{Iron Deficiency Anemia, Folic Acid Deficiency and Vitamin B12 Deficiency}} {{Anemia of Chronic Disease, chronic kidney disease, malignancy and inflammation}} {{Aplastic Anemia, Myelodysplastic Syndromes (MDS), leukaemia, thalassaemias and Sickle Cell Anemia (HbSS)}}",
+    "pathogenesis": "{{Reduced red-cell mass or haemoglobin lowers oxygen delivery; mechanisms are decreased production, increased destruction or blood loss, with compensatory tachycardia and increased cardiac output that can precipitate Heart Failure or myocardial ischaemia in vulnerable patients.}}",
+    "clinicalFeatures": "{{Fatigue, exertional dyspnoea, palpitations, dizziness, headache, pallor, tinnitus and reduced exercise tolerance; specific clues include pica, restless legs, glossitis, neuropathy, jaundice, dark urine, bleeding, weight loss or lymphadenopathy. Danger: chest pain, severe dyspnoea, syncope, hypotension, active bleeding, Heart Failure or neurological symptoms from Vitamin B12 Deficiency. Differentials: hypothyroidism, chronic lung or heart disease, deconditioning, depression, and the many specific causes including Haemolytic anaemia and Iron Deficiency Anemia.}}",
+    "diagnosis": {
+      "detailed": "{{FBC with MCV, reticulocyte count, blood film, ferritin and iron studies, B12 and folate, renal and liver function, CRP, haemolysis markers and urinalysis as indicated; stool blood testing does not replace endoscopy when iron deficiency or alarm features exist. Expected patterns: low ferritin in iron deficiency, high reticulocytes in bleeding or haemolysis, low reticulocytes in marrow failure or deficiency, macrocytosis in B12 or folate deficiency. Endoscopy, gynaecological assessment, haemoglobinopathy testing, bone marrow examination and imaging are directed by clues, age and severity.}}",
+      "keywords": [
+        "Full blood count",
+        "Reticulocyte count",
+        "Ferritin",
+        "Blood film"
+      ]
+    },
+    "treatment": {
+      "nonPharmacological": [],
+      "pharmacological": []
+    },
+    "management": "{{Treat the cause and replace deficiencies with preparations such as Ferrous Sulfate, Folic Acid or Hydroxocobalamin per reference, stop or review culprit drugs, treat bleeding source, infection, kidney disease or malignancy, and use erythropoiesis-stimulating therapy only in selected specialist settings. Transfuse by symptoms, haemodynamics, active bleeding, comorbidity and local threshold rather than a number alone, with consent and monitoring for Transfusion Reactions; doses and thresholds reference-only.}}\n{{Recheck haemoglobin and indices after treatment, confirm iron or vitamin repletion, investigate recurrence, and safety-net for bleeding, chest pain, breathlessness or black stool. Escalate urgently for instability, rapid fall, pancytopenia, blasts, severe haemolysis or neurological signs; refer haematology, gastroenterology or gynaecology by cause.}}",
+    "prognosis": "{{Prognosis follows cause and speed of onset: deficiency and blood-loss anaemia often recover fully, whereas marrow failure, malignancy and chronic disease need long-term management and carry higher risk.}}",
+    "filters": {
+      "etiology": [
+        "Blood loss",
+        "Iron deficiency",
+        "Vitamin B12 or folate deficiency",
+        "Chronic disease"
+      ],
+      "clinical": [
+        "Fatigue",
+        "Pallor",
+        "Exertional dyspnoea"
+      ],
+      "diagnosis": [
+        "Full blood count",
+        "Reticulocyte count",
+        "Ferritin",
+        "Blood film"
+      ],
+      "treatment": [
+        "Treat underlying cause",
+        "Iron or vitamin replacement",
+        "Transfusion if indicated"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "V46-chronic-lymphocytic-leukaemia",
+    "name": "Chronic lymphocytic leukaemia",
+    "etiology": [
+      "{{Clonal B-cell disorder of older adults, often with del(13q), trisomy 12, del(11q) or del(17p)/TP53 disruption}}",
+      "{{Family history and inherited susceptibility in some cases}}",
+      "{{Immune dysfunction from hypogammaglobulinaemia and T-cell dysregulation}}",
+      "{{No single preventable cause; prior radiation or chemical exposure is not the usual explanation}}"
+    ],
+    "pathogenesis": "{{Mature-appearing monoclonal B lymphocytes accumulate in blood, marrow, nodes and spleen because of impaired apoptosis and microenvironment survival signals; marrow infiltration and autoimmune cytopenias cause Anaemia and thrombocytopenia, while immune paresis predisposes to infection.}}",
+    "morphology": "{{Lymphocytosis with smudge cells, lymphadenopathy and splenomegaly; marrow shows interstitial or diffuse lymphocytic infiltration, and nodes show proliferation centres without effacing all architecture early.}}",
+    "clinicalFeatures": "{{Often incidental lymphocytosis; fatigue, painless lymphadenopathy, splenomegaly, recurrent infections, night sweats, weight loss, bruising or breathlessness from Anaemia. Danger: fever or sepsis, rapidly enlarging node suggesting Richter transformation to aggressive Lymphoma, severe autoimmune Haemolytic anaemia, bleeding from thrombocytopenia, or tumour lysis after therapy. Differentials: other Non-Hodgkin Lymphoma (NHL), mantle cell lymphoma in leukaemic phase, viral lymphocytosis, Hairy cell leukaemia, Chronic Myelogenous Leukemia (CML) with different lineage.}}",
+    "diagnosis": "{{FBC and film expecting absolute lymphocytosis and smudge cells, flow cytometry showing clonal B cells with characteristic CD5 and CD23 co-expression, immunoglobulins, renal and liver function, LDH, beta-2 microglobulin and direct antiglobulin test if haemolysis. FISH for del(17p) and TP53 testing, IGHV status and staging CT are specialist-directed before therapy; bone marrow biopsy is not always required for diagnosis. Screen for hepatitis B and other infections before immunosuppressive treatment as advised.}}",
+    "treatment": "{{Early asymptomatic disease is usually watch-and-wait with haematology follow-up; treat for progressive marrow failure, bulky or symptomatic nodes or spleen, rapid lymphocyte doubling, refractory autoimmune cytopenia or constitutional symptoms. Modern therapy uses targeted agents such as Ibrutinib, Acalabrutinib, Zanubrutinib, Venetoclax or Rituximab and Obinutuzumab combinations per specialist protocol — doses reference-only — chosen by TP53, comorbidity, cardiac and bleeding risk. Supportive care includes vaccination, infection prophylaxis where advised, transfusion and treatment of autoimmune cytopenias.}}",
+    "management": "{{Monitor FBC, nodes, spleen, infections and immunoglobulins, counsel on fever action plan, avoid live vaccines during immunosuppression unless advised, and review drug interactions and bleeding risk with BTK inhibitors. Escalate urgently for fever, rigors, rapid node growth, jaundice, dark urine, severe bruising or breathlessness.}}",
+    "prognosis": "{{Course is heterogeneous: many live years with observation or targeted therapy, whereas TP53 disruption, unmutated IGHV, Richter transformation and refractory cytopenias worsen prognosis.}}",
+    "notes": "{{Absolute lymphocyte count alone does not mandate treatment. A rapidly growing single node, rising LDH or new B symptoms should prompt biopsy for Richter transformation rather than assuming CLL progression.}}",
+    "filters": {
+      "etiology": [
+        "Clonal B-cell disorder",
+        "TP53 disruption",
+        "Immune dysfunction"
+      ],
+      "clinical": [
+        "Lymphocytosis",
+        "Lymphadenopathy",
+        "Recurrent infections"
+      ],
+      "diagnosis": [
+        "Flow cytometry",
+        "FISH and TP53 testing",
+        "Blood film"
+      ],
+      "treatment": [
+        "Watch and wait if asymptomatic",
+        "BTK inhibitor",
+        "Venetoclax-based therapy"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V46-haemolytic-anaemia",
+    "name": "Haemolytic anaemia",
+    "etiology": [
+      "{{Autoimmune Hemolytic Anemia (AIHA), drug-induced immune haemolysis and Hemolytic Transfusion Reactions}}",
+      "{{Hereditary Spherocytosis, Glucose-6-Phosphate Dehydrogenase (G6PD) Deficiency, Sickle Cell Anemia (HbSS) and thalassaemias}}",
+      "{{Microangiopathic Hemolytic Anemia (MAHA), Macroangiopathic Hemolytic Anemia, prosthetic valves and Paroxysmal Nocturnal Hemoglobinuria (PNH)}}",
+      "{{Infections such as Malaria, sepsis, snake envenoming and oxidative drugs or fava beans in G6PD deficiency}}"
+    ],
+    "pathogenesis": "{{Red cells are destroyed prematurely within vessels or by splenic macrophages, releasing haemoglobin and bilirubin; marrow reticulocytosis compensates until destruction outpaces production, folate is consumed, and free haemoglobin can injure kidneys or trigger thrombosis in some disorders.}}",
+    "morphology": "{{Anaemia with reticulocytosis, unconjugated hyperbilirubinaemia, raised LDH and low haptoglobin; film may show spherocytes, schistocytes, sickle cells, bite cells or parasites by cause, with splenomegaly and pigment gallstones in chronic disease.}}",
+    "clinicalFeatures": "{{Fatigue, pallor, jaundice, dark or cola-coloured urine, splenomegaly, back or abdominal pain and gallstone symptoms; acute episodes cause fever, rigors, dyspnoea, chest pain or syncope. Danger: rapid haemoglobin fall, hypotension, Acute Kidney Injury (AKI), chest syndrome in Sickle Cell Disease, stroke or organ ischaemia in MAHA, and sepsis. Differentials: blood loss, Iron Deficiency Anemia, liver disease causing jaundice, Gilbert syndrome, marrow failure and other causes of Anaemia.}}",
+    "diagnosis": "{{FBC, reticulocyte count expecting elevation unless marrow failure or parvovirus, blood film, LDH, bilirubin fractions, haptoglobin, direct antiglobulin test, urinalysis, renal function, folate and group-and-crossmatch with transfusion laboratory alert. Directed tests include G6PD assay after the acute episode, haemoglobinopathy testing, ADAMTS13 or complement studies in MAHA, PNH flow cytometry, Malaria testing and drug review; expected film patterns guide urgency and cause.}}",
+    "treatment": "{{Resuscitate and transfuse when symptomatic, unstable or rapidly falling, with haematology and transfusion advice because crossmatching may be difficult in AIHA. Stop culprit drugs, treat infection or Malaria, give Folic Acid per reference in chronic haemolysis, and use corticosteroids such as Prednisolone, Rituximab, splenectomy or disease-specific therapy only under haematology direction — doses reference-only. MAHA with thrombocytopenia or organ injury is an emergency needing immediate specialist plasma-exchange or complement pathway assessment; do not delay for confirmatory tests.}}",
+    "management": "{{Monitor haemoglobin, reticulocytes, bilirubin, renal function, urine output and transfusion reactions, vaccinate before splenectomy or immunosuppression as advised, and counsel on triggers such as oxidative drugs in G6PD deficiency. Escalate immediately for chest pain, breathlessness, confusion, oliguria, dark urine with fever, neurological signs or rapid pallor.}}",
+    "prognosis": "{{Prognosis depends on cause and rate: many drug or infection episodes recover, chronic inherited or autoimmune disease needs long-term follow-up, and MAHA or severe sickle complications can be life-threatening.}}",
+    "notes": "{{Reticulocytosis separates haemolysis or bleeding from marrow failure. Schistocytes with thrombocytopenia are not simple AIHA — treat as possible thrombotic microangiopathy until proven otherwise.}}",
+    "filters": {
+      "etiology": [
+        "Autoimmune haemolysis",
+        "G6PD deficiency",
+        "Sickle cell disease",
+        "Microangiopathic haemolysis"
+      ],
+      "clinical": [
+        "Jaundice",
+        "Dark urine",
+        "Splenomegaly"
+      ],
+      "diagnosis": [
+        "Reticulocyte count",
+        "Blood film",
+        "Direct antiglobulin test",
+        "LDH and haptoglobin"
+      ],
+      "treatment": [
+        "Transfusion if unstable",
+        "Stop culprit drug",
+        "Haematology-directed immunosuppression"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V46-haemolytic-anaemia-PAEDS",
+    "name": "Haemolytic anaemia",
+    "etiology": "{{Autoimmune Hemolytic Anemia (AIHA), drug-induced immune haemolysis and Hemolytic Transfusion Reactions}} {{Hereditary Spherocytosis, Glucose-6-Phosphate Dehydrogenase (G6PD) Deficiency, Sickle Cell Anemia (HbSS) and thalassaemias}} {{Microangiopathic Hemolytic Anemia (MAHA), Macroangiopathic Hemolytic Anemia, prosthetic valves and Paroxysmal Nocturnal Hemoglobinuria (PNH)}} {{Infections such as Malaria, sepsis, snake envenoming and oxidative drugs or fava beans in G6PD deficiency}}",
+    "pathogenesis": "{{Red cells are destroyed prematurely within vessels or by splenic macrophages, releasing haemoglobin and bilirubin; marrow reticulocytosis compensates until destruction outpaces production, folate is consumed, and free haemoglobin can injure kidneys or trigger thrombosis in some disorders.}}",
+    "clinicalFeatures": "{{Fatigue, pallor, jaundice, dark or cola-coloured urine, splenomegaly, back or abdominal pain and gallstone symptoms; acute episodes cause fever, rigors, dyspnoea, chest pain or syncope. Danger: rapid haemoglobin fall, hypotension, Acute Kidney Injury (AKI), chest syndrome in Sickle Cell Disease, stroke or organ ischaemia in MAHA, and sepsis. Differentials: blood loss, Iron Deficiency Anemia, liver disease causing jaundice, Gilbert syndrome, marrow failure and other causes of Anaemia.}}",
+    "diagnosis": {
+      "detailed": "{{FBC, reticulocyte count expecting elevation unless marrow failure or parvovirus, blood film, LDH, bilirubin fractions, haptoglobin, direct antiglobulin test, urinalysis, renal function, folate and group-and-crossmatch with transfusion laboratory alert. Directed tests include G6PD assay after the acute episode, haemoglobinopathy testing, ADAMTS13 or complement studies in MAHA, PNH flow cytometry, Malaria testing and drug review; expected film patterns guide urgency and cause.}}",
+      "keywords": [
+        "Reticulocyte count",
+        "Blood film",
+        "Direct antiglobulin test",
+        "LDH and haptoglobin"
+      ]
+    },
+    "treatment": {
+      "nonPharmacological": [],
+      "pharmacological": []
+    },
+    "management": "{{Resuscitate and transfuse when symptomatic, unstable or rapidly falling, with haematology and transfusion advice because crossmatching may be difficult in AIHA. Stop culprit drugs, treat infection or Malaria, give Folic Acid per reference in chronic haemolysis, and use corticosteroids such as Prednisolone, Rituximab, splenectomy or disease-specific therapy only under haematology direction — doses reference-only. MAHA with thrombocytopenia or organ injury is an emergency needing immediate specialist plasma-exchange or complement pathway assessment; do not delay for confirmatory tests.}}\n{{Monitor haemoglobin, reticulocytes, bilirubin, renal function, urine output and transfusion reactions, vaccinate before splenectomy or immunosuppression as advised, and counsel on triggers such as oxidative drugs in G6PD deficiency. Escalate immediately for chest pain, breathlessness, confusion, oliguria, dark urine with fever, neurological signs or rapid pallor.}}",
+    "prognosis": "{{Prognosis depends on cause and rate: many drug or infection episodes recover, chronic inherited or autoimmune disease needs long-term follow-up, and MAHA or severe sickle complications can be life-threatening.}}",
+    "filters": {
+      "etiology": [
+        "Autoimmune haemolysis",
+        "G6PD deficiency",
+        "Sickle cell disease",
+        "Microangiopathic haemolysis"
+      ],
+      "clinical": [
+        "Jaundice",
+        "Dark urine",
+        "Splenomegaly"
+      ],
+      "diagnosis": [
+        "Reticulocyte count",
+        "Blood film",
+        "Direct antiglobulin test",
+        "LDH and haptoglobin"
+      ],
+      "treatment": [
+        "Transfusion if unstable",
+        "Stop culprit drug",
+        "Haematology-directed immunosuppression"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "V46-myelofibrosis",
+    "name": "Myelofibrosis",
+    "etiology": [
+      "{{Primary myelofibrosis from JAK2, CALR or MPL driver mutations in a clonal stem cell}}",
+      "{{Post-Polycythemia Vera (Primary) or post-Essential Thrombocythemia (Primary) myelofibrosis}}",
+      "{{Marrow fibrosis from other malignancy, infection or autoimmune disease as secondary mimics}}",
+      "{{Inflammatory cytokine excess driving constitutional symptoms and splenomegaly}}"
+    ],
+    "pathogenesis": "{{Clonal megakaryocytes and inflammatory cytokines stimulate marrow fibroblasts, causing reticulin and collagen fibrosis, ineffective haematopoiesis and extramedullary blood formation in spleen and liver; progression can lead to marrow failure or transformation to Acute Myeloid Leukemia (AML).}}",
+    "morphology": "{{Hypercellular marrow with atypical clustered megakaryocytes and increasing reticulin or collagen fibrosis, leukoerythroblastic blood film with tear-drop red cells, nucleated red cells and immature white cells, and marked splenomegaly.}}",
+    "clinicalFeatures": "{{Fatigue, night sweats, weight loss, fever, itching, bone pain, early satiety and left upper quadrant pain from splenomegaly, bruising, gout and breathlessness from Anaemia; Portal Hypertension and thrombosis including Portal vein thrombosis can occur. Danger: bleeding, severe infection, splenic infarct pain, rapid blast rise suggesting leukaemic transformation, or severe Anaemia with cardiac symptoms. Differentials: Chronic Myelogenous Leukemia (CML), Myelodysplastic Syndromes (MDS), hairy cell leukaemia, metastatic marrow infiltration, Tuberculosis (TB) or autoimmune myelofibrosis, Hypersplenism from liver disease.}}",
+    "diagnosis": "{{FBC and film expecting Anaemia, variable white cells and platelets and tear-drop cells, LDH, urate, renal and liver function, iron, B12 and folate, JAK2, CALR and MPL mutation testing, BCR-ABL to exclude CML, and bone marrow biopsy for fibrosis grade, blasts and cytogenetics. Ultrasound or CT measures spleen and liver and detects Portal vein thrombosis; risk scores use age, haemoglobin, blasts, symptoms and mutations under haematology care.}}",
+    "treatment": "{{Refer haematology for risk stratification and symptom control. Options include observation in low-risk asymptomatic disease, JAK inhibitors such as Ruxolitinib per specialist reference for splenomegaly and constitutional symptoms, transfusion, iron chelation where needed, Hydroxycarbamide for proliferative features, and allogeneic stem-cell transplantation as the only potentially curative therapy in eligible higher-risk patients — doses reference-only. Treat gout, thrombosis, Portal Hypertension and infections, and avoid splenectomy except selected refractory cases because of operative and thrombotic risk.}}",
+    "management": "{{Monitor FBC, spleen size, symptoms, weight, infections, bleeding and transfusion burden, vaccinate as advised, and counsel on fever, bruising, severe left-sided pain or rapid fatigue. Escalate urgently for fever in neutropenia, major bleeding, chest pain, breathlessness, splenic rupture signs or sudden deterioration suggesting transformation.}}",
+    "prognosis": "{{Course ranges from years of indolent disease to progressive marrow failure; adverse mutations, high blasts, severe Anaemia and leukaemic transformation worsen survival, while transplantation can cure selected patients at significant risk.}}",
+    "notes": "{{Splenomegaly with tear-drop red cells and a leukoerythroblastic film should trigger marrow and mutation testing. JAK inhibitors improve spleen and symptoms but are not assumed curative.}}",
+    "filters": {
+      "etiology": [
+        "JAK2 CALR or MPL mutation",
+        "Post-polycythaemia vera",
+        "Post-essential thrombocythaemia"
+      ],
+      "clinical": [
+        "Splenomegaly",
+        "Night sweats",
+        "Weight loss",
+        "Tear-drop red cells"
+      ],
+      "diagnosis": [
+        "Bone marrow biopsy",
+        "JAK2 CALR MPL testing",
+        "Blood film"
+      ],
+      "treatment": [
+        "JAK inhibitor",
+        "Transfusion support",
+        "Stem cell transplantation in selected patients"
+      ]
+    },
+    "population": "adult"
   }
 ]
