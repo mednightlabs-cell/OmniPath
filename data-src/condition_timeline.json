@@ -2479,5 +2479,1611 @@
     "treat": "{{Provide multidisciplinary rehabilitation, falls assessment, spasticity management, communication support and repeated screening and treatment for mood disorder.}}"
    }
   ]
+ },
+ "CON:sepsis": {
+  "present": [
+   {
+    "group": "Recognition",
+    "title": "Infection with new organ dysfunction",
+    "detail": "{{Suspect Sepsis when infection is accompanied by new confusion, breathlessness or hypoxaemia, oliguria, mottled or cold peripheries, hypotension, or other new organ dysfunction. Fever may be absent, especially in older, immunosuppressed or very young patients; do not wait for fever or a complete set of classic signs.}}",
+    "timing": "Minutes to hours from infection",
+    "min": 0,
+    "max": 24,
+    "unit": "hour",
+    "src": "added"
+   },
+   {
+    "group": "Source",
+    "title": "Find the source while resuscitating",
+    "detail": "{{Ask and examine for pulmonary, urinary, abdominal, skin and soft-tissue, central-line, joint, meningeal and obstetric sources, and review recent procedures, devices, travel, exposures and antimicrobial resistance risks. Source identification determines both antimicrobial choice and whether urgent drainage, debridement, device removal or other source control is needed.}}",
+    "timing": "Within the first hour",
+    "min": 0,
+    "max": 1,
+    "unit": "hour",
+    "src": "added"
+   },
+   {
+    "group": "Diagnosis",
+    "title": "Lactate, cultures and organ-function tests without delaying treatment",
+    "detail": "{{Measure lactate and obtain blood cultures and relevant site cultures before antimicrobials when this causes no material delay, together with blood count, renal and liver function, coagulation, glucose and blood gas as indicated. A raised lactate supports tissue hypoperfusion but a normal lactate does not exclude Sepsis.}}",
+    "timing": "Within the first hour",
+    "min": 0,
+    "max": 1,
+    "unit": "hour",
+    "src": "added"
+   },
+   {
+    "group": "Escalation",
+    "title": "Persistent hypotension or rising lactate means Septic shock pathway",
+    "detail": "{{Hypotension persisting despite initial fluid resuscitation, a rising lactate, worsening consciousness, oliguria or respiratory failure requires immediate senior and critical-care escalation and management as Septic shock. Reassess perfusion repeatedly rather than relying on one blood-pressure reading.}}",
+    "timing": "First hours",
+    "min": 0,
+    "max": 6,
+    "unit": "hour",
+    "src": "added"
+   }
+  ],
+  "treat": [
+   {
+    "category": "antibiotic",
+    "title": "Early empiric antimicrobials matched to source and resistance risk",
+    "role": "first-line",
+    "detail": "{{Give empiric antimicrobial treatment as early as possible after recognition, chosen for the likely source, severity, allergy history, recent antimicrobials and local resistance patterns; examples in the database include Ceftriaxone, Piperacillin with tazobactam and Meropenem, but no single regimen fits every source. Review and narrow treatment when cultures and the source become clear.}}",
+    "timing": "As early as possible, within the first hour for shock or high likelihood",
+    "min": 0,
+    "max": 1,
+    "unit": "hour",
+    "doses": [
+     {
+      "pop": "any",
+      "route": "IV",
+      "dose": "{{Empiric antimicrobial regimen — dose, concentration and interval per current local protocol and patient-specific factors; reference only, verify before use}}",
+      "freq": "{{review daily and after culture results}}",
+      "dur": "{{until source, organism and clinical course allow narrowing or stopping}}"
+     }
+    ]
+   },
+   {
+    "category": "fluid",
+    "title": "Balanced fluid resuscitation with repeated reassessment",
+    "role": "first-line",
+    "detail": "{{Give intravenous crystalloid promptly for hypoperfusion or hypotension, reassessing blood pressure, mentation, urine output, lactate, lung findings and signs of fluid overload after each bolus. Use smaller, closely reassessed aliquots when heart failure, kidney failure or severe anaemia makes overload more likely.}}",
+    "timing": "From recognition, first hours",
+    "min": 0,
+    "max": 6,
+    "unit": "hour",
+    "doses": [
+     {
+      "pop": "any",
+      "route": "IV",
+      "dose": "{{Intravenous crystalloid — volume and rate dose, concentration and interval per current local protocol and patient-specific factors; reference only, verify before use}}",
+      "freq": "{{repeated bolus only with reassessment}}",
+      "dur": "{{until perfusion improves or overload limits further fluid}}"
+     }
+    ]
+   },
+   {
+    "category": "supportive",
+    "title": "Oxygen, monitoring and organ support",
+    "role": "first-line",
+    "detail": "{{Give oxygen for hypoxaemia, monitor airway, breathing, circulation, consciousness, temperature, glucose and urine output, and treat hypoglycaemia, severe acidosis or electrolyte disturbance on their merits. Escalate early for ventilatory, vasopressor or renal support rather than waiting for multi-organ failure.}}",
+    "timing": "From recognition",
+    "min": 0,
+    "max": 24,
+    "unit": "hour",
+    "doses": []
+   },
+   {
+    "category": "interventional",
+    "title": "Urgent source control",
+    "role": "first-line",
+    "detail": "{{Arrange drainage of an abscess or infected collection, relief of an obstructed infected urinary or biliary tract, debridement of necrotic tissue, or removal of an infected device as soon as the patient can safely undergo it. Antimicrobials alone may fail while an uncontrolled source persists.}}",
+    "timing": "As soon as feasible after recognition",
+    "min": 0,
+    "max": 12,
+    "unit": "hour",
+    "doses": []
+   }
+  ],
+  "complications": [
+   {
+    "title": "Septic shock and multi-organ failure",
+    "timing": "Hours",
+    "min": 0,
+    "max": 24,
+    "unit": "hour",
+    "detail": "{{Progressive vasodilatation, capillary leak and microcirculatory failure can cause persistent hypotension, acute kidney injury, respiratory failure, encephalopathy and liver dysfunction.}}",
+    "cause": "{{Dysregulated host response to infection with endothelial injury and impaired tissue perfusion.}}",
+    "treat": "{{Immediate critical-care resuscitation as for Septic shock, early antimicrobials, source control and organ support.}}"
+   },
+   {
+    "title": "Disseminated intravascular coagulation and limb or organ ischaemia",
+    "timing": "Hours to days",
+    "min": 0,
+    "max": 3,
+    "unit": "day",
+    "detail": "{{Bleeding, purpura, falling platelets and fibrinogen, prolonged clotting times and ischaemic digits or organs may develop, particularly with Meningococcal disease.}}",
+    "cause": "{{Systemic coagulation activation with microvascular thrombosis and consumption of platelets and clotting factors.}}",
+    "treat": "{{Treat the infection and shock, involve haematology and critical care, and give blood components for clinically significant bleeding or procedures under specialist guidance.}}"
+   },
+   {
+    "title": "Secondary infection and post-sepsis impairment",
+    "timing": "Days to months",
+    "min": 3,
+    "max": 24,
+    "unit": "week",
+    "detail": "{{Survivors may have weakness, cognitive or psychological impairment, new disability and increased risk of recurrent infection or hospital readmission.}}",
+    "cause": "{{Organ injury, deconditioning, immune dysregulation and critical illness.}}",
+    "treat": "{{Rehabilitation, medication and vaccination review, screening for physical, cognitive and psychological sequelae, and a clear escalation plan for recurrent infection.}}"
+   }
+  ]
+ },
+ "CON:septic-shock": {
+  "present": [
+   {
+    "group": "Recognition",
+    "title": "Sepsis with persistent hypotension and hypoperfusion",
+    "detail": "{{Septic shock is the severe end of Sepsis: persistent hypotension and tissue hypoperfusion despite initial fluid resuscitation, often with raised lactate, cold or mottled skin, confusion and oliguria. Do not delay vasopressor and critical-care escalation while repeatedly giving fluid to a patient who remains hypotensive.}}",
+    "timing": "Minutes to hours",
+    "min": 0,
+    "max": 6,
+    "unit": "hour",
+    "src": "added"
+   },
+   {
+    "group": "Diagnosis",
+    "title": "Lactate and perfusion markers, trended",
+    "detail": "{{Measure and repeat lactate alongside blood pressure, capillary refill, mentation, urine output and respiratory status. Lactate is a risk and perfusion marker, not a stand-alone diagnosis; interpret it with the clinical picture and its trend during resuscitation.}}",
+    "timing": "At recognition and repeatedly in the first hours",
+    "min": 0,
+    "max": 6,
+    "unit": "hour",
+    "src": "added"
+   },
+   {
+    "group": "Source",
+    "title": "Source and organism risk in parallel",
+    "detail": "{{Identify the likely source and resistance risks while resuscitation proceeds, including devices, recent surgery or antimicrobials, immunosuppression and organisms such as Escherichia coli, Staphylococcus aureus and Pseudomonas aeruginosa where clinically plausible. Cultures should not materially delay antimicrobials or source control.}}",
+    "timing": "Within the first hour",
+    "min": 0,
+    "max": 1,
+    "unit": "hour",
+    "src": "added"
+   },
+   {
+    "group": "Red flags",
+    "title": "Airway, breathing or consciousness failure",
+    "detail": "{{Severe hypoxaemia, increased work of breathing, reduced consciousness, seizures, chest pain or arrhythmia require immediate airway and critical-care support in parallel with circulatory resuscitation; induction for intubation can precipitate cardiovascular collapse in shock.}}",
+    "timing": "At presentation or during deterioration",
+    "min": 0,
+    "max": 6,
+    "unit": "hour",
+    "src": "added"
+   }
+  ],
+  "treat": [
+   {
+    "category": "antibiotic",
+    "title": "Immediate broad empiric antimicrobials, then narrow",
+    "role": "first-line",
+    "detail": "{{Start empiric antimicrobials immediately, matched to source, severity, allergy and local resistance; database examples include Piperacillin with tazobactam, Meropenem and, only where indicated, Vancomycin. De-escalate promptly on culture, source and clinical response to limit toxicity and resistance.}}",
+    "timing": "Immediately on recognition",
+    "min": 0,
+    "max": 1,
+    "unit": "hour",
+    "doses": [
+     {
+      "pop": "any",
+      "route": "IV",
+      "dose": "{{Empiric antimicrobial regimen — dose, concentration and interval per current local protocol and patient-specific factors; reference only, verify before use}}",
+      "freq": "{{review after cultures and at least daily}}",
+      "dur": "{{guided by source control, organism and recovery}}"
+     }
+    ]
+   },
+   {
+    "category": "supportive",
+    "title": "Fluids with early Noradrenaline/norepinephrine for persistent hypotension",
+    "role": "first-line",
+    "detail": "{{Give intravenous crystalloid with frequent reassessment for overload, and start Noradrenaline/norepinephrine early when hypotension persists rather than waiting for a fixed fluid volume to finish. Peripheral initiation may be used under local protocol while central access and critical care are arranged; additional agents such as Vasopressin or Dobutamine are specialist, indication-specific choices.}}",
+    "timing": "First hour and ongoing",
+    "min": 0,
+    "max": 6,
+    "unit": "hour",
+    "doses": [
+     {
+      "pop": "any",
+      "route": "IV",
+      "dose": "{{Noradrenaline/norepinephrine infusion — dose, concentration and interval per current local protocol and patient-specific factors; reference only, verify before use}}",
+      "freq": "{{continuous infusion titrated to perfusion and blood-pressure targets in local protocol}}",
+      "dur": "{{until shock resolves and weaning is safe}}"
+     }
+    ]
+   },
+   {
+    "category": "interventional",
+    "title": "Emergency source control",
+    "role": "first-line",
+    "detail": "{{Drain, debride, decompress or remove the infected source as soon as feasible; uncontrolled infection can make shock refractory to fluids, vasopressors and antimicrobials. Involve the relevant surgical, interventional or specialty team at recognition, not after resuscitation fails.}}",
+    "timing": "As soon as feasible",
+    "min": 0,
+    "max": 12,
+    "unit": "hour",
+    "doses": []
+   },
+   {
+    "category": "corticosteroid",
+    "title": "Corticosteroid only for refractory shock under protocol",
+    "role": "option",
+    "detail": "{{Consider Hydrocortisone only when shock remains refractory despite fluids and vasopressors, or where adrenal insufficiency is a specific concern, following current local critical-care guidance. It is an adjunct, never a substitute for antimicrobials, perfusion support or source control.}}",
+    "timing": "During refractory shock",
+    "min": 1,
+    "max": 24,
+    "unit": "hour",
+    "doses": [
+     {
+      "pop": "adult",
+      "route": "IV",
+      "dose": "{{Hydrocortisone — dose, concentration and interval per current local protocol and patient-specific factors; reference only, verify before use}}",
+      "freq": "{{per local critical-care protocol}}",
+      "dur": "{{review daily and stop or taper as shock resolves}}"
+     }
+    ]
+   }
+  ],
+  "complications": [
+   {
+    "title": "Multi-organ failure",
+    "timing": "Hours to days",
+    "min": 0,
+    "max": 7,
+    "unit": "day",
+    "detail": "{{Acute kidney injury, respiratory failure, encephalopathy, liver dysfunction and myocardial depression may progress despite initial blood-pressure recovery.}}",
+    "cause": "{{Persistent microcirculatory failure, inflammation and tissue hypoperfusion.}}",
+    "treat": "{{Critical-care organ support, continued source control, careful fluid and vasopressor titration, and treatment of secondary complications.}}"
+   },
+   {
+    "title": "Disseminated intravascular coagulation and ischaemic injury",
+    "timing": "Hours to days",
+    "min": 0,
+    "max": 3,
+    "unit": "day",
+    "detail": "{{Purpura, bleeding, digital or limb ischaemia and organ infarction can accompany severe infection, especially Meningococcal disease.}}",
+    "cause": "{{Endothelial injury with microvascular thrombosis and consumption of platelets and clotting factors.}}",
+    "treat": "{{Specialist haematology and critical-care care, blood components for significant bleeding or procedures, and urgent assessment of threatened limbs or organs.}}"
+   },
+   {
+    "title": "Post-intensive-care weakness and cognitive impairment",
+    "timing": "Weeks to months",
+    "min": 2,
+    "max": 24,
+    "unit": "week",
+    "detail": "{{Weakness, fatigue, cognitive slowing, anxiety, depression and reduced exercise tolerance are common after prolonged shock and organ support.}}",
+    "cause": "{{Critical illness, immobility, delirium and organ injury.}}",
+    "treat": "{{Early mobilisation, rehabilitation, delirium prevention, nutrition review and structured follow-up for physical, cognitive and psychological recovery.}}"
+   }
+  ]
+ },
+ "CON:diabetic-ketoacidosis": {
+  "present": [
+   {
+    "group": "Timeline scope",
+    "title": "Canonical DKA timeline reconciled with diabetes branches",
+    "detail": "{{This is the standalone Diabetic ketoacidosis (DKA) timeline. The DKA branches under Type 1 Diabetes Mellitus and Type 2 Diabetes Mellitus describe the same acute pathway in those populations and are not competing narratives; use this entry for the shared recognition, resuscitation, monitoring and resolution sequence, and the diabetes entries for population-specific context.}}",
+    "timing": "Acute episode over hours to days",
+    "min": 0,
+    "max": 3,
+    "unit": "day",
+    "src": "added"
+   },
+   {
+    "group": "Recognition",
+    "title": "Osmotic symptoms, vomiting, abdominal pain and dehydration",
+    "detail": "{{Polyuria, polydipsia, weight loss, nausea, vomiting, abdominal pain, weakness and dehydration commonly evolve over hours to days. DKA may be the first presentation of diabetes, may occur in Type 2 Diabetes Mellitus during severe illness, and can occur with near-normal glucose, including with SGLT2-inhibitor use, pregnancy, reduced intake or recent insulin treatment.}}",
+    "timing": "Hours to days before presentation",
+    "min": 6,
+    "max": 72,
+    "unit": "hour",
+    "src": "added"
+   },
+   {
+    "group": "Signs",
+    "title": "Kussmaul breathing, ketotic breath and impaired perfusion",
+    "detail": "{{Deep sighing respiration, tachycardia, dry mucous membranes, reduced perfusion and a ketotic smell support DKA. Hypotension, oliguria, hypothermia, reduced consciousness or coma indicate severe disease and require immediate senior and critical-care assessment.}}",
+    "timing": "At presentation",
+    "min": 0,
+    "max": 1,
+    "unit": "hour",
+    "src": "added"
+   },
+   {
+    "group": "Diagnosis",
+    "title": "Ketonaemia with metabolic acidosis, with or without marked hyperglycaemia",
+    "detail": "{{Confirm significant blood ketones with venous metabolic acidosis or reduced bicarbonate, in a patient with hyperglycaemia or known diabetes; do not exclude DKA solely because glucose is not markedly raised. Measure potassium, renal function, osmolality where indicated, and search for infection, myocardial ischaemia, pancreatitis, missed insulin, pump failure and other precipitants.}}",
+    "timing": "Within the first hour",
+    "min": 0,
+    "max": 1,
+    "unit": "hour",
+    "src": "added"
+   }
+  ],
+  "treat": [
+   {
+    "category": "fluid",
+    "title": "Controlled isotonic fluid replacement",
+    "role": "first-line",
+    "detail": "{{Start isotonic intravenous fluid such as Sodium Chloride (0.9%) and reassess perfusion, blood pressure, urine output, sodium, renal function and lung findings throughout. Faster initial treatment may be needed for shock, while children, pregnancy, older age and heart or kidney disease require a more cautious individualised schedule under local protocol.}}",
+    "timing": "From hour 0",
+    "min": 0,
+    "max": 24,
+    "unit": "hour",
+    "doses": [
+     {
+      "pop": "any",
+      "route": "IV",
+      "dose": "{{Sodium Chloride (0.9%) or other protocol crystalloid — volume and rate dose, concentration and interval per current local protocol and patient-specific factors; reference only, verify before use}}",
+      "freq": "{{continued on a reassessed replacement schedule}}",
+      "dur": "{{until circulatory volume and ketoacidosis have resolved}}"
+     }
+    ]
+   },
+   {
+    "category": "insulin",
+    "title": "Fixed-rate intravenous Insulin soluble (human)",
+    "role": "first-line",
+    "detail": "{{Start fixed-rate intravenous Insulin soluble (human) once fluid is running and potassium is safe, continue usual long-acting basal insulin where applicable, and do not stop intravenous insulin merely because glucose reaches target. Resolution requires clearance of ketonaemia and acidosis with clinical recovery, not glucose normalisation alone.}}",
+    "timing": "From hour 0-1 until resolution",
+    "min": 0,
+    "max": 48,
+    "unit": "hour",
+    "doses": [
+     {
+      "pop": "any",
+      "route": "IV",
+      "dose": "{{Insulin soluble (human) fixed-rate infusion — dose, concentration and interval per current local protocol and patient-specific factors; reference only, verify before use}}",
+      "freq": "{{continuous infusion with hourly glucose and ketone monitoring}}",
+      "dur": "{{until biochemical resolution and safe subcutaneous transition}}"
+     }
+    ]
+   },
+   {
+    "category": "electrolyte",
+    "title": "Potassium replacement guided by repeated measurements",
+    "role": "first-line",
+    "detail": "{{Total-body Potassium Chloride stores are depleted even when the first serum potassium is normal or raised, and potassium can fall rapidly with insulin and acidosis correction. Replace according to repeated results and cardiac monitoring, and seek urgent senior help before insulin if potassium is dangerously low.}}",
+    "timing": "From initial fluids throughout insulin treatment",
+    "min": 0,
+    "max": 48,
+    "unit": "hour",
+    "doses": [
+     {
+      "pop": "any",
+      "route": "IV",
+      "dose": "{{Potassium Chloride added to fluid — amount dose, concentration and interval per current local protocol and patient-specific factors; reference only, verify before use}}",
+      "freq": "{{adjusted after repeated electrolyte measurements}}",
+      "dur": "{{while deficit persists and intravenous insulin continues}}"
+     }
+    ]
+   },
+   {
+    "category": "glucose",
+    "title": "Add glucose while insulin clears ketosis; treat the precipitant",
+    "role": "first-line",
+    "detail": "{{When glucose falls before ketonaemia and acidosis resolve, add intravenous glucose under local protocol and continue insulin to suppress ketogenesis. In parallel treat infection or other precipitants, review SGLT2-inhibitor and other diabetes medicines, and confirm basal insulin, sick-day rules, ketone testing and an emergency plan before discharge.}}",
+    "timing": "When glucose falls during ongoing ketonaemia",
+    "min": 1,
+    "max": 48,
+    "unit": "hour",
+    "doses": [
+     {
+      "pop": "any",
+      "route": "IV",
+      "dose": "{{Intravenous glucose infusion — concentration and rate dose, concentration and interval per current local protocol and patient-specific factors; reference only, verify before use}}",
+      "freq": "{{continuous alongside fluid and insulin}}",
+      "dur": "{{until intravenous insulin can be safely stopped}}"
+     }
+    ]
+   }
+  ],
+  "complications": [
+   {
+    "title": "Hypokalaemia and cardiac arrhythmia",
+    "timing": "First 12-24 hours of treatment",
+    "min": 0,
+    "max": 24,
+    "unit": "hour",
+    "detail": "{{Potassium may fall quickly after fluids and insulin begin, causing weakness, ECG change and life-threatening arrhythmia.}}",
+    "cause": "{{Total-body potassium depletion unmasked by insulin, acidosis correction and urinary losses.}}",
+    "treat": "{{Frequent electrolyte and ECG monitoring with protocol-guided Potassium Chloride replacement and senior review for severe or symptomatic hypokalaemia.}}"
+   },
+   {
+    "title": "Cerebral oedema, especially in children and young people",
+    "timing": "First 24 hours",
+    "min": 0,
+    "max": 24,
+    "unit": "hour",
+    "detail": "{{Headache, vomiting recurrence, irritability, reduced consciousness, bradycardia, hypertension or focal signs during treatment may indicate cerebral oedema and need immediate escalation.}}",
+    "cause": "{{Osmotic and inflammatory brain injury during severe DKA and its treatment; risk is highest in paediatric presentations.}}",
+    "treat": "{{Immediate senior, paediatric and critical-care help, airway protection, protocol-guided hyperosmolar treatment and neuroimaging only when it does not delay resuscitation.}}"
+   },
+   {
+    "title": "Acute kidney injury, aspiration and thromboembolism",
+    "timing": "Hours to days",
+    "min": 0,
+    "max": 7,
+    "unit": "day",
+    "detail": "{{Severe dehydration and acidosis can cause kidney injury; vomiting with reduced consciousness risks aspiration, and dehydration with immobility increases venous thromboembolism risk.}}",
+    "cause": "{{Volume depletion, impaired perfusion, gastroparesis or reduced consciousness, and a prothrombotic dehydrated state.}}",
+    "treat": "{{Careful fluid and electrolyte management, airway protection and antiemetic or gastric measures where indicated, mobilisation and thromboprophylaxis assessment under local protocol.}}"
+   }
+  ]
+ },
+ "CON:st-elevation-myocardial-infarction": {
+  "present": [
+   {
+    "group": "Timeline scope",
+    "title": "STEMI-specific reperfusion timeline",
+    "detail": "{{This timeline covers ST-elevation myocardial infarction (STEMI) specifically. Myocardial Infarction (MI) remains the broader entry and Non-ST-elevation myocardial infarction (NSTEMI) follows a different initial reperfusion pathway; persistent ST elevation or an equivalent occlusion pattern should not wait for troponin before reperfusion activation.}}",
+    "timing": "Minutes from symptom onset",
+    "min": 0,
+    "max": 1,
+    "unit": "hour",
+    "src": "added"
+   },
+   {
+    "group": "Recognition",
+    "title": "Ischaemic symptoms with autonomic features",
+    "detail": "{{Heavy central chest pain or pressure lasting more than a few minutes, radiating to arm, jaw, neck or back, with sweating, nausea, breathlessness or collapse is typical. Older adults, women and people with diabetes may present mainly with breathlessness, epigastric discomfort, weakness or syncope.}}",
+    "timing": "Abrupt onset over minutes",
+    "min": 0,
+    "max": 1,
+    "unit": "hour",
+    "src": "added"
+   },
+   {
+    "group": "Diagnosis",
+    "title": "Immediate ECG; troponin must not delay reperfusion",
+    "detail": "{{Record and interpret a 12-lead ECG immediately on first medical contact and repeat it if symptoms continue or the first tracing is non-diagnostic. Add posterior or right-sided leads where territory is suspected, and send troponin and other bloods without delaying primary PCI or fibrinolysis decisions.}}",
+    "timing": "Within minutes of contact",
+    "min": 0,
+    "max": 1,
+    "unit": "hour",
+    "src": "added"
+   },
+   {
+    "group": "Red flags",
+    "title": "Shock, pulmonary oedema or malignant arrhythmia",
+    "detail": "{{Hypotension, cold peripheries, altered consciousness, acute pulmonary oedema, sustained ventricular arrhythmia, cardiac arrest or recurrent pain indicate an unstable occlusion and need immediate cardiology and critical-care involvement alongside reperfusion.}}",
+    "timing": "At presentation or first 24 hours",
+    "min": 0,
+    "max": 24,
+    "unit": "hour",
+    "src": "added"
+   }
+  ],
+  "treat": [
+   {
+    "category": "interventional",
+    "title": "Primary PCI as preferred reperfusion where timely",
+    "role": "first-line",
+    "detail": "{{Activate primary percutaneous coronary intervention immediately when it can be delivered within the local reperfusion target, transferring directly to a PCI-capable centre and avoiding preventable delays. Antithrombotic treatment should support, not delay, reperfusion.}}",
+    "timing": "Immediately after diagnosis",
+    "min": 0,
+    "max": 2,
+    "unit": "hour",
+    "doses": []
+   },
+   {
+    "category": "thrombolytic",
+    "title": "Fibrinolysis only when timely PCI is unavailable and eligibility is confirmed",
+    "role": "alternative",
+    "detail": "{{If timely primary PCI is impossible and symptom onset is within the local fibrinolysis window, assess urgently for fibrinolysis with an agent such as Tenecteplase or Alteplase after contraindication and bleeding-risk screening, then arrange immediate transfer and rescue PCI assessment if reperfusion fails. Dosing is weight, age and protocol dependent and must be verified.}}",
+    "timing": "Immediately after PCI-delay decision",
+    "min": 0,
+    "max": 2,
+    "unit": "hour",
+    "doses": [
+     {
+      "pop": "adult",
+      "route": "IV",
+      "dose": "{{Tenecteplase or Alteplase — dose, concentration and interval per current local protocol and patient-specific factors; reference only, verify before use}}",
+      "freq": "{{single protocol regimen after eligibility checklist}}",
+      "dur": "{{followed by transfer and reperfusion reassessment}}"
+     }
+    ]
+   },
+   {
+    "category": "antiplatelet",
+    "title": "Aspirin plus a second antiplatelet and anticoagulation per reperfusion protocol",
+    "role": "first-line",
+    "detail": "{{Give Aspirin immediately unless truly contraindicated, and add a second antiplatelet such as Ticagrelor or Clopidogrel plus anticoagulation according to the reperfusion strategy, bleeding risk and local acute-coronary-syndrome protocol. Loading doses are context dependent and must be checked rather than assumed.}}",
+    "timing": "Immediately after recognition",
+    "min": 0,
+    "max": 1,
+    "unit": "hour",
+    "doses": [
+     {
+      "pop": "adult",
+      "route": "PO",
+      "dose": "{{Aspirin loading dose — dose, concentration and interval per current local protocol and patient-specific factors; reference only, verify before use}}",
+      "freq": "{{single loading dose, then maintenance per protocol}}",
+      "dur": "{{long-term unless contraindicated}}"
+     }
+    ]
+   },
+   {
+    "category": "supportive",
+    "title": "Oxygen only for hypoxaemia; treat pain and instability",
+    "role": "first-line",
+    "detail": "{{Give oxygen for hypoxaemia, respiratory distress or shock, not routinely when saturation is normal. Treat pulmonary oedema, arrhythmia and persistent pain while reperfusion is arranged, and avoid nitrates where hypotension, right-ventricular infarction or recent phosphodiesterase-5 inhibitor use makes them unsafe.}}",
+    "timing": "During initial stabilisation",
+    "min": 0,
+    "max": 2,
+    "unit": "hour",
+    "doses": []
+   }
+  ],
+  "complications": [
+   {
+    "title": "Ventricular tachycardia, ventricular fibrillation or Cardiac arrest",
+    "timing": "First 24-48 hours",
+    "min": 0,
+    "max": 48,
+    "unit": "hour",
+    "detail": "{{Electrical instability is greatest early after occlusion and reperfusion and may present as sudden collapse.}}",
+    "cause": "{{Ischaemia and reperfusion create electrically unstable myocardium.}}",
+    "treat": "{{Immediate defibrillation for shockable Cardiac arrest, advanced life support, electrolyte correction and urgent reperfusion or revascularisation review.}}"
+   },
+   {
+    "title": "Cardiogenic shock",
+    "timing": "Hours to days",
+    "min": 0,
+    "max": 3,
+    "unit": "day",
+    "detail": "{{Persistent hypotension with impaired organ perfusion may follow extensive ventricular injury, right-ventricular infarction or a mechanical complication.}}",
+    "cause": "{{Severe loss of functioning myocardium or acute mechanical failure.}}",
+    "treat": "{{Urgent echocardiography, revascularisation review, critical-care support and cautious vasoactive therapy while seeking a mechanical cause.}}"
+   },
+   {
+    "title": "Mechanical complications: papillary-muscle, septal or free-wall rupture",
+    "timing": "Days 2-7",
+    "min": 2,
+    "max": 7,
+    "unit": "day",
+    "detail": "{{A new murmur, recurrent pulmonary oedema, shock or tamponade after STEMI is a mechanical complication until disproved.}}",
+    "cause": "{{Necrosis weakens infarcted myocardium before scar formation.}}",
+    "treat": "{{Emergency echocardiography, cardiothoracic consultation and operative or catheter-based repair; medical treatment is only a bridge.}}"
+   },
+   {
+    "title": "Heart failure and adverse ventricular remodelling",
+    "timing": "Days to months",
+    "min": 1,
+    "max": 24,
+    "unit": "week",
+    "detail": "{{Large infarctions can leave systolic dysfunction, functional mitral regurgitation, ventricular aneurysm and thrombus.}}",
+    "cause": "{{Permanent myocardial loss and progressive ventricular dilatation.}}",
+    "treat": "{{Guideline-directed heart-failure therapy, repeat ventricular-function assessment and anticoagulation only for a separate indication such as ventricular thrombus.}}"
+   }
+  ]
+ },
+ "CON:non-st-elevation-myocardial-infarction": {
+  "present": [
+   {
+    "group": "Timeline scope",
+    "title": "NSTEMI distinguished from STEMI and Unstable angina",
+    "detail": "{{Non-ST-elevation myocardial infarction (NSTEMI) is myocardial necrosis without persistent ST elevation. Troponin rise or fall distinguishes it from Unstable angina, while ST-elevation myocardial infarction (STEMI) requires the immediate reperfusion pathway; a patient who develops persistent ST elevation or instability should be reclassified and escalated at once.}}",
+    "timing": "Minutes to hours",
+    "min": 0,
+    "max": 6,
+    "unit": "hour",
+    "src": "added"
+   },
+   {
+    "group": "Recognition",
+    "title": "Ischaemic symptoms, often rest or crescendo pain",
+    "detail": "{{Central chest discomfort at rest, with minimal exertion or in a crescendo pattern, breathlessness, sweating, nausea or syncope may indicate NSTEMI. Atypical presentations are common in older adults, women and people with diabetes, and pain may have resolved by arrival.}}",
+    "timing": "Minutes to hours before presentation",
+    "min": 0,
+    "max": 24,
+    "unit": "hour",
+    "src": "added"
+   },
+   {
+    "group": "Diagnosis",
+    "title": "ECG plus serial high-sensitivity troponin",
+    "detail": "{{Record an ECG immediately and repeat it with ongoing or recurrent symptoms; ST depression, T-wave change or transient ST elevation supports ischaemia but a normal ECG does not exclude NSTEMI. Use a validated serial high-sensitivity troponin pathway and interpret values with renal disease, Sepsis, tachyarrhythmia, myocarditis and other causes of myocardial injury in mind.}}",
+    "timing": "At arrival and serially over the first hours",
+    "min": 0,
+    "max": 6,
+    "unit": "hour",
+    "src": "added"
+   },
+   {
+    "group": "Risk stratification",
+    "title": "Instability or very-high-risk features need immediate invasive assessment",
+    "detail": "{{Haemodynamic instability, cardiogenic shock, life-threatening arrhythmia, mechanical complication, acute heart failure, recurrent refractory pain or dynamic ST change require immediate cardiology and critical-care escalation rather than routine delayed angiography.}}",
+    "timing": "At presentation and during admission",
+    "min": 0,
+    "max": 24,
+    "unit": "hour",
+    "src": "added"
+   }
+  ],
+  "treat": [
+   {
+    "category": "antiplatelet",
+    "title": "Aspirin and protocol-guided second antiplatelet therapy",
+    "role": "first-line",
+    "detail": "{{Give Aspirin unless truly contraindicated. Timing and choice of a second antiplatelet such as Ticagrelor or Clopidogrel depend on bleeding risk, likely angiography timing, possible surgery and local protocol; do not assume a loading dose without checking.}}",
+    "timing": "Immediately after recognition",
+    "min": 0,
+    "max": 1,
+    "unit": "hour",
+    "doses": [
+     {
+      "pop": "adult",
+      "route": "PO",
+      "dose": "{{Aspirin loading dose — dose, concentration and interval per current local protocol and patient-specific factors; reference only, verify before use}}",
+      "freq": "{{single loading dose, then maintenance per protocol}}",
+      "dur": "{{long-term unless contraindicated}}"
+     }
+    ]
+   },
+   {
+    "category": "anticoagulant",
+    "title": "Anticoagulation per invasive strategy and bleeding risk",
+    "role": "first-line",
+    "detail": "{{Use anticoagulation such as Fondaparinux or Heparin (unfractionated) only as directed by the local NSTEMI pathway, renal function, bleeding risk and timing of angiography. Routine fibrinolysis is not treatment for NSTEMI without persistent ST elevation or an equivalent occlusion pattern.}}",
+    "timing": "During initial admission",
+    "min": 0,
+    "max": 24,
+    "unit": "hour",
+    "doses": [
+     {
+      "pop": "adult",
+      "route": "IV",
+      "dose": "{{Fondaparinux or Heparin (unfractionated) — dose, concentration and interval per current local protocol and patient-specific factors; reference only, verify before use}}",
+      "freq": "{{per local NSTEMI and angiography protocol}}",
+      "dur": "{{until angiography, discharge planning or bleeding risk changes the plan}}"
+     }
+    ]
+   },
+   {
+    "category": "interventional",
+    "title": "Risk-timed coronary angiography and revascularisation",
+    "role": "first-line",
+    "detail": "{{Arrange immediate angiography for very-high-risk instability and early invasive assessment for high-risk features under local cardiology guidance; lower-risk patients may follow a selective invasive or ischaemia-guided strategy. Revascularisation choice depends on anatomy, diabetes, ventricular function, surgical risk and patient preference.}}",
+    "timing": "Immediate to within the first days by risk",
+    "min": 0,
+    "max": 3,
+    "unit": "day",
+    "doses": []
+   },
+   {
+    "category": "supportive",
+    "title": "Anti-ischaemic and secondary-prevention treatment, individualised",
+    "role": "first-line",
+    "detail": "{{Treat hypoxaemia, pain, hypertension, arrhythmia and heart failure, and start secondary prevention including lipid-lowering and ventricular-remodelling treatment according to blood pressure, ejection fraction, renal function and contraindications. Reconcile dual-antiplatelet duration and bleeding precautions clearly at discharge.}}",
+    "timing": "During admission and at discharge",
+    "min": 0,
+    "max": 7,
+    "unit": "day",
+    "doses": []
+   }
+  ],
+  "complications": [
+   {
+    "title": "Recurrent ischaemia or progression to STEMI",
+    "timing": "Hours to days",
+    "min": 0,
+    "max": 7,
+    "unit": "day",
+    "detail": "{{Recurrent pain, dynamic ECG change, arrhythmia or haemodynamic deterioration may signal an unstable culprit lesion or new occlusion.}}",
+    "cause": "{{Plaque disruption with thrombus formation and fluctuating coronary flow.}}",
+    "treat": "{{Repeat ECG and troponin as indicated, urgent cardiology review and expedited angiography; activate the STEMI pathway if persistent ST elevation develops.}}"
+   },
+   {
+    "title": "Heart failure, cardiogenic shock or malignant arrhythmia",
+    "timing": "Hours to days",
+    "min": 0,
+    "max": 7,
+    "unit": "day",
+    "detail": "{{Pulmonary oedema, hypotension, sustained ventricular arrhythmia or Cardiac arrest can occur even without ST elevation, especially with extensive ischaemia or prior ventricular impairment.}}",
+    "cause": "{{Myocardial necrosis, ongoing ischaemia, mechanical complications or electrical instability.}}",
+    "treat": "{{Critical-care and cardiology escalation, echocardiography, rhythm treatment and urgent revascularisation assessment.}}"
+   },
+   {
+    "title": "Major bleeding from antithrombotic treatment or access site",
+    "timing": "Hours to days",
+    "min": 0,
+    "max": 7,
+    "unit": "day",
+    "detail": "{{Gastrointestinal, access-site, retroperitoneal or intracranial bleeding may follow antiplatelet, anticoagulant or procedural treatment and can outweigh ischaemic benefit if unrecognised.}}",
+    "cause": "{{Combined antithrombotic therapy, vascular access, age, renal impairment and interacting medicines.}}",
+    "treat": "{{Stop or reverse treatment only under specialist guidance, resuscitate and transfuse where indicated, protect the airway in major upper-gastrointestinal bleeding, and reassess the antithrombotic plan.}}"
+   }
+  ]
+ },
+ "CON:cardiac-arrest": {
+  "present": [
+   {
+    "group": "Recognition",
+    "title": "Unresponsive and not breathing normally",
+    "detail": "{{Cardiac arrest is recognised by unresponsiveness with absent or abnormal breathing; agonal gasps are not normal breathing. Shout for help, activate the emergency response and start chest compressions without delaying to check a pulse if trained assessment is uncertain.}}",
+    "timing": "Immediately",
+    "min": 0,
+    "max": 1,
+    "unit": "hour",
+    "src": "added"
+   },
+   {
+    "group": "Rhythm",
+    "title": "Shockable versus non-shockable rhythm",
+    "detail": "{{Attach a defibrillator or monitor as soon as available. Ventricular fibrillation and pulseless ventricular tachycardia need immediate defibrillation, while asystole and pulseless electrical activity need high-quality CPR and a rapid search for reversible causes.}}",
+    "timing": "Within minutes",
+    "min": 0,
+    "max": 1,
+    "unit": "hour",
+    "src": "added"
+   },
+   {
+    "group": "Reversible causes",
+    "title": "Hypoxia, hypovolaemia, hypo- or hyperkalaemia, hypothermia, toxins, tamponade, tension pneumothorax and thromboembolism",
+    "detail": "{{Consider the reversible causes throughout resuscitation, especially Tension pneumothorax after trauma or ventilation, tamponade, severe electrolyte disturbance, poisoning, hypothermia and massive pulmonary embolism. Treating the cause may be the only route to sustained return of spontaneous circulation.}}",
+    "timing": "During resuscitation",
+    "min": 0,
+    "max": 1,
+    "unit": "hour",
+    "src": "added"
+   },
+   {
+    "group": "Post-ROSC",
+    "title": "Return of circulation is the start of post-arrest care",
+    "detail": "{{After return of spontaneous circulation, reassess airway, breathing, circulation, glucose, temperature and neurology, obtain an ECG and seek the cause. Persistent ST elevation or cardiogenic shock needs urgent cardiology assessment; coma after arrest needs critical-care neuroprotective management.}}",
+    "timing": "Minutes to hours after ROSC",
+    "min": 0,
+    "max": 6,
+    "unit": "hour",
+    "src": "added"
+   }
+  ],
+  "treat": [
+   {
+    "category": "supportive",
+    "title": "Immediate high-quality CPR and early defibrillation",
+    "role": "first-line",
+    "detail": "{{Start continuous chest compressions with minimal interruptions, ventilate with oxygen using an appropriate airway strategy, and defibrillate shockable rhythms as early as possible. Rotate compressors and use feedback where available to maintain quality.}}",
+    "timing": "Immediately",
+    "min": 0,
+    "max": 1,
+    "unit": "hour",
+    "doses": []
+   },
+   {
+    "category": "supportive",
+    "title": "Adrenaline/epinephrine and antiarrhythmic treatment per resuscitation protocol",
+    "role": "first-line",
+    "detail": "{{Give Adrenaline/epinephrine and, for shock-refractory ventricular fibrillation or pulseless ventricular tachycardia, an antiarrhythmic such as Amiodarone Hydrochloride only according to the current resuscitation protocol and rhythm timing. Drug treatment must not interrupt compressions or delay defibrillation.}}",
+    "timing": "During advanced life support",
+    "min": 0,
+    "max": 1,
+    "unit": "hour",
+    "doses": [
+     {
+      "pop": "any",
+      "route": "IV",
+      "dose": "{{Adrenaline/epinephrine — dose, concentration and interval per current local protocol and patient-specific factors; reference only, verify before use}}",
+      "freq": "{{repeat interval per current resuscitation protocol}}",
+      "dur": "{{during arrest until ROSC or resuscitation is stopped}}"
+     }
+    ]
+   },
+   {
+    "category": "interventional",
+    "title": "Treat reversible causes during CPR",
+    "role": "first-line",
+    "detail": "{{Decompress Tension pneumothorax, drain tamponade, give blood or fluid for hypovolaemia, correct severe potassium or calcium disturbance, rewarm hypothermia, give specific antidotes where indicated and consider reperfusion or thrombolysis pathways for proven or strongly suspected thromboembolic arrest under specialist guidance.}}",
+    "timing": "During resuscitation",
+    "min": 0,
+    "max": 1,
+    "unit": "hour",
+    "doses": []
+   },
+   {
+    "category": "supportive",
+    "title": "Post-ROSC oxygen, ventilation, circulation and temperature control",
+    "role": "first-line",
+    "detail": "{{After ROSC avoid both hypoxaemia and prolonged hyperoxaemia, maintain normocapnia and adequate perfusion, treat seizures and glucose disturbance, and apply temperature control and delayed multimodal neuroprognostication under critical-care guidance. Do not prognosticate from a single early sign.}}",
+    "timing": "First hours to days after ROSC",
+    "min": 0,
+    "max": 3,
+    "unit": "day",
+    "doses": []
+   }
+  ],
+  "complications": [
+   {
+    "title": "Hypoxic-ischaemic brain injury",
+    "timing": "Hours to months",
+    "min": 0,
+    "max": 24,
+    "unit": "week",
+    "detail": "{{Coma, seizures, myoclonus, cognitive impairment or persistent disability may follow prolonged no-flow or low-flow time.}}",
+    "cause": "{{Global cerebral ischaemia during arrest and reperfusion injury after ROSC.}}",
+    "treat": "{{Critical-care neuroprotection, seizure detection and treatment, temperature and physiological control, rehabilitation and delayed multimodal prognostication.}}"
+   },
+   {
+    "title": "Post-arrest myocardial dysfunction and shock",
+    "timing": "Hours to days",
+    "min": 0,
+    "max": 3,
+    "unit": "day",
+    "detail": "{{Hypotension, arrhythmia, pulmonary oedema or recurrent arrest may follow ROSC, especially when the cause was ST-elevation myocardial infarction (STEMI) or another acute coronary occlusion.}}",
+    "cause": "{{Myocardial ischaemia, stunning, arrhythmia and systemic reperfusion inflammation.}}",
+    "treat": "{{Urgent ECG and cardiology assessment, echocardiography, reperfusion where indicated and critical-care vasoactive or mechanical support.}}"
+   },
+   {
+    "title": "Rib fractures, aspiration and secondary infection",
+    "timing": "Hours to weeks",
+    "min": 0,
+    "max": 4,
+    "unit": "week",
+    "detail": "{{Chest-wall injury, aspiration pneumonitis, pneumonia and line or ventilator-associated infection can complicate resuscitation and intensive care.}}",
+    "cause": "{{Chest compressions, reduced consciousness, emergency airway management and invasive devices.}}",
+    "treat": "{{Analgesia and respiratory support, aspiration precautions, infection surveillance and antimicrobial treatment only where infection is suspected or proven.}}"
+   }
+  ]
+ },
+ "CON:tension-pneumothorax": {
+  "present": [
+   {
+    "group": "Recognition",
+    "title": "Severe breathlessness with obstructive shock",
+    "detail": "{{Tension pneumothorax presents with rapidly progressive breathlessness, chest pain, hypoxaemia, tachycardia and hypotension, often after trauma, a procedure, mechanical ventilation or rupture of diseased lung. It is a clinical diagnosis when physiology is deteriorating; do not wait for imaging.}}",
+    "timing": "Minutes",
+    "min": 0,
+    "max": 1,
+    "unit": "hour",
+    "src": "added"
+   },
+   {
+    "group": "Signs",
+    "title": "Reduced air entry and hyperresonance on the affected side",
+    "detail": "{{Absent or reduced breath sounds with hyperresonance, reduced chest expansion and distended neck veins support the diagnosis, while tracheal deviation away from the affected side is late and may be absent. In a ventilated patient, rising airway pressures with falling saturation and blood pressure are key clues.}}",
+    "timing": "At presentation",
+    "min": 0,
+    "max": 1,
+    "unit": "hour",
+    "src": "added"
+   },
+   {
+    "group": "Differential",
+    "title": "Distinguish from simple Pneumothorax and other shock causes",
+    "detail": "{{A simple Pneumothorax without haemodynamic compromise follows a different pathway. Tamponade, massive haemothorax, pulmonary embolism, severe asthma and tube displacement or obstruction in a ventilated patient can mimic parts of the picture, but suspected tension physiology should be decompressed immediately.}}",
+    "timing": "Immediately",
+    "min": 0,
+    "max": 1,
+    "unit": "hour",
+    "src": "added"
+   }
+  ],
+  "treat": [
+   {
+    "category": "interventional",
+    "title": "Immediate decompression, then definitive chest drain",
+    "role": "first-line",
+    "detail": "{{Decompress the affected pleural space immediately by the trained clinician using the current local emergency protocol for site and device, then insert a definitive chest drain and reassess breathing, saturation and circulation. Needle decompression can fail or kink and is a bridge, not definitive treatment.}}",
+    "timing": "Immediately on recognition",
+    "min": 0,
+    "max": 1,
+    "unit": "hour",
+    "doses": []
+   },
+   {
+    "category": "supportive",
+    "title": "High-flow oxygen and circulatory support while decompressing",
+    "role": "first-line",
+    "detail": "{{Give oxygen for hypoxaemia, obtain large-bore access, monitor continuously and treat associated haemorrhage or other injuries. Positive-pressure ventilation before decompression can worsen tension physiology, so coordinate airway and pleural intervention urgently.}}",
+    "timing": "Immediately",
+    "min": 0,
+    "max": 1,
+    "unit": "hour",
+    "doses": []
+   },
+   {
+    "category": "monitoring",
+    "title": "Confirm drain function and lung re-expansion",
+    "role": "first-line",
+    "detail": "{{After drainage, confirm clinical improvement, drain swing or bubbling as appropriate, secure the drain and obtain imaging when the patient is stable enough. Persistent air leak, failure to re-expand or ongoing bleeding needs respiratory, thoracic or trauma specialist review.}}",
+    "timing": "First hours",
+    "min": 0,
+    "max": 6,
+    "unit": "hour",
+    "doses": []
+   }
+  ],
+  "complications": [
+   {
+    "title": "Obstructive shock and Cardiac arrest",
+    "timing": "Minutes",
+    "min": 0,
+    "max": 1,
+    "unit": "hour",
+    "detail": "{{Rising intrapleural pressure obstructs venous return and can progress rapidly to pulseless electrical activity or other Cardiac arrest rhythms.}}",
+    "cause": "{{One-way valve air leak with mediastinal shift and impaired cardiac filling.}}",
+    "treat": "{{Immediate pleural decompression during resuscitation, oxygen, CPR where indicated and definitive chest drainage.}}"
+   },
+   {
+    "title": "Persistent air leak or failure of lung re-expansion",
+    "timing": "Hours to days",
+    "min": 0,
+    "max": 7,
+    "unit": "day",
+    "detail": "{{Continued bubbling, subcutaneous emphysema, hypoxaemia or a persistently collapsed lung may indicate bronchopleural fistula, blocked or malpositioned drain, or underlying lung disease.}}",
+    "cause": "{{Ongoing pleural air entry, drain malfunction or non-expansile lung.}}",
+    "treat": "{{Check the drain system, image when stable, and involve respiratory or thoracic specialists for suction, additional drainage or operative repair.}}"
+   },
+   {
+    "title": "Bleeding, infection or injury from decompression and drainage",
+    "timing": "Hours to weeks",
+    "min": 0,
+    "max": 4,
+    "unit": "week",
+    "detail": "{{Intercostal vessel bleeding, lung or organ injury, empyema and drain-site infection can complicate emergency pleural intervention.}}",
+    "cause": "{{Blind or hurried instrumentation, coagulopathy, contamination or prolonged drainage.}}",
+    "treat": "{{Resuscitate and image or operate for significant bleeding, give antimicrobials for proven or strongly suspected infection, and review drain necessity daily.}}"
+   }
+  ]
+ },
+ "CON:anaphylaxis": {
+  "present": [
+   {
+    "group": "Recognition",
+    "title": "Airway, breathing or circulation compromise after a trigger",
+    "detail": "{{Anaphylaxis is a severe systemic allergic reaction with airway swelling, bronchospasm, hypoxaemia, hypotension or collapse, often with urticaria, flushing, angioedema, vomiting or abdominal pain. Skin signs may be absent, and a known trigger is not required when the clinical pattern is convincing.}}",
+    "timing": "Minutes after exposure, occasionally longer",
+    "min": 0,
+    "max": 2,
+    "unit": "hour",
+    "src": "added"
+   },
+   {
+    "group": "Airway and breathing",
+    "title": "Stridor, hoarseness, wheeze or falling saturation",
+    "detail": "{{Tongue, lip or laryngeal oedema, hoarse voice, stridor, wheeze, increased work of breathing and hypoxaemia indicate life-threatening disease. Call for senior airway help early while Adrenaline/epinephrine is given; do not delay intramuscular treatment for antihistamines or steroids.}}",
+    "timing": "Minutes",
+    "min": 0,
+    "max": 1,
+    "unit": "hour",
+    "src": "added"
+   },
+   {
+    "group": "Circulation",
+    "title": "Hypotension, collapse or poor perfusion",
+    "detail": "{{Vasodilatation and capillary leak can cause dizziness, collapse, tachycardia or bradycardia, cold peripheries and reduced consciousness. Lay the patient flat with legs raised unless breathing is easier sitting up, and avoid sudden standing.}}",
+    "timing": "Minutes",
+    "min": 0,
+    "max": 1,
+    "unit": "hour",
+    "src": "added"
+   },
+   {
+    "group": "Course",
+    "title": "Biphasic or protracted reaction",
+    "detail": "{{Symptoms may recur after initial improvement, particularly after severe reactions, delayed Adrenaline/epinephrine, asthma or an unknown trigger. Observation length and discharge planning should reflect severity, response, access to emergency care and local protocol.}}",
+    "timing": "Hours after the first phase",
+    "min": 1,
+    "max": 24,
+    "unit": "hour",
+    "src": "added"
+   }
+  ],
+  "treat": [
+   {
+    "category": "supportive",
+    "title": "Intramuscular Adrenaline/epinephrine immediately",
+    "role": "first-line",
+    "detail": "{{Give Adrenaline/epinephrine intramuscularly into the anterolateral thigh immediately when Anaphylaxis is suspected, repeat according to response and current local protocol, and remove or stop the trigger where feasible. Intravenous Adrenaline/epinephrine is a specialist, monitored treatment for refractory shock or arrest, not the routine first route.}}",
+    "timing": "Immediately on recognition",
+    "min": 0,
+    "max": 1,
+    "unit": "hour",
+    "doses": [
+     {
+      "pop": "any",
+      "route": "IM",
+      "dose": "{{Adrenaline/epinephrine — dose, concentration and interval per current local protocol and patient-specific factors; reference only, verify before use}}",
+      "freq": "{{repeat interval per current anaphylaxis protocol and response}}",
+      "dur": "{{until airway, breathing and circulation recover}}"
+     }
+    ]
+   },
+   {
+    "category": "supportive",
+    "title": "Positioning, oxygen and intravenous fluid for shock",
+    "role": "first-line",
+    "detail": "{{Position to protect airway and circulation, give oxygen for hypoxaemia or respiratory distress, obtain intravenous access and give crystalloid for hypotension or poor perfusion with reassessment. Escalate early to critical care for airway oedema, bronchospasm or refractory shock.}}",
+    "timing": "Immediately",
+    "min": 0,
+    "max": 2,
+    "unit": "hour",
+    "doses": [
+     {
+      "pop": "any",
+      "route": "IV",
+      "dose": "{{Intravenous crystalloid — volume and rate dose, concentration and interval per current local protocol and patient-specific factors; reference only, verify before use}}",
+      "freq": "{{repeated only with reassessment}}",
+      "dur": "{{until perfusion recovers or overload limits further fluid}}"
+     }
+    ]
+   },
+   {
+    "category": "supportive",
+    "title": "Adjuncts only after Adrenaline/epinephrine",
+    "role": "option",
+    "detail": "{{A bronchodilator such as Salbutamol (Albuterol) may help persistent bronchospasm, and Chlorphenamine Maleate (Chlorpheniramine) or Hydrocortisone may be used as adjuncts under local protocol. None substitutes for Adrenaline/epinephrine, and sedating antihistamines can mask or worsen hypotension.}}",
+    "timing": "After initial resuscitation",
+    "min": 0,
+    "max": 2,
+    "unit": "hour",
+    "doses": []
+   },
+   {
+    "category": "follow-up",
+    "title": "Observation, auto-injector training and allergy referral",
+    "role": "first-line",
+    "detail": "{{Observe for biphasic reaction, document the suspected trigger and timing, provide an emergency plan and Adrenaline/epinephrine auto-injector training where indicated, and refer for allergy assessment. Discharge only when recovered, observed for an appropriate period and able to seek help promptly.}}",
+    "timing": "Same day to weeks",
+    "min": 0,
+    "max": 4,
+    "unit": "week",
+    "doses": []
+   }
+  ],
+  "complications": [
+   {
+    "title": "Airway obstruction or respiratory failure",
+    "timing": "Minutes to hours",
+    "min": 0,
+    "max": 6,
+    "unit": "hour",
+    "detail": "{{Progressive laryngeal oedema or bronchospasm can cause hypoxaemia and respiratory arrest despite initial treatment.}}",
+    "cause": "{{Mediator-driven mucosal oedema, bronchial smooth-muscle constriction and mucus production.}}",
+    "treat": "{{Repeat Adrenaline/epinephrine per protocol, senior airway help, oxygen, bronchodilator adjuncts and critical-care ventilatory support.}}"
+   },
+   {
+    "title": "Refractory distributive shock or Cardiac arrest",
+    "timing": "Minutes to hours",
+    "min": 0,
+    "max": 6,
+    "unit": "hour",
+    "detail": "{{Persistent vasodilatation and capillary leak may cause shock unresponsive to intramuscular treatment and fluids.}}",
+    "cause": "{{Massive mast-cell and basophil mediator release with loss of vascular tone and intravascular volume.}}",
+    "treat": "{{Critical-care resuscitation, monitored vasoactive treatment, large-volume fluid reassessment and advanced life support if Cardiac arrest occurs.}}"
+   },
+   {
+    "title": "Biphasic reaction after apparent recovery",
+    "timing": "Hours",
+    "min": 1,
+    "max": 24,
+    "unit": "hour",
+    "detail": "{{Airway, breathing or circulatory symptoms recur after initial resolution, sometimes without further trigger exposure.}}",
+    "cause": "{{Continued or second-wave inflammatory mediator release.}}",
+    "treat": "{{Treat recurrence as Anaphylaxis with immediate Adrenaline/epinephrine, extend observation and revise the discharge and allergy plan.}}"
+   }
+  ]
+ },
+ "CON:eclampsia": {
+  "present": [
+   {
+    "group": "Recognition",
+    "title": "Tonic-clonic seizure in Pre-eclampsia",
+    "detail": "{{Eclampsia is a tonic-clonic seizure in pregnancy or the postpartum period attributable to Pre-eclampsia after other causes are considered. Hypertension and proteinuria are usually present, but seizures can occur without a prior recorded severe blood-pressure reading or with atypical features.}}",
+    "timing": "Minutes, often after days of evolving Pre-eclampsia",
+    "min": 0,
+    "max": 1,
+    "unit": "hour",
+    "src": "added"
+   },
+   {
+    "group": "Prodrome",
+    "title": "Headache, visual disturbance, epigastric pain or hyperreflexia",
+    "detail": "{{Severe headache, blurred vision or flashing lights, epigastric or right-upper-quadrant pain, vomiting, brisk reflexes or clonus, sudden swelling and reduced urine output warn of severe Pre-eclampsia and impending seizure.}}",
+    "timing": "Hours to days before seizure",
+    "min": 0,
+    "max": 72,
+    "unit": "hour",
+    "src": "added"
+   },
+   {
+    "group": "Differential",
+    "title": "Other seizure causes still matter",
+    "detail": "{{Hypoglycaemia, epilepsy, intracranial haemorrhage or thrombosis, infection, metabolic disturbance, drug toxicity and posterior reversible encephalopathy can mimic or coexist with Eclampsia. Check glucose immediately and investigate focal neurology, prolonged coma, fever or atypical timing.}}",
+    "timing": "At presentation",
+    "min": 0,
+    "max": 6,
+    "unit": "hour",
+    "src": "added"
+   },
+   {
+    "group": "Fetal assessment",
+    "title": "Fetal compromise may follow maternal seizure",
+    "detail": "{{Transient fetal heart-rate abnormality is common during and shortly after a seizure and often recovers with maternal resuscitation. Persistent abnormality, vaginal bleeding, abdominal pain or reduced fetal movements require urgent obstetric assessment for abruption or other compromise.}}",
+    "timing": "During and after seizure",
+    "min": 0,
+    "max": 2,
+    "unit": "hour",
+    "src": "added"
+   }
+  ],
+  "treat": [
+   {
+    "category": "supportive",
+    "title": "Protect airway, oxygen and left-lateral positioning",
+    "role": "first-line",
+    "detail": "{{Call obstetric, anaesthetic and senior help, protect the airway, give oxygen for hypoxaemia, position left-lateral where feasible, check glucose and avoid oral treatment during seizure. Most eclamptic seizures are self-limiting; prepare Magnesium sulfate rather than giving repeated sedatives that compromise airway and neurology.}}",
+    "timing": "Immediately",
+    "min": 0,
+    "max": 1,
+    "unit": "hour",
+    "doses": []
+   },
+   {
+    "category": "supportive",
+    "title": "Magnesium sulfate for seizure treatment and recurrence prevention",
+    "role": "first-line",
+    "detail": "{{Give Magnesium sulfate as first-line treatment to stop and prevent recurrent eclamptic seizures under the local obstetric protocol, with monitoring of respiration, reflexes, urine output and renal function. Calcium gluconate and airway support should be available for magnesium toxicity under protocol.}}",
+    "timing": "Immediately after recognition",
+    "min": 0,
+    "max": 1,
+    "unit": "hour",
+    "doses": [
+     {
+      "pop": "adult",
+      "route": "IV",
+      "dose": "{{Magnesium sulfate loading and maintenance regimen — dose, concentration and interval per current local protocol and patient-specific factors; reference only, verify before use}}",
+      "freq": "{{per local eclampsia protocol with toxicity monitoring}}",
+      "dur": "{{usually continued for a protocol-defined period after seizure or delivery}}"
+     }
+    ]
+   },
+   {
+    "category": "supportive",
+    "title": "Treat severe hypertension without precipitous reduction",
+    "role": "first-line",
+    "detail": "{{Treat severe hypertension promptly with a protocol agent such as Labetalol, Hydralazine or Nifedipine, chosen for contraindications, route availability and fetal status. Avoid abrupt excessive blood-pressure reduction that may impair uteroplacental perfusion.}}",
+    "timing": "Within the first hour when severe hypertension is present",
+    "min": 0,
+    "max": 1,
+    "unit": "hour",
+    "doses": [
+     {
+      "pop": "adult",
+      "route": "IV",
+      "dose": "{{Labetalol, Hydralazine or Nifedipine regimen — dose, concentration and interval per current local protocol and patient-specific factors; reference only, verify before use}}",
+      "freq": "{{repeat or switch per local severe Pre-eclampsia protocol}}",
+      "dur": "{{until blood pressure is controlled and a maintenance plan is set}}"
+     }
+    ]
+   },
+   {
+    "category": "interventional",
+    "title": "Stabilise, then plan delivery",
+    "role": "first-line",
+    "detail": "{{Delivery is definitive treatment for Pre-eclampsia but should follow maternal stabilisation, seizure control, blood-pressure treatment and assessment of gestation, fetal condition, cervix and coagulation. Mode and timing are senior obstetric decisions; Eclampsia alone does not mandate immediate caesarean during an unstable seizure.}}",
+    "timing": "Hours after stabilisation",
+    "min": 0,
+    "max": 24,
+    "unit": "hour",
+    "doses": []
+   }
+  ],
+  "complications": [
+   {
+    "title": "Recurrent seizure, aspiration or hypoxic injury",
+    "timing": "Minutes to hours",
+    "min": 0,
+    "max": 24,
+    "unit": "hour",
+    "detail": "{{Further seizures, reduced consciousness, aspiration pneumonitis or hypoxaemia may follow the first fit.}}",
+    "cause": "{{Cerebral vasospasm, oedema and loss of autoregulation in severe Pre-eclampsia, with impaired airway protection.}}",
+    "treat": "{{Airway protection, oxygen, Magnesium sulfate per protocol, critical-care support and investigation if seizures recur or neurology is focal.}}"
+   },
+   {
+    "title": "Intracranial haemorrhage or posterior reversible encephalopathy",
+    "timing": "Hours to days",
+    "min": 0,
+    "max": 3,
+    "unit": "day",
+    "detail": "{{Severe headache, visual loss, focal deficit, prolonged coma or repeated seizures may indicate haemorrhage, infarction or posterior reversible encephalopathy.}}",
+    "cause": "{{Severe hypertension with endothelial dysfunction and failure of cerebral autoregulation.}}",
+    "treat": "{{Urgent neuroimaging after stabilisation, controlled blood-pressure treatment, neurosurgical or neurology input where indicated and critical-care monitoring.}}"
+   },
+   {
+    "title": "HELLP syndrome, renal failure, pulmonary oedema or placental abruption",
+    "timing": "Hours to days",
+    "min": 0,
+    "max": 7,
+    "unit": "day",
+    "detail": "{{Haemolysis, raised liver enzymes and low platelets, oliguria, breathlessness from pulmonary oedema, or painful vaginal bleeding with fetal compromise may accompany severe disease.}}",
+    "cause": "{{Systemic endothelial injury, hepatic and renal dysfunction, capillary leak, fluid sensitivity and placental vascular disease.}}",
+    "treat": "{{Senior obstetric, anaesthetic, haematology and critical-care care, cautious fluids, blood-component support where indicated and expedited delivery planning.}}"
+   }
+  ]
+ },
+ "CON:postpartum-haemorrhage": {
+  "present": [
+   {
+    "group": "Recognition",
+    "title": "Excessive or haemodynamically significant bleeding after birth",
+    "detail": "{{Postpartum haemorrhage is excessive blood loss after birth or any loss causing haemodynamic compromise; visual estimation often underestimates volume, so quantify loss where feasible and act on ongoing bleeding, tachycardia, hypotension, pallor, confusion or oliguria rather than a threshold alone.}}",
+    "timing": "Minutes to hours after birth; secondary bleeding can occur later",
+    "min": 0,
+    "max": 24,
+    "unit": "hour",
+    "src": "added"
+   },
+   {
+    "group": "Causes",
+    "title": "Tone, tissue, trauma and thrombin",
+    "detail": "{{Assess uterine atony, retained placenta or clots, genital-tract trauma or uterine rupture or inversion, and coagulopathy in parallel. A contracted uterus with continued bright bleeding suggests trauma, while a soft, boggy uterus suggests atony.}}",
+    "timing": "Immediately",
+    "min": 0,
+    "max": 1,
+    "unit": "hour",
+    "src": "added"
+   },
+   {
+    "group": "Severity",
+    "title": "Shock may be concealed or underestimated",
+    "detail": "{{Young healthy patients may maintain blood pressure until sudden decompensation. Rising pulse, narrowing pulse pressure, cool peripheries, breathlessness, reduced consciousness, falling urine output and rising lactate indicate significant loss even if measured volume seems modest.}}",
+    "timing": "Minutes to hours",
+    "min": 0,
+    "max": 6,
+    "unit": "hour",
+    "src": "added"
+   }
+  ],
+  "treat": [
+   {
+    "category": "supportive",
+    "title": "Call for help, resuscitate and quantify loss",
+    "role": "first-line",
+    "detail": "{{Activate the obstetric haemorrhage response, secure large-bore access, send blood count, coagulation, fibrinogen and crossmatch, give oxygen for hypoxaemia or shock, keep the patient warm and begin protocol-guided fluid and blood-component resuscitation. Do not delay uterotonic treatment or source control while awaiting laboratory results.}}",
+    "timing": "Immediately",
+    "min": 0,
+    "max": 1,
+    "unit": "hour",
+    "doses": []
+   },
+   {
+    "category": "supportive",
+    "title": "Oxytocin and uterine massage for atony",
+    "role": "first-line",
+    "detail": "{{Give Oxytocin as first-line uterotonic treatment under local protocol and massage the uterine fundus if atony is present, while checking that the bladder is empty and the placenta is complete. Additional uterotonics such as Ergometrine or Misoprostol are indication and contraindication dependent and must be protocol checked.}}",
+    "timing": "Immediately",
+    "min": 0,
+    "max": 1,
+    "unit": "hour",
+    "doses": [
+     {
+      "pop": "adult",
+      "route": "IV",
+      "dose": "{{Oxytocin regimen — dose, concentration and interval per current local protocol and patient-specific factors; reference only, verify before use}}",
+      "freq": "{{bolus or infusion only as specified by local postpartum haemorrhage protocol}}",
+      "dur": "{{until uterine tone and bleeding are controlled}}"
+     }
+    ]
+   },
+   {
+    "category": "supportive",
+    "title": "Early Tranexamic Acid within the treatment window",
+    "role": "first-line",
+    "detail": "{{Give Tranexamic Acid as early as possible within the local protocol window for Postpartum haemorrhage, alongside uterotonics, resuscitation and source control. It is an adjunct and does not replace examination for trauma, retained tissue or coagulopathy.}}",
+    "timing": "As early as possible after recognition",
+    "min": 0,
+    "max": 3,
+    "unit": "hour",
+    "doses": [
+     {
+      "pop": "adult",
+      "route": "IV",
+      "dose": "{{Tranexamic Acid — dose, concentration and interval per current local protocol and patient-specific factors; reference only, verify before use}}",
+      "freq": "{{repeat only if local protocol criteria are met}}",
+      "dur": "{{single early treatment episode unless protocol directs otherwise}}"
+     }
+    ]
+   },
+   {
+    "category": "interventional",
+    "title": "Escalate to tamponade, surgery or interventional radiology if bleeding continues",
+    "role": "first-line",
+    "detail": "{{If bleeding persists, escalate promptly to examination under anaesthesia, removal of retained tissue, repair of trauma, uterine balloon tamponade, compression sutures, vessel ligation, interventional radiology or hysterectomy as the cause, stability and available expertise dictate. Delay while repeating ineffective measures worsens coagulopathy.}}",
+    "timing": "Within the first hours",
+    "min": 0,
+    "max": 6,
+    "unit": "hour",
+    "doses": []
+   }
+  ],
+  "complications": [
+   {
+    "title": "Hypovolaemic shock and disseminated intravascular coagulation",
+    "timing": "Minutes to hours",
+    "min": 0,
+    "max": 6,
+    "unit": "hour",
+    "detail": "{{Continued bleeding with dilution, consumption of clotting factors and fibrinogen, hypothermia and acidosis can produce refractory shock and non-clotting blood.}}",
+    "cause": "{{Rapid blood loss, placental or tissue-factor release, dilution and consumption coagulopathy.}}",
+    "treat": "{{Major-haemorrhage protocol with balanced blood components and fibrinogen replacement under specialist guidance, warming, calcium and acid-base monitoring, and definitive source control.}}"
+   },
+   {
+    "title": "Acute kidney injury and other organ ischaemia",
+    "timing": "Hours to days",
+    "min": 0,
+    "max": 7,
+    "unit": "day",
+    "detail": "{{Oliguria, rising creatinine, myocardial ischaemia or altered consciousness may follow prolonged hypotension and anaemia.}}",
+    "cause": "{{Reduced renal and systemic perfusion from hypovolaemia and severe anaemia.}}",
+    "treat": "{{Restore perfusion and haemoglobin under protocol, monitor urine output and electrolytes, avoid nephrotoxins where possible and involve critical care or nephrology for progressive failure.}}"
+   },
+   {
+    "title": "Sheehan syndrome and failure of lactation",
+    "timing": "Days to months",
+    "min": 1,
+    "max": 24,
+    "unit": "week",
+    "detail": "{{Failure to lactate, amenorrhoea, fatigue, hypotension or other pituitary hormone deficiency may appear after severe Postpartum haemorrhage and shock.}}",
+    "cause": "{{Ischaemic necrosis of the enlarged pituitary gland during severe hypotension.}}",
+    "treat": "{{Endocrine assessment and hormone replacement where confirmed, with urgent treatment if adrenal insufficiency is suspected.}}"
+   }
+  ]
+ },
+ "CON:meningococcal-disease": {
+  "present": [
+   {
+    "group": "Recognition",
+    "title": "Fever with rapidly progressive sepsis, rash or meningism",
+    "detail": "{{Meningococcal disease, caused by Neisseria meningitidis, may present as Sepsis or Septic shock, Meningococcal meningitis, or both. Fever, severe limb pain, cold hands and feet, mottled skin, vomiting, headache, neck stiffness, photophobia or altered consciousness require immediate treatment when the pattern is convincing.}}",
+    "timing": "Hours",
+    "min": 0,
+    "max": 24,
+    "unit": "hour",
+    "src": "added"
+   },
+   {
+    "group": "Rash",
+    "title": "Non-blanching petechial or purpuric rash may be late or absent",
+    "detail": "{{A petechial or purpuric non-blanching rash supports invasive disease, but early rash may blanch, be sparse or be absent, and may be harder to see on darker skin; examine palms, soles, conjunctivae and mucous membranes. Absence of rash does not exclude Meningococcal disease.}}",
+    "timing": "Minutes to hours",
+    "min": 0,
+    "max": 12,
+    "unit": "hour",
+    "src": "added"
+   },
+   {
+    "group": "Severity",
+    "title": "Shock, purpura fulminans or reduced consciousness",
+    "detail": "{{Hypotension, prolonged capillary refill, oliguria, rapidly spreading purpura, bleeding, seizures or coma indicate fulminant disease and need immediate critical-care resuscitation alongside antimicrobials.}}",
+    "timing": "Hours",
+    "min": 0,
+    "max": 12,
+    "unit": "hour",
+    "src": "added"
+   }
+  ],
+  "treat": [
+   {
+    "category": "antibiotic",
+    "title": "Immediate Ceftriaxone; do not delay for lumbar puncture or imaging",
+    "role": "first-line",
+    "detail": "{{Give intravenous Ceftriaxone immediately when Meningococcal disease is suspected, after blood cultures and meningococcal PCR samples only if they cause no delay. Do not delay treatment for lumbar puncture, neuroimaging, transfer or appearance of a rash; narrow or change treatment on microbiology and local guidance.}}",
+    "timing": "Immediately on suspicion",
+    "min": 0,
+    "max": 1,
+    "unit": "hour",
+    "doses": [
+     {
+      "pop": "any",
+      "route": "IV",
+      "dose": "{{Ceftriaxone — dose, concentration and interval per current local protocol and patient-specific factors; reference only, verify before use}}",
+      "freq": "{{interval per local meningococcal and meningitis protocol}}",
+      "dur": "{{guided by organism confirmation, focus and clinical course}}"
+     }
+    ]
+   },
+   {
+    "category": "supportive",
+    "title": "Sepsis resuscitation and early critical care",
+    "role": "first-line",
+    "detail": "{{Give oxygen for hypoxaemia, intravenous fluid with reassessment for shock, early Noradrenaline/norepinephrine for persistent hypotension under critical-care guidance, and monitor glucose, electrolytes, coagulation, urine output and neurology. Treat seizures and raised intracranial pressure signs as emergencies.}}",
+    "timing": "Immediately and first hours",
+    "min": 0,
+    "max": 6,
+    "unit": "hour",
+    "doses": []
+   },
+   {
+    "category": "public health",
+    "title": "Notify public health and protect close contacts",
+    "role": "first-line",
+    "detail": "{{Notify the responsible public-health service promptly and identify household, intimate and directly exposed healthcare contacts for time-sensitive chemoprophylaxis under local policy. The patient may also need eradication treatment before discharge if the treatment regimen did not reliably clear carriage.}}",
+    "timing": "Same day",
+    "min": 0,
+    "max": 1,
+    "unit": "day",
+    "doses": []
+   }
+  ],
+  "complications": [
+   {
+    "title": "Purpura fulminans, disseminated intravascular coagulation and limb ischaemia",
+    "timing": "Hours",
+    "min": 0,
+    "max": 24,
+    "unit": "hour",
+    "detail": "{{Rapidly spreading purpura, bleeding, falling platelets, limb ischaemia and shock indicate severe invasive disease with consumptive coagulopathy.}}",
+    "cause": "{{Endotoxin-driven endothelial injury, microvascular thrombosis and coagulation consumption.}}",
+    "treat": "{{Critical-care resuscitation, antimicrobial treatment, vasoactive support, haematology input and blood components for clinically significant bleeding or procedures.}}"
+   },
+   {
+    "title": "Adrenal haemorrhage and refractory Septic shock",
+    "timing": "Hours",
+    "min": 0,
+    "max": 24,
+    "unit": "hour",
+    "detail": "{{Bilateral adrenal haemorrhage may contribute to profound refractory shock in fulminant disease, especially when circulatory failure is disproportionate or poorly responsive.}}",
+    "cause": "{{Severe coagulopathy and haemorrhagic necrosis of the adrenal glands.}}",
+    "treat": "{{Critical-care resuscitation and consideration of stress-dose corticosteroid treatment where refractory Septic shock or adrenal failure is suspected.}}"
+   },
+   {
+    "title": "Hearing loss, neurological deficit or limb loss",
+    "timing": "Weeks to months",
+    "min": 1,
+    "max": 24,
+    "unit": "week",
+    "detail": "{{Sensorineural hearing loss, cognitive or motor deficit, skin scarring, amputation or psychological sequelae may follow meningitis, shock or purpura fulminans.}}",
+    "cause": "{{Inflammatory injury to cochlea and brain, cerebral ischaemia, and peripheral microvascular thrombosis.}}",
+    "treat": "{{Audiology and neurodevelopmental or neurorehabilitation follow-up, prosthetic and reconstructive care where needed, and psychological support.}}"
+   }
+  ]
+ },
+ "CON:febrile-neutropenia": {
+  "present": [
+   {
+    "group": "Recognition",
+    "title": "Fever may be the only sign of infection",
+    "detail": "{{Febrile neutropenia is fever in a patient with a low neutrophil count or expected imminent neutropenia, commonly after chemotherapy. Pus, localising inflammation and radiographic infiltrates may be blunted, so fever, rigors, hypotension, confusion or feeling acutely unwell should trigger immediate assessment even without a clear source.}}",
+    "timing": "Hours",
+    "min": 0,
+    "max": 24,
+    "unit": "hour",
+    "src": "added"
+   },
+   {
+    "group": "Source",
+    "title": "Examine lines, mouth, lungs, abdomen, perineum and skin",
+    "detail": "{{Look for central-line infection, mucositis, pneumonia, urinary infection, intra-abdominal or perianal infection, skin and soft-tissue infection and recent procedures. Avoid rectal examination or other mucosal trauma where local neutropenic precautions advise against it.}}",
+    "timing": "Within the first hour",
+    "min": 0,
+    "max": 1,
+    "unit": "hour",
+    "src": "added"
+   },
+   {
+    "group": "Diagnosis",
+    "title": "Cultures and lactate without delaying empiric treatment",
+    "detail": "{{Obtain blood cultures from peripheral and line lumens where present, lactate, blood count with differential, renal and liver function and relevant site samples, then start empiric treatment immediately. Organisms may include Escherichia coli, Klebsiella pneumoniae, Pseudomonas aeruginosa and Staphylococcus aureus, with fungal infection becoming more likely in prolonged neutropenia.}}",
+    "timing": "Within the first hour",
+    "min": 0,
+    "max": 1,
+    "unit": "hour",
+    "src": "added"
+   },
+   {
+    "group": "Risk",
+    "title": "Shock, pneumonia, mucositis or prolonged neutropenia increase risk",
+    "detail": "{{Hypotension, hypoxaemia, altered consciousness, severe mucositis, abdominal pain, prior resistant organisms, recent antimicrobials and expected prolonged profound neutropenia indicate higher risk of rapid progression to Sepsis or Septic shock.}}",
+    "timing": "At presentation",
+    "min": 0,
+    "max": 6,
+    "unit": "hour",
+    "src": "added"
+   }
+  ],
+  "treat": [
+   {
+    "category": "antibiotic",
+    "title": "Immediate empiric anti-pseudomonal beta-lactam treatment",
+    "role": "first-line",
+    "detail": "{{Start empiric treatment immediately under the local febrile-neutropenia protocol, typically with an anti-pseudomonal beta-lactam such as Piperacillin with tazobactam, Cefepime or Meropenem chosen for allergy, renal function, prior organisms and resistance. Do not wait for the neutrophil result if neutropenia is strongly expected and the patient is febrile or unwell.}}",
+    "timing": "Immediately, within the first hour",
+    "min": 0,
+    "max": 1,
+    "unit": "hour",
+    "doses": [
+     {
+      "pop": "any",
+      "route": "IV",
+      "dose": "{{Piperacillin with tazobactam, Cefepime or Meropenem regimen — dose, concentration and interval per current local protocol and patient-specific factors; reference only, verify before use}}",
+      "freq": "{{review after cultures and at least daily}}",
+      "dur": "{{until fever resolves, neutrophils recover and source and cultures allow narrowing or stopping}}"
+     }
+    ]
+   },
+   {
+    "category": "antibiotic",
+    "title": "Add Vancomycin or other cover only for specific indications",
+    "role": "option",
+    "detail": "{{Add Vancomycin or other Gram-positive, resistant-organism or atypical cover only where line infection, skin or soft-tissue infection, pneumonia, known colonisation, severe mucositis with protocol criteria, or instability makes it indicated. Unnecessary broad cover increases toxicity and resistance without improving source control.}}",
+    "timing": "At presentation where indicated",
+    "min": 0,
+    "max": 1,
+    "unit": "hour",
+    "doses": [
+     {
+      "pop": "any",
+      "route": "IV",
+      "dose": "{{Vancomycin — dose, concentration and interval per current local protocol and patient-specific factors; reference only, verify before use}}",
+      "freq": "{{level and renal monitoring per local protocol}}",
+      "dur": "{{review daily and stop if indication and cultures do not support continuation}}"
+     }
+    ]
+   },
+   {
+    "category": "supportive",
+    "title": "Sepsis resuscitation, source control and line decisions",
+    "role": "first-line",
+    "detail": "{{Give oxygen for hypoxaemia, fluid with reassessment for hypotension or hypoperfusion, and early critical-care escalation for shock or respiratory failure. Drain collections, treat obstruction and decide with specialists whether an infected central line should be removed, especially with tunnel infection, persistent bacteraemia or Staphylococcus aureus infection.}}",
+    "timing": "First hours",
+    "min": 0,
+    "max": 6,
+    "unit": "hour",
+    "doses": []
+   },
+   {
+    "category": "supportive",
+    "title": "Review persistent fever for fungal infection and growth-factor indications",
+    "role": "option",
+    "detail": "{{Persistent or recurrent fever despite broad antibacterial treatment, prolonged neutropenia, pulmonary nodules or sinus disease should prompt fungal investigation and empiric or pre-emptive antifungal treatment under specialist protocol. Filgrastim is not routine for every episode and should follow oncology and local guidance.}}",
+    "timing": "Days",
+    "min": 2,
+    "max": 7,
+    "unit": "day",
+    "doses": []
+   }
+  ],
+  "complications": [
+   {
+    "title": "Sepsis and Septic shock",
+    "timing": "Hours",
+    "min": 0,
+    "max": 24,
+    "unit": "hour",
+    "detail": "{{Bacteraemia can progress rapidly to hypotension, organ dysfunction and multi-organ failure because neutrophil defence and localising signs are absent.}}",
+    "cause": "{{Mucosal barrier injury and impaired bacterial clearance during neutropenia.}}",
+    "treat": "{{Immediate empiric antimicrobials, sepsis resuscitation, source control and critical-care escalation as for Septic shock.}}"
+   },
+   {
+    "title": "Invasive fungal infection",
+    "timing": "Days to weeks",
+    "min": 3,
+    "max": 6,
+    "unit": "week",
+    "detail": "{{Persistent fever, pulmonary infiltrates or nodules, sinus pain or necrosis, skin lesions or hepatosplenic lesions during recovery may indicate invasive fungal disease.}}",
+    "cause": "{{Prolonged neutropenia, mucosal injury, broad antibacterial treatment and immunosuppression.}}",
+    "treat": "{{Urgent imaging and microbiology, specialist antifungal treatment, surgical assessment for sinus or focal disease and review of immunosuppression.}}"
+   },
+   {
+    "title": "Antimicrobial toxicity and resistant secondary infection",
+    "timing": "Days to weeks",
+    "min": 1,
+    "max": 6,
+    "unit": "week",
+    "detail": "{{Kidney injury, electrolyte disturbance, Clostridioides difficile infection or resistant colonisation and superinfection can follow broad-spectrum treatment.}}",
+    "cause": "{{Drug toxicity, microbiome disruption and selection pressure during prolonged admission.}}",
+    "treat": "{{Daily antimicrobial review, renal and drug-level monitoring, de-escalation on cultures, infection-control precautions and treatment of proven secondary infection.}}"
+   }
+  ]
  }
 }

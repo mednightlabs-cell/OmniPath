@@ -277,7 +277,7 @@ class KnowledgeDb private constructor(private val db: SQLiteDatabase) {
     fun facetCounts(spec: BrowseSpec, kind: String): Map<String, Int> {
         val where = Where().also { addFilters(it, spec.copy(filters = spec.filters - kind)) }
         return query(
-            "SELECT f.value, COUNT(*) FROM entity e JOIN facet f ON f.entity_id = e.id AND f.kind = ? " +
+            "SELECT f.value, COUNT(DISTINCT e.id) FROM entity e JOIN facet f ON f.entity_id = e.id AND f.kind = ? " +
                 "WHERE ${where.sql()} GROUP BY f.value",
             listOf(kind) + where.args
         ) { c -> str(c, 0) to c.getInt(1) }.toMap()
@@ -304,7 +304,13 @@ class KnowledgeDb private constructor(private val db: SQLiteDatabase) {
         spec.system?.let {
             where.add("(e.system = ? OR e.id IN (SELECT entity_id FROM facet WHERE kind = 'system' AND value = ?))", it, it)
         }
-        spec.classId?.let { where.add("e.id IN (SELECT src FROM link WHERE rel = 'MEMBER_OF' AND dst = ?)", it) }
+        spec.classId?.let { classId ->
+            // A class contains its subclasses' drugs too: membership is the descendant closure
+            // (see classIndex), so browsing a class and the count on its chip always agree.
+            val drugIds = classIndex.drugsByClass[classId].orEmpty()
+            if (drugIds.isEmpty()) where.add("1 = 0")
+            else where.add("e.id IN (${placeholders(drugIds.size)})", *drugIds.toTypedArray())
+        }
         spec.filters.forEach { (kind, values) ->
             if (values.isEmpty()) return@forEach
             where.add(
@@ -340,21 +346,115 @@ class KnowledgeDb private constructor(private val db: SQLiteDatabase) {
 
     private val systemList by lazy { query("SELECT id, name FROM system ORDER BY ord") { c -> Pair(str(c, 0), str(c, 1)) } }
     private val typeCounts by lazy { query("SELECT type, COUNT(*) FROM entity GROUP BY type") { c -> str(c, 0) to c.getInt(1) }.toMap() }
+
+    /**
+     * Drug-class hierarchy closure, built once from the MEMBER_OF edges.
+     *
+     * The class graph is a multi-parent DAG and a drug is not always a direct member of its
+     * top-level class (it may only be filed under a subclass), so direct-member counts disagreed
+     * with what browsing the class showed. [ClassIndex.drugsByClass] is every drug in a class
+     * including all descendant subclasses; [ClassIndex.classesByDrug] is the inverse (a drug's
+     * classes plus all their ancestors) for contextual counting. Both are small (hundreds of
+     * classes, ~1k drugs) and cycle-safe via visited sets.
+     */
+    private class ClassIndex(
+        val drugsByClass: Map<String, Set<String>>,
+        val classesByDrug: Map<String, Set<String>>
+    )
+
+    private val classIndex: ClassIndex by lazy {
+        val childrenByClass = HashMap<String, MutableSet<String>>()
+        val directDrugsByClass = HashMap<String, MutableSet<String>>()
+        val directClassesByDrug = HashMap<String, MutableSet<String>>()
+        val parentsByClass = HashMap<String, MutableSet<String>>()
+        query(
+            "SELECT src, dst FROM link WHERE rel = 'MEMBER_OF' AND dst LIKE 'CLS:%' " +
+                "AND (src LIKE 'DRG:%' OR src LIKE 'CLS:%')"
+        ) { c -> str(c, 0) to str(c, 1) }.forEach { (src, dst) ->
+            if (src.startsWith("DRG:")) {
+                directDrugsByClass.getOrPut(dst) { LinkedHashSet() }.add(src)
+                directClassesByDrug.getOrPut(src) { LinkedHashSet() }.add(dst)
+            } else {
+                childrenByClass.getOrPut(dst) { LinkedHashSet() }.add(src)
+                parentsByClass.getOrPut(src) { LinkedHashSet() }.add(dst)
+            }
+        }
+        val allClasses = childrenByClass.keys + parentsByClass.keys + directDrugsByClass.keys
+        val drugsByClass = HashMap<String, Set<String>>()
+        for (classId in allClasses) {
+            val drugs = LinkedHashSet<String>()
+            val visited = HashSet<String>()
+            val stack = ArrayDeque<String>().apply { add(classId) }
+            while (stack.isNotEmpty()) {
+                val current = stack.removeLast()
+                if (!visited.add(current)) continue
+                drugs.addAll(directDrugsByClass[current].orEmpty())
+                stack.addAll(childrenByClass[current].orEmpty())
+            }
+            drugsByClass[classId] = drugs
+        }
+        val classesByDrug = HashMap<String, Set<String>>()
+        for ((drugId, direct) in directClassesByDrug) {
+            val classes = LinkedHashSet<String>()
+            val stack = ArrayDeque<String>().apply { addAll(direct) }
+            while (stack.isNotEmpty()) {
+                val current = stack.removeLast()
+                if (!classes.add(current)) continue
+                stack.addAll(parentsByClass[current].orEmpty())
+            }
+            classesByDrug[drugId] = classes
+        }
+        ClassIndex(drugsByClass, classesByDrug)
+    }
+
     private val topClassList by lazy {
         query(
-            "SELECT id, name, n FROM (SELECT c.id AS id, c.name AS name, c.name_norm AS nn, " +
-                "(SELECT COUNT(*) FROM link WHERE src = c.id AND rel = 'HAS_MEMBER' AND dst LIKE 'DRG:%') AS n " +
-                "FROM entity c WHERE c.type = 'CLS' AND NOT EXISTS (SELECT 1 FROM link WHERE src = c.id AND rel = 'MEMBER_OF')) " +
-                "WHERE n > 0 ORDER BY n DESC, nn"
-        ) { c -> Count(str(c, 0), str(c, 1), c.getInt(2)) }
+            "SELECT c.id, c.name FROM entity c WHERE c.type = 'CLS' " +
+                "AND NOT EXISTS (SELECT 1 FROM link WHERE src = c.id AND rel = 'MEMBER_OF') ORDER BY c.name_norm"
+        ) { c -> Count(str(c, 0), str(c, 1), classIndex.drugsByClass[str(c, 0)]?.size ?: 0) }
+            .filter { it.n > 0 }
+            .sortedWith(compareByDescending<Count> { it.n }.thenBy { it.name.lowercase(Locale.US) })
     }
 
     fun systems(): List<Pair<String, String>> = systemList
 
     fun counts(): Map<String, Int> = typeCounts
 
-    /** Top-level drug classes with the number of drugs in each, largest first. */
+    /** Top-level drug classes with the number of drugs in each (subclasses included), largest first. */
     fun topClasses(): List<Count> = topClassList
+
+    /**
+     * Contextual drug counts per class under [spec]'s other constraints (its own classId is
+     * ignored, mirroring [facetCounts]): how many of the currently-matching drugs sit in each
+     * class or its subclasses. One filtered-id query plus the cached closure, instead of one
+     * count query per class.
+     */
+    fun classCounts(spec: BrowseSpec): Map<String, Int> {
+        val where = Where().also { addFilters(it, spec.copy(classId = null)) }
+        val counts = HashMap<String, Int>()
+        query("SELECT e.id FROM entity e WHERE ${where.sql()}", where.args) { c -> str(c, 0) }
+            .forEach { drugId ->
+                classIndex.classesByDrug[drugId].orEmpty().forEach { classId ->
+                    counts[classId] = (counts[classId] ?: 0) + 1
+                }
+            }
+        return counts
+    }
+
+    /** Organism category id → pathogen-group id, from the facet co-occurrence in the data. Cached. */
+    fun organismCategoryParents(): Map<String, String> = organismCategoryParentMap
+
+    private val organismCategoryParentMap: Map<String, String> by lazy { query(
+        "SELECT DISTINCT cat.value, typ.value FROM entity e " +
+            "JOIN facet cat ON cat.entity_id = e.id AND cat.kind = 'category' " +
+            "JOIN facet typ ON typ.entity_id = e.id AND typ.kind = 'pathogenType' " +
+            "WHERE e.type = 'ORG' ORDER BY cat.value, typ.value"
+    ) { c -> str(c, 0) to str(c, 1) }
+        .fold(LinkedHashMap<String, String>()) { map, (category, type) ->
+            if (category !in map) map[category] = type
+            map
+        }
+    }
 
     fun systemCounts(type: String): List<Count> = query(
         "SELECT s.id, s.name, COUNT(DISTINCT f.entity_id) FROM system s " +
@@ -363,11 +463,12 @@ class KnowledgeDb private constructor(private val db: SQLiteDatabase) {
         listOf(type)
     ) { c -> Count(str(c, 0), str(c, 1), c.getInt(2)) }
 
+    /** Direct subclasses of a class, each with its descendant-inclusive drug count. */
     fun subclasses(classId: String): List<Count> = query(
-        "SELECT c.id, c.name, (SELECT COUNT(*) FROM link WHERE src = c.id AND rel = 'HAS_MEMBER' AND dst LIKE 'DRG:%') " +
-            "FROM entity c JOIN link x ON x.src = c.id AND x.rel = 'MEMBER_OF' AND x.dst = ? WHERE c.type = 'CLS' ORDER BY c.name_norm",
+        "SELECT c.id, c.name FROM entity c JOIN link x ON x.src = c.id AND x.rel = 'MEMBER_OF' AND x.dst = ? " +
+            "WHERE c.type = 'CLS' ORDER BY c.name_norm",
         listOf(classId)
-    ) { c -> Count(str(c, 0), str(c, 1), c.getInt(2)) }
+    ) { c -> Count(str(c, 0), str(c, 1), classIndex.drugsByClass[str(c, 0)]?.size ?: 0) }
 
     fun facetKinds(type: String): List<String> = query(
         "SELECT DISTINCT f.kind FROM facet f JOIN entity e ON e.id = f.entity_id WHERE e.type = ?", listOf(type)

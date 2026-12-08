@@ -145,6 +145,7 @@ PROFILE_NOTE = ('Severity and timing are an AI-drafted reference classification 
 def read_profile(path, condition_ids):
     """Parse and validate the profile file; returns {id: (severity, onset, urgency, course, window)}."""
     rows, problems = {}, []
+    stale = 0  # rows for retired/generated ids: ignored, but counted (v48 audit)
     for n, line in enumerate(open(path, encoding='utf-8'), 1):
         line = line.strip()
         if not line or line.startswith('#'):
@@ -159,6 +160,7 @@ def read_profile(path, condition_ids):
         # records.  Ignore those rows rather than allowing stale synthetic
         # entries to block a build of the real source catalog.
         if eid not in condition_ids:
+            stale += 1
             continue
         if sev == '0':  # a concept or process: no grade, no timing
             if (ons, urg, crs, win) != ('-', '-', '-', ''):
@@ -189,7 +191,10 @@ def read_profile(path, condition_ids):
             manifest_ids |= step_ids
             for missing in sorted(step_ids - set(rows)):
                 problems.append(f'{manifest_name} condition {missing} has no explicit condition_profile.txt row')
-    for missing in sorted(set(condition_ids) - set(rows) - manifest_ids):
+    backfilled = sorted(set(condition_ids) - set(rows) - manifest_ids)
+    REPORT['counts']['profile_rows_stale_ignored'] = stale
+    REPORT['counts']['profile_rows_backfilled_provisional'] = len(backfilled)
+    for missing in backfilled:
         name = missing.split(':', 1)[-1].replace('-', ' ')
         low = name.lower()
         if any(x in low for x in ('cardiac arrest', 'ventricular fibrillation', 'aortic dissection',

@@ -16,6 +16,7 @@ import json, os, re, sys, glob, sqlite3, collections, subprocess, time, hashlib,
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from kb_common import *
 import carepath
+import facet_normalize as fnorm
 
 SRC = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, '..', 'data-src')
 OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, '..', 'data-build')   # intermediate v7 database; tools/build_v11.py packages it
@@ -102,6 +103,16 @@ def load_organisms():
             e['facets'].extend((kind, v) for v in values if isinstance(v, str) and v.strip())
         for kind in ('pathogenType', 'category'):
             if o.get(kind): e['facets'].append((kind, o[kind]))
+        # v48 hierarchy facets alongside the raw codes (which the app filters
+        # on): discipline label, category display label and category parent
+        # group, plus resistance/replication index facets derived from the
+        # sections this record already carries (tools/facet_normalize.py).
+        if o.get('pathogenType'):
+            e['facets'].append(('organism_type', fnorm.ORGANISM_TYPE_LABEL.get(o['pathogenType'], pretty(o['pathogenType']))))
+        if o.get('category'):
+            e['facets'].append(('category_label', fnorm.CATEGORY_LABEL.get(o['category'], pretty(o['category']))))
+            e['facets'].append(('category_group', fnorm.category_group(o.get('pathogenType', ''), o['category'])))
+        e['facets'].extend(fnorm.organism_derived_facets(o))
         e['doc'] = o
         e['deep_text'] = norm(' '.join(leaf_strings(o)))
         e['facet_tags'] = o.get('facetLabels', {})
@@ -303,6 +314,11 @@ def load_conditions():
             add_section(eid, pk, 'Clinical features', r.get('clinicalFeatures'))
             dg = r.get('diagnosis')
             add_section(eid, pk, 'Diagnosis', dg.get('detailed') if isinstance(dg, dict) else dg)
+            if isinstance(dg, dict):
+                # Authored diagnosis keywords are filter tags; flat() drops
+                # them from the section text, so index them as facets.
+                for kw in dg.get('keywords') or []:
+                    if isinstance(kw, str) and kw.strip(): e['facets'].append(('diagnosis', kw.strip()))
             tr = r.get('treatment') if isinstance(r.get('treatment'), dict) else {}
             add_section(eid, pk, 'Non-pharmacological treatment', flat(tr.get('nonPharmacological') or []))
             txt, drugs = paeds_pharm_text(tr)
@@ -315,8 +331,30 @@ def load_conditions():
             if not e['summary']: e['summary'] = first_sentence(r.get('pathogenesis'))
     for e in ENT.values():
         if e['type'] != 'CON': continue
-        if any(k.startswith('adult') for k in e['persp']): e['facets'].append(('age', 'Adult'))
-        if any(k.startswith('paeds') for k in e['persp']): e['facets'].append(('age', 'Paediatric'))
+        if any(k.startswith('adult') for k in e['persp']):
+            e['facets'].append(('age', 'Adult')); e['facets'].append(('population', 'Adult'))
+        if any(k.startswith('paeds') for k in e['persp']):
+            e['facets'].append(('age', 'Paediatric')); e['facets'].append(('population', 'Paediatric'))
+        for sid in e['systems']:
+            if sid in SYSTEMS: e['facets'].append(('system_label', SYSTEMS[sid]))
+    # v48: the four free-form filter kinds carry case/punctuation variants of
+    # the same tag ('Supportive Care' vs 'Supportive care'); canonicalise each
+    # variant to the most frequent spelling so one concept is one filter
+    # option. Source records are untouched.
+    canon_report = {}
+    for kind in ('etiology', 'clinical', 'diagnosis', 'treatment'):
+        counter = collections.Counter(v for e in ENT.values() if e['type'] == 'CON'
+                                      for k, v in e['facets'] if k == kind)
+        mapping = fnorm.canonical_map(counter)
+        changed = sum(1 for v, c in mapping.items() if v != c)
+        if changed:
+            canon_report[kind] = {'values_before': len(counter),
+                                  'values_after': len(set(mapping.values())),
+                                  'variants_merged': changed}
+            for e in ENT.values():
+                if e['type'] == 'CON':
+                    e['facets'] = [(k, mapping.get(v, v) if k == kind else v) for k, v in e['facets']]
+    REPORT['repairs']['condition_facet_canonicalisation'] = canon_report
     REPORT['counts']['paediatric_records'] = len(recs)
     REPORT['counts']['paediatric_matched_to_adult'] = matched
 
@@ -337,11 +375,20 @@ def load_drugs():
     REPORT['repairs']['pharma_json'] = {'records': len(order), 'note': 'clean JSON source; no recovery step'}
     used = set()
     cls_ids = {}
+    # v48: one canonical spelling per class slug (records disagree on case /
+    # hyphenation); IDs were already slug-based and do not change.
+    cls_canon = fnorm.canonical_by_slug(
+        [d['class'] for d in plist] + [d['subclass'] for d in plist if d['subclass']])
+    REPORT['repairs']['drug_class_canonicalisation'] = {
+        'class_names': len({d['class'] for d in plist}),
+        'subclass_names': len({d['subclass'] for d in plist if d['subclass']}),
+        'canonical_classes': len(cls_canon)}
     def cls(name, parent=None):
         if not name: return None
         key = slug(name)
         if key in cls_ids: return cls_ids[key]
         cid = 'CLS:' + key
+        name = cls_canon.get(key, name)
         e = new_entity(cid, 'CLS', name, 'Drug class', '', '')
         add_alias(cid, name, 'name'); add_alias(cid, strip_paren(name), 'name')
         for p in parens(name):
@@ -355,7 +402,9 @@ def load_drugs():
         used.add(eid); d['_id'] = eid
     for g in order:
         d = drugs[g]; eid = d['_id']
-        sub = ' — '.join(x for x in (d['class'], d['subclass']) if x)
+        canon_class = cls_canon.get(slug(d['class']), d['class']) if d['class'] else ''
+        canon_sub = cls_canon.get(slug(d['subclass']), d['subclass']) if d['subclass'] else ''
+        sub = ' — '.join(x for x in (canon_class, canon_sub) if x and slug(x) != slug(canon_class) or x == canon_class)
         e = new_entity(eid, 'DRG', g, sub, '', first_sentence(d['notes'] or d['moa'], 200))
         e['persp']['main'] = 'Overview'
         e['source_note'] = 'Source data: BNF / BNFC / NICE extracts as supplied.'
@@ -367,9 +416,19 @@ def load_drugs():
         if c1: add_edge(eid, 'MEMBER_OF', c1, 'structured')
         if c2: add_edge(eid, 'MEMBER_OF', c2, 'structured')
         if c1 and c2: add_edge(c2, 'MEMBER_OF', c1, 'structured')
+        # v48 hierarchy facets: the class/subclass of every drug as filterable
+        # facets (name + entity id), not only as MEMBER_OF edges, so class
+        # filtering does not need a graph walk. A subclass identical to its
+        # class is not a hierarchy level and is omitted.
+        if canon_class:
+            e['facets'].append(('drug_class', canon_class))
+            if c1: e['facets'].append(('drug_class_id', c1))
+        if canon_sub and slug(canon_sub) != slug(canon_class):
+            e['facets'].append(('drug_subclass', canon_sub))
+            if c2: e['facets'].append(('drug_subclass_id', c2))
         # sections
         ov = []
-        if d['class']: ov.append('Class: ' + d['class'] + (f' — {d["subclass"]}' if d['subclass'] else ''))
+        if d['class']: ov.append('Class: ' + canon_class + (f' — {canon_sub}' if canon_sub and slug(canon_sub) != slug(canon_class) else ''))
         if d['brands']: ov.append('Brand names: ' + d['brands'])
         if d['notes']: ov.append(d['notes'])
         add_section(eid, 'main', 'Overview', '\n'.join(ov))
@@ -396,17 +455,16 @@ def load_drugs():
         add_section(eid, 'main', 'Pregnancy & breastfeeding', '\n'.join(pl))
         e['drug_raw'] = d
         for x in d['dosing']:
-            fm = ((x.get('formulation') or '') + ' ' + (x.get('route') or '')).lower()
-            for rx, lab in ((r'inject|infusion|intraven|intramusc|subcut|\biv\b|vial|ampoule|syringe|pen\b', 'Injection / infusion'),
-                            (r'tablet|capsule|oral|syrup|suspension|granule|sachet|lozenge|chewable|dispersible|elixir|liquid|powder for oral', 'Oral'),
-                            (r'cream|ointment|gel|lotion|topical|shampoo|paste|foam|spray|patch|plaster|scalp', 'Topical / transdermal'),
-                            (r'inhal|nebul|aerosol|turbohaler|accuhaler|mdi', 'Inhaled'),
-                            (r'rectal|enema|suppositor|pessary|vaginal', 'Rectal / vaginal'),
-                            (r'eye|ear|nasal|ophthalm|drops', 'Eye / ear / nose')):
-                if re.search(rx, fm): e['facets'].append(('route', lab))
-            pop = (x.get('population') or '').lower()
-            for rx, lab in ((r'neonat', 'Neonate'), (r'child|infant|paediatric|pediatric|adolescent', 'Child'), (r'elderly', 'Elderly'), (r'adult', 'Adult')):
-                if re.search(rx, pop): e['facets'].append(('population', lab))
+            for lab in fnorm.route_labels(x.get('formulation'), x.get('route')):
+                e['facets'].append(('route', lab))
+            for lab in fnorm.populations_in(x.get('population')):
+                e['facets'].append(('population', lab))
+        # Indication populations are a different statement from dosing
+        # populations, so they get their own facet kind rather than silently
+        # widening 'population' (49 drugs have no dosing rows at all).
+        for ind in d['indications']:
+            for lab in fnorm.populations_in(ind.get('population')):
+                e['facets'].append(('indication_population', lab))
         for t in d['targets']:
             if t.get('type'): e['facets'].append(('target', t['type'].strip()))
         for p in d['pregnancy']:

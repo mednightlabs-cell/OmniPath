@@ -53,4 +53,4 @@ Open the project in Android Studio, let Gradle sync, then build or run the `app`
 
 ## Status
 
-The v44–v47 catalogue expansion added 966 clinically worthwhile common entries in four committed steps. Intermediate steps were committed without separate GitHub releases; the completed expansion is published as one final release.
+The v44–v47 catalogue expansion added 966 clinically worthwhile common entries. v48 then audited and normalized the full data structure, rebuilt filtering as contextual hierarchies, and added curated emergency timelines.

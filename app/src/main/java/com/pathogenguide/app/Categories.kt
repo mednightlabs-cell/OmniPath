@@ -236,13 +236,13 @@ internal fun MainActivity.applyCategoryTexts() {
         "DRG" -> {
             heroEyebrow?.text = "DRUGS · ${counts["DRG"] ?: 0} ENTRIES · BNF / BNFC EXTRACTS"
             heroTitle?.text = "Browse drugs."
-            heroSub?.text = "Pick a drug class, then filter by route, dosing population, molecular target and pregnancy category."
+            heroSub?.text = "Pick a drug class, then a subclass, then filter by route, dosing population, molecular target and pregnancy category."
             resultTitle?.text = "Drugs"
         }
         "ORG" -> {
             heroEyebrow?.text = "ORGANISMS · $organismCount ENTRIES · VIRUSES, BACTERIA, FUNGI, PARASITES"
             heroTitle?.text = "Browse organisms."
-            heroSub?.text = "Pick a pathogen group, then filter by shared concepts such as transmission, diagnosis and treatment."
+            heroSub?.text = "Pick a pathogen group, then a subcategory, then filter by shared concepts such as transmission, diagnosis and treatment."
             resultTitle?.text = "Organisms"
         }
         else -> {
@@ -265,20 +265,74 @@ internal fun MainActivity.renderCategories() {
     }
 }
 
-internal fun MainActivity.sectionChips(label: String, chips: List<View>, wrap: Boolean): View {
+/**
+ * Hierarchy levels are always a scannable equal-width grid — never one long horizontally
+ * scrolling line, which hid the selected option off-screen. The user's buttons-per-row
+ * preference still wins; automatic means 2 columns (3 on wide screens).
+ */
+internal fun MainActivity.hierarchyColumns(): Int =
+    if (buttonsPerRow in 1..4) buttonsPerRow else if (resources.configuration.screenWidthDp >= 720) 3 else 2
+
+internal fun MainActivity.hierarchyGrid(chips: List<View>): View = chipGrid(chips, hierarchyColumns())
+
+internal fun MainActivity.sectionChips(label: String, chips: List<View>): View {
     val group = LinearLayout(this).apply {
         orientation = LinearLayout.VERTICAL
-        setPadding(0, dp(9), 0, 0)
+        setPadding(0, dp(12), 0, 0)
     }
     group.addView(categoryLabelView(label))
-    if (wrap && buttonsPerRow == 0) {
-        val flow = FlowLayout(this).apply { horizontalGap = dp(7); verticalGap = dp(7) }
-        chips.forEach { flow.addView(it) }
-        group.addView(flow)
-    } else {
-        group.addView(chipFlow(chips))
-    }
+    group.addView(hierarchyGrid(chips))
     return group
+}
+
+/** Sub-heading inside a hierarchy level (e.g. a clinical system group). */
+internal fun MainActivity.hierarchyGroupHeading(text: String): View = TextView(this).apply {
+    this.text = text.uppercase(Locale.US)
+    textSize = ts(TypeScale.SP_CAPTION)
+    setTypeface(typeface, Typeface.BOLD)
+    letterSpacing = 0.08f
+    setTextColor(muted())
+    setPadding(dp(2), dp(10), dp(2), dp(6))
+}
+
+/** One breadcrumb segment of the selected hierarchy path; tapping it returns to that level. */
+internal class PathSegment(val label: String, val selected: Boolean, val action: () -> Unit)
+
+/**
+ * The selected hierarchy path, pinned at the top of the browse section so the current
+ * system/class/pathogen choice is always visible even when its group is further down the grid.
+ * Segments are tappable to step back up the hierarchy.
+ */
+internal fun MainActivity.pathBar(segments: List<PathSegment>, clearAction: (() -> Unit)? = null): View {
+    val bar = LinearLayout(this).apply {
+        orientation = LinearLayout.VERTICAL
+        setPadding(dp(12), dp(10), dp(12), dp(8))
+        background = rounded(surfaceSoft(), lineColor(), 14)
+    }
+    val head = LinearLayout(this).apply { gravity = Gravity.CENTER_VERTICAL }
+    head.addView(eyebrow("SELECTED PATH"), LinearLayout.LayoutParams(0, -2, 1f))
+    if (clearAction != null) head.addView(textButton("Clear path") { clearAction() })
+    bar.addView(head)
+    val flow = FlowLayout(this).apply {
+        horizontalGap = dp(6)
+        verticalGap = dp(6)
+        setPadding(0, dp(6), 0, dp(2))
+    }
+    segments.forEachIndexed { index, segment ->
+        if (index > 0) {
+            flow.addView(TextView(this).apply {
+                text = "›"
+                textSize = ts(TypeScale.SP_ITEM_LG)
+                setTypeface(typeface, Typeface.BOLD)
+                setTextColor(muted())
+                gravity = Gravity.CENTER
+                setPadding(dp(1), dp(6), dp(1), 0)
+            })
+        }
+        flow.addView(categoryChip(segment.label, segment.selected, segment.action))
+    }
+    bar.addView(flow)
+    return bar
 }
 
 internal fun MainActivity.setKbSingle(type: String, kind: String, value: String?) {
@@ -289,46 +343,82 @@ internal fun MainActivity.setKbSingle(type: String, kind: String, value: String?
 /** Chip counts for the Conditions section, fetched in one background pass (see renderConditionSections). */
 private class ConditionChipData(
     val allCon: Int,
-    val systems: List<KnowledgeDb.Count>,
-    val emergencyAll: Int,
-    val emergencySystems: List<KnowledgeDb.Count>,
-    val ages: List<KnowledgeDb.Count>,
-    val ageSel: String?
+    val systems: List<FilterOption>,
+    val emergencyAgeCounts: Map<String, Int>,
+    val emergencySystems: List<FilterOption>,
+    val ages: List<FilterOption>,
+    val ageSel: String?,
+    val allAges: Int
 )
 
 internal fun MainActivity.renderConditionSections() {
     categoryRow.removeAllViews()
     val k = knowledge() ?: return
     val gen = chipGen
-    val conFilters = kbFilters["CON"].orEmpty().mapValues { it.value.toSet() }
+    val conFilters = kbFilters["CON"].orEmpty().mapValues { it.value.toSet() }.filterValues { it.isNotEmpty() }
     val system = kbSystem
     val emergency = emergencyMode
-    val age = emergencyAge
+    val emergencyAgeSel = emergencyAge
+    val emergencySystemSel = emergencySystem
     chipDataJob = lifecycleScope.launch {
         val data = withContext(Dispatchers.IO) {
+            // Every count is contextual: system counts include the selected age + refine filters,
+            // age counts include the selected system + refine filters (own level excluded), so a
+            // chip always shows exactly what tapping it would list. Zero options are hidden,
+            // except the selected one, which stays visible in its group and in the path bar.
             val allCon = k.count(KnowledgeDb.BrowseSpec(listOf("CON"), "", filters = conFilters))
-            // Live count under the active refine filters; systems that would show nothing are hidden.
-            val systems = k.systemCounts("CON").mapNotNull { sys ->
-                val n = k.count(KnowledgeDb.BrowseSpec(listOf("CON"), "", system = sys.id, filters = conFilters))
-                if (n > 0 || system == sys.id) KnowledgeDb.Count(sys.id, sys.name, n) else null
+            val systemUniverse = k.systemCounts("CON").map { FilterOption(it.id, it.name, it.n) }
+            val liveSystems = systemUniverse.associate { sys ->
+                sys.id to k.count(KnowledgeDb.BrowseSpec(listOf("CON"), "", system = sys.id, filters = conFilters))
             }
-            var emergencyAll = 0
-            var emergencySystems = emptyList<KnowledgeDb.Count>()
+            val systems = FilterHierarchy.withSelected(
+                FilterHierarchy.contextual(systemUniverse, liveSystems, setOfNotNull(system)),
+                system,
+                system?.let { id -> systemUniverse.firstOrNull { it.id == id }?.label ?: pretty(id) }
+            )
+            // Emergency totals per age group, under the refine filters (age itself excluded per chip).
+            val refineFilters = conFilters - "age"
+            val emergencyAgeCounts = listOf("Adult", "Paediatric").associateWith { age ->
+                k.count(
+                    KnowledgeDb.BrowseSpec(
+                        listOf("CON"), "",
+                        filters = refineFilters + ("age" to setOf(age)),
+                        entityIds = emergencyConditionIds(age, null)
+                    )
+                )
+            }
+            var emergencySystems = emptyList<FilterOption>()
             if (emergency) {
-                emergencyAll = k.count(KnowledgeDb.BrowseSpec(listOf("CON"), filters = mapOf("age" to setOf(age)), entityIds = emergencyConditionIds(age, null)))
-                emergencySystems = emergencySystemIds(age).mapNotNull { (systemId, ids) ->
-                    val label = k.systems().firstOrNull { it.first == systemId }?.second ?: pretty(systemId)
-                    val count = k.count(KnowledgeDb.BrowseSpec(listOf("CON"), filters = mapOf("age" to setOf(age)), entityIds = ids))
-                    if (count > 0) KnowledgeDb.Count(systemId, label, count) else null
+                val systemLabels = k.systems().toMap()
+                val universe = emergencySystemIds(emergencyAgeSel).map { (systemId, ids) ->
+                    val n = k.count(
+                        KnowledgeDb.BrowseSpec(
+                            listOf("CON"), "",
+                            filters = refineFilters + ("age" to setOf(emergencyAgeSel)),
+                            entityIds = ids
+                        )
+                    )
+                    FilterOption(systemId, systemLabels[systemId] ?: pretty(systemId), n)
                 }
+                emergencySystems = FilterHierarchy.withSelected(
+                    FilterHierarchy.visible(universe, setOfNotNull(emergencySystemSel)),
+                    emergencySystemSel,
+                    emergencySystemSel?.let { id -> systemLabels[id] ?: pretty(id) }
+                )
             }
-            val liveAges = k.facetCounts(KnowledgeDb.BrowseSpec(listOf("CON"), "", system = system, filters = conFilters), "age")
             val ageSel = conFilters["age"]?.firstOrNull()
-            val ages = k.facetValues("CON", "age").mapNotNull { v ->
-                val n = liveAges[v.id] ?: 0
-                if (n > 0 || ageSel == v.id) KnowledgeDb.Count(v.id, v.name, n) else null
-            }
-            ConditionChipData(allCon, systems, emergencyAll, emergencySystems, ages, ageSel)
+            val liveAges = k.facetCounts(
+                KnowledgeDb.BrowseSpec(listOf("CON"), "", system = system, filters = conFilters), "age"
+            )
+            val ageUniverse = k.facetValues("CON", "age").map { FilterOption(it.id, it.name, it.n) }
+            val ages = FilterHierarchy.withSelected(
+                FilterHierarchy.contextual(ageUniverse, liveAges, setOfNotNull(ageSel)),
+                ageSel, ageSel
+            )
+            val allAges = k.count(
+                KnowledgeDb.BrowseSpec(listOf("CON"), "", system = system, filters = conFilters - "age")
+            )
+            ConditionChipData(allCon, systems, emergencyAgeCounts, emergencySystems, ages, ageSel, allAges)
         }
         if (gen != chipGen || mainCat != "CON") return@launch
         buildConditionChips(data)
@@ -336,43 +426,139 @@ internal fun MainActivity.renderConditionSections() {
 }
 
 private fun MainActivity.buildConditionChips(d: ConditionChipData) {
-    val systems = ArrayList<View>()
-    systems.add(categoryChip("All systems  ${d.allCon}", !emergencyMode && kbSystem == null) {
-        emergencyMode = false; emergencySystem = null; kbSystem = null; renderHome(false)
+    val selectedSystem = d.systems.firstOrNull { it.id == kbSystem }
+    val selectedAge = d.ages.firstOrNull { it.id == d.ageSel }
+    if (emergencyMode) {
+        val selectedEmergencySystem = d.emergencySystems.firstOrNull { it.id == emergencySystem }
+        categoryRow.addView(
+            pathBar(
+                listOf(
+                    PathSegment("Conditions", false) {
+                        emergencyMode = false; emergencySystem = null; renderHome(false)
+                    },
+                    PathSegment("Emergencies", emergencySystem == null) {
+                        emergencySystem = null; renderHome(false)
+                    },
+                    PathSegment("$emergencyAge  ${d.emergencyAgeCounts[emergencyAge] ?: 0}", true) { },
+                    PathSegment(
+                        selectedEmergencySystem?.let { "${it.label}  ${it.count}" } ?: "All systems",
+                        emergencySystem != null
+                    ) { emergencySystem = null; renderHome(false) }
+                ),
+                clearAction = { emergencyMode = false; emergencySystem = null; renderHome(false) }
+            )
+        )
+        val ageChips = listOf("Adult", "Paediatric").map { age ->
+            categoryChip("$age  ${d.emergencyAgeCounts[age] ?: 0}", emergencyAge == age) {
+                emergencyAge = age; emergencySystem = null; renderHome(false)
+            }
+        }
+        categoryRow.addView(sectionChips("1 · EMERGENCY AGE GROUP", ageChips))
+        val systemSection = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(0, dp(12), 0, 0)
+        }
+        systemSection.addView(categoryLabelView("2 · EMERGENCY SYSTEM — ${emergencyAge.uppercase(Locale.US)}"))
+        systemSection.addView(
+            hierarchyGrid(
+                listOf(
+                    categoryChip("All emergencies  ${d.emergencyAgeCounts[emergencyAge] ?: 0}", emergencySystem == null) {
+                        emergencySystem = null; renderHome(false)
+                    }
+                )
+            )
+        )
+        FilterHierarchy.conditionSystemGroups(d.emergencySystems).forEach { group ->
+            systemSection.addView(hierarchyGroupHeading(group.label))
+            systemSection.addView(
+                hierarchyGrid(group.options.map { system ->
+                    categoryChip("${system.label}  ${system.count}", emergencySystem == system.id) {
+                        emergencySystem = system.id; renderHome(false)
+                    }
+                })
+            )
+        }
+        categoryRow.addView(systemSection)
+        return
+    }
+
+    categoryRow.addView(
+        pathBar(
+            listOfNotNull(
+                PathSegment("All systems  ${d.allCon}", kbSystem == null) {
+                    kbSystem = null; renderHome(false)
+                },
+                selectedSystem?.let { system ->
+                    PathSegment("${system.label}  ${system.count}", true) {
+                        kbSystem = null; renderHome(false)
+                    }
+                },
+                PathSegment(
+                    selectedAge?.let { "${it.label}  ${it.count}" } ?: "All ages  ${d.allAges}",
+                    d.ageSel != null
+                ) { setKbSingle("CON", "age", null); renderHome(false) }
+            ),
+            clearAction = if (kbSystem != null || d.ageSel != null) {
+                { kbSystem = null; setKbSingle("CON", "age", null); renderHome(false) }
+            } else null
+        )
+    )
+
+    val systemSection = LinearLayout(this).apply {
+        orientation = LinearLayout.VERTICAL
+        setPadding(0, dp(12), 0, 0)
+    }
+    systemSection.addView(categoryLabelView("1 · BODY SYSTEM"))
+    val emergencyEntryAge = d.ageSel ?: emergencyAge
+    systemSection.addView(
+        hierarchyGrid(
+            listOf(
+                categoryChip("All systems  ${d.allCon}", kbSystem == null) {
+                    kbSystem = null; renderHome(false)
+                },
+                categoryChip("Emergencies  ${d.emergencyAgeCounts[emergencyEntryAge] ?: 0}", false) {
+                    emergencyMode = true
+                    emergencyAge = emergencyEntryAge
+                    kbSystem = null
+                    setKbSingle("CON", "age", null)
+                    emergencySystem = null
+                    renderHome(false)
+                }
+            )
+        )
+    )
+    FilterHierarchy.conditionSystemGroups(d.systems).forEach { group ->
+        systemSection.addView(hierarchyGroupHeading(group.label))
+        systemSection.addView(
+            hierarchyGrid(group.options.map { system ->
+                categoryChip("${system.label}  ${system.count}", kbSystem == system.id) {
+                    kbSystem = system.id; renderHome(false)
+                }
+            })
+        )
+    }
+    categoryRow.addView(systemSection)
+
+    val ageScope = selectedSystem?.label?.uppercase(Locale.US) ?: "ALL SYSTEMS"
+    val ageChips = ArrayList<View>()
+    ageChips.add(categoryChip("All ages  ${d.allAges}", d.ageSel == null) {
+        setKbSingle("CON", "age", null); renderHome(false)
     })
-    d.systems.forEach { system ->
-        systems.add(categoryChip("${system.name}  ${system.n}", !emergencyMode && kbSystem == system.id) {
-            emergencyMode = false; emergencySystem = null; kbSystem = system.id; renderHome(false)
+    d.ages.forEach { age ->
+        ageChips.add(categoryChip("${age.label}  ${age.count}", d.ageSel == age.id) {
+            setKbSingle("CON", "age", age.id); renderHome(false)
         })
     }
-    systems.add(categoryChip("Emergencies", emergencyMode) {
-        emergencyMode = true; kbSystem = null; kbFilters["CON"]?.clear(); emergencySystem = null; renderHome(false)
-    })
-    categoryRow.addView(sectionChips("SYSTEMS / EMERGENCIES", systems, false))
-    if (emergencyMode) {
-        val ageChips = listOf("Adult", "Paediatric").map { age -> categoryChip(age, emergencyAge == age) { emergencyAge = age; emergencySystem = null; renderHome(false) } }
-        categoryRow.addView(sectionChips("EMERGENCY AGE GROUP", ageChips, false))
-        val mapped = ArrayList<View>()
-        mapped.add(categoryChip("All emergencies  ${d.emergencyAll}", emergencySystem == null) { emergencySystem = null; renderHome(false) })
-        d.emergencySystems.forEach { s ->
-            mapped.add(categoryChip("${s.name}  ${s.n}", emergencySystem == s.id) { emergencySystem = s.id; renderHome(false) })
-        }
-        categoryRow.addView(sectionChips("EMERGENCY SYSTEM", mapped, true))
-    } else {
-        val ages = ArrayList<View>()
-        ages.add(categoryChip("All ages", d.ageSel == null) { setKbSingle("CON", "age", null); renderHome(false) })
-        d.ages.forEach { v ->
-            ages.add(categoryChip("${v.name}  ${v.n}", d.ageSel == v.id) { setKbSingle("CON", "age", v.id); renderHome(false) })
-        }
-        categoryRow.addView(sectionChips("AGE GROUP", ages, false))
-    }
+    categoryRow.addView(sectionChips("2 · AGE GROUP — $ageScope", ageChips))
 }
 
 /** Chip counts for the Drugs section, fetched in one background pass (see renderDrugSections). */
 private class DrugChipData(
     val allDrugs: Int,
-    val classes: List<KnowledgeDb.Count>,
-    val subs: List<KnowledgeDb.Count>?
+    val classes: List<FilterOption>,
+    val subs: List<FilterOption>?,
+    val selectedClass: FilterOption?,
+    val selectedSubclass: FilterOption?
 )
 
 internal fun MainActivity.renderDrugSections() {
@@ -384,48 +570,171 @@ internal fun MainActivity.renderDrugSections() {
     val subclassSel = kbSubclass
     chipDataJob = lifecycleScope.launch {
         val data = withContext(Dispatchers.IO) {
-            val classes = if (drugFilters.isEmpty()) k.topClasses() else k.topClasses().mapNotNull { c ->
-                val n = k.count(KnowledgeDb.BrowseSpec(listOf("DRG"), "", classId = c.id, filters = drugFilters))
-                if (n > 0 || classSel == c.id) c.copy(n = n) else null
-            }
-            val allDrugs = if (drugFilters.isEmpty()) k.counts()["DRG"] ?: 0 else k.count(KnowledgeDb.BrowseSpec(listOf("DRG"), "", filters = drugFilters))
+            // One contextual count pass for every class and subclass (descendant-inclusive, under
+            // the active refine filters), so class, subclass and result counts all agree.
+            // Zero-count classes are hidden except the selected path.
+            val liveCounts = k.classCounts(KnowledgeDb.BrowseSpec(listOf("DRG"), "", filters = drugFilters))
+            val classUniverse = k.topClasses().map { FilterOption(it.id, it.name, it.n) }
+            val classes = FilterHierarchy.withSelected(
+                FilterHierarchy.contextual(classUniverse, liveCounts, setOfNotNull(classSel)),
+                classSel,
+                classSel?.let { k.entity(it)?.name ?: kbClassName }
+            )
+            val allDrugs = k.count(KnowledgeDb.BrowseSpec(listOf("DRG"), "", filters = drugFilters))
             val subs = classSel?.let { cls ->
-                if (drugFilters.isEmpty()) k.subclasses(cls) else k.subclasses(cls).mapNotNull { s ->
-                    val n = k.count(KnowledgeDb.BrowseSpec(listOf("DRG"), "", classId = s.id, filters = drugFilters))
-                    if (n > 0 || subclassSel == s.id) s.copy(n = n) else null
-                }
+                val subUniverse = k.subclasses(cls).map { FilterOption(it.id, it.name, it.n) }
+                FilterHierarchy.withSelected(
+                    FilterHierarchy.contextual(subUniverse, liveCounts, setOfNotNull(subclassSel)),
+                    subclassSel,
+                    subclassSel?.let { k.entity(it)?.name ?: kbSubclassName }
+                )
             }
-            DrugChipData(allDrugs, classes, subs)
+            DrugChipData(
+                allDrugs = allDrugs,
+                classes = classes,
+                subs = subs,
+                selectedClass = classes.firstOrNull { it.id == classSel },
+                selectedSubclass = subs?.firstOrNull { it.id == subclassSel }
+            )
         }
         if (gen != chipGen || mainCat != "DRG") return@launch
+        kbClassName = data.selectedClass?.label
+        kbSubclassName = data.selectedSubclass?.label
         buildDrugChips(data)
     }
 }
 
+private fun MainActivity.clearDrugClassPath() {
+    kbClass = null
+    kbSubclass = null
+    kbClassName = null
+    kbSubclassName = null
+    kbClassesExpanded = false
+    kbClassPickerOpen = false
+    kbClassQuery = ""
+}
+
 private fun MainActivity.buildDrugChips(d: DrugChipData) {
-    val chips = ArrayList<View>()
-    chips.add(categoryChip("All classes  ${d.allDrugs}", kbClass == null) { kbClass = null; kbSubclass = null; renderHome(false) })
-    val shown = if (kbClassesExpanded) d.classes else d.classes.take(20)
-    shown.forEach { c ->
-        chips.add(categoryChip("${c.name}  ${c.n}", kbClass == c.id) { kbClass = c.id; kbSubclass = null; renderHome(false) })
-    }
-    val picked = d.classes.firstOrNull { it.id == kbClass }
-    if (picked != null && !shown.contains(picked)) chips.add(1, categoryChip("${picked.name}  ${picked.n}", true) { })
-    if (d.classes.size > 20) {
-        chips.add(categoryChip(if (kbClassesExpanded) "Show fewer" else "Show all ${d.classes.size}", false) {
-            kbClassesExpanded = !kbClassesExpanded
-            renderHome(false)
-        })
-    }
-    categoryRow.addView(sectionChips("DRUG CLASS", chips, true))
-    val subs = d.subs
-    if (subs != null && subs.isNotEmpty()) {
-        val subChips = ArrayList<View>()
-        subChips.add(categoryChip("All in class", kbSubclass == null) { kbSubclass = null; renderHome(false) })
-        subs.forEach { s ->
-            subChips.add(categoryChip("${s.name}  ${s.n}", kbSubclass == s.id) { kbSubclass = s.id; renderHome(false) })
+    categoryRow.addView(
+        pathBar(
+            listOfNotNull(
+                PathSegment("All classes  ${d.allDrugs}", kbClass == null) {
+                    clearDrugClassPath(); renderHome(false)
+                },
+                d.selectedClass?.let { cls ->
+                    PathSegment("${cls.label}  ${cls.count}", kbSubclass == null) {
+                        kbSubclass = null; kbSubclassName = null; kbClassPickerOpen = false; renderHome(false)
+                    }
+                },
+                d.selectedSubclass?.let { sub ->
+                    PathSegment("${sub.label}  ${sub.count}", true) {
+                        kbSubclass = null; kbSubclassName = null; renderHome(false)
+                    }
+                }
+            ),
+            clearAction = if (kbClass != null) {
+                { clearDrugClassPath(); renderHome(false) }
+            } else null
+        )
+    )
+
+    // Level 1 is a picker, not the whole catalogue: largest classes first in a grid, with
+    // search/expand for the rest. Once a class is chosen it collapses to the path bar above
+    // (plus "Change class"), and only its subclasses are shown as level 2.
+    if (kbClass == null || kbClassPickerOpen) {
+        val classSection = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(0, dp(12), 0, 0)
         }
-        categoryRow.addView(sectionChips("SUBCLASS", subChips, true))
+        classSection.addView(categoryLabelView("1 · DRUG CLASS"))
+        val searchBox = filterSearchBox(
+            "Search drug classes…",
+            { kbClassQuery },
+            { kbClassQuery = it },
+            onDebounced = { renderCategories() }
+        ).apply {
+            tag = "drug-class-search"
+            setOnFocusChangeListener { _, hasFocus -> kbClassSearchFocused = hasFocus }
+        }
+        classSection.addView(
+            searchBox,
+            LinearLayout.LayoutParams(-1, dp(46)).apply { topMargin = dp(2); bottomMargin = dp(8) }
+        )
+        val window = FilterHierarchy.drugClassWindow(
+            d.classes, kbClassQuery, kbClassesExpanded, kbClass
+        )
+        if (window.shown.isEmpty()) {
+            classSection.addView(noTags("No drug classes match your search."))
+        } else {
+            val chips = ArrayList<View>()
+            if (kbClassQuery.isBlank()) {
+                chips.add(categoryChip("All classes  ${d.allDrugs}", kbClass == null) {
+                    clearDrugClassPath(); renderHome(false)
+                })
+            }
+            window.shown.forEach { cls ->
+                chips.add(categoryChip("${cls.label}  ${cls.count}", kbClass == cls.id) {
+                    kbClass = cls.id
+                    kbClassName = cls.label
+                    kbSubclass = null
+                    kbSubclassName = null
+                    kbClassesExpanded = false
+                    kbClassPickerOpen = false
+                    kbClassQuery = ""
+                    renderHome(false)
+                })
+            }
+            if (kbClassQuery.isBlank() && (window.hiddenCount > 0 || kbClassesExpanded)) {
+                chips.add(
+                    categoryChip(
+                        if (kbClassesExpanded) "Show fewer classes" else "Show all ${window.totalCount} classes",
+                        false
+                    ) {
+                        kbClassesExpanded = !kbClassesExpanded
+                        renderCategories()
+                    }
+                )
+            }
+            classSection.addView(hierarchyGrid(chips))
+        }
+        categoryRow.addView(classSection)
+        if (kbClassSearchFocused) {
+            searchBox.post {
+                searchBox.requestFocus()
+                searchBox.setSelection(searchBox.text.length)
+            }
+        }
+    } else {
+        val changeRow = LinearLayout(this).apply {
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(0, dp(8), 0, 0)
+        }
+        changeRow.addView(textButton("Change class") {
+            kbClassPickerOpen = true
+            renderCategories()
+        })
+        categoryRow.addView(changeRow)
+    }
+
+    val subs = d.subs
+    if (kbClass != null && subs != null) {
+        val classLabel = d.selectedClass?.label?.uppercase(Locale.US) ?: "CLASS"
+        val subChips = ArrayList<View>()
+        subChips.add(
+            categoryChip(
+                "All in class  ${d.selectedClass?.count ?: 0}",
+                kbSubclass == null
+            ) { kbSubclass = null; kbSubclassName = null; renderHome(false) }
+        )
+        subs.forEach { sub ->
+            subChips.add(categoryChip("${sub.label}  ${sub.count}", kbSubclass == sub.id) {
+                kbSubclass = sub.id; kbSubclassName = sub.label; renderHome(false)
+            })
+        }
+        categoryRow.addView(sectionChips("2 · SUBCLASS — $classLabel", subChips))
+        if (subs.isEmpty()) {
+            categoryRow.addView(noTags("This class has no subclasses with matching drugs; the whole class is shown."))
+        }
     }
 }
 
@@ -442,7 +751,12 @@ internal fun MainActivity.filterHint() = TextView(this).apply {
  * The search box above a filter panel's options. Typing is debounced (250 ms) before the panel is
  * rebuilt; [query] and [setQuery] read and write the caller's current search text.
  */
-internal fun MainActivity.filterSearchBox(hintText: String, query: () -> String, setQuery: (String) -> Unit): EditText = EditText(this).apply {
+internal fun MainActivity.filterSearchBox(
+    hintText: String,
+    query: () -> String,
+    setQuery: (String) -> Unit,
+    onDebounced: () -> Unit = { renderFilters(true) }
+): EditText = EditText(this).apply {
     hint = hintText
     setHintTextColor(muted())
     setTextColor(fg())
@@ -458,7 +772,7 @@ internal fun MainActivity.filterSearchBox(hintText: String, query: () -> String,
             val wanted = text.toString()
             filterDebounceJob = lifecycleScope.launch {
                 delay(250)
-                if (query() == wanted) renderFilters(true)
+                if (query() == wanted) onDebounced()
             }
         }
     })
@@ -477,8 +791,10 @@ internal fun MainActivity.renderFilters(restoreOptionFocus: Boolean = false) {
 
 /** Filters live behind one button so the browse screen stays calm; the button shows how many are active. */
 internal fun MainActivity.updateFilterToggle() {
-    val active = if (mainCat == "ORG") organismFilters().values.sumOf { it.size }
-    else kbFilters[mainCat].orEmpty().values.sumOf { it.size }
+    // Hierarchy levels (system/age, pathogen/category, class/subclass) live in the path bar;
+    // the toggle counts only the optional refine facets behind it.
+    val active = if (mainCat == "ORG") selectedFilters.values.sumOf { it.size }
+    else kbFilters[mainCat].orEmpty().filterKeys { it != "age" }.values.sumOf { it.size }
     filterToggle?.text = (if (filtersOpen) "▾  Filters" else "▸  Filters") + (if (active > 0) "  ·  $active active" else "")
     filterBar.visibility = if (filtersOpen) View.VISIBLE else View.GONE
 }
@@ -493,11 +809,29 @@ internal fun MainActivity.kbKinds(type: String): List<Pair<String, String>> =
 internal fun MainActivity.clearKbSelections() {
     kbFilters[mainCat]?.clear()
     kbSystem = null
-    kbClass = null
-    kbSubclass = null
+    emergencyMode = false
+    emergencySystem = null
+    clearDrugClassPath()
     kbFilterKind = null
     kbFilterQuery = ""
     kbShowAll = false
+}
+
+/** The hierarchy path the refine facets are currently scoped to, e.g. "Cardiovascular › Adult". */
+internal fun MainActivity.kbContextLabel(): String = when (mainCat) {
+    "DRG" -> FilterHierarchy.pathLabel(
+        listOf(kbClassName ?: kbClass?.let { pretty(it.substringAfter(':')) }, kbSubclassName)
+    )
+    "CON" -> if (emergencyMode) {
+        FilterHierarchy.pathLabel(
+            listOf("Emergencies", emergencyAge, emergencySystem?.let { systemName(it) })
+        )
+    } else {
+        FilterHierarchy.pathLabel(
+            listOf(kbSystem?.let { systemName(it) }, kbFilters["CON"]?.get("age")?.firstOrNull())
+        )
+    }
+    else -> ""
 }
 
 internal fun MainActivity.renderKbFilters(restoreOptionFocus: Boolean) {
@@ -517,6 +851,15 @@ internal fun MainActivity.renderKbFilters(restoreOptionFocus: Boolean) {
         setTextColor(fg())
         setPadding(0, dp(5), 0, 0)
     })
+    val contextLabel = kbContextLabel()
+    if (contextLabel.isNotBlank()) {
+        headText.addView(TextView(this).apply {
+            text = "Within $contextLabel"
+            textSize = ts(TypeScale.SP_CAPTION_LG)
+            setTextColor(muted())
+            setPadding(0, dp(3), 0, 0)
+        })
+    }
     head.addView(headText, LinearLayout.LayoutParams(0, -2, 1f))
     head.addView(textButton("Clear all") { clearKbSelections(); renderHome(false) })
     filterBar.addView(head)
@@ -577,12 +920,17 @@ internal fun MainActivity.renderKbFilters(restoreOptionFocus: Boolean) {
         }
         panel.addView(optionSearch, LinearLayout.LayoutParams(-1, dp(46)).apply { topMargin = dp(10); bottomMargin = dp(8) })
 
-        val live = values.mapNotNull { item ->
-            val n = liveCounts[item.id] ?: 0
-            if (n > 0) item.copy(n = n) else if (sel[active]?.contains(item.id) == true) item.copy(n = 0) else null
-        }
-        val needle = kbFilterQuery.trim().lowercase(Locale.US)
-        val matching = live.filter { needle.isBlank() || it.name.lowercase(Locale.US).contains(needle) }
+        // Contextual to the selected hierarchy path + other facet groups: only options that
+        // still lead to results are offered (selected ones retained), most relevant first.
+        val live = FilterHierarchy.sortedFacetOptions(
+            FilterHierarchy.contextual(
+                values.map { FilterOption(it.id, it.name, it.n) },
+                liveCounts,
+                sel[active].orEmpty()
+            ),
+            sel[active].orEmpty()
+        )
+        val matching = FilterHierarchy.search(live, kbFilterQuery)
         val limit = 18
         val shown = if (kbShowAll || needle.isNotBlank() || matching.size <= limit) matching else matching.take(limit)
         val optionBox = LinearLayout(this@renderKbFilters).apply { orientation = LinearLayout.VERTICAL }
@@ -592,7 +940,7 @@ internal fun MainActivity.renderKbFilters(restoreOptionFocus: Boolean) {
             val flow = FlowLayout(this@renderKbFilters).apply { horizontalGap = dp(6); verticalGap = dp(6) }
             shown.forEach { v ->
                 val selected = sel[active]?.contains(v.id) == true
-                flow.addView(filterOptionButton(v.name, v.n, selected) {
+                flow.addView(filterOptionButton(v.label, v.count, selected) {
                     // Selections stack: OR inside one group, AND across groups. renderHome prunes anything
                     // that the new combination makes impossible, and options with no matches are hidden.
                     val set = sel.getOrPut(active) { linkedSetOf() }

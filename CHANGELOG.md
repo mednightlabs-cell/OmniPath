@@ -1,5 +1,9 @@
 # Changelog
 
+## v48 (app 9.11.0, versionCode 110) - depth, data structure and filtering rebuild
+
+Audits and normalizes the full catalogue structure across 1,556 conditions, 1,150 drugs and 405 organisms: canonical condition tags, population/system facets, drug class/subclass hierarchy facets, organism type/category hierarchy facets, and improved route/resistance/replication indexing without changing entity IDs. Filtering is rebuilt as contextual hierarchies with selected-path bars and nonzero relevant options: grouped condition systems with live Adult/Paediatric counts, organism pathogen group before subcategory, and drug class before subclass. Adds curated emergency timelines for sepsis, septic shock, DKA, STEMI, NSTEMI, cardiac arrest, tension pneumothorax, anaphylaxis, eclampsia, postpartum haemorrhage, meningococcal disease and febrile neutropenia; authored text remains dotted needs-review and dosing reference-only.
+
 ## v47 (app 9.10.0, versionCode 109) - catalogue expansion step
 
 Adds 245 catalogue entries selected by clinical worth: 148 conditions, 49 drugs and 48 organisms. Newly authored clinical text is marked needs-review; context-dependent dosing is reference-only and must be checked against current local guidance. Every new condition has an explicit severity/timing profile, and a manifest test guards the v47 counts and profiles.

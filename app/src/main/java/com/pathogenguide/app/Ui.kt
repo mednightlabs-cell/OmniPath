@@ -96,6 +96,8 @@ internal fun MainActivity.categoryLabelView(text: String): TextView = TextView(t
 
 internal fun MainActivity.categoryChip(text: String, selected: Boolean, action: () -> Unit): View = TextView(this).apply {
     this.text = text
+    isSelected = selected
+    contentDescription = if (selected) "$text, selected" else text
     textSize = ts(TypeScale.SP_LABEL_LG)
     setTypeface(typeface, if (selected) Typeface.BOLD else Typeface.NORMAL)
     setTextColor(if (selected) catAccent() else fg())

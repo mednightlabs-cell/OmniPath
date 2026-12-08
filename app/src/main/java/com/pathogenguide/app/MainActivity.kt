@@ -625,7 +625,7 @@ class MainActivity : AppCompatActivity() {
     internal fun browseSpec(): KnowledgeDb.BrowseSpec {
         fun picked(type: String) = kbFilters[type].orEmpty().mapValues { it.value.toSet() }
         return when (mainCat) {
-            "CON" -> if (emergencyMode) KnowledgeDb.BrowseSpec(listOf("CON"), "", filters = mapOf("age" to setOf(emergencyAge)), entityIds = emergencyConditionIds(emergencyAge, emergencySystem)) else KnowledgeDb.BrowseSpec(listOf("CON"), "", system = kbSystem, filters = picked("CON"))
+            "CON" -> if (emergencyMode) KnowledgeDb.BrowseSpec(listOf("CON"), "", filters = picked("CON") + ("age" to setOf(emergencyAge)), entityIds = emergencyConditionIds(emergencyAge, emergencySystem)) else KnowledgeDb.BrowseSpec(listOf("CON"), "", system = kbSystem, filters = picked("CON"))
             "DRG" -> KnowledgeDb.BrowseSpec(listOf("DRG"), "", classId = kbSubclass ?: kbClass, filters = picked("DRG"))
             else -> KnowledgeDb.BrowseSpec(listOf("ORG"), "", filters = organismFilters())
         }
@@ -860,6 +860,11 @@ class MainActivity : AppCompatActivity() {
     internal var kbClass: String? = null
     internal var kbSubclass: String? = null
     internal var kbClassesExpanded = false
+    internal var kbClassPickerOpen = false
+    internal var kbClassName: String? = null
+    internal var kbSubclassName: String? = null
+    internal var kbClassQuery = ""
+    internal var kbClassSearchFocused = false
     internal val kbFilters = HashMap<String, LinkedHashMap<String, LinkedHashSet<String>>>()
     internal var kbFilterKind: String? = null
     internal var kbFilterQuery = ""

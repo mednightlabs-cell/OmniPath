@@ -5,9 +5,36 @@
    "records": 770,
    "note": "clean JSON source; no repair step"
   },
+  "condition_facet_canonicalisation": {
+   "etiology": {
+    "values_before": 2762,
+    "values_after": 2668,
+    "variants_merged": 94
+   },
+   "clinical": {
+    "values_before": 3106,
+    "values_after": 2951,
+    "variants_merged": 155
+   },
+   "diagnosis": {
+    "values_before": 2272,
+    "values_after": 2169,
+    "variants_merged": 103
+   },
+   "treatment": {
+    "values_before": 2173,
+    "values_after": 2052,
+    "variants_merged": 121
+   }
+  },
   "pharma_json": {
    "records": 1150,
    "note": "clean JSON source; no recovery step"
+  },
+  "drug_class_canonicalisation": {
+   "class_names": 214,
+   "subclass_names": 484,
+   "canonical_classes": 668
   }
  },
  "counts": {
@@ -23,10 +50,10 @@
   "ambiguous_aliases_dropped": 76,
   "paths": {
    "phases": 6927,
-   "attrs": 28686,
-   "summaries": 28685,
-   "steps": 21758,
-   "sources": 26098,
+   "attrs": 28687,
+   "summaries": 28686,
+   "steps": 21759,
+   "sources": 26101,
    "doses": 4376,
    "child_steps": 4625,
    "findings": 1121
@@ -3620,8 +3647,8 @@
   "complications": 2271,
   "notes": 107,
   "attrs": 1,
-  "sources": 26098,
-  "summaries": 28685
+  "sources": 26101,
+  "summaries": 28686
  },
  "ambiguous_alias_sample": [
   [
@@ -3907,7 +3934,7 @@
    ]
   ]
  ],
- "build_id": "s7-786afde21af958ea51a1c3c5",
+ "build_id": "s7-9817055e3f92e45fa1962c4e",
  "validation": {
   "dangling_edges": 0,
   "edges_missing_inverse": 0,
@@ -3948,7 +3975,7 @@
   "organisms_without_doc": 0,
   "organisms_without_deep_text": 0,
   "entities_without_fts_row": 0,
-  "path_step_rows": 28685,
+  "path_step_rows": 28686,
   "path_conditions": 1556,
   "path_steps_unknown_entity": 0,
   "path_steps_bad_ref": 0,
@@ -3958,16 +3985,16 @@
   "path_child_rows": {
    "finding": 1121,
    "dose": 4376,
-   "source": 26098,
-   "attr": 28686
+   "source": 26101,
+   "attr": 28687
   },
   "path_pack": [
    "paths-v3",
    3,
-   "93e2b9c8254ad08c44ba1c286079b5f9"
+   "ad857fea1c1cda36a4bfbeafbfbd9bc5"
   ],
   "path_domain_coverage": {
-   "treatment": 8464,
+   "treatment": 8465,
    "diagnosis": 4757,
    "complication": 2271,
    "etiology": 2137,
@@ -3977,6 +4004,6 @@
    "note": 107
   },
   "scans": {},
-  "db_bytes": 47661056
+  "db_bytes": 48955392
  }
 }

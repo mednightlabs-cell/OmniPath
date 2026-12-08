@@ -57,53 +57,158 @@ import kotlin.math.min
 // Organism category chips, facet filters, suggestions and option counts.
 // Screens are extension functions on MainActivity: state lives in the activity, behaviour is grouped by screen.
 
+/** Chip counts for the Organisms section, fetched in one background pass (see renderOrganismSections). */
+private class OrganismChipData(
+    val allPathogens: Int,
+    val pathogens: List<FilterOption>,
+    val allCategories: Int,
+    val categories: List<FilterOption>,
+    val parents: Map<String, String>,
+    val categoryCountsByPathogen: Map<String, Map<String, Int>>
+)
+
+internal fun MainActivity.organismCategoryChipLabel(id: String): String =
+    FilterHierarchy.organismCategoryShortLabel(id, categoryLabels[id])
+
 internal fun MainActivity.renderOrganismSections() {
     categoryRow.removeAllViews()
-    val db = knowledge()
-    val live = KnowledgeDb.BrowseSpec(listOf("ORG"), "", filters = organismFilters())
-    val unfiltered = KnowledgeDb.BrowseSpec(listOf("ORG"), "")
-    val pathogenGroup = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
-    pathogenGroup.addView(categoryLabelView("PATHOGEN"))
-    val typeChips = mutableListOf<View>()
-    // v32: the main groups never disappear. The PATHOGEN and CATEGORY chips are the navigation
-    // skeleton of the organism browser, so their full universe stays on screen no matter which
-    // subtype or facet filter is active — selecting the Atypicals category, for example, keeps
-    // Virology and Mycology visible with a zero count. Only the counts follow the live filters
-    // (facetCounts already excludes its own kind, so every chip shows what choosing it would add).
-    val knownTypes = db?.facetCounts(unfiltered, "pathogenType").orEmpty().keys
-    val perType = db?.facetCounts(live, "pathogenType").orEmpty()
-    val allCount = db?.count(live.copy(filters = live.filters - "pathogenType")) ?: organismCount
-    val types = listOf("All") + (typeLabels.keys + knownTypes).distinct()
-    types.forEach { type ->
-        val count = if (type == "All") allCount else perType[type] ?: 0
-        val label = if (type == "All") "All pathogens" else typeLabels[type] ?: prettyType(type)
-        typeChips.add(categoryChip("$label  $count", type == pathogenType) {
-            pathogenType = type
-            if (category != "All") {
-                val inNew = db?.facetCounts(KnowledgeDb.BrowseSpec(listOf("ORG"), "", filters = organismFilters()), "category").orEmpty()
-                if ((inNew[category] ?: 0) == 0) category = "All"
+    val db = knowledge() ?: return
+    val gen = chipGen
+    val liveFilters = organismFilters()
+    val pathogenSel = pathogenType
+    val categorySel = category
+    chipDataJob = lifecycleScope.launch {
+        val data = withContext(Dispatchers.IO) {
+            val live = KnowledgeDb.BrowseSpec(listOf("ORG"), "", filters = liveFilters)
+            // Contextual counts at both levels: pathogen counts include the selected category +
+            // refine facets, category counts include the selected pathogen group + refine facets
+            // (own level excluded). Only relevant, non-zero options are offered — unrelated
+            // groups/subcategories no longer sit on screen at zero — except the selected path,
+            // which is always retained and shown in the path bar.
+            val perType = db.facetCounts(live, "pathogenType")
+            val typeUniverse = (typeLabels.keys + perType.keys + listOfNotNull(pathogenSel.takeIf { it != "All" }))
+                .distinct()
+                .map { type -> FilterOption(type, typeLabels[type] ?: prettyType(type), perType[type] ?: 0) }
+            val pathogens = FilterHierarchy.withSelected(
+                FilterHierarchy.orderedPathogens(
+                    FilterHierarchy.contextual(
+                        typeUniverse, perType,
+                        setOfNotNull(pathogenSel.takeIf { it != "All" })
+                    )
+                ),
+                pathogenSel.takeIf { it != "All" },
+                typeLabels[pathogenSel] ?: prettyType(pathogenSel)
+            )
+            val allPathogens = db.count(live.copy(filters = liveFilters - "pathogenType"))
+
+            val parents = db.organismCategoryParents()
+            val catCounts = db.facetCounts(live, "category")
+            val categoryUniverse = (catCounts.keys + listOfNotNull(categorySel.takeIf { it != "All" }))
+                .distinct()
+                .map { value -> FilterOption(value, organismCategoryChipLabel(value), catCounts[value] ?: 0) }
+            val categories = FilterHierarchy.withSelected(
+                FilterHierarchy.visible(
+                    categoryUniverse,
+                    setOfNotNull(categorySel.takeIf { it != "All" })
+                ),
+                categorySel.takeIf { it != "All" },
+                organismCategoryChipLabel(categorySel)
+            )
+            val allCategories = db.count(live.copy(filters = liveFilters - "category"))
+
+            // Lets a pathogen-group tap keep the subcategory only when it belongs to (and still
+            // matches under) the new group, instead of leaving an unrelated zero selection.
+            val categoryCountsByPathogen = (typeLabels.keys + perType.keys).distinct().associateWith { type ->
+                db.facetCounts(
+                    KnowledgeDb.BrowseSpec(
+                        listOf("ORG"), "",
+                        filters = (liveFilters - "category" - "pathogenType") + ("pathogenType" to setOf(type))
+                    ),
+                    "category"
+                )
+            }
+            OrganismChipData(allPathogens, pathogens, allCategories, categories, parents, categoryCountsByPathogen)
+        }
+        if (gen != chipGen || mainCat != "ORG") return@launch
+        buildOrganismChips(data)
+    }
+}
+
+private fun MainActivity.buildOrganismChips(d: OrganismChipData) {
+    val selectedPathogen = d.pathogens.firstOrNull { it.id == pathogenType }
+    val selectedCategory = d.categories.firstOrNull { it.id == category }
+    categoryRow.addView(
+        pathBar(
+            listOfNotNull(
+                PathSegment("All pathogens  ${d.allPathogens}", pathogenType == "All") {
+                    pathogenType = "All"; renderHome(false)
+                },
+                selectedPathogen?.let { pathogen ->
+                    PathSegment("${pathogen.label}  ${pathogen.count}", category == "All") {
+                        category = "All"; renderHome(false)
+                    }
+                },
+                PathSegment(
+                    selectedCategory?.let { "${it.label}  ${it.count}" } ?: "All categories  ${d.allCategories}",
+                    category != "All"
+                ) { category = "All"; renderHome(false) }
+            ),
+            clearAction = if (pathogenType != "All" || category != "All") {
+                { pathogenType = "All"; category = "All"; renderHome(false) }
+            } else null
+        )
+    )
+
+    val pathogenChips = ArrayList<View>()
+    pathogenChips.add(categoryChip("All pathogens  ${d.allPathogens}", pathogenType == "All") {
+        pathogenType = "All"; renderHome(false)
+    })
+    d.pathogens.forEach { pathogen ->
+        pathogenChips.add(categoryChip("${pathogen.label}  ${pathogen.count}", pathogenType == pathogen.id) {
+            pathogenType = pathogen.id
+            if (category != "All" && (d.categoryCountsByPathogen[pathogen.id]?.get(category) ?: 0) == 0) {
+                category = "All"
             }
             renderHome(false)
         })
     }
-    pathogenGroup.addView(chipFlow(typeChips))
-    categoryRow.addView(pathogenGroup)
+    categoryRow.addView(sectionChips("1 · PATHOGEN GROUP", pathogenChips))
 
-    val catGroup = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(0, dp(10), 0, 0) }
-    catGroup.addView(categoryLabelView("CATEGORY"))
-    val catChips = mutableListOf<View>()
-    val knownCategories = db?.facetCounts(unfiltered, "category").orEmpty().keys
-    val catCounts = db?.facetCounts(live, "category").orEmpty()
-    val categories = listOf("All") + (knownCategories + catCounts.keys + category).filter { it != "All" }.distinct().sortedBy { categoryLabel(it) }
-    categories.forEach { value ->
-        val label = if (value == "All") "All categories" else "${categoryLabel(value)}  ${catCounts[value] ?: 0}"
-        catChips.add(categoryChip(label, value == category) {
-            category = value
-            renderHome(false)
-        })
+    val categorySection = LinearLayout(this).apply {
+        orientation = LinearLayout.VERTICAL
+        setPadding(0, dp(12), 0, 0)
     }
-    catGroup.addView(chipFlow(catChips))
-    categoryRow.addView(catGroup)
+    val scope = selectedPathogen?.label?.uppercase(Locale.US) ?: "ALL PATHOGENS"
+    categorySection.addView(categoryLabelView("2 · SUBCATEGORY — $scope"))
+    categorySection.addView(
+        hierarchyGrid(
+            listOf(
+                categoryChip("All categories  ${d.allCategories}", category == "All") {
+                    category = "All"; renderHome(false)
+                }
+            )
+        )
+    )
+    if (d.categories.isEmpty()) {
+        categorySection.addView(noTags("No subcategories match the current filters."))
+    } else {
+        FilterHierarchy.organismCategoryGroups(d.categories, d.parents, pathogenType, typeLabels)
+            .forEach { group ->
+                categorySection.addView(hierarchyGroupHeading(group.label))
+                categorySection.addView(
+                    hierarchyGrid(group.options.map { option ->
+                        categoryChip("${option.label}  ${option.count}", category == option.id) {
+                            category = option.id
+                            // Selecting a subcategory also selects its pathogen group, so the
+                            // path always reads group › subcategory.
+                            d.parents[option.id]?.let { pathogenType = it }
+                            renderHome(false)
+                        }
+                    })
+                )
+            }
+    }
+    categoryRow.addView(categorySection)
 }
 
 internal fun MainActivity.renderOrganismFilters(restoreOptionFocus: Boolean = false) {
@@ -132,6 +237,20 @@ internal fun MainActivity.renderOrganismFilters(restoreOptionFocus: Boolean = fa
             setTextColor(fg())
             setPadding(0, dp(5), 0, 0)
         })
+        val contextLabel = FilterHierarchy.pathLabel(
+            listOf(
+                pathogenType.takeIf { it != "All" }?.let { typeLabels[it] ?: prettyType(it) },
+                category.takeIf { it != "All" }?.let { organismCategoryChipLabel(it) }
+            )
+        )
+        if (contextLabel.isNotBlank()) {
+            headText.addView(TextView(this@renderOrganismFilters).apply {
+                text = "Within $contextLabel"
+                textSize = ts(TypeScale.SP_CAPTION_LG)
+                setTextColor(muted())
+                setPadding(0, dp(3), 0, 0)
+            })
+        }
         head.addView(headText, LinearLayout.LayoutParams(0, -2, 1f))
         head.addView(textButton("Clear all") {
             pathogenType = "All"
@@ -202,9 +321,18 @@ internal fun MainActivity.renderOrganismFilters(restoreOptionFocus: Boolean = fa
             val needle = filterQuery.trim().lowercase(Locale.US)
             var groupCount = 0
             groups.forEach { group ->
-                val visibleOptions = group.second
-                    .filter { (counts[it.first] ?: 0) > 0 || selectedFilters[active]?.contains(it.first) == true }
-                    .filter { needle.isBlank() || "${it.first} ${it.second}".lowercase(Locale.US).contains(needle) }
+                // Contextual to the selected pathogen group/subcategory + other facet groups:
+                // only non-zero options (selected retained), most relevant first in each group.
+                val visibleOptions = FilterHierarchy.sortedFacetOptions(
+                    FilterHierarchy.contextual(
+                        group.second.map { FilterOption(it.first, it.second, counts[it.first] ?: 0) },
+                        counts,
+                        selectedFilters[active].orEmpty()
+                    ),
+                    selectedFilters[active].orEmpty()
+                ).filter {
+                    needle.isBlank() || "${it.id} ${it.label}".lowercase(Locale.US).contains(needle)
+                }
                 if (visibleOptions.isNotEmpty()) {
                     groupCount++
                     optionBox.addView(TextView(this@renderOrganismFilters).apply {
@@ -220,11 +348,9 @@ internal fun MainActivity.renderOrganismFilters(restoreOptionFocus: Boolean = fa
                         verticalGap = dp(6)
                     }
                     visibleOptions.forEach { option ->
-                        val id = option.first
-                        val optionLabel = option.second
+                        val id = option.id
                         val selected = selectedFilters[active]?.contains(id) == true
-                        val count = counts[id] ?: 0
-                        flow.addView(filterOptionButton(optionLabel, count, selected) {
+                        flow.addView(filterOptionButton(option.label, option.count, selected) {
                             val set = selectedFilters.getOrPut(active) { linkedSetOf() }
                             if (!set.add(id)) set.remove(id)
                             if (set.isEmpty()) selectedFilters.remove(active)
