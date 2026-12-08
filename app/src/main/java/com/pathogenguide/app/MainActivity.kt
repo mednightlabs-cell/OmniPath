@@ -5,6 +5,7 @@ import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.graphics.Canvas
 import android.graphics.Color
+import android.graphics.Outline
 import android.graphics.Paint
 import android.graphics.Typeface
 import android.graphics.pdf.PdfDocument
@@ -27,6 +28,7 @@ import android.view.inputmethod.InputMethodManager
 import android.content.Context
 import android.content.res.ColorStateList
 import android.view.MotionEvent
+import android.view.ViewOutlineProvider
 import android.graphics.drawable.GradientDrawable
 import android.graphics.drawable.StateListDrawable
 import android.widget.*
@@ -341,12 +343,16 @@ class MainActivity : AppCompatActivity() {
             setBackgroundColor(toolbarBg())
             elevation = dp(4).toFloat()
         }
-        toolbar.addView(TextView(this).apply {
-            text = "✦"
-            textSize = ts(TypeScale.SP_HEAD_SM)
-            gravity = Gravity.CENTER
-            setTextColor(onPrimary())
-            background = rounded(primary(), primary(), 13)
+        toolbar.addView(ImageView(this).apply {
+            setImageResource(R.drawable.app_icon)
+            scaleType = ImageView.ScaleType.CENTER_CROP
+            contentDescription = "Omni Path logo"
+            outlineProvider = object : ViewOutlineProvider() {
+                override fun getOutline(view: View, outline: Outline) {
+                    outline.setRoundRect(0, 0, view.width, view.height, dp(13).toFloat())
+                }
+            }
+            clipToOutline = true
         }, LinearLayout.LayoutParams(dp(42), dp(42)))
         val brandText = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(12), 0, 0, 0) }
         brandText.addView(TextView(this).apply {

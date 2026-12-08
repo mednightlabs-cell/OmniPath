@@ -74,10 +74,13 @@ internal fun MtBuildCtx.bodyOf(s: PathStep, withTiming: Boolean): String {
             sb.append("\n<b>When:</b> ").append(cleanDisplayText(t))
         }
     }
-    model.findings[s.id]?.take(3)?.forEach { sb.append("\n\u2022 ").append(it.text) }
     s.refEntityId?.let { r -> model.names[r]?.let { n -> if (!d.contains(n)) sb.append("\n\u27e6").append(r).append('|').append(n).append(" \u203a\u27e7") } }
     return sb.toString().trim()
 }
+
+private fun doseNumber(v: Double?): String = v?.let {
+    if (it % 1.0 == 0.0) it.toLong().toString() else it.toString().trimEnd('0').trimEnd('.')
+} ?: ""
 
 internal fun MtBuildCtx.doseSubs(s: PathStep): List<MtBranch> = (model.doses[s.id] ?: emptyList()).take(6).map { d ->
     val txt = buildString {
@@ -86,12 +89,64 @@ internal fun MtBuildCtx.doseSubs(s: PathStep): List<MtBranch> = (model.doses[s.i
         d.frequencyText?.takeIf { it.isNotBlank() }?.let { append(", ").append(it) }
         d.durationText?.takeIf { it.isNotBlank() }?.let { append(" \u2014 ").append(it) }
     }
-    MtBranch(popLabel(d.population), cleanDisplayText(txt), d.sourceTag?.takeIf { t -> t.isNotBlank() } ?: "")
+    fun field(name: String, value: String?): MtBranch? =
+        value?.trim()?.takeIf { it.isNotBlank() }?.let { MtBranch(name, cleanDisplayText(it), "") }
+    val maximum = listOf(doseNumber(d.maxDaily), d.maxUnit.orEmpty()).filter { it.isNotBlank() }.joinToString(" ")
+    val fields = listOfNotNull(
+        field("Population", popLabel(d.population)),
+        field("Route", d.route),
+        field("Dose", d.doseText),
+        field("Frequency", d.frequencyText),
+        field("Duration", d.durationText),
+        field("Maximum", maximum)
+    )
+    MtBranch(popLabel(d.population), cleanDisplayText(txt), d.sourceTag?.takeIf { t -> t.isNotBlank() } ?: "", fields)
 }
 
-internal fun MtBuildCtx.branchOf(s: PathStep, label: String = mtClean(s.title), subs: List<MtBranch> = emptyList(), withTiming: Boolean = false): MtBranch {
+/**
+ * Deeper layers for a step, created only from content that actually exists: direct child steps
+ * (recursively), expected findings, structured dose rows, timing/severity/population and
+ * non-hidden attributes. Depth and breadth are capped so a dense path remains readable.
+ */
+internal fun MtBuildCtx.detailLayers(
+    s: PathStep,
+    depth: Int = 0,
+    seen: Set<Long> = setOf(s.id),
+    includeTiming: Boolean = true
+): List<MtBranch> {
+    if (depth >= 3) return emptyList()
+    val out = mutableListOf<MtBranch>()
+    (kids[s.id] ?: emptyList()).filter { it.kind == "step" && it.id !in seen }.take(8).forEach { child ->
+        out += branchOf(child, label = mtClean(child.title), withTiming = true, depth = depth + 1, seen = seen + child.id)
+    }
+    model.findings[s.id]?.take(6)?.forEach { f ->
+        val ref = f.refEntityId?.let { r -> model.names[r]?.let { n -> "\n\u27e6$r|$n \u203a\u27e7" } } ?: ""
+        out += MtBranch("Expected finding", cleanDisplayText(f.text) + ref, "")
+    }
+    out += doseSubs(s)
+    if (includeTiming && s.timingLabel.isNotBlank()) out += MtBranch("When", cleanDisplayText(s.timingLabel), "")
+    if (s.severity.isNotBlank()) out += MtBranch("Severity", cleanDisplayText(s.severity), "")
+    if (s.population.isNotBlank() && s.population != "any") out += MtBranch("Population", popLabel(s.population), "")
+    model.attrs[s.id]?.filter { it.key != "summary" && it.key !in MT_HIDDEN_ATTRS && it.value.isNotBlank() }
+        ?.take(4)?.forEach { a ->
+            out += MtBranch(a.key.replace('_', ' ').replaceFirstChar { it.uppercase() }, cleanDisplayText(a.value), "")
+        }
+    return out.distinctBy { it.label.lowercase() + "|" + it.body.lowercase() }.take(12)
+}
+
+internal fun MtBuildCtx.branchOf(
+    s: PathStep,
+    label: String = mtClean(s.title),
+    subs: List<MtBranch> = emptyList(),
+    withTiming: Boolean = false,
+    depth: Int = 0,
+    seen: Set<Long> = setOf(s.id)
+): MtBranch {
     val b = bodyOf(s, withTiming)
-    return MtBranch(label, b, srcOf(s, b), subs)
+    val merged = (subs + detailLayers(s, depth, seen, includeTiming = !withTiming))
+        .distinctBy { it.label.lowercase() + "|" + it.body.lowercase() }
+        .take(12)
+    return MtBranch(label, b, srcOf(s, b), merged)
 }
 
 internal fun MtBuildCtx.leafDesc(s: PathStep): String = mtShort(s.detail.ifBlank { mtClean(s.title) }, 30)
@@ -105,7 +160,8 @@ internal fun MtBuildCtx.stageCause(out: MutableList<MtStage>) {
             if (xs.isEmpty()) return emptyList()
             val head = xs.first()
             val rest = xs.drop(1).map { s -> branchOf(s, label = if (s.refEntityId != null) (model.names[s.refEntityId] ?: mtClean(s.title)) else leafDesc(s)) }
-            return listOf(MtBranch(name, bodyOf(head, false), srcOf(head, head.detail), rest))
+            val nested = (rest + detailLayers(head)).distinctBy { it.label.lowercase() + "|" + it.body.lowercase() }.take(12)
+            return listOf(MtBranch(name, bodyOf(head, false), srcOf(head, head.detail), nested))
         }
         val l = side("etiology", "Aetiology")
         val r = side("pathogenesis", "Pathogenesis")
@@ -124,7 +180,7 @@ internal fun MtBuildCtx.stagePresentation(out: MutableList<MtStage>) {
             val branches = mutableListOf<MtBranch>()
             groups.forEach { (g, xs) ->
                 val subs = xs.map { s -> branchOf(s, withTiming = true) }
-                branches.add(MtBranch(g, xs.joinToString(" · ") { mtClean(it.title) }.take(140), "", subs))
+                branches.add(MtBranch(g, "", "", subs))
             }
             if (groups.size == 1) branches.add(MtBranch("Onset", cleanDisplayText(ph.timingLabel.ifBlank { "Onset varies" }), ""))
             val l = branches.filterIndexed { i, _ -> i % 2 == 0 }
@@ -143,10 +199,10 @@ internal fun MtBuildCtx.stageDiagnosis(out: MutableList<MtStage>) {
             val rs = steps.filter { crit.containsMatchIn(it.title) || crit.containsMatchIn(it.detail.take(60)) }
             val ls = steps.filter { it !in rs }.sortedBy { if (it.category == "gold_standard") 0 else 1 }
             val l = if (ls.isEmpty()) emptyList() else listOf(MtBranch("Investigations",
-                (if (ls.first().category == "gold_standard") "<b>Gold standard:</b> " else "") + mtShort(ls.first().detail.ifBlank { mtClean(ls.first().title) }, 160),
+                if (ls.first().category == "gold_standard") "<b>Gold standard:</b> " + mtClean(ls.first().title) else "",
                 "", ls.map { s -> branchOf(s, label = leafDesc(s)) }))
             val r = if (rs.isEmpty()) emptyList() else listOf(MtBranch("Criteria",
-                mtShort(rs.first().detail.ifBlank { mtClean(rs.first().title) }, 220), "", rs.map { s -> branchOf(s, label = leafDesc(s)) }))
+                "", "", rs.map { s -> branchOf(s, label = leafDesc(s)) }))
             if (l.isNotEmpty() || r.isNotEmpty()) out.add(MtStage("dx", "Diagnosis", "Diagnose", ph.timingLabel, l, r))
         }
     }
@@ -219,7 +275,8 @@ internal fun MtBuildCtx.stageFollowup(out: MutableList<MtStage>) {
             val fol = steps.filter { it !in prog }
             fun side(name: String, xs: List<PathStep>): List<MtBranch> =
                 if (xs.isEmpty()) emptyList() else listOf(MtBranch(name, bodyOf(xs.first(), false), srcOf(xs.first(), xs.first().detail),
-                    xs.drop(1).map { s -> branchOf(s, label = leafDesc(s)) }))
+                    (xs.drop(1).map { s -> branchOf(s, label = leafDesc(s)) } + detailLayers(xs.first()))
+                        .distinctBy { it.label.lowercase() + "|" + it.body.lowercase() }.take(12)))
             out.add(MtStage("exp", "Follow-up", "Follow-up and prognosis", ph.timingLabel, side("Prognosis", prog), side("Follow-up", fol)))
         }
     }
@@ -253,8 +310,15 @@ internal fun MtBuildCtx.stageLocal(out: MutableList<MtStage>) {
 }
 
 /** A mind-tree branch for a local step, built only from the step's own fields. */
-private fun localBranch(s: PathStep, kidsByParent: Map<Long, List<PathStep>>): MtBranch {
-    val subs = (kidsByParent[s.id] ?: emptyList()).map { c -> localBranch(c, kidsByParent) }
+private fun localBranch(
+    s: PathStep,
+    kidsByParent: Map<Long, List<PathStep>>,
+    depth: Int = 0,
+    seen: Set<Long> = setOf(s.id)
+): MtBranch {
+    val subs = if (depth >= 6) emptyList() else (kidsByParent[s.id] ?: emptyList())
+        .filter { it.id !in seen }.take(12)
+        .map { c -> localBranch(c, kidsByParent, depth + 1, seen + c.id) }
     return MtBranch(mtClean(s.title), localBody(s), "Your path", subs)
 }
 

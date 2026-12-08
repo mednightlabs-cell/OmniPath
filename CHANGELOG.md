@@ -1,5 +1,9 @@
 # Changelog
 
+## v49.1 (app 9.12.1, versionCode 112) - emblem and deeper OmniPath tree layers
+
+The supplied white four-point circular emblem on dark navy is now the launcher icon and the main-page toolbar logo; the animated splash already uses the same emblem geometry. The OmniPath mind tree now renders recursive layers where the underlying path has them: child steps, expected findings, structured dose fields, timing, severity, population and non-hidden attributes can expand beneath their parent branch, each with its own side +/− circle and curved connector. The mirrored shape, trunk control below the trunk cell, zoom/pan behaviour, short structured cards and local Your path recursion are preserved.
+
 ## v49 (app 9.12.0, versionCode 111) - readability, ranked treatments and sliding filters
 
 Condition pages now lead with the care path; selectable perspectives are retained and prose sits behind Reference details, with References at the end of detail pages. Generated filler, provenance sentences and raw review braces are removed from rendered clinical text and packed into structured reference/review metadata instead. Class-only treatment cards are expanded into ranked specific drugs with structured dose, route, frequency, duration/maximum and population where catalogue data exists. Drug records are completed across all fields, including 20 condition-mentioned drugs added to the catalogue, bringing the catalogue to 1,556 conditions, 1,170 drugs, 405 organisms and 691 drug classes. Filters are rebuilt as sliding dynamic containers: Conditions System > Age, Organisms Bacteria/Viruses/Fungi/Parasites > suboptions, and Drugs Classes > Subclasses, with only related non-zero options and shared conditions retained under both Adult and Paediatric. Acute Rheumatic Fever is updated as the acceptance example with ranked eradication, aspirin, prednisone and prophylaxis steps.

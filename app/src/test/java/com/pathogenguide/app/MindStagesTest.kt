@@ -30,15 +30,22 @@ class MindStagesTest {
         steps: List<PathStep>,
         local: List<PathStep> = emptyList(),
         findings: Map<Long, List<KnowledgeDb.PathFinding>> = emptyMap(),
-        attrs: Map<Long, List<KnowledgeDb.PathAttr>> = emptyMap()
+        attrs: Map<Long, List<KnowledgeDb.PathAttr>> = emptyMap(),
+        doses: Map<Long, List<KnowledgeDb.PathDose>> = emptyMap()
     ): PathModel = PathModel(
         e = KnowledgeDb.Entity("CON:test", "CON", "Test condition", "", "", ""),
         shipped = steps, local = local, names = emptyMap(), draftN = 0,
-        findings = findings, attrs = attrs
+        findings = findings, doses = doses, attrs = attrs
     )
 
     private fun allBodies(b: MtBranch): List<String> =
         listOf(b.body) + b.subs.flatMap { allBodies(it) }
+
+    private fun allBranches(b: MtBranch): List<MtBranch> =
+        listOf(b) + b.subs.flatMap { allBranches(it) }
+
+    private fun branchDepth(b: MtBranch): Int =
+        if (b.subs.isEmpty()) 0 else 1 + (b.subs.maxOfOrNull { branchDepth(it) } ?: 0)
 
     @Test fun `display cleaning removes filler and raw review braces`() {
         val cleaned = cleanDisplayText(
@@ -124,5 +131,54 @@ class MindStagesTest {
         val pat = stages.single { it.kind == "pat" }
         val shippedBodies = (pat.left + pat.right).flatMap { allBodies(it) }
         assertTrue("shipped stage must keep its finding", shippedBodies.any { it.contains("Shipped finding text") })
+    }
+
+    @Test fun `child steps findings and attributes become deeper layers`() {
+        val steps = listOf(
+            step(1, null, "phase", "Presentation"),
+            step(2, 1, "step", "Fever", "High fever", domain = "clinical"),
+            step(3, 2, "step", "Rigors", "Shaking chills", domain = "clinical"),
+            step(4, 3, "step", "Sweating", "After the rigor", domain = "clinical")
+        )
+        val findings = mapOf(2L to listOf(KnowledgeDb.PathFinding(2L, 0, "Temperature 39.5 C", null)))
+        val attrs = mapOf(2L to listOf(KnowledgeDb.PathAttr(2L, "accuracy", "quoted 90%")))
+        val pat = buildMindStages(model(steps, findings = findings, attrs = attrs)).single { it.kind == "pat" }
+        val branches = (pat.left + pat.right).flatMap { allBranches(it) }
+        assertTrue(branches.any { it.label == "Rigors" })
+        assertTrue(branches.any { it.label == "Sweating" })
+        assertTrue(branches.any { it.label == "Expected finding" && it.body.contains("39.5") })
+        assertTrue(branches.any { it.label == "Accuracy" })
+        assertTrue((pat.left + pat.right).maxOf { branchDepth(it) } >= 3)
+    }
+
+    @Test fun `dose rows expose structured field layers`() {
+        val steps = listOf(
+            step(1, null, "phase", "Treat"),
+            step(2, 1, "step", "Example drug", domain = "treatment", category = "antibiotic")
+        )
+        val doses = mapOf(2L to listOf(KnowledgeDb.PathDose(
+            stepId = 2L, agentRef = "DRG:example", population = "adult", route = "Oral",
+            doseText = "500 mg", doseMin = 500.0, doseMax = 500.0, doseUnit = "mg",
+            frequencyText = "twice daily", durationText = "7 days",
+            maxDaily = 1000.0, maxUnit = "mg/day", sourceTag = "BNF"
+        )))
+        val tx = buildMindStages(model(steps, doses = doses)).single { it.kind == "tx" }
+        val branches = (tx.left + tx.right).flatMap { allBranches(it) }
+        assertTrue(branches.any { it.label == "Adult" })
+        assertTrue(branches.any { it.label == "Route" && it.body == "Oral" })
+        assertTrue(branches.any { it.label == "Frequency" && it.body == "twice daily" })
+        assertTrue(branches.any { it.label == "Duration" && it.body == "7 days" })
+        assertTrue(branches.any { it.label == "Maximum" && it.body == "1000 mg/day" })
+    }
+
+    @Test fun `local path keeps nested layers`() {
+        val local = listOf(
+            step(1, null, "step", "Plan"),
+            step(2, 1, "step", "Step"),
+            step(3, 2, "step", "Detail"),
+            step(4, 3, "step", "Nested detail")
+        ).map { it.copy(shipped = false) }
+        val yours = buildMindStages(model(emptyList(), local)).single { it.typeLabel == "Your path" }
+        assertTrue((yours.left + yours.right).maxOf { branchDepth(it) } >= 3)
     }
 }

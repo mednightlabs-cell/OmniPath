@@ -31,7 +31,7 @@ import android.widget.TextView
  * Theme Studio controls: cell shape, line shape/style/weight, colour mode, step colours, line colour.
  */
 
-internal class MtCell(val card: View, val pm: View?, val subs: List<View>)
+internal class MtCell(val card: View, val pm: View?, val subs: List<MtCell>)
 internal class MtGeo(val node: View, val kind: String, val left: List<MtCell>, val right: List<MtCell>)
 
 internal class MtCanvas(ctx: Context) : FrameLayout(ctx) {
@@ -77,14 +77,15 @@ internal class MtCanvas(ctx: Context) : FrameLayout(ctx) {
     private fun ensureAnchors() {
         if (!anchorsDirty) return
         anchors.clear()
+        fun collect(cell: MtCell) {
+            anchors[cell.card] = originOf(cell.card)
+            cell.pm?.let { anchors[it] = originOf(it) }
+            cell.subs.forEach(::collect)
+        }
         for (g in geo) {
             anchors[g.node] = originOf(g.node)
             for (side in 0..1) {
-                for (cell in if (side == 0) g.left else g.right) {
-                    anchors[cell.card] = originOf(cell.card)
-                    cell.pm?.let { anchors[it] = originOf(it) }
-                    for (s in cell.subs) anchors[s] = originOf(s)
-                }
+                for (cell in if (side == 0) g.left else g.right) collect(cell)
             }
         }
         anchorsDirty = false
@@ -188,11 +189,16 @@ internal class MtCanvas(ctx: Context) : FrameLayout(ctx) {
                     wire(c, wirePath, col, linePx)
                     seed(c, ex, ey, col)
                     prevEnd = ey + gap
-                    val pm = cell.pm
-                    if (pm != null && cell.subs.isNotEmpty()) drawSubs(c, pm, cell.subs, edge, col)
+                    drawCellSubs(c, cell, edge, col)
                 }
             }
         }
+    }
+
+    private fun drawCellSubs(c: Canvas, cell: MtCell, edge: Float, col: Int) {
+        val pm = cell.pm
+        if (pm != null && cell.subs.isNotEmpty()) drawSubs(c, pm, cell.subs.map { it.card }, edge, col)
+        cell.subs.forEach { drawCellSubs(c, it, edge, col) }
     }
 
     private fun drawSubs(c: Canvas, pm: View, subs: List<View>, edge: Float, col: Int) {
@@ -363,14 +369,27 @@ internal fun MainActivity.renderMindTree(container: LinearLayout, model: PathMod
         val subW = MT_DENS_SUB[dens]
         val bodySp = floatArrayOf(13f, 12.4f, 11.8f, 11.2f)[dens]
         val labSp = floatArrayOf(13.5f, 12.8f, 12.2f, 11.6f)[dens]
-        var lo = false
-        var ro = false
-        stages.forEachIndexed { i, s ->
-            s.left.forEachIndexed { j, b -> if (open.contains("x" + key(i, "L", j)) && b.subs.isNotEmpty()) lo = true }
-            s.right.forEachIndexed { j, b -> if (open.contains("x" + key(i, "R", j)) && b.subs.isNotEmpty()) ro = true }
+        fun widthAtDepth(depth: Int) = when (depth) {
+            0 -> cellW
+            1 -> subW
+            2 -> Math.max(124, subW - 12)
+            else -> Math.max(112, subW - 24)
         }
-        fun sn(o: Boolean) = 150 + cellW + 17 + (if (o) subW + 13 else 0) + 26
-        designW[0] = dp(2 * Math.max(sn(lo), sn(ro)))
+        fun openDepth(b: MtBranch, k: String): Int =
+            if (!open.contains("x$k") || b.subs.isEmpty()) 0
+            else 1 + (b.subs.mapIndexed { m, sb -> openDepth(sb, k + "s" + m) }.maxOrNull() ?: 0)
+        var loDepth = 0
+        var roDepth = 0
+        stages.forEachIndexed { i, s ->
+            s.left.forEachIndexed { j, b -> loDepth = Math.max(loDepth, openDepth(b, key(i, "L", j))) }
+            s.right.forEachIndexed { j, b -> roDepth = Math.max(roDepth, openDepth(b, key(i, "R", j))) }
+        }
+        fun sn(depth: Int): Int {
+            var w = 150 + cellW + 17 + 26
+            for (d in 1..depth) w += widthAtDepth(d) + 13
+            return w
+        }
+        designW[0] = dp(2 * Math.max(sn(loDepth), sn(roDepth)))
 
         canvas.removeAllViews()
         val tree = noClip(LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }) as LinearLayout
@@ -447,16 +466,19 @@ internal fun MainActivity.renderMindTree(container: LinearLayout, model: PathMod
                         gravity = if (left) Gravity.END else Gravity.START
                         if (left) setPadding(0, 0, dp(150), 0) else setPadding(dp(150), 0, 0, 0)
                     }) as LinearLayout
-                    list.forEachIndexed { j, b ->
-                        val k = key(i, side, j)
+                    fun buildBranch(b: MtBranch, k: String, depth: Int): Pair<View, MtCell> {
                         val showSubs = open.contains("x$k") && b.subs.isNotEmpty()
-                        val subViews = mutableListOf<View>()
                         val bw = noClip(LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }) as LinearLayout
                         val cellBox = noClip(FrameLayout(this)) as FrameLayout
                         val card = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
-                        val isOpen = open.contains(k)
-                        buildCell(card, b, c, left, isOpen, false, cellW, labSp, bodySp) { toggleKey(k, i, scroll, { mtRebuild() }) }
-                        cellBox.addView(card, FrameLayout.LayoutParams(dp(cellW), -2).apply { if (left) leftMargin = dp(17) else rightMargin = dp(17) })
+                        val w = widthAtDepth(depth)
+                        buildCell(
+                            card, b, c, left, open.contains(k), depth > 0, w,
+                            labSp - depth * 0.5f, bodySp - depth * 0.3f
+                        ) { toggleKey(k, i, scroll, { mtRebuild() }) }
+                        cellBox.addView(card, FrameLayout.LayoutParams(dp(w), -2).apply {
+                            if (left) leftMargin = dp(17) else rightMargin = dp(17)
+                        })
                         var pm: View? = null
                         if (b.subs.isNotEmpty()) {
                             pm = TextView(this).apply {
@@ -465,20 +487,27 @@ internal fun MainActivity.renderMindTree(container: LinearLayout, model: PathMod
                                 setTypeface(typeface, Typeface.BOLD)
                                 setTextColor(Color.WHITE)
                                 gravity = Gravity.CENTER
-                                background = circle(if (showSubs) blend(Color.GRAY, c, 0.55f) else Color.rgb(if (dark) 102 else 141, if (dark) 115 else 154, if (dark) 106 else 144), cardBg())
+                                background = circle(
+                                    if (showSubs) blend(Color.GRAY, c, 0.55f)
+                                    else Color.rgb(if (dark) 102 else 141, if (dark) 115 else 154, if (dark) 106 else 144),
+                                    cardBg()
+                                )
                                 contentDescription = "Show or hide sub-branches of ${b.label}"
                                 setOnClickListener { toggleSubs("x$k", k, i, scroll, { mtRebuild() }) }
                             }
-                            cellBox.addView(pm, FrameLayout.LayoutParams(dp(34), dp(34), Gravity.TOP or (if (left) Gravity.START else Gravity.END)).apply { topMargin = dp(1) })
+                            cellBox.addView(
+                                pm,
+                                FrameLayout.LayoutParams(dp(34), dp(34), Gravity.TOP or (if (left) Gravity.START else Gravity.END))
+                                    .apply { topMargin = dp(1) }
+                            )
                         }
+                        val childCells = mutableListOf<MtCell>()
                         val sc = noClip(LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }) as LinearLayout
                         if (showSubs) {
                             b.subs.forEachIndexed { m, sb ->
-                                val sk = k + "s" + m
-                                val scard = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
-                                buildCell(scard, sb, c, left, open.contains(sk), true, subW, labSp - 0.6f, bodySp) { toggleKey(sk, i, scroll, { mtRebuild() }) }
-                                sc.addView(scard, LinearLayout.LayoutParams(dp(subW), -2).apply { bottomMargin = dp(9) })
-                                subViews.add(scard)
+                                val (childView, childCell) = buildBranch(sb, k + "s" + m, depth + 1)
+                                sc.addView(childView, LinearLayout.LayoutParams(-2, -2).apply { bottomMargin = dp(9) })
+                                childCells += childCell
                             }
                         }
                         if (left) {
@@ -488,8 +517,12 @@ internal fun MainActivity.renderMindTree(container: LinearLayout, model: PathMod
                             bw.addView(cellBox, LinearLayout.LayoutParams(-2, -2))
                             if (showSubs) bw.addView(sc, LinearLayout.LayoutParams(-2, -2).apply { marginStart = dp(13) })
                         }
-                        colv.addView(bw, LinearLayout.LayoutParams(-2, -2).apply { bottomMargin = dp(11) })
-                        (if (left) leftCells else rightCells).add(MtCell(card, pm, subViews))
+                        return bw to MtCell(card, pm, childCells)
+                    }
+                    list.forEachIndexed { j, b ->
+                        val (branchView, cell) = buildBranch(b, key(i, side, j), 0)
+                        colv.addView(branchView, LinearLayout.LayoutParams(-2, -2).apply { bottomMargin = dp(11) })
+                        (if (left) leftCells else rightCells).add(cell)
                     }
                     row.addView(colv, LinearLayout.LayoutParams(0, -2, 1f))
                 }
@@ -521,13 +554,16 @@ internal fun MainActivity.renderMindTree(container: LinearLayout, model: PathMod
     bar.addView(detailAction("Fit") { fit() })
     bar.addView(detailAction("Expand all") {
         mtOpen.clear()
+        fun expandBranch(b: MtBranch, k: String) {
+            mtOpen.add(k)
+            if (b.subs.isNotEmpty()) {
+                mtOpen.add("x$k")
+                b.subs.forEachIndexed { m, sb -> expandBranch(sb, k + "s" + m) }
+            }
+        }
         stages.forEachIndexed { i, s ->
             listOf("L" to s.left, "R" to s.right).forEach { (sd, list) ->
-                list.forEachIndexed { j, b ->
-                    val k = key(i, sd, j)
-                    mtOpen.add(k)
-                    if (b.subs.isNotEmpty()) { mtOpen.add("x$k"); b.subs.indices.forEach { m -> mtOpen.add(k + "s" + m) } }
-                }
+                list.forEachIndexed { j, b -> expandBranch(b, key(i, sd, j)) }
             }
         }
         rebuild()
@@ -606,7 +642,10 @@ private fun MainActivity.toggleKey(k: String, stageIdx: Int, anchor: View, rebui
 }
 
 private fun MainActivity.toggleSubs(xk: String, k: String, stageIdx: Int, anchor: View, rebuild: () -> Unit) {
-    if (mtOpen.contains(xk)) { mtOpen.remove(xk); mtOpen.removeAll { it.startsWith(k + "s") } } else mtOpen.add(xk)
+    if (mtOpen.contains(xk)) {
+        mtOpen.remove(xk)
+        mtOpen.removeAll { it.startsWith(k + "s") || it.startsWith("x" + k + "s") }
+    } else mtOpen.add(xk)
     pinAndRebuild(stageIdx, anchor, rebuild)
 }
 
