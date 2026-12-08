@@ -2,34 +2,34 @@
  "repairs": {
   "adult_exact_duplicates_dropped": 0,
   "paediatrics_json": {
-   "records": 576,
+   "records": 690,
    "note": "clean JSON source; no repair step"
   },
   "pharma_json": {
-   "records": 1056,
+   "records": 1101,
    "note": "clean JSON source; no recovery step"
   }
  },
  "counts": {
-  "organisms": 331,
-  "adult_records": 1007,
-  "paediatric_records": 576,
-  "paediatric_matched_to_adult": 286,
-  "drugs": 1056,
-  "drug_classes": 560,
-  "structured_paeds_drug_edges": 458,
-  "structured_organism_condition_edges": 359,
-  "inline_links": 31344,
-  "ambiguous_aliases_dropped": 63,
+  "organisms": 357,
+  "adult_records": 1177,
+  "paediatric_records": 690,
+  "paediatric_matched_to_adult": 400,
+  "drugs": 1101,
+  "drug_classes": 614,
+  "structured_paeds_drug_edges": 459,
+  "structured_organism_condition_edges": 445,
+  "inline_links": 38495,
+  "ambiguous_aliases_dropped": 70,
   "paths": {
-   "phases": 5591,
-   "attrs": 23525,
-   "summaries": 23524,
-   "steps": 17933,
-   "sources": 21890,
-   "doses": 3308,
-   "child_steps": 3558,
-   "findings": 678
+   "phases": 6309,
+   "attrs": 26456,
+   "summaries": 26455,
+   "steps": 20146,
+   "sources": 24320,
+   "doses": 4001,
+   "child_steps": 4207,
+   "findings": 944
   }
  },
  "matches": [
@@ -328,6 +328,62 @@
     "V44-tuberculous-meningitis-PAEDS Tuberculous meningitis"
    ],
    "adult": "Tuberculous meningitis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-acute-flaccid-paralysis-PAEDS Acute flaccid paralysis"
+   ],
+   "adult": "Acute flaccid paralysis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-bell-palsy-PAEDS Bell palsy"
+   ],
+   "adult": "Bell palsy",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-dystonia-PAEDS Dystonia"
+   ],
+   "adult": "Dystonia",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-focal-epilepsy-PAEDS Focal epilepsy"
+   ],
+   "adult": "Focal epilepsy",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-fourth-cranial-nerve-palsy-PAEDS Fourth cranial nerve palsy"
+   ],
+   "adult": "Fourth cranial nerve palsy",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-fungal-meningitis-PAEDS Fungal meningitis"
+   ],
+   "adult": "Fungal meningitis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-generalised-tonic-clonic-epilepsy-PAEDS Generalised tonic-clonic epilepsy"
+   ],
+   "adult": "Generalised tonic-clonic epilepsy",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-juvenile-myoclonic-epilepsy-PAEDS Juvenile myoclonic epilepsy"
+   ],
+   "adult": "Juvenile myoclonic epilepsy",
    "by": "name/abbreviation"
   },
   {
@@ -1345,6 +1401,216 @@
   },
   {
    "paediatric": [
+    "V46-angioedema-PAEDS Angioedema"
+   ],
+   "adult": "Angioedema",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-drug-allergy-PAEDS Drug allergy"
+   ],
+   "adult": "Drug allergy",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-multisystem-inflammatory-syndrome-in-children-PAEDS Multisystem inflammatory syndrome in children"
+   ],
+   "adult": "Multisystem inflammatory syndrome in children",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-secondary-immunodeficiency-PAEDS Secondary immunodeficiency"
+   ],
+   "adult": "Secondary immunodeficiency",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-serum-sickness-PAEDS Serum sickness"
+   ],
+   "adult": "Serum sickness",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-gynaecomastia-PAEDS Gynaecomastia"
+   ],
+   "adult": "Gynaecomastia",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-hypospadias-PAEDS Hypospadias"
+   ],
+   "adult": "Hypospadias",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-torsion-of-appendix-testis-PAEDS Torsion of appendix testis"
+   ],
+   "adult": "Torsion of appendix testis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-ankle-fracture-PAEDS Ankle fracture"
+   ],
+   "adult": "Ankle fracture",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-ankle-sprain-PAEDS Ankle sprain"
+   ],
+   "adult": "Ankle sprain",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-anterior-cruciate-ligament-tear-PAEDS Anterior cruciate ligament tear"
+   ],
+   "adult": "Anterior cruciate ligament tear",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-clavicle-fracture-PAEDS Clavicle fracture"
+   ],
+   "adult": "Clavicle fracture",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-clubfoot-PAEDS Clubfoot"
+   ],
+   "adult": "Clubfoot",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-developmental-dysplasia-of-the-hip-PAEDS Developmental dysplasia of the hip"
+   ],
+   "adult": "Developmental dysplasia of the hip",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-distal-radius-fracture-PAEDS Distal radius fracture"
+   ],
+   "adult": "Distal radius fracture",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-elbow-dislocation-PAEDS Elbow dislocation"
+   ],
+   "adult": "Elbow dislocation",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-fracture-PAEDS Fracture"
+   ],
+   "adult": "Fracture",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-growth-plate-fracture-PAEDS Growth plate fracture"
+   ],
+   "adult": "Growth plate fracture",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-hip-dislocation-PAEDS Hip dislocation"
+   ],
+   "adult": "Hip dislocation",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-kyphosis-PAEDS Kyphosis"
+   ],
+   "adult": "Kyphosis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-legg-calve-perthes-disease-PAEDS Legg-Calve-Perthes disease"
+   ],
+   "adult": "Legg-Calve-Perthes disease",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-meniscal-tear-PAEDS Meniscal tear"
+   ],
+   "adult": "Meniscal tear",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-osgood-schlatter-disease-PAEDS Osgood-Schlatter disease"
+   ],
+   "adult": "Osgood-Schlatter disease",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-patellar-dislocation-PAEDS Patellar dislocation"
+   ],
+   "adult": "Patellar dislocation",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-pathological-fracture-PAEDS Pathological fracture"
+   ],
+   "adult": "Pathological fracture",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-shoulder-dislocation-PAEDS Shoulder dislocation"
+   ],
+   "adult": "Shoulder dislocation",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-slipped-capital-femoral-epiphysis-PAEDS Slipped capital femoral epiphysis"
+   ],
+   "adult": "Slipped capital femoral epiphysis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-spondylolisthesis-PAEDS Spondylolisthesis"
+   ],
+   "adult": "Spondylolisthesis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-stress-fracture-PAEDS Stress fracture"
+   ],
+   "adult": "Stress fracture",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-transient-synovitis-PAEDS Transient synovitis"
+   ],
+   "adult": "Transient synovitis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
     "INF6 Tuberculosis"
    ],
    "adult": "Tuberculosis (TB)",
@@ -1467,6 +1733,475 @@
     "V44-typhoid-fever-PAEDS Typhoid fever"
    ],
    "adult": "Typhoid fever",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-amoebiasis-PAEDS Amoebiasis"
+   ],
+   "adult": "Amoebiasis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-anthrax-PAEDS Anthrax"
+   ],
+   "adult": "Anthrax",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-ascariasis-PAEDS Ascariasis"
+   ],
+   "adult": "Ascariasis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-bacteraemia-PAEDS Bacteraemia"
+   ],
+   "adult": "Bacteraemia",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-botulism-PAEDS Botulism"
+   ],
+   "adult": "Botulism",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-brucellosis-PAEDS Brucellosis"
+   ],
+   "adult": "Brucellosis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-covid-19-PAEDS COVID-19"
+   ],
+   "adult": "COVID-19",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-campylobacter-enteritis-PAEDS Campylobacter enteritis"
+   ],
+   "adult": "Campylobacter enteritis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-chikungunya-PAEDS Chikungunya"
+   ],
+   "adult": "Chikungunya",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-chlamydia-trachomatis-infection-PAEDS Chlamydia trachomatis infection"
+   ],
+   "adult": "Chlamydia trachomatis infection",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-congenital-cytomegalovirus-infection-PAEDS Congenital cytomegalovirus infection"
+   ],
+   "adult": "Congenital cytomegalovirus infection",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-congenital-rubella-syndrome-PAEDS Congenital rubella syndrome"
+   ],
+   "adult": "Congenital rubella syndrome",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-congenital-syphilis-PAEDS Congenital syphilis"
+   ],
+   "adult": "Congenital syphilis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-crimean-congo-haemorrhagic-fever-PAEDS Crimean-Congo haemorrhagic fever"
+   ],
+   "adult": "Crimean-Congo haemorrhagic fever",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-cryptococcosis-PAEDS Cryptococcosis"
+   ],
+   "adult": "Cryptococcosis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-cryptosporidiosis-PAEDS Cryptosporidiosis"
+   ],
+   "adult": "Cryptosporidiosis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-cutaneous-leishmaniasis-PAEDS Cutaneous leishmaniasis"
+   ],
+   "adult": "Cutaneous leishmaniasis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-cysticercosis-PAEDS Cysticercosis"
+   ],
+   "adult": "Cysticercosis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-diphtheria-PAEDS Diphtheria"
+   ],
+   "adult": "Diphtheria",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-ebola-virus-disease-PAEDS Ebola virus disease"
+   ],
+   "adult": "Ebola virus disease",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-epidemic-typhus-PAEDS Epidemic typhus"
+   ],
+   "adult": "Epidemic typhus",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-extrapulmonary-tuberculosis-PAEDS Extrapulmonary tuberculosis"
+   ],
+   "adult": "Extrapulmonary tuberculosis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-food-poisoning-PAEDS Food poisoning"
+   ],
+   "adult": "Food poisoning",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-gonorrhoea-PAEDS Gonorrhoea"
+   ],
+   "adult": "Gonorrhoea",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-haemophilus-influenzae-type-b-disease-PAEDS Haemophilus influenzae type b disease"
+   ],
+   "adult": "Haemophilus influenzae type b disease",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-hepatitis-a-PAEDS Hepatitis A"
+   ],
+   "adult": "Hepatitis A",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-hepatitis-b-PAEDS Hepatitis B"
+   ],
+   "adult": "Hepatitis B",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-hepatitis-e-PAEDS Hepatitis E"
+   ],
+   "adult": "Hepatitis E",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-hookworm-infection-PAEDS Hookworm infection"
+   ],
+   "adult": "Hookworm infection",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-human-african-trypanosomiasis-PAEDS Human African trypanosomiasis"
+   ],
+   "adult": "Human African trypanosomiasis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-hydatid-disease-PAEDS Hydatid disease"
+   ],
+   "adult": "Hydatid disease",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-invasive-candidiasis-PAEDS Invasive candidiasis"
+   ],
+   "adult": "Invasive candidiasis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-lassa-fever-PAEDS Lassa fever"
+   ],
+   "adult": "Lassa fever",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-leprosy-PAEDS Leprosy"
+   ],
+   "adult": "Leprosy",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-leptospirosis-PAEDS Leptospirosis"
+   ],
+   "adult": "Leptospirosis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-listeriosis-PAEDS Listeriosis"
+   ],
+   "adult": "Listeriosis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-lymphatic-filariasis-PAEDS Lymphatic filariasis"
+   ],
+   "adult": "Lymphatic filariasis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-marburg-virus-disease-PAEDS Marburg virus disease"
+   ],
+   "adult": "Marburg virus disease",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-miliary-tuberculosis-PAEDS Miliary tuberculosis"
+   ],
+   "adult": "Miliary tuberculosis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-mucormycosis-PAEDS Mucormycosis"
+   ],
+   "adult": "Mucormycosis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-mumps-PAEDS Mumps"
+   ],
+   "adult": "Mumps",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-mycetoma-PAEDS Mycetoma"
+   ],
+   "adult": "Mycetoma",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-neonatal-tetanus-PAEDS Neonatal tetanus"
+   ],
+   "adult": "Neonatal tetanus",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-norovirus-gastroenteritis-PAEDS Norovirus gastroenteritis"
+   ],
+   "adult": "Norovirus gastroenteritis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-onchocerciasis-PAEDS Onchocerciasis"
+   ],
+   "adult": "Onchocerciasis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-paratyphoid-fever-PAEDS Paratyphoid fever"
+   ],
+   "adult": "Paratyphoid fever",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-plague-PAEDS Plague"
+   ],
+   "adult": "Plague",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-pneumococcal-disease-PAEDS Pneumococcal disease"
+   ],
+   "adult": "Pneumococcal disease",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-poliomyelitis-PAEDS Poliomyelitis"
+   ],
+   "adult": "Poliomyelitis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-pulmonary-tuberculosis-PAEDS Pulmonary tuberculosis"
+   ],
+   "adult": "Pulmonary tuberculosis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-relapsing-fever-PAEDS Relapsing fever"
+   ],
+   "adult": "Relapsing fever",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-rift-valley-fever-PAEDS Rift Valley fever"
+   ],
+   "adult": "Rift Valley fever",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-rotavirus-gastroenteritis-PAEDS Rotavirus gastroenteritis"
+   ],
+   "adult": "Rotavirus gastroenteritis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-salmonellosis-PAEDS Salmonellosis"
+   ],
+   "adult": "Salmonellosis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-schistosomiasis-PAEDS Schistosomiasis"
+   ],
+   "adult": "Schistosomiasis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-shiga-toxin-producing-escherichia-coli-infection-PAEDS Shiga toxin-producing Escherichia coli infection"
+   ],
+   "adult": "Shiga toxin-producing Escherichia coli infection",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-shigellosis-PAEDS Shigellosis"
+   ],
+   "adult": "Shigellosis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-strongyloidiasis-PAEDS Strongyloidiasis"
+   ],
+   "adult": "Strongyloidiasis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-surgical-site-infection-PAEDS Surgical site infection"
+   ],
+   "adult": "Surgical site infection",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-syphilis-PAEDS Syphilis"
+   ],
+   "adult": "Syphilis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-taeniasis-PAEDS Taeniasis"
+   ],
+   "adult": "Taeniasis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-toxoplasmosis-PAEDS Toxoplasmosis"
+   ],
+   "adult": "Toxoplasmosis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-travellers-diarrhoea-PAEDS Travellers diarrhoea"
+   ],
+   "adult": "Travellers diarrhoea",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-trichuriasis-PAEDS Trichuriasis"
+   ],
+   "adult": "Trichuriasis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-visceral-leishmaniasis-PAEDS Visceral leishmaniasis"
+   ],
+   "adult": "Visceral leishmaniasis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-yellow-fever-PAEDS Yellow fever"
+   ],
+   "adult": "Yellow fever",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-zika-virus-infection-PAEDS Zika virus infection"
+   ],
+   "adult": "Zika virus infection",
    "by": "name/abbreviation"
   },
   {
@@ -1621,6 +2356,48 @@
     "V45-drug-induced-liver-injury-PAEDS Drug-induced liver injury"
    ],
    "adult": "Drug-induced liver injury",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-hydatid-liver-disease-PAEDS Hydatid liver disease"
+   ],
+   "adult": "Hydatid liver disease",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-inguinal-hernia-PAEDS Inguinal hernia"
+   ],
+   "adult": "Inguinal hernia",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-malabsorption-syndrome-PAEDS Malabsorption syndrome"
+   ],
+   "adult": "Malabsorption syndrome",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-perianal-abscess-PAEDS Perianal abscess"
+   ],
+   "adult": "Perianal abscess",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-rectal-prolapse-PAEDS Rectal prolapse"
+   ],
+   "adult": "Rectal prolapse",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-umbilical-hernia-PAEDS Umbilical hernia"
+   ],
+   "adult": "Umbilical hernia",
    "by": "name/abbreviation"
   },
   {
@@ -1853,6 +2630,27 @@
     "V44-tumour-lysis-syndrome-PAEDS Tumour lysis syndrome"
    ],
    "adult": "Tumour lysis syndrome",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-acquired-bleeding-disorder-PAEDS Acquired bleeding disorder"
+   ],
+   "adult": "Acquired bleeding disorder",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-anaemia-PAEDS Anaemia"
+   ],
+   "adult": "Anaemia",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "V46-haemolytic-anaemia-PAEDS Haemolytic anaemia"
+   ],
+   "adult": "Haemolytic anaemia",
    "by": "name/abbreviation"
   },
   {
@@ -2237,35 +3035,49 @@
  ],
  "paths": {
   "engine": "carepath-2.0 (in-pipeline; facts quote the bundled sources)",
-  "conditions": 1238,
+  "conditions": 1408,
   "coverage": {
-   "complication": 689,
-   "diagnosis": 1238,
-   "etiology": 1189,
-   "followup": 1139,
+   "complication": 727,
+   "diagnosis": 1408,
+   "etiology": 1359,
+   "followup": 1309,
    "note": 63,
-   "pathogenesis": 1238,
-   "treatment": 1238
+   "pathogenesis": 1408,
+   "treatment": 1408
   },
   "truncated": [],
   "warnings": [],
-  "phases": 5591,
+  "phases": 6309,
   "steps": 0,
   "child_steps": 0,
-  "findings": 678,
-  "doses": 3308,
-  "complications": 2131,
+  "findings": 944,
+  "doses": 4001,
+  "complications": 2214,
   "notes": 107,
   "attrs": 1,
-  "sources": 21890,
-  "summaries": 23524
+  "sources": 24320,
+  "summaries": 26455
  },
  "ambiguous_alias_sample": [
+  [
+   "H capsulatum",
+   [
+    "ORG:FUNG001",
+    "ORG:FUNG084"
+   ]
+  ],
   [
    "T pallidum",
    [
     "ORG:BACT084",
     "ORG:BACT130"
+   ]
+  ],
+  [
+   "A spp",
+   [
+    "ORG:PAR021",
+    "ORG:PAR060"
    ]
   ],
   [
@@ -2527,92 +3339,78 @@
     "DRG:dantrolene",
     "DRG:dantrolene-sodium"
    ]
-  ],
-  [
-   "sinemet",
-   [
-    "DRG:co-beneldopa",
-    "DRG:co-careldopa"
-   ]
-  ],
-  [
-   "emend",
-   [
-    "DRG:aprepitant",
-    "DRG:fosaprepitant"
-   ]
   ]
  ],
- "build_id": "s7-af2c1c3cc2b5c979440e6929",
+ "build_id": "s7-1aae0e086afa4a7cc5e0e585",
  "validation": {
   "dangling_edges": 0,
   "edges_missing_inverse": 0,
-  "link_rows": 47682,
-  "stored_edge_rows": 23841,
-  "link_rows_expected": 47682,
+  "link_rows": 55780,
+  "stored_edge_rows": 27890,
+  "link_rows_expected": 55780,
   "dangling_inline_links": 0,
   "orphans_no_edges": {
-   "CON": 36
+   "CON": 34
   },
   "entities_without_sections": 0,
   "edges_by_rel_how": {
-   "MENTIONED_IN/mention": 14169,
-   "MENTIONS/mention": 14169,
-   "INTERACTS_WITH/mention": 2558,
-   "HAS_MEMBER/structured": 2453,
-   "MEMBER_OF/structured": 2453,
-   "TREATED_BY/mention": 1962,
-   "TREATS/mention": 1962,
-   "ACTIVE_AGAINST/mention": 1488,
-   "TREATED_WITH/mention": 1488,
-   "TREATED_BY/indication": 973,
-   "TREATS/indication": 973,
-   "CAUSED_BY/mention": 728,
-   "CAUSES/mention": 728,
-   "TREATED_BY/structured": 430,
-   "TREATS/structured": 430,
-   "CAUSED_BY/structured": 359,
-   "CAUSES/structured": 359
+   "MENTIONED_IN/mention": 17022,
+   "MENTIONS/mention": 17022,
+   "INTERACTS_WITH/mention": 2648,
+   "HAS_MEMBER/structured": 2582,
+   "MEMBER_OF/structured": 2582,
+   "TREATED_BY/mention": 2404,
+   "TREATS/mention": 2404,
+   "ACTIVE_AGAINST/mention": 1629,
+   "TREATED_WITH/mention": 1629,
+   "TREATED_BY/indication": 1124,
+   "TREATS/indication": 1124,
+   "CAUSED_BY/mention": 929,
+   "CAUSES/mention": 929,
+   "CAUSED_BY/structured": 445,
+   "CAUSES/structured": 445,
+   "TREATED_BY/structured": 431,
+   "TREATS/structured": 431
   },
   "entities_by_type": {
-   "CLS": 560,
-   "CON": 1238,
-   "DRG": 1056,
-   "ORG": 331
+   "CLS": 614,
+   "CON": 1408,
+   "DRG": 1101,
+   "ORG": 357
   },
   "fts_rows_without_entity": 0,
   "organisms_without_doc": 0,
   "organisms_without_deep_text": 0,
   "entities_without_fts_row": 0,
-  "path_step_rows": 23524,
-  "path_conditions": 1238,
+  "path_step_rows": 26455,
+  "path_conditions": 1408,
   "path_steps_unknown_entity": 0,
   "path_steps_bad_ref": 0,
   "path_steps_orphan_parent": 0,
   "path_steps_missing_provenance": 0,
   "path_steps_missing_summary": 0,
   "path_child_rows": {
-   "finding": 678,
-   "dose": 3308,
-   "source": 21890,
-   "attr": 23525
+   "finding": 944,
+   "dose": 4001,
+   "source": 24320,
+   "attr": 26456
   },
   "path_pack": [
    "paths-v3",
    3,
-   "9287a7d6eca8db8d442c3243c7b14b88"
+   "dfaed02824f03e7dcd013bdff5fe928f"
   ],
   "path_domain_coverage": {
-   "treatment": 6618,
-   "diagnosis": 4078,
-   "complication": 2131,
-   "etiology": 1671,
-   "pathogenesis": 1412,
-   "followup": 1281,
-   "management": 635,
+   "treatment": 7698,
+   "diagnosis": 4458,
+   "complication": 2214,
+   "etiology": 1964,
+   "pathogenesis": 1582,
+   "followup": 1451,
+   "management": 672,
    "note": 107
   },
   "scans": {},
-  "db_bytes": 38739968
+  "db_bytes": 43364352
  }
 }

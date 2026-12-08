@@ -1,30 +1,30 @@
 {
  "counts": {
-  "entities": 3185,
-  "identities": 3185,
-  "aliases": 5459,
-  "sections": 27845,
-  "section_text_bytes": 10332658,
-  "section_pack_bytes": 3184557,
-  "section_dict_bytes": 25407,
+  "entities": 3480,
+  "identities": 3480,
+  "aliases": 5847,
+  "sections": 30831,
+  "section_text_bytes": 11521009,
+  "section_pack_bytes": 3478516,
+  "section_dict_bytes": 26140,
   "section_dict_reused": false,
-  "perspectives": 3530,
-  "organism_docs": 331,
-  "facets": 32297,
-  "terms": 8966,
-  "edges": 23841,
-  "assertions": 4215,
-  "path_node_keys": 23524,
-  "path_nodes": 30851,
-  "path_findings": 678,
-  "path_doses": 3956,
-  "path_sources": 29217,
-  "path_conditions": 1238,
-  "locators_relative": 20457,
-  "locators_absolute": 1433,
-  "profile_conditions": 1238,
+  "perspectives": 3939,
+  "organism_docs": 357,
+  "facets": 35366,
+  "terms": 9838,
+  "edges": 27890,
+  "assertions": 4582,
+  "path_node_keys": 26455,
+  "path_nodes": 34669,
+  "path_findings": 944,
+  "path_doses": 4757,
+  "path_sources": 32534,
+  "path_conditions": 1408,
+  "locators_relative": 22588,
+  "locators_absolute": 1732,
+  "profile_conditions": 1408,
   "profile_ungraded": 55,
-  "profile_facets": 5082,
+  "profile_facets": 5903,
   "field_registry": 9
  },
  "validation": {
@@ -50,22 +50,22 @@
   "derived_worst": [],
   "added_nodes_without_confidence": 0,
   "compat_view_counts": {
-   "entity": 3185,
-   "section": 27845,
-   "facet": 37379,
-   "link": 47682,
-   "path_step": 23524,
-   "alias": 5459,
-   "path_step_finding": 678,
-   "path_step_dose": 3308,
-   "path_source": 21890,
+   "entity": 3480,
+   "section": 30831,
+   "facet": 41269,
+   "link": 55780,
+   "path_step": 26455,
+   "alias": 5847,
+   "path_step_finding": 944,
+   "path_step_dose": 4001,
+   "path_source": 24320,
    "path_attr": 0,
    "path_link": 0,
    "path_meta": 0
   },
   "compat_view_counts_match": true,
   "hot_plan_scans": {},
-  "db_bytes": 40665088,
+  "db_bytes": 45445120,
   "app_query_suite_gate": {
    "extracted": 45,
    "ran": 28,
@@ -87,7 +87,8 @@
   "paediatrics notes": "src-16a5c57973",
   "pathology notes": "src-b704f49624",
   "v44 needs-review reference": "src-b78b6ef0d0",
-  "v45 needs-review reference": "src-22d2530f4d"
+  "v45 needs-review reference": "src-22d2530f4d",
+  "v46 needs-review reference": "src-6f2974277b"
  },
  "extension_proofs": {
   "A_new_condition_in_layer": {
@@ -132,16 +133,16 @@
   },
   "F_delta": {
    "changed_rows_vs_full_build": 15,
-   "full_pack_bytes": 37851136,
+   "full_pack_bytes": 42237952,
    "note": "the demo edits above are exactly what one delta pack would ship (rows only, no DDL); a full re-ship is ~29.7 MB"
   },
   "no_ddl_during_demos": true,
   "frozen_counts_after_demos": {
-   "entity": 3185,
-   "section": 27845,
-   "facet": 37379,
-   "link": 47682,
-   "path_step": 30851
+   "entity": 3480,
+   "section": 30831,
+   "facet": 41269,
+   "link": 55780,
+   "path_step": 34669
   },
   "foreign_key_check_after_demos": 0
  },
@@ -158,14 +159,14 @@
   "rows": 0
  },
  "enrich": {
-  "paths": 1238,
-  "present": 4458,
-  "treat_added": 811,
-  "doses_copied": 648,
-  "phase_timing": 7428,
-  "comp_timing": 2086,
+  "paths": 1408,
+  "present": 4933,
+  "treat_added": 921,
+  "doses_copied": 756,
+  "phase_timing": 8448,
+  "comp_timing": 2163,
   "curated": 20,
-  "roles": 2550,
-  "new_nodes": 7327
+  "roles": 3034,
+  "new_nodes": 8214
  }
 }

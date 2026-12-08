@@ -1,5 +1,9 @@
 # Changelog
 
+## v46 (app 9.9.0, versionCode 108) - catalogue expansion step
+
+Adds 241 catalogue entries selected by clinical worth: 170 conditions, 45 drugs and 26 organisms. Newly authored clinical text is marked needs-review; context-dependent dosing is reference-only and must be checked against current local guidance. Every new condition has an explicit severity/timing profile, and a manifest test guards the v46 counts and profiles.
+
 ## v45 (app 9.8.0, versionCode 107) - catalogue expansion step
 
 Adds 240 catalogue entries selected by clinical worth: 170 conditions, 45 drugs and 25 organisms. Newly authored clinical text is marked needs-review; context-dependent dosing is reference-only and must be checked against current local guidance. Every new condition has an explicit severity/timing profile, and a manifest test guards the v45 counts and profiles.

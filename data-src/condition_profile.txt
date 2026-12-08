@@ -5358,3 +5358,175 @@ CON:choledocholithiasis|3|a|U|T|same-day assessment; antibiotics and drainage at
 CON:chronic-diarrhoea|2|c|S|K|structured evaluation within weeks; urgent if dehydration, blood or weight loss
 CON:diverticulitis|3|a|U|T|same-day assessment; CT and antibiotics or surgery for complicated disease
 CON:drug-induced-liver-injury|3|s|U|T|stop culprit drug and assess urgently; immediate care if jaundice with coagulopathy or encephalopathy
+
+# --- v46 additions ---
+CON:duodenal-ulcer|2|c|S|T|eradicate Helicobacter pylori; urgent care at once if bleeding or perforation
+CON:femoral-hernia|3|a|U|T|same-day surgical review; emergency operation if irreducible, tender or obstructed
+CON:gallbladder-carcinoma|4|c|U|P|staging and hepatobiliary referral within days; urgent drainage assessment if jaundiced or septic
+CON:gastric-outlet-obstruction|3|s|U|T|nasogastric decompression and electrolyte correction within hours; find the cause
+CON:gastric-ulcer|2|c|S|T|biopsy to exclude cancer and confirm healing; urgent care if bleeding or perforation
+CON:haemorrhoids|1|c|R|R|
+CON:hiatus-hernia|1|c|R|T|
+CON:hydatid-liver-disease|3|c|S|T|specialist planning before any aspiration; emergency care if rupture, jaundice or anaphylaxis
+CON:incisional-hernia|2|c|S|T|prompt surgical referral; emergency review if irreducible, painful or obstructed
+CON:inguinal-hernia|2|c|S|T|prompt repair assessment; emergency review if irreducible, painful or obstructed, especially in infants
+CON:malabsorption-syndrome|2|s|S|T|structured cause-finding within days to weeks; urgent care if dehydrated, severely anaemic or malnourished
+CON:pancreatic-pseudocyst|3|s|S|T|specialist imaging review; urgent care if fever, severe pain, vomiting or bleeding
+CON:perianal-abscess|3|a|U|T|same-day surgical drainage assessment; immediate care if septic, diabetic or immunocompromised
+CON:portal-vein-thrombosis|3|a|U|T|anticoagulation assessment within hours once confirmed; emergency care if bowel ischaemia or bleeding
+CON:pyogenic-liver-abscess|4|a|U|T|antibiotics and drainage assessment within hours; immediate resuscitation if septic
+CON:rectal-prolapse|2|c|S|T|prompt colorectal referral; emergency care if irreducible, ulcerated or strangulated
+CON:sigmoid-volvulus|4|a|I|T|decompress at once after resuscitation; surgery immediately if ischaemia or perforation
+CON:umbilical-hernia|2|c|S|T|prompt repair assessment in adults; emergency review if irreducible, painful or obstructed
+CON:acquired-bleeding-disorder|3|a|U|T|immediate resuscitation and haematology advice if major bleeding; stop culprit drugs
+CON:anaemia|2|s|S|T|find the cause; immediate care if unstable, chest pain, severe breathlessness or active bleeding
+CON:chronic-lymphocytic-leukaemia|3|c|S|P|haematology referral within days to weeks; urgent care if infection, rapid swelling or severe cytopenia
+CON:haemolytic-anaemia|3|a|U|T|same-day haematology assessment if acute, jaundiced or falling haemoglobin; immediate care if unstable
+CON:myelofibrosis|3|c|S|P|haematology referral within days to weeks; urgent care if bleeding, fever, severe pain or rapid deterioration
+CON:anca-associated-vasculitis|4|s|U|T|same-day specialist assessment; immediate induction pathway if alveolar haemorrhage or rapidly progressive renal failure
+CON:angioedema|4|h|I|T|airway assessment at once; Adrenaline/epinephrine immediately if anaphylaxis or airway compromise
+CON:drug-allergy|3|a|U|R|stop culprit and treat at once if anaphylaxis; specialist assessment before rechallenge or delabelling
+CON:multisystem-inflammatory-syndrome-in-children|4|a|U|T|same-day paediatric and cardiology assessment; immediate resuscitation if shock or cardiac dysfunction
+CON:secondary-immunodeficiency|3|c|S|T|assess infection risk promptly; immediate care if febrile neutropenia, sepsis or opportunistic infection
+CON:serum-sickness|3|s|U|T|stop culprit and assess airway, kidneys and joints urgently
+CON:acute-hiv-infection|3|a|S|T|HIV RNA/antigen testing and rapid linkage to antiretroviral care
+CON:amoebiasis|3|s|U|T|assess dysentery, liver abscess and perforation urgently
+CON:anthrax|4|a|I|T|antibiotics, antitoxin assessment and public-health notification at once
+CON:ascariasis|2|c|S|T|treat and assess obstruction or biliary migration
+CON:bacteraemia|4|a|I|T|blood cultures and antibiotics within the first hour if septic
+CON:botulism|4|a|I|T|antitoxin assessment and airway/ventilation support at once
+CON:brucellosis|3|s|S|T|confirm, start combination therapy and screen for focal disease
+CON:covid-19|3|a|U|T|assess hypoxia and treat severe disease promptly
+CON:campylobacter-enteritis|2|a|S|T|rehydrate and watch for dysentery or Guillain-Barre symptoms
+CON:chancroid|2|a|S|T|treat, test for HIV and syphilis, and treat partners
+CON:chikungunya|2|a|S|L|exclude dengue and malaria; analgesia and hydration
+CON:chlamydia-trachomatis-infection|2|s|S|T|test, treat, partner therapy and retest
+CON:clostridioides-difficile-infection|3|a|U|T|stop culprit antibiotics, isolate and start directed therapy
+CON:congenital-cytomegalovirus-infection|3|g|S|K|hearing, eye, brain and developmental assessment promptly
+CON:congenital-rubella-syndrome|3|g|S|K|cardiac, eye, hearing and developmental assessment promptly
+CON:congenital-syphilis|4|g|U|T|penicillin treatment and full organ assessment urgently
+CON:crimean-congo-haemorrhagic-fever|4|a|I|T|isolate, notify public health and support bleeding at once
+CON:cryptococcosis|4|s|U|T|lumbar puncture, antifungal therapy and pressure control urgently
+CON:cryptosporidiosis|2|a|S|L|rehydrate and assess immune status if prolonged
+CON:cutaneous-leishmaniasis|2|s|S|T|confirm species risk and assess mucosal or disseminated disease
+CON:cysticercosis|3|c|S|T|seizure control and specialist imaging before antiparasitic therapy
+CON:diabetic-foot-infection|3|s|U|T|assess depth, ischaemia and sepsis; antibiotics and offloading urgently
+CON:diphtheria|4|a|I|T|antitoxin assessment, antibiotics and airway support at once
+CON:ebola-virus-disease|4|a|I|T|isolate, notify public health and resuscitate at once
+CON:epidemic-typhus|3|a|U|T|doxycycline and delousing promptly; notify public health
+CON:extrapulmonary-tuberculosis|3|s|S|T|sample site, start therapy and exclude meningeal or spinal danger
+CON:food-poisoning|2|h|S|L|rehydrate, identify shared source and exclude toxin emergencies
+CON:genital-herpes|2|a|S|R|antiviral within days; sooner if severe, pregnant or immunocompromised
+CON:gonorrhoea|2|a|S|T|treat promptly; same day if pelvic inflammatory disease, epididymitis or disseminated signs
+CON:haemophilus-influenzae-type-b-disease|4|a|I|T|antibiotics and airway assessment at once if meningitis or epiglottitis suspected
+CON:hepatitis-a|2|a|S|L|supportive care; urgent review if vomiting, confusion or coagulopathy
+CON:hepatitis-b|3|s|S|K|test and stage within days; urgent care if acute liver failure signs
+CON:hepatitis-c|3|c|R|K|
+CON:hepatitis-e|3|a|U|L|urgent assessment in pregnancy or if liver failure signs
+CON:herpes-zoster|2|a|U|T|antiviral within 72 hours where indicated; same day if eye, face or immunocompromised
+CON:hookworm-infection|2|c|R|T|
+CON:human-african-trypanosomiasis|4|s|U|P|stage and treat urgently; central nervous system disease needs specialist therapy
+CON:hydatid-disease|3|c|S|T|specialist imaging and treatment planning within days; emergency care if rupture or anaphylaxis
+CON:invasive-candidiasis|4|a|I|T|antifungal and source control at once when suspected in an unstable patient
+CON:lassa-fever|4|a|I|T|isolate, notify and start specialist care at once; ribavirin decision urgently
+CON:leprosy|3|c|S|T|start multidrug therapy promptly after assessment; urgent review for reaction or new nerve loss
+CON:leptospirosis|3|a|U|T|antibiotics within hours if severe or jaundice, renal failure or bleeding
+CON:listeriosis|4|a|I|T|antibiotics at once if meningitis, sepsis or pregnancy-associated disease suspected
+CON:lymphatic-filariasis|2|c|R|K|
+CON:lymphogranuloma-venereum|2|s|S|T|start doxycycline promptly; assess bubo and rectal disease
+CON:marburg-virus-disease|4|a|I|T|isolate and notify at once; supportive critical care
+CON:miliary-tuberculosis|4|s|U|T|start antituberculous therapy within hours once suspected; assess meningitis
+CON:mucormycosis|4|a|I|T|antifungal and surgical debridement at once; correct ketoacidosis
+CON:mumps|2|a|S|L|supportive care; urgent review for meningitis, orchitis or dehydration
+CON:mycetoma|3|c|S|P|specialist assessment within days; early treatment prevents disability
+CON:neonatal-tetanus|4|a|I|T|airway, spasm control and immunoglobulin at once in neonatal intensive care
+CON:norovirus-gastroenteritis|2|a|S|L|rehydrate promptly; urgent review if shock, bloody stool or vulnerable patient
+CON:onchocerciasis|2|c|R|P|
+CON:paratyphoid-fever|3|s|U|T|antimicrobial treatment within hours once suspected; urgent review for abdominal danger signs
+CON:plague|4|a|I|T|antibiotics, isolation and public-health notification at once
+CON:pneumococcal-disease|4|a|U|T|antibiotics within hours; immediately if meningitis or septic shock
+CON:poliomyelitis|3|a|U|T|notify and isolate stool precautions at once; urgent assessment of weakness and breathing
+CON:pulmonary-tuberculosis|3|s|S|T|start treatment promptly once diagnosed; isolate infectious patients at once
+CON:q-fever|3|a|S|T|assess within days; sooner if breathless, pregnant or with a prosthetic valve
+CON:relapsing-fever|3|a|U|T|antibiotics within hours of suspicion; observe for Jarisch-Herxheimer reaction
+CON:rift-valley-fever|4|a|U|T|urgent assessment and notification; strict blood and body-fluid precautions
+CON:rotavirus-gastroenteritis|3|a|U|T|rehydrate within hours; immediately if shocked or unable to drink
+CON:salmonellosis|2|a|S|L|rehydrate and review within days; urgently if invasive disease is suspected
+CON:schistosomiasis|3|c|S|T|treat promptly once diagnosed; urgently if spinal cord or severe urinary disease
+CON:shiga-toxin-producing-escherichia-coli-infection|3|a|U|T|assess hydration and kidneys within hours; avoid antibiotics and antimotility drugs
+CON:shigellosis|3|a|U|T|rehydrate and treat within hours if dysentery, dehydration or high-risk host
+CON:strongyloidiasis|2|c|S|T|treat promptly; urgently before immunosuppression or if hyperinfection is suspected
+CON:surgical-site-infection|3|a|U|T|review within hours; immediately if necrotising infection or Sepsis is suspected
+CON:syphilis|3|s|S|T|treat promptly and trace partners; urgently in pregnancy or with eye, ear or neurological symptoms
+CON:taeniasis|2|c|R|T|
+CON:toxoplasmosis|3|s|S|T|urgent specialist review in pregnancy, eye disease or immunodeficiency
+CON:travellers-diarrhoea|2|a|S|L|rehydrate and review within days; urgently if bloody, febrile or dehydrated
+CON:trichuriasis|2|c|R|T|
+CON:visceral-leishmaniasis|4|s|U|T|start specialist treatment within hours to days; untreated disease is usually fatal
+CON:yellow-fever|4|a|U|T|urgent assessment, notification and mosquito-proof isolation
+CON:zika-virus-infection|2|a|S|L|assess within days; urgently in pregnancy or with neurological symptoms
+CON:acute-prostatitis|3|a|U|T|antibiotics and retention assessment within hours
+CON:chronic-prostatitis|2|c|R|K|
+CON:erectile-dysfunction|2|c|R|K|
+CON:gynaecomastia|2|c|R|T|
+CON:hypospadias|2|g|R|T|
+CON:male-hypogonadism|2|c|R|K|
+CON:male-infertility|2|c|R|T|
+CON:penile-cancer|3|c|S|P|urgent urology referral within days; biopsy before definitive treatment
+CON:peyronie-disease|2|c|R|K|
+CON:premature-ejaculation|1|c|R|K|
+CON:testicular-cancer|3|s|S|T|urgent ultrasound and urology within days; tumour markers before orchidectomy
+CON:torsion-of-appendix-testis|2|a|U|T|same-day assessment to exclude testicular torsion
+CON:achilles-tendinopathy|2|c|R|K|
+CON:achilles-tendon-rupture|3|a|U|T|same-day assessment; equinus splint within hours
+CON:ankle-fracture|3|a|U|T|reduce dislocation/neurovascular compromise at once; X-ray within hours
+CON:ankle-sprain|2|a|S|L|assess within days; X-ray if Ottawa criteria positive
+CON:anterior-cruciate-ligament-tear|2|a|S|K|assessment within days; MRI/referral soon if unstable
+CON:bursitis|2|s|S|T|same-day assessment if septic features
+CON:clavicle-fracture|2|a|S|T|X-ray/assessment within days; urgent if skin threatened
+CON:clubfoot|2|g|S|T|refer within days; Ponseti casting in first weeks
+CON:de-quervain-tenosynovitis|2|c|R|K|
+CON:developmental-dysplasia-of-the-hip|2|g|S|T|hip ultrasound and referral promptly in newborn period
+CON:distal-radius-fracture|3|a|U|T|reduce/splint within hours; check median nerve
+CON:elbow-dislocation|3|a|U|T|reduce within hours after neurovascular check and X-ray
+CON:fracture|3|a|U|T|assess neurovascular status and stabilise within hours
+CON:frozen-shoulder|2|c|R|K|
+CON:growth-plate-fracture|3|a|U|T|X-ray and orthopaedic assessment within hours
+CON:hip-dislocation|3|h|I|T|reduce within 6 hours to protect femoral head
+CON:kyphosis|2|c|R|P|
+CON:lateral-epicondylitis|2|c|R|K|
+CON:legg-calve-perthes-disease|2|s|S|T|hip X-ray/referral within days; urgent if septic hip suspected
+CON:low-back-pain|2|a|S|R|same-day assessment if red flags
+CON:medial-epicondylitis|2|c|R|K|
+CON:meniscal-tear|2|a|S|K|assessment within days; urgent if locked knee
+CON:neck-pain|2|a|S|R|same-day assessment if trauma, neurology or red flags
+CON:osgood-schlatter-disease|1|s|R|L|
+CON:patellar-dislocation|2|h|U|R|Assess and reduce promptly; exclude fracture and neurovascular injury
+CON:pathological-fracture|3|a|U|T|Immobilise and investigate the underlying lesion urgently; do not assume simple trauma
+CON:phantom-limb-pain|2|s|S|K|Early pain control and rehabilitation referral; assess stump and prosthesis fit
+CON:plantar-fasciitis|1|c|R|T|
+CON:rotator-cuff-tear|2|c|S|T|Assess acute traumatic tear promptly; early repair may be time-sensitive
+CON:scaphoid-fracture|2|h|U|T|Immobilise on suspicion even if radiograph is normal; arrange repeat imaging or MRI
+CON:sciatica|2|a|S|T|Same-day assessment if progressive weakness or cauda equina features
+CON:shoulder-dislocation|2|h|U|R|Reduce promptly after radiograph and neurovascular check
+CON:slipped-capital-femoral-epiphysis|3|s|U|T|Non-weight-bear and urgent orthopaedic referral the same day
+CON:spinal-stenosis|2|c|R|P|
+CON:spondylolisthesis|2|c|R|K|
+CON:stress-fracture|2|s|S|T|Assess high-risk sites and energy availability promptly
+CON:transient-synovitis|1|a|S|L|Same-day assessment to exclude septic arthritis in a limping febrile child
+CON:trigger-finger|1|c|R|T|
+CON:vertebral-compression-fracture|2|a|S|T|Urgent assessment if weakness, saddle symptoms or known cancer
+CON:acute-flaccid-paralysis|3|a|U|T|Notify public health and obtain stool specimens immediately; assess airway and breathing
+CON:bell-palsy|2|a|S|T|Start corticosteroid within the early window per reference guidance; protect the eye
+CON:carotid-artery-stenosis|3|s|U|P|Symptomatic stenosis needs urgent stroke-pathway assessment and early intervention decision
+CON:cervical-myelopathy|3|c|S|P|Urgent MRI and spinal referral if progressive weakness, gait change or sphincter symptoms
+CON:cervical-radiculopathy|2|a|S|T|Urgent assessment if progressive weakness or myelopathy signs
+CON:common-peroneal-neuropathy|2|a|S|T|Assess cause and protect the foot promptly; refer if no recovery
+CON:dementia|3|c|R|P|
+CON:dystonia|2|c|S|K|Specialist assessment soon; urgent care for dystonic storm or airway involvement
+CON:essential-tremor|1|c|R|K|
+CON:focal-epilepsy|3|c|S|R|First-seizure assessment soon; emergency care for prolonged or repeated seizures
+CON:fourth-cranial-nerve-palsy|2|a|S|T|Assess soon; urgent imaging if pupil, other neurology or trauma features
+CON:fungal-meningitis|4|s|U|T|Antifungal therapy and pressure management urgently once suspected; involve infection specialists
+CON:generalised-tonic-clonic-epilepsy|3|c|S|R|First-seizure assessment soon; emergency care for prolonged convulsions
+CON:juvenile-myoclonic-epilepsy|2|c|S|R|Specialist assessment soon after first convulsion; counsel on sleep and triggers
