@@ -6406,5 +6406,539 @@
       "treatment": []
     },
     "population": "paediatric"
+  },
+  {
+    "id": "V47-central-sleep-apnoea",
+    "name": "Central sleep apnoea",
+    "etiology": [
+      "{{Heart Failure with Cheyne-Stokes breathing, stroke/brainstem disease, opioids/sedatives, high altitude}}",
+      "{{Idiopathic central sleep apnoea, treatment-emergent central apnoea on CPAP for obstructive sleep apnoea}}"
+    ],
+    "pathogenesis": "{{Unstable ventilatory control / reduced respiratory drive causes pauses in airflow with absent respiratory effort, unlike obstructive apnoea where effort persists against a closed airway.}}",
+    "morphology": "{{Normal airway anatomy often; underlying cardiac enlargement/pulmonary congestion or brainstem lesion by cause.}}",
+    "clinicalFeatures": "{{Snoring may be less prominent, witnessed apnoeas, insomnia, morning headache, daytime sleepiness, nocturnal dyspnoea in Heart Failure. Danger: nocturnal hypoxia/arrhythmia, worsening Heart Failure, hypoventilation with opioids. Differentials: Obstructive Sleep Apnoea, obesity hypoventilation syndrome, COPD, sedative effect, primary snoring.}}",
+    "diagnosis": "{{Sleep history, Epworth score, cardiorespiratory examination, ECG/echo/BNP if Heart Failure suspected, medication review, ABG if hypoventilation; polysomnography distinguishes absent effort. Findings: central apnoea index with Cheyne-Stokes pattern in Heart Failure or opioid use points to cause.}}",
+    "treatment": "{{Treat cause: optimise Heart Failure, reduce/stop opioids/sedatives where safe, altitude descent/oxygen where relevant. CPAP, adaptive servo-ventilation or nocturnal oxygen only sleep-specialist guided (caution adaptive servo-ventilation in certain reduced-ejection-fraction Heart Failure). Escalate to sleep/respiratory/cardiology if severe sleepiness, hypoxia, hypercapnia or decompensated Heart Failure.}}",
+    "management": "{{Driving/safety advice if sleepy, weight and alcohol measures, device adherence/data review, monitor cardiac and ventilatory status.}}",
+    "prognosis": "{{Prognosis driven by underlying cardiac/neurological disease and treatment of cause.}}",
+    "notes": "{{Absent respiratory effort is the discriminator from obstructive apnoea; do not assume all sleep apnoea is obstructive.}}",
+    "filters": {
+      "etiology": [
+        "Heart Failure",
+        "Opioids",
+        "Stroke"
+      ],
+      "clinical": [
+        "Witnessed apnoeas",
+        "Daytime sleepiness",
+        "Morning headache"
+      ],
+      "diagnosis": [
+        "Polysomnography",
+        "Echocardiogram",
+        "ABG"
+      ],
+      "treatment": [
+        "Treat cause",
+        "Sleep specialist",
+        "CPAP selected cases"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V47-meconium-aspiration-syndrome",
+    "name": "Meconium aspiration syndrome",
+    "etiology": [
+      "{{Meconium-stained amniotic fluid with fetal distress/asphyxia, post-term pregnancy, placental insufficiency}}",
+      "{{Aspiration before/during birth; infection and persistent pulmonary hypertension as complications}}"
+    ],
+    "pathogenesis": "{{Meconium obstructs airways (ball-valve air trapping), inactivates surfactant and causes chemical pneumonitis/inflammation, V/Q mismatch and hypoxaemia; may trigger Persistent pulmonary hypertension of the newborn.}}",
+    "morphology": "{{Patchy atelectasis and hyperinflation, meconium plugs, pneumothorax/pneumomediastinum in severe disease.}}",
+    "clinicalFeatures": "{{Meconium-stained fluid, respiratory distress at birth: tachypnoea, grunting, recession, cyanosis, poor tone if asphyxiated. Danger: hypoxaemia, air leak/pneumothorax, PPHN, Sepsis, hypoxic-ischaemic injury. Differentials: transient tachypnoea of newborn, respiratory distress syndrome, neonatal pneumonia/Sepsis, congenital diaphragmatic hernia, PPHN from other cause.}}",
+    "diagnosis": "{{Delivery history, Apgar/resuscitation record, SpO2/blood gas, chest X-ray, glucose, infection screen/cultures if indicated, echo if PPHN suspected. Findings: coarse patchy infiltrates with hyperinflation in a term/post-term infant born through meconium.}}",
+    "treatment": "{{Skilled neonatal resuscitation, warmth, airway/oxygen/CPAP or ventilation as needed (routine tracheal suction only for obstruction per current resuscitation guidance), surfactant/inhaled nitric oxide specialist-guided in severe disease. Escalate to neonatal intensive care, high-frequency ventilation/ECMO centre if refractory hypoxaemia or PPHN; antibiotics if infection cannot be excluded.}}",
+    "management": "{{Monitor gases, glucose, BP, air leak; minimal handling if PPHN, parental communication, follow-up neurodevelopment if asphyxia.}}",
+    "prognosis": "{{Most mild cases recover in days; severe disease with PPHN/asphyxia carries significant mortality and morbidity.}}",
+    "notes": "{{Meconium staining alone is not syndrome — respiratory distress plus compatible imaging defines it; anticipate PPHN.}}",
+    "filters": {
+      "etiology": [
+        "Meconium-stained fluid",
+        "Post-term pregnancy",
+        "Fetal distress"
+      ],
+      "clinical": [
+        "Respiratory distress at birth",
+        "Cyanosis",
+        "Grunting"
+      ],
+      "diagnosis": [
+        "Chest X-ray",
+        "Blood gas",
+        "Echocardiogram"
+      ],
+      "treatment": [
+        "Neonatal resuscitation",
+        "CPAP/ventilation",
+        "Neonatal intensive care"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V47-meconium-aspiration-syndrome-PAEDS",
+    "name": "Meconium aspiration syndrome",
+    "etiology": "{{Meconium-stained amniotic fluid with fetal distress/asphyxia, post-term pregnancy, placental insufficiency}} {{Aspiration before/during birth; infection and persistent pulmonary hypertension as complications}}",
+    "pathogenesis": "{{Meconium obstructs airways (ball-valve air trapping), inactivates surfactant and causes chemical pneumonitis/inflammation, V/Q mismatch and hypoxaemia; may trigger Persistent pulmonary hypertension of the newborn.}}",
+    "clinicalFeatures": "{{Meconium-stained fluid, respiratory distress at birth: tachypnoea, grunting, recession, cyanosis, poor tone if asphyxiated. Danger: hypoxaemia, air leak/pneumothorax, PPHN, Sepsis, hypoxic-ischaemic injury. Differentials: transient tachypnoea of newborn, respiratory distress syndrome, neonatal pneumonia/Sepsis, congenital diaphragmatic hernia, PPHN from other cause.}}",
+    "diagnosis": {
+      "detailed": "{{Delivery history, Apgar/resuscitation record, SpO2/blood gas, chest X-ray, glucose, infection screen/cultures if indicated, echo if PPHN suspected. Findings: coarse patchy infiltrates with hyperinflation in a term/post-term infant born through meconium.}}",
+      "keywords": [
+        "Chest X-ray",
+        "Blood gas",
+        "Echocardiogram"
+      ]
+    },
+    "treatment": {
+      "nonPharmacological": [],
+      "pharmacological": []
+    },
+    "management": "{{Skilled neonatal resuscitation, warmth, airway/oxygen/CPAP or ventilation as needed (routine tracheal suction only for obstruction per current resuscitation guidance), surfactant/inhaled nitric oxide specialist-guided in severe disease. Escalate to neonatal intensive care, high-frequency ventilation/ECMO centre if refractory hypoxaemia or PPHN; antibiotics if infection cannot be excluded.}}\n{{Monitor gases, glucose, BP, air leak; minimal handling if PPHN, parental communication, follow-up neurodevelopment if asphyxia.}}",
+    "prognosis": "{{Most mild cases recover in days; severe disease with PPHN/asphyxia carries significant mortality and morbidity.}}",
+    "filters": {
+      "etiology": [
+        "Meconium-stained fluid",
+        "Post-term pregnancy",
+        "Fetal distress"
+      ],
+      "clinical": [
+        "Respiratory distress at birth",
+        "Cyanosis",
+        "Grunting"
+      ],
+      "diagnosis": [
+        "Chest X-ray",
+        "Blood gas",
+        "Echocardiogram"
+      ],
+      "treatment": [
+        "Neonatal resuscitation",
+        "CPAP/ventilation",
+        "Neonatal intensive care"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "V47-obesity-hypoventilation-syndrome",
+    "name": "Obesity hypoventilation syndrome",
+    "etiology": [
+      "{{Severe obesity with sleep-disordered breathing, usually Obstructive Sleep Apnoea; sedatives/alcohol worsening hypoventilation}}",
+      "{{Exclude COPD, neuromuscular/chest-wall disease, hypothyroidism as contributors}}"
+    ],
+    "pathogenesis": "{{Chronic daytime alveolar hypoventilation from obesity load, blunted ventilatory drive/leptin resistance and sleep apnoea causes hypercapnia, hypoxia, pulmonary hypertension and cor pulmonale.}}",
+    "morphology": "{{Raised diaphragm, basal atelectasis, right ventricular hypertrophy/dilatation in advanced disease.}}",
+    "clinicalFeatures": "{{Daytime sleepiness, morning headache, dyspnoea, loud snoring/apnoeas, ankle oedema, polycythaemia, confusion if CO2 retention. Danger: acute hypercapnic Respiratory acidosis, Acute respiratory failure, right Heart Failure, arrhythmia. Differentials: COPD exacerbation, Central sleep apnoea, Heart Failure, hypothyroidism, neuromuscular weakness, sedative overdose.}}",
+    "diagnosis": "{{BMI/neck circumference, SpO2, ABG/VBG (daytime PaCO2 raised), bicarbonate, FBC, TFTs, ECG/echo, spirometry, sleep study/polysomnography. Findings: obesity plus awake hypercapnia after excluding other causes is diagnostic; raised bicarbonate is a clue.}}",
+    "treatment": "{{Oxygen cautiously titrated with ABG monitoring, treat acute hypercapnic failure with NIV, then long-term CPAP if predominant obstructive apnoea or bilevel NIV if persistent hypoventilation, sleep/respiratory specialist guided. Weight-loss programme, consider bariatric referral, avoid sedatives/alcohol. Escalate to HDU/ICU if acidotic, drowsy or not improving on NIV.}}",
+    "management": "{{Device adherence, vaccination, cardiovascular risk, diabetes/hypertension care, driving safety, repeat gases/sleep study.}}",
+    "prognosis": "{{Untreated disease has high cardiorespiratory mortality; PAP therapy and weight loss improve symptoms and survival.}}",
+    "notes": "{{Normal SpO2 does not exclude hypercapnia — check blood gas and bicarbonate in severe obesity with sleepiness/oedema.}}",
+    "filters": {
+      "etiology": [
+        "Severe obesity",
+        "Obstructive Sleep Apnoea",
+        "Sedatives"
+      ],
+      "clinical": [
+        "Daytime sleepiness",
+        "Morning headache",
+        "Oedema",
+        "Hypercapnia"
+      ],
+      "diagnosis": [
+        "ABG",
+        "Sleep study",
+        "Echocardiogram"
+      ],
+      "treatment": [
+        "NIV/CPAP",
+        "Weight loss",
+        "Avoid sedatives"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V47-occupational-asthma",
+    "name": "Occupational asthma",
+    "etiology": [
+      "{{Sensitisers: isocyanates, flour/grain dust, latex, animal dander, wood dust, platinum salts; irritant-induced asthma after high-level exposure}}",
+      "{{Atopy and smoking increase risk for some agents; work-exacerbated asthma is distinct}}"
+    ],
+    "pathogenesis": "{{Airway inflammation/hyperresponsiveness triggered by workplace exposure, IgE-mediated or non-immunological, causing variable airflow obstruction that improves away from work early on.}}",
+    "morphology": "{{Airway wall thickening/mucus as in Asthma; no specific morphology.}}",
+    "clinicalFeatures": "{{Cough, wheeze, chest tightness, dyspnoea worse at work or after shifts, improving weekends/holidays; rhinitis/conjunctivitis may precede. Danger: severe Asthma exacerbation, fixed airflow obstruction if exposure continues. Differentials: non-occupational Asthma, COPD, hypersensitivity pneumonitis, irritant rhinitis, vocal cord dysfunction.}}",
+    "diagnosis": "{{Detailed occupational history, spirometry with bronchodilator reversibility, serial peak-flow diary at/away from work, FeNO, allergy testing/specific IgE where available, respiratory/occupational referral. Findings: work-related peak-flow pattern plus exposure to a known sensitiser supports diagnosis.}}",
+    "treatment": "{{Remove or reduce exposure early (substitution, ventilation, respiratory protection, redeployment) with occupational health, standard Asthma inhalers (preventer inhaled corticosteroid, reliever Salbutamol (Albuterol)), smoking cessation. Escalate urgently for severe exacerbation; specialist review if diagnosis uncertain, compensation/reporting issues or poor control.}}",
+    "management": "{{Workplace risk assessment, surveillance of co-workers, asthma action plan, monitor lung function and exposure controls.}}",
+    "prognosis": "{{Early removal gives best chance of recovery; continued exposure risks persistent asthma and disability.}}",
+    "notes": "{{Ask every adult with new asthma what they do for work and whether symptoms ease away from work.}}",
+    "filters": {
+      "etiology": [
+        "Isocyanates",
+        "Flour dust",
+        "Latex",
+        "Wood dust"
+      ],
+      "clinical": [
+        "Wheeze at work",
+        "Cough",
+        "Improves away from work"
+      ],
+      "diagnosis": [
+        "Spirometry",
+        "Serial peak flow",
+        "Occupational history"
+      ],
+      "treatment": [
+        "Remove exposure",
+        "Inhaled corticosteroid",
+        "Occupational health"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V47-persistent-pulmonary-hypertension-of-the-newborn",
+    "name": "Persistent pulmonary hypertension of the newborn",
+    "etiology": [
+      "{{Meconium aspiration syndrome, respiratory distress syndrome, neonatal pneumonia/Sepsis, birth asphyxia}}",
+      "{{Congenital diaphragmatic hernia, pulmonary hypoplasia, premature ductal closure/NSAID exposure}}"
+    ],
+    "pathogenesis": "{{Failure of pulmonary vascular resistance to fall after birth causes right-to-left shunting through ductus arteriosus/foramen ovale, severe hypoxaemia disproportionate to lung disease.}}",
+    "morphology": "{{Muscularised pulmonary arterioles, right ventricular hypertrophy/dilatation, patent ductus with right-to-left shunt.}}",
+    "clinicalFeatures": "{{Term/near-term newborn with cyanosis/hypoxaemia, tachypnoea, recession, labile SpO2, loud second heart sound, differential cyanosis (pre/post-ductal saturation gap). Danger: refractory hypoxaemia, hypotension, right Heart Failure, death. Differentials: cyanotic congenital heart disease, Meconium aspiration syndrome without PPHN, pneumonia/Sepsis, pneumothorax, diaphragmatic hernia.}}",
+    "diagnosis": "{{Pre/post-ductal SpO2, blood gas, chest X-ray, glucose/calcium, infection screen, urgent echocardiogram to confirm shunt/pulmonary pressure and exclude structural heart disease. Findings: hypoxaemia with right-to-left ductal shunt and structurally normal heart.}}",
+    "treatment": "{{Neonatal intensive care: oxygen, gentle ventilation/CPAP, correct acidosis/hypoglycaemia/hypothermia, minimal handling, surfactant if parenchymal disease, inhaled nitric oxide as pulmonary vasodilator, inotropes for systemic hypotension specialist-guided. Escalate to high-frequency ventilation and ECMO centre if refractory; treat Sepsis/asphyxia cause.}}",
+    "management": "{{Monitor BP, gases, echo response, neurodevelopmental follow-up, parental support and transfer planning.}}",
+    "prognosis": "{{Mortality significant in severe disease; survivors need hearing/neurodevelopmental surveillance, especially after ECMO/asphyxia.}}",
+    "notes": "{{Labile hypoxaemia with pre/post-ductal gap in a newborn is PPHN until echo proves otherwise; exclude congenital heart disease.}}",
+    "filters": {
+      "etiology": [
+        "Meconium aspiration",
+        "Birth asphyxia",
+        "Neonatal sepsis"
+      ],
+      "clinical": [
+        "Cyanosis",
+        "Labile hypoxaemia",
+        "Differential cyanosis"
+      ],
+      "diagnosis": [
+        "Echocardiogram",
+        "Pre/post-ductal SpO2",
+        "Blood gas"
+      ],
+      "treatment": [
+        "Inhaled nitric oxide",
+        "Ventilation",
+        "ECMO referral"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V47-persistent-pulmonary-hypertension-of-the-newborn-PAEDS",
+    "name": "Persistent pulmonary hypertension of the newborn",
+    "etiology": "{{Meconium aspiration syndrome, respiratory distress syndrome, neonatal pneumonia/Sepsis, birth asphyxia}} {{Congenital diaphragmatic hernia, pulmonary hypoplasia, premature ductal closure/NSAID exposure}}",
+    "pathogenesis": "{{Failure of pulmonary vascular resistance to fall after birth causes right-to-left shunting through ductus arteriosus/foramen ovale, severe hypoxaemia disproportionate to lung disease.}}",
+    "clinicalFeatures": "{{Term/near-term newborn with cyanosis/hypoxaemia, tachypnoea, recession, labile SpO2, loud second heart sound, differential cyanosis (pre/post-ductal saturation gap). Danger: refractory hypoxaemia, hypotension, right Heart Failure, death. Differentials: cyanotic congenital heart disease, Meconium aspiration syndrome without PPHN, pneumonia/Sepsis, pneumothorax, diaphragmatic hernia.}}",
+    "diagnosis": {
+      "detailed": "{{Pre/post-ductal SpO2, blood gas, chest X-ray, glucose/calcium, infection screen, urgent echocardiogram to confirm shunt/pulmonary pressure and exclude structural heart disease. Findings: hypoxaemia with right-to-left ductal shunt and structurally normal heart.}}",
+      "keywords": [
+        "Echocardiogram",
+        "Pre/post-ductal SpO2",
+        "Blood gas"
+      ]
+    },
+    "treatment": {
+      "nonPharmacological": [],
+      "pharmacological": []
+    },
+    "management": "{{Neonatal intensive care: oxygen, gentle ventilation/CPAP, correct acidosis/hypoglycaemia/hypothermia, minimal handling, surfactant if parenchymal disease, inhaled nitric oxide as pulmonary vasodilator, inotropes for systemic hypotension specialist-guided. Escalate to high-frequency ventilation and ECMO centre if refractory; treat Sepsis/asphyxia cause.}}\n{{Monitor BP, gases, echo response, neurodevelopmental follow-up, parental support and transfer planning.}}",
+    "prognosis": "{{Mortality significant in severe disease; survivors need hearing/neurodevelopmental surveillance, especially after ECMO/asphyxia.}}",
+    "filters": {
+      "etiology": [
+        "Meconium aspiration",
+        "Birth asphyxia",
+        "Neonatal sepsis"
+      ],
+      "clinical": [
+        "Cyanosis",
+        "Labile hypoxaemia",
+        "Differential cyanosis"
+      ],
+      "diagnosis": [
+        "Echocardiogram",
+        "Pre/post-ductal SpO2",
+        "Blood gas"
+      ],
+      "treatment": [
+        "Inhaled nitric oxide",
+        "Ventilation",
+        "ECMO referral"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "V47-respiratory-acidosis",
+    "name": "Respiratory acidosis",
+    "etiology": [
+      "{{Hypoventilation: COPD/Asthma exacerbation, opioid/sedative overdose, neuromuscular weakness, chest-wall disease, obesity hypoventilation syndrome}}",
+      "{{Acute respiratory failure, airway obstruction, severe pneumonia/ARDS with fatigue}}"
+    ],
+    "pathogenesis": "{{CO2 retention from alveolar hypoventilation lowers pH; kidneys retain bicarbonate chronically, so acute rise on chronic hypercapnia is especially dangerous.}}",
+    "morphology": "{{Findings of underlying lung/neuromuscular disease; cerebral vasodilatation in severe hypercapnia.}}",
+    "clinicalFeatures": "{{Dyspnoea, headache, bounding pulse, warm peripheries, asterixis/flap, confusion, drowsiness/coma in severe cases. Danger: coma, arrhythmia, raised intracranial pressure, respiratory arrest. Differentials: metabolic acidosis with respiratory compensation (low PaCO2), Respiratory alkalosis, sedative coma without hypercapnia.}}",
+    "diagnosis": "{{ABCDE, SpO2/FiO2, ABG (raised PaCO2, low pH, bicarbonate indicating chronicity), electrolytes, glucose, drug history, chest imaging/ECG as cause dictates. Findings: high PaCO2 with acidaemia defines it; bicarbonate high suggests chronic compensation.}}",
+    "treatment": "{{Treat cause and support ventilation: controlled oxygen, bronchodilators/steroids for COPD/Asthma, Naloxone for opioid toxicity, NIV for hypercapnic COPD/OHS pathways, intubation/ICU if exhausted, acidotic or airway unprotected. Escalate early if pH falling, drowsiness or PaCO2 rising despite NIV. Avoid sedatives and excess oxygen in chronic retainers.}}",
+    "management": "{{Serial ABG, HDU monitoring, long-term oxygen/NIV assessment, smoking/inhaler optimisation, advance escalation plan.}}",
+    "prognosis": "{{Prognosis by cause, pH and response to ventilation; severe acidaemia predicts ICU need and mortality.}}",
+    "notes": "{{Do not give bicarbonate to fix respiratory acidosis — ventilate and treat cause; record FiO2 with every gas.}}",
+    "filters": {
+      "etiology": [
+        "COPD exacerbation",
+        "Opioid overdose",
+        "Hypoventilation"
+      ],
+      "clinical": [
+        "Drowsiness",
+        "Headache",
+        "Asterixis"
+      ],
+      "diagnosis": [
+        "ABG",
+        "SpO2/FiO2",
+        "Electrolytes"
+      ],
+      "treatment": [
+        "NIV",
+        "Naloxone if opioid",
+        "Treat cause"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V47-respiratory-acidosis-PAEDS",
+    "name": "Respiratory acidosis",
+    "etiology": "{{Hypoventilation: COPD/Asthma exacerbation, opioid/sedative overdose, neuromuscular weakness, chest-wall disease, obesity hypoventilation syndrome}} {{Acute respiratory failure, airway obstruction, severe pneumonia/ARDS with fatigue}}",
+    "pathogenesis": "{{CO2 retention from alveolar hypoventilation lowers pH; kidneys retain bicarbonate chronically, so acute rise on chronic hypercapnia is especially dangerous.}}",
+    "clinicalFeatures": "{{Dyspnoea, headache, bounding pulse, warm peripheries, asterixis/flap, confusion, drowsiness/coma in severe cases. Danger: coma, arrhythmia, raised intracranial pressure, respiratory arrest. Differentials: metabolic acidosis with respiratory compensation (low PaCO2), Respiratory alkalosis, sedative coma without hypercapnia.}}",
+    "diagnosis": {
+      "detailed": "{{ABCDE, SpO2/FiO2, ABG (raised PaCO2, low pH, bicarbonate indicating chronicity), electrolytes, glucose, drug history, chest imaging/ECG as cause dictates. Findings: high PaCO2 with acidaemia defines it; bicarbonate high suggests chronic compensation.}}",
+      "keywords": [
+        "ABG",
+        "SpO2/FiO2",
+        "Electrolytes"
+      ]
+    },
+    "treatment": {
+      "nonPharmacological": [],
+      "pharmacological": []
+    },
+    "management": "{{Treat cause and support ventilation: controlled oxygen, bronchodilators/steroids for COPD/Asthma, Naloxone for opioid toxicity, NIV for hypercapnic COPD/OHS pathways, intubation/ICU if exhausted, acidotic or airway unprotected. Escalate early if pH falling, drowsiness or PaCO2 rising despite NIV. Avoid sedatives and excess oxygen in chronic retainers.}}\n{{Serial ABG, HDU monitoring, long-term oxygen/NIV assessment, smoking/inhaler optimisation, advance escalation plan.}}",
+    "prognosis": "{{Prognosis by cause, pH and response to ventilation; severe acidaemia predicts ICU need and mortality.}}",
+    "filters": {
+      "etiology": [
+        "COPD exacerbation",
+        "Opioid overdose",
+        "Hypoventilation"
+      ],
+      "clinical": [
+        "Drowsiness",
+        "Headache",
+        "Asterixis"
+      ],
+      "diagnosis": [
+        "ABG",
+        "SpO2/FiO2",
+        "Electrolytes"
+      ],
+      "treatment": [
+        "NIV",
+        "Naloxone if opioid",
+        "Treat cause"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "V47-respiratory-alkalosis",
+    "name": "Respiratory alkalosis",
+    "etiology": [
+      "{{Hyperventilation from anxiety/pain/fever, hypoxia (pneumonia, Pulmonary Embolism (PE), Asthma), Sepsis}}",
+      "{{Salicylate poisoning, liver failure, pregnancy/progesterone, CNS lesion, early metabolic acidosis compensation}}"
+    ],
+    "pathogenesis": "{{Excess alveolar ventilation blows off CO2 raising pH; chronic renal compensation lowers bicarbonate. Acute severe alkalaemia reduces cerebral blood flow and ionised calcium.}}",
+    "morphology": "{{Underlying lung/CNS/liver disease findings; no specific morphology.}}",
+    "clinicalFeatures": "{{Tachypnoea, dyspnoea, light-headedness, perioral/digital tingling, carpopedal spasm, chest tightness; confusion/seizure if severe. Danger: missed PE/Sepsis/hypoxia, arrhythmia, cerebral vasoconstriction. Differentials: metabolic alkalosis (high bicarbonate), panic attack mimicking PE/Asthma, diabetic ketoacidosis compensation.}}",
+    "diagnosis": "{{ABCDE, SpO2, ABG (low PaCO2, high pH, bicarbonate by chronicity), electrolytes/calcium, glucose/lactate, ECG, salicylate level if suspected, imaging/CTPA as cause dictates. Findings: low PaCO2 with alkalaemia defines it; always seek why the patient is hyperventilating.}}",
+    "treatment": "{{Treat cause: oxygen for hypoxia, analgesia/antipyretic, antibiotics/anticoagulation pathways for infection/PE where indicated, calm breathing support only after dangerous causes excluded. Escalate urgently if hypoxic, chest pain, altered mentation, severe alkalaemia or salicylate toxicity; do not use rebreathing bag if hypoxia possible.}}",
+    "management": "{{Monitor gases/electrolytes, review triggers/drugs, follow-up underlying cardiorespiratory or liver disease.}}",
+    "prognosis": "{{Usually resolves with cause; prognosis reflects underlying hypoxia, sepsis or poisoning.}}",
+    "notes": "{{Hyperventilation is a sign, not a diagnosis — exclude PE, pneumonia, sepsis and salicylates before attributing to anxiety.}}",
+    "filters": {
+      "etiology": [
+        "Hyperventilation",
+        "Pulmonary Embolism",
+        "Sepsis",
+        "Salicylate poisoning"
+      ],
+      "clinical": [
+        "Tachypnoea",
+        "Tingling",
+        "Carpopedal spasm"
+      ],
+      "diagnosis": [
+        "ABG",
+        "SpO2",
+        "Electrolytes"
+      ],
+      "treatment": [
+        "Treat cause",
+        "Oxygen if hypoxic"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V47-respiratory-alkalosis-PAEDS",
+    "name": "Respiratory alkalosis",
+    "etiology": "{{Hyperventilation from anxiety/pain/fever, hypoxia (pneumonia, Pulmonary Embolism (PE), Asthma), Sepsis}} {{Salicylate poisoning, liver failure, pregnancy/progesterone, CNS lesion, early metabolic acidosis compensation}}",
+    "pathogenesis": "{{Excess alveolar ventilation blows off CO2 raising pH; chronic renal compensation lowers bicarbonate. Acute severe alkalaemia reduces cerebral blood flow and ionised calcium.}}",
+    "clinicalFeatures": "{{Tachypnoea, dyspnoea, light-headedness, perioral/digital tingling, carpopedal spasm, chest tightness; confusion/seizure if severe. Danger: missed PE/Sepsis/hypoxia, arrhythmia, cerebral vasoconstriction. Differentials: metabolic alkalosis (high bicarbonate), panic attack mimicking PE/Asthma, diabetic ketoacidosis compensation.}}",
+    "diagnosis": {
+      "detailed": "{{ABCDE, SpO2, ABG (low PaCO2, high pH, bicarbonate by chronicity), electrolytes/calcium, glucose/lactate, ECG, salicylate level if suspected, imaging/CTPA as cause dictates. Findings: low PaCO2 with alkalaemia defines it; always seek why the patient is hyperventilating.}}",
+      "keywords": [
+        "ABG",
+        "SpO2",
+        "Electrolytes"
+      ]
+    },
+    "treatment": {
+      "nonPharmacological": [],
+      "pharmacological": []
+    },
+    "management": "{{Treat cause: oxygen for hypoxia, analgesia/antipyretic, antibiotics/anticoagulation pathways for infection/PE where indicated, calm breathing support only after dangerous causes excluded. Escalate urgently if hypoxic, chest pain, altered mentation, severe alkalaemia or salicylate toxicity; do not use rebreathing bag if hypoxia possible.}}\n{{Monitor gases/electrolytes, review triggers/drugs, follow-up underlying cardiorespiratory or liver disease.}}",
+    "prognosis": "{{Usually resolves with cause; prognosis reflects underlying hypoxia, sepsis or poisoning.}}",
+    "filters": {
+      "etiology": [
+        "Hyperventilation",
+        "Pulmonary Embolism",
+        "Sepsis",
+        "Salicylate poisoning"
+      ],
+      "clinical": [
+        "Tachypnoea",
+        "Tingling",
+        "Carpopedal spasm"
+      ],
+      "diagnosis": [
+        "ABG",
+        "SpO2",
+        "Electrolytes"
+      ],
+      "treatment": [
+        "Treat cause",
+        "Oxygen if hypoxic"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "V47-ventilator-associated-pneumonia",
+    "name": "Ventilator-associated pneumonia",
+    "etiology": [
+      "{{Pneumonia arising 48 hours or more after endotracheal intubation/mechanical ventilation; aspiration, biofilm, supine position, sedation}}",
+      "{{Organisms: Staphylococcus aureus including MRSA, Pseudomonas aeruginosa, Klebsiella pneumoniae, Acinetobacter and other Gram-negatives}}"
+    ],
+    "pathogenesis": "{{Microaspiration of colonised oropharyngeal/gastric secretions around cuff plus impaired airway defences causes lower-respiratory infection in ventilated patients; resistance patterns reflect ICU flora/antibiotics.}}",
+    "morphology": "{{Bronchopneumonia consolidation, purulent tracheobronchial secretions, effusion/empyema or cavitation in necrotising infection.}}",
+    "clinicalFeatures": "{{Fever, purulent secretions, rising oxygen/ventilator requirements, new infiltrate, leucocytosis/leucopenia, hypotension if septic. Danger: Acute respiratory failure, Sepsis/septic shock, empyema, prolonged ventilation. Differentials: Hospital-acquired pneumonia without ventilation, atelectasis, pulmonary oedema/ARDS, PE, ventilator-associated tracheobronchitis, colonisation without infection.}}",
+    "diagnosis": "{{Chest imaging, ABG/ventilator parameters, FBC/CRP/procalcitonin per local use, endotracheal aspirate/BAL culture, blood cultures, MRSA/Pseudomonas risk and prior culture review. Findings: new/progressive infiltrate plus clinical infection criteria after 48 hours ventilation.}}",
+    "treatment": "{{ICU care, empiric antibiotics per local VAP protocol/resistance (e.g. Piperacillin with tazobactam or Meropenem, add Vancomycin if MRSA risk) after cultures if no delay, lung-protective ventilation, head-up, oral care, sedation breaks/weaning. Escalate for shock, refractory hypoxaemia, empyema drainage or resistant organism advice from microbiology.}}",
+    "management": "{{De-escalate on cultures, VAP prevention bundle, early mobilisation/physiotherapy, tracheostomy/weaning planning, antimicrobial stewardship.}}",
+    "prognosis": "{{High mortality in critically ill ventilated patients; early appropriate antibiotics and prevention improve outcome.}}",
+    "notes": "{{Colonised tracheal aspirate alone is not VAP — require new infiltrate and clinical deterioration.}}",
+    "filters": {
+      "etiology": [
+        "Mechanical ventilation",
+        "Aspiration",
+        "Pseudomonas aeruginosa",
+        "MRSA"
+      ],
+      "clinical": [
+        "Fever",
+        "Purulent secretions",
+        "Rising oxygen need"
+      ],
+      "diagnosis": [
+        "Chest imaging",
+        "Endotracheal aspirate culture",
+        "Blood cultures"
+      ],
+      "treatment": [
+        "Empiric antibiotics",
+        "Lung-protective ventilation",
+        "VAP bundle"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "clinicalFeatures": "{{Many are incidental, while central tumours cause cough, wheeze mislabelled as Asthma, recurrent Bacterial Pneumonia, Atelectasis, haemoptysis, chest pain or dyspnoea. Peripheral tumours may be silent until imaging or metastasis. Flushing, diarrhoea, wheeze and right-sided valvular disease suggest Carcinoid Syndrome, usually with liver metastases; proximal weakness, hypertension and hyperglycaemia suggest ectopic ACTH. Danger signs are major haemoptysis, post-obstructive sepsis and rapidly progressive breathlessness.}}",
+    "diagnosis": "{{CT chest defines lesion and nodal disease; bronchoscopy visualises and biopsies central tumours but vascularity requires caution, and CT-guided biopsy may sample peripheral lesions. Histology separates typical from atypical carcinoid and from Small Cell Lung Carcinoma (SCLC) and Large Cell Carcinoma (Lung). Somatostatin-receptor PET imaging, pulmonary function, staging scans and endocrine tests are selected by the multidisciplinary team.}}",
+    "etiology": [
+      "{{Neuroendocrine tumour of bronchopulmonary Kulchitsky cells; typical carcinoid is weakly linked to smoking, atypical carcinoid more often occurs in smokers}}",
+      "{{Occasionally associated with Multiple Endocrine Neoplasia Syndromes, especially MEN1, or diffuse idiopathic pulmonary neuroendocrine cell hyperplasia}}"
+    ],
+    "filters": {
+      "clinical": [
+        "Cough",
+        "Haemoptysis",
+        "Wheeze",
+        "Recurrent pneumonia",
+        "Flushing"
+      ],
+      "diagnosis": [
+        "CT chest",
+        "Bronchoscopy",
+        "Biopsy",
+        "Somatostatin-receptor imaging"
+      ],
+      "etiology": [
+        "Neuroendocrine tumour",
+        "Smoking",
+        "Multiple Endocrine Neoplasia Syndromes"
+      ],
+      "treatment": [
+        "Surgical resection",
+        "Octreotide acetate",
+        "Everolimus",
+        "Supportive care"
+      ]
+    },
+    "id": "V47-lung-carcinoid-tumour",
+    "management": "{{Refer to respiratory, thoracic surgery, oncology, radiology, pathology and endocrinology multidisciplinary care; assess smoking, lung function, carcinoid syndrome, ectopic ACTH and MEN1 features. Long-term imaging surveillance is needed because recurrence and metastasis can occur late, especially in atypical carcinoid, and post-obstructive infection should be treated promptly.}}",
+    "morphology": "{{Well-circumscribed central bronchial or peripheral lung nodule, often vascular and sometimes calcified, with organoid nests of uniform neuroendocrine cells expressing markers such as chromogranin and synaptophysin. Atypical tumours show necrosis and increased mitoses.}}",
+    "name": "Lung carcinoid tumour",
+    "notes": "{{Cross-links: Carcinoid Syndrome, Cushing Syndrome, Multiple Endocrine Neoplasia Syndromes, Asthma, Bacterial Pneumonia, Atelectasis, Small Cell Lung Carcinoma (SCLC), Large Cell Carcinoma (Lung), Octreotide acetate, Everolimus. Do not equate lung carcinoid with Small Cell Lung Carcinoma (SCLC); grade and biology differ sharply.}}",
+    "pathogenesis": "{{Neoplastic neuroendocrine cells form typical carcinoid with low mitotic activity and no necrosis, or atypical carcinoid with higher mitotic rate, necrosis and greater metastatic potential. Central tumours obstruct airways; hormone secretion is uncommon in lung primaries but can cause Carcinoid Syndrome or ectopic ACTH with Cushing Syndrome.}}",
+    "population": "adult",
+    "prognosis": "{{Typical carcinoid has an excellent prognosis after complete resection, though late recurrence occurs. Atypical carcinoid behaves more aggressively with higher nodal and distant metastasis and lower survival; stage, nodal spread and completeness of resection are key determinants.}}",
+    "treatment": "{{Complete surgical resection with nodal assessment is the main curative treatment for localised typical and many atypical carcinoids (needs-review). Bronchoscopic debulking can relieve obstruction in selected central tumours. Advanced disease may use somatostatin analogues such as Octreotide acetate, Everolimus, peptide receptor radionuclide therapy or chemotherapy under specialist guidance depending on grade, receptor status and progression (needs-review).}}"
   }
 ]

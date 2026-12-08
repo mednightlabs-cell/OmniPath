@@ -3493,5 +3493,82 @@
       ]
     },
     "population": "paediatric"
+  },
+  {
+    "id": "V47-fibromyalgia",
+    "name": "Fibromyalgia",
+    "etiology": [
+      "{{Central sensitisation with genetic, sleep, mood and stress contributors; may follow infection/trauma or coexist with rheumatic disease}}",
+      "{{No peripheral tissue inflammation/damage explaining pain}}"
+    ],
+    "pathogenesis": "{{Augmented central pain processing and impaired descending inhibition cause widespread pain, fatigue and sleep disturbance; normal joint/muscle examination apart from tenderness.}}",
+    "morphology": "{{No diagnostic histology; normal muscle/joint imaging expected.}}",
+    "clinicalFeatures": "{{Chronic widespread pain over 3 months, fatigue, unrefreshing sleep, cognitive fog, headaches, irritable bowel/bladder symptoms, tender soft tissues without synovitis/weakness. Danger: missed inflammatory, endocrine or malignant disease; depression/suicidal ideation, opioid harm. Differentials: Polymyalgia rheumatica, rheumatoid arthritis, hypothyroidism, vitamin D deficiency/osteomalacia, chronic fatigue syndrome, depression, statin myalgia.}}",
+    "diagnosis": "{{History and examination for synovitis/weakness/neurology, FBC, CRP/ESR, U&E, calcium, TFTs, CK/vitamin D where indicated, medication review, mood/sleep screen. Findings: normal inflammatory markers and strength with widespread pain support diagnosis; further tests only for red flags.}}",
+    "treatment": "{{Explanation/validation, graded exercise/physiotherapy, sleep hygiene, CBT/pain-management programme, treat mood/comorbidities; selected drugs (Amitriptyline, Duloxetine, Pregabalin) per guidance/tolerability. Escalate/refer rheumatology/pain service if diagnostic uncertainty, severe disability or mental-health risk; avoid opioids and repeated imaging.}}",
+    "management": "{{Self-management goals, pacing, work adjustments, review drug benefit/harm, long-term follow-up.}}",
+    "prognosis": "{{Chronic fluctuating course; function often improves with exercise, sleep and psychological therapies even if pain persists.}}",
+    "notes": "{{Fibromyalgia is a positive clinical diagnosis, not simply exclusion; normal CRP/strength help separate from PMR/myositis.}}",
+    "filters": {
+      "etiology": [
+        "Central sensitisation",
+        "Sleep disturbance",
+        "Stress"
+      ],
+      "clinical": [
+        "Widespread pain",
+        "Fatigue",
+        "Cognitive fog"
+      ],
+      "diagnosis": [
+        "CRP/ESR",
+        "TFTs",
+        "Clinical criteria"
+      ],
+      "treatment": [
+        "Graded exercise",
+        "CBT",
+        "Amitriptyline"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V47-polymyalgia-rheumatica",
+    "name": "Polymyalgia rheumatica",
+    "etiology": [
+      "{{Age over 50, northern European ancestry, genetic/immune susceptibility; associated Giant Cell Arteritis in a subset}}",
+      "{{Inflammatory cytokine-mediated synovitis/bursitis of shoulder/hip girdles}}"
+    ],
+    "pathogenesis": "{{Systemic inflammation of proximal synovial structures/bursae causes girdle pain/stiffness; large-vessel vasculitis may coexist.}}",
+    "morphology": "{{Subacromial/subdeltoid bursitis and synovitis on ultrasound; temporal artery inflammation if Giant Cell Arteritis overlaps.}}",
+    "clinicalFeatures": "{{Bilateral shoulder/hip girdle pain and morning stiffness over 45 minutes, difficulty dressing/raising arms, fatigue, weight loss, low-grade fever; peripheral synovitis in some. Danger: Giant Cell Arteritis with visual loss, stroke, aortitis; steroid adverse effects. Differentials: rheumatoid arthritis, Fibromyalgia, hypothyroidism, statin myalgia, infection/malignancy, shoulder/hip osteoarthritis, myositis (weakness).}}",
+    "diagnosis": "{{ESR/CRP (usually raised), FBC, U&E/LFT, calcium, CK, TFTs, urinalysis, shoulder/hip examination and temporal artery/visual review; ultrasound of shoulders/hips/temporal arteries where available. Findings: raised inflammatory markers with proximal stiffness and normal CK support PMR; normal markers do not fully exclude it.}}",
+    "treatment": "{{Prednisolone promptly once assessed per guideline, with dramatic response expected in days, then slow taper; bone/gastric protection, glucose/BP monitoring. Escalate same day to rheumatology/ophthalmology and high-dose steroid pathway if headache, scalp tenderness, jaw claudication or visual symptoms suggest Giant Cell Arteritis — do not wait for biopsy.}}",
+    "management": "{{Relapse monitoring with symptoms/CRP, steroid-sparing referral (e.g. Methotrexate) for relapsing/intolerant disease, vaccination, bone health, diabetes/cardiovascular risk.}}",
+    "prognosis": "{{Most remit over 1-2 years but relapse common during taper; visual loss from missed GCA is preventable harm.}}",
+    "notes": "{{Ask every suspected PMR patient about vision, headache and jaw claudication; weakness points away from PMR toward myositis/neurology.}}",
+    "filters": {
+      "etiology": [
+        "Age over 50",
+        "Immune susceptibility"
+      ],
+      "clinical": [
+        "Shoulder girdle stiffness",
+        "Hip girdle pain",
+        "Morning stiffness"
+      ],
+      "diagnosis": [
+        "ESR/CRP",
+        "Ultrasound",
+        "CK"
+      ],
+      "treatment": [
+        "Prednisolone",
+        "Steroid taper",
+        "Bone protection"
+      ]
+    },
+    "population": "adult"
   }
 ]

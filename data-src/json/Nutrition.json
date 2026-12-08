@@ -1446,5 +1446,600 @@
       ]
     },
     "population": "paediatric"
+  },
+  {
+    "id": "V47-childhood-obesity",
+    "name": "Childhood obesity",
+    "etiology": [
+      "{{Excess energy intake, sugar-sweetened drinks, ultra-processed food and low physical activity in an obesogenic environment}}",
+      "{{Family history of Obesity (Endocrine-related) and Type 2 Diabetes Mellitus, poor sleep and screen time}}",
+      "{{Medicines such as steroids or some psychotropics, and reduced mobility from disability}}",
+      "{{Endocrine or genetic causes including Acquired Hypothyroidism, Cushing Syndrome, Hypopituitarism and syndromic obesity}}"
+    ],
+    "pathogenesis": "{{Sustained positive energy balance increases adipose mass and insulin resistance, driving hypertension, dyslipidaemia, fatty liver, sleep apnoea and early puberty; appetite and reward pathways make weight loss biologically and socially difficult rather than a simple willpower failure.}}",
+    "morphology": "{{Increased subcutaneous and visceral adiposity, acanthosis nigricans from insulin resistance, striae, hepatomegaly from fatty liver and orthopaedic strain; short stature with obesity suggests endocrine disease rather than common obesity.}}",
+    "clinicalFeatures": "{{BMI at or above the obesity centile for age and sex, rapid centile crossing, snoring or apnoea, breathlessness, knee or hip pain, acanthosis nigricans, raised blood pressure, early puberty, bullying and low self-esteem. Danger signs are severe headache or visual change, hip pain with limp, polyuria and thirst, severe snoring with daytime sleepiness, developmental delay, dysmorphic features or growth failure. Differentials: Obesity (Endocrine-related), Acquired Hypothyroidism, Cushing Syndrome, Hypopituitarism and medicine-induced weight gain.}}",
+    "diagnosis": "{{Plot height, weight and BMI centile and trajectory, blood pressure with correct cuff, pubertal stage, sleep, diet, activity, medicines and family history; targeted glucose or HbA1c, lipids, liver enzymes, thyroid function and sleep study according to severity and signs. Expected finding is high BMI centile with preserved or tall stature in common obesity; falling height centile prompts endocrine work-up.}}",
+    "treatment": "{{Family-based, non-stigmatising lifestyle programme: regular meals, water instead of sugary drinks, portion and snack changes, daily active play, reduced recreational screen time and adequate sleep, with dietitian and paediatric support. Treat Hypertension, diabetes, fatty liver, Obstructive Sleep Apnea (OSA) and orthopaedic pain; weight-loss medicines or bariatric surgery only in specialist adolescent services per local criteria (reference-only, needs-review). Escalate for slipped capital femoral epiphysis symptoms, severe hypertension, diabetes symptoms or safeguarding concerns.}}",
+    "management": "{{Regular growth and BMI trajectory review without shaming, school and family routines, mental-health and bullying support, vaccination and dental care, and clear goals focused on health behaviours and comorbidity rather than rapid weight loss. Refer endocrine, sleep, orthopaedic, psychology or dietetics as indicated.}}",
+    "prognosis": "{{Childhood obesity often tracks into adult obesity and cardiometabolic disease, but early family intervention, sleep and activity changes and comorbidity treatment improve trajectory and quality of life.}}",
+    "notes": "{{Cross-links: Obesity (Endocrine-related); Type 2 Diabetes Mellitus; Hypertension; Obstructive Sleep Apnea (OSA); Acquired Hypothyroidism; Cushing Syndrome. Short stature plus obesity is not typical common obesity and needs endocrine assessment.}}",
+    "filters": {
+      "etiology": [
+        "Excess energy intake",
+        "Low activity",
+        "Endocrine disease"
+      ],
+      "clinical": [
+        "High BMI centile",
+        "Acanthosis nigricans",
+        "Snoring"
+      ],
+      "diagnosis": [
+        "BMI centile",
+        "Blood pressure",
+        "HbA1c"
+      ],
+      "treatment": [
+        "Family lifestyle programme",
+        "Dietitian",
+        "Physical activity"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V47-childhood-obesity-PAEDS",
+    "name": "Childhood obesity",
+    "etiology": "{{Excess energy intake, sugar-sweetened drinks, ultra-processed food and low physical activity in an obesogenic environment}} {{Family history of Obesity (Endocrine-related) and Type 2 Diabetes Mellitus, poor sleep and screen time}} {{Medicines such as steroids or some psychotropics, and reduced mobility from disability}} {{Endocrine or genetic causes including Acquired Hypothyroidism, Cushing Syndrome, Hypopituitarism and syndromic obesity}}",
+    "pathogenesis": "{{Sustained positive energy balance increases adipose mass and insulin resistance, driving hypertension, dyslipidaemia, fatty liver, sleep apnoea and early puberty; appetite and reward pathways make weight loss biologically and socially difficult rather than a simple willpower failure.}}",
+    "clinicalFeatures": "{{BMI at or above the obesity centile for age and sex, rapid centile crossing, snoring or apnoea, breathlessness, knee or hip pain, acanthosis nigricans, raised blood pressure, early puberty, bullying and low self-esteem. Danger signs are severe headache or visual change, hip pain with limp, polyuria and thirst, severe snoring with daytime sleepiness, developmental delay, dysmorphic features or growth failure. Differentials: Obesity (Endocrine-related), Acquired Hypothyroidism, Cushing Syndrome, Hypopituitarism and medicine-induced weight gain.}}",
+    "diagnosis": {
+      "detailed": "{{Plot height, weight and BMI centile and trajectory, blood pressure with correct cuff, pubertal stage, sleep, diet, activity, medicines and family history; targeted glucose or HbA1c, lipids, liver enzymes, thyroid function and sleep study according to severity and signs. Expected finding is high BMI centile with preserved or tall stature in common obesity; falling height centile prompts endocrine work-up.}}",
+      "keywords": [
+        "BMI centile",
+        "Blood pressure",
+        "HbA1c"
+      ]
+    },
+    "treatment": {
+      "nonPharmacological": [],
+      "pharmacological": []
+    },
+    "management": "{{Family-based, non-stigmatising lifestyle programme: regular meals, water instead of sugary drinks, portion and snack changes, daily active play, reduced recreational screen time and adequate sleep, with dietitian and paediatric support. Treat Hypertension, diabetes, fatty liver, Obstructive Sleep Apnea (OSA) and orthopaedic pain; weight-loss medicines or bariatric surgery only in specialist adolescent services per local criteria (reference-only, needs-review). Escalate for slipped capital femoral epiphysis symptoms, severe hypertension, diabetes symptoms or safeguarding concerns.}}\n{{Regular growth and BMI trajectory review without shaming, school and family routines, mental-health and bullying support, vaccination and dental care, and clear goals focused on health behaviours and comorbidity rather than rapid weight loss. Refer endocrine, sleep, orthopaedic, psychology or dietetics as indicated.}}",
+    "prognosis": "{{Childhood obesity often tracks into adult obesity and cardiometabolic disease, but early family intervention, sleep and activity changes and comorbidity treatment improve trajectory and quality of life.}}",
+    "filters": {
+      "etiology": [
+        "Excess energy intake",
+        "Low activity",
+        "Endocrine disease"
+      ],
+      "clinical": [
+        "High BMI centile",
+        "Acanthosis nigricans",
+        "Snoring"
+      ],
+      "diagnosis": [
+        "BMI centile",
+        "Blood pressure",
+        "HbA1c"
+      ],
+      "treatment": [
+        "Family lifestyle programme",
+        "Dietitian",
+        "Physical activity"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "V47-moderate-acute-malnutrition",
+    "name": "Moderate acute malnutrition",
+    "etiology": [
+      "{{Inadequate food intake from poverty, displacement, poor breastfeeding or inappropriate complementary feeding}}",
+      "{{Recurrent Gastroenteritis (Acute Infectious Diarrhea), pneumonia, Malaria, Tuberculosis (TB), HIV/AIDS and measles}}",
+      "{{Celiac Disease, Cystic Fibrosis, congenital heart disease and other chronic disease increasing needs or losses}}",
+      "{{Caregiver illness, neglect or unsafe water and sanitation}}"
+    ],
+    "pathogenesis": "{{Energy and protein deficit with micronutrient depletion causes wasting, immune dysfunction, gut atrophy and impaired growth; infection increases catabolism and anorexia, creating a malnutrition-infection cycle that can progress to severe acute malnutrition.}}",
+    "morphology": "{{Visible wasting, reduced mid-upper arm circumference, low weight-for-height, thin hair and skin changes in some children, without the bilateral pitting oedema that defines oedematous severe disease such as Kwashiorkor.}}",
+    "clinicalFeatures": "{{Weight-for-height or BMI-for-age in the moderate range or reduced mid-upper arm circumference by local protocol, poor appetite, irritability, delayed milestones, recurrent infection and Failure to Thrive. Danger signs are bilateral oedema, severe wasting, vomiting, dehydration, fever or hypothermia, fast breathing, lethargy, hypoglycaemia signs, severe anaemia or refusal to feed, which move care to severe malnutrition pathways. Differentials: Protein-Energy Malnutrition, Kwashiorkor, Marasmus, Celiac Disease, Tuberculosis (TB) and HIV/AIDS.}}",
+    "diagnosis": "{{Weight, height or length, mid-upper arm circumference, oedema check, appetite and feeding assessment, temperature, glucose where ill, haemoglobin and targeted Malaria, HIV/AIDS or Tuberculosis (TB) testing by local epidemiology. Expected finding is moderate wasting without oedema or medical complications; any complication changes classification and urgency.}}",
+    "treatment": "{{Enrol in supplementary feeding or nutrition programme where available, continue breastfeeding, give nutrient-dense local foods and micronutrient supplementation per local protocol (reference-only, needs-review), treat infection, dehydration and anaemia, and update immunisation and deworming by protocol. Escalate immediately to inpatient therapeutic care for oedema, poor appetite test, medical complications, severe wasting or deterioration; avoid aggressive unsupervised refeeding in a very ill child because of Refeeding syndrome risk.}}",
+    "management": "{{Frequent weight and mid-upper arm circumference follow-up, caregiver feeding counselling, clean water and hygiene, treatment adherence for HIV/AIDS or Tuberculosis (TB), developmental stimulation and social support or food-security referral. Safety-net for fever, diarrhoea, vomiting, swelling or refusal to eat.}}",
+    "prognosis": "{{Most children recover with feeding support and infection treatment, but relapse and progression are common if food insecurity, chronic disease or recurrent infection persist.}}",
+    "notes": "{{Cross-links: Protein-Energy Malnutrition; Kwashiorkor; Marasmus; Failure to Thrive; Refeeding syndrome; Malaria; HIV/AIDS; Tuberculosis (TB). Oedema upgrades severity even when weight looks less reduced.}}",
+    "filters": {
+      "etiology": [
+        "Food insecurity",
+        "Recurrent infection",
+        "Chronic disease"
+      ],
+      "clinical": [
+        "Wasting",
+        "Reduced MUAC",
+        "Poor appetite"
+      ],
+      "diagnosis": [
+        "Weight-for-height",
+        "MUAC",
+        "Oedema check"
+      ],
+      "treatment": [
+        "Supplementary feeding",
+        "Micronutrients",
+        "Treat infection"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V47-moderate-acute-malnutrition-PAEDS",
+    "name": "Moderate acute malnutrition",
+    "etiology": "{{Inadequate food intake from poverty, displacement, poor breastfeeding or inappropriate complementary feeding}} {{Recurrent Gastroenteritis (Acute Infectious Diarrhea), pneumonia, Malaria, Tuberculosis (TB), HIV/AIDS and measles}} {{Celiac Disease, Cystic Fibrosis, congenital heart disease and other chronic disease increasing needs or losses}} {{Caregiver illness, neglect or unsafe water and sanitation}}",
+    "pathogenesis": "{{Energy and protein deficit with micronutrient depletion causes wasting, immune dysfunction, gut atrophy and impaired growth; infection increases catabolism and anorexia, creating a malnutrition-infection cycle that can progress to severe acute malnutrition.}}",
+    "clinicalFeatures": "{{Weight-for-height or BMI-for-age in the moderate range or reduced mid-upper arm circumference by local protocol, poor appetite, irritability, delayed milestones, recurrent infection and Failure to Thrive. Danger signs are bilateral oedema, severe wasting, vomiting, dehydration, fever or hypothermia, fast breathing, lethargy, hypoglycaemia signs, severe anaemia or refusal to feed, which move care to severe malnutrition pathways. Differentials: Protein-Energy Malnutrition, Kwashiorkor, Marasmus, Celiac Disease, Tuberculosis (TB) and HIV/AIDS.}}",
+    "diagnosis": {
+      "detailed": "{{Weight, height or length, mid-upper arm circumference, oedema check, appetite and feeding assessment, temperature, glucose where ill, haemoglobin and targeted Malaria, HIV/AIDS or Tuberculosis (TB) testing by local epidemiology. Expected finding is moderate wasting without oedema or medical complications; any complication changes classification and urgency.}}",
+      "keywords": [
+        "Weight-for-height",
+        "MUAC",
+        "Oedema check"
+      ]
+    },
+    "treatment": {
+      "nonPharmacological": [],
+      "pharmacological": []
+    },
+    "management": "{{Enrol in supplementary feeding or nutrition programme where available, continue breastfeeding, give nutrient-dense local foods and micronutrient supplementation per local protocol (reference-only, needs-review), treat infection, dehydration and anaemia, and update immunisation and deworming by protocol. Escalate immediately to inpatient therapeutic care for oedema, poor appetite test, medical complications, severe wasting or deterioration; avoid aggressive unsupervised refeeding in a very ill child because of Refeeding syndrome risk.}}\n{{Frequent weight and mid-upper arm circumference follow-up, caregiver feeding counselling, clean water and hygiene, treatment adherence for HIV/AIDS or Tuberculosis (TB), developmental stimulation and social support or food-security referral. Safety-net for fever, diarrhoea, vomiting, swelling or refusal to eat.}}",
+    "prognosis": "{{Most children recover with feeding support and infection treatment, but relapse and progression are common if food insecurity, chronic disease or recurrent infection persist.}}",
+    "filters": {
+      "etiology": [
+        "Food insecurity",
+        "Recurrent infection",
+        "Chronic disease"
+      ],
+      "clinical": [
+        "Wasting",
+        "Reduced MUAC",
+        "Poor appetite"
+      ],
+      "diagnosis": [
+        "Weight-for-height",
+        "MUAC",
+        "Oedema check"
+      ],
+      "treatment": [
+        "Supplementary feeding",
+        "Micronutrients",
+        "Treat infection"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "V47-refeeding-syndrome",
+    "name": "Refeeding syndrome",
+    "etiology": [
+      "{{Restarting nutrition after prolonged starvation, Protein-Energy Malnutrition, Moderate acute malnutrition or major weight loss}}",
+      "{{Alcohol dependence, anorexia-type eating disorder, malabsorption, Celiac Disease or prolonged vomiting}}",
+      "{{Insulin treatment, intravenous glucose or enteral or parenteral feeding without electrolyte replacement}}",
+      "{{Low baseline potassium, phosphate or magnesium and Vitamin B1 Deficiency}}"
+    ],
+    "pathogenesis": "{{Carbohydrate refeeding triggers insulin release, driving phosphate, potassium and magnesium into cells for ATP and tissue synthesis; thiamine demand rises, causing cardiac failure, arrhythmia, respiratory weakness, seizures, delirium and fluid shifts.}}",
+    "morphology": "{{No single tissue lesion; findings are metabolic and organ-based, including myocardial dysfunction, pulmonary oedema, skeletal muscle weakness, rhabdomyolysis in severe phosphate depletion and Wernicke-type brain injury from thiamine deficiency.}}",
+    "clinicalFeatures": "{{Within the first days of refeeding: falling phosphate, potassium or magnesium, oedema, breathlessness, tachycardia, hypotension, arrhythmia, weakness, confusion, seizures or heart failure. Danger signs are chest pain, severe dyspnoea, QT prolongation, reduced consciousness and rapidly falling electrolytes. In children, tachycardia, oedema, irritability and respiratory distress after feeding a severely malnourished child are warnings. Differentials: Heart Failure, septic deterioration, Hypocalcemia, Vitamin B1 Deficiency and fluid overload.}}",
+    "diagnosis": "{{Risk assessment before feeding, baseline and serial phosphate, potassium, magnesium, calcium, glucose, renal function and ECG or cardiac monitoring in high-risk patients. Expected finding is a significant fall in phosphate with or without potassium and magnesium after nutrition starts; normal baseline values do not exclude risk because total-body stores may be depleted.}}",
+    "treatment": "{{Slow the feed rate, replace phosphate, potassium and magnesium aggressively per local protocol using products such as Phosphate Supplement and Potassium Chloride where indicated (reference-only, needs-review), give Thiamine (Vitamin B1) before or with carbohydrate, restrict sodium and fluid if oedematous, and escalate to HDU or ICU for arrhythmia, heart failure, respiratory failure or seizures. Do not stop nutrition indefinitely; restart cautiously with dietitian and senior input once electrolytes stabilise.}}",
+    "management": "{{Daily electrolytes and fluid balance during early refeeding, gradual calorie advancement, multivitamin and trace-element replacement, cardiac and respiratory monitoring, and treatment of the underlying malnutrition, eating disorder, alcohol use or malabsorption. Document a refeeding plan for future admissions.}}",
+    "prognosis": "{{Preventable and reversible when anticipated; delayed recognition can cause fatal arrhythmia or cardiorespiratory failure, especially in severe malnutrition.}}",
+    "notes": "{{Cross-links: Protein-Energy Malnutrition; Moderate acute malnutrition; Vitamin B1 Deficiency; Thiamine (Vitamin B1); Phosphate Supplement; Potassium Chloride; Heart Failure. Hypophosphataemia after refeeding is the hallmark.}}",
+    "filters": {
+      "etiology": [
+        "Starvation",
+        "Refeeding",
+        "Alcohol dependence"
+      ],
+      "clinical": [
+        "Oedema",
+        "Arrhythmia",
+        "Weakness"
+      ],
+      "diagnosis": [
+        "Phosphate",
+        "Potassium",
+        "Magnesium"
+      ],
+      "treatment": [
+        "Electrolyte replacement",
+        "Thiamine",
+        "Slow feeding"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V47-refeeding-syndrome-PAEDS",
+    "name": "Refeeding syndrome",
+    "etiology": "{{Restarting nutrition after prolonged starvation, Protein-Energy Malnutrition, Moderate acute malnutrition or major weight loss}} {{Alcohol dependence, anorexia-type eating disorder, malabsorption, Celiac Disease or prolonged vomiting}} {{Insulin treatment, intravenous glucose or enteral or parenteral feeding without electrolyte replacement}} {{Low baseline potassium, phosphate or magnesium and Vitamin B1 Deficiency}}",
+    "pathogenesis": "{{Carbohydrate refeeding triggers insulin release, driving phosphate, potassium and magnesium into cells for ATP and tissue synthesis; thiamine demand rises, causing cardiac failure, arrhythmia, respiratory weakness, seizures, delirium and fluid shifts.}}",
+    "clinicalFeatures": "{{Within the first days of refeeding: falling phosphate, potassium or magnesium, oedema, breathlessness, tachycardia, hypotension, arrhythmia, weakness, confusion, seizures or heart failure. Danger signs are chest pain, severe dyspnoea, QT prolongation, reduced consciousness and rapidly falling electrolytes. In children, tachycardia, oedema, irritability and respiratory distress after feeding a severely malnourished child are warnings. Differentials: Heart Failure, septic deterioration, Hypocalcemia, Vitamin B1 Deficiency and fluid overload.}}",
+    "diagnosis": {
+      "detailed": "{{Risk assessment before feeding, baseline and serial phosphate, potassium, magnesium, calcium, glucose, renal function and ECG or cardiac monitoring in high-risk patients. Expected finding is a significant fall in phosphate with or without potassium and magnesium after nutrition starts; normal baseline values do not exclude risk because total-body stores may be depleted.}}",
+      "keywords": [
+        "Phosphate",
+        "Potassium",
+        "Magnesium"
+      ]
+    },
+    "treatment": {
+      "nonPharmacological": [],
+      "pharmacological": []
+    },
+    "management": "{{Slow the feed rate, replace phosphate, potassium and magnesium aggressively per local protocol using products such as Phosphate Supplement and Potassium Chloride where indicated (reference-only, needs-review), give Thiamine (Vitamin B1) before or with carbohydrate, restrict sodium and fluid if oedematous, and escalate to HDU or ICU for arrhythmia, heart failure, respiratory failure or seizures. Do not stop nutrition indefinitely; restart cautiously with dietitian and senior input once electrolytes stabilise.}}\n{{Daily electrolytes and fluid balance during early refeeding, gradual calorie advancement, multivitamin and trace-element replacement, cardiac and respiratory monitoring, and treatment of the underlying malnutrition, eating disorder, alcohol use or malabsorption. Document a refeeding plan for future admissions.}}",
+    "prognosis": "{{Preventable and reversible when anticipated; delayed recognition can cause fatal arrhythmia or cardiorespiratory failure, especially in severe malnutrition.}}",
+    "filters": {
+      "etiology": [
+        "Starvation",
+        "Refeeding",
+        "Alcohol dependence"
+      ],
+      "clinical": [
+        "Oedema",
+        "Arrhythmia",
+        "Weakness"
+      ],
+      "diagnosis": [
+        "Phosphate",
+        "Potassium",
+        "Magnesium"
+      ],
+      "treatment": [
+        "Electrolyte replacement",
+        "Thiamine",
+        "Slow feeding"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "V47-underweight",
+    "name": "Underweight",
+    "etiology": [
+      "{{Inadequate intake from poverty, dental pain, dysphagia, depression, eating disorder or neglect}}",
+      "{{Malabsorption from Celiac Disease, Crohn Disease, Chronic Pancreatitis or Cystic Fibrosis}}",
+      "{{Increased demand or loss in Hyperthyroidism, Type 1 Diabetes Mellitus, Tuberculosis (TB), HIV/AIDS, malignancy and chronic infection}}",
+      "{{Constitutional thinness, high activity level or medicine effects}}"
+    ],
+    "pathogenesis": "{{Negative energy balance reduces fat and lean mass, impairing immunity, wound healing, bone health, fertility and temperature regulation; underlying disease determines whether underweight is a stable trait or a danger sign.}}",
+    "morphology": "{{Low BMI for adults or low weight-for-age and BMI centile in children, reduced subcutaneous fat and muscle bulk, temporal wasting in severe disease and signs of the causative disorder such as goitre, lymphadenopathy or chronic lung disease.}}",
+    "clinicalFeatures": "{{Low weight, clothes becoming loose, fatigue, cold intolerance, hair loss, amenorrhoea, recurrent infection, poor wound healing and reduced exercise tolerance. Danger signs are rapid unintentional loss, fever, night sweats, cough, diarrhoea, blood loss, dysphagia, vomiting, lymphadenopathy, suicidal eating-disorder behaviour or electrolyte disturbance. In children, crossing centiles downward, developmental delay or safeguarding concerns require prompt assessment. Differentials: Protein-Energy Malnutrition, Moderate acute malnutrition, Hyperthyroidism, Celiac Disease, Tuberculosis (TB), HIV/AIDS and malignancy.}}",
+    "diagnosis": "{{Weight trajectory and BMI or growth chart, diet, appetite, gastrointestinal, endocrine, infection, mood, eating-disorder, medicine and social history, examination and targeted full blood count, inflammatory markers, thyroid function, glucose, coeliac serology, HIV and tuberculosis testing where indicated. Expected finding is low BMI or falling trajectory; a stable lifelong pattern with normal examination supports constitutional thinness but does not end assessment if symptoms exist.}}",
+    "treatment": "{{Treat the cause, dietitian-led energy and protein enrichment, oral nutritional supplements where appropriate, dental, swallowing and mental-health support, and micronutrient replacement for proven deficiency per local guidance (reference-only, needs-review). Escalate for severe malnutrition, electrolyte abnormality, refeeding risk, eating-disorder medical instability or suspected malignancy or infection. Avoid force-feeding and avoid appetite stimulants without specialist advice.}}",
+    "management": "{{Monitor weight trajectory, function, bone health, mood, eating behaviour and social barriers to food; involve paediatrics, gastroenterology, endocrine, psychiatry, dietetics or social support as indicated. Safety-net for further loss, fever, vomiting, diarrhoea or inability to eat.}}",
+    "prognosis": "{{Constitutional underweight may be benign; disease-related underweight improves only when the cause and nutrition are both addressed, and severe loss increases infection and mortality risk.}}",
+    "notes": "{{Cross-links: Protein-Energy Malnutrition; Moderate acute malnutrition; Refeeding syndrome; Hyperthyroidism; Celiac Disease; Tuberculosis (TB); HIV/AIDS; Failure to Thrive. Underweight is a sign requiring a cause, not a complete diagnosis.}}",
+    "filters": {
+      "etiology": [
+        "Inadequate intake",
+        "Malabsorption",
+        "Chronic infection"
+      ],
+      "clinical": [
+        "Low BMI",
+        "Weight loss",
+        "Fatigue"
+      ],
+      "diagnosis": [
+        "BMI trajectory",
+        "Thyroid function",
+        "Coeliac serology"
+      ],
+      "treatment": [
+        "Dietitian",
+        "Treat cause",
+        "Nutritional supplements"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V47-underweight-PAEDS",
+    "name": "Underweight",
+    "etiology": "{{Inadequate intake from poverty, dental pain, dysphagia, depression, eating disorder or neglect}} {{Malabsorption from Celiac Disease, Crohn Disease, Chronic Pancreatitis or Cystic Fibrosis}} {{Increased demand or loss in Hyperthyroidism, Type 1 Diabetes Mellitus, Tuberculosis (TB), HIV/AIDS, malignancy and chronic infection}} {{Constitutional thinness, high activity level or medicine effects}}",
+    "pathogenesis": "{{Negative energy balance reduces fat and lean mass, impairing immunity, wound healing, bone health, fertility and temperature regulation; underlying disease determines whether underweight is a stable trait or a danger sign.}}",
+    "clinicalFeatures": "{{Low weight, clothes becoming loose, fatigue, cold intolerance, hair loss, amenorrhoea, recurrent infection, poor wound healing and reduced exercise tolerance. Danger signs are rapid unintentional loss, fever, night sweats, cough, diarrhoea, blood loss, dysphagia, vomiting, lymphadenopathy, suicidal eating-disorder behaviour or electrolyte disturbance. In children, crossing centiles downward, developmental delay or safeguarding concerns require prompt assessment. Differentials: Protein-Energy Malnutrition, Moderate acute malnutrition, Hyperthyroidism, Celiac Disease, Tuberculosis (TB), HIV/AIDS and malignancy.}}",
+    "diagnosis": {
+      "detailed": "{{Weight trajectory and BMI or growth chart, diet, appetite, gastrointestinal, endocrine, infection, mood, eating-disorder, medicine and social history, examination and targeted full blood count, inflammatory markers, thyroid function, glucose, coeliac serology, HIV and tuberculosis testing where indicated. Expected finding is low BMI or falling trajectory; a stable lifelong pattern with normal examination supports constitutional thinness but does not end assessment if symptoms exist.}}",
+      "keywords": [
+        "BMI trajectory",
+        "Thyroid function",
+        "Coeliac serology"
+      ]
+    },
+    "treatment": {
+      "nonPharmacological": [],
+      "pharmacological": []
+    },
+    "management": "{{Treat the cause, dietitian-led energy and protein enrichment, oral nutritional supplements where appropriate, dental, swallowing and mental-health support, and micronutrient replacement for proven deficiency per local guidance (reference-only, needs-review). Escalate for severe malnutrition, electrolyte abnormality, refeeding risk, eating-disorder medical instability or suspected malignancy or infection. Avoid force-feeding and avoid appetite stimulants without specialist advice.}}\n{{Monitor weight trajectory, function, bone health, mood, eating behaviour and social barriers to food; involve paediatrics, gastroenterology, endocrine, psychiatry, dietetics or social support as indicated. Safety-net for further loss, fever, vomiting, diarrhoea or inability to eat.}}",
+    "prognosis": "{{Constitutional underweight may be benign; disease-related underweight improves only when the cause and nutrition are both addressed, and severe loss increases infection and mortality risk.}}",
+    "filters": {
+      "etiology": [
+        "Inadequate intake",
+        "Malabsorption",
+        "Chronic infection"
+      ],
+      "clinical": [
+        "Low BMI",
+        "Weight loss",
+        "Fatigue"
+      ],
+      "diagnosis": [
+        "BMI trajectory",
+        "Thyroid function",
+        "Coeliac serology"
+      ],
+      "treatment": [
+        "Dietitian",
+        "Treat cause",
+        "Nutritional supplements"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "V47-vitamin-b2-deficiency",
+    "name": "Vitamin B2 deficiency",
+    "etiology": [
+      "{{Diet low in dairy, eggs, meat and fortified foods, especially with Protein-Energy Malnutrition}}",
+      "{{Malabsorption from Celiac Disease, Crohn Disease or chronic diarrhoea}}",
+      "{{Increased needs in pregnancy, lactation, growth and chronic illness}}",
+      "{{Alcohol dependence and restrictive eating patterns}}"
+    ],
+    "pathogenesis": "{{Riboflavin is required for flavin adenine dinucleotide and flavin mononucleotide redox enzymes; deficiency impairs epithelial turnover, iron mobilisation and metabolism of other B vitamins, producing mucocutaneous and ocular signs.}}",
+    "morphology": "{{Angular cheilitis, glossitis, seborrhoeic dermatitis of nasolabial folds and ears, corneal vascularisation and anaemia in mixed deficiency; lesions often coexist with Vitamin B3 Deficiency and Vitamin B6 deficiency.}}",
+    "clinicalFeatures": "{{Sore red tongue, cracks at mouth corners, lip inflammation, itchy scaly rash around nose and ears, photophobia, eye burning and fatigue. Danger signs are inability to eat, severe weight loss, visual loss, confusion or signs of multiple deficiencies and Moderate acute malnutrition. In children, poor growth, mouth sores and recurrent infection suggest broader undernutrition. Differentials: Vitamin B3 Deficiency, Vitamin B6 deficiency, Iron Deficiency Anemia, Celiac Disease and angular cheilitis from infection or dentures.}}",
+    "diagnosis": "{{Dietary and malabsorption history, mouth, skin and eye examination, full blood count, iron studies and assessment for other micronutrient deficiencies; riboflavin status assays are specialist tests and usually not required. Expected finding is the mucocutaneous pattern in a nutritionally at-risk patient, often with mixed deficiencies.}}",
+    "treatment": "{{Replace with Riboflavin (Vitamin B2) or Multivitamin Preparations per local formulary (reference-only, needs-review), improve diet with dairy, eggs, meat, legumes and fortified foods as culturally and medically appropriate, and treat malabsorption or alcohol dependence. Escalate for severe malnutrition, dehydration, eye involvement or failure to improve, which suggests another diagnosis or ongoing losses.}}",
+    "management": "{{Dietitian review, monitor mouth and skin healing, growth in children, haemoglobin and coexisting deficiencies, and address food insecurity. Counsel that urine may become bright yellow with riboflavin and is usually harmless.}}",
+    "prognosis": "{{Mucocutaneous signs usually improve within days to weeks of replacement and diet correction; recurrence follows persistent dietary restriction or malabsorption.}}",
+    "notes": "{{Cross-links: Riboflavin (Vitamin B2); Vitamin B3 Deficiency; Vitamin B6 deficiency; Protein-Energy Malnutrition; Iron Deficiency Anemia; Celiac Disease. Isolated riboflavin deficiency is uncommon; look for mixed deficiency.}}",
+    "filters": {
+      "etiology": [
+        "Poor diet",
+        "Malabsorption",
+        "Alcohol dependence"
+      ],
+      "clinical": [
+        "Angular cheilitis",
+        "Glossitis",
+        "Seborrhoeic dermatitis"
+      ],
+      "diagnosis": [
+        "Dietary history",
+        "Mouth examination",
+        "Full blood count"
+      ],
+      "treatment": [
+        "Riboflavin",
+        "Dietary improvement",
+        "Treat malabsorption"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V47-vitamin-b2-deficiency-PAEDS",
+    "name": "Vitamin B2 deficiency",
+    "etiology": "{{Diet low in dairy, eggs, meat and fortified foods, especially with Protein-Energy Malnutrition}} {{Malabsorption from Celiac Disease, Crohn Disease or chronic diarrhoea}} {{Increased needs in pregnancy, lactation, growth and chronic illness}} {{Alcohol dependence and restrictive eating patterns}}",
+    "pathogenesis": "{{Riboflavin is required for flavin adenine dinucleotide and flavin mononucleotide redox enzymes; deficiency impairs epithelial turnover, iron mobilisation and metabolism of other B vitamins, producing mucocutaneous and ocular signs.}}",
+    "clinicalFeatures": "{{Sore red tongue, cracks at mouth corners, lip inflammation, itchy scaly rash around nose and ears, photophobia, eye burning and fatigue. Danger signs are inability to eat, severe weight loss, visual loss, confusion or signs of multiple deficiencies and Moderate acute malnutrition. In children, poor growth, mouth sores and recurrent infection suggest broader undernutrition. Differentials: Vitamin B3 Deficiency, Vitamin B6 deficiency, Iron Deficiency Anemia, Celiac Disease and angular cheilitis from infection or dentures.}}",
+    "diagnosis": {
+      "detailed": "{{Dietary and malabsorption history, mouth, skin and eye examination, full blood count, iron studies and assessment for other micronutrient deficiencies; riboflavin status assays are specialist tests and usually not required. Expected finding is the mucocutaneous pattern in a nutritionally at-risk patient, often with mixed deficiencies.}}",
+      "keywords": [
+        "Dietary history",
+        "Mouth examination",
+        "Full blood count"
+      ]
+    },
+    "treatment": {
+      "nonPharmacological": [],
+      "pharmacological": []
+    },
+    "management": "{{Replace with Riboflavin (Vitamin B2) or Multivitamin Preparations per local formulary (reference-only, needs-review), improve diet with dairy, eggs, meat, legumes and fortified foods as culturally and medically appropriate, and treat malabsorption or alcohol dependence. Escalate for severe malnutrition, dehydration, eye involvement or failure to improve, which suggests another diagnosis or ongoing losses.}}\n{{Dietitian review, monitor mouth and skin healing, growth in children, haemoglobin and coexisting deficiencies, and address food insecurity. Counsel that urine may become bright yellow with riboflavin and is usually harmless.}}",
+    "prognosis": "{{Mucocutaneous signs usually improve within days to weeks of replacement and diet correction; recurrence follows persistent dietary restriction or malabsorption.}}",
+    "filters": {
+      "etiology": [
+        "Poor diet",
+        "Malabsorption",
+        "Alcohol dependence"
+      ],
+      "clinical": [
+        "Angular cheilitis",
+        "Glossitis",
+        "Seborrhoeic dermatitis"
+      ],
+      "diagnosis": [
+        "Dietary history",
+        "Mouth examination",
+        "Full blood count"
+      ],
+      "treatment": [
+        "Riboflavin",
+        "Dietary improvement",
+        "Treat malabsorption"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "V47-vitamin-b6-deficiency",
+    "name": "Vitamin B6 deficiency",
+    "etiology": [
+      "{{Isoniazid treatment for Tuberculosis (TB) without pyridoxine cover}}",
+      "{{Poor diet, alcohol dependence, malabsorption and Protein-Energy Malnutrition}}",
+      "{{Medicines that antagonise pyridoxine, including some anticonvulsants and hydralazine-type therapy}}",
+      "{{Increased needs in pregnancy, lactation and chronic illness}}"
+    ],
+    "pathogenesis": "{{Pyridoxal phosphate is a cofactor for amino-acid metabolism, neurotransmitter synthesis and haem production; deficiency causes sideroblastic anaemia, dermatitis, glossitis, Peripheral neuropathy and, in infants or severe cases, seizures. Excess pyridoxine itself can also cause sensory neuropathy.}}",
+    "morphology": "{{Seborrhoeic dermatitis, glossitis, angular cheilitis, sideroblastic bone-marrow changes with ring sideroblasts, and length-dependent axonal neuropathy; mixed B-vitamin deficiency is common.}}",
+    "clinicalFeatures": "{{Burning feet, tingling, numbness, irritability, depression, sore tongue, mouth cracks, scaly rash and anaemia symptoms. Danger signs are seizures, confusion, rapidly progressive weakness, severe anaemia or suicidal mood symptoms. In infants, irritability, poor feeding and seizures require emergency assessment. Differentials: Vitamin B2 deficiency, Vitamin B3 Deficiency, Vitamin B12 Deficiency, Diabetic Neuropathy, Peripheral neuropathy and Sideroblastic Anemia.}}",
+    "diagnosis": "{{Drug history with explicit Isoniazid review, diet and alcohol history, neurological and skin examination, full blood count and film, iron studies and vitamin B12 and folate to exclude mixed deficiency; plasma pyridoxal phosphate is a specialist assay. Expected findings are neuropathy or sideroblastic anaemia in an at-risk patient that improves with replacement.}}",
+    "treatment": "{{Replace with Pyridoxine (Vitamin B6) per local formulary (reference-only, needs-review), continue Isoniazid only with appropriate pyridoxine cover and tuberculosis-team advice, improve diet and treat alcohol dependence or malabsorption. Avoid high-dose prolonged pyridoxine because excess causes sensory neuropathy. Escalate urgently for seizures, severe anaemia, psychosis or progressive weakness.}}",
+    "management": "{{Monitor neuropathy, mood, haemoglobin and adherence to Tuberculosis (TB) therapy, review interacting medicines, dietitian input and food-security support. Document pyridoxine cover whenever Isoniazid is prescribed to an at-risk patient.}}",
+    "prognosis": "{{Dermatitis, anaemia and early neuropathy often improve with replacement; established axonal loss and infant seizure-related injury may recover incompletely.}}",
+    "notes": "{{Cross-links: Pyridoxine (Vitamin B6); Isoniazid; Tuberculosis (TB); Peripheral neuropathy; Sideroblastic Anemia; Vitamin B12 Deficiency. Both deficiency and excess of vitamin B6 can cause neuropathy.}}",
+    "filters": {
+      "etiology": [
+        "Isoniazid",
+        "Poor diet",
+        "Alcohol dependence"
+      ],
+      "clinical": [
+        "Peripheral neuropathy",
+        "Glossitis",
+        "Sideroblastic anaemia"
+      ],
+      "diagnosis": [
+        "Drug history",
+        "Full blood count",
+        "Neurological examination"
+      ],
+      "treatment": [
+        "Pyridoxine",
+        "Dietary improvement",
+        "Review culprit drugs"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V47-vitamin-b6-deficiency-PAEDS",
+    "name": "Vitamin B6 deficiency",
+    "etiology": "{{Isoniazid treatment for Tuberculosis (TB) without pyridoxine cover}} {{Poor diet, alcohol dependence, malabsorption and Protein-Energy Malnutrition}} {{Medicines that antagonise pyridoxine, including some anticonvulsants and hydralazine-type therapy}} {{Increased needs in pregnancy, lactation and chronic illness}}",
+    "pathogenesis": "{{Pyridoxal phosphate is a cofactor for amino-acid metabolism, neurotransmitter synthesis and haem production; deficiency causes sideroblastic anaemia, dermatitis, glossitis, Peripheral neuropathy and, in infants or severe cases, seizures. Excess pyridoxine itself can also cause sensory neuropathy.}}",
+    "clinicalFeatures": "{{Burning feet, tingling, numbness, irritability, depression, sore tongue, mouth cracks, scaly rash and anaemia symptoms. Danger signs are seizures, confusion, rapidly progressive weakness, severe anaemia or suicidal mood symptoms. In infants, irritability, poor feeding and seizures require emergency assessment. Differentials: Vitamin B2 deficiency, Vitamin B3 Deficiency, Vitamin B12 Deficiency, Diabetic Neuropathy, Peripheral neuropathy and Sideroblastic Anemia.}}",
+    "diagnosis": {
+      "detailed": "{{Drug history with explicit Isoniazid review, diet and alcohol history, neurological and skin examination, full blood count and film, iron studies and vitamin B12 and folate to exclude mixed deficiency; plasma pyridoxal phosphate is a specialist assay. Expected findings are neuropathy or sideroblastic anaemia in an at-risk patient that improves with replacement.}}",
+      "keywords": [
+        "Drug history",
+        "Full blood count",
+        "Neurological examination"
+      ]
+    },
+    "treatment": {
+      "nonPharmacological": [],
+      "pharmacological": []
+    },
+    "management": "{{Replace with Pyridoxine (Vitamin B6) per local formulary (reference-only, needs-review), continue Isoniazid only with appropriate pyridoxine cover and tuberculosis-team advice, improve diet and treat alcohol dependence or malabsorption. Avoid high-dose prolonged pyridoxine because excess causes sensory neuropathy. Escalate urgently for seizures, severe anaemia, psychosis or progressive weakness.}}\n{{Monitor neuropathy, mood, haemoglobin and adherence to Tuberculosis (TB) therapy, review interacting medicines, dietitian input and food-security support. Document pyridoxine cover whenever Isoniazid is prescribed to an at-risk patient.}}",
+    "prognosis": "{{Dermatitis, anaemia and early neuropathy often improve with replacement; established axonal loss and infant seizure-related injury may recover incompletely.}}",
+    "filters": {
+      "etiology": [
+        "Isoniazid",
+        "Poor diet",
+        "Alcohol dependence"
+      ],
+      "clinical": [
+        "Peripheral neuropathy",
+        "Glossitis",
+        "Sideroblastic anaemia"
+      ],
+      "diagnosis": [
+        "Drug history",
+        "Full blood count",
+        "Neurological examination"
+      ],
+      "treatment": [
+        "Pyridoxine",
+        "Dietary improvement",
+        "Review culprit drugs"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "V47-vitamin-e-deficiency",
+    "name": "Vitamin E deficiency",
+    "etiology": [
+      "{{Fat malabsorption from Cystic Fibrosis, Celiac Disease, Crohn Disease, chronic cholestasis or pancreatic insufficiency}}",
+      "{{Abetalipoproteinaemia and other inherited lipid transport disorders}}",
+      "{{Very low dietary fat intake with Protein-Energy Malnutrition}}",
+      "{{Prematurity and severe malabsorption in infancy}}"
+    ],
+    "pathogenesis": "{{Vitamin E is a lipid-soluble antioxidant protecting neuronal and retinal membranes; chronic deficiency causes spinocerebellar degeneration, peripheral axonal neuropathy, retinopathy and haemolytic anaemia in infants.}}",
+    "morphology": "{{Posterior column and spinocerebellar tract degeneration, peripheral axonal loss, pigmentary retinopathy and, in inherited disease, acanthocytes and very low cholesterol and triglycerides.}}",
+    "clinicalFeatures": "{{Progressive gait ataxia, loss of vibration and proprioception, absent reflexes, distal weakness, dysarthria, visual field loss or night blindness and, in infants, haemolysis and oedema. Danger signs are falls, rapid weakness, visual loss, severe anaemia or failure to thrive. Differentials: Vitamin B12 Deficiency, Vitamin A Deficiency, Peripheral neuropathy, Friedreich-type ataxia, Multiple Sclerosis (MS) and Cystic Fibrosis complications.}}",
+    "diagnosis": "{{Neurological and eye examination, serum vitamin E interpreted with lipid levels, full blood count and film, fat-soluble vitamin status including Vitamin A Deficiency, Vitamin D Deficiency and Vitamin K Deficiency assessment, liver and pancreatic evaluation and nerve conduction studies where indicated. Expected finding is low vitamin E to lipid ratio with ataxic neuropathy in fat malabsorption.}}",
+    "treatment": "{{Replace with Vitamin E (Tocopherols) per specialist and local formulary guidance (reference-only, needs-review), treat the malabsorption cause, provide pancreatic enzyme or bile-acid management where relevant and replace other fat-soluble vitamins. Escalate for rapid neurological decline, visual loss, severe anaemia or infant haemolysis. Avoid unsupervised high doses because bleeding risk rises, especially with anticoagulants.}}",
+    "management": "{{Neurology, ophthalmology, dietitian and gastroenterology or respiratory follow-up, physiotherapy and falls prevention, lipid and vitamin monitoring, and family screening or genetics referral for inherited lipid disorders.}}",
+    "prognosis": "{{Early replacement can halt progression and partly improve neurology; long-standing ataxia, neuropathy and retinopathy may be irreversible.}}",
+    "notes": "{{Cross-links: Vitamin E (Tocopherols); Cystic Fibrosis; Celiac Disease; Vitamin B12 Deficiency; Vitamin A Deficiency; Peripheral neuropathy. Neurological signs may precede obvious dietary deficiency when fat absorption fails.}}",
+    "filters": {
+      "etiology": [
+        "Fat malabsorption",
+        "Cystic fibrosis",
+        "Abetalipoproteinaemia"
+      ],
+      "clinical": [
+        "Ataxia",
+        "Proprioception loss",
+        "Retinopathy"
+      ],
+      "diagnosis": [
+        "Serum vitamin E",
+        "Lipid profile",
+        "Nerve conduction studies"
+      ],
+      "treatment": [
+        "Vitamin E replacement",
+        "Treat malabsorption",
+        "Physiotherapy"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V47-vitamin-e-deficiency-PAEDS",
+    "name": "Vitamin E deficiency",
+    "etiology": "{{Fat malabsorption from Cystic Fibrosis, Celiac Disease, Crohn Disease, chronic cholestasis or pancreatic insufficiency}} {{Abetalipoproteinaemia and other inherited lipid transport disorders}} {{Very low dietary fat intake with Protein-Energy Malnutrition}} {{Prematurity and severe malabsorption in infancy}}",
+    "pathogenesis": "{{Vitamin E is a lipid-soluble antioxidant protecting neuronal and retinal membranes; chronic deficiency causes spinocerebellar degeneration, peripheral axonal neuropathy, retinopathy and haemolytic anaemia in infants.}}",
+    "clinicalFeatures": "{{Progressive gait ataxia, loss of vibration and proprioception, absent reflexes, distal weakness, dysarthria, visual field loss or night blindness and, in infants, haemolysis and oedema. Danger signs are falls, rapid weakness, visual loss, severe anaemia or failure to thrive. Differentials: Vitamin B12 Deficiency, Vitamin A Deficiency, Peripheral neuropathy, Friedreich-type ataxia, Multiple Sclerosis (MS) and Cystic Fibrosis complications.}}",
+    "diagnosis": {
+      "detailed": "{{Neurological and eye examination, serum vitamin E interpreted with lipid levels, full blood count and film, fat-soluble vitamin status including Vitamin A Deficiency, Vitamin D Deficiency and Vitamin K Deficiency assessment, liver and pancreatic evaluation and nerve conduction studies where indicated. Expected finding is low vitamin E to lipid ratio with ataxic neuropathy in fat malabsorption.}}",
+      "keywords": [
+        "Serum vitamin E",
+        "Lipid profile",
+        "Nerve conduction studies"
+      ]
+    },
+    "treatment": {
+      "nonPharmacological": [],
+      "pharmacological": []
+    },
+    "management": "{{Replace with Vitamin E (Tocopherols) per specialist and local formulary guidance (reference-only, needs-review), treat the malabsorption cause, provide pancreatic enzyme or bile-acid management where relevant and replace other fat-soluble vitamins. Escalate for rapid neurological decline, visual loss, severe anaemia or infant haemolysis. Avoid unsupervised high doses because bleeding risk rises, especially with anticoagulants.}}\n{{Neurology, ophthalmology, dietitian and gastroenterology or respiratory follow-up, physiotherapy and falls prevention, lipid and vitamin monitoring, and family screening or genetics referral for inherited lipid disorders.}}",
+    "prognosis": "{{Early replacement can halt progression and partly improve neurology; long-standing ataxia, neuropathy and retinopathy may be irreversible.}}",
+    "filters": {
+      "etiology": [
+        "Fat malabsorption",
+        "Cystic fibrosis",
+        "Abetalipoproteinaemia"
+      ],
+      "clinical": [
+        "Ataxia",
+        "Proprioception loss",
+        "Retinopathy"
+      ],
+      "diagnosis": [
+        "Serum vitamin E",
+        "Lipid profile",
+        "Nerve conduction studies"
+      ],
+      "treatment": [
+        "Vitamin E replacement",
+        "Treat malabsorption",
+        "Physiotherapy"
+      ]
+    },
+    "population": "paediatric"
   }
 ]

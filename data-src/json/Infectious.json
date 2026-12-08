@@ -9821,5 +9821,295 @@
       ]
     },
     "population": "paediatric"
+  },
+  {
+    "id": "V47-buruli-ulcer",
+    "name": "Buruli ulcer",
+    "etiology": [
+      "{{Mycobacterium ulcerans infection, an environmental mycobacterium associated with wetlands and slow-flowing water in parts of Africa and Australia}}",
+      "{{Exact transmission route is uncertain; minor skin trauma is thought to inoculate the organism}}"
+    ],
+    "pathogenesis": "{{The toxin mycolactone destroys subcutaneous fat and suppresses local immune response, so a painless nodule necroses and ulcerates with extensive undermining while systemic illness is absent.}}",
+    "morphology": "{{A painless nodule, plaque or oedema progresses to an ulcer with undermined edges and a necrotic sloughy base, often on limbs; healing leaves extensive scarring and contractures, and bone involvement occurs in advanced disease.}}",
+    "clinicalFeatures": "{{A chronic painless ulcer, typically in a child or young adult in an endemic area, without fever or lymphadenopathy; disability from scarring, contracture and joint involvement is the main burden.}}",
+    "diagnosis": "{{Clinical suspicion in an endemic setting confirmed by PCR of swabs from the undermined edge, with microscopy, culture or histology where available; X-ray if bone involvement or deformity is suspected, and HIV testing as part of assessment.}}",
+    "treatment": "{{Combination oral antibiotic therapy with rifampicin plus clarithromycin for a defined course under national or WHO-aligned guidance (needs-review for regimen), with wound care, physiotherapy and skin grafting only for large or non-healing defects after antibiotics.}}",
+    "management": "{{Early case detection in endemic communities, disability prevention with splinting and physiotherapy, nutritional support and follow-up for paradoxical reactions during treatment, which do not necessarily mean failure.}}",
+    "prognosis": "{{Early antibiotic treatment heals most lesions without surgery; late disease causes permanent deformity, contracture and disability, though death is rare.}}",
+    "notes": "{{Boundary: distinguish from cutaneous leishmaniasis, yaws, tropical phagedenic ulcer, venous ulcer and pyoderma gangrenosum; painlessness and undermined edges in an endemic area should trigger PCR testing.}}",
+    "filters": {
+      "etiology": [
+        "Mycobacterium ulcerans",
+        "Wetland exposure"
+      ],
+      "clinical": [
+        "Painless ulcer",
+        "Undermined edges"
+      ],
+      "diagnosis": [
+        "PCR",
+        "Skin biopsy"
+      ],
+      "treatment": [
+        "Rifampicin",
+        "Clarithromycin",
+        "Wound care"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V47-buruli-ulcer-PAEDS",
+    "name": "Buruli ulcer",
+    "etiology": "{{Mycobacterium ulcerans infection, an environmental mycobacterium associated with wetlands and slow-flowing water in parts of Africa and Australia}} {{Exact transmission route is uncertain; minor skin trauma is thought to inoculate the organism}}",
+    "pathogenesis": "{{The toxin mycolactone destroys subcutaneous fat and suppresses local immune response, so a painless nodule necroses and ulcerates with extensive undermining while systemic illness is absent.}}",
+    "clinicalFeatures": "{{A chronic painless ulcer, typically in a child or young adult in an endemic area, without fever or lymphadenopathy; disability from scarring, contracture and joint involvement is the main burden.}}",
+    "diagnosis": {
+      "detailed": "{{Clinical suspicion in an endemic setting confirmed by PCR of swabs from the undermined edge, with microscopy, culture or histology where available; X-ray if bone involvement or deformity is suspected, and HIV testing as part of assessment.}}",
+      "keywords": [
+        "PCR",
+        "Skin biopsy"
+      ]
+    },
+    "treatment": {
+      "nonPharmacological": [],
+      "pharmacological": []
+    },
+    "management": "{{Combination oral antibiotic therapy with rifampicin plus clarithromycin for a defined course under national or WHO-aligned guidance (needs-review for regimen), with wound care, physiotherapy and skin grafting only for large or non-healing defects after antibiotics.}}\n{{Early case detection in endemic communities, disability prevention with splinting and physiotherapy, nutritional support and follow-up for paradoxical reactions during treatment, which do not necessarily mean failure.}}",
+    "prognosis": "{{Early antibiotic treatment heals most lesions without surgery; late disease causes permanent deformity, contracture and disability, though death is rare.}}",
+    "filters": {
+      "etiology": [
+        "Mycobacterium ulcerans",
+        "Wetland exposure"
+      ],
+      "clinical": [
+        "Painless ulcer",
+        "Undermined edges"
+      ],
+      "diagnosis": [
+        "PCR",
+        "Skin biopsy"
+      ],
+      "treatment": [
+        "Rifampicin",
+        "Clarithromycin",
+        "Wound care"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "V47-chagas-disease",
+    "name": "Chagas disease",
+    "etiology": [
+      "{{Trypanosoma cruzi infection transmitted by triatomine bugs in the Americas, and also by blood transfusion, organ transplantation, congenital transmission and contaminated food}}",
+      "{{Poverty, rural housing with cracked walls and migration spread risk beyond endemic areas}}"
+    ],
+    "pathogenesis": "{{Acute parasitaemia invades cardiac and smooth-muscle cells; chronic disease is driven by persistent low-grade parasitism and immune-mediated fibrosis of myocardium and autonomic ganglia, causing cardiomyopathy and megaoesophagus or megacolon decades later.}}",
+    "morphology": "{{Myocardial fibrosis with apical aneurysm and conduction-system damage; dilated oesophagus or colon with loss of intramural neurons in digestive forms.}}",
+    "clinicalFeatures": "{{Acute: fever, malaise, unilateral eyelid swelling (Romana sign) or inoculation chancre, usually mild. Chronic: palpitations, syncope, heart failure, thromboembolism, dysphagia and severe constipation, often decades after infection.}}",
+    "diagnosis": "{{Two different serological tests for chronic infection, ECG and echocardiography for staging, and PCR or microscopy in acute, congenital or reactivation disease; screen blood donors and pregnant people from endemic areas per local policy.}}",
+    "treatment": "{{Benznidazole is first-line antiparasitic therapy, with nifurtimox as alternative, offered especially in acute, congenital, childhood and early chronic disease under specialist guidance (needs-review); established cardiomyopathy is treated with standard heart-failure, arrhythmia and anticoagulation care and devices as indicated.}}",
+    "management": "{{Cardiology follow-up, family and congenital screening, counselling on blood and organ donation, and immunosuppression planning because reactivation can occur.}}",
+    "prognosis": "{{Most infected people never develop organ disease; about a third develop cardiomyopathy or digestive disease over decades, and cardiac involvement is the main cause of death.}}",
+    "notes": "{{Boundary: distinguish from other dilated cardiomyopathies and achalasia; a right bundle branch block with left anterior hemiblock in a person from an endemic area should prompt serology.}}",
+    "filters": {
+      "etiology": [
+        "Trypanosoma cruzi",
+        "Triatomine bug"
+      ],
+      "clinical": [
+        "Cardiomyopathy",
+        "Megacolon",
+        "Romana sign"
+      ],
+      "diagnosis": [
+        "Serology",
+        "ECG",
+        "Echocardiography"
+      ],
+      "treatment": [
+        "Benznidazole",
+        "Heart failure therapy"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "clinicalFeatures": "{{Months after exposure there may be itching, urticaria, fever, nausea or dizziness, followed by a burning blister, commonly on the leg or foot, with a visible worm emerging over days to weeks. Pain and immobility can be substantial. Danger signs are spreading cellulitis, abscess, joint involvement, fever with systemic toxicity, or a retained broken worm with worsening inflammation.}}",
+    "diagnosis": "{{Diagnosis is clinical when a characteristic worm emerges from a skin lesion in a person with compatible water exposure; gently obtained worm material can be examined where services exist. Assess tetanus immunisation, secondary infection, joint or bone involvement and function, and notify public-health or eradication authorities because every suspected case matters for surveillance. Differentials include other helminth emergence, foreign body, chronic ulcer and bacterial skin infection.}}",
+    "etiology": [
+      "{{Dracunculus medinensis, acquired by drinking water containing infected copepods}}",
+      "{{Exposure in a remaining endemic focus or historic residence/travel in an endemic area, including parts of Africa}}"
+    ],
+    "filters": {
+      "clinical": [
+        "Emerging skin worm",
+        "Painful blister",
+        "Leg ulcer",
+        "Cellulitis"
+      ],
+      "diagnosis": [
+        "Clinical features",
+        "Exposure history",
+        "Wound assessment"
+      ],
+      "etiology": [
+        "Dracunculus medinensis",
+        "Contaminated drinking water",
+        "Copepod exposure"
+      ],
+      "treatment": [
+        "Slow worm extraction",
+        "Wound care",
+        "Paracetamol",
+        "Supportive care"
+      ]
+    },
+    "id": "V47-dracunculiasis",
+    "management": "{{Keep the lesion clean and covered, prevent the patient entering ponds or wells used for drinking, filter or boil drinking water, and arrange follow-up until the worm is fully expelled and the ulcer heals. Escalate for abscess drainage, septic arthritis, osteomyelitis, contracture or inability to walk, and support disability prevention and community water-source control.}}",
+    "morphology": "{{A skin blister or ulcer with an emerging thin white worm, surrounding oedema and inflammation; dead or calcified worms may remain in soft tissues. Secondary bacterial infection can produce Cellulitis / Erysipelas, Abscess / Furuncle / Carbuncle, Septic (Bacterial) Arthritis or Pyogenic Osteomyelitis.}}",
+    "name": "Dracunculiasis",
+    "notes": "{{Cross-links: Dracunculus medinensis, Cellulitis / Erysipelas, Abscess / Furuncle / Carbuncle, Tetanus, Septic (Bacterial) Arthritis, Pyogenic Osteomyelitis. Do not pull forcefully or cut the worm; breakage worsens inflammation and delays healing.}}",
+    "pathogenesis": "{{Larvae released from digested copepods penetrate the gut and mature in connective tissues over about a year. The gravid female migrates to skin, usually of the lower limb, forms a painful blister and releases larvae when the lesion contacts water, completing transmission if copepods ingest them.}}",
+    "population": "adult",
+    "prognosis": "{{Most patients recover after complete extraction and wound healing, but weeks of pain and lost work are common and secondary infection or joint damage can cause lasting disability. The disease is near eradication, so imported or residual cases require containment and reporting.}}",
+    "treatment": "{{There is no reliably curative antiparasitic drug; treatment is slow, gentle extraction by winding the emerging worm a little each day on a stick or gauze without breaking it, with clean wound care and Paracetamol for pain (needs-review). Treat secondary bacterial infection promptly, update Tetanus protection, and avoid immersion of the lesion in drinking-water sources.}}"
+  },
+  {
+    "id": "V47-dracunculiasis-PAEDS",
+    "name": "Dracunculiasis",
+    "etiology": "{{Dracunculus medinensis, acquired by drinking water containing infected copepods}} {{Exposure in a remaining endemic focus or historic residence/travel in an endemic area, including parts of Africa}}",
+    "pathogenesis": "{{Larvae released from digested copepods penetrate the gut and mature in connective tissues over about a year. The gravid female migrates to skin, usually of the lower limb, forms a painful blister and releases larvae when the lesion contacts water, completing transmission if copepods ingest them.}}",
+    "clinicalFeatures": "{{Months after exposure there may be itching, urticaria, fever, nausea or dizziness, followed by a burning blister, commonly on the leg or foot, with a visible worm emerging over days to weeks. Pain and immobility can be substantial. Danger signs are spreading cellulitis, abscess, joint involvement, fever with systemic toxicity, or a retained broken worm with worsening inflammation.}}",
+    "diagnosis": {
+      "detailed": "{{Diagnosis is clinical when a characteristic worm emerges from a skin lesion in a person with compatible water exposure; gently obtained worm material can be examined where services exist. Assess tetanus immunisation, secondary infection, joint or bone involvement and function, and notify public-health or eradication authorities because every suspected case matters for surveillance. Differentials include other helminth emergence, foreign body, chronic ulcer and bacterial skin infection.}}",
+      "keywords": [
+        "Clinical features",
+        "Exposure history",
+        "Wound assessment"
+      ]
+    },
+    "treatment": {
+      "nonPharmacological": [],
+      "pharmacological": []
+    },
+    "management": "{{There is no reliably curative antiparasitic drug; treatment is slow, gentle extraction by winding the emerging worm a little each day on a stick or gauze without breaking it, with clean wound care and Paracetamol for pain (needs-review). Treat secondary bacterial infection promptly, update Tetanus protection, and avoid immersion of the lesion in drinking-water sources.}}\n{{Keep the lesion clean and covered, prevent the patient entering ponds or wells used for drinking, filter or boil drinking water, and arrange follow-up until the worm is fully expelled and the ulcer heals. Escalate for abscess drainage, septic arthritis, osteomyelitis, contracture or inability to walk, and support disability prevention and community water-source control.}}",
+    "prognosis": "{{Most patients recover after complete extraction and wound healing, but weeks of pain and lost work are common and secondary infection or joint damage can cause lasting disability. The disease is near eradication, so imported or residual cases require containment and reporting.}}",
+    "filters": {
+      "clinical": [
+        "Emerging skin worm",
+        "Painful blister",
+        "Leg ulcer",
+        "Cellulitis"
+      ],
+      "diagnosis": [
+        "Clinical features",
+        "Exposure history",
+        "Wound assessment"
+      ],
+      "etiology": [
+        "Dracunculus medinensis",
+        "Contaminated drinking water",
+        "Copepod exposure"
+      ],
+      "treatment": [
+        "Slow worm extraction",
+        "Wound care",
+        "Paracetamol",
+        "Supportive care"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "clinicalFeatures": "{{The classic presentation is a chronic hand or forearm nodule or ulcer after gardening, farming or thorn injury, followed by a chain of nodules up the limb. Fixed cutaneous plaques, joint pain and swelling, cough, fever, weight loss or widespread skin lesions suggest deeper disease. Danger signs are rapid spread, immunosuppression, eye or central nervous system symptoms, and destructive joint involvement.}}",
+    "diagnosis": "{{Take a detailed soil, plant, timber and animal exposure history and send aspirate, biopsy or swab material for fungal culture and histopathology; bacterial culture helps exclude mimics. Assess HIV status and other immunosuppression when disease is extensive, and image painful joints or chest symptoms. Differentials include cutaneous leishmaniasis, Mycobacterium marinum infection, Tuberculosis (TB), bacterial lymphangitis, Cellulitis / Erysipelas and other deep fungal infections.}}",
+    "etiology": [
+      "{{Sporothrix schenckii species complex, a dimorphic fungus in soil, decaying vegetation, thorns, sphagnum moss and timber}}",
+      "{{Traumatic inoculation through skin, occasionally inhalation or animal-associated transmission, especially cat scratches or bites in some regions}}"
+    ],
+    "filters": {
+      "clinical": [
+        "Skin nodule",
+        "Lymphocutaneous spread",
+        "Chronic ulcer",
+        "Joint swelling"
+      ],
+      "diagnosis": [
+        "Fungal culture",
+        "Skin biopsy",
+        "Exposure history",
+        "HIV test"
+      ],
+      "etiology": [
+        "Sporothrix schenckii",
+        "Soil exposure",
+        "Thorn injury",
+        "Animal scratch"
+      ],
+      "treatment": [
+        "Itraconazole",
+        "Amphotericin",
+        "Supportive care"
+      ]
+    },
+    "id": "V47-sporotrichosis",
+    "management": "{{Arrange dermatology, infectious-disease or mycology follow-up, monitor liver tests and drug interactions during azole therapy, protect wounds and review response over weeks rather than days. Escalate urgently for dissemination, meningitis, septic joint, ocular disease or failure to improve, and advise gloves and protective clothing for soil and plant work.}}",
+    "morphology": "{{A painless or mildly tender papule or nodule at the inoculation site ulcerates, with further nodules along draining lymphatics. Histology shows suppurative granulomas; yeast forms may be sparse and cigar-shaped, so culture is more sensitive than microscopy.}}",
+    "name": "Sporotrichosis",
+    "notes": "{{Cross-links: Sporothrix schenckii, Itraconazole, Amphotericin, Fluconazole, Cellulitis / Erysipelas, Tuberculosis (TB). A negative microscopy result does not exclude sporotrichosis; culture and exposure history are central.}}",
+    "pathogenesis": "{{Fungal conidia enter through minor skin trauma and convert to yeast forms in tissue, producing a chronic granulomatous infection. Lymphocutaneous disease spreads proximally along lymphatics, while impaired cell-mediated immunity permits osteoarticular, pulmonary or disseminated infection.}}",
+    "population": "adult",
+    "prognosis": "{{Lymphocutaneous disease usually cures with prolonged antifungal therapy, although scarring may remain. Osteoarticular and disseminated disease relapse more often and can be fatal in advanced immunosuppression if treatment is delayed.}}",
+    "treatment": "{{Itraconazole is the usual first-line treatment for lymphocutaneous and many osteoarticular cases, continued beyond lesion resolution under specialist guidance (needs-review). Severe, pulmonary, meningeal or disseminated disease generally needs Amphotericin initially followed by an azole, while Fluconazole is less effective and reserved for selected intolerance; local heat or potassium iodide are alternatives only where modern antifungals are unavailable (needs-review).}}"
+  },
+  {
+    "id": "V47-sporotrichosis-PAEDS",
+    "name": "Sporotrichosis",
+    "etiology": "{{Sporothrix schenckii species complex, a dimorphic fungus in soil, decaying vegetation, thorns, sphagnum moss and timber}} {{Traumatic inoculation through skin, occasionally inhalation or animal-associated transmission, especially cat scratches or bites in some regions}}",
+    "pathogenesis": "{{Fungal conidia enter through minor skin trauma and convert to yeast forms in tissue, producing a chronic granulomatous infection. Lymphocutaneous disease spreads proximally along lymphatics, while impaired cell-mediated immunity permits osteoarticular, pulmonary or disseminated infection.}}",
+    "clinicalFeatures": "{{The classic presentation is a chronic hand or forearm nodule or ulcer after gardening, farming or thorn injury, followed by a chain of nodules up the limb. Fixed cutaneous plaques, joint pain and swelling, cough, fever, weight loss or widespread skin lesions suggest deeper disease. Danger signs are rapid spread, immunosuppression, eye or central nervous system symptoms, and destructive joint involvement.}}",
+    "diagnosis": {
+      "detailed": "{{Take a detailed soil, plant, timber and animal exposure history and send aspirate, biopsy or swab material for fungal culture and histopathology; bacterial culture helps exclude mimics. Assess HIV status and other immunosuppression when disease is extensive, and image painful joints or chest symptoms. Differentials include cutaneous leishmaniasis, Mycobacterium marinum infection, Tuberculosis (TB), bacterial lymphangitis, Cellulitis / Erysipelas and other deep fungal infections.}}",
+      "keywords": [
+        "Fungal culture",
+        "Skin biopsy",
+        "Exposure history",
+        "HIV test"
+      ]
+    },
+    "treatment": {
+      "nonPharmacological": [],
+      "pharmacological": []
+    },
+    "management": "{{Itraconazole is the usual first-line treatment for lymphocutaneous and many osteoarticular cases, continued beyond lesion resolution under specialist guidance (needs-review). Severe, pulmonary, meningeal or disseminated disease generally needs Amphotericin initially followed by an azole, while Fluconazole is less effective and reserved for selected intolerance; local heat or potassium iodide are alternatives only where modern antifungals are unavailable (needs-review).}}\n{{Arrange dermatology, infectious-disease or mycology follow-up, monitor liver tests and drug interactions during azole therapy, protect wounds and review response over weeks rather than days. Escalate urgently for dissemination, meningitis, septic joint, ocular disease or failure to improve, and advise gloves and protective clothing for soil and plant work.}}",
+    "prognosis": "{{Lymphocutaneous disease usually cures with prolonged antifungal therapy, although scarring may remain. Osteoarticular and disseminated disease relapse more often and can be fatal in advanced immunosuppression if treatment is delayed.}}",
+    "filters": {
+      "clinical": [
+        "Skin nodule",
+        "Lymphocutaneous spread",
+        "Chronic ulcer",
+        "Joint swelling"
+      ],
+      "diagnosis": [
+        "Fungal culture",
+        "Skin biopsy",
+        "Exposure history",
+        "HIV test"
+      ],
+      "etiology": [
+        "Sporothrix schenckii",
+        "Soil exposure",
+        "Thorn injury",
+        "Animal scratch"
+      ],
+      "treatment": [
+        "Itraconazole",
+        "Amphotericin",
+        "Supportive care"
+      ]
+    },
+    "population": "paediatric"
   }
 ]

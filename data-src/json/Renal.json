@@ -1901,5 +1901,606 @@
       "treatment": []
     },
     "population": "adult"
+  },
+  {
+    "id": "V47-acute-kidney-injury-on-chronic-kidney-disease",
+    "name": "Acute kidney injury on chronic kidney disease",
+    "etiology": [
+      "{{Sepsis, hypovolaemia, hypotension or heart failure on CKD}}",
+      "{{Nephrotoxins: NSAIDs, aminoglycosides, contrast, ACE inhibitor/ARB during illness}}",
+      "{{Urinary obstruction, retention or rapidly progressive glomerular disease}}",
+      "{{Diarrhoea/vomiting, poor intake or over-diuresis}}"
+    ],
+    "pathogenesis": "{{Acute fall in kidney function superimposed on chronic kidney disease, where reduced renal reserve makes small insults cause large creatinine rises and slower recovery. Each episode accelerates CKD progression and increases risks of hyperkalaemia, acidosis, fluid overload and dialysis.}}",
+    "morphology": "{{Kidneys are often small/echogenic from CKD, with superimposed tubular injury, interstitial nephritis, obstruction/hydronephrosis or glomerular inflammation depending on cause. Urinalysis may show blood/protein in intrinsic disease or bland sediment in pre-renal injury.}}",
+    "clinicalFeatures": "{{Rising creatinine, oliguria, fluid overload, breathlessness, nausea, confusion, hyperkalaemia or metabolic acidosis, sometimes with fever, rash, haematuria or retention. Danger signs are pulmonary oedema, severe hyperkalaemia/ECG changes, refractory acidosis, uraemic pericarditis/encephalopathy or anuria.}}",
+    "diagnosis": "{{Compare creatinine with baseline and stage AKI, medication and illness review, fluid status, bladder scan, urinalysis/culture, U&E, bicarbonate, calcium/phosphate, FBC, ECG if hyperkalaemic and renal ultrasound for obstruction/size; immunology/biopsy referral if haematuria, proteinuria, rash or unexplained progression. Differentials include CKD progression alone, obstruction and cardiorenal syndrome.}}",
+    "treatment": "{{Treat precipitant urgently: fluids only if hypovolaemic and not overloaded, stop/review nephrotoxins and renally cleared drugs, relieve obstruction, treat sepsis/heart failure and correct hyperkalaemia/acidosis per protocol. Nephrology referral for severe, unclear, glomerular or dialysis-threatening AKI; dialysis for refractory overload, hyperkalaemia, acidosis or uraemic complications.}}",
+    "management": "{{Monitor creatinine, potassium, fluid balance and weights, restart ACE inhibitor/ARB/diuretics cautiously after recovery, sick-day guidance, vaccination and CKD optimisation, and document new baseline.}}",
+    "prognosis": "{{Recovery is often incomplete; AKI on CKD predicts faster progression to kidney failure, cardiovascular events and death, especially with repeated episodes.}}",
+    "notes": "{{Do not assume a raised creatinine is just CKD without checking baseline, medicines, sepsis and obstruction. Recheck creatinine after discharge to establish recovery and new baseline.}}",
+    "filters": {
+      "etiology": [],
+      "clinical": [],
+      "diagnosis": [],
+      "treatment": []
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V47-bladder-cancer",
+    "name": "Bladder cancer",
+    "etiology": [
+      "{{Tobacco smoking}}",
+      "{{Occupational aromatic amines, dyes, rubber, leather or paint exposure}}",
+      "{{Chronic bladder irritation, schistosomiasis or pelvic radiation}}",
+      "{{Cyclophosphamide exposure and family/genetic susceptibility}}"
+    ],
+    "pathogenesis": "{{Mostly urothelial carcinoma arising from carcinogen-exposed bladder lining; non-muscle-invasive tumours recur frequently, while muscle-invasive disease spreads to nodes, bone, liver and lungs. Squamous carcinoma is linked more to chronic irritation/schistosomiasis.}}",
+    "morphology": "{{Papillary or sessile bladder tumour, carcinoma in situ as flat erythematous patches, invasion through lamina propria into detrusor in advanced disease, hydronephrosis from ureteric obstruction and nodal/distant metastases.}}",
+    "clinicalFeatures": "{{Painless visible haematuria is classic; irritative voiding, recurrent UTI, pelvic pain, weight loss, flank pain or leg oedema suggest advanced disease. Danger signs are clot retention, severe anaemia, obstruction/AKI or sepsis from infected obstructed kidney.}}",
+    "diagnosis": "{{Urgent urology referral for visible haematuria or persistent non-visible haematuria per pathway: urinalysis/culture, FBC, renal function, cystoscopy with biopsy/TURBT for staging, CT urogram and staging CT/MRI where indicated; urine cytology is adjunctive. Differentials include UTI, stones, BPH, glomerular haematuria and prostate cancer.}}",
+    "treatment": "{{Non-muscle-invasive disease: complete TURBT, risk-stratified intravesical chemotherapy or BCG and surveillance cystoscopy. Muscle-invasive/metastatic disease: neoadjuvant chemotherapy and radical cystectomy or bladder-preserving chemoradiation in selected patients, systemic immunotherapy/targeted therapy per oncology protocol; relieve obstruction and treat anaemia/infection.}}",
+    "management": "{{Smoking cessation, surveillance for recurrence, urinary diversion/stoma education where relevant, renal function monitoring, palliative care for advanced disease and rapid review for haematuria or retention.}}",
+    "prognosis": "{{Prognosis depends on stage/grade: low-risk non-muscle-invasive disease has high survival but recurrence is common; muscle-invasive/metastatic disease has substantially worse survival.}}",
+    "notes": "{{Visible haematuria in an adult is bladder cancer until proved otherwise, even if UTI is also present. Smoking cessation and occupational exposure history remain relevant after diagnosis.}}",
+    "filters": {
+      "etiology": [],
+      "clinical": [],
+      "diagnosis": [],
+      "treatment": []
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V47-chronic-kidney-disease-mineral-and-bone-disorder",
+    "name": "Chronic kidney disease-mineral and bone disorder",
+    "etiology": [
+      "{{Progressive CKD with phosphate retention and reduced calcitriol synthesis}}",
+      "{{Secondary/tertiary hyperparathyroidism}}",
+      "{{Calcium/vitamin D imbalance and metabolic acidosis}}",
+      "{{Diabetes, ageing, steroids and immobility worsening bone disease}}"
+    ],
+    "pathogenesis": "{{Systemic disorder of mineral metabolism, bone turnover and vascular calcification in CKD: falling kidney function reduces phosphate excretion and active vitamin D, causing hypocalcaemia tendency, raised PTH, abnormal bone remodelling and extraskeletal calcification. It links fractures with cardiovascular mortality.}}",
+    "morphology": "{{High- or low-turnover bone disease, osteitis fibrosa, osteomalacia/adynamic bone, parathyroid hyperplasia, vascular/valvular calcification and calciphylaxis in severe cases. Imaging may show subperiosteal resorption, rugger-jersey spine or fractures.}}",
+    "clinicalFeatures": "{{Often asymptomatic early; bone pain, fractures, proximal weakness, pruritus, restless legs and growth failure in children occur later. Danger signs are painful necrotic skin lesions suggesting calciphylaxis, severe hypercalcaemia/hypocalcaemia, fracture or rapidly rising PTH/phosphate.}}",
+    "diagnosis": "{{Trend calcium, phosphate, PTH, alkaline phosphatase, vitamin D, bicarbonate and renal function rather than single values; assess diet, medicines, fracture risk and DEXA/imaging or bone biopsy only specialist-led. Differentials include primary hyperparathyroidism, vitamin D deficiency, myeloma and Paget disease.}}",
+    "treatment": "{{Dietary phosphate moderation, phosphate binders with meals, native/active vitamin D and calcimimetics per nephrology protocol, correction of acidosis and avoidance of excess calcium loading; parathyroidectomy for severe refractory tertiary hyperparathyroidism. Treat calciphylaxis as emergency specialist care.}}",
+    "management": "{{Regular mineral/PTH monitoring by CKD stage, exercise and falls prevention, cardiovascular risk reduction, medicine review and transplant/dialysis planning where relevant.}}",
+    "prognosis": "{{Progresses with CKD and increases fracture, cardiovascular events and mortality; biochemical control reduces complications but established vascular calcification may not reverse.}}",
+    "notes": "{{Normal calcium does not exclude CKD-MBD; phosphate, PTH and trends matter. Review calcium-based binders, vitamin D analogues and calcimimetics together, not in isolation.}}",
+    "filters": {
+      "etiology": [],
+      "clinical": [],
+      "diagnosis": [],
+      "treatment": []
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V47-chronic-urinary-retention",
+    "name": "Chronic urinary retention",
+    "etiology": [
+      "{{Benign prostatic enlargement or urethral stricture}}",
+      "{{Neurogenic bladder, diabetes or anticholinergic/opioid medicines}}",
+      "{{Pelvic malignancy, prolapse or severe constipation}}",
+      "{{Detrusor underactivity after repeated overdistension}}"
+    ],
+    "pathogenesis": "{{Persistent incomplete bladder emptying with high post-void residual, from outlet obstruction, detrusor underactivity or both. Chronic overdistension impairs detrusor contractility and transmits pressure to kidneys, causing hydronephrosis, infection and renal failure.}}",
+    "morphology": "{{Distended thick-walled/trabeculated bladder, diverticula, stones, hydronephrosis and renal cortical thinning in advanced cases; prostate enlargement or stricture may be present. Post-void residual is persistently elevated.}}",
+    "clinicalFeatures": "{{Weak stream, hesitancy, nocturia, overflow incontinence, recurrent UTI, palpable bladder, constipation or painless retention with AKI. Danger signs are anuria, fever/sepsis, severe pain, haematuria, vomiting or hyperkalaemia.}}",
+    "diagnosis": "{{Bladder scan/post-void residual, urinalysis/culture, creatinine/electrolytes, prostate and neurological examination, medicine review and renal tract ultrasound for hydronephrosis; uroflowmetry, cystoscopy or urodynamics via urology where cause is unclear. Differentials include acute retention, overactive bladder, UTI and cauda equina syndrome.}}",
+    "treatment": "{{Catheterise for painful retention, AKI, hydronephrosis, sepsis or very high residual, with careful monitoring for post-obstructive diuresis; treat infection/constipation and stop precipitating medicines. Definitive care may be alpha-blocker, prostate surgery, stricture treatment, intermittent self-catheterisation or long-term catheter per urology.}}",
+    "management": "{{Bladder diary, timed/double voiding, catheter care and blockage plan, renal function and ultrasound follow-up, and urgent review for fever, no drainage or recurrent retention.}}",
+    "prognosis": "{{Early decompression can recover renal function; long-standing overdistension may leave permanent detrusor failure and CKD.}}",
+    "notes": "{{Painless chronic retention is easily missed in older adults, diabetes and neurological disease; scan the bladder in unexplained AKI or recurrent UTI.}}",
+    "filters": {
+      "etiology": [],
+      "clinical": [],
+      "diagnosis": [],
+      "treatment": []
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V47-cystitis",
+    "name": "Cystitis",
+    "etiology": [
+      "{{Escherichia coli and other uropathogens ascending from perineum}}",
+      "{{Sexual activity, spermicides, pregnancy or postmenopausal oestrogen deficiency}}",
+      "{{Diabetes, catheter, urinary retention or incomplete emptying}}",
+      "{{Prior UTI and antimicrobial resistance}}"
+    ],
+    "pathogenesis": "{{Inflammation of bladder mucosa, usually bacterial infection confined to lower urinary tract. Host defences and voiding normally clear organisms; adherence factors, residual urine and mucosal changes permit invasion and symptoms without kidney involvement.}}",
+    "morphology": "{{Erythematous, oedematous bladder mucosa with neutrophil infiltration; haemorrhagic cystitis may show diffuse bleeding. Upper tracts are normal unless obstruction, reflux or ascending infection coexists.}}",
+    "clinicalFeatures": "{{Dysuria, frequency, urgency, suprapubic pain, cloudy/offensive urine and sometimes visible haematuria, usually without fever or loin pain. Danger signs are fever, rigors, flank pain/vomiting suggesting pyelonephritis, retention, pregnancy, male sex, catheter, immunosuppression or sepsis.}}",
+    "diagnosis": "{{History and examination, pregnancy test where relevant, dipstick only as adjunct in appropriate groups, urine culture before antibiotics in pregnancy, men, recurrence, treatment failure, catheter or complicated features; renal tests/imaging if obstruction or systemic illness. Differentials include STI/urethritis, vaginitis, interstitial cystitis, stones, overactive bladder and prostatitis.}}",
+    "treatment": "{{Analgesia, fluids to thirst and a first-line oral antibiotic per local resistance protocol for uncomplicated cystitis, adjusted by culture; longer/specialist regimens in pregnancy, men or complicated infection. Avoid antibiotics for asymptomatic bacteriuria except pregnancy or before certain urological procedures.}}",
+    "management": "{{Safety-net for fever/flank pain or no improvement in 48 hours, review recurrent UTI triggers, vaginal oestrogen where appropriate, catheter avoidance/care and investigation for retention, stones or diabetes if recurrent/complicated.}}",
+    "prognosis": "{{Usually resolves in days; recurrence is common, and progression to pyelonephritis is uncommon in uncomplicated cases but risk rises with obstruction, pregnancy, diabetes and retention.}}",
+    "notes": "{{Dysuria in young sexually active patients may be chlamydia or vaginitis; do not let a positive dipstick end the assessment. Persistent sterile pyuria needs STI, stone, tuberculosis or interstitial cystitis consideration.}}",
+    "filters": {
+      "etiology": [],
+      "clinical": [],
+      "diagnosis": [],
+      "treatment": []
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V47-emphysematous-pyelonephritis",
+    "name": "Emphysematous pyelonephritis",
+    "etiology": [
+      "{{Diabetes mellitus with poor glycaemic control}}",
+      "{{Urinary obstruction, stones or neurogenic bladder}}",
+      "{{Escherichia coli, Klebsiella or other gas-forming organisms}}",
+      "{{Immunosuppression or chronic kidney disease}}"
+    ],
+    "pathogenesis": "{{Necrotising gas-forming infection of renal parenchyma and perirenal tissues, where hyperglycaemia, impaired perfusion and obstruction allow bacterial fermentation and tissue destruction. It rapidly progresses to sepsis, renal loss and death without source control.}}",
+    "morphology": "{{Gas within renal parenchyma/collecting system, enlarged oedematous kidney, abscess, necrosis and perinephric extension on CT; thrombosed vessels and destroyed parenchyma in advanced disease.}}",
+    "clinicalFeatures": "{{Fever, flank pain, vomiting, dysuria, hyperglycaemia/ketosis, hypotension and sepsis in a diabetic patient, sometimes crepitus or pneumaturia. Danger signs are shock, oliguria/AKI, altered consciousness, severe acidosis or failure to improve on antibiotics.}}",
+    "diagnosis": "{{Emergency ABCDE, cultures, lactate, glucose/ketones, U&E/creatinine, FBC, coagulation and urinalysis; contrast CT abdomen/pelvis is diagnostic for gas and extent, with ultrasound only if CT delayed. Differentials include pyelonephritis, perinephric abscess, emphysematous cystitis and obstructed infected kidney.}}",
+    "treatment": "{{Immediate broad-spectrum IV antibiotics per local protocol, resuscitation, insulin/glycaemic control, bladder catheterisation and urgent urology/interventional radiology for percutaneous drainage or ureteric stent; nephrectomy for extensive necrosis, uncontrolled sepsis or non-functioning kidney. Critical-care referral early.}}",
+    "management": "{{Close monitoring of sepsis, renal function and glucose, repeat imaging if not improving, diabetes optimisation, stone/obstruction management and follow-up renal function after recovery.}}",
+    "prognosis": "{{Life-threatening with high mortality when diagnosis/source control is delayed; early drainage and antibiotics improve survival and may preserve kidney.}}",
+    "notes": "{{Think of this in a diabetic patient with pyelonephritis who is shocked, obstructed or not improving; plain X-ray/ultrasound can miss parenchymal gas.}}",
+    "filters": {
+      "etiology": [],
+      "clinical": [],
+      "diagnosis": [],
+      "treatment": []
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V47-glomerulonephritis",
+    "name": "Glomerulonephritis",
+    "etiology": [
+      "{{IgA nephropathy, lupus, ANCA vasculitis or anti-GBM disease}}",
+      "{{Post-infectious, hepatitis/HIV-associated or cryoglobulinaemic disease}}",
+      "{{Drugs, malignancy or complement dysregulation}}",
+      "{{Genetic basement-membrane disease in some forms}}"
+    ],
+    "pathogenesis": "{{Umbrella term for immune-mediated glomerular inflammation causing haematuria, proteinuria, hypertension and variable renal impairment. Patterns range from nephritic syndrome with active urinary sediment to rapidly progressive crescentic disease or nephrotic presentations, so cause and tempo determine urgency.}}",
+    "morphology": "{{Glomerular hypercellularity, crescents, necrosis, immune deposits or basement-membrane changes on biopsy; kidneys may be normal-sized early and shrunken in chronic scarring. Urine shows dysmorphic red cells/red-cell casts and proteinuria.}}",
+    "clinicalFeatures": "{{Visible or non-visible haematuria, frothy urine, oedema, hypertension, oliguria, fatigue or systemic features such as rash, arthritis, sinus/lung disease or purpura. Danger signs are rapidly rising creatinine, severe hypertension, pulmonary haemorrhage, nephrotic complications or uraemic symptoms.}}",
+    "diagnosis": "{{Urinalysis and microscopy, urine protein/creatinine ratio, creatinine trend, BP, FBC, complement, immunoglobulins, ANA, ANCA, anti-GBM, hepatitis/HIV and other targeted serology; renal ultrasound and urgent nephrology for kidney biopsy where indicated. Differentials include UTI, stones, bladder/prostate disease, tubular injury and isolated thin basement membrane disease.}}",
+    "treatment": "{{Treat cause and tempo: BP/proteinuria control with ACE inhibitor/ARB where appropriate, diuretics for overload, and immunosuppression/plasma exchange only specialist-led for vasculitis, anti-GBM, lupus or other defined disease. Avoid nephrotoxins and treat infection triggers.}}",
+    "management": "{{Long-term nephrology follow-up of creatinine, proteinuria, BP and cardiovascular risk, vaccination/infection prophylaxis during immunosuppression, pregnancy planning and dialysis/transplant education if progressive.}}",
+    "prognosis": "{{Highly variable: some remit, others progress to kidney failure; crescentic/rapidly progressive disease can destroy renal function in days to weeks.}}",
+    "notes": "{{Glomerulonephritis is not a final diagnosis; name the pattern, cause, activity and chronicity whenever possible. Blood pressure, proteinuria and creatinine trend are core severity markers at every review.}}",
+    "filters": {
+      "etiology": [],
+      "clinical": [],
+      "diagnosis": [],
+      "treatment": []
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V47-lupus-nephritis",
+    "name": "Lupus nephritis",
+    "etiology": [
+      "{{Systemic lupus erythematosus with immune-complex deposition}}",
+      "{{Anti-dsDNA/complement activation and genetic susceptibility}}",
+      "{{Infection, pregnancy or stopping immunosuppression triggering flare}}",
+      "{{Hypertension and proteinuria accelerating damage}}"
+    ],
+    "pathogenesis": "{{Immune-complex glomerulonephritis in SLE, classified by biopsy pattern from mesangial to proliferative, membranous and advanced sclerosing disease. Active proliferative lesions cause haematuria, proteinuria, hypertension and renal failure; chronic scarring determines irreversibility.}}",
+    "morphology": "{{Glomerular immune deposits, hypercellularity, crescents/necrosis in proliferative classes, membranous thickening in class V, interstitial fibrosis/tubular atrophy in chronic damage; extrarenal lupus features may coexist.}}",
+    "clinicalFeatures": "{{Frothy urine, oedema, hypertension, haematuria, rising creatinine and active SLE features such as rash, arthritis, serositis, cytopenias or fever. Danger signs are rapidly progressive renal failure, nephrotic syndrome with thrombosis/infection, severe hypertension, pulmonary haemorrhage or sepsis on immunosuppression.}}",
+    "diagnosis": "{{Urinalysis/microscopy, urine protein quantification, creatinine trend, BP, FBC, complement C3/C4, anti-dsDNA, antiphospholipid antibodies and infection screen; urgent nephrology/rheumatology and kidney biopsy unless contraindicated to classify activity/chronicity. Differentials include other glomerulonephritis, thrombotic microangiopathy, pre-eclampsia in pregnancy and drug-induced interstitial nephritis.}}",
+    "treatment": "{{Immunosuppression per specialist protocol, commonly glucocorticoids with mycophenolate or cyclophosphamide for proliferative disease and maintenance therapy, plus hydroxychloroquine unless contraindicated; BP/proteinuria control, statin, vaccination and infection/bone protection. Plasma exchange only for selected catastrophic/antiphospholipid or anti-GBM overlap cases.}}",
+    "management": "{{Monitor urine protein, creatinine, complement/dsDNA, BP, blood counts and drug toxicity; pregnancy only after sustained remission with specialist planning, and cardiovascular/renal protection long term.}}",
+    "prognosis": "{{Early treatment preserves renal function; proliferative disease with delayed therapy, high proteinuria or chronic scarring risks kidney failure, while infection and cardiovascular disease drive mortality.}}",
+    "notes": "{{Normal creatinine does not exclude active lupus nephritis; urine sediment and proteinuria must be checked in SLE. Repeat biopsy is considered when response or flare pattern is unclear.}}",
+    "filters": {
+      "etiology": [],
+      "clinical": [],
+      "diagnosis": [],
+      "treatment": []
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V47-neurogenic-bladder",
+    "name": "Neurogenic bladder",
+    "etiology": [
+      "{{Spinal cord injury, multiple sclerosis, spina bifida or stroke}}",
+      "{{Parkinson disease, dementia or diabetic autonomic neuropathy}}",
+      "{{Pelvic surgery/radiation or cauda equina lesions}}",
+      "{{Medicines worsening retention or detrusor overactivity}}"
+    ],
+    "pathogenesis": "{{Dysfunction of bladder storage/emptying from neurological disease, causing detrusor overactivity, detrusor-sphincter dyssynergia, underactive detrusor or impaired sensation. High storage pressures and residual urine threaten upper tracts even when incontinence is the presenting complaint.}}",
+    "morphology": "{{Trabeculated thick-walled bladder, diverticula, stones, vesicoureteric reflux, hydronephrosis and renal scarring in high-pressure systems; sphincter and pelvic floor findings vary by lesion level.}}",
+    "clinicalFeatures": "{{Frequency, urgency, incontinence, retention, recurrent UTI, nocturia, constipation/sexual dysfunction or autonomic dysreflexia in spinal cord injury above T6. Danger signs are fever/sepsis, retention/AKI, haematuria, severe hypertension/headache from dysreflexia or rapidly worsening neurology.}}",
+    "diagnosis": "{{Neurological and bladder history, bladder diary, post-void residual, urinalysis/culture when symptomatic, creatinine, renal ultrasound and medicine review; urodynamics and cystoscopy via urology/neurourology for high-risk or unclear cases, MRI spine urgently if new cord/cauda equina signs. Differentials include UTI, overactive bladder, prostate obstruction and functional incontinence.}}",
+    "treatment": "{{Timed voiding, intermittent self-catheterisation for retention/high residual, antimuscarinic or beta-3 agonist for overactivity per protocol, bowel regimen and treatment of symptomatic UTI; botulinum toxin, sphincter procedures or augmentation only specialist-led. Avoid chronic catheter where intermittent catheterisation is feasible.}}",
+    "management": "{{Regular renal function/ultrasound surveillance, catheter technique and supply review, skin/continence care, sexual health and autonomic dysreflexia action plan where relevant.}}",
+    "prognosis": "{{Function and renal prognosis depend on pressure control and emptying; neglected high-pressure bladder causes irreversible kidney failure, while good management preserves continence and kidneys.}}",
+    "notes": "{{Do not treat asymptomatic bacteriuria routinely in catheterised neurogenic bladder; treat symptomatic infection and obstruction. New retention with saddle anaesthesia or leg weakness is a spinal emergency, not routine neurogenic bladder.}}",
+    "filters": {
+      "etiology": [],
+      "clinical": [],
+      "diagnosis": [],
+      "treatment": []
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V47-overactive-bladder",
+    "name": "Overactive bladder",
+    "etiology": [
+      "{{Idiopathic detrusor overactivity and heightened bladder sensation}}",
+      "{{Ageing, postmenopausal oestrogen deficiency or prostate enlargement}}",
+      "{{Caffeine, alcohol, constipation or high fluid intake}}",
+      "{{Neurological disease, diabetes or prior pelvic surgery}}"
+    ],
+    "pathogenesis": "{{Syndrome of urinary urgency, usually with frequency/nocturia and with or without urge incontinence, in the absence of infection or obvious pathology. Detrusor overactivity and altered afferent signalling cause urgency at low volumes; it is a symptom syndrome, not a single disease.}}",
+    "morphology": "{{Bladder mucosa usually normal; urodynamics may show involuntary detrusor contractions, but many patients have normal studies. Associated findings include prolapse, prostate enlargement, residual urine or nocturnal polyuria.}}",
+    "clinicalFeatures": "{{Sudden compelling urgency difficult to defer, frequent small voids, nocturia and urge leakage, with major sleep, work and travel impact. Danger signs are haematuria, pain, fever, retention, recurrent UTI, new neurology or weight loss, which require another explanation.}}",
+    "diagnosis": "{{Bladder diary, fluid/caffeine/medicine review, urinalysis and culture if infection suspected, post-void residual, prostate/pelvic examination and glucose where indicated; cystoscopy/urodynamics only for red flags, refractory or surgical cases. Differentials include cystitis, interstitial cystitis/bladder pain syndrome, stones, bladder cancer, diabetes insipidus/mellitus and neurogenic bladder.}}",
+    "treatment": "{{Bladder training, pelvic-floor therapy, caffeine/alcohol and evening fluid adjustment, constipation treatment and weight management; antimuscarinic or beta-3 agonist per protocol, watching cognition/dry mouth/retention. Botulinum toxin, tibial nerve stimulation or sacral neuromodulation for refractory specialist cases.}}",
+    "management": "{{Review symptom diary, continence aids/skin care, falls risk from nocturia, medicine adverse effects and escalation if retention, haematuria or recurrent infection develops.}}",
+    "prognosis": "{{Chronic fluctuating symptoms; behavioural and drug therapy improve quality of life but relapse is common when treatment stops.}}",
+    "notes": "{{Urgency is the hallmark; frequency alone may be high intake, diabetes or nocturnal polyuria rather than overactive bladder. Review diuretics, caffeine, constipation and glycaemic control before escalating therapy.}}",
+    "filters": {
+      "etiology": [],
+      "clinical": [],
+      "diagnosis": [],
+      "treatment": []
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V47-pelviureteric-junction-obstruction",
+    "name": "Pelviureteric junction obstruction",
+    "etiology": [
+      "{{Congenital intrinsic narrowing or aperistaltic segment at pelviureteric junction}}",
+      "{{Crossing lower-pole vessel compressing junction}}",
+      "{{High ureteric insertion, kinks, stones or post-inflammatory scarring}}",
+      "{{Associated renal anomalies in some children}}"
+    ],
+    "pathogenesis": "{{Obstruction to urine flow from renal pelvis to ureter causing hydronephrosis and, if pressure persists, tubular injury and loss of split renal function. Intermittent obstruction may cause pain only during high urine flow, while infected obstruction is an emergency.}}",
+    "morphology": "{{Dilated renal pelvis/calyces with normal-calibre ureter below junction, cortical thinning in chronic obstruction, stones or crossing vessel; contralateral kidney may hypertrophy.}}",
+    "clinicalFeatures": "{{Often antenatal hydronephrosis or incidental imaging finding; flank/abdominal pain, vomiting after fluids, palpable mass, haematuria, recurrent UTI or stones in older children/adults. Danger signs are fever/sepsis with obstruction, anuria, AKI, severe pain or solitary kidney.}}",
+    "diagnosis": "{{Renal tract ultrasound, creatinine/electrolytes, urinalysis/culture, BP and growth in children; MAG3 renogram for drainage/split function and CT/MR urography where anatomy or stones need definition. Differentials include vesicoureteric reflux, megaureter, multicystic dysplastic kidney and physiological pelvic dilatation.}}",
+    "treatment": "{{Observation with serial ultrasound/function for mild asymptomatic cases; antibiotic prophylaxis only selected infants per specialist advice. Pyeloplasty for impaired/deteriorating function, symptoms, stones or infection; urgent stent/nephrostomy for infected obstruction, AKI or uncontrolled pain.}}",
+    "management": "{{Monitor hydronephrosis, split function, BP, growth and UTI symptoms, with clear fever/flank-pain safety-netting and transition planning for persistent dilatation.}}",
+    "prognosis": "{{Many congenital cases improve or remain stable; delayed relief of significant obstruction risks permanent renal loss, while pyeloplasty usually preserves function.}}",
+    "notes": "{{Hydronephrosis alone does not prove obstruction; drainage and split function guide surgery. Bilateral disease, solitary kidney and declining split function lower the threshold for intervention.}}",
+    "filters": {
+      "etiology": [],
+      "clinical": [],
+      "diagnosis": [],
+      "treatment": []
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V47-perinephric-abscess",
+    "name": "Perinephric abscess",
+    "etiology": [
+      "{{Complicated pyelonephritis or obstructed infected kidney}}",
+      "{{Diabetes, immunosuppression or chronic kidney disease}}",
+      "{{Stones, catheter, neurogenic bladder or urinary instrumentation}}",
+      "{{Haematogenous seeding, including Staphylococcus aureus bacteraemia}}"
+    ],
+    "pathogenesis": "{{Collection of pus in perinephric space from rupture/extension of renal infection or haematogenous seeding, often with obstruction or diabetes. It causes persistent sepsis despite antibiotics and can extend to psoas, pleura or retroperitoneum.}}",
+    "morphology": "{{Perirenal fluid collection with enhancing rim, fat stranding, renal oedema/abscess, gas in emphysematous disease, stones/hydronephrosis and thickened Gerota fascia on contrast CT.}}",
+    "clinicalFeatures": "{{Fever, flank/back pain, rigors, dysuria, vomiting, tender loin mass, sepsis or failure to improve after 48-72 hours of pyelonephritis treatment. Danger signs are shock, AKI/oliguria, hyperglycaemia/ketosis, pleuritic pain or altered consciousness.}}",
+    "diagnosis": "{{ABCDE, cultures before antibiotics if no delay, lactate, FBC, CRP, U&E/creatinine, glucose, urinalysis/culture and contrast CT abdomen/pelvis for collection, obstruction and drainage planning; ultrasound may guide drainage but misses extent. Differentials include pyelonephritis, renal abscess, emphysematous pyelonephritis, psoas abscess and infected cyst/tumour.}}",
+    "treatment": "{{Broad-spectrum IV antibiotics per local protocol, resuscitation, glycaemic control and urgent urology/interventional radiology for percutaneous drainage and relief of obstruction by stent/nephrostomy; surgery/nephrectomy for extensive necrosis or failed source control. Critical care for sepsis/shock.}}",
+    "management": "{{Repeat imaging if fever persists, drain output/culture review, diabetes and stone management, renal function follow-up and antibiotic duration guided by source control and microbiology.}}",
+    "prognosis": "{{Serious infection with substantial mortality if drainage is delayed; early antibiotics plus source control usually achieve recovery but renal scarring may remain.}}",
+    "notes": "{{Persistent fever on appropriate antibiotics for pyelonephritis should trigger imaging for abscess or obstruction. Diabetes control and stone clearance are part of definitive source control.}}",
+    "filters": {
+      "etiology": [],
+      "clinical": [],
+      "diagnosis": [],
+      "treatment": []
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V47-peritoneal-dialysis-peritonitis",
+    "name": "Peritoneal dialysis peritonitis",
+    "etiology": [
+      "{{Touch contamination or catheter exit-site/tunnel infection}}",
+      "{{Staphylococcus aureus, coagulase-negative staphylococci or Gram-negative organisms}}",
+      "{{Fungal infection after antibiotics or bowel perforation}}",
+      "{{Poor technique, leaks, constipation or recent procedures}}"
+    ],
+    "pathogenesis": "{{Infection of peritoneal cavity in a patient receiving peritoneal dialysis, usually from skin flora via catheter or transmural bowel organisms. Inflammation causes cloudy effluent, pain and ultrafiltration failure; severe episodes cause membrane damage, adhesions, sepsis and technique failure.}}",
+    "morphology": "{{Cloudy dialysate with neutrophil predominance, fibrin strands, peritoneal inflammation and, in severe cases, abscess, bowel perforation or catheter tunnel infection. Effluent white cell count above 100/microL after dwell with >50% neutrophils supports diagnosis.}}",
+    "clinicalFeatures": "{{Cloudy effluent is cardinal, with abdominal pain, fever, nausea, reduced ultrafiltration, exit-site discharge or systemic sepsis. Danger signs are severe pain/peritonism, hypotension, faecal effluent, multiple enteric organisms, fungal infection or failure to clear after appropriate therapy.}}",
+    "diagnosis": "{{Inspect effluent and exit site, send effluent cell count/differential, Gram stain and culture before antibiotics if immediate, blood cultures if febrile/septic, FBC/CRP, electrolytes and abdominal imaging/surgical review if perforation suspected. Differentials include sterile chemical peritonitis, eosinophilic peritonitis, haemoperitoneum, pancreatitis and surgical abdomen.}}",
+    "treatment": "{{Empirical intraperitoneal antibiotics covering Gram-positive and Gram-negative organisms per local PD protocol, analgesia, heparin/fibrin management only as advised and close effluent clearing checks; antifungal therapy and catheter removal for fungal peritonitis, refractory, relapsing or tunnel-associated infection per nephrology. Transfer to haemodialysis if catheter removed or membrane fails.}}",
+    "management": "{{Technique retraining, exit-site care, nasal S. aureus decolonisation where protocol advises, constipation management, residual renal function and membrane assessment, and early review for cloudy effluent.}}",
+    "prognosis": "{{Most episodes resolve with prompt intraperitoneal therapy; delayed, fungal or enteric peritonitis risks catheter loss, permanent haemodialysis transfer and death.}}",
+    "notes": "{{Cloudy effluent in PD is peritonitis until proved otherwise; do not wait for culture to start treatment. Record organism, effluent clearing time and catheter outcome for every episode.}}",
+    "filters": {
+      "etiology": [],
+      "clinical": [],
+      "diagnosis": [],
+      "treatment": []
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V47-posterior-urethral-valves",
+    "name": "Posterior urethral valves",
+    "etiology": [
+      "{{Congenital mucosal folds/valves in posterior urethra of boys, causing bladder-outlet obstruction from fetal life}}",
+      "{{Associated renal dysplasia, vesicoureteric reflux and bladder dysfunction in many cases}}"
+    ],
+    "pathogenesis": "{{Outlet obstruction raises bladder and upper-tract pressures, causing hydronephrosis, renal dysplasia, impaired concentrating ability and recurrent infection; severe fetal obstruction can cause oligohydramnios and pulmonary hypoplasia, overlap Obstructive uropathy.}}",
+    "morphology": "{{Dilated posterior urethra and thick-walled trabeculated bladder, hydroureter/hydronephrosis, small echogenic dysplastic kidneys in severe disease.}}",
+    "clinicalFeatures": "{{Antenatal hydronephrosis/megacystis, poor urinary stream, palpable bladder, recurrent Urinary Tract Infection (UTI), failure to thrive, hypertension; newborn respiratory distress if pulmonary hypoplasia. Danger: urinary Sepsis, Acute Kidney Injury (AKI), Hyperkalaemia, urinary ascites/extravasation. Differentials: urethral atresia/stricture, neurogenic bladder, prune-belly syndrome, vesicoureteric reflux without valves.}}",
+    "diagnosis": "{{Antenatal/postnatal renal tract ultrasound, voiding cystourethrogram (dilated posterior urethra, valve leaflets), U&E/creatinine, urinalysis/culture, BP, bladder drainage volume. Findings: bilateral hydronephrosis with thick bladder wall in a boy is posterior urethral valves until proved otherwise; cystoscopy confirms.}}",
+    "treatment": "{{Catheterise/drain bladder promptly (suprapubic route if urethral catheter fails), treat Sepsis/AKI/electrolytes, antibiotics per culture/local protocol for infection, urgent paediatric urology for cystoscopic valve ablation once stable. Escalate to neonatal/paediatric intensive care and nephrology if respiratory failure, refractory Hyperkalaemia/acidosis or oliguria; vesicostomy/diversion if ablation not feasible.}}",
+    "management": "{{Long-term nephrology/urology follow-up: renal function, BP, proteinuria, bladder emptying/anticholinergic or clean intermittent catheterisation where advised, UTI prevention, growth and CKD care.}}",
+    "prognosis": "{{Prognosis depends on renal dysplasia and nadir creatinine; many develop bladder dysfunction and a substantial minority progress to kidney failure despite ablation.}}",
+    "notes": "{{Only boys; a palpable bladder with poor stream in a male newborn is obstruction until proved otherwise. Early drainage protects kidneys but does not reverse established dysplasia.}}",
+    "filters": {
+      "etiology": [
+        "Congenital obstruction",
+        "Male infant"
+      ],
+      "clinical": [
+        "Poor urinary stream",
+        "Palpable bladder",
+        "Hydronephrosis"
+      ],
+      "diagnosis": [
+        "Renal ultrasound",
+        "Voiding cystourethrogram",
+        "Cystoscopy"
+      ],
+      "treatment": [
+        "Bladder drainage",
+        "Valve ablation",
+        "Paediatric urology"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V47-recurrent-urinary-tract-infection",
+    "name": "Recurrent urinary tract infection",
+    "etiology": [
+      "{{Reinfection or relapse with uropathogens, commonly Escherichia coli; incomplete bladder emptying, vesicoureteric reflux, stones, catheter, Diabetes Mellitus}}",
+      "{{Postmenopausal oestrogen deficiency, sexual activity/spermicides, pregnancy, immunosuppression, urinary tract abnormality}}"
+    ],
+    "pathogenesis": "{{Repeated bacterial colonisation/inflammation of bladder (sometimes kidney) from host, behavioural, anatomical or microbial factors; asymptomatic bacteriuria is distinct and usually not treated outside pregnancy/specific urological procedures.}}",
+    "morphology": "{{Usually normal bladder; trabeculation, stones, hydronephrosis or renal scarring only with underlying abnormality/complicated disease.}}",
+    "clinicalFeatures": "{{Recurrent dysuria, frequency, urgency, suprapubic pain, haematuria; fever/flank pain suggests pyelonephritis. Danger: Sepsis, AKI, infected Obstructive uropathy, pregnancy complications, emphysematous infection in diabetes. Differentials: overactive bladder/Urge urinary incontinence, interstitial cystitis/bladder pain syndrome, urethritis/sexually transmitted infection, stones, vaginitis, asymptomatic bacteriuria.}}",
+    "diagnosis": "{{History of episode pattern/triggers, urinalysis and urine culture during symptoms before antibiotics, pregnancy test where relevant, glucose/HbA1c, renal function; ultrasound/CT and urology/gynaecology referral if haematuria, obstruction, stones, retention, male sex, childhood reflux concern or treatment failure. Findings: culture-proven episodes distinguish true recurrence from bladder pain syndrome.}}",
+    "treatment": "{{Treat acute episode per culture/local protocol (e.g. Nitrofurantoin or Trimethoprim for uncomplicated cystitis where susceptible/appropriate; avoid Nitrofurantoin if pyelonephritis suspected), analgesia, hydration. Prevention: voiding habits, treat constipation/vaginal atrophy (topical oestrogen where appropriate), review spermicides, consider self-start or prophylactic antibiotics only specialist/guideline-guided. Escalate urgently if fever, vomiting, flank pain, pregnancy with pyelonephritis, AKI or obstruction.}}",
+    "management": "{{Document culture pattern/resistance, antibiotic stewardship, diabetes and continence management, safety-netting, review prophylaxis need and adverse effects.}}",
+    "prognosis": "{{Usually benign in healthy women but burdensome; prognosis worse with obstruction, stones, diabetes, pregnancy or renal scarring.}}",
+    "notes": "{{Do not treat asymptomatic bacteriuria routinely; repeated negative cultures with bladder pain need a different diagnosis, not repeated antibiotics.}}",
+    "filters": {
+      "etiology": [
+        "Escherichia coli",
+        "Incomplete emptying",
+        "Diabetes Mellitus"
+      ],
+      "clinical": [
+        "Dysuria",
+        "Frequency",
+        "Recurrent episodes"
+      ],
+      "diagnosis": [
+        "Urine culture",
+        "Urinalysis",
+        "Renal ultrasound"
+      ],
+      "treatment": [
+        "Culture-guided antibiotics",
+        "Prevention review",
+        "Topical oestrogen"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V47-renal-abscess",
+    "name": "Renal abscess",
+    "etiology": [
+      "{{Complication of pyelonephritis/UTI, commonly Escherichia coli and other Gram-negatives; haematogenous Staphylococcus aureus}}",
+      "{{Diabetes Mellitus, urinary obstruction/stones, catheter, immunosuppression, pregnancy}}"
+    ],
+    "pathogenesis": "{{Suppurative liquefactive necrosis within renal parenchyma from ascending infection or bacteraemic seeding; may extend to perinephric space or rupture into collecting system.}}",
+    "morphology": "{{Focal hypoenhancing renal collection with rim enhancement, debris, perinephric stranding; gas in emphysematous disease.}}",
+    "clinicalFeatures": "{{Fever, rigors, flank pain/tenderness, dysuria, nausea/vomiting, malaise; may persist despite UTI treatment. Danger: Sepsis/septic shock, AKI, rupture, emphysematous pyelonephritis. Differentials: pyelonephritis without abscess, infected cyst, renal tumour/necrosis, perinephric abscess, musculoskeletal pain.}}",
+    "diagnosis": "{{Urinalysis/culture, blood cultures, FBC/CRP, U&E/creatinine, glucose/HbA1c, lactate if septic; contrast CT abdomen (or ultrasound/MRI if contrast/pregnancy concerns) defines size/extension/obstruction. Findings: persistent fever beyond 48-72 hours on appropriate antibiotics suggests abscess or obstruction.}}",
+    "treatment": "{{Resuscitate if septic, IV antibiotics per local protocol/cultures (e.g. Ceftriaxone or Piperacillin with tazobactam, Meropenem if resistant/severe risk), analgesia, glycaemic control, relieve obstruction by stent/nephrostomy if present. Escalate to interventional radiology/urology for percutaneous drainage if large, gas-forming, obstructed, immunocompromised or not improving; ICU if shock.}}",
+    "management": "{{Step down on cultures, repeat imaging if slow response, stone/diabetes management, follow-up renal function and imaging to resolution where advised.}}",
+    "prognosis": "{{Good with early antibiotics and drainage when needed; delayed source control risks sepsis and renal loss.}}",
+    "notes": "{{Persistent fever in pyelonephritis is abscess/obstruction until proved otherwise — image and culture, do not simply prolong blind antibiotics.}}",
+    "filters": {
+      "etiology": [
+        "Pyelonephritis",
+        "Diabetes Mellitus",
+        "Urinary obstruction"
+      ],
+      "clinical": [
+        "Fever",
+        "Flank pain",
+        "Rigors"
+      ],
+      "diagnosis": [
+        "CT abdomen",
+        "Blood cultures",
+        "Urine culture"
+      ],
+      "treatment": [
+        "IV antibiotics",
+        "Percutaneous drainage",
+        "Relieve obstruction"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V47-simple-renal-cyst",
+    "name": "Simple renal cyst",
+    "etiology": [
+      "{{Age-related simple cortical cysts; solitary or multiple, increasing with age}}",
+      "{{Distinguish from autosomal dominant polycystic kidney disease, acquired cystic disease in CKD, cystic tumours}}"
+    ],
+    "pathogenesis": "{{Fluid-filled epithelial-lined cyst arising from renal tubule diverticulum, usually incidental and non-communicating with collecting system.}}",
+    "morphology": "{{Thin-walled round anechoic lesion, no septa/solid component/calcification in a truly simple cyst (Bosniak I); larger cysts may compress adjacent parenchyma.}}",
+    "clinicalFeatures": "{{Usually asymptomatic incidental finding; large cysts may cause flank discomfort, palpable mass, haematuria after rupture/trauma, rarely hypertension or obstruction. Danger: infected cyst, haemorrhage/rupture, misclassified cystic renal cell carcinoma. Differentials: complex cyst/cystic tumour, hydronephrosis, renal abscess, polycystic kidney disease, parapelvic cyst.}}",
+    "diagnosis": "{{Renal ultrasound characterisation; CT/MRI with contrast and Bosniak classification if septa, thick wall, enhancement, calcification or solid nodule. Check BP, urinalysis, creatinine. Findings: anechoic, imperceptible wall, posterior enhancement and no internal echoes = simple cyst, usually no follow-up needed.}}",
+    "treatment": "{{No treatment for asymptomatic simple cyst; analgesia/reassurance. Escalate to urology/nephrology if complex features, infection, haemorrhage, obstruction or diagnostic uncertainty; aspiration/sclerotherapy or surgery only for selected symptomatic large cysts.}}",
+    "management": "{{Document size/features, manage BP/CKD risk, imaging surveillance only if complex/indeterminate per radiology advice.}}",
+    "prognosis": "{{Excellent; simple cysts do not become malignant, though new complex change needs reassessment.}}",
+    "notes": "{{Do not label a complex cyst simple: septa, enhancement or solid tissue change management and need Bosniak grading.}}",
+    "filters": {
+      "etiology": [
+        "Age-related",
+        "Incidental finding"
+      ],
+      "clinical": [
+        "Usually asymptomatic",
+        "Flank discomfort"
+      ],
+      "diagnosis": [
+        "Renal ultrasound",
+        "Bosniak classification",
+        "CT/MRI if complex"
+      ],
+      "treatment": [
+        "Reassurance",
+        "Urology if complex"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V47-ureteric-colic",
+    "name": "Ureteric colic",
+    "etiology": [
+      "{{Ureteric stone (calcium oxalate/phosphate, uric acid, struvite, cystine) migrating from kidney; dehydration, hypercalciuria, gout, bowel disease}}",
+      "{{Clot, sloughed papilla or extrinsic compression rarely mimicking stone colic}}"
+    ],
+    "pathogenesis": "{{Acute ureteric obstruction and spasm raise renal pelvic pressure and prostaglandin-mediated pain; stasis predisposes to infection and AKI, overlap Obstructive uropathy.}}",
+    "morphology": "{{Stone in ureter with hydroureter/hydronephrosis, perinephric stranding; size/location determine spontaneous passage likelihood.}}",
+    "clinicalFeatures": "{{Severe colicky loin-to-groin pain, restlessness, nausea/vomiting, haematuria, urinary urgency; fever suggests infected obstruction. Danger: Sepsis, AKI, anuria in solitary kidney, uncontrolled vomiting/pain. Differentials: pyelonephritis, renal abscess, appendicitis, ectopic pregnancy, ovarian/testicular torsion, aortic dissection/aneurysm, musculoskeletal pain.}}",
+    "diagnosis": "{{Analgesia assessment, urinalysis/culture, U&E/creatinine, FBC/CRP, calcium, pregnancy test where relevant; low-dose CT KUB is definitive in adults, ultrasound in pregnancy/children or follow-up. Findings: stone size/site plus hydronephrosis; fever with obstruction is an emergency regardless of stone size.}}",
+    "treatment": "{{NSAID analgesia first-line if no contraindication (e.g. Diclofenac/Ketorolac per local protocol), antiemetic, fluids only to correct dehydration, alpha-blocker (Tamsulosin) for selected distal stones per guidance, antibiotics if infection. Escalate urgently to urology for stent/nephrostomy if infected obstruction, AKI, solitary kidney, bilateral obstruction or intractable pain/vomiting; definitive lithotripsy/ureteroscopy as planned.}}",
+    "management": "{{Strain urine/capture stone, metabolic work-up for recurrence, hydration and diet advice, treat gout/hyperparathyroidism where present, imaging follow-up to confirm passage/clearance.}}",
+    "prognosis": "{{Most small distal stones pass; larger/proximal stones and obstruction/infection worsen outcome and need intervention.}}",
+    "notes": "{{Restless colicky pain differs from peritonitis stillness; fever plus colic means infected obstructed kidney until proved otherwise.}}",
+    "filters": {
+      "etiology": [
+        "Ureteric stone",
+        "Dehydration",
+        "Gout"
+      ],
+      "clinical": [
+        "Loin-to-groin pain",
+        "Haematuria",
+        "Vomiting"
+      ],
+      "diagnosis": [
+        "CT KUB",
+        "Urinalysis",
+        "Creatinine"
+      ],
+      "treatment": [
+        "NSAID analgesia",
+        "Urology decompression",
+        "Lithotripsy"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "V47-urge-urinary-incontinence",
+    "name": "Urge urinary incontinence",
+    "etiology": [
+      "{{Detrusor overactivity (idiopathic or neurogenic: stroke, Parkinson disease, multiple sclerosis, spinal disease)}}",
+      "{{UTI, caffeine/alcohol, constipation, diuretics, bladder outlet obstruction, postmenopausal atrophy as contributors}}"
+    ],
+    "pathogenesis": "{{Involuntary detrusor contractions during filling cause urgency and leakage before reaching toilet; part of overactive bladder syndrome, distinct from stress incontinence.}}",
+    "morphology": "{{Usually normal bladder; trabeculation/diverticula in neurogenic or chronic obstruction cases.}}",
+    "clinicalFeatures": "{{Sudden compelling urgency, frequency, nocturia, urge leakage, triggers such as running water/arriving home. Danger: falls/fractures rushing to toilet, skin breakdown, missed UTI/haematuria/malignancy or retention with overflow. Differentials: stress urinary incontinence, mixed incontinence, UTI, bladder stone/tumour, diabetes polyuria, fistula, overflow from retention.}}",
+    "diagnosis": "{{Bladder diary, urinalysis/culture, post-void residual, pelvic/prostate/neurological examination, medication/caffeine review, glucose if polyuria; urodynamics/cystoscopy only if atypical, haematuria, retention, neurological disease or treatment failure. Findings: urgency with leakage and normal residual supports overactive bladder.}}",
+    "treatment": "{{Bladder training, timed voiding, pelvic floor exercises, weight/caffeine/fluid adjustment, treat UTI/constipation/atrophy. Drugs where needed: antimuscarinic (e.g. Oxybutynin/Solifenacin) or beta-3 agonist Mirabegron, weighing dry mouth/constipation/cognition and BP. Escalate to urology/gynaecology/continence service for refractory symptoms, retention, haematuria, recurrent UTI or neurological signs; botulinum toxin/sacral neuromodulation specialist-only.}}",
+    "management": "{{Continence aids/skin care, falls prevention, review drug adverse effects and cognition, long-term symptom diary and quality-of-life goals.}}",
+    "prognosis": "{{Chronic relapsing but often improves with training/drugs; neurogenic causes need ongoing surveillance.}}",
+    "notes": "{{Check post-void residual and urine before labelling overactive bladder; anticholinergic burden matters in older adults.}}",
+    "filters": {
+      "etiology": [
+        "Detrusor overactivity",
+        "Neurological disease",
+        "Caffeine"
+      ],
+      "clinical": [
+        "Urgency",
+        "Frequency",
+        "Nocturia",
+        "Leakage"
+      ],
+      "diagnosis": [
+        "Bladder diary",
+        "Urinalysis",
+        "Post-void residual"
+      ],
+      "treatment": [
+        "Bladder training",
+        "Mirabegron",
+        "Antimuscarinic"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "clinicalFeatures": "{{Fever, rigors during or after dialysis, hypotension, access pain, redness, swelling, discharge, bleeding or dysfunction suggest infection, but local signs may be absent in catheter bacteraemia. Danger signs are shock, confusion, breathlessness, chest pain, new murmur, back pain, neurological symptoms or persistent fever, suggesting Sepsis, Infective Endocarditis (IE) or metastatic infection.}}",
+    "diagnosis": "{{Take paired blood cultures from the access or catheter and a peripheral vein before antibiotics when this does not delay treatment, culture discharge, and assess full blood count, inflammatory markers, lactate if unwell and access function. Examine heart, lungs, spine and joints; obtain echocardiography for Staphylococcus aureus bacteraemia, persistent bacteraemia or embolic signs, and ultrasound or cross-sectional imaging for tunnel, graft or peri-access collection.}}",
+    "etiology": [
+      "{{Staphylococcus aureus and coagulase-negative staphylococci from skin or nasal colonisation, with Gram-negative organisms and fungi in selected cases}}",
+      "{{Central venous dialysis catheter, arteriovenous fistula or graft infection promoted by cannulation, skin breakdown, haematoma, aneurysm, diabetes, immunosuppression and poor aseptic technique}}"
+    ],
+    "filters": {
+      "clinical": [
+        "Fever",
+        "Rigors on dialysis",
+        "Access pain",
+        "Access discharge",
+        "Hypotension"
+      ],
+      "diagnosis": [
+        "Blood cultures",
+        "Access examination",
+        "Echocardiography",
+        "Access ultrasound"
+      ],
+      "etiology": [
+        "Staphylococcus aureus",
+        "Dialysis catheter",
+        "Arteriovenous graft",
+        "Cannulation"
+      ],
+      "treatment": [
+        "Vancomycin",
+        "Ceftriaxone",
+        "Catheter removal",
+        "Access surgery",
+        "Supportive care"
+      ]
+    },
+    "id": "V47-dialysis-vascular-access-infection",
+    "management": "{{Involve nephrology, microbiology and vascular access surgery early, plan temporary alternative dialysis access, repeat blood cultures until clearance, and search for endocarditis or metastatic foci if bacteraemia persists. Review cannulation technique, skin care, nasal carriage measures where local policy supports them, diabetes control and patient education, linking care to Chronic Kidney Disease (CKD) and End-Stage Renal Disease (ESRD).}}",
+    "morphology": "{{Erythema, warmth, swelling, pain, pus or discharge at the exit site, tunnel, cannulation sites or graft; infected aneurysm or pseudoaneurysm may be present. Catheter biofilm and infected thrombus can persist despite antibiotics.}}",
+    "name": "Dialysis vascular access infection",
+    "notes": "{{Cross-links: Staphylococcus aureus, Vancomycin, Ceftriaxone, Sepsis, Infective Endocarditis (IE), Cellulitis / Erysipelas, Chronic Kidney Disease (CKD), End-Stage Renal Disease (ESRD). Fever or rigors on dialysis should be treated as access infection until proved otherwise.}}",
+    "pathogenesis": "{{Organisms colonise catheter surfaces and biofilm or invade fistula and graft tissue, then seed the bloodstream during dialysis or cannulation. Infection may remain localised as cellulitis or tunnel infection, or progress to bacteraemia, Infective Endocarditis (IE), septic thrombophlebitis, metastatic abscess and Sepsis.}}",
+    "population": "adult",
+    "prognosis": "{{Local infection treated early may preserve access, but bacteraemia carries substantial mortality and graft or tunnel infection often leads to access loss. Staphylococcus aureus infection, delayed source control and endocarditis worsen prognosis.}}",
+    "treatment": "{{Start empiric antibiotics promptly covering staphylococci including MRSA risk and Gram-negative organisms according to local dialysis guidance, commonly involving Vancomycin and an agent such as Ceftriaxone in appropriate combinations (needs-review). Source control is decisive: infected catheters usually require removal or exchange decisions by nephrology, tunnel infection and infected grafts often need surgical removal, and salvage is selective and specialist-led.}}"
   }
 ]
