@@ -78,6 +78,11 @@ def neg_governs(sentence_norm, alias):
             return True
         if after[:1] == ["induced"]:
             return True
+        # Subject-first precipitant forms, mirroring MindTreeStages.kt.
+        if re.match(r"^(use )?(can |may |could )?(precipitate|precipitates|trigger|triggers|cause|causes)\b", after_text):
+            return True
+        if re.match(r"^(is|are) (a |an |the )?(precipitant|trigger|cause)\b", after_text):
+            return True
         for phrase in ["not recommended", "contraindicated", "discontinue", "stopping", "stop",
                        "withhold", "avoid", "never", "precipitated by", "triggered by",
                        "caused by", "precipitant", "nephrotoxins", "nephrotoxin", "do not", "review"]:
@@ -116,7 +121,7 @@ class Branch:
         self.warn = warn
 
 
-def clean_branches(parent_label, parent_body, branches, condition_name, depth=0, max_depth=2, cap=12):
+def clean_branches(parent_label, parent_body, branches, condition_name, depth=0, max_depth=3, cap=12):
     parent_norm = norm(parent_label + " " + parent_body)
     out = []
     for b in branches:
@@ -309,7 +314,7 @@ class ConditionTree:
                 body = ""
             body = "\n".join(x for x in [body] + doses if x)
         subs = []
-        if depth < 2:
+        if depth < 3:
             for child in [k for k in self.kids.get(s["node_id"], [])
                           if k["kind"] == "step" and k["node_id"] not in seen][:8]:
                 subs.append(self.leaf(child, depth=depth + 1, seen=seen | {child["node_id"]}))

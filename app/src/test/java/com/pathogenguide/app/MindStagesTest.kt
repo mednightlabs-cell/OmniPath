@@ -125,15 +125,19 @@ class MindStagesTest {
         )
         val stages = buildMindStages(model(shipped, local, findings))
         val yours = stages.single { it.typeLabel == "Your path" }
-        val localBodies = (yours.left + yours.right).flatMap { allBodies(it) }
-        assertTrue("local branch must carry its own detail", localBodies.any { it.contains("Local detail only") })
+        val localText = (yours.left + yours.right).flatMap { allBranches(it) }
+            .flatMap { listOf(it.label, it.body) }
+        assertTrue("local branch must carry its own detail", localText.any { it.contains("Local detail only") })
         assertTrue(
             "local branch must not inherit shipped findings",
-            localBodies.none { it.contains("Shipped finding text") }
+            localText.none { it.contains("Shipped finding text") }
         )
         val pat = stages.single { it.kind == "pat" }
-        val shippedBodies = (pat.left + pat.right).flatMap { allBodies(it) }
-        assertTrue("shipped stage must keep its finding", shippedBodies.any { it.contains("Shipped finding text") })
+        // A short finding is the branch label itself, with an empty body so the
+        // same sentence is not repeated in the cell (v50 no-repetition rule).
+        val shippedText = (pat.left + pat.right).flatMap { allBranches(it) }
+            .flatMap { listOf(it.label, it.body) }
+        assertTrue("shipped stage must keep its finding", shippedText.any { it.contains("Shipped finding text") })
     }
 
     @Test fun `child steps findings and attributes become deeper layers`() {

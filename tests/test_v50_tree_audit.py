@@ -21,6 +21,11 @@ class NegContextTests(unittest.TestCase):
             audit.norm("Review SGLT2-inhibitor and other diabetes medicines"),
             "sglt2 inhibitor"))
 
+    def test_subject_first_precipitant(self):
+        self.assertTrue(audit.neg_governs(
+            audit.norm("SGLT2 inhibitor use can precipitate euglycaemic ketoacidosis"),
+            "sglt2 inhibitor"))
+
     def test_avoid_routine_drug(self):
         self.assertTrue(audit.neg_governs(
             audit.norm("Avoid routine Morphine"), "morphine"))

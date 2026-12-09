@@ -66,7 +66,7 @@ internal fun buildMindStages(model: PathModel): List<MtStage> {
     ctx.stageLocal(out)
     // Central no-filler / dedupe gate for every block, then omit empty blocks.
     return out.map { st ->
-        val maxDepth = if (st.typeLabel == "Your path") 6 else 2
+        val maxDepth = if (st.typeLabel == "Your path") 6 else 3
         st.copy(
             left = ctx.cleanBranches(st.title, "", st.left, 0, maxDepth),
             right = ctx.cleanBranches(st.title, "", st.right, 0, maxDepth)
@@ -113,7 +113,7 @@ internal fun MtBuildCtx.cleanBranches(
     parentBody: String,
     branches: List<MtBranch>,
     depth: Int,
-    maxDepth: Int = 2,
+    maxDepth: Int = 3,
     cap: Int = 12
 ): List<MtBranch> {
     val parentNorm = mtNorm(parentLabel + " " + parentBody)
@@ -229,6 +229,10 @@ private fun negGoverns(sentenceNorm: String, alias: String): Boolean {
         if (Regex("^(is |are )?(contraindicated|not recommended)\\b").containsMatchIn(afterText)) return true
         if (Regex("^do not (help|require|replace)\\b").containsMatchIn(afterText)) return true
         if (after.firstOrNull() == "induced") return true
+        // Subject-first precipitant forms: "SGLT2 inhibitor use can precipitate
+        // euglycaemic ketoacidosis", "X may trigger ...", "X is a precipitant".
+        if (Regex("^(use )?(can |may |could )?(precipitate|precipitates|trigger|triggers|cause|causes)\\b").containsMatchIn(afterText)) return true
+        if (Regex("^(is|are) (a |an |the )?(precipitant|trigger|cause)\\b").containsMatchIn(afterText)) return true
         // Instruction-first forms, with only qualifiers / list glue in between.
         val negPhrases = listOf(
             "not recommended", "contraindicated", "discontinue", "stopping", "stop",
@@ -412,7 +416,7 @@ internal fun MtBuildCtx.detailLayers(
     depth: Int = 0,
     seen: Set<Long> = setOf(s.id)
 ): List<MtBranch> {
-    if (depth >= 2) return emptyList()
+    if (depth >= 3) return emptyList()
     val out = mutableListOf<MtBranch>()
     (kids[s.id] ?: emptyList()).filter { it.kind == "step" && it.id !in seen }.take(8).forEach { child ->
         out += branchOf(child, label = displayLabel(child), withTiming = true, depth = depth + 1, seen = seen + child.id)
