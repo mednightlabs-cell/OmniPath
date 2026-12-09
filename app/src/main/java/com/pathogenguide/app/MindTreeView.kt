@@ -29,20 +29,29 @@ import android.widget.ScrollView
 import android.widget.TextView
 
 /**
- * v51 Omni path mind tree — view layer. AKI-style vertical top-down tree: the root condition cell
- * sits at the top centre, numbered block cells follow down a central spine, each block's
- * subcategory lanes run in a horizontal row beneath it, and detail sub-branches hang as vertical
- * chains beneath their lane (slight indent per depth). Connectors are drawn by [MtCanvas] from the
- * laid-out cell geometry: spine, horizontal rail with drops to the lanes, and chain links.
- * The canvas is scaled by [MtZoomFrame] inside a [MtScroll] (pinch / buttons to zoom, drag to pan).
- * Theme Studio controls: cell shape, line shape/style/weight, colour mode, step colours, line colour.
+ * v52 Omni path mind tree — view layer. AKI-style tree whose daughter arrangement alternates
+ * by depth (see MindTreeInteraction.kt): root + numbered blocks down a vertical spine, each
+ * block's branches in a horizontal row, sub-branches in a vertical column beneath their
+ * branch, the next level horizontal again, shifting back and forth through the hierarchy.
+ * Every cell (root, block, branch, sub-branch, leaf) carries a +/− circle below it and the
+ * whole cell taps the same state cycle (mtTap). Connectors are drawn by [MtCanvas] from the
+ * laid-out cell geometry: spine links, a horizontal rail with drops for horizontal daughter
+ * levels, and chain links for vertical ones. The canvas is scaled by [MtZoomFrame] inside a
+ * [MtScroll] (pinch / buttons to zoom, drag to pan); entering the map auto-fits once, while
+ * internal rebuilds preserve manual zoom/pan. Theme Studio controls: cell shape, line
+ * shape/style/weight, colour mode, step colours, line colour.
  */
 
-internal class MtCell(val card: View, val pm: View?, val unit: View, val subs: List<MtCell>)
+internal class MtCell(
+    val card: View, val pm: View?, val unit: View,
+    val subs: List<MtCell>, val axis: MtAxis
+)
 internal class MtBlock(val node: View, val toggle: View?, val stage: View, val kind: String, val lanes: List<MtCell>)
 
 internal class MtCanvas(ctx: Context) : FrameLayout(ctx) {
     var root: View? = null
+        set(value) { field = value; anchorsDirty = true }
+    var rootPm: View? = null
         set(value) { field = value; anchorsDirty = true }
     var geo: List<MtBlock> = emptyList()
         set(value) { field = value; anchorsDirty = true }
@@ -93,6 +102,7 @@ internal class MtCanvas(ctx: Context) : FrameLayout(ctx) {
             cell.subs.forEach(::collect)
         }
         root?.let { anchors[it] = originOf(it) }
+        rootPm?.let { anchors[it] = originOf(it) }
         for (g in geo) {
             anchors[g.node] = originOf(g.node)
             anchors[g.stage] = originOf(g.stage)
@@ -179,10 +189,10 @@ internal class MtCanvas(ctx: Context) : FrameLayout(ctx) {
     }
 
     /**
-     * Spine segments run only in the gaps (root → first block, previous block's lanes → next
-     * block) so they never cross a lane row. Each expanded block drops to a horizontal rail with
-     * one vertical drop per lane (orthogonal/soft), or links straight/curved to each lane top.
-     * Sub-branches chain vertically: parent card → first sub, then each sub's whole unit → next.
+     * Spine segments run only in the gaps (root → first block, previous block's stage → next
+     * block) so they never cross a branch row. Horizontal daughter levels (a block's branches,
+     * then every second level below) drop to a rail with one drop per daughter; vertical
+     * levels chain parent card → first daughter, then each daughter's whole unit → next.
      */
     private fun drawWires(c: Canvas) {
         if (geo.isEmpty() || width == 0) return
@@ -198,56 +208,70 @@ internal class MtCanvas(ctx: Context) : FrameLayout(ctx) {
                 link(c, ax(prev.stage, 0.5f), ay(prev.stage, 1f), ax(g.node, 0.5f), ay(g.node, 0f), col, linePx)
             }
             if (g.lanes.isEmpty()) continue
-            val bx = ax(g.node, 0.5f)
-            val by = ay(g.node, 1f)
-            val laneTop = ay(g.lanes[0].card, 0f)
-            if (lineShape == 0 || lineShape == 3) {
-                // Rail sits midway between the +/− toggle (or block) and the lane tops.
-                val railTop = g.toggle?.let { ay(it, 1f) } ?: by
-                val railY = (railTop + laneTop) / 2f
-                wirePath.reset()
-                wirePath.moveTo(bx, by)
-                wirePath.lineTo(bx, railY)
-                wire(c, wirePath, col, linePx)
-                if (g.lanes.size > 1) {
-                    wirePath.reset()
-                    wirePath.moveTo(ax(g.lanes.first().card, 0.5f), railY)
-                    wirePath.lineTo(ax(g.lanes.last().card, 0.5f), railY)
-                    wire(c, wirePath, col, linePx)
-                }
-                for (lane in g.lanes) {
-                    val lx = ax(lane.card, 0.5f)
-                    wirePath.reset()
-                    wirePath.moveTo(lx, railY)
-                    wirePath.lineTo(lx, laneTop)
-                    wire(c, wirePath, col, linePx)
-                    seed(c, lx, laneTop, col)
-                }
-            } else {
-                for (lane in g.lanes) {
-                    val lx = ax(lane.card, 0.5f)
-                    link(c, bx, by, lx, laneTop, col, linePx)
-                    seed(c, lx, laneTop, col)
-                }
-            }
-            for (lane in g.lanes) drawChain(c, lane, col)
+            drawRail(c, g.node, g.toggle, g.lanes, col, linePx)
+            for (lane in g.lanes) drawDaughters(c, lane, col)
         }
     }
 
-    private fun drawChain(c: Canvas, cell: MtCell, col: Int) {
-        if (cell.subs.isNotEmpty()) {
-            var fromX = ax(cell.card, 0.5f)
-            var fromY = ay(cell.card, 1f)
-            for (sub in cell.subs) {
-                val sx = ax(sub.card, 0.5f)
-                val sy = ay(sub.card, 0f)
-                link(c, fromX, fromY, sx, sy, col, linePx * 0.85f)
-                seed(c, sx, sy, col)
-                fromX = sx
-                fromY = ay(sub.unit, 1f)
+    /**
+     * One horizontal daughter level: parent drops to a rail (orthogonal/soft) with a drop
+     * per daughter, or links straight/curved to each daughter top. The rail sits midway
+     * between the +/− toggle (or parent card) and the daughter tops.
+     */
+    private fun drawRail(c: Canvas, parent: View, toggle: View?, kids: List<MtCell>, col: Int, w: Float) {
+        val bx = ax(parent, 0.5f)
+        val by = ay(parent, 1f)
+        val kidTop = ay(kids[0].card, 0f)
+        if (lineShape == 0 || lineShape == 3) {
+            val railTop = toggle?.let { ay(it, 1f) } ?: by
+            val railY = (railTop + kidTop) / 2f
+            wirePath.reset()
+            wirePath.moveTo(bx, by)
+            wirePath.lineTo(bx, railY)
+            wire(c, wirePath, col, w)
+            if (kids.size > 1) {
+                wirePath.reset()
+                wirePath.moveTo(ax(kids.first().card, 0.5f), railY)
+                wirePath.lineTo(ax(kids.last().card, 0.5f), railY)
+                wire(c, wirePath, col, w)
+            }
+            for (kid in kids) {
+                val kx = ax(kid.card, 0.5f)
+                wirePath.reset()
+                wirePath.moveTo(kx, railY)
+                wirePath.lineTo(kx, kidTop)
+                wire(c, wirePath, col, w)
+                seed(c, kx, kidTop, col)
+            }
+        } else {
+            for (kid in kids) {
+                val kx = ax(kid.card, 0.5f)
+                link(c, bx, by, kx, kidTop, col, w)
+                seed(c, kx, kidTop, col)
             }
         }
-        cell.subs.forEach { drawChain(c, it, col) }
+    }
+
+    /** Connectors from [cell] to its shown daughters, following the level's axis, recursively. */
+    private fun drawDaughters(c: Canvas, cell: MtCell, col: Int) {
+        if (cell.subs.isNotEmpty()) {
+            when (cell.axis) {
+                MtAxis.HORIZONTAL -> drawRail(c, cell.card, cell.pm, cell.subs, col, linePx * 0.85f)
+                MtAxis.VERTICAL -> {
+                    var fromX = ax(cell.card, 0.5f)
+                    var fromY = ay(cell.card, 1f)
+                    for (sub in cell.subs) {
+                        val sx = ax(sub.card, 0.5f)
+                        val sy = ay(sub.card, 0f)
+                        link(c, fromX, fromY, sx, sy, col, linePx * 0.85f)
+                        seed(c, sx, sy, col)
+                        fromX = sx
+                        fromY = ay(sub.unit, 1f)
+                    }
+                }
+            }
+        }
+        cell.subs.forEach { drawDaughters(c, it, col) }
     }
 }
 
@@ -373,9 +397,11 @@ internal class MtCellDrawable(
 
 // ───────────── screen entry ─────────────
 
-private val MT_DENS_LANE = intArrayOf(192, 186, 180, 174)
+private val MT_DENS_LANE = intArrayOf(192, 186, 180, 174, 160, 148)
 private const val MT_LANE_GAP = 18
-private const val MT_INDENT = 10
+private const val MT_ROOT_W = 360
+private const val MT_BLOCK_W = 320
+private const val MT_TREE_PAD = 16
 
 private fun noClip(g: ViewGroup): ViewGroup { g.clipChildren = false; g.clipToPadding = false; return g }
 
@@ -401,18 +427,38 @@ private fun MainActivity.circle(fill: Int, ring: Int): GradientDrawable = Gradie
 }
 
 /**
- * Builds the Omni path mind tree for [model] into [container] (the care-path host). State (open cells,
- * zoom) survives re-renders while the same condition stays open. Blocks start expanded with their
- * lanes visible; lane bodies and sub-branch chains start collapsed.
+ * Builds the Omni path mind tree for [model] into [container] (the care-path host).
+ * Entering the map (this call: first load, a new condition, or returning from
+ * settings/another page) auto-fits once; state (tap flags) survives re-renders while the
+ * same condition stays open, and internal rebuilds preserve manual zoom/pan.
+ * [onClearMap] is invoked by the toolbar's Clear map action after the map state here is
+ * reset; the tab clears its selection/title/search and shows the empty state.
  */
-internal fun MainActivity.renderMindTree(container: LinearLayout, model: PathModel, toolbarHost: LinearLayout? = null) {
+internal fun MainActivity.renderMindTree(
+    container: LinearLayout, model: PathModel, toolbarHost: LinearLayout? = null,
+    onClearMap: () -> Unit = {}
+) {
     val stages = buildMindStagesCached(model)
     if (stages.isEmpty()) {
         container.addView(emptyCard("No mind map yet", "This condition has no care-path steps to draw. Switch to Full tree to add steps."),
             LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(4) })
         return
     }
-    if (mtFor != model.e.id) { mtFor = model.e.id; mtOpen.clear(); mtZoom = 0f }
+    // Node refs for the pure state machine: root → blocks → branches → sub-branches.
+    fun branchRef(b: MtBranch, k: String): MtNodeRef =
+        MtNodeRef(k, b.subs.mapIndexed { m, sb -> branchRef(sb, k + "s" + m) })
+    val rootRef = MtNodeRef("root", stages.mapIndexed { i, s ->
+        MtNodeRef("blk$i", s.branches.mapIndexed { j, b -> branchRef(b, "$i:$j") })
+    })
+    if (mtFor != model.e.id) {
+        mtFor = model.e.id
+        mtResetToDefault(mtOpen, rootRef)
+        mtZoom = 0f
+    }
+    // Auto-fit on entry only; rebuild() below must never re-arm this (manual zoom/pan
+    // while staying on the map is preserved).
+    val autoFit = MtAutoFitGate()
+    autoFit.onRenderEntry()
 
     val canvas = MtCanvas(this)
     canvas.contentDescription = "Omni path mind tree"   // stable Espresso anchor (SearchSmokeTest)
@@ -421,12 +467,12 @@ internal fun MainActivity.renderMindTree(container: LinearLayout, model: PathMod
     var viewportW = 0
     val designW = intArrayOf(dp(620))
 
-    // Wide lane rows simply grow the design width; Fit zooms out to match (min zoom 0.22).
-    fun clampZoom(z: Float) = z.coerceIn(0.22f, 1.8f)
+    // Recursive horizontal levels grow the design width; Fit zooms out to match
+    // (MT_MIN_ZOOM is far lower than the old lane-row floor).
     fun applyZoom(newZ: Float, keepCenter: Boolean) {
         val oldZ = if (mtZoom <= 0f) 1f else mtZoom
         val cx = (scroll.scrollX + scroll.width / 2f - frame.pan) / oldZ
-        mtZoom = clampZoom(newZ)
+        mtZoom = mtClampZoom(newZ)
         frame.zoom = mtZoom
         frame.requestLayout()
         if (keepCenter) scroll.post { scroll.scrollTo(Math.max(0, (frame.pan + cx * mtZoom - scroll.width / 2f).toInt()), 0) }
@@ -434,7 +480,7 @@ internal fun MainActivity.renderMindTree(container: LinearLayout, model: PathMod
     fun fit() {
         val w = if (scroll.width > 0) scroll.width else viewportW
         if (w <= 0) return
-        mtZoom = clampZoom(w.toFloat() / designW[0])
+        mtZoom = mtFitZoom(w, designW[0])
         frame.zoom = mtZoom
         frame.requestLayout()
         scroll.post { scroll.scrollTo(Math.max(0, (frame.pan + (designW[0] * mtZoom - scroll.width) / 2f).toInt()), 0) }
@@ -445,42 +491,62 @@ internal fun MainActivity.renderMindTree(container: LinearLayout, model: PathMod
         viewportW = w
         val pan = Math.max(dp(48), (w * 0.6f).toInt())
         if (frame.pan != pan) frame.pan = pan
-        if (mtZoom <= 0f && w > 0) { mtZoom = clampZoom(w.toFloat() / designW[0]); frame.zoom = mtZoom; scroll.post { fit() } }
+        // First measure after entry: auto-fit. Later measures (rotation handled by a
+        // fresh render entry, internal rebuilds) find the gate disarmed.
+        autoFit.consume(w, designW[0])?.let { z ->
+            mtZoom = z
+            frame.zoom = z
+            scroll.post { fit() }
+        }
     }
 
-    fun key(i: Int, j: Int) = "$i:$j"
+    // Whole cell and its +/− circle share this one tap (mtTap state machine).
+    fun tapNode(ref: MtNodeRef, stageIdx: Int) {
+        mtTap(mtOpen, ref)
+        pinAndRebuild(stageIdx, scroll) { mtRebuild() }
+    }
 
     fun rebuild() {
+        autoFit.onInternalRebuild()
         val open = mtOpen
-        val openN = open.count { !it.startsWith("t") && !it.startsWith("x") }
-        val dens = if (openN <= 2) 0 else if (openN <= 6) 1 else if (openN <= 12) 2 else 3
+        val openN = open.count { it.startsWith("d:") }
+        val dens = when {
+            openN <= 2 -> 0
+            openN <= 6 -> 1
+            openN <= 12 -> 2
+            openN <= 24 -> 3
+            openN <= 48 -> 4
+            else -> 5
+        }
         val laneW = MT_DENS_LANE[dens]
-        val bodySp = floatArrayOf(13f, 12.4f, 11.8f, 11.2f)[dens]
-        val labSp = floatArrayOf(13.5f, 12.8f, 12.2f, 11.6f)[dens]
-        // Design width from the widest lane row across all blocks (hidden blocks included, so
-        // toggling a block never resizes the canvas), with a floor for the root/block cells.
-        val maxLanes = Math.max(1, stages.maxOf { it.branches.size })
-        val designWDp = Math.max(380, maxLanes * (laneW + MT_LANE_GAP) - MT_LANE_GAP + 32)
+        val bodySp = floatArrayOf(13f, 12.4f, 11.8f, 11.2f, 10.8f, 10.4f)[dens]
+        val labSp = floatArrayOf(13.5f, 12.8f, 12.2f, 11.6f, 11.2f, 10.8f)[dens]
+        // Design width accounts for recursive horizontal levels among shown daughters.
+        val designWDp = mtDesignWidthDp(open, rootRef, laneW, MT_LANE_GAP, MT_ROOT_W, MT_BLOCK_W, MT_TREE_PAD)
         designW[0] = dp(designWDp)
-        val rootWDp = Math.min(360, designWDp - 32)
-        val blockWDp = Math.min(320, designWDp - 32)
 
         canvas.removeAllViews()
         val tree = noClip(LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(dp(16), dp(10), dp(16), dp(16))
+            setPadding(dp(MT_TREE_PAD), dp(10), dp(MT_TREE_PAD), dp(16))
         }) as LinearLayout
         canvas.addView(tree, FrameLayout.LayoutParams(designW[0], -2))
         val geos = mutableListOf<MtBlock>()
 
-        // Root condition cell, top centre.
+        // Root condition cell, top centre, +/− circle below it (never over the text).
+        val rootFlags = mtFlagsOf(open, rootRef.key)
+        val rootInd = mtIndicator(rootFlags, rootRef.hasDaughters)
         val rootFill = primary()
+        val rootWrap = noClip(LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }) as LinearLayout
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.CENTER_HORIZONTAL
             setPadding(dp(cellPadH(18)), dp(if (treeCell == 4) 22 else 14), dp(cellPadH(18)), dp(if (treeCell == 4) 22 else 14))
             background = cellShape(rootFill, blend(rootFill, fg(), 0.25f), 22)
             elevation = dp(2).toFloat()
+            isClickable = true
+            contentDescription = (if (rootInd == "+") "Expand " else "Collapse ") + cleanDisplayText(model.e.name)
+            setOnClickListener { tapNode(rootRef, 0) }
         }
         root.addView(TextView(this).apply {
             text = cleanDisplayText(model.e.name)
@@ -490,8 +556,9 @@ internal fun MainActivity.renderMindTree(container: LinearLayout, model: PathMod
             gravity = Gravity.CENTER
             setLineSpacing(0f, 1.12f)
         })
+        // The summary is the root's detail: shown in EXPANDED / DETAIL_ONLY, hidden collapsed.
         val rootSub = mtShort(model.e.summary.ifBlank { model.e.subtitle }, 140)
-        if (rootSub.isNotBlank()) root.addView(TextView(this).apply {
+        if (rootFlags.detail && rootSub.isNotBlank()) root.addView(TextView(this).apply {
             text = rootSub
             textSize = ts(TypeScale.SP_CAPTION_LG)
             setTextColor(blend(onPrimary(), rootFill, 0.28f))
@@ -499,18 +566,36 @@ internal fun MainActivity.renderMindTree(container: LinearLayout, model: PathMod
             setLineSpacing(0f, 1.22f)
             setPadding(0, dp(4), 0, 0)
         })
-        tree.addView(root, LinearLayout.LayoutParams(dp(rootWDp), -2).apply {
+        rootWrap.addView(root, LinearLayout.LayoutParams(dp(MT_ROOT_W), -2).apply {
             gravity = Gravity.CENTER_HORIZONTAL
-            bottomMargin = dp(30)
+        })
+        val rootPm = TextView(this).apply {
+            text = rootInd
+            textSize = ts(TypeScale.SP_HEAD_SM)
+            setTypeface(typeface, Typeface.BOLD)
+            setTextColor(if (rootInd == "+") onPrimary() else rootFill)
+            gravity = Gravity.CENTER
+            background = circle(if (rootInd == "+") rootFill else cardBg(), rootFill)
+            contentDescription = root.contentDescription
+            setOnClickListener { tapNode(rootRef, 0) }
+        }
+        rootWrap.addView(rootPm, LinearLayout.LayoutParams(dp(38), dp(38)).apply {
+            gravity = Gravity.CENTER_HORIZONTAL
+            topMargin = dp(6)
+        })
+        tree.addView(rootWrap, LinearLayout.LayoutParams(-1, -2).apply {
+            bottomMargin = dp(if (rootFlags.daughters) 26 else 10)
         })
 
-        stages.forEachIndexed { i, s ->
+        if (rootFlags.daughters) stages.forEachIndexed { i, s ->
             val c = treeColor(s.kind)
+            val blockRef = rootRef.daughters[i]
+            val blockFlags = mtFlagsOf(open, blockRef.key)
+            val blockInd = mtIndicator(blockFlags, blockRef.hasDaughters)
             val st = noClip(LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }) as LinearLayout
-            val hidden = open.contains("t$i")
 
             // Numbered block cell centred on the spine; the +/− circle sits BELOW it, never
-            // covering the timing chip.
+            // covering the timing chip. Whole cell and circle tap the same cycle.
             val wrap = noClip(LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }) as LinearLayout
             val node = LinearLayout(this).apply {
                 orientation = LinearLayout.VERTICAL
@@ -518,6 +603,9 @@ internal fun MainActivity.renderMindTree(container: LinearLayout, model: PathMod
                 setPadding(dp(cellPadH(16)), dp(if (treeCell == 4) 20 else 12), dp(cellPadH(16)), dp(if (treeCell == 4) 20 else 12))
                 background = cellShape(blend(cardBg(), c, if (dark) 0.20f else 0.12f), blend(lineColor(), c, 0.82f), 20)
                 elevation = dp(2).toFloat()
+                isClickable = true
+                contentDescription = (if (blockInd == "+") "Expand " else "Collapse ") + s.title
+                setOnClickListener { tapNode(blockRef, i) }
             }
             node.addView(TextView(this).apply {
                 text = "%02d".format(i + 1) + "  \u00b7  " + s.typeLabel.uppercase()
@@ -545,88 +633,121 @@ internal fun MainActivity.renderMindTree(container: LinearLayout, model: PathMod
                 setPadding(dp(11), dp(3), dp(11), dp(3))
                 background = GradientDrawable().apply { cornerRadius = dp(99).toFloat(); setColor(blend(cardBg(), c, 0.10f)); setStroke(dp(1), blend(lineColor(), c, 0.55f)) }
             }, LinearLayout.LayoutParams(-2, -2).apply { topMargin = dp(7) })
-            wrap.addView(node, LinearLayout.LayoutParams(dp(blockWDp), -2).apply { gravity = Gravity.CENTER_HORIZONTAL })
+            wrap.addView(node, LinearLayout.LayoutParams(dp(MT_BLOCK_W), -2).apply { gravity = Gravity.CENTER_HORIZONTAL })
 
-            var toggle: View? = null
-            if (s.branches.isNotEmpty()) {
-                val tg = TextView(this).apply {
-                    text = if (hidden) "+" else "\u2212"
-                    textSize = ts(TypeScale.SP_HEAD_SM)
-                    setTypeface(typeface, Typeface.BOLD)
-                    setTextColor(if (hidden) cardBg() else c)
-                    gravity = Gravity.CENTER
-                    background = circle(if (hidden) c else cardBg(), c)
-                    contentDescription = "Show or hide the branches of this step"
-                    setOnClickListener { toggleKey("t$i", i, scroll, { mtRebuild() }) }
-                }
-                toggle = tg
-                wrap.addView(tg, LinearLayout.LayoutParams(dp(38), dp(38)).apply { gravity = Gravity.CENTER_HORIZONTAL; topMargin = dp(6) })
+            val toggle = TextView(this).apply {
+                text = blockInd
+                textSize = ts(TypeScale.SP_HEAD_SM)
+                setTypeface(typeface, Typeface.BOLD)
+                setTextColor(if (blockInd == "+") cardBg() else c)
+                gravity = Gravity.CENTER
+                background = circle(if (blockInd == "+") c else cardBg(), c)
+                contentDescription = node.contentDescription
+                setOnClickListener { tapNode(blockRef, i) }
             }
+            wrap.addView(toggle, LinearLayout.LayoutParams(dp(38), dp(38)).apply { gravity = Gravity.CENTER_HORIZONTAL; topMargin = dp(6) })
             st.addView(wrap, LinearLayout.LayoutParams(-1, -2))
 
             val laneCells = mutableListOf<MtCell>()
-            if (!hidden && s.branches.isNotEmpty()) {
-                // One branch unit: card (with +/− circle hanging below its bottom edge when it has
-                // sub-branches), then the expanded sub-branch chain beneath it.
-                fun buildBranch(b: MtBranch, k: String, depth: Int): Pair<View, MtCell> {
-                    val showSubs = open.contains("x$k") && b.subs.isNotEmpty()
-                    val indent = Math.min(depth, 3) * MT_INDENT
-                    val cardW = laneW - indent
-                    val unit = noClip(LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }) as LinearLayout
+            if (blockFlags.daughters && s.branches.isNotEmpty()) {
+                // One branch unit: card (with +/− circle hanging below its bottom edge),
+                // then its shown daughters arranged on this level's axis — vertical column
+                // for a lane's sub-branches, horizontal row for the next level, alternating.
+                // The unit is as wide as its widest shown level (mtBranchUnitWidthDp) and
+                // card + daughter container are centred in it, so centres stay aligned.
+                fun buildBranch(b: MtBranch, ref: MtNodeRef, depth: Int): Pair<View, MtCell> {
+                    val flags = mtFlagsOf(open, ref.key)
+                    val ind = mtIndicator(flags, ref.hasDaughters)
+                    val showSubs = flags.daughters && b.subs.isNotEmpty()
+                    val axis = mtChildAxis(depth + 2)
+                    val unitWDp = mtBranchUnitWidthDp(open, ref, depth, laneW, MT_LANE_GAP)
+                    val cardW = mtCardWidthDp(laneW, depth)
+                    val unit = noClip(LinearLayout(this).apply {
+                        orientation = LinearLayout.VERTICAL
+                        gravity = Gravity.CENTER_HORIZONTAL
+                    }) as LinearLayout
                     val cardBox = noClip(FrameLayout(this)) as FrameLayout
-                    if (b.subs.isNotEmpty()) cardBox.setPadding(0, 0, 0, dp(17))
+                    cardBox.setPadding(0, 0, 0, dp(17))
                     val card = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
                     buildCell(
-                        card, b, c, open.contains(k), depth > 0,
-                        labSp - depth * 0.5f, bodySp - depth * 0.3f
-                    ) { toggleKey(k, i, scroll, { mtRebuild() }) }
-                    cardBox.addView(card, FrameLayout.LayoutParams(dp(cardW), -2).apply { leftMargin = dp(indent) })
-                    var pm: View? = null
-                    if (b.subs.isNotEmpty()) {
-                        pm = TextView(this).apply {
-                            text = if (showSubs) "\u2212" else "+"
-                            textSize = ts(TypeScale.SP_SUBHEAD_SM)
-                            setTypeface(typeface, Typeface.BOLD)
-                            setTextColor(Color.WHITE)
-                            gravity = Gravity.CENTER
-                            background = circle(
-                                if (showSubs) blend(Color.GRAY, c, 0.55f)
-                                else Color.rgb(if (dark) 102 else 141, if (dark) 115 else 154, if (dark) 106 else 144),
-                                cardBg()
-                            )
-                            contentDescription = "Show or hide sub-branches of ${b.label}"
-                            setOnClickListener { toggleSubs("x$k", k, i, scroll, { mtRebuild() }) }
-                        }
-                        cardBox.addView(
-                            pm,
-                            FrameLayout.LayoutParams(dp(34), dp(34), Gravity.BOTTOM or Gravity.START)
-                                .apply { leftMargin = dp(indent + (cardW - 34) / 2) }
+                        card, b, c, flags.detail, depth > 0,
+                        labSp - depth * 0.5f, bodySp - depth * 0.3f, ind
+                    ) { tapNode(ref, i) }
+                    card.isClickable = true
+                    card.setOnClickListener { tapNode(ref, i) }
+                    cardBox.addView(
+                        card,
+                        FrameLayout.LayoutParams(dp(cardW), -2, Gravity.TOP or Gravity.CENTER_HORIZONTAL)
+                    )
+                    val pm = TextView(this).apply {
+                        text = ind
+                        textSize = ts(TypeScale.SP_SUBHEAD_SM)
+                        setTypeface(typeface, Typeface.BOLD)
+                        setTextColor(Color.WHITE)
+                        gravity = Gravity.CENTER
+                        background = circle(
+                            if (ind == "\u2212") blend(Color.GRAY, c, 0.55f)
+                            else Color.rgb(if (dark) 102 else 141, if (dark) 115 else 154, if (dark) 106 else 144),
+                            cardBg()
                         )
+                        contentDescription = (if (ind == "+") "Expand " else "Collapse ") + b.label
+                        setOnClickListener { tapNode(ref, i) }
                     }
-                    unit.addView(cardBox, LinearLayout.LayoutParams(-1, -2))
+                    cardBox.addView(
+                        pm,
+                        FrameLayout.LayoutParams(dp(34), dp(34), Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL)
+                    )
+                    unit.addView(cardBox, LinearLayout.LayoutParams(dp(unitWDp), -2))
                     val childCells = mutableListOf<MtCell>()
                     if (showSubs) {
-                        val chain = noClip(LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }) as LinearLayout
+                        val childWs = ref.daughters.map {
+                            mtBranchUnitWidthDp(open, it, depth + 1, laneW, MT_LANE_GAP)
+                        }
+                        val containerWDp = when (axis) {
+                            MtAxis.HORIZONTAL -> childWs.sum() + MT_LANE_GAP * (childWs.size - 1)
+                            MtAxis.VERTICAL -> childWs.maxOf { it }
+                        }
+                        val kids = noClip(LinearLayout(this).apply {
+                            orientation = if (axis == MtAxis.HORIZONTAL) {
+                                LinearLayout.HORIZONTAL
+                            } else {
+                                LinearLayout.VERTICAL
+                            }
+                            gravity = Gravity.CENTER_HORIZONTAL
+                        }) as LinearLayout
                         b.subs.forEachIndexed { m, sb ->
-                            val (childView, childCell) = buildBranch(sb, k + "s" + m, depth + 1)
-                            chain.addView(childView, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(12) })
+                            val (childView, childCell) = buildBranch(sb, ref.daughters[m], depth + 1)
+                            kids.addView(childView, LinearLayout.LayoutParams(dp(childWs[m]), -2).apply {
+                                if (axis == MtAxis.HORIZONTAL) {
+                                    if (m > 0) leftMargin = dp(MT_LANE_GAP)
+                                } else {
+                                    gravity = Gravity.CENTER_HORIZONTAL
+                                    bottomMargin = dp(12)
+                                }
+                            })
                             childCells += childCell
                         }
-                        unit.addView(chain, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(14) })
+                        unit.addView(kids, LinearLayout.LayoutParams(dp(containerWDp), -2).apply {
+                            topMargin = dp(14)
+                        })
                     }
-                    return unit to MtCell(card, pm, unit, childCells)
+                    return unit to MtCell(card, pm, unit, childCells, axis)
                 }
 
+                // Branches of a block: horizontal row, centred under the block.
                 val row = noClip(LinearLayout(this).apply {
                     orientation = LinearLayout.HORIZONTAL
                     gravity = Gravity.CENTER_HORIZONTAL
                 }) as LinearLayout
                 s.branches.forEachIndexed { j, b ->
-                    val (laneView, cell) = buildBranch(b, key(i, j), 0)
-                    row.addView(laneView, LinearLayout.LayoutParams(dp(laneW), -2).apply {
-                        leftMargin = dp(MT_LANE_GAP / 2)
-                        rightMargin = dp(MT_LANE_GAP / 2)
-                    })
+                    val ref = blockRef.daughters[j]
+                    val (laneView, cell) = buildBranch(b, ref, 0)
+                    row.addView(
+                        laneView,
+                        LinearLayout.LayoutParams(
+                            dp(mtBranchUnitWidthDp(open, ref, 0, laneW, MT_LANE_GAP)), -2
+                        ).apply { if (j > 0) leftMargin = dp(MT_LANE_GAP) }
+                    )
                     laneCells.add(cell)
                 }
                 st.addView(row, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(30) })
@@ -636,6 +757,7 @@ internal fun MainActivity.renderMindTree(container: LinearLayout, model: PathMod
         }
         canvas.layoutParams = FrameLayout.LayoutParams(designW[0], -2)
         canvas.root = root
+        canvas.rootPm = rootPm
         canvas.geo = geos
         canvas.lineShape = treeLineShape.coerceIn(0, 3)
         canvas.lineStyle = treeLineStyle
@@ -656,25 +778,20 @@ internal fun MainActivity.renderMindTree(container: LinearLayout, model: PathMod
     bar.addView(detailAction("\u2212 Zoom") { applyZoom((if (mtZoom <= 0f) 1f else mtZoom) - 0.1f, true) })
     bar.addView(detailAction("+ Zoom") { applyZoom((if (mtZoom <= 0f) 1f else mtZoom) + 0.1f, true) })
     bar.addView(detailAction("Fit") { fit() })
-    bar.addView(detailAction("Expand all") {
-        mtOpen.clear()
-        fun expandBranch(b: MtBranch, k: String) {
-            mtOpen.add(k)
-            if (b.subs.isNotEmpty()) {
-                mtOpen.add("x$k")
-                b.subs.forEachIndexed { m, sb -> expandBranch(sb, k + "s" + m) }
-            }
-        }
-        stages.forEachIndexed { i, s ->
-            s.branches.forEachIndexed { j, b -> expandBranch(b, key(i, j)) }
-        }
-        rebuild()
+    bar.addView(detailAction("Expand all") { mtExpandAll(mtOpen, rootRef); rebuild() })
+    bar.addView(detailAction("Collapse all") { mtResetToDefault(mtOpen, rootRef); rebuild() })
+    bar.addView(detailAction("Blocks only") { mtBlocksOnly(mtOpen, rootRef); rebuild() })
+    bar.addView(detailAction("Clear map") {
+        // Clears selection/map state only — no clinical or local path data is deleted.
+        mtApplyClear(mtOpen)
+        mtFor = MT_CLEARED_ID
+        mtZoom = 0f
+        mtRebuild = {}
+        onClearMap()
     })
-    bar.addView(detailAction("Collapse all") { mtOpen.clear(); rebuild() })
-    bar.addView(detailAction("Blocks only") { mtOpen.clear(); stages.indices.forEach { mtOpen.add("t$it") }; rebuild() })
     (toolbarHost ?: container).addView(bar, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(7) })
     (toolbarHost ?: container).addView(TextView(this).apply {
-        text = "Tap a name for its card, the circle for sub-branches. Pinch to zoom, drag to move."
+        text = "Tap a cell or its +/\u2212 circle: daughters open in detail, again hides daughters, again closes the detail. Pinch to zoom, drag to move."
         textSize = ts(TypeScale.SP_CAPTION_LG)
         setTextColor(muted())
         setLineSpacing(0f, 1.22f)
@@ -682,38 +799,38 @@ internal fun MainActivity.renderMindTree(container: LinearLayout, model: PathMod
     container.addView(scroll, LinearLayout.LayoutParams(-1, -2))
 }
 
-/** Builds one cell (header label + optional card) into [card]. */
+/** Builds one cell (header label + detail card when [detail]) into [card]. */
 private fun MainActivity.buildCell(
-    card: LinearLayout, b: MtBranch, c: Int, open: Boolean, sub: Boolean,
-    labSp: Float, bodySp: Float, onLabel: () -> Unit
+    card: LinearLayout, b: MtBranch, c: Int, detail: Boolean, sub: Boolean,
+    labSp: Float, bodySp: Float, indicator: String, onLabel: () -> Unit
 ) {
     val warnLine = warningColor()
     val tone = if (b.warn) warnLine else c
     val fill = when {
         b.warn -> blend(cardBg(), warnLine, if (dark) 0.20f else 0.14f)
-        open -> blend(cardBg(), tone, if (dark) 0.18f else 0.10f)
+        detail -> blend(cardBg(), tone, if (dark) 0.18f else 0.10f)
         sub -> blend(cardBg(), c, 0.07f)
         else -> cardBg()
     }
-    val stroke = if (open) tone else blend(lineColor(), tone, 0.65f)
+    val stroke = if (detail) tone else blend(lineColor(), tone, 0.65f)
     card.background = cellShape(fill, stroke)
     card.elevation = dp(1).toFloat()
     val padH = dp(cellPadH(12))
     val lb = TextView(this).apply {
         text = (if (b.warn) "\u26a0 " else "") + cleanDisplayText(b.label)
         textSize = ts(labSp)
-        setTypeface(typeface, if (open) Typeface.BOLD else Typeface.NORMAL)
-        setTextColor(if (open) tone else fg())
+        setTypeface(typeface, if (detail) Typeface.BOLD else Typeface.NORMAL)
+        setTextColor(if (detail) tone else fg())
         minHeight = dp(if (treeCell == 4) 48 else 40)
         gravity = Gravity.CENTER
         setLineSpacing(0f, 1.12f)
         setPadding(padH, dp(if (treeCell == 4) 12 else 7), padH, dp(if (treeCell == 4) 12 else 7))
         isClickable = true
-        contentDescription = (if (open) "Close " else "Open ") + b.label
+        contentDescription = (if (indicator == "+") "Expand " else "Collapse ") + b.label
         setOnClickListener { onLabel() }
     }
     card.addView(lb, LinearLayout.LayoutParams(-1, -2))
-    if (open) {
+    if (detail) {
         card.addView(View(this).apply { setBackgroundColor(blend(lineColor(), tone, 0.45f)) }, LinearLayout.LayoutParams(-1, dp(1)))
         if (cleanDisplayText(b.body).isNotBlank()) {
             val body = TextView(this).apply {
@@ -741,19 +858,6 @@ private fun View.pageScroll(): ScrollView? {
     var p = parent
     while (p != null) { if (p is ScrollView) return p; p = (p as? View)?.parent }
     return null
-}
-
-private fun MainActivity.toggleKey(k: String, stageIdx: Int, anchor: View, rebuild: () -> Unit) {
-    if (mtOpen.contains(k)) mtOpen.remove(k) else mtOpen.add(k)
-    pinAndRebuild(stageIdx, anchor, rebuild)
-}
-
-private fun MainActivity.toggleSubs(xk: String, k: String, stageIdx: Int, anchor: View, rebuild: () -> Unit) {
-    if (mtOpen.contains(xk)) {
-        mtOpen.remove(xk)
-        mtOpen.removeAll { it.startsWith(k + "s") || it.startsWith("x" + k + "s") }
-    } else mtOpen.add(xk)
-    pinAndRebuild(stageIdx, anchor, rebuild)
 }
 
 /** Rebuilds, then scrolls so the stage the user touched stays where it was on screen. */

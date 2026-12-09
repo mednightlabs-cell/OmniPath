@@ -101,6 +101,31 @@ internal fun MainActivity.buildOmniPathPanel(): View {
 
     val store = paths()
     var loadSeq = 0
+
+    // Empty/select state: shown after Clear map, and on entry when the map was cleared
+    // and nothing new has been selected since (mtStartId).
+    fun showEmptyMap() {
+        bar.removeAllViews()
+        host.removeAllViews()
+        host.addView(
+            emptyCard("No condition selected", "Search a condition above to draw its mind map."),
+            LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(4) }
+        )
+    }
+
+    // Clear map (toolbar in MindTreeView): clears the selected condition, title and
+    // search back to the empty/select state. Clinical/local path data is untouched;
+    // MindTreeView has already reset its tap/zoom state and set the cleared sentinel.
+    fun clearMap() {
+        loadSeq++
+        omniId = null
+        title.text = ""
+        titleRow.visibility = View.GONE
+        input.setText("")
+        resultsSv.visibility = View.GONE
+        showEmptyMap()
+    }
+
     fun loadMap(id: String) {
         val k = knowledge() ?: return
         val entity = k.entity(id) ?: return
@@ -121,7 +146,7 @@ internal fun MainActivity.buildOmniPathPanel(): View {
             if (isFinishing || currentTab != TAB_COMPARE || seq != loadSeq) return@launch
             bar.removeAllViews()
             host.removeAllViews()
-            renderMindTree(host, model, bar)
+            renderMindTree(host, model, bar) { clearMap() }
         }
     }
 
@@ -157,15 +182,20 @@ internal fun MainActivity.buildOmniPathPanel(): View {
     input.addTextChangedListener(SimpleTextWatcher { update() })
     clear.setOnClickListener { input.setText(""); hideKeyboard() }
 
-    // the map loads straight away: the chosen condition, else the last viewed one, else the first selected, else a default
+    // the map loads straight away: the chosen condition, else the last viewed one, else the
+    // first selected, else a default — unless the map was cleared and nothing new selected
     val k = knowledge()
-    val first = omniId
-        ?: recent.firstOrNull { it.startsWith("CON:") }
+    val fallback = recent.firstOrNull { it.startsWith("CON:") }
         ?: selectedCompare.firstOrNull { categoryOfId(it) == "CON" }
         ?: "CON:acute-rheumatic-fever"
-    val start = if (k?.entity(first) != null) first
-    else k?.browse(KnowledgeDb.BrowseSpec(listOf("CON"), ""), 1, 0)?.firstOrNull()?.id
-    if (start != null) loadMap(start)
-    else host.addView(emptyCard("No conditions available", "The knowledge database could not be read."))
+    val first = mtStartId(omniId, mtFor, fallback)
+    if (first == null) {
+        showEmptyMap()
+    } else {
+        val start = if (k?.entity(first) != null) first
+        else k?.browse(KnowledgeDb.BrowseSpec(listOf("CON"), ""), 1, 0)?.firstOrNull()?.id
+        if (start != null) loadMap(start)
+        else host.addView(emptyCard("No conditions available", "The knowledge database could not be read."))
+    }
     return root
 }
