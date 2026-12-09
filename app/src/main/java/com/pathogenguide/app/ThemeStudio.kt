@@ -175,6 +175,27 @@ internal fun MainActivity.applyThemeChange(reopenStudio: Boolean = true) {
     }
 }
 
+/** Next palette in Theme Studio order, wrapping at the end; unknown ids restart at the first preset. */
+internal fun nextThemePresetId(ids: List<String>, current: String): String? {
+    if (ids.isEmpty()) return null
+    val index = ids.indexOf(current)
+    return ids[(index + 1).mod(ids.size)]
+}
+
+/**
+ * Emblem tap: cycle to the next palette preset while preserving the current light/dark mode.
+ * Selecting a preset follows the Theme Studio palette-chip rule and clears colour overrides,
+ * so the change is always visible; applyThemeChange persists it and restores the current tab.
+ */
+internal fun MainActivity.cycleThemeFromEmblem() {
+    val nextId = nextThemePresetId(presets.map { it.id }, palette) ?: return
+    val next = presets.first { it.id == nextId }
+    palette = next.id
+    colorOverrides.clear()
+    applyThemeChange(reopenStudio = false)
+    toast("${next.name} · ${if (dark) "Dark" else "Light"}")
+}
+
 internal fun MainActivity.refreshStudio() {
     val y = studioScroll?.scrollY ?: 0
     showThemeStudio()

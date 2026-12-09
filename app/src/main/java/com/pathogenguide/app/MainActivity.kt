@@ -9,6 +9,7 @@ import android.graphics.Outline
 import android.graphics.Paint
 import android.graphics.Typeface
 import android.graphics.pdf.PdfDocument
+import android.os.Build
 import android.os.Bundle
 import android.os.CancellationSignal
 import android.os.ParcelFileDescriptor
@@ -346,7 +347,18 @@ class MainActivity : AppCompatActivity() {
         toolbar.addView(ImageView(this).apply {
             setImageResource(R.drawable.app_icon)
             scaleType = ImageView.ScaleType.CENTER_CROP
-            contentDescription = "Omni Path logo"
+            contentDescription = "Omni Path logo. Tap to change theme. Long press to open Theme Studio."
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                tooltipText = "Tap to change theme · Long press for Theme Studio"
+            }
+            isClickable = true
+            isFocusable = true
+            foreground = selectableOverlay()
+            setOnClickListener { cycleThemeFromEmblem() }
+            setOnLongClickListener {
+                showThemeStudio()
+                true
+            }
             outlineProvider = object : ViewOutlineProvider() {
                 override fun getOutline(view: View, outline: Outline) {
                     outline.setRoundRect(0, 0, view.width, view.height, dp(13).toFloat())

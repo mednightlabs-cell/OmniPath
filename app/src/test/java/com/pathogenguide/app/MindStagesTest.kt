@@ -14,12 +14,13 @@ class MindStagesTest {
 
     private fun step(
         id: Long, parent: Long?, kind: String, title: String, detail: String = "",
-        sort: Double = id.toDouble(), domain: String = "", category: String = ""
+        sort: Double = id.toDouble(), domain: String = "", category: String = "",
+        ref: String? = null, severity: String = ""
     ) = PathStep(
         id = id, entityId = "CON:test", parentId = parent, kind = kind, title = title,
-        detail = detail, refEntityId = null, refRelation = "", timingLabel = "", timingSort = sort,
+        detail = detail, refEntityId = ref, refRelation = "", timingLabel = "", timingSort = sort,
         line = "", reviewStatus = 1, shipped = true, domain = domain, category = category,
-        population = "any", onsetMin = null, onsetMax = null, timeUnit = "", severity = ""
+        population = "any", onsetMin = null, onsetMax = null, timeUnit = "", severity = severity
     )
 
     // v40: fixture adapted to the real PathModel constructor in PathScreen.kt —
@@ -31,11 +32,13 @@ class MindStagesTest {
         local: List<PathStep> = emptyList(),
         findings: Map<Long, List<KnowledgeDb.PathFinding>> = emptyMap(),
         attrs: Map<Long, List<KnowledgeDb.PathAttr>> = emptyMap(),
-        doses: Map<Long, List<KnowledgeDb.PathDose>> = emptyMap()
+        doses: Map<Long, List<KnowledgeDb.PathDose>> = emptyMap(),
+        classNames: Map<String, List<String>> = emptyMap(),
+        names: Map<String, String> = emptyMap()
     ): PathModel = PathModel(
         e = KnowledgeDb.Entity("CON:test", "CON", "Test condition", "", "", ""),
-        shipped = steps, local = local, names = emptyMap(), draftN = 0,
-        findings = findings, doses = doses, attrs = attrs
+        shipped = steps, local = local, names = names, draftN = 0,
+        findings = findings, doses = doses, attrs = attrs, classNames = classNames
     )
 
     private fun allBodies(b: MtBranch): List<String> =
@@ -146,15 +149,15 @@ class MindStagesTest {
         val branches = (pat.left + pat.right).flatMap { allBranches(it) }
         assertTrue(branches.any { it.label == "Rigors" })
         assertTrue(branches.any { it.label == "Sweating" })
-        assertTrue(branches.any { it.label == "Expected finding" && it.body.contains("39.5") })
+        assertTrue(branches.any { it.label.contains("39.5") })
         assertTrue(branches.any { it.label == "Accuracy" })
-        assertTrue((pat.left + pat.right).maxOf { branchDepth(it) } >= 3)
+        assertTrue((pat.left + pat.right).maxOf { branchDepth(it) } >= 2)
     }
 
-    @Test fun `dose rows expose structured field layers`() {
+    @Test fun `drug branch carries one line regimen without field layers`() {
         val steps = listOf(
             step(1, null, "phase", "Treat"),
-            step(2, 1, "step", "Example drug", domain = "treatment", category = "antibiotic")
+            step(2, 1, "step", "Example drug", domain = "treatment", category = "antibiotic", ref = "DRG:example")
         )
         val doses = mapOf(2L to listOf(KnowledgeDb.PathDose(
             stepId = 2L, agentRef = "DRG:example", population = "adult", route = "Oral",
@@ -164,11 +167,104 @@ class MindStagesTest {
         )))
         val tx = buildMindStages(model(steps, doses = doses)).single { it.kind == "tx" }
         val branches = (tx.left + tx.right).flatMap { allBranches(it) }
-        assertTrue(branches.any { it.label == "Adult" })
-        assertTrue(branches.any { it.label == "Route" && it.body == "Oral" })
-        assertTrue(branches.any { it.label == "Frequency" && it.body == "twice daily" })
-        assertTrue(branches.any { it.label == "Duration" && it.body == "7 days" })
-        assertTrue(branches.any { it.label == "Maximum" && it.body == "1000 mg/day" })
+        val drug = branches.single { it.label == "Example drug" }
+        assertTrue(drug.body.contains("Adult"))
+        assertTrue(drug.body.contains("Oral"))
+        assertTrue(drug.body.contains("500 mg"))
+        assertTrue(drug.body.contains("twice daily"))
+        assertTrue(drug.body.contains("7 days"))
+        assertTrue(drug.body.contains("max 1000 mg/day"))
+        assertTrue(branches.none {
+            it.label in setOf("Population", "Route", "Dose", "Frequency", "Duration", "Maximum")
+        })
+    }
+
+    @Test fun `stop context drug is unranked caution without dose line`() {
+        val steps = listOf(
+            step(1, null, "phase", "Treat"),
+            step(2, 1, "step", "Cardiovascular drugs", "Stop ACE inhibitor permanently.", domain = "treatment", category = "cardiovascular"),
+            step(3, 1, "step", "1. Fosinopril Sodium", domain = "treatment", category = "option", ref = "DRG:fosinopril-sodium")
+        )
+        val attrs = mapOf(3L to listOf(
+            KnowledgeDb.PathAttr(3L, "expanded_from_class", "CLS:ace-inhibitor"),
+            KnowledgeDb.PathAttr(3L, "rank", "1")
+        ))
+        val doses = mapOf(3L to listOf(KnowledgeDb.PathDose(
+            stepId = 3L, agentRef = "DRG:fosinopril-sodium", population = "adult", route = "Oral",
+            doseText = "10 mg", doseMin = 10.0, doseMax = 10.0, doseUnit = "mg",
+            frequencyText = "once daily", durationText = "long term",
+            maxDaily = 40.0, maxUnit = "mg/day", sourceTag = "BNF"
+        )))
+        val stages = buildMindStages(model(steps, attrs = attrs, doses = doses))
+        val cautions = stages.single { it.title == "Cautions" }
+        val branches = (cautions.left + cautions.right).flatMap { allBranches(it) }
+        val drug = branches.single { it.label == "Fosinopril Sodium" }
+        assertTrue(drug.warn)
+        assertTrue(drug.body.contains("Stop ACE inhibitor"))
+        assertFalse(drug.body.contains("10 mg"))
+        assertTrue(stages.filter { it.title != "Cautions" }
+            .flatMap { it.left + it.right }.flatMap { allBranches(it) }
+            .none { it.label.contains("Fosinopril") })
+    }
+
+    @Test fun `precipitant class drug routes to cause precipitants`() {
+        val steps = listOf(
+            step(1, null, "phase", "Recognise · at presentation"),
+            step(2, 1, "step", "Aetiology", "SGLT2 inhibitor use can precipitate euglycaemic ketoacidosis.", domain = "etiology"),
+            step(10, null, "phase", "Treat"),
+            step(11, 10, "step", "Hormonal therapy", "Review SGLT2-inhibitor and other diabetes medicines; treat precipitants.", domain = "treatment", category = "hormone"),
+            step(12, 11, "step", "1. Canagliflozin", domain = "treatment", category = "hormone", ref = "DRG:canagliflozin")
+        )
+        val stages = buildMindStages(model(
+            steps,
+            classNames = mapOf("DRG:canagliflozin" to listOf("Sodium-Glucose Cotransporter 2 (SGLT2) Inhibitor"))
+        ))
+        val cause = stages.single { it.typeLabel == "Cause" }
+        val branches = (cause.left + cause.right).flatMap { allBranches(it) }
+        assertTrue(branches.any { it.label == "Precipitants" })
+        assertTrue(branches.any { it.label == "Canagliflozin" && it.warn })
+        assertTrue(stages.filter { it.typeLabel == "Treatment" }
+            .flatMap { it.left + it.right }.flatMap { allBranches(it) }
+            .none { it.label.contains("Canagliflozin") })
+    }
+
+    @Test fun `canonical blocks omit empty and dedupe self duplicate branches`() {
+        val steps = listOf(
+            step(1, null, "phase", "Presentation"),
+            step(2, 1, "step", "Fever", "Fever", domain = "clinical"),
+            step(3, 1, "step", "Fever", "Fever", domain = "clinical"),
+            step(10, null, "phase", "Diagnose"),
+            step(20, null, "phase", "Treat"),
+            step(21, 20, "step", "Supportive care", "Rest and fluids.", domain = "treatment", category = "supportive")
+        )
+        val stages = buildMindStages(model(steps))
+        assertEquals(listOf("Presentation", "Treatment"), stages.map { it.typeLabel })
+        val patBranches = stages.first().let { (it.left + it.right).flatMap { b -> allBranches(b) } }
+        assertEquals(1, patBranches.count { it.label == "Fever" })
+    }
+
+    @Test fun `meaningful sub branches appear in cause diagnosis and follow up`() {
+        val steps = listOf(
+            step(1, null, "phase", "Recognise · at presentation"),
+            step(2, 1, "step", "Aetiology", "• Organism A infection\n• Genetic predisposition in families", domain = "etiology"),
+            step(3, 1, "step", "Pathogenesis", "Immune injury to valves.", domain = "pathogenesis"),
+            step(10, null, "phase", "Diagnose"),
+            step(11, 10, "step", "Echocardiography", "Gold standard for carditis.", domain = "diagnosis", category = "gold_standard"),
+            step(12, 10, "step", "Jones criteria", "Major and minor criteria.", domain = "diagnosis"),
+            step(13, 10, "step", "Differential diagnosis", "Septic arthritis.", domain = "diagnosis"),
+            step(20, null, "phase", "Follow-up & prognosis"),
+            step(21, 20, "step", "Prognosis", "Depends on carditis severity.", domain = "followup"),
+            step(22, 20, "step", "Monitoring", "Monitor ESR and CRP.", domain = "followup")
+        )
+        val stages = buildMindStages(model(steps))
+        val labels = stages.flatMap { it.left + it.right }.flatMap { allBranches(it) }.map { it.label }
+        assertTrue(labels.any { it.contains("Organism A") })
+        assertTrue(labels.contains("Mechanism"))
+        assertTrue(labels.contains("Gold standard"))
+        assertTrue(labels.contains("Criteria and scores"))
+        assertTrue(labels.contains("Differentials"))
+        assertTrue(labels.contains("Prognosis"))
+        assertTrue(labels.contains("Monitoring"))
     }
 
     @Test fun `local path keeps nested layers`() {

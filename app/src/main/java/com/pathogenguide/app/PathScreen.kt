@@ -44,7 +44,9 @@ internal class PathModel(
     val findings: Map<Long, List<KnowledgeDb.PathFinding>> = emptyMap(),
     val doses: Map<Long, List<KnowledgeDb.PathDose>> = emptyMap(),
     val sources: Map<Long, List<KnowledgeDb.PathSource>> = emptyMap(),
-    val attrs: Map<Long, List<KnowledgeDb.PathAttr>> = emptyMap()
+    val attrs: Map<Long, List<KnowledgeDb.PathAttr>> = emptyMap(),
+    /** Drug id -> class labels, for wrong-context (stop/avoid/precipitant) detection in the tree. */
+    val classNames: Map<String, List<String>> = emptyMap()
 )
 
 /**
@@ -60,9 +62,11 @@ internal fun loadPathModel(k: KnowledgeDb, store: PathStore?, e: KnowledgeDb.Ent
         s.refEntityId?.let { ref -> if (!names.containsKey(ref)) names[ref] = k.entity(ref)?.name ?: ref }
     }
     val shippedIds = shipped.map { it.id }
+    val drugIds = shipped.mapNotNull { it.refEntityId }.filter { it.startsWith("DRG:") }
     return PathModel(
         e, shipped, local, names, store?.draftCount(e.id) ?: 0,
-        k.pathFindings(shippedIds), k.pathDoses(shippedIds), k.pathSources(shippedIds), k.pathAttrs(shippedIds)
+        k.pathFindings(shippedIds), k.pathDoses(shippedIds), k.pathSources(shippedIds), k.pathAttrs(shippedIds),
+        k.classLabels(drugIds)
     )
 }
 

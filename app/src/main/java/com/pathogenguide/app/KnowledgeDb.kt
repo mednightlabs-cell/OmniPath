@@ -210,6 +210,18 @@ class KnowledgeDb private constructor(private val db: SQLiteDatabase) {
         listOf(drugId)
     ) { c -> NamedRef(str(c, 0), str(c, 1)) }
 
+    /** Batched class labels for drugs on a care path, used by the mind-tree caution safeguard. */
+    fun classLabels(drugIds: Collection<String>): Map<String, List<String>> {
+        val ids = drugIds.distinct().take(500)
+        if (ids.isEmpty()) return emptyMap()
+        return query(
+            "SELECT DISTINCT x.src, e.name FROM link x JOIN entity e ON e.id = x.dst " +
+                "WHERE x.src IN (${placeholders(ids.size)}) AND x.rel = 'MEMBER_OF' AND e.type = 'CLS' " +
+                "ORDER BY x.src, e.name_norm",
+            ids
+        ) { c -> str(c, 0) to str(c, 1) }.groupBy({ it.first }, { it.second })
+    }
+
     /**
      * Drugs joined to this one by an INTERACTS_WITH edge. These are mention-derived links built from
      * interaction text, not severity-graded interaction records, and the UI must label them as such.
