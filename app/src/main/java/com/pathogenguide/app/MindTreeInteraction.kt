@@ -117,7 +117,7 @@ internal fun mtPrimeDaughters(open: MutableSet<String>, node: MtNodeRef) {
         val f = mtFlagsOf(open, daughter.key)
         mtSetFlags(
             open, daughter.key,
-            f.copy(detail = true, primed = daughter.hasDaughters && !f.daughters)
+            f.copy(detail = true, primed = !f.daughters)
         )
     }
 }
