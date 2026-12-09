@@ -11,9 +11,11 @@ internal object ThemeDefaults {
     const val CARDS_PER_ROW = 2           // 0 = automatic
     const val BUTTONS_PER_ROW = 0         // 0 = automatic
     const val CONTAINERS_PER_ROW = 1
-    // v38 Omni path mind tree
-    const val TREE_CELL = 0               // 0 leaf (one tight corner) · 1 uniformly rounded
-    const val TREE_LINE_SHAPE = 0         // 0 curved · 1 straight · 2 elbow
+    // v51 Omni path mind tree (vertical top-down; defaults apply to fresh installs / Reset only —
+    // stored prefs keep their numbers, so pre-v51 values remap: line 0 curved→orthogonal,
+    // 1 soft→curved, 2 sharp→straight)
+    const val TREE_CELL = 1               // 0 leaf (one tight corner) · 1 rounded · 2 pill · 3 sharp · 4 diamond
+    const val TREE_LINE_SHAPE = 0         // 0 orthogonal (rail + drops) · 1 curved · 2 straight · 3 soft (rounded orthogonal)
     const val TREE_LINE_STYLE = 0         // 0 solid · 1 dashed · 2 dotted
     const val TREE_LINE_DP = 2
     const val TREE_COLOR_MODE = 0         // 0 one colour per step type · 1 unified

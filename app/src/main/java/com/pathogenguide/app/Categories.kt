@@ -267,44 +267,124 @@ internal fun MainActivity.renderCategories() {
 
 /**
  * Hierarchy levels are always a scannable equal-width grid — never one long horizontally
- * scrolling line, which hid the selected option off-screen. The user's buttons-per-row
- * preference still wins; automatic means 2 columns (3 on wide screens).
+ * scrolling line, which hid the selected option off-screen: 3 options per row, 4 on
+ * wide screens (see [FilterGrid]).
  */
 internal fun MainActivity.hierarchyColumns(): Int =
-    if (buttonsPerRow in 1..4) buttonsPerRow else if (resources.configuration.screenWidthDp >= 720) 3 else 2
+    FilterGrid.columnsForWidthDp(resources.configuration.screenWidthDp)
 
 internal fun MainActivity.hierarchyGrid(chips: List<View>): View = slidingOptions(chips)
 
 /**
- * v49 sliding option container: one compact horizontally sliding row per hierarchy
- * level. Only related non-zero options are supplied by callers; the selected path
- * remains pinned above in pathBar(), so levels never list everything at once.
+ * Vertical scroller for the filter grid that keeps the page (the home RecyclerView)
+ * from stealing the gesture: parents are told not to intercept from ACTION_DOWN, and
+ * interception is handed back as soon as a move would scroll past the container's
+ * edge (or the content fits and cannot scroll at all), so the page can still scroll
+ * from inside the container once its own content is exhausted.
+ */
+private class FilterGridScrollView(context: Context) : ScrollView(context) {
+    private var lastY = 0f
+
+    override fun onInterceptTouchEvent(event: MotionEvent): Boolean {
+        track(event)
+        return super.onInterceptTouchEvent(event)
+    }
+
+    override fun onTouchEvent(event: MotionEvent): Boolean {
+        track(event)
+        return super.onTouchEvent(event)
+    }
+
+    private fun track(event: MotionEvent) {
+        when (event.actionMasked) {
+            MotionEvent.ACTION_DOWN -> {
+                lastY = event.y
+                parent?.requestDisallowInterceptTouchEvent(true)
+            }
+            MotionEvent.ACTION_MOVE -> {
+                val dy = event.y - lastY
+                lastY = event.y
+                if (dy != 0f) {
+                    // Finger moving up (dy < 0) scrolls the content down, and vice versa.
+                    val direction = if (dy < 0f) 1 else -1
+                    parent?.requestDisallowInterceptTouchEvent(canScrollVertically(direction))
+                }
+            }
+            MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL ->
+                parent?.requestDisallowInterceptTouchEvent(false)
+        }
+    }
+}
+
+/**
+ * v51 main category filter container: a rectangular rounded box holding an equal-width
+ * grid of chips (3 per row, 4 on wide screens) with exactly three rows visible; further
+ * options are reached by swiping/scrolling up-down inside the box, and the box shrinks
+ * to its content when a level has fewer than three rows. Only related non-zero options
+ * are supplied by callers; the selected path remains pinned above in pathBar(), so
+ * levels never list everything at once. Geometry lives in [FilterGrid].
  */
 internal fun MainActivity.slidingOptions(chips: List<View>): View {
-    val row = LinearLayout(this).apply {
-        orientation = LinearLayout.HORIZONTAL
-        gravity = Gravity.CENTER_VERTICAL
-        setPadding(dp(2), dp(4), dp(2), dp(4))
+    val columns = hierarchyColumns()
+    val grid = LinearLayout(this).apply {
+        orientation = LinearLayout.VERTICAL
+        setPadding(dp(FilterGrid.PADDING_DP), dp(FilterGrid.PADDING_DP), dp(FilterGrid.PADDING_DP), dp(FilterGrid.PADDING_DP))
     }
-    chips.forEachIndexed { index, chip ->
-        row.addView(chip, LinearLayout.LayoutParams(-2, -2).apply {
-            if (index > 0) marginStart = dp(7)
+    chips.chunked(columns).forEachIndexed { rowIndex, chunk ->
+        val row = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            isBaselineAligned = false
+        }
+        chunk.forEachIndexed { index, chip ->
+            // Compact in-grid chip: narrower padding so long labels (drug classes)
+            // get the cell width, wrapping to at most two lines before ellipsising.
+            // Chips elsewhere (pathBar etc.) keep their original padding.
+            (chip as? TextView)?.apply {
+                maxLines = 2
+                ellipsize = android.text.TextUtils.TruncateAt.END
+                setPadding(dp(6), dp(3), dp(6), dp(3))
+            }
+            row.addView(chip, LinearLayout.LayoutParams(0, dp(FilterGrid.CHIP_HEIGHT_DP), 1f).apply {
+                if (index > 0) marginStart = dp(FilterGrid.GAP_DP)
+            })
+        }
+        // Keep the last row's cells the same width as every other row.
+        for (k in chunk.size until columns) {
+            row.addView(View(this), LinearLayout.LayoutParams(0, dp(FilterGrid.CHIP_HEIGHT_DP), 1f).apply {
+                marginStart = dp(FilterGrid.GAP_DP)
+            })
+        }
+        grid.addView(row, LinearLayout.LayoutParams(-1, -2).apply {
+            if (rowIndex > 0) topMargin = dp(FilterGrid.GAP_DP)
         })
     }
-    val scroll = HorizontalScrollView(this).apply {
-        isHorizontalScrollBarEnabled = true
+    val scrollable = FilterGrid.rowCount(chips.size, columns) > FilterGrid.MAX_VISIBLE_ROWS
+    val scroll = FilterGridScrollView(this).apply {
+        isVerticalScrollBarEnabled = true
+        // A persistent thumb is the hint that more options sit below the third row.
+        isScrollbarFadingEnabled = !scrollable
         overScrollMode = View.OVER_SCROLL_IF_CONTENT_SCROLLS
+        isNestedScrollingEnabled = true
         background = rounded(surfaceSoft(), lineColor(), 14)
-        setPadding(dp(6), dp(4), dp(6), dp(4))
-        addView(row, ViewGroup.LayoutParams(-2, -2))
+        addView(grid, ViewGroup.LayoutParams(-1, -2))
+        // Sum the same dp() components the grid is built from, so truncation in dp()
+        // cannot clip the third row or reveal a sliver of the fourth.
+        val visibleRows = FilterGrid.visibleRowCount(chips.size, columns)
+        val heightPx = if (visibleRows == 0) {
+            dp(FilterGrid.PADDING_DP) * 2
+        } else {
+            dp(FilterGrid.PADDING_DP) * 2 + visibleRows * dp(FilterGrid.CHIP_HEIGHT_DP) +
+                (visibleRows - 1) * dp(FilterGrid.GAP_DP)
+        }
+        layoutParams = LinearLayout.LayoutParams(-1, heightPx)
     }
     // Keep the selected option visible after a level change/rebuild.
     val selectedIndex = chips.indexOfFirst { it.isSelected }
-    if (selectedIndex > 0) {
-        scroll.post {
-            val target = chips[selectedIndex]
-            scroll.smoothScrollTo((target.left - dp(24)).coerceAtLeast(0), 0)
-        }
+    val firstVisibleRow = FilterGrid.firstVisibleRowForSelected(selectedIndex, columns)
+    if (firstVisibleRow > 0) {
+        val offsetPx = dp(FilterGrid.PADDING_DP) +
+            firstVisibleRow * (dp(FilterGrid.CHIP_HEIGHT_DP) + dp(FilterGrid.GAP_DP))
+        scroll.post { scroll.scrollTo(0, offsetPx) }
     }
     return scroll
 }

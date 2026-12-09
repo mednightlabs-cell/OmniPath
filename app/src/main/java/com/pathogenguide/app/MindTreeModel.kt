@@ -3,9 +3,11 @@ package com.pathogenguide.app
 import android.graphics.Color
 
 /**
- * v38 Omni path mind tree — model layer. A care path (PathModel) is mapped to a vertical trunk of
- * stages (cause → presentation → diagnosis → treatment → complications → follow-up). Each stage has
- * left/right branches and each branch has sub-branches; every cell carries a short card.
+ * Omni path mind tree — model layer. A care path (PathModel) is mapped to a vertical trunk of
+ * AKI-style stages (Definition → Causes → Pathophysiology → Clinical assessment → Investigations
+ * → Management → Complications → Recovery & follow-up → Your path). Each stage's top-level
+ * branches are subcategory lanes; each lane has sub-branches and every cell carries a short card.
+ * The renderer decides how lanes are laid out around the trunk.
  *
  * Text markup inside a card: "⟦TYPE:id|label⟧" is a link (see linked()), "{{...}}" is text that was
  * added to fill a database gap and is drawn with a dotted underline until a clinician reviews it.
@@ -19,12 +21,11 @@ internal data class MtBranch(
 )
 
 internal data class MtStage(
-    val kind: String,            // exp | pat | dx | tx | cmp  (colour role)
-    val typeLabel: String,
+    val kind: String,            // def | exp | pat | dx | tx | cmp  (colour role)
+    val typeLabel: String,       // canonical block label, in canonical order
     val title: String,
     val time: String,
-    val left: List<MtBranch>,
-    val right: List<MtBranch>
+    val branches: List<MtBranch>
 )
 
 private val DISPLAY_FILLER = Regex(
@@ -57,9 +58,13 @@ internal const val MT_CARD_BODY_MAX_CHARS = 300
 
 // ───────────── theme accessors (Theme Studio: "Omni path tree") ─────────────
 
-internal val MT_KINDS = listOf("exp" to "Cause", "pat" to "Presentation", "dx" to "Diagnosis", "tx" to "Treatment", "cmp" to "Complication")
+internal val MT_KINDS = listOf(
+    "def" to "Definition", "exp" to "Cause", "pat" to "Assessment",
+    "dx" to "Investigations", "tx" to "Management", "cmp" to "Complications"
+)
 
 private fun mtDefault(kind: String, dark: Boolean): Int = when (kind) {
+    "def" -> if (dark) Color.rgb(255, 209, 102) else Color.rgb(161, 98, 7)
     "exp" -> if (dark) Color.rgb(62, 201, 182) else Color.rgb(11, 133, 119)
     "pat" -> if (dark) Color.rgb(187, 155, 242) else Color.rgb(109, 67, 184)
     "dx" -> if (dark) Color.rgb(130, 178, 255) else Color.rgb(39, 99, 198)

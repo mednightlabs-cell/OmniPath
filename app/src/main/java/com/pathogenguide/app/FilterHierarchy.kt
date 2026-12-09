@@ -241,3 +241,56 @@ internal object FilterHierarchy {
         return spaced.replaceFirstChar { it.uppercase(Locale.US) }.ifBlank { categoryId }
     }
 }
+
+/**
+ * Pure geometry for the main category filter container (v51): a rectangular grid of
+ * equal-width chips, 3 per row (4 on wide screens), with exactly [MAX_VISIBLE_ROWS]
+ * rows visible and the rest reached by scrolling up/down inside the container.
+ * Rows are a fixed [CHIP_HEIGHT_DP] (the chip minimum height; compact in-grid padding
+ * leaves room for two label lines), so the container height is exact rather than
+ * depending on how individual labels happen to wrap. No Android types, JVM-tested.
+ */
+internal object FilterGrid {
+
+    const val COLUMNS_NARROW = 3
+    const val COLUMNS_WIDE = 4
+    const val WIDE_MIN_WIDTH_DP = 720
+    const val MAX_VISIBLE_ROWS = 3
+    const val CHIP_HEIGHT_DP = 38
+    const val GAP_DP = 7
+    const val PADDING_DP = 8
+
+    fun columnsForWidthDp(widthDp: Int): Int =
+        if (widthDp >= WIDE_MIN_WIDTH_DP) COLUMNS_WIDE else COLUMNS_NARROW
+
+    fun rowCount(optionCount: Int, columns: Int): Int {
+        if (optionCount <= 0) return 0
+        val cols = columns.coerceAtLeast(1)
+        return (optionCount + cols - 1) / cols
+    }
+
+    fun visibleRowCount(optionCount: Int, columns: Int): Int =
+        rowCount(optionCount, columns).coerceAtMost(MAX_VISIBLE_ROWS)
+
+    /**
+     * Container height: vertical padding plus the visible rows (capped at
+     * [MAX_VISIBLE_ROWS], shrinking to the content when there are fewer options)
+     * and the gaps between them. An empty level is just its padding.
+     */
+    fun containerHeightDp(optionCount: Int, columns: Int): Int {
+        val rows = visibleRowCount(optionCount, columns)
+        if (rows == 0) return PADDING_DP * 2
+        return PADDING_DP * 2 + rows * CHIP_HEIGHT_DP + (rows - 1) * GAP_DP
+    }
+
+    /**
+     * First row to scroll to so the selected option is visible: no scroll while it is
+     * already inside the first [MAX_VISIBLE_ROWS] rows, otherwise just far enough that
+     * its row becomes the last visible row (context above it stays on screen).
+     */
+    fun firstVisibleRowForSelected(selectedIndex: Int, columns: Int): Int {
+        if (selectedIndex < 0) return 0
+        val row = selectedIndex / columns.coerceAtLeast(1)
+        return (row - (MAX_VISIBLE_ROWS - 1)).coerceAtLeast(0)
+    }
+}

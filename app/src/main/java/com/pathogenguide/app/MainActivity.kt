@@ -344,9 +344,15 @@ class MainActivity : AppCompatActivity() {
             setBackgroundColor(toolbarBg())
             elevation = dp(4).toFloat()
         }
-        toolbar.addView(ImageView(this).apply {
-            setImageResource(R.drawable.app_icon)
-            scaleType = ImageView.ScaleType.CENTER_CROP
+        // Theme-coloured emblem (not the solid launcher image): background follows the
+        // theme background, fins/arcs/hub follow the accent/primary highlights.
+        toolbar.addView(EmblemView(
+            this,
+            initialBackgroundColor = blend(bg(), accent(), 0.10f),
+            initialAccentColor = accent(),
+            initialPrimaryColor = primary(),
+            initialStrokeColor = blend(lineColor(), accent(), 0.35f)
+        ).apply {
             contentDescription = "Omni Path logo. Tap to change theme. Long press to open Theme Studio."
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                 tooltipText = "Tap to change theme · Long press for Theme Studio"
