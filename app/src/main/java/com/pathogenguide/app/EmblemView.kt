@@ -26,7 +26,7 @@ internal class EmblemView(
     initialStrokeColor: Int
 ) : View(context) {
 
-    var backgroundColor: Int = initialBackgroundColor
+    var emblemBackgroundColor: Int = initialBackgroundColor
         set(value) { field = value; invalidate() }
     var accentColor: Int = initialAccentColor
         set(value) { field = value; invalidate() }
@@ -56,7 +56,7 @@ internal class EmblemView(
         // Background: rounded rect in the theme background colouring, thin themed edge.
         rect.set(s * 0.012f, s * 0.012f, w - s * 0.012f, h - s * 0.012f)
         val corner = s * 0.31f
-        fill.color = backgroundColor
+        fill.color = emblemBackgroundColor
         canvas.drawRoundRect(rect, corner, corner, fill)
         stroke.color = strokeColor
         stroke.strokeWidth = s * 0.024f
@@ -90,10 +90,10 @@ internal class EmblemView(
         // background colour so it reads as a cut through the hub.
         fill.color = primaryColor
         canvas.drawCircle(cx, cy, s * 0.088f, fill)
-        stroke.color = backgroundColor
+        stroke.color = emblemBackgroundColor
         stroke.strokeWidth = s * 0.032f
         canvas.drawLine(cx - s * 0.045f, cy + s * 0.045f, cx + s * 0.055f, cy - s * 0.055f, stroke)
-        fill.color = backgroundColor
+        fill.color = emblemBackgroundColor
         canvas.drawCircle(cx, cy, s * 0.030f, fill)
     }
 }
