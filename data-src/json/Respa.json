@@ -6940,5 +6940,661 @@
     "population": "adult",
     "prognosis": "{{Typical carcinoid has an excellent prognosis after complete resection, though late recurrence occurs. Atypical carcinoid behaves more aggressively with higher nodal and distant metastasis and lower survival; stage, nodal spread and completeness of resection are key determinants.}}",
     "treatment": "{{Complete surgical resection with nodal assessment is the main curative treatment for localised typical and many atypical carcinoids (needs-review). Bronchoscopic debulking can relieve obstruction in selected central tumours. Advanced disease may use somatostatin analogues such as Octreotide acetate, Everolimus, peptide receptor radionuclide therapy or chemotherapy under specialist guidance depending on grade, receptor status and progression (needs-review).}}"
+  },
+  {
+    "id": "EXP1-cor-pulmonale",
+    "name": "Cor pulmonale",
+    "etiology": [
+      "{{Chronic obstructive pulmonary disease and chronic bronchitis}}",
+      "{{Idiopathic or secondary pulmonary arterial hypertension}}",
+      "{{Severe chest wall deformities and obesity-hypoventilation syndrome}}",
+      "{{Chronic thromboembolic disease or interstitial lung disease}}"
+    ],
+    "pathogenesis": "{{Cor pulmonale is right ventricular enlargement, hypertrophy, and eventual dilation secondary to pulmonary hypertension caused by disorders of the respiratory system or pulmonary circulation, explicitly excluding left ventricular dysfunction. Chronic alveolar hypoxia induces sustained hypoxic pulmonary vasoconstriction, vascular endothelial dysfunction, and medial smooth muscle hypertrophy within pulmonary arterioles. Persistent elevated pulmonary vascular resistance raises right ventricular afterload, promoting concentric muscular hypertrophy that eventually transitions to chamber dilatation, tricuspid annular stretching with secondary regurgitation, and systemic venous congestion.}}",
+    "morphology": "{{Gross inspection demonstrates marked right ventricular concentric hypertrophy and chamber dilation with right atrial enlargement. Histologically, pulmonary resistance vessels exhibit muscularisation of non-muscular arterioles, medial thickening, and adventitial fibrosis, while hepatic architecture displays passive congestion featuring sinusoidal dilation and central lobular necrosis.}}",
+    "clinicalFeatures": "{{Cor pulmonale presents with progressive exertional breathlessness, profound fatigue, and peripheral fluid retention stemming from decompensated right ventricular failure. Physical examination reveals an elevated jugular venous pressure with prominent v waves, a sustained left parasternal heave, an accentuated pulmonary component of the second heart sound, a pansystolic murmur of functional tricuspid regurgitation, tender hepatomegaly, ascites, and dependent pitting peripheral oedema. Red flag features comprise recurrent exertional syncope, low-output cardiogenic shock, and refractory hypoxaemia indicative of critical right ventricular pump failure and acute haemodynamic collapse.}}",
+    "diagnosis": "{{Diagnosis requires establishing sustained pulmonary hypertension and structural right heart strain secondary to underlying chronic respiratory pathology. Transthoracic echocardiography is the principal initial non-invasive investigation, evaluating elevated right ventricular systolic pressure via tricuspid regurgitant jet velocity, alongside chamber enlargement and septal flattening. Electrocardiography demonstrates right axis deviation, dominant R waves in anterior precordial leads, and P pulmonale. Confirmatory right heart catheterisation displays a mean pulmonary arterial pressure exceeding clinical thresholds with normal pulmonary capillary wedge pressure. Major differentials include left ventricular heart failure, constrictive pericarditis, and primary hepatic cirrhosis.}}",
+    "treatment": "{{Therapy focuses primarily on addressing the primary pulmonary cause and alleviating systemic volume overload. Loop diuretics and potassium-sparing diuretics form the mainstay of decongestive management to reduce elevated preload, monitored closely to avoid precipitating prerenal hypoperfusion. Long-term controlled oxygen therapy is indicated for chronic severe hypoxaemia to mitigate ongoing hypoxic pulmonary vasoconstriction, administered per local protocol. Targeted pulmonary vasodilators, including endothelin receptor antagonists and phosphodiesterase-5 inhibitors, are reserved for strictly defined subgroups under specialist oversight, whilst systemic vasodilators are generally avoided due to profound hypotension and worsening ventilation-perfusion mismatch.}}",
+    "management": "{{Multidisciplinary care involves pulmonary rehabilitation, dietary sodium restriction, and annual immunisations against respiratory pathogens. Inpatient decompensation requires telemetry monitoring, careful fluid balance charting, and venous thromboembolism prophylaxis. Non-invasive positive-pressure ventilation is indicated in coexistent hypercapnic respiratory failure or hypoventilation syndromes.}}",
+    "prognosis": "{{Prognosis remains guarded once overt right ventricular failure develops, tied directly to the reversibility of the underlying chronic lung disease. Recurrent hospitalisation for fluid overload, persistent systemic hypotension, and worsening renal dysfunction identify a high risk of near-term mortality.}}",
+    "notes": "{{Avoid aggressive diuresis that lowers right ventricular preload excessively, causing sudden reduction in cardiac output. Distinguish true cor pulmonale from biventricular failure; left-sided heart disease must be rigorously excluded through imaging before assigning this diagnosis.}}",
+    "filters": {
+      "etiology": [
+        "pulmonary hypertension",
+        "hypoxia",
+        "parenchymal lung disease"
+      ],
+      "clinical": [
+        "peripheral oedema",
+        "raised JVP",
+        "parasternal heave"
+      ],
+      "diagnosis": [
+        "echocardiography",
+        "right heart catheterisation",
+        "electrocardiogram"
+      ],
+      "treatment": [
+        "loop diuretics",
+        "oxygen therapy",
+        "ventilatory support"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "EXP1-eosinophilic-pneumonia",
+    "name": "Eosinophilic pneumonia",
+    "etiology": [
+      "{{Adverse drug reactions including antibiotics and anti-inflammatory agents}}",
+      "{{Inhalation exposures, including vapes, tobacco smoke, or toxic dusts}}",
+      "{{Parasitic helminth infections such as Ascaris or Strongyloides}}",
+      "{{Idiopathic acute or chronic eosinophilic pulmonary syndromes}}"
+    ],
+    "pathogenesis": "{{Eosinophilic pneumonia is an inflammatory pulmonary disorder marked by extensive infiltration of the pulmonary parenchyma and alveolar spaces by eosinophils, encompassing acute and chronic clinical forms. Environmental antigens, drugs, or infectious triggers induce robust T-helper-2 lymphocytic responses with release of interleukin-5, driving accelerated bone marrow eosinophil production, tissue recruitment, and survival. Eosinophilic activation causes the extracellular release of cytotoxic granule proteins, including major basic protein and eosinophil cationic protein, along with reactive oxygen species and leukotrienes, generating diffuse alveolar epithelial injury, capillary hyperpermeability, and microvascular exudation.}}",
+    "morphology": "{{Histopathologically, the lung exhibits heavy infiltration of interalveolar septa and alveolar spaces by mature eosinophils accompanied by histiocytes and lymphocytes. Dense eosinophilic microabscesses, fibrinous alveolar exudates, interstitial oedema, and non-specific type II pneumocyte hyperplasia are prominent, without significant necrotising vasculitis.}}",
+    "clinicalFeatures": "{{Eosinophilic pneumonia presents either acutely with rapid respiratory failure or indolently with subacute constitutional decline. Acute forms manifest with abrupt high pyrexia, severe non-productive cough, and rapidly progressive dyspnoea evolving within days, frequently provoking hypoxaemic respiratory compromise. Chronic forms present insidiously over months with nocturnal diaphoresis, low-grade fevers, unintentional weight loss, mild wheeze, and exertional breathlessness. Auscultation demonstrates widespread fine inspiratory crackles. Red flags encompass rapidly worsening oxygen saturation, refractory tachypnoea, and progression towards adult respiratory distress syndrome requiring invasive mechanical ventilatory intervention.}}",
+    "diagnosis": "{{Diagnosis requires demonstrating alveolar eosinophilia in the setting of compatible pulmonary infiltrates. Bronchoalveolar lavage is the diagnostic cornerstone, typically revealing marked eosinophil counts exceeding established diagnostic thresholds. Peripheral blood eosinophilia is universal in chronic disease but frequently absent initially in acute variants. High-resolution computed tomography shows diffuse ground-glass opacities in acute disease or peripheral non-segmental consolidations, classically described as the photographic negative of pulmonary oedema, in chronic cases. Key differentials include acute respiratory distress syndrome, cryptogenic organising pneumonia, and eosinophilic granulomatosis with polyangiitis.}}",
+    "treatment": "{{Systemic corticosteroids constitute the immediate first-line treatment, producing rapid clinical and radiological resolution. Intravenous glucocorticoids are employed for severe acute respiratory failure, switching to oral glucocorticoids as gas exchange stabilises, with dose per local formulary/guideline (needs-review). Chronic forms require an extended taper of oral corticosteroids over several months to suppress relapse. Any suspected offending pharmacological agent, vape product, or occupational toxin must be discontinued immediately. Empiric antiparasitic therapy, such as anthelmintics, is indicated prior to or concurrent with high-dose steroids in patients with travel or residence in endemic regions.}}",
+    "management": "{{Patients with acute presentations warrant continuous pulse oximetry, arterial blood gas surveillance, and high-flow supplemental oxygen in a high-dependency setting. Outpatient follow-up requires serial chest radiography and spirometry to ensure complete radiological clearance. In relapsing chronic disease, steroid-sparing immunosuppressants or monoclonal antibodies targeting interleukin-5 may be considered under specialist care.}}",
+    "prognosis": "{{Prognosis is excellent when treated promptly; acute forms rarely recur following a single corticosteroid course. Chronic eosinophilic pneumonia frequently relapses during steroid tapering, requiring prolonged treatment, yet long-term architectural distortion or pulmonary fibrosis remains uncommon.}}",
+    "notes": "{{Peripheral eosinophilia is often completely normal at initial presentation in acute eosinophilic pneumonia; do not withhold bronchoalveolar lavage. Always exclude helminthic infection before administering high-dose systemic immunosuppression to prevent fatal hyperinfection syndromes.}}",
+    "filters": {
+      "etiology": [
+        "drug-induced",
+        "hypersensitivity",
+        "parasitic"
+      ],
+      "clinical": [
+        "cough",
+        "respiratory failure",
+        "constitutional symptoms"
+      ],
+      "diagnosis": [
+        "bronchoalveolar lavage",
+        "HRCT chest",
+        "blood eosinophils"
+      ],
+      "treatment": [
+        "corticosteroids",
+        "drug cessation",
+        "anthelmintics"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "EXP1-tracheomalacia",
+    "name": "Tracheomalacia",
+    "etiology": [
+      "{{Congenital immaturity or maldevelopment of tracheal cartilage rings}}",
+      "{{Prolonged endotracheal intubation or tracheostomy mechanical trauma}}",
+      "{{External vascular compression such as double aortic arch}}",
+      "{{Chronic airway inflammation or relapsing polychondritis}}"
+    ],
+    "pathogenesis": "{{Tracheomalacia is excessive dynamic airway flaccidity characterised by weakness and structural compliance of the tracheal wall, leading to lumen collapse during expiration or raised intrathoracic pressure. Pathophysiologically, structural deficiency or architectural disruption of the cartilaginous horseshoe rings, often combined with a broadened, hypotonic posterior membranous wall, impairs the ability of the airway to resist positive extraluminal pressures. During forced exhalation, coughing, or physiological stress, transmural pressure gradients invert, precipitating cross-sectional dynamic luminal narrowing. This produces severe airflow limitation, defective mucociliary clearance, recurrent retention of secretions, and distal atelectasis.}}",
+    "morphology": "{{Histological examination demonstrates qualitative depletion of glycosaminoglycans and fragmentation of type II collagen fibres within the hyaline tracheal cartilage. Grossly, the tracheal lumen loses its normal rigid circular or D-shaped cross-section, assuming a flattened anteroposterior crescentic or scabbard-like configuration on dynamic expiration.}}",
+    "clinicalFeatures": "{{Tracheomalacia presents classically with a coarse barking cough, recurrent lower respiratory tract infections, and dynamic central airway obstruction. Symptoms worsen conspicuously during feeding, crying, exertion, or supine positioning. Auscultation reveals a monophonic expiratory wheeze or coarse low-pitched stridor that fails to clear with inhaled bronchodilators. Red flag features comprise sudden hypoxaemic dying spells, apnoea, cyanosis, and acute respiratory arrest induced by acute dynamic occlusion. In paediatric patients, dynamic stridor, intercostal recession, and recurrent croup-like illnesses predominate, whereas adult-onset disease typically manifests as chronic recalcitrant sputum retention and progressive exertional breathlessness.}}",
+    "diagnosis": "{{Diagnosis is established definitively via dynamic flexible bronchoscopy, revealing more than fifty percent luminal cross-sectional collapse during active exhalation or coughing. Dynamic expiratory multidetector computed tomography provides non-invasive spatial confirmation and identifies external vascular compression. Spirometry typically demonstrates expiratory flow truncation, generating an atypical or flattened flow-volume loop resistant to bronchodilators. Primary differential diagnoses comprise asthma, vocal cord dysfunction, tracheobronchitis, vascular rings, subglottic stenosis, and foreign body aspiration.}}",
+    "treatment": "{{Therapy is tiered according to severity and functional compromise. Mild paediatric cases are managed conservatively with watchful waiting, as cartilaginous rigidity improves naturally with growth. Respiratory chest physiotherapy, aggressive clearance of retained secretions, and prompt antimicrobial therapy for secondary infections form essential supportive cornerstones. Non-invasive positive-pressure ventilation provides an effective continuous pneumatic stent across dynamic collapse zones. Severe refractory cases warrant procedural intervention; options comprise surgical tracheobronchoplasty, aortopexy for anterior vascular compression, or temporary silicone airway stenting, with drug therapy limited to treating secondary infective exacerbations per local formulary/guideline (needs-review).}}",
+    "management": "{{Long-term care involves multidisciplinary airway specialist monitoring, aggressive treatment of coexisting gastro-oesophageal reflux disease, and smoking cessation in adults. Patients utilising nocturnal positive-pressure ventilation require regular interface fit and pressure titrations. Emergency action plans must detail positioning techniques and rapid access to paediatric or adult intensive care.}}",
+    "prognosis": "{{Congenital primary tracheomalacia carries a favourable long-term prognosis, typically resolving spontaneously within the first two years of life. Acquired adult-onset or post-traumatic malacia exhibits a progressive, chronic course that frequently requires definitive surgical or procedural stabilization to restore airway patency.}}",
+    "notes": "{{Bronchodilators can paradoxically worsen dynamic airway collapse by reducing tracheobronchial smooth muscle tone; perform spirometry carefully before prescribing beta-2 agonists. Rule out aberrant mediastinal great vessels in any young child presenting with atypical stridor.}}",
+    "filters": {
+      "etiology": [
+        "congenital",
+        "post-intubation",
+        "vascular compression"
+      ],
+      "clinical": [
+        "barking cough",
+        "expiratory stridor",
+        "cyanotic spells"
+      ],
+      "diagnosis": [
+        "dynamic bronchoscopy",
+        "dynamic CT",
+        "flow-volume loop"
+      ],
+      "treatment": [
+        "positive pressure ventilation",
+        "chest physiotherapy",
+        "tracheobronchoplasty"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "EXP1-tracheomalacia-PAEDS",
+    "name": "Tracheomalacia",
+    "etiology": [
+      "{{Congenital immaturity or maldevelopment of tracheal cartilage rings}}",
+      "{{Prolonged endotracheal intubation or tracheostomy mechanical trauma}}",
+      "{{External vascular compression such as double aortic arch}}",
+      "{{Chronic airway inflammation or relapsing polychondritis}}"
+    ],
+    "pathogenesis": "{{Tracheomalacia is excessive dynamic airway flaccidity characterised by weakness and structural compliance of the tracheal wall, leading to lumen collapse during expiration or raised intrathoracic pressure. Pathophysiologically, structural deficiency or architectural disruption of the cartilaginous horseshoe rings, often combined with a broadened, hypotonic posterior membranous wall, impairs the ability of the airway to resist positive extraluminal pressures. During forced exhalation, coughing, or physiological stress, transmural pressure gradients invert, precipitating cross-sectional dynamic luminal narrowing. This produces severe airflow limitation, defective mucociliary clearance, recurrent retention of secretions, and distal atelectasis.}}",
+    "morphology": "{{Histological examination demonstrates qualitative depletion of glycosaminoglycans and fragmentation of type II collagen fibres within the hyaline tracheal cartilage. Grossly, the tracheal lumen loses its normal rigid circular or D-shaped cross-section, assuming a flattened anteroposterior crescentic or scabbard-like configuration on dynamic expiration.}}",
+    "clinicalFeatures": "{{Tracheomalacia presents classically with a coarse barking cough, recurrent lower respiratory tract infections, and dynamic central airway obstruction. Symptoms worsen conspicuously during feeding, crying, exertion, or supine positioning. Auscultation reveals a monophonic expiratory wheeze or coarse low-pitched stridor that fails to clear with inhaled bronchodilators. Red flag features comprise sudden hypoxaemic dying spells, apnoea, cyanosis, and acute respiratory arrest induced by acute dynamic occlusion. In paediatric patients, dynamic stridor, intercostal recession, and recurrent croup-like illnesses predominate, whereas adult-onset disease typically manifests as chronic recalcitrant sputum retention and progressive exertional breathlessness.}}",
+    "diagnosis": "{{Diagnosis is established definitively via dynamic flexible bronchoscopy, revealing more than fifty percent luminal cross-sectional collapse during active exhalation or coughing. Dynamic expiratory multidetector computed tomography provides non-invasive spatial confirmation and identifies external vascular compression. Spirometry typically demonstrates expiratory flow truncation, generating an atypical or flattened flow-volume loop resistant to bronchodilators. Primary differential diagnoses comprise asthma, vocal cord dysfunction, tracheobronchitis, vascular rings, subglottic stenosis, and foreign body aspiration.}}",
+    "treatment": "{{Therapy is tiered according to severity and functional compromise. Mild paediatric cases are managed conservatively with watchful waiting, as cartilaginous rigidity improves naturally with growth. Respiratory chest physiotherapy, aggressive clearance of retained secretions, and prompt antimicrobial therapy for secondary infections form essential supportive cornerstones. Non-invasive positive-pressure ventilation provides an effective continuous pneumatic stent across dynamic collapse zones. Severe refractory cases warrant procedural intervention; options comprise surgical tracheobronchoplasty, aortopexy for anterior vascular compression, or temporary silicone airway stenting, with drug therapy limited to treating secondary infective exacerbations per local formulary/guideline (needs-review).}}",
+    "management": "{{Long-term care involves multidisciplinary airway specialist monitoring, aggressive treatment of coexisting gastro-oesophageal reflux disease, and smoking cessation in adults. Patients utilising nocturnal positive-pressure ventilation require regular interface fit and pressure titrations. Emergency action plans must detail positioning techniques and rapid access to paediatric or adult intensive care.}}",
+    "prognosis": "{{Congenital primary tracheomalacia carries a favourable long-term prognosis, typically resolving spontaneously within the first two years of life. Acquired adult-onset or post-traumatic malacia exhibits a progressive, chronic course that frequently requires definitive surgical or procedural stabilization to restore airway patency.}}",
+    "notes": "{{Bronchodilators can paradoxically worsen dynamic airway collapse by reducing tracheobronchial smooth muscle tone; perform spirometry carefully before prescribing beta-2 agonists. Rule out aberrant mediastinal great vessels in any young child presenting with atypical stridor.}}",
+    "filters": {
+      "etiology": [
+        "congenital",
+        "post-intubation",
+        "vascular compression"
+      ],
+      "clinical": [
+        "barking cough",
+        "expiratory stridor",
+        "cyanotic spells"
+      ],
+      "diagnosis": [
+        "dynamic bronchoscopy",
+        "dynamic CT",
+        "flow-volume loop"
+      ],
+      "treatment": [
+        "positive pressure ventilation",
+        "chest physiotherapy",
+        "tracheobronchoplasty"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "EXP1-inducible-laryngeal-obstruction",
+    "name": "Inducible laryngeal obstruction",
+    "etiology": [
+      "{{Vigorous physical exertion or high-intensity athletic conditioning}}",
+      "{{Inhalation of airborne irritants such as perfumes, smoke, or chemicals}}",
+      "{{Laryngopharyngeal reflux and post-nasal upper airway inflammation}}",
+      "{{Psychological stress, anxiety disorders, and heightened autonomic arousal}}"
+    ],
+    "pathogenesis": "{{Inducible laryngeal obstruction is an umbrella term for transient, episodic, reversible narrowing of the larynx at the glottic or supraglottic level in response to external or physical triggers, historically termed vocal cord dysfunction. Mechanistically, hyperresponsiveness of the laryngeal adductor reflex precipitates inappropriate paradox adduction of the true vocal folds, false vocal cords, or arytenoid structures during the respiratory cycle, predominantly during inspiration. Sensory neural upregulation driven by chronic local mucosal irritation, heightened vagal tone, or autonomic dysregulation promotes hyperreactivity, transforming physiological airway defence reflexes into exaggerated, functional laryngeal constriction that abruptly impairs laminarly inhaled airflow.}}",
+    "morphology": "{{Structural tissue alterations are typically absent on baseline histopathology. Mucosal biopsy is generally non-diagnostic, showing non-specific chronic mucosal erythema, mild oedema, or superficial lymphoid hyperplasia over the interarytenoid region, reflecting associated reflux laryngitis or persistent coughing trauma.}}",
+    "clinicalFeatures": "{{Inducible laryngeal obstruction presents with abrupt episodes of choking, intense throat tightness, inspiratory stridor, and severe dyspnoea triggered by exertion or environmental irritants. Symptoms peak rapidly and resolve promptly once the trigger ceases, unlike bronchial asthma. Patients typically point towards the neck rather than the lower chest as the source of obstruction. Red flag signs comprise severe air hunger, panic, perioral paraesthesia, and acute stridor mimicking anaphylaxis or epiglottitis. In paediatric patients and adolescent athletes, it presents characteristically as exercise-induced stridor that halts abruptly within minutes of stopping exercise, whereas adult presentations are more frequently provoked by psychological stress or irritant vapours.}}",
+    "diagnosis": "{{Diagnosis requires visualising paradoxical laryngeal closure during an active symptomatic episode. Continuous dynamic flexible laryngoscopy during provocations, such as continuous cycle ergometry, is the gold standard, confirming inspiratory adduction with a posterior chink. Spirometry during attacks reveals truncation or flattening of the inspiratory flow-volume loop, while expiratory loops are typically preserved. Normalisation occurs completely between discrete episodes. Differentials encompass exercise-induced bronchoconstriction, subglottic stenosis, anaphylaxis, dynamic tracheomalacia, and foreign body inhalation; lack of response to high-dose bronchodilators strongly points towards this diagnosis.}}",
+    "treatment": "{{Primary management focuses on acute behavioural intervention, reassuring the patient that the airway will not fully close, and dedicated speech and language therapy. Speech therapy teaches abortive breathing techniques, including diaphragmatic breathing, pursed-lip exhalation, and sniffing manoeuvres that promote reflex vocal fold abduction. Trigger avoidance and aggressive medical treatment of aggravating comorbidities, such as proton pump inhibitors for confirmed laryngopharyngeal reflux and intranasal corticosteroids for allergic rhinitis, are indicated per local formulary/guideline (needs-review). Pharmacological agents are entirely ineffective for reversing the acute episode itself, and beta-2 agonists must be de-escalated if misdiagnosed as asthma.}}",
+    "management": "{{Long-term care involves multidisciplinary coordination between speech pathologists, respiratory physicians, and clinical psychologists. Cognitive behavioural therapy addresses underlying performance anxiety or hypervigilance. Patients and educational institutions or sports clubs should receive written action plans reinforcing non-pharmacological relief strategies to avert inappropriate emergency intubation or repeated parenteral adrenaline administration.}}",
+    "prognosis": "{{The overall prognosis is favourable when correctly recognised. Patients participating in dedicated laryngeal breathing retraining achieve substantial symptomatic control, although high-level athletes may experience occasional mild recurrences during maximum physical exertion or intense competitive stress.}}",
+    "notes": "{{Frequently misdiagnosed as severe refractory asthma, leading to hazardous escalation of high-dose systemic steroids and recurrent hospitalisations. Re-evaluate the larynx whenever an asthma patient displays purely inspiratory stridor with normal baseline spirometry.}}",
+    "filters": {
+      "etiology": [
+        "exertion",
+        "airway hyperresponsiveness",
+        "reflux"
+      ],
+      "clinical": [
+        "throat tightness",
+        "inspiratory stridor",
+        "choking"
+      ],
+      "diagnosis": [
+        "continuous laryngoscopy",
+        "flow-volume loop",
+        "provocation testing"
+      ],
+      "treatment": [
+        "speech therapy",
+        "breathing techniques",
+        "reflux management"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "EXP1-inducible-laryngeal-obstruction-PAEDS",
+    "name": "Inducible laryngeal obstruction",
+    "etiology": [
+      "{{Vigorous physical exertion or high-intensity athletic conditioning}}",
+      "{{Inhalation of airborne irritants such as perfumes, smoke, or chemicals}}",
+      "{{Laryngopharyngeal reflux and post-nasal upper airway inflammation}}",
+      "{{Psychological stress, anxiety disorders, and heightened autonomic arousal}}"
+    ],
+    "pathogenesis": "{{Inducible laryngeal obstruction is an umbrella term for transient, episodic, reversible narrowing of the larynx at the glottic or supraglottic level in response to external or physical triggers, historically termed vocal cord dysfunction. Mechanistically, hyperresponsiveness of the laryngeal adductor reflex precipitates inappropriate paradox adduction of the true vocal folds, false vocal cords, or arytenoid structures during the respiratory cycle, predominantly during inspiration. Sensory neural upregulation driven by chronic local mucosal irritation, heightened vagal tone, or autonomic dysregulation promotes hyperreactivity, transforming physiological airway defence reflexes into exaggerated, functional laryngeal constriction that abruptly impairs laminarly inhaled airflow.}}",
+    "morphology": "{{Structural tissue alterations are typically absent on baseline histopathology. Mucosal biopsy is generally non-diagnostic, showing non-specific chronic mucosal erythema, mild oedema, or superficial lymphoid hyperplasia over the interarytenoid region, reflecting associated reflux laryngitis or persistent coughing trauma.}}",
+    "clinicalFeatures": "{{Inducible laryngeal obstruction presents with abrupt episodes of choking, intense throat tightness, inspiratory stridor, and severe dyspnoea triggered by exertion or environmental irritants. Symptoms peak rapidly and resolve promptly once the trigger ceases, unlike bronchial asthma. Patients typically point towards the neck rather than the lower chest as the source of obstruction. Red flag signs comprise severe air hunger, panic, perioral paraesthesia, and acute stridor mimicking anaphylaxis or epiglottitis. In paediatric patients and adolescent athletes, it presents characteristically as exercise-induced stridor that halts abruptly within minutes of stopping exercise, whereas adult presentations are more frequently provoked by psychological stress or irritant vapours.}}",
+    "diagnosis": "{{Diagnosis requires visualising paradoxical laryngeal closure during an active symptomatic episode. Continuous dynamic flexible laryngoscopy during provocations, such as continuous cycle ergometry, is the gold standard, confirming inspiratory adduction with a posterior chink. Spirometry during attacks reveals truncation or flattening of the inspiratory flow-volume loop, while expiratory loops are typically preserved. Normalisation occurs completely between discrete episodes. Differentials encompass exercise-induced bronchoconstriction, subglottic stenosis, anaphylaxis, dynamic tracheomalacia, and foreign body inhalation; lack of response to high-dose bronchodilators strongly points towards this diagnosis.}}",
+    "treatment": "{{Primary management focuses on acute behavioural intervention, reassuring the patient that the airway will not fully close, and dedicated speech and language therapy. Speech therapy teaches abortive breathing techniques, including diaphragmatic breathing, pursed-lip exhalation, and sniffing manoeuvres that promote reflex vocal fold abduction. Trigger avoidance and aggressive medical treatment of aggravating comorbidities, such as proton pump inhibitors for confirmed laryngopharyngeal reflux and intranasal corticosteroids for allergic rhinitis, are indicated per local formulary/guideline (needs-review). Pharmacological agents are entirely ineffective for reversing the acute episode itself, and beta-2 agonists must be de-escalated if misdiagnosed as asthma.}}",
+    "management": "{{Long-term care involves multidisciplinary coordination between speech pathologists, respiratory physicians, and clinical psychologists. Cognitive behavioural therapy addresses underlying performance anxiety or hypervigilance. Patients and educational institutions or sports clubs should receive written action plans reinforcing non-pharmacological relief strategies to avert inappropriate emergency intubation or repeated parenteral adrenaline administration.}}",
+    "prognosis": "{{The overall prognosis is favourable when correctly recognised. Patients participating in dedicated laryngeal breathing retraining achieve substantial symptomatic control, although high-level athletes may experience occasional mild recurrences during maximum physical exertion or intense competitive stress.}}",
+    "notes": "{{Frequently misdiagnosed as severe refractory asthma, leading to hazardous escalation of high-dose systemic steroids and recurrent hospitalisations. Re-evaluate the larynx whenever an asthma patient displays purely inspiratory stridor with normal baseline spirometry.}}",
+    "filters": {
+      "etiology": [
+        "exertion",
+        "airway hyperresponsiveness",
+        "reflux"
+      ],
+      "clinical": [
+        "throat tightness",
+        "inspiratory stridor",
+        "choking"
+      ],
+      "diagnosis": [
+        "continuous laryngoscopy",
+        "flow-volume loop",
+        "provocation testing"
+      ],
+      "treatment": [
+        "speech therapy",
+        "breathing techniques",
+        "reflux management"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "EXP1-chylothorax",
+    "name": "Chylothorax",
+    "etiology": [
+      "{{Iatrogenic thoracic duct injury following cardiothoracic surgery}}",
+      "{{Malignancy, particularly non-Hodgkin lymphoma and metastatic carcinoma}}",
+      "{{Blunt or penetrating thoracic trauma with ductal rupture}}",
+      "{{Congenital lymphatic anomalies such as lymphangiomatosis or Gorham-Stout}}"
+    ],
+    "pathogenesis": "{{Chylothorax is the accumulation of chyle within the pleural space resulting from disruption, leakage, or external obstruction of the thoracic duct or its lymphatic tributaries. The thoracic duct transports long-chain triglycerides, absorbed as chylomicrons, alongside immunoglobulins and mature T-lymphocytes from the mesenteric lacteals to the systemic circulation. When ductal integrity is compromised, chyle leaks into the pleural cavity, driven by positive intra-abdominal and negative intrathoracic respiratory pressures. Continuous loss of lipid-rich, protein-dense, lymphocyte-laden fluid leads to secondary lung compression, severe progressive malnutrition, systemic immunosuppression, and profound hypovolaemia.}}",
+    "morphology": "{{Grossly, the aspirated pleural fluid classically presents an opaque, milky white appearance that does not separate upon centrifugation. Microscopically, the effusion contains large numbers of small, mature lymphocytes set within an amorphous lipid-rich background without significant cellular atypia, unless secondary to an underlying lymphoma.}}",
+    "clinicalFeatures": "{{Chylothorax manifests with progressive exertional breathlessness, pleuritic heaviness, and dry cough proportional to the volume of fluid accumulated. Constitutional wasting, weight loss, and secondary infections develop if chyle leakage remains unaddressed over time. Physical examination reveals typical pleural effusion signs: dullness to percussion, decreased tactile fremitus, and diminished breath sounds over the affected hemithorax. Red flags include tension chylothorax causing mediastinal shift, acute septic shock from severe secondary lymphopenia, and life-threatening protein-calorie malnutrition. In paediatric cohorts, presentation is commonly congenital or post-cardiac surgery, whereas adult presentations are dominated by thoracic malignancies or iatrogenic injuries.}}",
+    "diagnosis": "{{Diagnosis is confirmed by diagnostic thoracocentesis demonstrating a milky or turbid exudate with a pleural fluid triglyceride concentration exceeding diagnostic thresholds, typically greater than one point two four millimoles per litre, alongside the presence of chylomicrons on lipoprotein electrophoresis. Pleural fluid cholesterol is characteristically low. Computed tomography of the chest and abdomen identifies causative lymphadenopathy or architectural tumours. Non-contrast or dynamic contrast magnetic resonance lymphangiography maps the precise anatomical site of duct leakage. Key differentials include pseudochylothorax, empyema, and parapneumonic effusion, which are differentiated by centrifugation and lipid analysis.}}",
+    "treatment": "{{Initial management comprises therapeutic thoracocentesis or intercostal chest tube insertion to relieve mechanical pulmonary compression. Dietary modification is vital, consisting of an enteral diet strictly depleted of long-chain fatty acids supplemented with medium-chain triglycerides, or complete bowel rest with total parenteral nutrition, to diminish thoracic duct lymph flow. Somatostatin analogues, such as octreotide, are administered to suppress splanchnic circulation and ductal discharge, dose per local formulary/guideline (needs-review). Refractory high-output leaks warrant percutaneous thoracic duct embolisation or open surgical duct ligation via thoracoscopy or thoracotomy.}}",
+    "management": "{{Serial monitoring of daily pleural drainage volumes, serum electrolytes, albumin, and absolute lymphocyte counts is required during active chest drain management. Prophylactic anticoagulation is considered due to associated prothrombotic risks from loss of antithrombin III. Nutritional support must be coordinated alongside specialist dietitians to prevent critical micronutrient deficiencies.}}",
+    "prognosis": "{{Prognosis varies substantially according to the underlying aetiology; postoperative iatrogenic leaks often achieve high cure rates with conservative management or surgical duct occlusion. Malignant chylothoraces carry a poorer outlook, dictated primarily by the stage and responsiveness of the driving neoplastic disease.}}",
+    "notes": "{{Never rely exclusively on a milky visual appearance; chylothorax can appear serous or blood-stained in malnourished individuals, while empyema produces pseudochylous turbidity. Centrifugation of the fluid clears an empyema but leaves a chylous effusion persistently milky.}}",
+    "filters": {
+      "etiology": [
+        "thoracic surgery",
+        "lymphoma",
+        "lymphatic anomaly"
+      ],
+      "clinical": [
+        "dyspnoea",
+        "dullness to percussion",
+        "malnutrition"
+      ],
+      "diagnosis": [
+        "thoracocentesis",
+        "pleural fluid triglycerides",
+        "MR lymphangiography"
+      ],
+      "treatment": [
+        "chest drain",
+        "octreotide",
+        "thoracic duct ligation"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "EXP1-chylothorax-PAEDS",
+    "name": "Chylothorax",
+    "etiology": [
+      "{{Iatrogenic thoracic duct injury following cardiothoracic surgery}}",
+      "{{Malignancy, particularly non-Hodgkin lymphoma and metastatic carcinoma}}",
+      "{{Blunt or penetrating thoracic trauma with ductal rupture}}",
+      "{{Congenital lymphatic anomalies such as lymphangiomatosis or Gorham-Stout}}"
+    ],
+    "pathogenesis": "{{Chylothorax is the accumulation of chyle within the pleural space resulting from disruption, leakage, or external obstruction of the thoracic duct or its lymphatic tributaries. The thoracic duct transports long-chain triglycerides, absorbed as chylomicrons, alongside immunoglobulins and mature T-lymphocytes from the mesenteric lacteals to the systemic circulation. When ductal integrity is compromised, chyle leaks into the pleural cavity, driven by positive intra-abdominal and negative intrathoracic respiratory pressures. Continuous loss of lipid-rich, protein-dense, lymphocyte-laden fluid leads to secondary lung compression, severe progressive malnutrition, systemic immunosuppression, and profound hypovolaemia.}}",
+    "morphology": "{{Grossly, the aspirated pleural fluid classically presents an opaque, milky white appearance that does not separate upon centrifugation. Microscopically, the effusion contains large numbers of small, mature lymphocytes set within an amorphous lipid-rich background without significant cellular atypia, unless secondary to an underlying lymphoma.}}",
+    "clinicalFeatures": "{{Chylothorax manifests with progressive exertional breathlessness, pleuritic heaviness, and dry cough proportional to the volume of fluid accumulated. Constitutional wasting, weight loss, and secondary infections develop if chyle leakage remains unaddressed over time. Physical examination reveals typical pleural effusion signs: dullness to percussion, decreased tactile fremitus, and diminished breath sounds over the affected hemithorax. Red flags include tension chylothorax causing mediastinal shift, acute septic shock from severe secondary lymphopenia, and life-threatening protein-calorie malnutrition. In paediatric cohorts, presentation is commonly congenital or post-cardiac surgery, whereas adult presentations are dominated by thoracic malignancies or iatrogenic injuries.}}",
+    "diagnosis": "{{Diagnosis is confirmed by diagnostic thoracocentesis demonstrating a milky or turbid exudate with a pleural fluid triglyceride concentration exceeding diagnostic thresholds, typically greater than one point two four millimoles per litre, alongside the presence of chylomicrons on lipoprotein electrophoresis. Pleural fluid cholesterol is characteristically low. Computed tomography of the chest and abdomen identifies causative lymphadenopathy or architectural tumours. Non-contrast or dynamic contrast magnetic resonance lymphangiography maps the precise anatomical site of duct leakage. Key differentials include pseudochylothorax, empyema, and parapneumonic effusion, which are differentiated by centrifugation and lipid analysis.}}",
+    "treatment": "{{Initial management comprises therapeutic thoracocentesis or intercostal chest tube insertion to relieve mechanical pulmonary compression. Dietary modification is vital, consisting of an enteral diet strictly depleted of long-chain fatty acids supplemented with medium-chain triglycerides, or complete bowel rest with total parenteral nutrition, to diminish thoracic duct lymph flow. Somatostatin analogues, such as octreotide, are administered to suppress splanchnic circulation and ductal discharge, dose per local formulary/guideline (needs-review). Refractory high-output leaks warrant percutaneous thoracic duct embolisation or open surgical duct ligation via thoracoscopy or thoracotomy.}}",
+    "management": "{{Serial monitoring of daily pleural drainage volumes, serum electrolytes, albumin, and absolute lymphocyte counts is required during active chest drain management. Prophylactic anticoagulation is considered due to associated prothrombotic risks from loss of antithrombin III. Nutritional support must be coordinated alongside specialist dietitians to prevent critical micronutrient deficiencies.}}",
+    "prognosis": "{{Prognosis varies substantially according to the underlying aetiology; postoperative iatrogenic leaks often achieve high cure rates with conservative management or surgical duct occlusion. Malignant chylothoraces carry a poorer outlook, dictated primarily by the stage and responsiveness of the driving neoplastic disease.}}",
+    "notes": "{{Never rely exclusively on a milky visual appearance; chylothorax can appear serous or blood-stained in malnourished individuals, while empyema produces pseudochylous turbidity. Centrifugation of the fluid clears an empyema but leaves a chylous effusion persistently milky.}}",
+    "filters": {
+      "etiology": [
+        "thoracic surgery",
+        "lymphoma",
+        "lymphatic anomaly"
+      ],
+      "clinical": [
+        "dyspnoea",
+        "dullness to percussion",
+        "malnutrition"
+      ],
+      "diagnosis": [
+        "thoracocentesis",
+        "pleural fluid triglycerides",
+        "MR lymphangiography"
+      ],
+      "treatment": [
+        "chest drain",
+        "octreotide",
+        "thoracic duct ligation"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "EXP1-diaphragmatic-paralysis",
+    "name": "Diaphragmatic paralysis",
+    "etiology": [
+      "{{Iatrogenic phrenic nerve traction or transection during thoracic or cardiac surgery}}",
+      "{{Motor neuron diseases, Guillain-Barre syndrome, or severe myopathies}}",
+      "{{Malignant infiltration of the phrenic nerve by mediastinal or lung tumours}}",
+      "{{Idiopathic phrenic neuropathy, often post-viral, or neuralgic amyotrophy}}"
+    ],
+    "pathogenesis": "{{Diaphragmatic paralysis is the partial or complete loss of contractile function of one or both hemidiaphragms resulting from neural, neuromuscular, or intrinsic muscular injury. Impairment of phrenic nerve conduction, originating from the cervical C3-C5 nerve roots, disrupts neuromuscular activation of the dome of the diaphragm. During inspiration, the affected flaccid hemidiaphragm is drawn cranially into the thoracic cavity by negative pleural pressures generated by active accessory and contralateral inspiratory muscles. This paradoxical upward excursion causes ventilation-perfusion mismatch, basilar compressive microatelectasis, reduced lung compliance, and marked impairment of vital capacity, particularly in the recumbent position.}}",
+    "morphology": "{{Pathological evaluation shows progressive atrophy, myofibrillar disarray, and fibrofatty replacement of diaphragmatic skeletal muscle bundles. Macroscopically, the affected diaphragmatic dome becomes excessively thin, membranous, and pathologically stretched, occupying a permanently elevated position within the ipsilateral hemithorax.}}",
+    "clinicalFeatures": "{{Unilateral diaphragmatic paralysis is frequently asymptomatic at rest, presenting primarily as exertional breathlessness, orthopnoea, or reduced exercise tolerance. Bilateral paralysis causes profound, disabling orthopnoea, daytime hypersomnolence, and rapid-onset hypercapnic respiratory insufficiency. Clinical inspection demonstrates abdominal paradox, characterized by the inward movement of the epigastrium during inspiration when supine. Dullness to percussion and diminished breath sounds are noted at the ipsilateral lung base. Red flags comprise marked hypercapnia, daytime carbon dioxide retention, and acute respiratory failure during concurrent respiratory infections. Paediatric cases present with severe feeding difficulties, tachypnoea, and failure to wean from mechanical ventilation post-cardiac surgery.}}",
+    "diagnosis": "{{Diagnosis is suggested by an elevated hemidiaphragm on chest radiography and confirmed by physiological and imaging assessments. Upright and supine spirometry is characteristic: a drop in forced vital capacity exceeding fifteen percent from seated to supine indicates unilateral dysfunction, whilst a drop exceeding thirty percent denotes bilateral paralysis. Dynamic real-time ultrasonography confirms the absence of active muscle thickening and detects paradoxical cranial motion during a sniff manoeuvre. Fluoroscopic sniff testing demonstrates paradoxical upward displacement of the paralysed leaf. Differentials include diaphragmatic eventration, subpulmonic effusion, basal lung collapse, and chronic phrenic nerve stretch.}}",
+    "treatment": "{{Supportive measures dictate initial therapy, with conservative observation recommended for unilateral traumatic cases as spontaneous recovery may occur over twelve to twenty-four months. Nocturnal non-invasive positive-pressure ventilation is the first-line intervention for bilateral paralysis or severe symptomatic nocturnal hypoventilation, offloading tired accessory muscles. For symptomatic unilateral paralysis refractory to conservative care, surgical diaphragmatic plication is performed to tauten the floppy hemidiaphragm, thereby reducing paradoxical motion and improving chest wall mechanics. In bilateral neurogenic paralysis with intact peripheral phrenic nerves, phrenic nerve pacing or diaphragm pacing may be considered. Secondary respiratory infections require rapid antimicrobial intervention per local formulary/guideline (needs-review).}}",
+    "management": "{{Ongoing monitoring requires periodic pulmonary function testing in both seated and supine positions to track neuromuscular progression or recovery. Patients must receive annual influenza and pneumococcal immunisations. Coexisting obstructive sleep apnoea and obesity must be aggressively treated, as increased intra-abdominal pressure exacerbates orthopnoea and nocturnal hypoventilation.}}",
+    "prognosis": "{{Unilateral post-traumatic or post-viral phrenic neuropraxia demonstrates variable functional recovery within two years. Bilateral paralysis secondary to generalised neurodegenerative or motor neuron disease carries a progressive, poor prognosis, necessitating long-term ventilatory support.}}",
+    "notes": "{{Always measure seated and supine spirometry when orthopnoea is unexplained by left ventricular failure. Paradoxical abdominal movement is best evaluated with the patient lying completely supine with hands resting lightly on the lower chest and epigastrium.}}",
+    "filters": {
+      "etiology": [
+        "phrenic nerve injury",
+        "neuromuscular disease",
+        "iatrogenic"
+      ],
+      "clinical": [
+        "orthopnoea",
+        "abdominal paradox",
+        "exertional dyspnoea"
+      ],
+      "diagnosis": [
+        "postural spirometry",
+        "diaphragm ultrasound",
+        "sniff fluoroscopy"
+      ],
+      "treatment": [
+        "non-invasive ventilation",
+        "surgical plication",
+        "diaphragm pacing"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "EXP1-diaphragmatic-paralysis-PAEDS",
+    "name": "Diaphragmatic paralysis",
+    "etiology": [
+      "{{Iatrogenic phrenic nerve traction or transection during thoracic or cardiac surgery}}",
+      "{{Motor neuron diseases, Guillain-Barre syndrome, or severe myopathies}}",
+      "{{Malignant infiltration of the phrenic nerve by mediastinal or lung tumours}}",
+      "{{Idiopathic phrenic neuropathy, often post-viral, or neuralgic amyotrophy}}"
+    ],
+    "pathogenesis": "{{Diaphragmatic paralysis is the partial or complete loss of contractile function of one or both hemidiaphragms resulting from neural, neuromuscular, or intrinsic muscular injury. Impairment of phrenic nerve conduction, originating from the cervical C3-C5 nerve roots, disrupts neuromuscular activation of the dome of the diaphragm. During inspiration, the affected flaccid hemidiaphragm is drawn cranially into the thoracic cavity by negative pleural pressures generated by active accessory and contralateral inspiratory muscles. This paradoxical upward excursion causes ventilation-perfusion mismatch, basilar compressive microatelectasis, reduced lung compliance, and marked impairment of vital capacity, particularly in the recumbent position.}}",
+    "morphology": "{{Pathological evaluation shows progressive atrophy, myofibrillar disarray, and fibrofatty replacement of diaphragmatic skeletal muscle bundles. Macroscopically, the affected diaphragmatic dome becomes excessively thin, membranous, and pathologically stretched, occupying a permanently elevated position within the ipsilateral hemithorax.}}",
+    "clinicalFeatures": "{{Unilateral diaphragmatic paralysis is frequently asymptomatic at rest, presenting primarily as exertional breathlessness, orthopnoea, or reduced exercise tolerance. Bilateral paralysis causes profound, disabling orthopnoea, daytime hypersomnolence, and rapid-onset hypercapnic respiratory insufficiency. Clinical inspection demonstrates abdominal paradox, characterized by the inward movement of the epigastrium during inspiration when supine. Dullness to percussion and diminished breath sounds are noted at the ipsilateral lung base. Red flags comprise marked hypercapnia, daytime carbon dioxide retention, and acute respiratory failure during concurrent respiratory infections. Paediatric cases present with severe feeding difficulties, tachypnoea, and failure to wean from mechanical ventilation post-cardiac surgery.}}",
+    "diagnosis": "{{Diagnosis is suggested by an elevated hemidiaphragm on chest radiography and confirmed by physiological and imaging assessments. Upright and supine spirometry is characteristic: a drop in forced vital capacity exceeding fifteen percent from seated to supine indicates unilateral dysfunction, whilst a drop exceeding thirty percent denotes bilateral paralysis. Dynamic real-time ultrasonography confirms the absence of active muscle thickening and detects paradoxical cranial motion during a sniff manoeuvre. Fluoroscopic sniff testing demonstrates paradoxical upward displacement of the paralysed leaf. Differentials include diaphragmatic eventration, subpulmonic effusion, basal lung collapse, and chronic phrenic nerve stretch.}}",
+    "treatment": "{{Supportive measures dictate initial therapy, with conservative observation recommended for unilateral traumatic cases as spontaneous recovery may occur over twelve to twenty-four months. Nocturnal non-invasive positive-pressure ventilation is the first-line intervention for bilateral paralysis or severe symptomatic nocturnal hypoventilation, offloading tired accessory muscles. For symptomatic unilateral paralysis refractory to conservative care, surgical diaphragmatic plication is performed to tauten the floppy hemidiaphragm, thereby reducing paradoxical motion and improving chest wall mechanics. In bilateral neurogenic paralysis with intact peripheral phrenic nerves, phrenic nerve pacing or diaphragm pacing may be considered. Secondary respiratory infections require rapid antimicrobial intervention per local formulary/guideline (needs-review).}}",
+    "management": "{{Ongoing monitoring requires periodic pulmonary function testing in both seated and supine positions to track neuromuscular progression or recovery. Patients must receive annual influenza and pneumococcal immunisations. Coexisting obstructive sleep apnoea and obesity must be aggressively treated, as increased intra-abdominal pressure exacerbates orthopnoea and nocturnal hypoventilation.}}",
+    "prognosis": "{{Unilateral post-traumatic or post-viral phrenic neuropraxia demonstrates variable functional recovery within two years. Bilateral paralysis secondary to generalised neurodegenerative or motor neuron disease carries a progressive, poor prognosis, necessitating long-term ventilatory support.}}",
+    "notes": "{{Always measure seated and supine spirometry when orthopnoea is unexplained by left ventricular failure. Paradoxical abdominal movement is best evaluated with the patient lying completely supine with hands resting lightly on the lower chest and epigastrium.}}",
+    "filters": {
+      "etiology": [
+        "phrenic nerve injury",
+        "neuromuscular disease",
+        "iatrogenic"
+      ],
+      "clinical": [
+        "orthopnoea",
+        "abdominal paradox",
+        "exertional dyspnoea"
+      ],
+      "diagnosis": [
+        "postural spirometry",
+        "diaphragm ultrasound",
+        "sniff fluoroscopy"
+      ],
+      "treatment": [
+        "non-invasive ventilation",
+        "surgical plication",
+        "diaphragm pacing"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "EXP1-hypercapnic-respiratory-failure",
+    "name": "Hypercapnic respiratory failure",
+    "etiology": [
+      "{{Exacerbation of chronic obstructive pulmonary disease or severe asthma}}",
+      "{{Central hypoventilation from drug overdose, stroke, or central sleep apnoea}}",
+      "{{Severe neuromuscular disorders like Guillain-Barre or myasthenia gravis}}",
+      "{{Chest wall deformities, thoracic trauma, or extreme obesity-hypoventilation}}"
+    ],
+    "pathogenesis": "{{Hypercapnic respiratory failure is an acute or acute-on-chronic inability of the respiratory system to maintain adequate alveolar ventilation, culminating in elevated arterial carbon dioxide tension and physiological respiratory acidosis. Mechanistically, carbon dioxide retention develops when carbon dioxide production exceeds elimination due to decreased central ventilatory drive, severe intrinsic respiratory muscle fatigue, increased anatomical or physiological dead space, or severe thoracic mechanical constraints. As arterial partial pressure of carbon dioxide accumulates, carbonic acid forms, consuming serum bicarbonate buffers; if uncompensated, worsening acidosis compromises cellular enzymatic function, depresses myocardial contractility, reduces cerebral vascular resistance causing raised intracranial pressure, and further dampens central respiratory rhythmicity.}}",
+    "morphology": "{{Morphological abnormalities reflect the underlying cause rather than hypercapnia itself. Typical findings comprise extensive panacinar or centriacinar emphysema, diffuse airway luminal mucous plugging, necrotising peripheral parenchymal collapse, or structural skeletal kyphoscoliotic deformities.}}",
+    "clinicalFeatures": "{{Hypercapnic respiratory failure presents with acute dyspnoea, marked tachypnoea, progressive daytime somnolence, confusion, and secondary sleep architecture disruption. Physical signs include a coarse flapping tremor or asterixis, bounding peripheral pulses, warm vasodilated peripheries, conjunctival hyperaemia, and diaphoresis. Severe decompensation manifests with shallow respiratory efforts, accessory muscle use, and abdominal paradox. Red flags include unarousable coma, severe acidocetosis with arterial pH falling below seven point two five, refractory cyanosis, and bradypnoea heralding impending cardiac arrest. Paediatric presentations exhibit prominent lethargy, weak cry, severe subcostal recession, and rapid progression to central apnoea.}}",
+    "diagnosis": "{{Diagnosis is confirmed through arterial or capillary blood gas analysis, demonstrating elevated partial pressure of carbon dioxide above six kilopascals alongside a decreased arterial pH denoting uncompensated respiratory acidosis. Baseline serum bicarbonate indicates acute versus chronic retention. Chest radiography and computed tomography identify parenchymal and chest wall triggers. Spirometry or negative inspiratory force measurements assist in neuromuscular assessments. Differentials include metabolic encephalopathy, acute hypoxic respiratory failure, hypercatabolic states, and severe sepsis; distinguishing acute decompensation from stable chronic hypercapnia depends on blood gas pH and base excess values.}}",
+    "treatment": "{{Immediate management demands controlled oxygen therapy alongside immediate evaluation for non-invasive or invasive mechanical ventilatory support. Supplemental oxygen must be strictly titrated using low-concentration Venturi systems to achieve target saturation ranges between eighty-eight and ninety-two percent to avert suppressing hypoxic drive. Non-invasive positive-pressure ventilation, such as bilevel positive airway pressure, is the urgent intervention of choice for acute exacerbations with respiratory acidosis. Intravenous reversal agents, including opioid antagonists or benzodiazepine antagonists, are given for suspected depressant overdose, with dose per local formulary/guideline (needs-review). Invasive endotracheal mechanical ventilation is indicated for failing non-invasive ventilation, severe encephalopathy, or exhaustion.}}",
+    "management": "{{Patients require immediate high-dependency or intensive care admission with continuous cardiac and pulse oximetry monitoring. Arterial blood gases must be repeated at regular intervals, particularly one to two hours following ventilatory titration. Treat underlying precipitants aggressively with bronchodilator nebulisations, systemic corticosteroids, and antimicrobials where clinically appropriate.}}",
+    "prognosis": "{{Prognosis depends directly on the reversibility of the underlying precipitant and prompt institution of ventilatory assistance. Failure to reverse severe acidosis within the initial hours of treatment correlates with higher rates of invasive intubation and in-hospital mortality.}}",
+    "notes": "{{Uncontrolled high-flow oxygen administration is dangerous in carbon dioxide retainers; titrate meticulously to target saturations. Differentiate pure hypoventilation, characterised by a normal alveolar-arterial oxygen gradient, from intrinsic parenchymal disease where the gradient is markedly widened.}}",
+    "filters": {
+      "etiology": [
+        "COPD exacerbation",
+        "hypoventilation",
+        "neuromuscular weakness"
+      ],
+      "clinical": [
+        "asterixis",
+        "somnolence",
+        "respiratory acidosis"
+      ],
+      "diagnosis": [
+        "arterial blood gas",
+        "pulse oximetry",
+        "chest radiograph"
+      ],
+      "treatment": [
+        "titrated oxygen",
+        "non-invasive ventilation",
+        "endotracheal intubation"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "EXP1-hypercapnic-respiratory-failure-PAEDS",
+    "name": "Hypercapnic respiratory failure",
+    "etiology": [
+      "{{Exacerbation of chronic obstructive pulmonary disease or severe asthma}}",
+      "{{Central hypoventilation from drug overdose, stroke, or central sleep apnoea}}",
+      "{{Severe neuromuscular disorders like Guillain-Barre or myasthenia gravis}}",
+      "{{Chest wall deformities, thoracic trauma, or extreme obesity-hypoventilation}}"
+    ],
+    "pathogenesis": "{{Hypercapnic respiratory failure is an acute or acute-on-chronic inability of the respiratory system to maintain adequate alveolar ventilation, culminating in elevated arterial carbon dioxide tension and physiological respiratory acidosis. Mechanistically, carbon dioxide retention develops when carbon dioxide production exceeds elimination due to decreased central ventilatory drive, severe intrinsic respiratory muscle fatigue, increased anatomical or physiological dead space, or severe thoracic mechanical constraints. As arterial partial pressure of carbon dioxide accumulates, carbonic acid forms, consuming serum bicarbonate buffers; if uncompensated, worsening acidosis compromises cellular enzymatic function, depresses myocardial contractility, reduces cerebral vascular resistance causing raised intracranial pressure, and further dampens central respiratory rhythmicity.}}",
+    "morphology": "{{Morphological abnormalities reflect the underlying cause rather than hypercapnia itself. Typical findings comprise extensive panacinar or centriacinar emphysema, diffuse airway luminal mucous plugging, necrotising peripheral parenchymal collapse, or structural skeletal kyphoscoliotic deformities.}}",
+    "clinicalFeatures": "{{Hypercapnic respiratory failure presents with acute dyspnoea, marked tachypnoea, progressive daytime somnolence, confusion, and secondary sleep architecture disruption. Physical signs include a coarse flapping tremor or asterixis, bounding peripheral pulses, warm vasodilated peripheries, conjunctival hyperaemia, and diaphoresis. Severe decompensation manifests with shallow respiratory efforts, accessory muscle use, and abdominal paradox. Red flags include unarousable coma, severe acidocetosis with arterial pH falling below seven point two five, refractory cyanosis, and bradypnoea heralding impending cardiac arrest. Paediatric presentations exhibit prominent lethargy, weak cry, severe subcostal recession, and rapid progression to central apnoea.}}",
+    "diagnosis": "{{Diagnosis is confirmed through arterial or capillary blood gas analysis, demonstrating elevated partial pressure of carbon dioxide above six kilopascals alongside a decreased arterial pH denoting uncompensated respiratory acidosis. Baseline serum bicarbonate indicates acute versus chronic retention. Chest radiography and computed tomography identify parenchymal and chest wall triggers. Spirometry or negative inspiratory force measurements assist in neuromuscular assessments. Differentials include metabolic encephalopathy, acute hypoxic respiratory failure, hypercatabolic states, and severe sepsis; distinguishing acute decompensation from stable chronic hypercapnia depends on blood gas pH and base excess values.}}",
+    "treatment": "{{Immediate management demands controlled oxygen therapy alongside immediate evaluation for non-invasive or invasive mechanical ventilatory support. Supplemental oxygen must be strictly titrated using low-concentration Venturi systems to achieve target saturation ranges between eighty-eight and ninety-two percent to avert suppressing hypoxic drive. Non-invasive positive-pressure ventilation, such as bilevel positive airway pressure, is the urgent intervention of choice for acute exacerbations with respiratory acidosis. Intravenous reversal agents, including opioid antagonists or benzodiazepine antagonists, are given for suspected depressant overdose, with dose per local formulary/guideline (needs-review). Invasive endotracheal mechanical ventilation is indicated for failing non-invasive ventilation, severe encephalopathy, or exhaustion.}}",
+    "management": "{{Patients require immediate high-dependency or intensive care admission with continuous cardiac and pulse oximetry monitoring. Arterial blood gases must be repeated at regular intervals, particularly one to two hours following ventilatory titration. Treat underlying precipitants aggressively with bronchodilator nebulisations, systemic corticosteroids, and antimicrobials where clinically appropriate.}}",
+    "prognosis": "{{Prognosis depends directly on the reversibility of the underlying precipitant and prompt institution of ventilatory assistance. Failure to reverse severe acidosis within the initial hours of treatment correlates with higher rates of invasive intubation and in-hospital mortality.}}",
+    "notes": "{{Uncontrolled high-flow oxygen administration is dangerous in carbon dioxide retainers; titrate meticulously to target saturations. Differentiate pure hypoventilation, characterised by a normal alveolar-arterial oxygen gradient, from intrinsic parenchymal disease where the gradient is markedly widened.}}",
+    "filters": {
+      "etiology": [
+        "COPD exacerbation",
+        "hypoventilation",
+        "neuromuscular weakness"
+      ],
+      "clinical": [
+        "asterixis",
+        "somnolence",
+        "respiratory acidosis"
+      ],
+      "diagnosis": [
+        "arterial blood gas",
+        "pulse oximetry",
+        "chest radiograph"
+      ],
+      "treatment": [
+        "titrated oxygen",
+        "non-invasive ventilation",
+        "endotracheal intubation"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "EXP1-allergic-bronchopulmonary-aspergillosis",
+    "name": "Allergic bronchopulmonary aspergillosis",
+    "etiology": [
+      "{{Hypersensitivity to persistent airway colonization by Aspergillus fumigatus}}",
+      "{{Underlying predisposing asthma with severe hyperreactive airways}}",
+      "{{Cystic fibrosis with impaired mucociliary clearance mechanisms}}",
+      "{{Genetic variants in cystic fibrosis transmembrane conductance regulator genes}}"
+    ],
+    "pathogenesis": "{{Allergic bronchopulmonary aspergillosis is a complex immunological hypersensitivity pulmonary reaction affecting individuals with underlying asthma or cystic fibrosis, triggered by immune hyperreactivity to colonised Aspergillus species in the tracheobronchial tree. Inhaled fungal spores fail to be effectively cleared, germinating into hyphae that release proteolytic enzymes, which breach the bronchial epithelial barrier. This triggers exaggerated dual immunological cascades: a gel-and-Coombs type I IgE-mediated response generating mast cell degranulation, and a type III IgG-mediated immune complex deposition response. Robust recruitment of eosinophils and neutrophils causes recurrent airway inflammation, mucous plugging, central airway wall necrosis, and irreversible proximal bronchiectasis.}}",
+    "morphology": "{{Histopathology demonstrates central cylindrical bronchiectasis containing thick, tenacious mucous plugs embedded with degenerate eosinophils, Charcot-Leyden crystals, and branching septate fungal hyphae. The bronchial wall reveals chronic eosinophilic inflammation, non-caseating granulomatous replacement, and microabscess formation, termed bronchocentric granulomatosis.}}",
+    "clinicalFeatures": "{{The disorder typically presents with poorly controlled persistent asthma or declining lung function in cystic fibrosis, accompanied by recurrent productive cough and expectoration of thick, brownish-black mucous casts. Constitutional signs include low-grade pyrexia, malaise, fatigue, anorexia, and mild haemoptysis. Auscultation demonstrates bilateral wheezing and coarse bibasilar crackles. Red flag symptoms encompass severe recurrent haemoptysis from cavernous bronchiectasis, permanent structural respiratory insufficiency, and acute pulmonary consolidative collapse. In paediatric patients, presentations frequently manifest as subtle, refractory cystic fibrosis pulmonary exacerbations failing conventional antibacterial therapy with rapid decline in baseline spirometry.}}",
+    "diagnosis": "{{Diagnosis is confirmed using validated immunological and radiological consensus criteria. Essential findings include total serum immunoglobulin E markedly elevated beyond established diagnostic limits, alongside positive immediate cutaneous reactivity or specific serum IgE against Aspergillus fumigatus. Serum precipitins or IgG antibodies against Aspergillus are characteristically elevated. Peripheral blood eosinophilia is standard. High-resolution computed tomography shows pathognomonic central bronchiectasis with upper lobe predominance, alongside high-attenuation mucus plugging. Key differentials comprise severe asthma with fungal sensitisation, acute cystic fibrosis exacerbation, eosinophilic granulomatosis with polyangiitis, and chronic pulmonary aspergillosis.}}",
+    "treatment": "{{Therapeutic management aims to control acute immunological flare-ups and reduce the microbial fungal burden within the bronchial tree. Systemic corticosteroids are the primary first-line therapeutic agents, with oral glucocorticoids initiated to suppress inflammatory bronchoconstriction and tapered over several months. Oral antifungal triazoles, particularly itraconazole or voriconazole, serve as steroid-sparing agents that decrease antigenic stimulation, with dose per local formulary/guideline (needs-review) alongside therapeutic drug level monitoring. Biologic agents, including monoclonal antibodies targeting immunoglobulin E or interleukin-5 pathways, represent valuable adjunctive options for refractory or steroid-dependent cases under tertiary respiratory guidance.}}",
+    "management": "{{Serial measurements of serum total immunoglobulin E every six to eight weeks guide treatment duration, with a persistent fifty percent drop signaling clinical remission. Regular spirometry assesses airflow obstruction. Routine liver function monitoring is mandated during triazole therapy, and regular chest imaging monitors for evolving fibrotic damage.}}",
+    "prognosis": "{{Early recognition and therapy prevent progression to permanent end-stage pulmonary fibrosis. However, recurrent relapses remain common throughout life, and uncontrolled disease leads to widespread cystic central bronchiectasis, chronic cor pulmonale, and permanent oxygen dependency.}}",
+    "notes": "{{High-attenuation mucus on computed tomography has higher attenuation than paraspinal skeletal muscle and is virtually pathognomonic. Do not rely solely on fungal sputum culture, as Aspergillus is a ubiquitous laboratory contaminant and cultures are negative in many proven cases.}}",
+    "filters": {
+      "etiology": [
+        "Aspergillus",
+        "asthma",
+        "cystic fibrosis"
+      ],
+      "clinical": [
+        "mucous casts",
+        "wheeze",
+        "recurrent exacerbations"
+      ],
+      "diagnosis": [
+        "total IgE",
+        "Aspergillus serology",
+        "central bronchiectasis"
+      ],
+      "treatment": [
+        "oral corticosteroids",
+        "antifungal triazoles",
+        "biologic therapy"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "EXP1-allergic-bronchopulmonary-aspergillosis-PAEDS",
+    "name": "Allergic bronchopulmonary aspergillosis",
+    "etiology": [
+      "{{Hypersensitivity to persistent airway colonization by Aspergillus fumigatus}}",
+      "{{Underlying predisposing asthma with severe hyperreactive airways}}",
+      "{{Cystic fibrosis with impaired mucociliary clearance mechanisms}}",
+      "{{Genetic variants in cystic fibrosis transmembrane conductance regulator genes}}"
+    ],
+    "pathogenesis": "{{Allergic bronchopulmonary aspergillosis is a complex immunological hypersensitivity pulmonary reaction affecting individuals with underlying asthma or cystic fibrosis, triggered by immune hyperreactivity to colonised Aspergillus species in the tracheobronchial tree. Inhaled fungal spores fail to be effectively cleared, germinating into hyphae that release proteolytic enzymes, which breach the bronchial epithelial barrier. This triggers exaggerated dual immunological cascades: a gel-and-Coombs type I IgE-mediated response generating mast cell degranulation, and a type III IgG-mediated immune complex deposition response. Robust recruitment of eosinophils and neutrophils causes recurrent airway inflammation, mucous plugging, central airway wall necrosis, and irreversible proximal bronchiectasis.}}",
+    "morphology": "{{Histopathology demonstrates central cylindrical bronchiectasis containing thick, tenacious mucous plugs embedded with degenerate eosinophils, Charcot-Leyden crystals, and branching septate fungal hyphae. The bronchial wall reveals chronic eosinophilic inflammation, non-caseating granulomatous replacement, and microabscess formation, termed bronchocentric granulomatosis.}}",
+    "clinicalFeatures": "{{The disorder typically presents with poorly controlled persistent asthma or declining lung function in cystic fibrosis, accompanied by recurrent productive cough and expectoration of thick, brownish-black mucous casts. Constitutional signs include low-grade pyrexia, malaise, fatigue, anorexia, and mild haemoptysis. Auscultation demonstrates bilateral wheezing and coarse bibasilar crackles. Red flag symptoms encompass severe recurrent haemoptysis from cavernous bronchiectasis, permanent structural respiratory insufficiency, and acute pulmonary consolidative collapse. In paediatric patients, presentations frequently manifest as subtle, refractory cystic fibrosis pulmonary exacerbations failing conventional antibacterial therapy with rapid decline in baseline spirometry.}}",
+    "diagnosis": "{{Diagnosis is confirmed using validated immunological and radiological consensus criteria. Essential findings include total serum immunoglobulin E markedly elevated beyond established diagnostic limits, alongside positive immediate cutaneous reactivity or specific serum IgE against Aspergillus fumigatus. Serum precipitins or IgG antibodies against Aspergillus are characteristically elevated. Peripheral blood eosinophilia is standard. High-resolution computed tomography shows pathognomonic central bronchiectasis with upper lobe predominance, alongside high-attenuation mucus plugging. Key differentials comprise severe asthma with fungal sensitisation, acute cystic fibrosis exacerbation, eosinophilic granulomatosis with polyangiitis, and chronic pulmonary aspergillosis.}}",
+    "treatment": "{{Therapeutic management aims to control acute immunological flare-ups and reduce the microbial fungal burden within the bronchial tree. Systemic corticosteroids are the primary first-line therapeutic agents, with oral glucocorticoids initiated to suppress inflammatory bronchoconstriction and tapered over several months. Oral antifungal triazoles, particularly itraconazole or voriconazole, serve as steroid-sparing agents that decrease antigenic stimulation, with dose per local formulary/guideline (needs-review) alongside therapeutic drug level monitoring. Biologic agents, including monoclonal antibodies targeting immunoglobulin E or interleukin-5 pathways, represent valuable adjunctive options for refractory or steroid-dependent cases under tertiary respiratory guidance.}}",
+    "management": "{{Serial measurements of serum total immunoglobulin E every six to eight weeks guide treatment duration, with a persistent fifty percent drop signaling clinical remission. Regular spirometry assesses airflow obstruction. Routine liver function monitoring is mandated during triazole therapy, and regular chest imaging monitors for evolving fibrotic damage.}}",
+    "prognosis": "{{Early recognition and therapy prevent progression to permanent end-stage pulmonary fibrosis. However, recurrent relapses remain common throughout life, and uncontrolled disease leads to widespread cystic central bronchiectasis, chronic cor pulmonale, and permanent oxygen dependency.}}",
+    "notes": "{{High-attenuation mucus on computed tomography has higher attenuation than paraspinal skeletal muscle and is virtually pathognomonic. Do not rely solely on fungal sputum culture, as Aspergillus is a ubiquitous laboratory contaminant and cultures are negative in many proven cases.}}",
+    "filters": {
+      "etiology": [
+        "Aspergillus",
+        "asthma",
+        "cystic fibrosis"
+      ],
+      "clinical": [
+        "mucous casts",
+        "wheeze",
+        "recurrent exacerbations"
+      ],
+      "diagnosis": [
+        "total IgE",
+        "Aspergillus serology",
+        "central bronchiectasis"
+      ],
+      "treatment": [
+        "oral corticosteroids",
+        "antifungal triazoles",
+        "biologic therapy"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "EXP1-chronic-thromboembolic-pulmonary-hypertension",
+    "name": "Chronic thromboembolic pulmonary hypertension",
+    "etiology": [
+      "{{Incomplete resolution and fibrotic transformation of acute pulmonary emboli}}",
+      "{{Underlying hypercoagulable states, antiphospholipid syndrome, or high factor VIII}}",
+      "{{Chronic inflammatory disorders including inflammatory bowel disease or osteomyelitis}}",
+      "{{Prior splenectomy, infected ventriculoatrial shunts, or thyroid replacement}}"
+    ],
+    "pathogenesis": "{{Chronic thromboembolic pulmonary hypertension is a progressive vascular condition defined by sustained precapillary pulmonary hypertension caused by non-resolving, organised fibrous thromboemboli that mechanically obstruct large and medium pulmonary arteries. Following acute pulmonary embolism, defective endogenous thrombolysis and cellular fibroblastic replacement convert acute clots into luminal webs, bands, and firm stenotic lesions. Consequently, blood flow is redistributed to non-occluded regions, exposing unshielded vascular territories to high pressures and shear stress. This provokes secondary microvascular remodeling indistinguishable from idiopathic pulmonary arterial hypertension, compounding vascular resistance and causing right ventricular afterload mismatch and subsequent right heart failure.}}",
+    "morphology": "{{Vascular inspection reveals dense, endothelialised, pale fibrous bands, webs, and complete luminal obliteration within pulmonary arterial branches. Microscopically, the pulmonary arterial bed exhibits plexiform-like lesions, medial smooth muscle hypertrophy, adventitial collagen deposition, and secondary intimal thickening in both occluded and non-occluded microvascular territories.}}",
+    "clinicalFeatures": "{{Chronic thromboembolic pulmonary hypertension is insidious, presenting after a symptom-free honeymoon period with progressive exertional breathlessness, profound physical fatigue, and decreased exercise capacity. As right ventricular compromise advances, patients manifest exertional presyncope, syncope, and lower extremity fluid retention. Examination shows an amplified pulmonary second heart sound, a left parasternal heave, systemic venous engorgement with elevated jugular venous pressure, functional tricuspid regurgitation murmur, and peripheral pitting oedema. Flow murmurs over the lung fields during inspiration may be audible. Red flags comprise exertional syncope, acute haemoptysis from bronchial artery collateral rupture, and signs of impending decompensated cardiogenic shock.}}",
+    "diagnosis": "{{Diagnosis requires confirming pre-capillary pulmonary hypertension alongside persistent chronic thromboembolic vascular obstructions after at least three months of adequate therapeutic anticoagulation. A ventilation-perfusion scan is the mandatory primary screening modality, demonstrating multiple mismatched segmental or subsegmental perfusion defects with normal ventilation, possessing higher sensitivity than standard computed tomography. Confirmatory workup requires dual-energy computed tomography pulmonary angiography, high-resolution digital catheter pulmonary angiography, and right heart catheterisation revealing elevated mean pulmonary artery pressure and elevated pulmonary vascular resistance with normal wedge pressure. Major differentials include idiopathic pulmonary arterial hypertension, pulmonary artery sarcoma, and fibrosing mediastinitis.}}",
+    "treatment": "{{Lifelong systemic anticoagulation is essential for all patients, typically using direct oral anticoagulants or vitamin K antagonists. Surgical pulmonary endarterectomy constitutes the definitive treatment of choice for anatomically accessible, operable proximal lesions, and should be evaluated by a designated expert center. For patients deemed surgically inoperable or those with residual hypertension post-surgery, percutaneous balloon pulmonary angioplasty is an effective mechanical revascularisation strategy. Targeted medical therapies, such as soluble guanylate cyclase stimulators, are indicated to treat inoperable disease or post-procedural residual pulmonary hypertension, with dose per local formulary/guideline (needs-review).}}",
+    "management": "{{Care must be centered in a designated pulmonary hypertension referral network. Patients require serial six-minute walk tests, periodic transthoracic echocardiography, and regular measurement of serum brain natriuretic peptide levels. Diuretic therapy is carefully titrated to relieve systemic venous congestion without decreasing right ventricular filling pressures critically. Supervised pulmonary rehabilitation improves functional physical performance.}}",
+    "prognosis": "{{Without treatment, prognosis is poor, with high mortality secondary to progressive right ventricular failure. Conversely, successful pulmonary endarterectomy can be curative, dramatically reducing pulmonary vascular resistance and restoring near-normal haemodynamics, life expectancy, and quality of life.}}",
+    "notes": "{{A normal computed tomography pulmonary angiogram does not definitively exclude chronic thromboembolic disease; a ventilation-perfusion scan remains the gold standard initial screening test. Lifelong anticoagulation is mandatory even following successful complete surgical endarterectomy.}}",
+    "filters": {
+      "etiology": [
+        "pulmonary embolism",
+        "thrombophilia",
+        "vascular obstruction"
+      ],
+      "clinical": [
+        "exertional dyspnoea",
+        "syncope",
+        "right heart failure"
+      ],
+      "diagnosis": [
+        "V/Q scan",
+        "right heart catheterisation",
+        "CT pulmonary angiography"
+      ],
+      "treatment": [
+        "anticoagulation",
+        "pulmonary endarterectomy",
+        "balloon pulmonary angioplasty"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "EXP1-checkpoint-inhibitor-pneumonitis",
+    "name": "Checkpoint inhibitor pneumonitis",
+    "etiology": [
+      "{{Therapy with programmed cell death protein-1 inhibitors like pembrolizumab}}",
+      "{{Treatment with programmed death-ligand-1 antagonists like atezolizumab}}",
+      "{{Administration of cytotoxic T-lymphocyte-associated protein-4 inhibitors}}",
+      "{{Combination immune checkpoint blockades with dual-agent regimens}}"
+    ],
+    "pathogenesis": "{{Checkpoint inhibitor pneumonitis is an immune-related adverse event characterised by non-infectious inflammation of the lung parenchyma induced by pharmacological blockade of immune checkpoint pathways. Inhibiting cytotoxic T-lymphocyte-associated protein-4 or programmed cell death protein-1 disrupts critical physiological immune tolerance mechanisms designed to protect healthy tissues from autoreactive destruction. Unrestrained activation, clonal expansion, and parenchymal infiltration of autoreactive CD4-positive and CD8-positive T-lymphocytes ensue. This produces massive inflammatory cytokine release, including interferon-gamma and tumour necrosis factor, which drives progressive alveolar epithelial destruction, capillary endothelial leak, and severe interstitial lymphocytic pneumonitis.}}",
+    "morphology": "{{Histopathological examination of lung biopsy specimens shows cellular interstitial pneumonitis, classic organising pneumonia patterns with intra-alveolar fibroblast plugs, diffuse alveolar damage with hyaline membrane formation, or non-necrotising poorly formed granulomatous inflammation, dominated by a dense lymphocytic and histiocytic infiltrate.}}",
+    "clinicalFeatures": "{{Presentation ranges from an asymptomatic incidental radiological finding to acute fulminant hypoxaemic respiratory failure. Symptomatic patients present with an insidious onset of non-productive cough, progressive dyspnoea, chest tightness, low-grade pyrexia, and fatigue, emerging weeks to months after therapy initiation. Clinical examination reveals tachypnoea, resting hypoxaemia, and end-inspiratory dry crackles. Red flag features comprise sudden oxygen desaturation, cyanosis, resting diaphoresis, rapidly progressing respiratory distress, and haemodynamic instability. Presentations are notably more frequent and severe in patients receiving dual-agent checkpoint combinations or those with pre-existing chronic interstitial lung disease.}}",
+    "diagnosis": "{{Diagnosis requires excluding pulmonary infection, disease progression, and thromboembolism in a patient receiving checkpoint inhibitor therapy. High-resolution computed tomography is the essential imaging investigation, demonstrating cryptogenic organising pneumonia patterns, non-specific interstitial pneumonia patterns, ground-glass opacities, or diffuse alveolar damage. Bronchoalveolar lavage is urgently performed to exclude opportunistic and bacterial infection and typically reveals a lymphocytic alveolitis. Serum inflammatory markers are non-specifically elevated. Key differentials encompass bacterial pneumonia, Pneumocystis jirovecii pneumonia, pulmonary oedema, lymphangitic carcinomatosis, and acute radiation pneumonitis.}}",
+    "treatment": "{{Immediate management demands prompt withholding of the offending immune checkpoint inhibitor upon clinical suspicion, and urgent respiratory evaluation. Systemic corticosteroids form the first-line pharmacotherapy; moderate cases are managed with high-dose oral corticosteroids, whereas severe or life-threatening presentations require high-dose intravenous methylprednisolone, with dose per local formulary/guideline (needs-review). Tapering must occur gradually over at least six weeks. If clinical improvement is not observed within forty-eight hours of steroid initiation, additional immunosuppression using biological agents such as tumour necrosis factor inhibitors or mycophenolate mofetil is indicated per specialist oncology guidelines.}}",
+    "management": "{{Grade one asymptomatic disease warrants close radiologic surveillance without steroids while holding therapy. Grade two and higher pneumonitis necessitates inpatient telemetry, supplemental oxygen titration, and comprehensive diagnostic bronchoalveolar lavage. Prophylaxis against Pneumocystis jirovecii and fungal infections is indicated during prolonged high-dose corticosteroid tapers. Re-challenging with checkpoint inhibitors is strictly contraindicated after severe life-threatening episodes.}}",
+    "prognosis": "{{Most patients respond promptly to corticosteroid therapy if instituted early, with complete resolution of infiltrates. However, fulminant forms resembling acute respiratory distress syndrome carry an alarming mortality, and steroid-refractory pneumonitis is linked to substantial morbidity and treatment-related death.}}",
+    "notes": "{{Withhold the checkpoint inhibitor immediately on presentation; never adopt a watchful-waiting approach with new respiratory symptoms. Avoid tumour necrosis factor inhibitors if secondary heart failure or severe autoimmune hepatitis complicates the presentation.}}",
+    "filters": {
+      "etiology": [
+        "immunotherapy",
+        "PD-1 inhibitor",
+        "autoimmune reaction"
+      ],
+      "clinical": [
+        "dry cough",
+        "exertional dyspnoea",
+        "hypoxaemia"
+      ],
+      "diagnosis": [
+        "HRCT chest",
+        "bronchoalveolar lavage",
+        "infection exclusion"
+      ],
+      "treatment": [
+        "withhold immunotherapy",
+        "corticosteroids",
+        "TNF inhibitors"
+      ]
+    },
+    "population": "adult"
   }
 ]

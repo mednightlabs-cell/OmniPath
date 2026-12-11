@@ -9569,5 +9569,521 @@
       ]
     },
     "population": "adult"
+  },
+  {
+    "id": "EXP1-hyperprolactinaemia",
+    "name": "Hyperprolactinaemia",
+    "etiology": [
+      "{{Pituitary prolactinoma}}",
+      "{{Dopamine antagonist medications (antipsychotics, antiemetics)}}",
+      "{{Primary hypothyroidism with elevated TRH}}",
+      "{{Pituitary stalk interruption or compressive hypothalamic mass}}"
+    ],
+    "pathogenesis": "{{Prolactin is under tonic inhibitory control by hypothalamic dopamine acting on D2 receptors on lactotrophs. Disruption of dopamine transport, lactotroph hypersecretion, or decreased clearance produces sustained hyperprolactinaemia. Excess prolactin suppresses pulsatile GnRH release from the hypothalamus, leading to hypogonadotropic hypogonadism.}}",
+    "morphology": "{{Prolactinomas appear as well-demarcated chromophobe or weakly acidophilic adenomas with positive immunohistochemistry for prolactin. Pituitary MRI demonstrates microadenomas (<10 mm) or macroadenomas (>=10 mm) with variable sellar expansion and optic chiasm displacement.}}",
+    "clinicalFeatures": "{{Females typically present with oligomenorrhoea or amenorrhoea, galactorrhoea, subfertility, and accelerated bone density loss. Males commonly present with reduced libido, erectile dysfunction, oligospermia, and gynaecomastia, or with mass-effect features such as bitemporal hemianopia and headaches.}}",
+    "diagnosis": "{{Demonstration of elevated fasting serum prolactin on repeat sampling; macroprolactinaemia should be excluded using polyethylene glycol precipitation in asymptomatic patients. Sellar contrast-enhanced MRI is indicated for unexplained elevations to evaluate for pituitary mass lesions. Secondary causes must be excluded through thyroid function testing, renal biochemistry, and medication review.}}",
+    "treatment": "{{Dopamine agonists (cabergoline, bromocriptine) are first-line medical therapy per local formulary/guideline. Transsphenoidal surgery is reserved for patients refractory or intolerant to dopamine agonists or those with acute mass-effect decompensation per local formulary/guideline. Pituitary radiotherapy is considered for persistent or aggressive tumours failing medical and surgical options per local formulary/guideline.}}",
+    "management": "{{Serial monitoring of serum prolactin levels, visual field perimetry, and surveillance pituitary MRI scans to evaluate tumour shrinkage. Bone mineral density assessment via DEXA scanning with consideration of sex steroid replacement if hypogonadism persists. Multidisciplinary referral to endocrinology with neurosurgical liaison for macroadenomas threatening the visual pathway.}}",
+    "prognosis": "{{Dopamine agonist therapy normalises prolactin levels and achieves tumour reduction in over 80% of patients. Long-term medical therapy can be successfully tapered in a subset of microadenomas demonstrating sustained radiological resolution.}}",
+    "notes": "{{Beware the high-dose hook effect in huge macroadenomas, where massive prolactin excess saturates assay antibodies yielding a falsely low prolactin result; serial sample dilution resolves the discrepancy.}}",
+    "filters": {
+      "etiology": [
+        "prolactinoma",
+        "drug-induced",
+        "hypothyroidism"
+      ],
+      "clinical": [
+        "galactorrhoea",
+        "amenorrhoea",
+        "visual field defect"
+      ],
+      "diagnosis": [
+        "serum prolactin",
+        "pituitary MRI",
+        "macroprolactin screening"
+      ],
+      "treatment": [
+        "dopamine agonist",
+        "transsphenoidal surgery"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "EXP1-insulinoma",
+    "name": "Insulinoma",
+    "etiology": [
+      "{{Sporadic pancreatic neuroendocrine tumour}}",
+      "{{Multiple endocrine neoplasia type 1 (MEN1) syndrome}}",
+      "{{Familial neuroendocrine tumour syndromes}}"
+    ],
+    "pathogenesis": "{{Autonomous, unregulated secretion of insulin by neoplastic pancreatic beta cells continues despite severe systemic hypoglycaemia. Circulating insulin suppresses hepatic glycogenolysis and gluconeogenesis while simultaneously stimulating peripheral glucose uptake by skeletal muscle and adipose tissue. This results in severe, recurrent neuroglycopenia and compensatory sympathoadrenal activation.}}",
+    "morphology": "{{Typically solitary, encapsulated, well-vascularised small tumours (<2 cm) scattered throughout the pancreatic parenchyma. Histopathology shows nests and trabeculae of neuroendocrine cells staining positive for chromogranin A, synaptophysin, and insulin.}}",
+    "clinicalFeatures": "{{Classically manifests with Whipple triad: symptoms of neuroglycopenia, documented low plasma glucose, and immediate symptom resolution following carbohydrate ingestion. Neuroglycopenic manifestations include confusion, personality changes, visual disturbance, seizures, and syncope. Autonomic counter-regulatory symptoms include diaphoresis, tremulousness, palpitations, and intense hunger.}}",
+    "diagnosis": "{{Documentation of inappropriate hyperinsulinaemia, elevated C-peptide, and elevated proinsulin during a supervised 72-hour fast when plasma glucose is low. Sulphonylurea screen must be negative to exclude factitious hypoglycaemia. Preoperative localisation is achieved via endoscopic ultrasound (EUS), multiphase contrast CT/MRI, or selective arterial calcium stimulation testing.}}",
+    "treatment": "{{Surgical enucleation or partial pancreatectomy is the definitive curative intervention per local formulary/guideline. Potassium channel openers (diazoxide) and somatostatin analogues (octreotide) provide symptomatic glycaemic control prior to surgery or for inoperable lesions per local formulary/guideline. Systemic targeted therapies or peptide receptor radionuclide therapy are reserved for malignant metastatic disease per local formulary/guideline.}}",
+    "management": "{{Frequent blood glucose monitoring and dietary management using complex carbohydrates to avoid fasting neuroglycopenia. Genetic screening for MEN1 mutations, especially in young patients or those presenting with multifocal tumours. Postoperative surveillance for recurrence, persistent diabetes mellitus, or exocrine pancreatic insufficiency.}}",
+    "prognosis": "{{Surgical excision cures over 90% of benign solitary lesions, offering a normal life expectancy. Malignant insulinomas (under 10%) have a guarded prognosis and require ongoing oncological and endocrine management.}}",
+    "notes": "{{Always measure concurrent serum C-peptide and perform a urinary or serum sulphonylurea screen during documented hypoglycaemia to exclude exogenous insulin administration or secretagogue ingestion.}}",
+    "filters": {
+      "etiology": [
+        "neuroendocrine tumour",
+        "MEN1"
+      ],
+      "clinical": [
+        "neuroglycopenia",
+        "fasting hypoglycaemia",
+        "diaphoresis"
+      ],
+      "diagnosis": [
+        "72-hour fasting test",
+        "inappropriate insulin/C-peptide",
+        "endoscopic ultrasound"
+      ],
+      "treatment": [
+        "surgical enucleation",
+        "diazoxide",
+        "somatostatin analogue"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "EXP1-empty-sella-syndrome",
+    "name": "Empty sella syndrome",
+    "etiology": [
+      "{{Congenital diaphragmatic defect with CSF herniation (primary)}}",
+      "{{Idiopathic intracranial hypertension}}",
+      "{{Pituitary surgery, radiotherapy, or apoplexy (secondary)}}"
+    ],
+    "pathogenesis": "{{Incompetence or congenital absence of the diaphragma sellae permits downward herniation of the suprasellar subarachnoid space into the pituitary fossa. Pulsatile cerebrospinal fluid pressure progressively flattens the pituitary gland against the sellar floor, causing radiological expansion of the sella turcica. While pituitary tissue volume is preserved, severe compression may occasionally compromise pituitary stalk function or parenchymal reserve.}}",
+    "morphology": "{{Enlarged sella turcica filled predominantly with CSF, with the pituitary gland compressed into a thin crescent of tissue along the floor. Sellar MRI demonstrates characteristic T2 hyperintense CSF filling the fossa with an infundibular stalk that may be thinned or displaced.}}",
+    "clinicalFeatures": "{{Most cases are asymptomatic and discovered incidentally on brain imaging performed for non-specific indications. When present, clinical manifestations include persistent tension-like headaches, visual disturbances, and features of idiopathic intracranial hypertension such as pulsatile tinnitus. Subtle hypopituitarism or hyperprolactinaemia due to pituitary stalk traction occurs in a small subset of patients.}}",
+    "diagnosis": "{{Sellar MRI showing CSF herniation filling more than 50% of the sella turcica with pituitary gland flattening. Comprehensive anterior pituitary hormone profiling (TSH, free T4, ACTH, 09:00 cortisol, gonadotropins, IGF-1, prolactin) is mandatory to evaluate hypopituitarism. Formal visual field testing and fundoscopy to assess for papilloedema if intracranial hypertension is suspected.}}",
+    "treatment": "{{Conservative management and reassurance for asymptomatic individuals with intact pituitary function per local formulary/guideline. Hormone replacement therapy (hydrocortisone, levothyroxine, sex steroids) targeted to documented pituitary deficits per local formulary/guideline. Carbonic anhydrase inhibitors (acetazolamide) or CSF diversion procedures for patients with confirmed idiopathic intracranial hypertension or CSF rhinorrhoea per local formulary/guideline.}}",
+    "management": "{{Baseline endocrine panel evaluation with repeat testing only if clinical symptoms of hypopituitarism emerge. Ophthalmology follow-up with visual field testing if sellar expansion encroaches upon the optic apparatus. Reassurance regarding the benign nature of the radiological finding to avoid unnecessary repeat neuroimaging.}}",
+    "prognosis": "{{Excellent overall prognosis; the radiological appearance typically remains stable for decades without progression. Endocrine dysfunction is uncommon, mild when present, and fully manageable with physiological hormone replacement.}}",
+    "notes": "{{Mild hyperprolactinaemia is common in empty sella syndrome due to mechanical elongation and compression of the pituitary stalk ('stalk effect'), and should not be mistaken for a prolactinoma.}}",
+    "filters": {
+      "etiology": [
+        "diaphragma sellae defect",
+        "intracranial hypertension",
+        "iatrogenic secondary"
+      ],
+      "clinical": [
+        "headache",
+        "incidental finding",
+        "hypopituitarism"
+      ],
+      "diagnosis": [
+        "sellar MRI",
+        "pituitary hormone panel",
+        "visual fields"
+      ],
+      "treatment": [
+        "conservative monitoring",
+        "hormone replacement",
+        "acetazolamide"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "EXP1-kallmann-syndrome",
+    "name": "Kallmann syndrome",
+    "etiology": [
+      "{{ANOS1 (KAL1) mutation (X-linked recessive)}}",
+      "{{FGFR1 or PROKR2/PROK2 mutations (autosomal dominant or recessive)}}",
+      "{{Sporadic gene mutations affecting olfactory and GnRH migration}}"
+    ],
+    "pathogenesis": "{{Mutations disrupt the embryonic migration of GnRH-synthesising neuroendocrine cells and olfactory axons from the olfactory placode into the hypothalamus. Failure of GnRH neuronal placement leads to an absolute deficiency of pulsatile hypothalamic GnRH release, causing central hypogonadotropic hypogonadism. Concomitant agenesis or hypoplasia of the olfactory bulbs and sulci leads to anosmia or hyposmia.}}",
+    "morphology": "{{Coronal high-resolution cranial MRI demonstrates absence or hypoplasia of the olfactory bulbs, tracts, and olfactory sulci. The pituitary gland is structurally normal but often small, and gonads remain prepubertal in volume and architecture.}}",
+    "clinicalFeatures": "{{Delayed, arrested, or absent puberty presenting with primary amenorrhoea in females or infantile genitalia and micropenis in males. Impaired or absent sense of smell (hyposmia or anosmia) is the clinical hallmark. Associated non-reproductive features include bimanual synkinesia (mirror movements), unilateral renal agenesis, high-arched palate, and sensorineural hearing loss.}}",
+    "diagnosis": "{{Documented low serum sex steroids (testosterone or oestradiol) with inappropriately low or normal gonadotropins (LH, FSH) in the presence of anosmia/hyposmia confirmed by formal olfactometry. Brain MRI confirming hypoplastic or absent olfactory apparatus. Targeted genetic testing for causative variants (e.g. ANOS1, FGFR1) assists in genetic counselling.}}",
+    "treatment": "{{Sex steroid replacement therapy (testosterone formulations in males, sequential oestrogen and progestin regimens in females) to initiate or maintain secondary sexual characteristics per local formulary/guideline. Gonadotropin therapy (human chorionic gonadotropin combined with follicle-stimulating hormone) or pulsatile GnRH pump therapy for induction of spermatogenesis or ovulation per local formulary/guideline. Calcium and vitamin D supplementation to support bone mass accretion per local formulary/guideline.}}",
+    "management": "{{Monitoring of pubertal progression, linear growth velocity, and serial bone mineral density using DEXA scans to prevent early osteopenia. Reproductive counselling and referral to a specialised fertility centre when pregnancy or fatherhood is desired. Screening for associated congenital anomalies, including renal ultrasound to rule out unilateral renal agenesis.}}",
+    "prognosis": "{{Normal life expectancy with excellent response to hormonal replacement therapy, ensuring adult secondary sexual characteristics. Spermatogenesis and ovulation can be successfully induced in the majority of patients through dedicated gonadotropin protocols.}}",
+    "notes": "{{Differentiating constitutional delay of growth and puberty from Kallmann syndrome relies heavily on assessing olfaction; formal smell testing should be performed in every adolescent with delayed puberty.}}",
+    "filters": {
+      "etiology": [
+        "genetic mutation",
+        "aberrant neuronal migration"
+      ],
+      "clinical": [
+        "absent puberty",
+        "anosmia",
+        "micropenis"
+      ],
+      "diagnosis": [
+        "low LH/FSH and sex steroids",
+        "olfactory testing",
+        "olfactory bulb MRI"
+      ],
+      "treatment": [
+        "sex steroid replacement",
+        "gonadotropin therapy",
+        "pulsatile GnRH"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "EXP1-kallmann-syndrome-PAEDS",
+    "name": "Kallmann syndrome",
+    "etiology": [
+      "{{ANOS1 (KAL1) mutation (X-linked recessive)}}",
+      "{{FGFR1 or PROKR2/PROK2 mutations (autosomal dominant or recessive)}}",
+      "{{Sporadic gene mutations affecting olfactory and GnRH migration}}"
+    ],
+    "pathogenesis": "{{Mutations disrupt the embryonic migration of GnRH-synthesising neuroendocrine cells and olfactory axons from the olfactory placode into the hypothalamus. Failure of GnRH neuronal placement leads to an absolute deficiency of pulsatile hypothalamic GnRH release, causing central hypogonadotropic hypogonadism. Concomitant agenesis or hypoplasia of the olfactory bulbs and sulci leads to anosmia or hyposmia.}}",
+    "morphology": "{{Coronal high-resolution cranial MRI demonstrates absence or hypoplasia of the olfactory bulbs, tracts, and olfactory sulci. The pituitary gland is structurally normal but often small, and gonads remain prepubertal in volume and architecture.}}",
+    "clinicalFeatures": "{{Delayed, arrested, or absent puberty presenting with primary amenorrhoea in females or infantile genitalia and micropenis in males. Impaired or absent sense of smell (hyposmia or anosmia) is the clinical hallmark. Associated non-reproductive features include bimanual synkinesia (mirror movements), unilateral renal agenesis, high-arched palate, and sensorineural hearing loss.}}",
+    "diagnosis": "{{Documented low serum sex steroids (testosterone or oestradiol) with inappropriately low or normal gonadotropins (LH, FSH) in the presence of anosmia/hyposmia confirmed by formal olfactometry. Brain MRI confirming hypoplastic or absent olfactory apparatus. Targeted genetic testing for causative variants (e.g. ANOS1, FGFR1) assists in genetic counselling.}}",
+    "treatment": "{{Sex steroid replacement therapy (testosterone formulations in males, sequential oestrogen and progestin regimens in females) to initiate or maintain secondary sexual characteristics per local formulary/guideline. Gonadotropin therapy (human chorionic gonadotropin combined with follicle-stimulating hormone) or pulsatile GnRH pump therapy for induction of spermatogenesis or ovulation per local formulary/guideline. Calcium and vitamin D supplementation to support bone mass accretion per local formulary/guideline.}}",
+    "management": "{{Monitoring of pubertal progression, linear growth velocity, and serial bone mineral density using DEXA scans to prevent early osteopenia. Reproductive counselling and referral to a specialised fertility centre when pregnancy or fatherhood is desired. Screening for associated congenital anomalies, including renal ultrasound to rule out unilateral renal agenesis.}}",
+    "prognosis": "{{Normal life expectancy with excellent response to hormonal replacement therapy, ensuring adult secondary sexual characteristics. Spermatogenesis and ovulation can be successfully induced in the majority of patients through dedicated gonadotropin protocols.}}",
+    "notes": "{{Differentiating constitutional delay of growth and puberty from Kallmann syndrome relies heavily on assessing olfaction; formal smell testing should be performed in every adolescent with delayed puberty.}}",
+    "filters": {
+      "etiology": [
+        "genetic mutation",
+        "aberrant neuronal migration"
+      ],
+      "clinical": [
+        "absent puberty",
+        "anosmia",
+        "micropenis"
+      ],
+      "diagnosis": [
+        "low LH/FSH and sex steroids",
+        "olfactory testing",
+        "olfactory bulb MRI"
+      ],
+      "treatment": [
+        "sex steroid replacement",
+        "gonadotropin therapy",
+        "pulsatile GnRH"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "EXP1-non-thyroidal-illness-syndrome",
+    "name": "Non-thyroidal illness syndrome",
+    "etiology": [
+      "{{Critical medical illness (sepsis, cardiogenic shock, major trauma)}}",
+      "{{Severe starvation, anorexia nervosa, or malnutrition}}",
+      "{{End-stage organ failure (cirrhosis, acute or chronic renal failure)}}"
+    ],
+    "pathogenesis": "{{Severe systemic illness causes altered peripheral deiodinase activity, characterized by decreased type 1 and 2 deiodinase activity and increased type 3 deiodinase activity. This shifts conversion of T4 away from active T3 towards inactive reverse T3 (rT3). Pro-inflammatory cytokines (IL-1, IL-6, TNF-alpha) additionally suppress hypothalamic TRH and pituitary TSH secretion, downregulating the entire thyroid axis in proportion to illness severity.}}",
+    "morphology": "{{The thyroid gland is structurally and histologically unremarkable. Changes are purely functional and metabolic without evidence of intrinsic follicular architecture disruption or thyroidal inflammation.}}",
+    "clinicalFeatures": "{{Patients present with signs and symptoms of their acute critical illness, major surgery, or severe nutritional deprivation. Physical signs of overt primary thyroid disease (such as goitre, ophthalmopathy, or pretibial myxoedema) are absent. Clinical hypothyroid manifestations are usually masked by the catabolic features of the underlying systemic condition.}}",
+    "diagnosis": "{{Low serum total and free T3 with normal or low free T4 and normal, suppressed, or transiently elevated TSH. Serum reverse T3 (rT3) is characteristically elevated, helping to distinguish the condition from central hypothyroidism. Thyroid autoantibodies are negative, and tests usually normalise following recovery from the precipitating medical insult.}}",
+    "treatment": "{{Therapy is directed exclusively at the underlying systemic medical or surgical illness per local formulary/guideline. Thyroid hormone replacement (levothyroxine, liothyronine) is NOT indicated as trials demonstrate no clinical benefit and potential catabolic harm per local formulary/guideline. Routine thyroid biochemistry screening in critically ill patients should be actively avoided unless primary thyroid dysfunction is suspected per local formulary/guideline.}}",
+    "management": "{{Watchful waiting and supportive critical care management without endocrine intervention. Re-testing of thyroid function tests several weeks after full recovery from the acute illness if thyroid pathology remains clinically suspected. Medication reconciliation to identify drugs that interfere with thyroid function or binding (e.g. dopamine, high-dose corticosteroids, heparin).}}",
+    "prognosis": "{{Thyroid function parameters return to normal as the acute underlying illness resolves. The magnitude of T3 and T4 suppression correlates strongly with overall illness severity and short-term mortality in critical care cohorts.}}",
+    "notes": "{{Avoid testing thyroid function in intensive care or during acute severe illness unless myxoedema coma or thyroid storm is a genuine diagnostic consideration, as abnormal results almost universally reflect physiological adaptation.}}",
+    "filters": {
+      "etiology": [
+        "critical illness",
+        "sepsis",
+        "severe starvation"
+      ],
+      "clinical": [
+        "euthyroid state",
+        "critical care admission",
+        "catabolic state"
+      ],
+      "diagnosis": [
+        "low free T3",
+        "normal or low TSH",
+        "elevated reverse T3"
+      ],
+      "treatment": [
+        "treat underlying illness",
+        "avoid thyroid hormone"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "EXP1-non-thyroidal-illness-syndrome-PAEDS",
+    "name": "Non-thyroidal illness syndrome",
+    "etiology": [
+      "{{Critical medical illness (sepsis, cardiogenic shock, major trauma)}}",
+      "{{Severe starvation, anorexia nervosa, or malnutrition}}",
+      "{{End-stage organ failure (cirrhosis, acute or chronic renal failure)}}"
+    ],
+    "pathogenesis": "{{Severe systemic illness causes altered peripheral deiodinase activity, characterized by decreased type 1 and 2 deiodinase activity and increased type 3 deiodinase activity. This shifts conversion of T4 away from active T3 towards inactive reverse T3 (rT3). Pro-inflammatory cytokines (IL-1, IL-6, TNF-alpha) additionally suppress hypothalamic TRH and pituitary TSH secretion, downregulating the entire thyroid axis in proportion to illness severity.}}",
+    "morphology": "{{The thyroid gland is structurally and histologically unremarkable. Changes are purely functional and metabolic without evidence of intrinsic follicular architecture disruption or thyroidal inflammation.}}",
+    "clinicalFeatures": "{{Patients present with signs and symptoms of their acute critical illness, major surgery, or severe nutritional deprivation. Physical signs of overt primary thyroid disease (such as goitre, ophthalmopathy, or pretibial myxoedema) are absent. Clinical hypothyroid manifestations are usually masked by the catabolic features of the underlying systemic condition.}}",
+    "diagnosis": "{{Low serum total and free T3 with normal or low free T4 and normal, suppressed, or transiently elevated TSH. Serum reverse T3 (rT3) is characteristically elevated, helping to distinguish the condition from central hypothyroidism. Thyroid autoantibodies are negative, and tests usually normalise following recovery from the precipitating medical insult.}}",
+    "treatment": "{{Therapy is directed exclusively at the underlying systemic medical or surgical illness per local formulary/guideline. Thyroid hormone replacement (levothyroxine, liothyronine) is NOT indicated as trials demonstrate no clinical benefit and potential catabolic harm per local formulary/guideline. Routine thyroid biochemistry screening in critically ill patients should be actively avoided unless primary thyroid dysfunction is suspected per local formulary/guideline.}}",
+    "management": "{{Watchful waiting and supportive critical care management without endocrine intervention. Re-testing of thyroid function tests several weeks after full recovery from the acute illness if thyroid pathology remains clinically suspected. Medication reconciliation to identify drugs that interfere with thyroid function or binding (e.g. dopamine, high-dose corticosteroids, heparin).}}",
+    "prognosis": "{{Thyroid function parameters return to normal as the acute underlying illness resolves. The magnitude of T3 and T4 suppression correlates strongly with overall illness severity and short-term mortality in critical care cohorts.}}",
+    "notes": "{{Avoid testing thyroid function in intensive care or during acute severe illness unless myxoedema coma or thyroid storm is a genuine diagnostic consideration, as abnormal results almost universally reflect physiological adaptation.}}",
+    "filters": {
+      "etiology": [
+        "critical illness",
+        "sepsis",
+        "severe starvation"
+      ],
+      "clinical": [
+        "euthyroid state",
+        "critical care admission",
+        "catabolic state"
+      ],
+      "diagnosis": [
+        "low free T3",
+        "normal or low TSH",
+        "elevated reverse T3"
+      ],
+      "treatment": [
+        "treat underlying illness",
+        "avoid thyroid hormone"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "EXP1-ectopic-acth-syndrome",
+    "name": "Ectopic ACTH syndrome",
+    "etiology": [
+      "{{Small-cell lung carcinoma (SCLC)}}",
+      "{{Bronchial or thymic neuroendocrine tumours (carcinoids)}}",
+      "{{Pancreatic neuroendocrine tumours or medullary thyroid carcinoma}}"
+    ],
+    "pathogenesis": "{{Non-pituitary neuroendocrine or epithelial neoplasms autonomously synthesise and secrete corticotropin (ACTH) or pro-opiomelanocortin (POMC) peptides. Extreme circulating ACTH concentrations stimulate massive, autonomous bilateral adrenocortical cortisol synthesis that is completely refractory to normal glucocorticoid negative feedback. This causes severe mineralocorticoid-like spillover effects due to saturation of the renal 11-beta-HSD2 enzyme by massive cortisol excess.}}",
+    "morphology": "{{Marked diffuse and nodular bilateral adrenocortical hyperplasia with striking lipid depletion of cortical cells. Primary tumours display neuroendocrine cytological features and stain strongly for ACTH, synaptophysin, and chromogranin A on immunohistochemistry.}}",
+    "clinicalFeatures": "{{Rapidly progressive clinical course dominated by severe proximal myopathy, marked generalized hyperpigmentation, peripheral oedema, and cognitive delirium. Profound hypokalaemic metabolic alkalosis, brittle diabetes mellitus, and severe secondary hypertension are prominent, while classic Cushingoid centripetal fat redistribution may be absent due to rapid onset.}}",
+    "diagnosis": "{{Markedly elevated 24-hour urinary free cortisol and elevated midnight salivary cortisol with inappropriately high unsuppressed plasma ACTH. Failure of cortisol suppression following high-dose dexamethasone suppression testing and lack of response to CRH stimulation. Contrast CT of the neck, chest, abdomen, and pelvis combined with functional imaging (68Ga-DOTATATE or FDG-PET) to locate the occult tumour source; inferior petrosal sinus sampling (IPSS) confirms the absence of a central gradient.}}",
+    "treatment": "{{Adrenocortical steroidogenesis inhibitors (metyrapone, ketoconazole, osilodrostat) or intravenous etomidate to rapidly block cortisol synthesis per local formulary/guideline. Radical surgical resection of the ectopic ACTH-secreting neuroendocrine tumour when localized per local formulary/guideline. Emergent bilateral adrenalectomy for severe, refractory, life-threatening hypercortisolaemia when medical therapy fails or the primary tumour is occult per local formulary/guideline.}}",
+    "management": "{{Urgent correction of severe hypokalaemia with intravenous potassium and aldosterone antagonists. Initiation of prophylactic anticoagulation and antimicrobial coverage against opportunistic infections (e.g. Pneumocystis jirovecii) due to profound immunosuppression. Multidisciplinary oncology, endocrine, and surgical review for oncological staging and operative planning.}}",
+    "prognosis": "{{Prognosis depends heavily on the primary tumor biology: indolent bronchial carcinoids have excellent outcomes following resection, whereas small-cell lung carcinoma carries an extremely poor prognosis. Uncontrolled hypercortisolaemia is associated with early fatal thromboembolic or infectious complications.}}",
+    "notes": "{{Profound hypokalaemic metabolic alkalosis accompanied by marked hyperpigmentation in a patient with acute-onset Cushingoid features strongly points to ectopic ACTH rather than a pituitary adenoma.}}",
+    "filters": {
+      "etiology": [
+        "small-cell lung cancer",
+        "neuroendocrine carcinoid",
+        "paraneoplastic"
+      ],
+      "clinical": [
+        "hypokalaemic alkalosis",
+        "proximal myopathy",
+        "hyperpigmentation"
+      ],
+      "diagnosis": [
+        "elevated plasma ACTH",
+        "high-dose dexamethasone failure",
+        "DOTATATE PET scan"
+      ],
+      "treatment": [
+        "steroidogenesis inhibitors",
+        "tumour resection",
+        "bilateral adrenalectomy"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "EXP1-lymphocytic-hypophysitis",
+    "name": "Lymphocytic hypophysitis",
+    "etiology": [
+      "{{Autoimmune pituitary inflammation associated with pregnancy or postpartum state}}",
+      "{{Immune checkpoint inhibitor immunotherapy (e.g. anti-CTLA-4, anti-PD-1)}}",
+      "{{Coexisting autoimmune disease (Hashimoto thyroiditis, type 1 diabetes)}}"
+    ],
+    "pathogenesis": "{{Autoimmune-driven lymphocytic infiltration of the anterior pituitary gland (adenohypophysis) and variable involvement of the infundibulum and posterior pituitary. T-lymphocyte activation and circulating pituitary autoantibodies trigger tissue destruction, glandular oedema, sellar enlargement, and eventual parenchymal atrophy with secondary interstitial fibrosis. This results in compression of adjacent structures and selective anterior/posterior hormone deficiencies.}}",
+    "morphology": "{{Extensive infiltration of the adenohypophysis by mature lymphocytes, plasma cells, and histiocytes with focal lymphoid follicle formation and acinar destruction. Sellar MRI demonstrates symmetrical pituitary enlargement with intense homogeneous contrast enhancement, loss of the normal posterior pituitary bright spot, and thickening of the pituitary stalk without deviation.}}",
+    "clinicalFeatures": "{{Bifrontal headache and visual field defects (bitemporal hemianopia) caused by sellar expansion and suprasellar chiasmal compression. Features of hypopituitarism present disproportionately; adrenal insufficiency and central hypothyroidism typically precede gonadotropin deficiency. Involvement of the neurohypophysis causes polydipsia and polyuria from central diabetes insipidus.}}",
+    "diagnosis": "{{Sellar MRI showing a symmetrically enlarged pituitary with homogeneous enhancement and a thickened, non-deviated infundibular stalk. Endocrine evaluation demonstrating multiple or isolated anterior pituitary hormone deficiencies (predominantly ACTH and TSH deficits) +/- central diabetes insipidus. Clinical suspicion is heightened in pregnant or postpartum women, or those receiving immune checkpoint inhibitors; biopsy is reserved for cases suspicious for neoplastic disease.}}",
+    "treatment": "{{High-dose systemic corticosteroids (prednisolone, hydrocortisone) to reduce pituitary inflammation, swelling, and optic chiasm compression per local formulary/guideline. Physiological hormone replacement therapy (levothyroxine, hydrocortisone, desmopressin, sex steroids) targeted to documented endocrine deficits per local formulary/guideline. Transsphenoidal surgical decompression is indicated only for progressive visual deterioration refractory to high-dose medical immunosuppression per local formulary/guideline.}}",
+    "management": "{{Serial sellar MRI follow-up to document regression of pituitary enlargement and monitor for progression to an empty sella. Periodic reassessment of anterior and posterior pituitary axes, as hormonal recovery may occur or deficits may become permanent. Education on emergency corticosteroid stress-dosing rules for patients with central hypoadrenalism.}}",
+    "prognosis": "{{Radiological enlargement frequently regresses completely with corticosteroid therapy or spontaneously over time. However, endocrine destruction is often irreversible, with over half of affected individuals requiring lifelong pituitary hormone replacement.}}",
+    "notes": "{{Unlike non-functioning pituitary macroadenomas which characteristically impair GH and gonadotropins first, lymphocytic hypophysitis classically manifests with early, disproportionate ACTH and TSH deficiencies.}}",
+    "filters": {
+      "etiology": [
+        "autoimmune",
+        "postpartum",
+        "checkpoint inhibitor-induced"
+      ],
+      "clinical": [
+        "headache",
+        "hypopituitarism",
+        "diabetes insipidus"
+      ],
+      "diagnosis": [
+        "pituitary MRI",
+        "thickened stalk",
+        "hypopituitary profile"
+      ],
+      "treatment": [
+        "systemic corticosteroids",
+        "hormone replacement",
+        "surgical decompression"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "EXP1-familial-hypocalciuric-hypercalcaemia",
+    "name": "Familial hypocalciuric hypercalcaemia",
+    "etiology": [
+      "{{Heterozygous inactivating CASR gene mutation (Type 1)}}",
+      "{{GNA11 mutation (Type 2)}}",
+      "{{AP2S1 mutation (Type 3)}}"
+    ],
+    "pathogenesis": "{{Loss-of-function mutations in the calcium-sensing receptor (CaSR) or its intracellular signalling partners decrease receptor sensitivity to extracellular calcium in the parathyroid glands and kidneys. The parathyroid set-point is shifted to the right, necessitating higher ambient calcium levels to suppress PTH secretion. Concurrently, enhanced renal tubular calcium and magnesium reabsorption causes persistent hypocalciuria despite systemic hypercalcaemia.}}",
+    "morphology": "{{Parathyroid glands are macroscopically normal or demonstrate only subtle chief-cell hyperplasia. Renal parenchyma is preserved without nephrocalcinosis, tubulointerstitial injury, or nephrolithiasis.}}",
+    "clinicalFeatures": "{{The vast majority of patients are entirely asymptomatic, with hypercalcaemia detected incidentally on routine biochemical testing. Classic complications of primary hyperparathyroidism, such as renal calculi, pathological fractures, severe osteoporosis, and peptic ulcer disease, are notably absent. Mild hypermagnesaemia is frequently present on routine electrolyte panels.}}",
+    "diagnosis": "{{Mild-to-moderate hypercalcaemia with an inappropriately normal or mildly elevated intact PTH. 24-hour urinary calcium-to-creatinine clearance ratio (CCCR) <0.01 strongly favours FHH over primary hyperparathyroidism (which typically shows CCCR >0.02). Targeted genetic testing demonstrating heterozygous mutations in CASR, AP2S1, or GNA11 provides definitive diagnostic confirmation.}}",
+    "treatment": "{{Conservative management and reassurance are standard; surgical parathyroidectomy is ineffective and contraindicated per local formulary/guideline. Calcimimetics (cinacalcet) are reserved strictly for rare, highly symptomatic patients or atypical aggressive AP2S1 mutations per local formulary/guideline. Avoid unnecessary bisphosphonate therapy or surgical exploration per local formulary/guideline.}}",
+    "management": "{{Patient and family education to avoid future inappropriate neck explorations or extensive diagnostic evaluations. Cascade screening of first-degree relatives with serum calcium and genetic testing to prevent misdiagnosis. Prominent notation in the electronic health record to prevent recurrent investigations for benign hypercalcaemia.}}",
+    "prognosis": "{{Benign lifelong course with normal life expectancy and absence of end-organ bone or renal disease. Iatrogenic morbidity from unnecessary parathyroidectomy represents the primary clinical hazard for affected individuals.}}",
+    "notes": "{{Calculating the urinary calcium-to-creatinine clearance ratio is mandatory before referring any patient for parathyroidectomy to prevent futile surgery in unrecognised FHH.}}",
+    "filters": {
+      "etiology": [
+        "autosomal dominant",
+        "CASR mutation",
+        "altered calcium set-point"
+      ],
+      "clinical": [
+        "asymptomatic hypercalcaemia",
+        "mild hypermagnesaemia",
+        "absence of nephrolithiasis"
+      ],
+      "diagnosis": [
+        "low calcium clearance ratio",
+        "normal or elevated PTH",
+        "CASR genetic panel"
+      ],
+      "treatment": [
+        "reassurance",
+        "avoid surgery",
+        "calcimimetic for severe cases"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "EXP1-familial-hypocalciuric-hypercalcaemia-PAEDS",
+    "name": "Familial hypocalciuric hypercalcaemia",
+    "etiology": [
+      "{{Heterozygous inactivating CASR gene mutation (Type 1)}}",
+      "{{GNA11 mutation (Type 2)}}",
+      "{{AP2S1 mutation (Type 3)}}"
+    ],
+    "pathogenesis": "{{Loss-of-function mutations in the calcium-sensing receptor (CaSR) or its intracellular signalling partners decrease receptor sensitivity to extracellular calcium in the parathyroid glands and kidneys. The parathyroid set-point is shifted to the right, necessitating higher ambient calcium levels to suppress PTH secretion. Concurrently, enhanced renal tubular calcium and magnesium reabsorption causes persistent hypocalciuria despite systemic hypercalcaemia.}}",
+    "morphology": "{{Parathyroid glands are macroscopically normal or demonstrate only subtle chief-cell hyperplasia. Renal parenchyma is preserved without nephrocalcinosis, tubulointerstitial injury, or nephrolithiasis.}}",
+    "clinicalFeatures": "{{The vast majority of patients are entirely asymptomatic, with hypercalcaemia detected incidentally on routine biochemical testing. Classic complications of primary hyperparathyroidism, such as renal calculi, pathological fractures, severe osteoporosis, and peptic ulcer disease, are notably absent. Mild hypermagnesaemia is frequently present on routine electrolyte panels.}}",
+    "diagnosis": "{{Mild-to-moderate hypercalcaemia with an inappropriately normal or mildly elevated intact PTH. 24-hour urinary calcium-to-creatinine clearance ratio (CCCR) <0.01 strongly favours FHH over primary hyperparathyroidism (which typically shows CCCR >0.02). Targeted genetic testing demonstrating heterozygous mutations in CASR, AP2S1, or GNA11 provides definitive diagnostic confirmation.}}",
+    "treatment": "{{Conservative management and reassurance are standard; surgical parathyroidectomy is ineffective and contraindicated per local formulary/guideline. Calcimimetics (cinacalcet) are reserved strictly for rare, highly symptomatic patients or atypical aggressive AP2S1 mutations per local formulary/guideline. Avoid unnecessary bisphosphonate therapy or surgical exploration per local formulary/guideline.}}",
+    "management": "{{Patient and family education to avoid future inappropriate neck explorations or extensive diagnostic evaluations. Cascade screening of first-degree relatives with serum calcium and genetic testing to prevent misdiagnosis. Prominent notation in the electronic health record to prevent recurrent investigations for benign hypercalcaemia.}}",
+    "prognosis": "{{Benign lifelong course with normal life expectancy and absence of end-organ bone or renal disease. Iatrogenic morbidity from unnecessary parathyroidectomy represents the primary clinical hazard for affected individuals.}}",
+    "notes": "{{Calculating the urinary calcium-to-creatinine clearance ratio is mandatory before referring any patient for parathyroidectomy to prevent futile surgery in unrecognised FHH.}}",
+    "filters": {
+      "etiology": [
+        "autosomal dominant",
+        "CASR mutation",
+        "altered calcium set-point"
+      ],
+      "clinical": [
+        "asymptomatic hypercalcaemia",
+        "mild hypermagnesaemia",
+        "absence of nephrolithiasis"
+      ],
+      "diagnosis": [
+        "low calcium clearance ratio",
+        "normal or elevated PTH",
+        "CASR genetic panel"
+      ],
+      "treatment": [
+        "reassurance",
+        "avoid surgery",
+        "calcimimetic for severe cases"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "EXP1-amiodarone-induced-thyrotoxicosis",
+    "name": "Amiodarone-induced thyrotoxicosis",
+    "etiology": [
+      "{{Iodine overload unmasking latent autonomous thyroid disease (Type 1 AIT)}}",
+      "{{Drug-induced destructive follicular thyroiditis from amiodarone cytotoxicity (Type 2 AIT)}}",
+      "{{Mixed or indeterminate amiodarone-induced thyroid dysfunction}}"
+    ],
+    "pathogenesis": "{{Amiodarone carries a high elemental iodine content and accumulates in adipose and glandular tissue. Type 1 AIT occurs via the Jod-Basedow phenomenon, where massive iodine loads drive excessive thyroid hormone synthesis in glands with pre-existing multinodular goitre or subclinical Graves disease. Type 2 AIT represents direct drug-mediated cytotoxicity causing follicular epithelial disruption, proteolysis, and uncontrolled release of preformed T4 and T3 into the circulation.}}",
+    "morphology": "{{Type 1 AIT shows underlying multinodular hyperplasia or diffuse goitre with hypervascularity on colour flow Doppler. Type 2 AIT shows follicular cell degeneration, histiocytic infiltration, interstitial fibrosis, and complete absence of colour Doppler vascular flow.}}",
+    "clinicalFeatures": "{{Tachyarrhythmias, particularly refractory atrial fibrillation or ventricular irritability, and worsening angina or congestive heart failure. Systemic thyrotoxic symptoms include unexplained weight loss, heat intolerance, tremor, muscle weakness, and anxiety. Clinical signs may be partially masked by the intrinsic beta-blocking and antiadrenergic properties of amiodarone.}}",
+    "diagnosis": "{{Suppressed serum TSH with marked elevation of free T4 and free T3 in a patient currently or recently treated with amiodarone. Colour flow Doppler ultrasonography is essential to distinguish Type 1 (increased parenchymal vascularity) from Type 2 (absent vascularity). TSH receptor autoantibodies (TRAb) indicate Type 1 Graves disease, whereas markedly elevated serum interleukin-6 supports Type 2 destructive thyroiditis.}}",
+    "treatment": "{{Antithyroid thionamides (carbimazole, propylthiouracil) are first-line for Type 1 AIT per local formulary/guideline. Systemic corticosteroids (oral prednisolone) are first-line for Type 2 destructive thyroiditis per local formulary/guideline. Total thyroidectomy is indicated for medically refractory thyrotoxicosis, mixed forms with cardiac instability, or when amiodarone cannot be discontinued per local formulary/guideline.}}",
+    "management": "{{Urgent collaborative management involving cardiology and endocrinology to assess the necessity of stopping amiodarone versus continuation with medical thyroid blockade. Continuous cardiac telemetry and close hemodynamic monitoring for life-threatening arrhythmias. Serial thyroid function monitoring every few weeks, remembering that tissue washout of amiodarone takes several months.}}",
+    "prognosis": "{{Type 2 AIT typically resolves after several months, though a significant proportion eventually develop permanent hypothyroidism. Type 1 AIT is more difficult to control medically and carries a high risk of cardiovascular morbidity and mortality if left uncontrolled.}}",
+    "notes": "{{Colour Doppler ultrasound of the thyroid is the single most useful test to distinguish hypervascular Type 1 from avascular Type 2 AIT, as radioiodine uptake is characteristically low in both due to iodine contamination.}}",
+    "filters": {
+      "etiology": [
+        "amiodarone-induced",
+        "iodine overload",
+        "destructive thyroiditis"
+      ],
+      "clinical": [
+        "refractory arrhythmia",
+        "weight loss",
+        "masked thyrotoxicosis"
+      ],
+      "diagnosis": [
+        "suppressed TSH with elevated FT4",
+        "colour Doppler ultrasound",
+        "TRAb testing"
+      ],
+      "treatment": [
+        "thionamides",
+        "corticosteroids",
+        "total thyroidectomy"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "EXP1-adrenal-incidentaloma",
+    "name": "Adrenal incidentaloma",
+    "etiology": [
+      "{{Non-functioning adrenocortical adenoma}}",
+      "{{Mild autonomous cortisol secretion (MACS) or overt Cushing adenoma}}",
+      "{{Phaeochromocytoma}}",
+      "{{Adrenocortical carcinoma or metastatic malignancy}}"
+    ],
+    "pathogenesis": "{{Incidental discovery of an adrenal mass during imaging performed for indications unrelated to suspected adrenal disease. The majority represent benign, non-functional adrenocortical adenomas resulting from clonal proliferation of adrenocortical cells. A substantial minority exhibit autonomous hormone overproduction (cortisol, catecholamines, or aldosterone) or represent primary adrenocortical carcinoma or metastatic seeding.}}",
+    "morphology": "{{Benign adenomas are typically small (<4 cm), homogeneous, well-circumscribed, and lipid-rich, demonstrating unenhanced CT attenuation <=10 Hounsfield Units (HU) and >60% absolute contrast washout. Malignant lesions are typically large (>4 cm), heterogeneous, irregular, with high unenhanced attenuation (>10 HU) and delayed contrast washout.}}",
+    "clinicalFeatures": "{{Asymptomatic by definition at the time of discovery. Subtle clinical manifestations of autonomous hormone secretion may be present upon directed inquiry, such as resistant hypertension, dysglycaemia, central adiposity, or unprovoked fractures in mild autonomous cortisol secretion (MACS). Episodic headaches, palpitations, and diaphoresis suggest an occult phaeochromocytoma.}}",
+    "diagnosis": "{{Non-contrast CT to assess size, homogeneity, and lipid content (attenuation <=10 HU confirms a benign lipid-rich adenoma). Mandatory biochemical screening for all incidentalomas: 1 mg overnight dexamethasone suppression test to exclude autonomous cortisol secretion, and plasma or urinary fractionated metanephrines to rule out phaeochromocytoma. Aldosterone-to-renin ratio (ARR) is indicated if hypertension or hypokalaemia is present.}}",
+    "treatment": "{{Laparoscopic adrenalectomy is indicated for functionally active lesions (phaeochromocytoma, overt hypercortisolaemia, primary aldosteronism) or imaging features suspicious for malignancy per local formulary/guideline. Conservative observational management without surgery for non-functioning, benign-appearing adenomas (<4 cm, <=10 HU) per local formulary/guideline. Percutaneous adrenal biopsy is contraindicated prior to biochemical exclusion of phaeochromocytoma and should only be performed if metastatic disease is suspected per local formulary/guideline.}}",
+    "management": "{{Multidisciplinary endocrine tumour board discussion for all indeterminate masses, large lesions (>4 cm), or functioning tumours. Aggressive management of cardiometabolic risk factors (hypertension, type 2 diabetes, hyperlipidaemia, osteoporosis) in patients identified with mild autonomous cortisol secretion. Follow-up imaging for indeterminate lesions not undergoing immediate surgery, with discharge from follow-up if radiological and hormonal stability is established.}}",
+    "prognosis": "{{Benign non-functioning adenomas carry an excellent prognosis with negligible risk of malignant transformation or clinically significant growth. Malignant adrenocortical carcinoma has a poor prognosis that depends critically on early surgical resection with clear margins.}}",
+    "notes": "{{Never perform a percutaneous fine-needle aspiration biopsy of an adrenal incidentaloma before biochemically ruling out a phaeochromocytoma, as biopsy can trigger a life-threatening hypertensive crisis.}}",
+    "filters": {
+      "etiology": [
+        "adrenocortical adenoma",
+        "phaeochromocytoma",
+        "adrenal malignancy"
+      ],
+      "clinical": [
+        "asymptomatic adrenal mass",
+        "resistant hypertension",
+        "metabolic syndrome features"
+      ],
+      "diagnosis": [
+        "unenhanced CT <=10 HU",
+        "overnight dexamethasone test",
+        "plasma metanephrines"
+      ],
+      "treatment": [
+        "laparoscopic adrenalectomy",
+        "conservative surveillance",
+        "cardiometabolic risk control"
+      ]
+    },
+    "population": "adult"
   }
 ]
