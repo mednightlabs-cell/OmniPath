@@ -6296,5 +6296,473 @@
       ]
     },
     "population": "paediatric"
+  },
+  {
+    "id": "EXP1-acute-coronary-syndrome",
+    "name": "Acute coronary syndrome",
+    "etiology": [
+      "{{Plaque rupture with acute luminal thrombosis}}",
+      "{{Coronary artery vasospasm or erosion}}",
+      "{{Supply-demand mismatch secondary to severe systemic illness}}"
+    ],
+    "pathogenesis": "{{Acute coronary syndrome encompasses a spectrum of conditions characterized by sudden myocardial ischaemia resulting from coronary artery obstruction. Disruption of an atherosclerotic plaque exposes thrombogenic core contents, triggering platelet activation, coagulation cascade initiation, and intracoronary thrombus formation. This abruptly reduces coronary blood flow, starving the downstream myocardium of oxygen and rapidly causing cellular injury, anaerobic metabolism, and, if perfusion is not restored, irreversible myocardial necrosis.}}",
+    "morphology": "{{Macroscopic examination of affected myocardium reveals pale zones of infarction within hours, progressing to hyperaemic borders and subsequent fibrous scar formation. Microscopically, early changes include coagulative necrosis, oedema, and neutrophil infiltration, followed by macrophage clearance and collagen deposition.}}",
+    "clinicalFeatures": "{{Acute coronary syndrome is characterized by acute myocardial ischaemia manifesting as central retrosternal crushing chest pain radiating to the jaw, neck, or left arm, often accompanied by diaphoresis, nausea, and breathlessness. Atypical presentations are common in older adults, females, and patients with diabetes. Red flags include haemodynamic instability, cardiogenic shock, malignant ventricular arrhythmias, and acute pulmonary oedema.}}",
+    "diagnosis": "{{Diagnosis relies on serial 12-lead electrocardiography showing ST-segment elevation or depression and T-wave inversion, alongside dynamic elevation of high-sensitivity cardiac troponins. Imaging modalities such as echocardiography assess regional wall motion abnormalities. Limitations include false-positive troponin elevations in sepsis or renal failure. Key differentials include aortic dissection, pulmonary embolism, pericarditis, and oesophageal spasm.}}",
+    "treatment": "{{Immediate medical therapy involves antiplatelet agents including aspirin and a P2Y12 receptor inhibitor, alongside parenteral anticoagulation. Supplemental oxygen is reserved for hypoxia. Anti-ischaemic therapy utilizes beta-blockers and nitrates. Reperfusion strategies require urgent primary percutaneous coronary intervention for ST-elevation presentations, or invasive risk stratification for non-ST-elevation presentations. Secondary prevention incorporates high-intensity statins, angiotensin-converting enzyme inhibitors, and lifestyle modification.}}",
+    "management": "{{Continuous cardiac telemetry and vital sign monitoring are essential in high-dependency settings. Multidisciplinary input from cardiology specialists ensures timely access to catheterisation laboratories. Cardiac rehabilitation programmes facilitate gradual recovery and secondary risk factor reduction.}}",
+    "prognosis": "{{Prognosis is dictated by the extent of myocardial damage, timeliness of reperfusion, underlying ventricular function, and patient comorbidities. Early mortality relates primarily to fatal arrhythmias and pump failure, whereas long-term outcomes depend on secondary prevention adherence.}}",
+    "notes": "{{Avoid delaying primary percutaneous coronary intervention while awaiting troponin results in suspected ST-elevation presentations. Cross-link with heart failure and stable ischaemic heart disease guidelines.}}",
+    "filters": {
+      "etiology": [
+        "Plague rupture",
+        "Thrombosis"
+      ],
+      "clinical": [
+        "Chest pain",
+        "Ischaemia"
+      ],
+      "diagnosis": [
+        "ECG",
+        "Troponin"
+      ],
+      "treatment": [
+        "Antiplatelets",
+        "Reperfusion"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "EXP1-eisenmenger-syndrome",
+    "name": "Eisenmenger syndrome",
+    "etiology": [
+      "{{Uncorrected large congenital left-to-right cardiac shunts}}",
+      "{{Ventricular septal defects or patent ductus arteriosus}}",
+      "{{Atrial septal defects leading to chronic volume overload}}"
+    ],
+    "pathogenesis": "{{Eisenmenger syndrome is the advanced, irreversible stage of congenital heart disease where a large left-to-right shunt causes chronic pulmonary overcirculation, progressive pulmonary vascular remodelling, and fixed pulmonary arterial hypertension. Eventually, pulmonary vascular resistance exceeds systemic vascular resistance, reversing the shunt into a cyanotic right-to-left direction. This causes systemic hypoxaemia, secondary erythrocytosis, and progressive right ventricular failure.}}",
+    "morphology": "{{Pathological findings include severe medial hypertrophy, intimal proliferation, and plexiform lesions within small pulmonary muscular arteries. The heart demonstrates marked right ventricular hypertrophy and chamber dilation alongside dilated central pulmonary arteries.}}",
+    "clinicalFeatures": "{{Eisenmenger syndrome is the end-stage of congenital cardiac shunts characterized by progressive central cyanosis, digital clubbing, exertional dyspnoea, fatigue, and signs of right heart failure. In paediatric populations, failure to thrive and delayed developmental milestones are prominent. Red flags include syncope, severe haemoptysis, paradoxical embolism, sudden cardiac arrest, and refractory heart failure.}}",
+    "diagnosis": "{{Diagnosis is established using transthoracic echocardiography to visualize structural cardiac defects and measure shunt flow direction, supplemented by cardiac magnetic resonance imaging and right heart catheterisation to quantify pulmonary vascular resistance. Limitations include technical challenges in imaging complex anatomy. Key differentials include primary pulmonary arterial hypertension and cyanotic congenital heart disease without initial left-to-right shunting.}}",
+    "treatment": "{{Management focuses on targeted pulmonary arterial hypertension therapies including endothelin receptor antagonists, phosphodiesterase inhibitors, and prostacyclin analogues. Supplemental oxygen is used cautiously. Phlebotomy is restricted to symptomatic hyperviscosity. Heart-lung transplantation remains the ultimate definitive treatment option when medical therapy fails.}}",
+    "management": "{{Care must be coordinated through specialist adult congenital heart disease centres. Patients must avoid dehydration, pregnancy, high altitudes, and strenuous physical exertion. Careful perioperative management is critical for any non-cardiac surgery.}}",
+    "prognosis": "{{Prognosis is guarded, with survival limited by progressive right heart failure, sudden arrhythmic death, and complications of chronic hypoxaemia or thromboembolism. Multidisciplinary specialist care improves quality of life.}}",
+    "notes": "{{Avoid aggressive diuresis which can precipitate catastrophic hypotension and syncope. Cross-link with pulmonary hypertension and congenital heart disease modules.}}",
+    "filters": {
+      "etiology": [
+        "Congenital shunts",
+        "VSD"
+      ],
+      "clinical": [
+        "Cyanosis",
+        "Clubbing"
+      ],
+      "diagnosis": [
+        "Echocardiography",
+        "Catheterisation"
+      ],
+      "treatment": [
+        "PAH therapy",
+        "Transplantation"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "EXP1-eisenmenger-syndrome-PAEDS",
+    "name": "Eisenmenger syndrome",
+    "etiology": [
+      "{{Uncorrected large congenital left-to-right cardiac shunts}}",
+      "{{Ventricular septal defects or patent ductus arteriosus}}",
+      "{{Atrial septal defects leading to chronic volume overload}}"
+    ],
+    "pathogenesis": "{{Eisenmenger syndrome is the advanced, irreversible stage of congenital heart disease where a large left-to-right shunt causes chronic pulmonary overcirculation, progressive pulmonary vascular remodelling, and fixed pulmonary arterial hypertension. Eventually, pulmonary vascular resistance exceeds systemic vascular resistance, reversing the shunt into a cyanotic right-to-left direction. This causes systemic hypoxaemia, secondary erythrocytosis, and progressive right ventricular failure.}}",
+    "morphology": "{{Pathological findings include severe medial hypertrophy, intimal proliferation, and plexiform lesions within small pulmonary muscular arteries. The heart demonstrates marked right ventricular hypertrophy and chamber dilation alongside dilated central pulmonary arteries.}}",
+    "clinicalFeatures": "{{Eisenmenger syndrome is the end-stage of congenital cardiac shunts characterized by progressive central cyanosis, digital clubbing, exertional dyspnoea, fatigue, and signs of right heart failure. In paediatric populations, failure to thrive and delayed developmental milestones are prominent. Red flags include syncope, severe haemoptysis, paradoxical embolism, sudden cardiac arrest, and refractory heart failure.}}",
+    "diagnosis": "{{Diagnosis is established using transthoracic echocardiography to visualize structural cardiac defects and measure shunt flow direction, supplemented by cardiac magnetic resonance imaging and right heart catheterisation to quantify pulmonary vascular resistance. Limitations include technical challenges in imaging complex anatomy. Key differentials include primary pulmonary arterial hypertension and cyanotic congenital heart disease without initial left-to-right shunting.}}",
+    "treatment": "{{Management focuses on targeted pulmonary arterial hypertension therapies including endothelin receptor antagonists, phosphodiesterase inhibitors, and prostacyclin analogues. Supplemental oxygen is used cautiously. Phlebotomy is restricted to symptomatic hyperviscosity. Heart-lung transplantation remains the ultimate definitive treatment option when medical therapy fails.}}",
+    "management": "{{Care must be coordinated through specialist adult congenital heart disease centres. Patients must avoid dehydration, pregnancy, high altitudes, and strenuous physical exertion. Careful perioperative management is critical for any non-cardiac surgery.}}",
+    "prognosis": "{{Prognosis is guarded, with survival limited by progressive right heart failure, sudden arrhythmic death, and complications of chronic hypoxaemia or thromboembolism. Multidisciplinary specialist care improves quality of life.}}",
+    "notes": "{{Avoid aggressive diuresis which can precipitate catastrophic hypotension and syncope. Cross-link with pulmonary hypertension and congenital heart disease modules.}}",
+    "filters": {
+      "etiology": [
+        "Congenital shunts",
+        "VSD"
+      ],
+      "clinical": [
+        "Cyanosis",
+        "Clubbing"
+      ],
+      "diagnosis": [
+        "Echocardiography",
+        "Catheterisation"
+      ],
+      "treatment": [
+        "PAH therapy",
+        "Transplantation"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "EXP1-brugada-syndrome",
+    "name": "Brugada syndrome",
+    "etiology": [
+      "{{Autosomal dominant mutations in the SCN5A gene encoding sodium channels}}",
+      "{{Mutations affecting cardiac calcium and potassium channel subunits}}",
+      "{{Drug-induced sodium channel blockade or electrolyte imbalance}}"
+    ],
+    "pathogenesis": "{{Brugada syndrome is an inherited channelopathy predisposing individuals to malignant ventricular arrhythmias and sudden cardiac death. The primary mechanism involves loss-of-function mutations in cardiac sodium channels, creating an outward current gradient during early ventricular repolarization. This results in transmural dispersion of action potential duration, epicardial action potential dome loss, and phase 2 re-entry, triggering polymorphic ventricular tachycardia and ventricular fibrillation.}}",
+    "morphology": "{{Microscopic and macroscopic cardiac examinations are typically normal, as Brugada syndrome is primarily an electrical disorder without structural myocardial abnormalities on routine autopsy.}}",
+    "clinicalFeatures": "{{Brugada syndrome is a genetic channelopathy presenting with syncope, nocturnal agonal respiration, or aborted sudden cardiac death, often provoked by fever, heavy meals, or specific medications. Most patients are asymptomatic until an arrhythmic event occurs. Red flags include recurrent syncope, documented polymorphic ventricular tachycardia, and a family history of sudden unexplained death in young individuals.}}",
+    "diagnosis": "{{Diagnosis is confirmed by a characteristic type 1 Brugada ECG pattern, showing coved ST-segment elevation greater than two millimetres followed by a negative T-wave in right precordial leads, either spontaneously or following provocative sodium channel blocker testing. Limitations include dynamic ECG variability. Key differentials include early repolarisation, arrhythmogenic right ventricular cardiomyopathy, and acute myocardial ischaemia.}}",
+    "treatment": "{{Asymptomatic individuals require lifestyle modifications including prompt treatment of fevers and avoidance of offending drugs. Symptomatic patients and high-risk individuals require implantable cardioverter-defibrillator placement. Pharmacological adjuncts such as quinidine are utilized to suppress recurrent ventricular arrhythmias when device therapy is unsuitable.}}",
+    "management": "{{Regular follow-up in inherited cardiac arrhythmia clinics is essential for risk stratification and family screening. Education regarding trigger avoidance and emergency contact protocols is vital.}}",
+    "prognosis": "{{Prognosis varies widely based on symptom history, spontaneous ECG patterns, and electrophysiological study results. Implantable cardioverter-defibrillators successfully prevent sudden cardiac death in high-risk patients.}}",
+    "notes": "{{Fever is a major trigger; antipyretic therapy must be administered aggressively. Cross-link with inherited arrhythmia and sudden cardiac death registries.}}",
+    "filters": {
+      "etiology": [
+        "SCN5A mutation",
+        "Channelopathy"
+      ],
+      "clinical": [
+        "Syncope",
+        "Arrhythmia"
+      ],
+      "diagnosis": [
+        "ECG",
+        "Provocation test"
+      ],
+      "treatment": [
+        "ICD",
+        "Quinidine"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "EXP1-brugada-syndrome-PAEDS",
+    "name": "Brugada syndrome",
+    "etiology": [
+      "{{Autosomal dominant mutations in the SCN5A gene encoding sodium channels}}",
+      "{{Mutations affecting cardiac calcium and potassium channel subunits}}",
+      "{{Drug-induced sodium channel blockade or electrolyte imbalance}}"
+    ],
+    "pathogenesis": "{{Brugada syndrome is an inherited channelopathy predisposing individuals to malignant ventricular arrhythmias and sudden cardiac death. The primary mechanism involves loss-of-function mutations in cardiac sodium channels, creating an outward current gradient during early ventricular repolarization. This results in transmural dispersion of action potential duration, epicardial action potential dome loss, and phase 2 re-entry, triggering polymorphic ventricular tachycardia and ventricular fibrillation.}}",
+    "morphology": "{{Microscopic and macroscopic cardiac examinations are typically normal, as Brugada syndrome is primarily an electrical disorder without structural myocardial abnormalities on routine autopsy.}}",
+    "clinicalFeatures": "{{Brugada syndrome is a genetic channelopathy presenting with syncope, nocturnal agonal respiration, or aborted sudden cardiac death, often provoked by fever, heavy meals, or specific medications. Most patients are asymptomatic until an arrhythmic event occurs. Red flags include recurrent syncope, documented polymorphic ventricular tachycardia, and a family history of sudden unexplained death in young individuals.}}",
+    "diagnosis": "{{Diagnosis is confirmed by a characteristic type 1 Brugada ECG pattern, showing coved ST-segment elevation greater than two millimetres followed by a negative T-wave in right precordial leads, either spontaneously or following provocative sodium channel blocker testing. Limitations include dynamic ECG variability. Key differentials include early repolarisation, arrhythmogenic right ventricular cardiomyopathy, and acute myocardial ischaemia.}}",
+    "treatment": "{{Asymptomatic individuals require lifestyle modifications including prompt treatment of fevers and avoidance of offending drugs. Symptomatic patients and high-risk individuals require implantable cardioverter-defibrillator placement. Pharmacological adjuncts such as quinidine are utilized to suppress recurrent ventricular arrhythmias when device therapy is unsuitable.}}",
+    "management": "{{Regular follow-up in inherited cardiac arrhythmia clinics is essential for risk stratification and family screening. Education regarding trigger avoidance and emergency contact protocols is vital.}}",
+    "prognosis": "{{Prognosis varies widely based on symptom history, spontaneous ECG patterns, and electrophysiological study results. Implantable cardioverter-defibrillators successfully prevent sudden cardiac death in high-risk patients.}}",
+    "notes": "{{Fever is a major trigger; antipyretic therapy must be administered aggressively. Cross-link with inherited arrhythmia and sudden cardiac death registries.}}",
+    "filters": {
+      "etiology": [
+        "SCN5A mutation",
+        "Channelopathy"
+      ],
+      "clinical": [
+        "Syncope",
+        "Arrhythmia"
+      ],
+      "diagnosis": [
+        "ECG",
+        "Provocation test"
+      ],
+      "treatment": [
+        "ICD",
+        "Quinidine"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "EXP1-critical-limb-threatening-ischaemia",
+    "name": "Critical limb-threatening ischaemia",
+    "etiology": [
+      "{{Advanced atherosclerosis causing severe peripheral arterial stenosis}}",
+      "{{Acute-on-chronic arterial thrombosis or thromboembolism}}",
+      "{{Buerger disease or severe peripheral vasculitis}}"
+    ],
+    "pathogenesis": "{{Critical limb-threatening ischaemia represents the most severe manifestation of peripheral arterial disease, characterized by marked reduction in arterial blood flow below baseline metabolic requirements. Severe atherosclerotic narrowing, often compounded by secondary thrombosis, leads to chronic tissue hypoxia, endothelial dysfunction, microvascular damage, and eventually ischaemic rest pain, tissue loss, and gangrene.}}",
+    "morphology": "{{Gross examination of the affected limb shows dry or wet gangrene, dependent rubor, pallor on elevation, and chronic ulcerations over pressure points. Histology of excised vessels demonstrates extensive atherosclerotic plaques, luminal narrowing, calcification, and occlusive thrombi.}}",
+    "clinicalFeatures": "{{Critical limb-threatening ischaemia is the severe end of peripheral arterial disease, presenting with chronic rest pain in the foot, non-healing ischemic ulcers, and tissue loss or gangrene. Affected limbs are cool with diminished or absent pulses. Red flags include spreading cellulitis, systemic sepsis, rapidly expanding necrosis, and impending limb loss.}}",
+    "diagnosis": "{{Diagnosis is established through clinical examination, ankle-brachial pressure indices, and toe pressures, complemented by colour duplex ultrasound, computed tomography angiography, or magnetic resonance angiography to map arterial anatomy. Limitations include falsely elevated pressures due to arterial calcification. Key differentials include neuropathic foot ulcers, deep vein thrombosis, and chronic venous insufficiency.}}",
+    "treatment": "{{Management requires urgent vascular surgery review for revascularisation via endovascular interventions or open surgical bypass. Comprehensive medical therapy includes antiplatelet agents, high-intensity statins, and strict glycaemic control. Pain management and specialized wound care are essential. Antibiotics are prescribed for secondary infections.}}",
+    "management": "{{Involve vascular surgery, podiatry, and tissue viability nursing teams immediately. Offloading pressure areas and aggressive risk factor modification reduce amputation rates.}}",
+    "prognosis": "{{Prognosis is guarded regarding both limb salvage and overall cardiovascular survival, as these patients have a high burden of systemic atherosclerosis and elevated myocardial infarction and stroke risks.}}",
+    "notes": "{{Do not rely solely on ankle-brachial indices in diabetic patients due to medial calcification. Cross-link with vascular surgery and diabetic foot care guidelines.}}",
+    "filters": {
+      "etiology": [
+        "Atherosclerosis",
+        "Thrombosis"
+      ],
+      "clinical": [
+        "Rest pain",
+        "Ulceration"
+      ],
+      "diagnosis": [
+        "Duplex ultrasound",
+        "Angiography"
+      ],
+      "treatment": [
+        "Revascularisation",
+        "Wound care"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "EXP1-lymphoedema",
+    "name": "Lymphoedema",
+    "etiology": [
+      "{{Congenital lymphatic dysplasia or hereditary malformation}}",
+      "{{Secondary obstruction from lymph node dissection or radiation therapy}}",
+      "{{Parasitic infection such as filariasis or chronic recurrent infection}}"
+    ],
+    "pathogenesis": "{{Lymphoedema is a chronic condition characterized by the accumulation of protein-rich interstitial fluid due to impaired lymphatic drainage. Mechanical insufficiency or obstruction of the lymphatic network leads to high-protein interstitial fluid retention, drawing water into the tissue spaces. Chronic inflammation ensues, stimulating fibroblast proliferation, adipocyte hypertrophy, and progressive subcutaneous fibrosis.}}",
+    "morphology": "{{Macroscopically, affected limbs show massive non-pitting swelling, thickened hyperkeratotic skin with a cobblestone appearance, and woody subcutaneous fibrosis. Microscopy demonstrates dilated lymphatic channels, dermal fibrosis, and chronic inflammatory cell infiltration.}}",
+    "clinicalFeatures": "{{Lymphoedema is a chronic swelling disorder presenting with painless, progressive limb enlargement, a positive Stemmer sign, and skin thickening due to interstitial fluid accumulation. Early stages show pitting oedema, while advanced stages develop non-pitting fibrosis. Red flags include acute cellulitis, lymphangitis, rapid asymmetric swelling, and severe skin breakdown.}}",
+    "diagnosis": "{{Diagnosis is primarily clinical, supported by lymphoscintigraphy or near-infrared fluorescent imaging to demonstrate delayed or absent lymphatic clearance. Limitations include inability to identify exact microvascular anatomy with standard imaging. Key differentials include chronic venous insufficiency, lipoedema, myxoedema, and deep vein thrombosis.}}",
+    "treatment": "{{Management centres on complete decongestive therapy combining meticulous skin care, manual lymphatic drainage, multilayer compression bandaging, and tailored exercise programmes. Pneumatic compression devices are used adjunctively. Surgical interventions such as lymphaticovenous anastomosis or debulking are reserved for refractory cases. Antibiotics are prescribed promptly for cellulitis flares.}}",
+    "management": "{{Referral to specialist lymphoedema therapy clinics ensures long-term self-management education, garment fitting, and psychological support.}}",
+    "prognosis": "{{Prognosis is chronic and progressive, requiring lifelong management to control swelling and minimize recurrent infectious complications. Early intervention significantly improves functional outcomes.}}",
+    "notes": "{{Avoid blood draws, intravenous cannulation, and blood pressure measurements on the affected limb. Cross-link with oncology survivorship and wound care pathways.}}",
+    "filters": {
+      "etiology": [
+        "Lymphatic obstruction",
+        "Congenital"
+      ],
+      "clinical": [
+        "Swelling",
+        "Fibrosis"
+      ],
+      "diagnosis": [
+        "Lymphoscintigraphy",
+        "Clinical exam"
+      ],
+      "treatment": [
+        "Compression therapy",
+        "Drainage"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "EXP1-lymphoedema-PAEDS",
+    "name": "Lymphoedema",
+    "etiology": [
+      "{{Congenital lymphatic dysplasia or hereditary malformation}}",
+      "{{Secondary obstruction from lymph node dissection or radiation therapy}}",
+      "{{Parasitic infection such as filariasis or chronic recurrent infection}}"
+    ],
+    "pathogenesis": "{{Lymphoedema is a chronic condition characterized by the accumulation of protein-rich interstitial fluid due to impaired lymphatic drainage. Mechanical insufficiency or obstruction of the lymphatic network leads to high-protein interstitial fluid retention, drawing water into the tissue spaces. Chronic inflammation ensues, stimulating fibroblast proliferation, adipocyte hypertrophy, and progressive subcutaneous fibrosis.}}",
+    "morphology": "{{Macroscopically, affected limbs show massive non-pitting swelling, thickened hyperkeratotic skin with a cobblestone appearance, and woody subcutaneous fibrosis. Microscopy demonstrates dilated lymphatic channels, dermal fibrosis, and chronic inflammatory cell infiltration.}}",
+    "clinicalFeatures": "{{Lymphoedema is a chronic swelling disorder presenting with painless, progressive limb enlargement, a positive Stemmer sign, and skin thickening due to interstitial fluid accumulation. Early stages show pitting oedema, while advanced stages develop non-pitting fibrosis. Red flags include acute cellulitis, lymphangitis, rapid asymmetric swelling, and severe skin breakdown.}}",
+    "diagnosis": "{{Diagnosis is primarily clinical, supported by lymphoscintigraphy or near-infrared fluorescent imaging to demonstrate delayed or absent lymphatic clearance. Limitations include inability to identify exact microvascular anatomy with standard imaging. Key differentials include chronic venous insufficiency, lipoedema, myxoedema, and deep vein thrombosis.}}",
+    "treatment": "{{Management centres on complete decongestive therapy combining meticulous skin care, manual lymphatic drainage, multilayer compression bandaging, and tailored exercise programmes. Pneumatic compression devices are used adjunctively. Surgical interventions such as lymphaticovenous anastomosis or debulking are reserved for refractory cases. Antibiotics are prescribed promptly for cellulitis flares.}}",
+    "management": "{{Referral to specialist lymphoedema therapy clinics ensures long-term self-management education, garment fitting, and psychological support.}}",
+    "prognosis": "{{Prognosis is chronic and progressive, requiring lifelong management to control swelling and minimize recurrent infectious complications. Early intervention significantly improves functional outcomes.}}",
+    "notes": "{{Avoid blood draws, intravenous cannulation, and blood pressure measurements on the affected limb. Cross-link with oncology survivorship and wound care pathways.}}",
+    "filters": {
+      "etiology": [
+        "Lymphatic obstruction",
+        "Congenital"
+      ],
+      "clinical": [
+        "Swelling",
+        "Fibrosis"
+      ],
+      "diagnosis": [
+        "Lymphoscintigraphy",
+        "Clinical exam"
+      ],
+      "treatment": [
+        "Compression therapy",
+        "Drainage"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "EXP1-cardiac-amyloidosis",
+    "name": "Cardiac amyloidosis",
+    "etiology": [
+      "{{Monoclonal immunoglobulin light chain deposition from plasma cell dyscrasia}}",
+      "{{Transthyretin amyloidosis due to wild-type misfolding}}",
+      "{{Hereditary variant transthyretin gene mutations}}"
+    ],
+    "pathogenesis": "{{Cardiac amyloidosis is an infiltrative cardiomyopathy caused by extracellular deposition of insoluble fibrillar amyloid proteins within the myocardial interstitium. These misfolded proteins disrupt myocardial architecture, causing ventricular wall thickening, impaired diastolic relaxation, and elevated filling pressures. Direct cellular toxicity from amyloidogenic precursors further impairs myocardial contractility and induces progressive heart failure.}}",
+    "morphology": "{{Macroscopic examination reveals firm, rubbery, thickened ventricular walls with a speckled appearance. Histological staining with Congo red demonstrates apple-green birefringence under polarized light, confirming amyloid fibril deposition within the myocardial interstitium and surrounding blood vessels.}}",
+    "clinicalFeatures": "{{Cardiac amyloidosis is an infiltrative cardiomyopathy characterized by restrictive heart failure, exertional dyspnoea, peripheral oedema, and fatigue, often accompanied by macroglossia, carpal tunnel syndrome, and autonomic neuropathy. Red flags include progressive heart failure, intractable arrhythmias, complete heart block, and sudden cardiac death.}}",
+    "diagnosis": "{{Diagnosis combines electrocardiography showing low-voltage complexes despite increased wall thickness, echocardiography or cardiac magnetic resonance imaging demonstrating concentric hypertrophy and late gadolinium enhancement, and definitive tissue biopsy or bone scintigraphy. Limitations include overlapping features with other hypertrophic phenotypes. Key differentials include hypertrophic cardiomyopathy, hypertensive heart disease, and fabry disease.}}",
+    "treatment": "{{Management depends on the amyloid subtype. Light chain amyloidosis requires haematological chemotherapy and autologous stem cell transplantation. Transthyretin amyloidosis utilizes transthyretin tetramer stabilizer therapies. Heart failure management involves careful use of diuretics. Standard heart failure medications like beta-blockers and renin-angiotensin inhibitors are often poorly tolerated due to autonomic dysfunction.}}",
+    "management": "{{Coordinated care between cardiology and haematology is essential. Regular monitoring of volume status and avoidance of rate-lowering agents in restrictive physiology are critical.}}",
+    "prognosis": "{{Prognosis varies by subtype, being generally poorer in light chain amyloidosis due to systemic organ involvement, whereas transthyretin amyloidosis typically follows a more indolent but progressive clinical course.}}",
+    "notes": "{{Digoxin and calcium channel blockers are strictly contraindicated due to high binding affinity and risk of fatal toxicity. Cross-link with haematology and heart failure guidelines.}}",
+    "filters": {
+      "etiology": [
+        "Light chain deposition",
+        "Transthyretin"
+      ],
+      "clinical": [
+        "Restrictive cardiomyopathy",
+        "Heart failure"
+      ],
+      "diagnosis": [
+        "Congo red biopsy",
+        "Bone scintigraphy"
+      ],
+      "treatment": [
+        "Stabiliser therapy",
+        "Chemotherapy"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "EXP1-microvascular-angina",
+    "name": "Microvascular angina",
+    "etiology": [
+      "{{Coronary microvascular endothelial dysfunction}}",
+      "{{Structural remodelling of small coronary arterioles}}",
+      "{{Autonomic dysfunction and heightened pain perception}}"
+    ],
+    "pathogenesis": "{{Microvascular angina is a myocardial ischaemia syndrome characterized by angina symptoms in the absence of obstructive epicardial coronary artery disease. The pathophysiology involves structural and functional abnormalities of the coronary microcirculation. Endothelial dysfunction leads to impaired vasodilatation and paradoxical vasoconstriction in response to increased myocardial demand, resulting in subendocardial ischaemia.}}",
+    "morphology": "{{Epicardial coronary arteries are angiographically smooth or free of flow-limiting stenosis. Microscopic examination of myocardial biopsy specimens may reveal capillary rarefaction, arteriolar medial hypertrophy, and perivascular fibrosis.}}",
+    "clinicalFeatures": "{{Microvascular angina is a coronary microvascular disorder presenting with typical exertional chest pain resembling classic stable angina, but occurring despite angiographically normal epicardial coronary arteries. Symptoms are often prolonged and less responsive to short-acting nitrates. Red flags include persistent resting chest pain, dynamic electrocardiographic changes, and progression to heart failure with preserved ejection fraction.}}",
+    "diagnosis": "{{Diagnosis is one of exclusion, established by documenting anginal symptoms and objective myocardial ischaemia during stress testing while invasive angiography confirms normal epicardial coronary arteries. Advanced testing assesses coronary flow reserve and microvascular resistance. Limitations include lack of widespread invasive testing availability. Key differentials include epicardial coronary artery disease, gastro-oesophageal reflux, and musculoskeletal chest wall pain.}}",
+    "treatment": "{{Management focuses on anti-ischaemic therapy using beta-blockers, non-dihydropyridine calcium channel blockers, and ivabradine. Second-line agents include long-acting nitrates, nicorandil, or ranolazine. Aggressive modification of cardiovascular risk factors is essential, alongside lifestyle optimization and education on pain coping strategies.}}",
+    "management": "{{Reassurance and clear explanation of the diagnosis reduce healthcare utilization. Cardiology outpatient follow-up ensures optimization of anti-anginal regimens.}}",
+    "prognosis": "{{Prognosis is generally favourable regarding survival compared to obstructive coronary disease, but patients experience chronic, recurrent chest pain that significantly impairs quality of life.}}",
+    "notes": "{{Patients frequently experience recurrent emergency department visits due to persistent symptoms despite normal angiograms. Cross-link with ischemic heart disease and cardiology outpatient guidelines.}}",
+    "filters": {
+      "etiology": [
+        "Endothelial dysfunction",
+        "Microvascular remodeling"
+      ],
+      "clinical": [
+        "Exertional angina",
+        "Normal coronaries"
+      ],
+      "diagnosis": [
+        "Coronary flow reserve",
+        "Stress testing"
+      ],
+      "treatment": [
+        "Beta-blockers",
+        "Calcium channel blockers"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "EXP1-post-thrombotic-syndrome",
+    "name": "Post-thrombotic syndrome",
+    "etiology": [
+      "{{Previous deep vein thrombosis causing venous valve destruction}}",
+      "{{Persistent venous outflow obstruction due to incomplete recanalisation}}",
+      "{{Chronic ambulatory venous hypertension}}"
+    ],
+    "pathogenesis": "{{Post-thrombotic syndrome is a chronic complication following deep vein thrombosis, driven by persistent venous hypertension. Residual thrombus prevents complete recanalisation and damages delicate venous valves, leading to valvular incompetence. Gravity and muscle contraction pump blood against incompetent valves, raising ambulatory venous pressure. This transmits high pressure to the microcirculation, causing capillary leakage, inflammation, leukocyte trapping, and dermal fibrosis.}}",
+    "morphology": "{{Macroscopic examination reveals chronic limb swelling, skin hyperpigmentation due to haemosiderin deposition, lipodermatosclerosis, and venous ulceration typically around the medial malleolus. Microscopy demonstrates dermal fibrosis, dilated capillaries, and chronic inflammatory cell infiltration.}}",
+    "clinicalFeatures": "{{Post-thrombotic syndrome is a chronic complication following deep vein thrombosis, presenting with chronic limb heaviness, aching pain, swelling, and skin changes such as hyperpigmentation and lipodermatosclerosis. Symptoms typically worsen with prolonged standing. Red flags include acute deep vein thrombosis recurrence, rapidly expanding venous ulcers, cellulitis, and severe skin necrosis.}}",
+    "diagnosis": "{{Diagnosis is clinical, utilizing validated scoring systems such as the Villalta scale to assess symptoms and signs after a confirmed deep vein thrombosis. Duplex ultrasound confirms persistent venous reflux or obstruction. Limitations include subjective symptom reporting. Key differentials include primary chronic venous insufficiency, lymphoedema, and peripheral arterial disease.}}",
+    "treatment": "{{Management centres on lifelong graduated compression therapy and regular physical exercise programmes to improve calf muscle pump function. Venoactive drugs provide symptomatic relief for leg heaviness. Venous ulcer management involves specialized wound dressings and compression bandages. Interventional procedures or surgical ablation are considered for persistent obstruction or reflux.}}",
+    "management": "{{Referral to vascular nursing and compression clinics ensures proper garment fitting and education on skin care and elevation techniques.}}",
+    "prognosis": "{{Prognosis is chronic and non-fatal, but symptoms frequently persist and worsen over time, significantly reducing patient mobility and health-related quality of life.}}",
+    "notes": "{{Always exclude recurrent deep vein thrombosis when patients present with sudden worsening of limb swelling. Cross-link with venous thromboembolism and wound care guidelines.}}",
+    "filters": {
+      "etiology": [
+        "Valvular damage",
+        "Venous obstruction"
+      ],
+      "clinical": [
+        "Leg heaviness",
+        "Venous ulcers"
+      ],
+      "diagnosis": [
+        "Villalta scale",
+        "Duplex ultrasound"
+      ],
+      "treatment": [
+        "Compression therapy",
+        "Wound care"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "EXP1-left-ventricular-thrombus",
+    "name": "Left ventricular thrombus",
+    "etiology": [
+      "{{Large anterior myocardial infarction causing apical akinesia}}",
+      "{{Dilated cardiomyopathy with severe systolic dysfunction}}",
+      "{{Left ventricular apical aneurysm formation}}"
+    ],
+    "pathogenesis": "{{Left ventricular thrombus is a localized blood clot forming within the left ventricular cavity, typically at the apex. Virchow triad components drive this process: endothelial injury from myocardial infarction, stasis from impaired contractility and apical akinesia, and a hypercoagulable state. Blood stasis over the akinetic segment promotes platelet aggregation, activation of the coagulation cascade, and subsequent fibrin mesh thrombus formation.}}",
+    "morphology": "{{Macroscopically, the thrombus appears as an organized, layered mass adhering to the endocardium over an akinetic or aneurysmal left ventricular wall. Histology reveals alternating layers of platelets, fibrin, and erythrocytes with varying degrees of cellular organization.}}",
+    "clinicalFeatures": "{{Left ventricular thrombus is a intracardiac clot complication presenting silently or manifesting through systemic embolisation, such as acute ischemic stroke, acute limb ischaemia, or mesenteric infarction. Often detected incidentally during cardiac imaging for heart failure or post-infarction evaluation. Red flags include acute neurological deficits, sudden limb pain, visceral ischaemia, and signs of thromboembolic stroke.}}",
+    "diagnosis": "{{Diagnosis is established using transthoracic echocardiography with contrast agents to enhance apical visualization, or cardiac magnetic resonance imaging demonstrating late gadolinium enhancement within the thrombus. Limitations include acoustic shadowing obscuring the apex on standard echocardiograms. Key differentials include left ventricular myxoma, apical trabeculations, and left ventricular non-compaction.}}",
+    "treatment": "{{Management requires therapeutic anticoagulation with parenteral anticoagulants transitioning to oral agents. Vitamin K antagonists remain the established standard, while direct oral anticoagulants are increasingly studied. Reassessment imaging guides treatment duration. Secondary prevention includes optimal heart failure therapy and risk factor control.}}",
+    "management": "{{Cardiology review is mandatory to optimize heart failure medical therapy and determine the appropriate duration of therapeutic anticoagulation based on serial imaging.}}",
+    "prognosis": "{{Prognosis depends on the underlying left ventricular function and success of thrombus resolution. The primary risk is systemic thromboembolism, particularly stroke, which carries significant morbidity and mortality.}}",
+    "notes": "{{Avoid delaying anticoagulation while awaiting outpatient follow-up imaging if high clinical suspicion exists. Cross-link with post-myocardial infarction and stroke prevention guidelines.}}",
+    "filters": {
+      "etiology": [
+        "Anterior myocardial infarction",
+        "Stasis"
+      ],
+      "clinical": [
+        "Systemic embolisation",
+        "Stroke"
+      ],
+      "diagnosis": [
+        "Contrast echocardiography",
+        "CMR"
+      ],
+      "treatment": [
+        "Anticoagulation",
+        "Heart failure therapy"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "EXP1-cardiorenal-syndrome",
+    "name": "Cardiorenal syndrome",
+    "etiology": [
+      "{{Acute or chronic heart failure causing renal hypoperfusion}}",
+      "{{Venous congestion elevating renal interstitial pressure}}",
+      "{{Primary renal disease accelerating cardiovascular morbidity}}"
+    ],
+    "pathogenesis": "{{Cardiorenal syndrome encompasses bidirectional disorders where acute or chronic dysfunction in one organ induces acute or chronic dysfunction in the other. The primary mechanisms involve reduced cardiac output leading to renal arterial underfilling and activation of the renin-angiotensin-aldosterone system. Simultaneously, elevated central venous pressure is transmitted directly to the renal veins, increasing interstitial pressure, lowering glomerular filtration rate, and causing diuretic resistance.}}",
+    "morphology": "{{Renal pathology demonstrates tubular injury, interstitial fibrosis, and glomerular sclerosis. Cardiac pathology reveals chamber dilation, myocardial hypertrophy, and interstitial fibrosis characteristic of the underlying cardiomyopathy.}}",
+    "clinicalFeatures": "{{Cardiorenal syndrome is a bidirectional organ failure disorder presenting with worsening heart failure symptoms alongside progressive renal impairment, oliguria, rising serum creatinine, and diuretic resistance. Fluid overload and electrolyte disturbances are prominent. Red flags include severe refractory hyperkalaemia, metabolic acidosis, acute pulmonary oedema, and uremic encephalopathy.}}",
+    "diagnosis": "{{Diagnosis relies on simultaneous assessment of cardiac function via echocardiography and renal function through serial serum creatinine, estimated glomerular filtration rate, and urinary biomarkers. Limitations include creatinine lag during acute kidney injury. Key differentials include hypovolaemic acute kidney injury, isolated intrinsic renal disease, and urinary tract obstruction.}}",
+    "treatment": "{{Management requires a coordinated approach balancing decongestion and renal perfusion. Diuretic therapy utilizes loop diuretics, occasionally combined with thiazide diuretics for sequential nephron blockade. Inotropic support is considered in low-output states. Renin-angiotensin-aldosterone system inhibitors are adjusted carefully. Renal replacement therapy is utilized for refractory fluid overload and uremia.}}",
+    "management": "{{Close multidisciplinary collaboration between cardiology and nephrology teams is essential for managing delicate fluid balance and medication adjustments.}}",
+    "prognosis": "{{Prognosis is poor, characterized by high rates of hospital readmission, progressive organ decline, and elevated mortality due to combined cardiovascular and renal failure.}}",
+    "notes": "{{Do not precipitously stop heart failure medications without evaluating volume status and perfusion pressure. Cross-link with nephrology and heart failure guidelines.}}",
+    "filters": {
+      "etiology": [
+        "Heart failure",
+        "Venous congestion"
+      ],
+      "clinical": [
+        "Diuretic resistance",
+        "Elevated creatinine"
+      ],
+      "diagnosis": [
+        "Echocardiography",
+        "Renal biomarkers"
+      ],
+      "treatment": [
+        "Loop diuretics",
+        "Inotropic support"
+      ]
+    },
+    "population": "adult"
   }
 ]
