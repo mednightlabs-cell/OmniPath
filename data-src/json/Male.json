@@ -1367,5 +1367,129 @@
       "treatment": []
     },
     "population": "adult"
+  },
+  {
+    "id": "EXP1-priapism",
+    "name": "Priapism",
+    "etiology": [
+      "{{Intracavernosal erectile dysfunction pharmacotherapy or recreational phosphodiesterase inhibitors}}",
+      "{{Haematological disorders including sickle cell anaemia and leukaemias}}",
+      "{{Psychotropic medications including neuroleptics and antidepressants}}",
+      "{{Perineal or penile blunt trauma causing cavernosal artery fistula}}"
+    ],
+    "pathogenesis": "{{Ischaemic priapism involves impaired venous outflow leading to stagnant hypoxia, hypercapnia, and progressive intracavernosal acidosis. Persistent ischaemia induces cavernosal smooth muscle paralysis, endothelial damage, and eventually irreversible corporal fibrosis and erectile necrosis. Non-ischaemic priapism results from unregulated arterial inflow into the corpora cavernosa, typically following traumatic laceration of the cavernosal artery.}}",
+    "morphology": "{{In ischaemic priapism, the corpora cavernosa are rigidly engorged, tender, and rock-hard, whereas the corpus spongiosum and glans penis typically remain soft and flaccid. Histologically, prolonged ischaemia produces progressive corporal endothelial oedema, cellular necrosis, thrombosis within lacunar spaces, and dense transmural fibrosis beyond 24 to 48 hours.}}",
+    "clinicalFeatures": "{{Patients experience a prolonged, involuntary, painful erection persisting for more than four hours unrelated to sexual stimulation. Red flags include severe progressive pain, duration exceeding four hours, cold or mottled penile skin, and systemic signs of sickle cell crisis or sepsis. Key differentials include non-ischaemic priapism, recurrent stuttering priapism, Peyronie disease, and malignant infiltration.}}",
+    "diagnosis": "{{Immediate differentiation between ischaemic and non-ischaemic forms is critical via aspiration and blood gas analysis of corporal blood. Ischaemic priapism demonstrates dark blood with marked hypoxia, hypercapnia, and acidosis, whereas non-ischaemic priapism yields bright red arterial blood. Penile colour Doppler ultrasonography provides secondary confirmation of corporal blood flow, while extensive imaging should not delay emergency decompression.}}",
+    "treatment": "{{Ischaemic priapism requires immediate corporal aspiration followed by intracavernosal irrigation with normal saline. Sympathomimetics (phenylephrine) represent the pharmacological treatment of choice via intracavernosal injection with cardiovascular monitoring. Surgical intervention via distal shunting procedures (such as Ebbehoj or Winter shunts) or proximal shunting is indicated if pharmacological aspiration fails, with immediate penile prosthesis considered for refractory prolonged necrosis.}}",
+    "management": "{{Urgent emergency urology referral is mandatory for any suspected ischaemic erection exceeding four hours. Patients with sickle cell disease require concurrent systemic hydration, analgesia, and haematology consultation alongside corporal decompression. Post-resolution management includes identifying the precipitating drug, counselling on future risks of erectile dysfunction, and safety-netting against recurrences.}}",
+    "prognosis": "{{Prognosis correlates directly with the duration of ischaemia before successful detumescence is achieved. Episodes resolving within twelve hours rarely cause permanent erectile dysfunction, whereas ischaemia lasting beyond 24 to 48 hours almost uniformly results in permanent impotence. Non-ischaemic priapism carries a far superior functional prognosis and rarely causes tissue loss.}}",
+    "notes": "{{Phenylephrine is preferred over adrenaline due to its pure alpha-adrenergic agonism, minimizing cardiac arrhythmias and severe hypertension during corporal instillation. High-flow priapism is not a urological emergency and can often be managed electively with observation or selective arterial embolisation.}}",
+    "filters": {
+      "etiology": [
+        "drug-induced",
+        "sickle cell disease",
+        "trauma"
+      ],
+      "clinical": [
+        "painful erection",
+        "rigid corpora",
+        "duration over 4 hours"
+      ],
+      "diagnosis": [
+        "corporal blood gas",
+        "penile doppler ultrasound",
+        "clinical examination"
+      ],
+      "treatment": [
+        "corporal aspiration",
+        "intracavernosal phenylephrine",
+        "surgical shunting"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "EXP1-delayed-ejaculation",
+    "name": "Delayed ejaculation",
+    "etiology": [
+      "{{Selective serotonin reuptake inhibitors and other serotonergic medications}}",
+      "{{Neurological conditions including diabetic neuropathy, multiple sclerosis, and spinal cord lesions}}",
+      "{{Psychological factors including performance anxiety, idiosyncratic masturbatory habits, and relationship distress}}",
+      "{{Age-associated penile sensory decline and hypogonadism}}"
+    ],
+    "pathogenesis": "{{Ejaculation is coordinated by an intricate spinal reflex arc involving thoracolumbar sympathetic, sacral parasympathetic, and somatic efferent pathways controlled by supraspinal centres. Elevated central serotonergic transmission, particularly via 5-HT2C receptors, potently inhibits the ejaculatory reflex at the spinal generator. Interruption of peripheral afferent sensory signals from the glans penis or descending cerebral modulatory pathways raises the threshold required to trigger emission and expulsion.}}",
+    "morphology": "{{No primary morphological or structural abnormalities of the external genitalia or internal reproductive tract are typically present. Physical examination generally reveals anatomically normal testes, epididymides, and phallus, although peripheral neuropathy may correlate with reduced vibratory or pinprick sensation in the genital region.}}",
+    "clinicalFeatures": "{{The hallmark is an unwanted, persistent, or recurrent delay in, or total absence of, ejaculation despite adequate sexual stimulation and desire. Red-flag indicators include sudden-onset bilateral lower limb weakness, saddle anaesthesia, bowel or bladder incontinence, or acute focal neurological deficits indicating cord compression. Key differentials include retrograde ejaculation, anorgasmia without ejaculatory failure, erectile dysfunction, and hypoactive sexual desire disorder.}}",
+    "diagnosis": "{{Diagnosis is clinical, derived from a detailed sexual, medical, and pharmacological history distinguishing delayed ejaculation from retrograde ejaculation or erectile dysfunction. First-line laboratory testing includes early-morning total testosterone, prolactin, and fasting glucose or HbA1c to screen for hypogonadism and diabetes. Routine neurophysiological testing or advanced imaging is not warranted unless focal neurological signs are detected on examination.}}",
+    "treatment": "{{Modifying offending pharmacotherapy is the most effective initial approach, including dose reduction, drug holidays, or switching to alternative antidepressants (such as bupropion or mirtazapine). Dopamine agonists (cabergoline, amantadine) or central stimulants are occasionally used off-label, though robust evidence remains limited. Psychosexual therapy, cognitive behavioural therapy, and masturbatory retraining represent central non-pharmacological interventions.}}",
+    "management": "{{Couples therapy and open communication strategies should be encouraged to reduce partner distress and feelings of inadequacy. Underlying metabolic disorders, such as diabetes mellitus and hypogonadism, require meticulous long-term medical optimization. Patients must be reassured that delayed ejaculation does not represent a life-threatening disorder while receiving realistic expectations regarding treatment timelines.}}",
+    "prognosis": "{{Prognosis varies substantially depending on the primary underlying aetiology, with drug-induced cases showing excellent resolution upon medication cessation. Psychogenic forms often respond favourably to dedicated psychosexual counselling, whereas established neurogenic damage from chronic conditions often proves recalcitrant. Lifelong primary delayed ejaculation carries a more guarded functional prognosis than secondary acquired forms.}}",
+    "notes": "{{Post-ejaculatory urinalysis should be performed if anejaculation is reported, to confirm the presence or absence of retrograde sperm into the bladder. Delayed ejaculation is considered the least common and least understood of the major male sexual dysfunctions.}}",
+    "filters": {
+      "etiology": [
+        "SSRI-induced",
+        "neuropathic",
+        "psychogenic"
+      ],
+      "clinical": [
+        "inability to climax",
+        "prolonged latency",
+        "normal erection"
+      ],
+      "diagnosis": [
+        "clinical history",
+        "morning testosterone",
+        "post-ejaculatory urinalysis"
+      ],
+      "treatment": [
+        "medication modification",
+        "psychosexual therapy",
+        "dopamine agonists"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "EXP1-prostatic-abscess",
+    "name": "Prostatic abscess",
+    "etiology": [
+      "{{Complication of acute bacterial prostatitis caused by Escherichia coli or other Enterobacterales}}",
+      "{{Haematogenous seeding, classically by Staphylococcus aureus, from distant infective foci}}",
+      "{{Immunocompromised states, poorly controlled diabetes mellitus, or chronic catheterization}}",
+      "{{Recent transurethral instrumentation or transrectal prostate biopsy}}"
+    ],
+    "pathogenesis": "{{Inadequate treatment or aggressive progression of acute bacterial prostatitis leads to microabscess formation within infected prostatic acini. Coalescence of these suppurative foci results in one or more larger walled-off cavities filled with purulent fluid within the peripheral or transitional zones. Local tissue necrosis and vascular thrombosis impair the penetration of systemic antibiotics, preventing resolution without targeted drainage.}}",
+    "morphology": "{{Grossly, the prostate contains single or multilocular cavities filled with thick, purulent exudate surrounded by hyperaemic, necrotic parenchyma. Histopathology shows extensive areas of liquefactive necrosis, abundant neutrophils, cellular debris, and surrounding granulation tissue with intense inflammatory destruction of glandular architecture.}}",
+    "clinicalFeatures": "{{Patients typically present with persistent high fevers, chills, perineal pain, and progressive lower urinary tract symptoms, including dysuria and acute urinary retention. Red flags include refractory sepsis despite appropriate intravenous antibiotics, pelvic fluctuance, hemodynamic instability, and peritonitis from rupture into adjacent spaces. Differentials include acute bacterial prostatitis without abscess, severe benign prostatic hyperplasia, emphysematous cystitis, and prostatic adenocarcinoma.}}",
+    "diagnosis": "{{Digital rectal examination typically identifies an exquisitely tender, swollen, and occasionally fluctuant prostate gland; vigorous examination must be avoided to prevent septicaemia. Transrectal ultrasonography or contrast-enhanced pelvic computed tomography confirms the diagnosis by demonstrating discrete, hypoechoic or low-attenuation fluid collections within the gland. Midstream urine culture and blood cultures are essential to identify the causative organism, whereas transrectal ultrasound should be deferred if severe pain precludes tolerance.}}",
+    "treatment": "{{Intravenous broad-spectrum antimicrobials (such as third-generation cephalosporins, fluoroquinolones, or carbapenems) should be initiated immediately and subsequently tailored to microbiological sensitivities. Drainage is indicated for abscesses larger than one to two centimetres in diameter or those unresponsive to medical therapy alone. Transurethral unroofing (resection) or transrectal/perineal ultrasound-guided needle aspiration provides definitive source control; acute retention requires suprapubic catheterisation rather than urethral catheterisation.}}",
+    "management": "{{Same-day urological admission and urgent pelvic imaging are essential to prevent septic shock and spontaneous pelvic rupture. Following clinical stabilization, intravenous antimicrobials are stepped down to targeted oral agents to complete an extended eradication course. Safety-netting requires close monitoring for recurrent urinary retention or fever spikes, alongside addressing underlying predisposing factors like urethral obstruction or poorly controlled diabetes.}}",
+    "prognosis": "{{With timely drainage and targeted antimicrobial therapy, the overall prognosis is favourable, and full clinical resolution is typical. Delay in diagnosis or inadequate drainage markedly escalates the risk of urosepsis, spontaneous rupture into the rectum or periprostatic spaces, and mortality. Long-term sequelae may include recurrent prostatitis, voiding dysfunction, or secondary urethral stricture formation.}}",
+    "notes": "{{Urethral catheterisation should be avoided in acute prostatic abscess to minimise the risk of cavity rupture and septicaemic dissemination; suprapubic cystostomy is the preferred bladder drainage method if acute retention occurs.}}",
+    "filters": {
+      "etiology": [
+        "bacterial infection",
+        "diabetic complication",
+        "urological instrumentation"
+      ],
+      "clinical": [
+        "fluctuant prostate",
+        "urinary retention",
+        "spiking fevers",
+        "perineal pain"
+      ],
+      "diagnosis": [
+        "transrectal ultrasound",
+        "pelvic CT",
+        "urine culture"
+      ],
+      "treatment": [
+        "broad-spectrum antibiotics",
+        "transurethral unroofing",
+        "needle aspiration"
+      ]
+    },
+    "population": "adult"
   }
 ]

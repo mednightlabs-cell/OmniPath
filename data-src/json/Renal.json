@@ -2502,5 +2502,740 @@
     "population": "adult",
     "prognosis": "{{Local infection treated early may preserve access, but bacteraemia carries substantial mortality and graft or tunnel infection often leads to access loss. Staphylococcus aureus infection, delayed source control and endocarditis worsen prognosis.}}",
     "treatment": "{{Start empiric antibiotics promptly covering staphylococci including MRSA risk and Gram-negative organisms according to local dialysis guidance, commonly involving Vancomycin and an agent such as Ceftriaxone in appropriate combinations (needs-review). Source control is decisive: infected catheters usually require removal or exchange decisions by nephrology, tunnel infection and infected grafts often need surgical removal, and salvage is selective and specialist-led.}}"
+  },
+  {
+    "id": "EXP1-renal-tubular-acidosis",
+    "name": "Renal tubular acidosis",
+    "etiology": [
+      "{{Autoimmune disorders such as Sjögren syndrome and systemic lupus erythematosus}}",
+      "{{Inherited genetic defects affecting tubular ion transporters}}",
+      "{{Nephrotoxic medications and heavy metals}}",
+      "{{Hypoaldosteronism or aldosterone resistance}}"
+    ],
+    "pathogenesis": "{{Renal tubular acidosis comprises a group of disorders characterized by normal anion gap hyperchloraemic metabolic acidosis due to impaired tubular acid-base handling with relatively preserved glomerular filtration. Distal RTA (type 1) involves impaired hydrogen ion secretion by alpha-intercalated cells in the collecting duct. Proximal RTA (type 2) arises from defective proximal tubular bicarbonate reabsorption, while hyperkalaemic RTA (type 4) results from aldosterone deficiency or resistance affecting collecting duct potassium and proton secretion.}}",
+    "morphology": "{{Renal histology is frequently non-specific or reflects the underlying aetiology, such as chronic interstitial nephritis. In distal RTA, imaging and histology characteristically reveal medullary nephrocalcinosis and tubulointerstitial calcifications.}}",
+    "clinicalFeatures": "{{Patients typically present with symptoms of systemic acidosis, muscle weakness, or periodic paralysis related to potassium derangements (hypokalaemia in types 1 and 2; hyperkalaemia in type 4). Children often display severe failure to thrive, vomiting, and growth retardation. Distal RTA frequently leads to recurrent nephrolithiasis and bone pain, while proximal RTA can feature osteomalacia or rickets.}}",
+    "diagnosis": "{{Laboratory testing demonstrates hyperchloraemic normal anion gap metabolic acidosis. Distal RTA is characterized by an inappropriately high urine pH (>5.5) during systemic acidaemia and a positive urinary anion gap. Proximal RTA features a variable urine pH, high fractional excretion of bicarbonate upon bicarbonate loading, and features of Fanconi syndrome, whereas type 4 RTA demonstrates hyperkalaemia with preserved urinary acidification.}}",
+    "treatment": "{{Urinary alkalinising agents (e.g. potassium citrate or sodium bicarbonate) per local formulary/guideline to correct systemic acidaemia and maintain normal bicarbonate levels. Potassium supplements (e.g. potassium chloride or citrate) per local formulary/guideline for hypokalaemia, ensuring potassium is replenished before vigorous alkali therapy. Mineralocorticoid replacement (e.g. fludrocortisone) or loop diuretics (e.g. frusemide) per local formulary/guideline for type 4 hyperkalaemic variants. Severe symptomatic hypokalaemia or refractory acidosis represents a medical red flag requiring acute intravenous stabilization.}}",
+    "management": "{{Routine monitoring of venous blood gases, serum electrolytes, renal function, and urinary calcium excretion. Paediatric growth tracking and serial renal tract ultrasonography to detect developing nephrolithiasis or nephrocalcinosis. Referral to nephrology and clinical genetics where familial or complex secondary causes are suspected.}}",
+    "prognosis": "{{Prognosis is generally favourable with early diagnosis and adequate alkali replacement therapy. Untreated distal RTA leads to progressive nephrocalcinosis, recurrent calculus formation, and chronic kidney disease, whereas paediatric proximal RTA carries risks of skeletal deformities and refractory failure to thrive.}}",
+    "notes": "{{Beware of administering sodium bicarbonate before correcting profound hypokalaemia in type 1 RTA, as rapid systemic alkalinisation drives potassium intracellularly and may precipitate fatal cardiac arrhythmias.}}",
+    "filters": {
+      "etiology": [
+        "Autoimmune disorders",
+        "Genetic transporter defects",
+        "Nephrotoxic medications"
+      ],
+      "clinical": [
+        "Hyperchloraemic metabolic acidosis",
+        "Nephrocalcinosis",
+        "Muscle weakness"
+      ],
+      "diagnosis": [
+        "Normal anion gap acidosis",
+        "Urinary anion gap",
+        "Inappropriate urine pH"
+      ],
+      "treatment": [
+        "Urinary alkalinising agents",
+        "Potassium supplements",
+        "Mineralocorticoid replacement"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "EXP1-renal-tubular-acidosis-PAEDS",
+    "name": "Renal tubular acidosis",
+    "etiology": [
+      "{{Autoimmune disorders such as Sjögren syndrome and systemic lupus erythematosus}}",
+      "{{Inherited genetic defects affecting tubular ion transporters}}",
+      "{{Nephrotoxic medications and heavy metals}}",
+      "{{Hypoaldosteronism or aldosterone resistance}}"
+    ],
+    "pathogenesis": "{{Renal tubular acidosis comprises a group of disorders characterized by normal anion gap hyperchloraemic metabolic acidosis due to impaired tubular acid-base handling with relatively preserved glomerular filtration. Distal RTA (type 1) involves impaired hydrogen ion secretion by alpha-intercalated cells in the collecting duct. Proximal RTA (type 2) arises from defective proximal tubular bicarbonate reabsorption, while hyperkalaemic RTA (type 4) results from aldosterone deficiency or resistance affecting collecting duct potassium and proton secretion.}}",
+    "morphology": "{{Renal histology is frequently non-specific or reflects the underlying aetiology, such as chronic interstitial nephritis. In distal RTA, imaging and histology characteristically reveal medullary nephrocalcinosis and tubulointerstitial calcifications.}}",
+    "clinicalFeatures": "{{Patients typically present with symptoms of systemic acidosis, muscle weakness, or periodic paralysis related to potassium derangements (hypokalaemia in types 1 and 2; hyperkalaemia in type 4). Children often display severe failure to thrive, vomiting, and growth retardation. Distal RTA frequently leads to recurrent nephrolithiasis and bone pain, while proximal RTA can feature osteomalacia or rickets.}}",
+    "diagnosis": "{{Laboratory testing demonstrates hyperchloraemic normal anion gap metabolic acidosis. Distal RTA is characterized by an inappropriately high urine pH (>5.5) during systemic acidaemia and a positive urinary anion gap. Proximal RTA features a variable urine pH, high fractional excretion of bicarbonate upon bicarbonate loading, and features of Fanconi syndrome, whereas type 4 RTA demonstrates hyperkalaemia with preserved urinary acidification.}}",
+    "treatment": "{{Urinary alkalinising agents (e.g. potassium citrate or sodium bicarbonate) per local formulary/guideline to correct systemic acidaemia and maintain normal bicarbonate levels. Potassium supplements (e.g. potassium chloride or citrate) per local formulary/guideline for hypokalaemia, ensuring potassium is replenished before vigorous alkali therapy. Mineralocorticoid replacement (e.g. fludrocortisone) or loop diuretics (e.g. frusemide) per local formulary/guideline for type 4 hyperkalaemic variants. Severe symptomatic hypokalaemia or refractory acidosis represents a medical red flag requiring acute intravenous stabilization.}}",
+    "management": "{{Routine monitoring of venous blood gases, serum electrolytes, renal function, and urinary calcium excretion. Paediatric growth tracking and serial renal tract ultrasonography to detect developing nephrolithiasis or nephrocalcinosis. Referral to nephrology and clinical genetics where familial or complex secondary causes are suspected.}}",
+    "prognosis": "{{Prognosis is generally favourable with early diagnosis and adequate alkali replacement therapy. Untreated distal RTA leads to progressive nephrocalcinosis, recurrent calculus formation, and chronic kidney disease, whereas paediatric proximal RTA carries risks of skeletal deformities and refractory failure to thrive.}}",
+    "notes": "{{Beware of administering sodium bicarbonate before correcting profound hypokalaemia in type 1 RTA, as rapid systemic alkalinisation drives potassium intracellularly and may precipitate fatal cardiac arrhythmias.}}",
+    "filters": {
+      "etiology": [
+        "Autoimmune disorders",
+        "Genetic transporter defects",
+        "Nephrotoxic medications"
+      ],
+      "clinical": [
+        "Hyperchloraemic metabolic acidosis",
+        "Nephrocalcinosis",
+        "Muscle weakness"
+      ],
+      "diagnosis": [
+        "Normal anion gap acidosis",
+        "Urinary anion gap",
+        "Inappropriate urine pH"
+      ],
+      "treatment": [
+        "Urinary alkalinising agents",
+        "Potassium supplements",
+        "Mineralocorticoid replacement"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "EXP1-bartter-syndrome",
+    "name": "Bartter syndrome",
+    "etiology": [
+      "{{Autosomal recessive mutations in SLC12A1 encoding the NKCC2 symporter}}",
+      "{{Autosomal recessive mutations in KCNJ1 encoding the ROMK potassium channel}}",
+      "{{Mutations in CLCNKB or BSND affecting basolateral chloride channels}}",
+      "{{Gain-of-function mutations in CASR affecting the calcium-sensing receptor}}"
+    ],
+    "pathogenesis": "{{Inherited loss-of-function defects in the thick ascending limb of the loop of Henle impair active reabsorption of sodium, potassium, and chloride. The resulting excessive delivery of solute to distal nephron segments induces secondary volume contraction, which stimulates the renin-angiotensin-aldosterone axis. Enhanced aldosterone-mediated distal sodium reabsorption exacerbates potassium and hydrogen ion excretion, producing severe hypokalaemic hypochloraemic metabolic alkalosis while impaired lumen-positive potential causes pronounced hypercalciuria.}}",
+    "morphology": "{{Renal histology typically shows prominent hyperplasia and hypertrophy of the juxtaglomerular apparatus due to chronic activation by hypovolaemia. Advanced or poorly controlled cases display secondary focal segmental glomerulosclerosis, medullary nephrocalcinosis, and tubulointerstitial fibrosis.}}",
+    "clinicalFeatures": "{{Antenatal variants present with severe polyhydramnios, premature delivery, polyuria, recurrent hypovolaemic shock, and profound failure to thrive in infancy. Classical variants manifest in early childhood with polydipsia, polyuria, salt craving, delayed motor milestones, and generalized muscle weakness. Blood pressure is characteristically normal to low despite marked hyperreninaemia.}}",
+    "diagnosis": "{{Biochemical profiling reveals severe hypokalaemic, hypochloraemic metabolic alkalosis associated with markedly elevated plasma renin activity and aldosterone levels. Urine studies demonstrate high urinary chloride, sodium, and marked hypercalciuria (urinary calcium-to-creatinine ratio typically elevated), which differentiates it from Gitelman syndrome. Molecular genetic testing identifies pathogenic variants in the responsible transport genes.}}",
+    "treatment": "{{Non-steroidal anti-inflammatory drugs (e.g. indomethacin or celecoxib) per local formulary/guideline to inhibit excessive renal prostaglandin E2 synthesis. Potassium supplements (e.g. potassium chloride) per local formulary/guideline alongside potassium-sparing diuretics (e.g. spironolactone or amiloride) per local formulary/guideline to control potassium wasting. Liberal dietary sodium and fluid intake per local formulary/guideline with acute intravenous crystalloid therapy for hypovolaemic decompensation.}}",
+    "management": "{{Intensive monitoring of growth velocity, fluid balance, serum electrolytes, and renal function in specialized paediatric nephrology clinics. Periodic renal ultrasonography to track the emergence and progression of medullary nephrocalcinosis. Audiological assessment is indicated in cases with sensorineural deafness associated with BSND mutations.}}",
+    "prognosis": "{{Long-term prognosis is variable; early aggressive fluid and electrolyte management allows normal cognitive development and acceptable growth. However, a significant proportion of patients progress to chronic kidney disease or end-stage kidney disease in adulthood due to severe nephrocalcinosis and recurrent hypovolaemia.}}",
+    "notes": "{{Severe hypercalciuria with early medullary nephrocalcinosis is the primary clinical discriminator separating Bartter syndrome from Gitelman syndrome, which exhibits hypocalciuria.}}",
+    "filters": {
+      "etiology": [
+        "SLC12A1 mutation",
+        "KCNJ1 mutation",
+        "Autosomal recessive inheritance"
+      ],
+      "clinical": [
+        "Antenatal polyhydramnios",
+        "Hypokalaemic metabolic alkalosis",
+        "Failure to thrive"
+      ],
+      "diagnosis": [
+        "Hypercalciuria",
+        "Elevated plasma renin",
+        "Targeted genetic sequencing"
+      ],
+      "treatment": [
+        "Non-steroidal anti-inflammatory drugs",
+        "Potassium supplements",
+        "Potassium-sparing diuretics"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "EXP1-bartter-syndrome-PAEDS",
+    "name": "Bartter syndrome",
+    "etiology": [
+      "{{Autosomal recessive mutations in SLC12A1 encoding the NKCC2 symporter}}",
+      "{{Autosomal recessive mutations in KCNJ1 encoding the ROMK potassium channel}}",
+      "{{Mutations in CLCNKB or BSND affecting basolateral chloride channels}}",
+      "{{Gain-of-function mutations in CASR affecting the calcium-sensing receptor}}"
+    ],
+    "pathogenesis": "{{Inherited loss-of-function defects in the thick ascending limb of the loop of Henle impair active reabsorption of sodium, potassium, and chloride. The resulting excessive delivery of solute to distal nephron segments induces secondary volume contraction, which stimulates the renin-angiotensin-aldosterone axis. Enhanced aldosterone-mediated distal sodium reabsorption exacerbates potassium and hydrogen ion excretion, producing severe hypokalaemic hypochloraemic metabolic alkalosis while impaired lumen-positive potential causes pronounced hypercalciuria.}}",
+    "morphology": "{{Renal histology typically shows prominent hyperplasia and hypertrophy of the juxtaglomerular apparatus due to chronic activation by hypovolaemia. Advanced or poorly controlled cases display secondary focal segmental glomerulosclerosis, medullary nephrocalcinosis, and tubulointerstitial fibrosis.}}",
+    "clinicalFeatures": "{{Antenatal variants present with severe polyhydramnios, premature delivery, polyuria, recurrent hypovolaemic shock, and profound failure to thrive in infancy. Classical variants manifest in early childhood with polydipsia, polyuria, salt craving, delayed motor milestones, and generalized muscle weakness. Blood pressure is characteristically normal to low despite marked hyperreninaemia.}}",
+    "diagnosis": "{{Biochemical profiling reveals severe hypokalaemic, hypochloraemic metabolic alkalosis associated with markedly elevated plasma renin activity and aldosterone levels. Urine studies demonstrate high urinary chloride, sodium, and marked hypercalciuria (urinary calcium-to-creatinine ratio typically elevated), which differentiates it from Gitelman syndrome. Molecular genetic testing identifies pathogenic variants in the responsible transport genes.}}",
+    "treatment": "{{Non-steroidal anti-inflammatory drugs (e.g. indomethacin or celecoxib) per local formulary/guideline to inhibit excessive renal prostaglandin E2 synthesis. Potassium supplements (e.g. potassium chloride) per local formulary/guideline alongside potassium-sparing diuretics (e.g. spironolactone or amiloride) per local formulary/guideline to control potassium wasting. Liberal dietary sodium and fluid intake per local formulary/guideline with acute intravenous crystalloid therapy for hypovolaemic decompensation.}}",
+    "management": "{{Intensive monitoring of growth velocity, fluid balance, serum electrolytes, and renal function in specialized paediatric nephrology clinics. Periodic renal ultrasonography to track the emergence and progression of medullary nephrocalcinosis. Audiological assessment is indicated in cases with sensorineural deafness associated with BSND mutations.}}",
+    "prognosis": "{{Long-term prognosis is variable; early aggressive fluid and electrolyte management allows normal cognitive development and acceptable growth. However, a significant proportion of patients progress to chronic kidney disease or end-stage kidney disease in adulthood due to severe nephrocalcinosis and recurrent hypovolaemia.}}",
+    "notes": "{{Severe hypercalciuria with early medullary nephrocalcinosis is the primary clinical discriminator separating Bartter syndrome from Gitelman syndrome, which exhibits hypocalciuria.}}",
+    "filters": {
+      "etiology": [
+        "SLC12A1 mutation",
+        "KCNJ1 mutation",
+        "Autosomal recessive inheritance"
+      ],
+      "clinical": [
+        "Antenatal polyhydramnios",
+        "Hypokalaemic metabolic alkalosis",
+        "Failure to thrive"
+      ],
+      "diagnosis": [
+        "Hypercalciuria",
+        "Elevated plasma renin",
+        "Targeted genetic sequencing"
+      ],
+      "treatment": [
+        "Non-steroidal anti-inflammatory drugs",
+        "Potassium supplements",
+        "Potassium-sparing diuretics"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "EXP1-gitelman-syndrome",
+    "name": "Gitelman syndrome",
+    "etiology": [
+      "{{Autosomal recessive loss-of-function mutations in SLC12A3}}",
+      "{{Rare loss-of-function mutations in the CLCNKB chloride channel gene}}",
+      "{{Acquired Gitelman-like phenotype from chronic thiazide diuretic exposure}}"
+    ],
+    "pathogenesis": "{{Inactivation of the thiazide-sensitive sodium-chloride cotransporter (NCCT) in the distal convoluted tubule impairs local solute reabsorption, effectively mimicking chronic thiazide diuretic therapy. The resultant mild volume depletion activates the renin-angiotensin-aldosterone axis, driving distal potassium and proton excretion in the collecting duct. Concomitant downregulation of TRPM6 channels in the distal tubule causes severe renal magnesium wasting, while compensatory proximal calcium reabsorption causes marked hypocalciuria.}}",
+    "morphology": "{{Renal biopsy is seldom required; when examined, histology appears largely unremarkable or demonstrates mild juxtaglomerular apparatus hyperplasia. Unlike Bartter syndrome, nephrocalcinosis is characteristically absent on renal imaging and tissue sectioning.}}",
+    "clinicalFeatures": "{{Most cases present insidiously during adolescence or adulthood with profound chronic fatigue, muscle cramps, weakness, and carpopedal spasms or tetany due to hypomagnesaemia. Nocturia, polydipsia, salt craving, and joint pain secondary to chondrocalcinosis are common complaints. Blood pressure is consistently low to low-normal.}}",
+    "diagnosis": "{{Serum biochemistry demonstrates persistent hypokalaemia, prominent hypomagnesaemia, and metabolic alkalosis alongside elevated plasma renin activity and aldosterone. Urinary studies reveal inappropriately elevated urinary fractional excretion of magnesium and potassium, paired with distinct hypocalciuria (urinary calcium-to-creatinine ratio <0.2 mmol/mmol). Definitive confirmation relies on biallelic pathogenic variant identification via SLC12A3 gene analysis.}}",
+    "treatment": "{{Magnesium replacement therapy (e.g. oral magnesium aspartate or magnesium chloride) per local formulary/guideline as primary pharmacological management. Potassium supplements (e.g. potassium chloride) and potassium-sparing diuretics (e.g. amiloride, spironolactone, or eplerenone) per local formulary/guideline to combat persistent hypokalaemia. High-salt dietary supplementation per local formulary/guideline with prompt escalation to intravenous repletion in acute tetany or severe arrhythmias.}}",
+    "management": "{{Long-term outpatient monitoring of serum magnesium, potassium, and renal profile. Routine electrocardiography to evaluate for QT interval prolongation induced by combined hypokalaemia and hypomagnesaemia. Patient education regarding dehydration risks, symptom recognition of hypomagnesaemic tetany, and genetic family counselling.}}",
+    "prognosis": "{{Overall long-term renal prognosis is excellent, with progression to advanced chronic kidney disease being exceptionally rare. Quality of life may be substantially impaired by chronic fatigue, muscle weakness, and cardiac arrhythmias secondary to persistent electrolyte derangements.}}",
+    "notes": "{{Gitelman syndrome is often misdiagnosed as covert diuretic abuse, surreptitious bulimic vomiting, or chronic fatigue syndrome; low urinary calcium excretion strongly supports Gitelman over loop-acting diuretic abuse or Bartter syndrome.}}",
+    "filters": {
+      "etiology": [
+        "SLC12A3 mutation",
+        "CLCNKB mutation",
+        "Autosomal recessive inheritance"
+      ],
+      "clinical": [
+        "Chronic fatigue",
+        "Muscle cramps and tetany",
+        "Low-normal blood pressure"
+      ],
+      "diagnosis": [
+        "Hypomagnesaemia",
+        "Hypocalciuria",
+        "Genetic analysis"
+      ],
+      "treatment": [
+        "Magnesium replacement therapy",
+        "Potassium supplements",
+        "Potassium-sparing diuretics"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "EXP1-gitelman-syndrome-PAEDS",
+    "name": "Gitelman syndrome",
+    "etiology": [
+      "{{Autosomal recessive loss-of-function mutations in SLC12A3}}",
+      "{{Rare loss-of-function mutations in the CLCNKB chloride channel gene}}",
+      "{{Acquired Gitelman-like phenotype from chronic thiazide diuretic exposure}}"
+    ],
+    "pathogenesis": "{{Inactivation of the thiazide-sensitive sodium-chloride cotransporter (NCCT) in the distal convoluted tubule impairs local solute reabsorption, effectively mimicking chronic thiazide diuretic therapy. The resultant mild volume depletion activates the renin-angiotensin-aldosterone axis, driving distal potassium and proton excretion in the collecting duct. Concomitant downregulation of TRPM6 channels in the distal tubule causes severe renal magnesium wasting, while compensatory proximal calcium reabsorption causes marked hypocalciuria.}}",
+    "morphology": "{{Renal biopsy is seldom required; when examined, histology appears largely unremarkable or demonstrates mild juxtaglomerular apparatus hyperplasia. Unlike Bartter syndrome, nephrocalcinosis is characteristically absent on renal imaging and tissue sectioning.}}",
+    "clinicalFeatures": "{{Most cases present insidiously during adolescence or adulthood with profound chronic fatigue, muscle cramps, weakness, and carpopedal spasms or tetany due to hypomagnesaemia. Nocturia, polydipsia, salt craving, and joint pain secondary to chondrocalcinosis are common complaints. Blood pressure is consistently low to low-normal.}}",
+    "diagnosis": "{{Serum biochemistry demonstrates persistent hypokalaemia, prominent hypomagnesaemia, and metabolic alkalosis alongside elevated plasma renin activity and aldosterone. Urinary studies reveal inappropriately elevated urinary fractional excretion of magnesium and potassium, paired with distinct hypocalciuria (urinary calcium-to-creatinine ratio <0.2 mmol/mmol). Definitive confirmation relies on biallelic pathogenic variant identification via SLC12A3 gene analysis.}}",
+    "treatment": "{{Magnesium replacement therapy (e.g. oral magnesium aspartate or magnesium chloride) per local formulary/guideline as primary pharmacological management. Potassium supplements (e.g. potassium chloride) and potassium-sparing diuretics (e.g. amiloride, spironolactone, or eplerenone) per local formulary/guideline to combat persistent hypokalaemia. High-salt dietary supplementation per local formulary/guideline with prompt escalation to intravenous repletion in acute tetany or severe arrhythmias.}}",
+    "management": "{{Long-term outpatient monitoring of serum magnesium, potassium, and renal profile. Routine electrocardiography to evaluate for QT interval prolongation induced by combined hypokalaemia and hypomagnesaemia. Patient education regarding dehydration risks, symptom recognition of hypomagnesaemic tetany, and genetic family counselling.}}",
+    "prognosis": "{{Overall long-term renal prognosis is excellent, with progression to advanced chronic kidney disease being exceptionally rare. Quality of life may be substantially impaired by chronic fatigue, muscle weakness, and cardiac arrhythmias secondary to persistent electrolyte derangements.}}",
+    "notes": "{{Gitelman syndrome is often misdiagnosed as covert diuretic abuse, surreptitious bulimic vomiting, or chronic fatigue syndrome; low urinary calcium excretion strongly supports Gitelman over loop-acting diuretic abuse or Bartter syndrome.}}",
+    "filters": {
+      "etiology": [
+        "SLC12A3 mutation",
+        "CLCNKB mutation",
+        "Autosomal recessive inheritance"
+      ],
+      "clinical": [
+        "Chronic fatigue",
+        "Muscle cramps and tetany",
+        "Low-normal blood pressure"
+      ],
+      "diagnosis": [
+        "Hypomagnesaemia",
+        "Hypocalciuria",
+        "Genetic analysis"
+      ],
+      "treatment": [
+        "Magnesium replacement therapy",
+        "Potassium supplements",
+        "Potassium-sparing diuretics"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "EXP1-renal-fanconi-syndrome",
+    "name": "Renal Fanconi syndrome",
+    "etiology": [
+      "{{Inborn errors of metabolism including cystinosis, Wilson disease, and tyrosinaemia}}",
+      "{{Monoclonal gammopathies such as multiple myeloma with light chain proximal tubulopathy}}",
+      "{{Nephrotoxic drugs including tenofovir disoproxil fumarate, cisplatin, and ifosfamide}}",
+      "{{Chronic heavy metal exposure to lead, cadmium, or platinum compounds}}"
+    ],
+    "pathogenesis": "{{Generalized dysfunction of the proximal tubular epithelial cells causes a profound collapse of transcellular transport processes. Impaired cellular ATP production or structural brush-border breakdown disrupts secondary active transport mechanisms coupled to the sodium gradient. Consequently, solutes normally reclaimed by the proximal tubule—including glucose, amino acids, phosphate, uric acid, bicarbonate, and low-molecular-weight proteins—are massively lost in the urine despite normal circulating blood levels.}}",
+    "morphology": "{{Light microscopy demonstrates flattening, vacuolization, and atrophy of proximal tubular epithelial cells with loss of the brush border, accompanied by variable interstitial fibrosis. Electron microscopy may reveal specific crystalline cytoplasmic inclusions in light-chain tubulopathy or intralysosomal cystine crystals in nephropathic cystinosis.}}",
+    "clinicalFeatures": "{{Adults typically present with progressive bone pain, pathological fractures, muscle weakness, and polyuria secondary to severe hypophosphataemia and osteomalacia. Children classically present with failure to thrive, growth retardation, severe refractory rickets, episodes of dehydration, and recurrent constipation. Severe metabolic acidosis and hypokalaemia may exacerbate generalized neuromuscular fatigue.}}",
+    "diagnosis": "{{Established by demonstrating concurrent multiple proximal tubular defects: normoglycaemic glycosuria, generalized hyperaminoaciduria, hypophosphataemia with renal phosphate wasting, hypouricaemia, and proximal (type 2) renal tubular acidosis. Urine testing reveals low-molecular-weight tubular proteinuria (e.g. beta-2 microglobulin). Further targeted workup involves serum and urine protein electrophoresis, genetic screens, and heavy metal profiling.}}",
+    "treatment": "{{Phosphate supplementation (e.g. oral sodium and potassium phosphate) alongside active vitamin D analogues (e.g. alfacalcidol or calcitriol) per local formulary/guideline to heal bone disease. Urinary alkalinising agents (e.g. sodium bicarbonate or potassium citrate) per local formulary/guideline for metabolic acidosis. Withdrawal of responsible nephrotoxic agents or disease-specific treatment (e.g. cysteamine for cystinosis, anti-myeloma therapy) per local formulary/guideline.}}",
+    "management": "{{Multidisciplinary surveillance including nephrology, endocrinology, and clinical genetics. Serial monitoring of serum phosphate, calcium, potassium, bicarbonate, alkaline phosphatase, and renal function. Long-term surveillance with bone densitometry (DXA) and skeletal radiography to monitor rickets or osteomalacia resolution.}}",
+    "prognosis": "{{Prognosis depends heavily on the underlying aetiology; drug-induced forms often resolve following prompt withdrawal of the offending agent. Inherited forms (e.g. infantile cystinosis) carry a guarded prognosis with inevitable progression to kidney failure unless disease-specific therapy is maintained.}}",
+    "notes": "{{The detection of glycosuria on a routine dipstick test in a patient with strictly normal blood glucose is a critical clinical clue pointing towards proximal renal tubular dysfunction rather than diabetes mellitus.}}",
+    "filters": {
+      "etiology": [
+        "Inborn errors of metabolism",
+        "Multiple myeloma",
+        "Antiretroviral nephrotoxicity"
+      ],
+      "clinical": [
+        "Rickets and osteomalacia",
+        "Polyuria and polydipsia",
+        "Bone pain and fractures"
+      ],
+      "diagnosis": [
+        "Normoglycaemic glycosuria",
+        "Generalized aminoaciduria",
+        "Low-molecular-weight proteinuria"
+      ],
+      "treatment": [
+        "Phosphate supplementation",
+        "Active vitamin D analogues",
+        "Urinary alkalinising agents"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "EXP1-renal-fanconi-syndrome-PAEDS",
+    "name": "Renal Fanconi syndrome",
+    "etiology": [
+      "{{Inborn errors of metabolism including cystinosis, Wilson disease, and tyrosinaemia}}",
+      "{{Monoclonal gammopathies such as multiple myeloma with light chain proximal tubulopathy}}",
+      "{{Nephrotoxic drugs including tenofovir disoproxil fumarate, cisplatin, and ifosfamide}}",
+      "{{Chronic heavy metal exposure to lead, cadmium, or platinum compounds}}"
+    ],
+    "pathogenesis": "{{Generalized dysfunction of the proximal tubular epithelial cells causes a profound collapse of transcellular transport processes. Impaired cellular ATP production or structural brush-border breakdown disrupts secondary active transport mechanisms coupled to the sodium gradient. Consequently, solutes normally reclaimed by the proximal tubule—including glucose, amino acids, phosphate, uric acid, bicarbonate, and low-molecular-weight proteins—are massively lost in the urine despite normal circulating blood levels.}}",
+    "morphology": "{{Light microscopy demonstrates flattening, vacuolization, and atrophy of proximal tubular epithelial cells with loss of the brush border, accompanied by variable interstitial fibrosis. Electron microscopy may reveal specific crystalline cytoplasmic inclusions in light-chain tubulopathy or intralysosomal cystine crystals in nephropathic cystinosis.}}",
+    "clinicalFeatures": "{{Adults typically present with progressive bone pain, pathological fractures, muscle weakness, and polyuria secondary to severe hypophosphataemia and osteomalacia. Children classically present with failure to thrive, growth retardation, severe refractory rickets, episodes of dehydration, and recurrent constipation. Severe metabolic acidosis and hypokalaemia may exacerbate generalized neuromuscular fatigue.}}",
+    "diagnosis": "{{Established by demonstrating concurrent multiple proximal tubular defects: normoglycaemic glycosuria, generalized hyperaminoaciduria, hypophosphataemia with renal phosphate wasting, hypouricaemia, and proximal (type 2) renal tubular acidosis. Urine testing reveals low-molecular-weight tubular proteinuria (e.g. beta-2 microglobulin). Further targeted workup involves serum and urine protein electrophoresis, genetic screens, and heavy metal profiling.}}",
+    "treatment": "{{Phosphate supplementation (e.g. oral sodium and potassium phosphate) alongside active vitamin D analogues (e.g. alfacalcidol or calcitriol) per local formulary/guideline to heal bone disease. Urinary alkalinising agents (e.g. sodium bicarbonate or potassium citrate) per local formulary/guideline for metabolic acidosis. Withdrawal of responsible nephrotoxic agents or disease-specific treatment (e.g. cysteamine for cystinosis, anti-myeloma therapy) per local formulary/guideline.}}",
+    "management": "{{Multidisciplinary surveillance including nephrology, endocrinology, and clinical genetics. Serial monitoring of serum phosphate, calcium, potassium, bicarbonate, alkaline phosphatase, and renal function. Long-term surveillance with bone densitometry (DXA) and skeletal radiography to monitor rickets or osteomalacia resolution.}}",
+    "prognosis": "{{Prognosis depends heavily on the underlying aetiology; drug-induced forms often resolve following prompt withdrawal of the offending agent. Inherited forms (e.g. infantile cystinosis) carry a guarded prognosis with inevitable progression to kidney failure unless disease-specific therapy is maintained.}}",
+    "notes": "{{The detection of glycosuria on a routine dipstick test in a patient with strictly normal blood glucose is a critical clinical clue pointing towards proximal renal tubular dysfunction rather than diabetes mellitus.}}",
+    "filters": {
+      "etiology": [
+        "Inborn errors of metabolism",
+        "Multiple myeloma",
+        "Antiretroviral nephrotoxicity"
+      ],
+      "clinical": [
+        "Rickets and osteomalacia",
+        "Polyuria and polydipsia",
+        "Bone pain and fractures"
+      ],
+      "diagnosis": [
+        "Normoglycaemic glycosuria",
+        "Generalized aminoaciduria",
+        "Low-molecular-weight proteinuria"
+      ],
+      "treatment": [
+        "Phosphate supplementation",
+        "Active vitamin D analogues",
+        "Urinary alkalinising agents"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "EXP1-c3-glomerulopathy",
+    "name": "C3 glomerulopathy",
+    "etiology": [
+      "{{Autoantibodies stabilizing the alternative complement pathway convertase (e.g. C3 nephritic factor)}}",
+      "{{Autoantibodies directed against complement regulatory proteins (e.g. factor H, factor I)}}",
+      "{{Inherited genetic mutations in complement genes such as CFH, CFI, CD46, or C3}}",
+      "{{Monoclonal gammopathy causing acquired alternative pathway dysregulation in older adults}}"
+    ],
+    "pathogenesis": "{{Persistent, uncontrolled hyperactivation of the alternative complement pathway occurs within the fluid phase and the glomerular microenvironment. Lack of normal complement regulation leads to excessive C3 convertase activity and cleavage of C3 into activation fragments. These fragments deposit predominantly within the glomerular basement membrane and mesangium, inciting local inflammation, leucocyte recruitment, and progressive glomerular destruction in the absence of significant immunoglobulin deposition.}}",
+    "morphology": "{{Light microscopy demonstrates a membranoproliferative, endocapillary, or mesangioproliferative glomerulonephritis pattern. Immunofluorescence reveals dominant C3 staining (at least two orders of magnitude greater intensity than any immunoglobulin). Electron microscopy distinguishes dense deposit disease (highly osmiophilic, continuous, sausage-shaped intramembranous transformation) from C3 glomerulonephritis (mesangial, subendothelial, and subepithelial deposits).}}",
+    "clinicalFeatures": "{{Patients typically present with haematuria (microscopic or macroscopic), proteinuria (frequently reaching nephrotic range), hypertension, and progressive renal impairment. Peripheral oedema, fluid overload, and hypoalbuminaemia are common. Dense deposit disease may additionally present with acquired partial lipodystrophy and ocular drusen-like retinal deposits.}}",
+    "diagnosis": "{{Renal biopsy is required for diagnosis, demonstrating intense glomerular C3 staining with negligible immunoglobulin deposition on immunofluorescence. Workup shows depressed serum C3 levels with normal C4 levels, elevated soluble C5b-9, positive C3 nephritic factors, and identified genetic mutations in complement regulatory genes. Paraprotein screening via serum and urine protein electrophoresis is mandatory in adults over 50.}}",
+    "treatment": "{{Renin-angiotensin system inhibitors (e.g. ACE inhibitors or angiotensin receptor blockers) per local formulary/guideline to minimize proteinuria and control blood pressure. Immunosuppressive therapy (e.g. systemic corticosteroids or mycophenolate mofetil) per local formulary/guideline for active progressive glomerular inflammation. Targeted complement inhibitors (e.g. eculizumab or novel proximal complement inhibitors) per local formulary/guideline in refractory or severe disease.}}",
+    "management": "{{Regular follow-up by a nephrologist with serial quantification of proteinuria (urine protein-to-creatinine ratio), estimated GFR, and serum complement profiles. Comprehensive ophthalmological evaluations to assess for visual impairment secondary to retinal drusen. Evaluation and pre-transplant planning due to high disease recurrence rates in donor allografts.}}",
+    "prognosis": "{{Prognosis is poor, with approximately 50% of patients progressing to end-stage kidney disease within 10 years of diagnosis. Risk of disease recurrence in renal allografts is high (exceeding 50-80%), frequently leading to premature allograft loss.}}",
+    "notes": "{{Always screen patients over 50 years of age presenting with C3 glomerulopathy for an underlying monoclonal gammopathy, as treatment targeting the underlying haematological clone can arrest renal decline.}}",
+    "filters": {
+      "etiology": [
+        "Complement dysregulation",
+        "C3 nephritic factor",
+        "Monoclonal gammopathy"
+      ],
+      "clinical": [
+        "Nephrotic proteinuria",
+        "Persistent haematuria",
+        "Hypertension"
+      ],
+      "diagnosis": [
+        "Renal biopsy with C3 dominance",
+        "Low serum C3",
+        "Electron dense deposits"
+      ],
+      "treatment": [
+        "Renin-angiotensin system inhibitors",
+        "Systemic corticosteroids",
+        "Complement inhibitors"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "EXP1-c3-glomerulopathy-PAEDS",
+    "name": "C3 glomerulopathy",
+    "etiology": [
+      "{{Autoantibodies stabilizing the alternative complement pathway convertase (e.g. C3 nephritic factor)}}",
+      "{{Autoantibodies directed against complement regulatory proteins (e.g. factor H, factor I)}}",
+      "{{Inherited genetic mutations in complement genes such as CFH, CFI, CD46, or C3}}",
+      "{{Monoclonal gammopathy causing acquired alternative pathway dysregulation in older adults}}"
+    ],
+    "pathogenesis": "{{Persistent, uncontrolled hyperactivation of the alternative complement pathway occurs within the fluid phase and the glomerular microenvironment. Lack of normal complement regulation leads to excessive C3 convertase activity and cleavage of C3 into activation fragments. These fragments deposit predominantly within the glomerular basement membrane and mesangium, inciting local inflammation, leucocyte recruitment, and progressive glomerular destruction in the absence of significant immunoglobulin deposition.}}",
+    "morphology": "{{Light microscopy demonstrates a membranoproliferative, endocapillary, or mesangioproliferative glomerulonephritis pattern. Immunofluorescence reveals dominant C3 staining (at least two orders of magnitude greater intensity than any immunoglobulin). Electron microscopy distinguishes dense deposit disease (highly osmiophilic, continuous, sausage-shaped intramembranous transformation) from C3 glomerulonephritis (mesangial, subendothelial, and subepithelial deposits).}}",
+    "clinicalFeatures": "{{Patients typically present with haematuria (microscopic or macroscopic), proteinuria (frequently reaching nephrotic range), hypertension, and progressive renal impairment. Peripheral oedema, fluid overload, and hypoalbuminaemia are common. Dense deposit disease may additionally present with acquired partial lipodystrophy and ocular drusen-like retinal deposits.}}",
+    "diagnosis": "{{Renal biopsy is required for diagnosis, demonstrating intense glomerular C3 staining with negligible immunoglobulin deposition on immunofluorescence. Workup shows depressed serum C3 levels with normal C4 levels, elevated soluble C5b-9, positive C3 nephritic factors, and identified genetic mutations in complement regulatory genes. Paraprotein screening via serum and urine protein electrophoresis is mandatory in adults over 50.}}",
+    "treatment": "{{Renin-angiotensin system inhibitors (e.g. ACE inhibitors or angiotensin receptor blockers) per local formulary/guideline to minimize proteinuria and control blood pressure. Immunosuppressive therapy (e.g. systemic corticosteroids or mycophenolate mofetil) per local formulary/guideline for active progressive glomerular inflammation. Targeted complement inhibitors (e.g. eculizumab or novel proximal complement inhibitors) per local formulary/guideline in refractory or severe disease.}}",
+    "management": "{{Regular follow-up by a nephrologist with serial quantification of proteinuria (urine protein-to-creatinine ratio), estimated GFR, and serum complement profiles. Comprehensive ophthalmological evaluations to assess for visual impairment secondary to retinal drusen. Evaluation and pre-transplant planning due to high disease recurrence rates in donor allografts.}}",
+    "prognosis": "{{Prognosis is poor, with approximately 50% of patients progressing to end-stage kidney disease within 10 years of diagnosis. Risk of disease recurrence in renal allografts is high (exceeding 50-80%), frequently leading to premature allograft loss.}}",
+    "notes": "{{Always screen patients over 50 years of age presenting with C3 glomerulopathy for an underlying monoclonal gammopathy, as treatment targeting the underlying haematological clone can arrest renal decline.}}",
+    "filters": {
+      "etiology": [
+        "Complement dysregulation",
+        "C3 nephritic factor",
+        "Monoclonal gammopathy"
+      ],
+      "clinical": [
+        "Nephrotic proteinuria",
+        "Persistent haematuria",
+        "Hypertension"
+      ],
+      "diagnosis": [
+        "Renal biopsy with C3 dominance",
+        "Low serum C3",
+        "Electron dense deposits"
+      ],
+      "treatment": [
+        "Renin-angiotensin system inhibitors",
+        "Systemic corticosteroids",
+        "Complement inhibitors"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "EXP1-renal-vein-thrombosis",
+    "name": "Renal vein thrombosis",
+    "etiology": [
+      "{{Nephrotic syndrome, most notably secondary to membranous nephropathy}}",
+      "{{Inherited or acquired thrombophilia such as antiphospholipid syndrome or factor V Leiden}}",
+      "{{Malignancy, particularly invasive renal cell carcinoma extending into the renal vein}}",
+      "{{Severe dehydration and volume depletion in neonates and young infants}}"
+    ],
+    "pathogenesis": "{{Thrombosis of the main renal vein or its intrarenal branches occurs due to endothelial injury, venous stasis, and systemic hypercoagulability. In nephrotic syndrome, urinary wasting of endogenous anticoagulants (antithrombin III, protein S) coupled with increased hepatic fibrinogen synthesis creates an intense prothrombotic state. The resulting acute venous congestion markedly raises intrarenal venous and capillary pressure, leading to parenchymal engorgement, decreased glomerular filtration, and eventual haemorrhagic renal infarction.}}",
+    "morphology": "{{The affected kidney appears acutely enlarged, congested, edematous, and dark purple on gross examination. Histopathology demonstrates acute interstitial oedema, widespread vascular congestion, marked tubular dilatation and necrosis, red blood cell extravasation, and occluding fibrin-rich thrombi within the renal venules.}}",
+    "clinicalFeatures": "{{Acute thrombosis presents dramatically with sudden-onset flank pain, gross haematuria, rapid decline in renal function, costovertebral angle tenderness, and occasionally a palpable flank mass. Chronic thrombosis develops insidiously and is frequently asymptomatic, presenting with worsening proteinuria, slowly deteriorating renal function, or an unheralded pulmonary embolism. Bilateral involvement or thrombosis in a solitary kidney causes acute anuric renal failure.}}",
+    "diagnosis": "{{CT or MR renal venography is the definitive diagnostic modality, demonstrating intraluminal filling defects and absence of venous opacification alongside renal enlargement. Doppler ultrasonography serves as a rapid non-invasive test showing increased renal size and reversed or absent diastolic arterial flow with absent venous waveforms. Urinalysis reveals macroscopic or microscopic haematuria and marked proteinuria.}}",
+    "treatment": "{{Therapeutic anticoagulation (e.g. low-molecular-weight heparin or unfractionated heparin, transitioned to direct oral anticoagulants or warfarin) per local formulary/guideline. Catheter-directed local thrombolysis or surgical thrombectomy per local formulary/guideline for acute bilateral occlusion, massive clot burden, or life-threatening renal failure. Supportive management including fluid optimization and blood pressure control per local formulary/guideline.}}",
+    "management": "{{Serial Doppler ultrasound surveillance to document thrombus resolution and monitor restoration of intrarenal venous flow. Close assessment for pulmonary embolism and evaluation for predisposing thrombophilic disorders once anticoagulation is established. Routine follow-up of proteinuria, estimated GFR, and optimization of primary nephrotic conditions.}}",
+    "prognosis": "{{Renal prognosis is favourable if timely anticoagulation or thrombolysis is initiated before irreversible parenchymal infarction occurs. In chronic cases or extensive bilateral thrombosis, permanent reduction in GFR, worsening proteinuria, and chronic kidney disease may ensue.}}",
+    "notes": "{{Membranous nephropathy confers the highest risk of renal vein thrombosis among all nephrotic conditions; sudden flank pain or unexplained worsening of renal parameters in these patients requires emergent renal vein imaging.}}",
+    "filters": {
+      "etiology": [
+        "Nephrotic syndrome",
+        "Thrombophilia",
+        "Renal cell carcinoma"
+      ],
+      "clinical": [
+        "Sudden flank pain",
+        "Gross haematuria",
+        "Palpable tender flank mass"
+      ],
+      "diagnosis": [
+        "CT or MR venography",
+        "Doppler ultrasonography",
+        "Urine microscopy"
+      ],
+      "treatment": [
+        "Therapeutic anticoagulation",
+        "Catheter-directed thrombolysis",
+        "Surgical thrombectomy"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "EXP1-renal-vein-thrombosis-PAEDS",
+    "name": "Renal vein thrombosis",
+    "etiology": [
+      "{{Nephrotic syndrome, most notably secondary to membranous nephropathy}}",
+      "{{Inherited or acquired thrombophilia such as antiphospholipid syndrome or factor V Leiden}}",
+      "{{Malignancy, particularly invasive renal cell carcinoma extending into the renal vein}}",
+      "{{Severe dehydration and volume depletion in neonates and young infants}}"
+    ],
+    "pathogenesis": "{{Thrombosis of the main renal vein or its intrarenal branches occurs due to endothelial injury, venous stasis, and systemic hypercoagulability. In nephrotic syndrome, urinary wasting of endogenous anticoagulants (antithrombin III, protein S) coupled with increased hepatic fibrinogen synthesis creates an intense prothrombotic state. The resulting acute venous congestion markedly raises intrarenal venous and capillary pressure, leading to parenchymal engorgement, decreased glomerular filtration, and eventual haemorrhagic renal infarction.}}",
+    "morphology": "{{The affected kidney appears acutely enlarged, congested, edematous, and dark purple on gross examination. Histopathology demonstrates acute interstitial oedema, widespread vascular congestion, marked tubular dilatation and necrosis, red blood cell extravasation, and occluding fibrin-rich thrombi within the renal venules.}}",
+    "clinicalFeatures": "{{Acute thrombosis presents dramatically with sudden-onset flank pain, gross haematuria, rapid decline in renal function, costovertebral angle tenderness, and occasionally a palpable flank mass. Chronic thrombosis develops insidiously and is frequently asymptomatic, presenting with worsening proteinuria, slowly deteriorating renal function, or an unheralded pulmonary embolism. Bilateral involvement or thrombosis in a solitary kidney causes acute anuric renal failure.}}",
+    "diagnosis": "{{CT or MR renal venography is the definitive diagnostic modality, demonstrating intraluminal filling defects and absence of venous opacification alongside renal enlargement. Doppler ultrasonography serves as a rapid non-invasive test showing increased renal size and reversed or absent diastolic arterial flow with absent venous waveforms. Urinalysis reveals macroscopic or microscopic haematuria and marked proteinuria.}}",
+    "treatment": "{{Therapeutic anticoagulation (e.g. low-molecular-weight heparin or unfractionated heparin, transitioned to direct oral anticoagulants or warfarin) per local formulary/guideline. Catheter-directed local thrombolysis or surgical thrombectomy per local formulary/guideline for acute bilateral occlusion, massive clot burden, or life-threatening renal failure. Supportive management including fluid optimization and blood pressure control per local formulary/guideline.}}",
+    "management": "{{Serial Doppler ultrasound surveillance to document thrombus resolution and monitor restoration of intrarenal venous flow. Close assessment for pulmonary embolism and evaluation for predisposing thrombophilic disorders once anticoagulation is established. Routine follow-up of proteinuria, estimated GFR, and optimization of primary nephrotic conditions.}}",
+    "prognosis": "{{Renal prognosis is favourable if timely anticoagulation or thrombolysis is initiated before irreversible parenchymal infarction occurs. In chronic cases or extensive bilateral thrombosis, permanent reduction in GFR, worsening proteinuria, and chronic kidney disease may ensue.}}",
+    "notes": "{{Membranous nephropathy confers the highest risk of renal vein thrombosis among all nephrotic conditions; sudden flank pain or unexplained worsening of renal parameters in these patients requires emergent renal vein imaging.}}",
+    "filters": {
+      "etiology": [
+        "Nephrotic syndrome",
+        "Thrombophilia",
+        "Renal cell carcinoma"
+      ],
+      "clinical": [
+        "Sudden flank pain",
+        "Gross haematuria",
+        "Palpable tender flank mass"
+      ],
+      "diagnosis": [
+        "CT or MR venography",
+        "Doppler ultrasonography",
+        "Urine microscopy"
+      ],
+      "treatment": [
+        "Therapeutic anticoagulation",
+        "Catheter-directed thrombolysis",
+        "Surgical thrombectomy"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "EXP1-contrast-associated-acute-kidney-injury",
+    "name": "Contrast-associated acute kidney injury",
+    "etiology": [
+      "{{Intravascular administration of iodinated radiocontrast media for diagnostic or interventional imaging}}",
+      "{{Pre-existing chronic kidney disease, particularly diabetic nephropathy with reduced baseline GFR}}",
+      "{{Effective circulating volume depletion from dehydration, heart failure, or sepsis}}",
+      "{{Concurrent nephrotoxic medication exposure including non-steroidal anti-inflammatory drugs}}"
+    ],
+    "pathogenesis": "{{The pathogenesis involves a combination of acute renal medullary ischaemia and direct tubular epithelial cytotoxicity. Iodinated contrast agents trigger transient renal vasodilation followed by prolonged, intense intrarenal vasoconstriction mediated by endothelin and adenosine. The resulting deep medullary hypoxia, accompanied by hyperosmolality, oxidative stress, and direct mitochondrial injury, leads to acute tubular cell apoptosis, necrosis, and subsequent reduction in glomerular filtration.}}",
+    "morphology": "{{Renal biopsy is rarely indicated; when performed, light microscopy demonstrates acute tubular injury with extensive proximal tubular vacuolization (osmotic nephrosis), brush-border loss, tubular necrosis, and obstructing proteinaceous casts without substantial glomerular alteration.}}",
+    "clinicalFeatures": "{{Most cases are asymptomatic and identified only through routine post-procedural biochemical surveillance. When clinically overt, patients may present with transient oliguria, mild fluid retention, exacerbation of hypertension, and signs of peripheral oedema within 24 to 48 hours of contrast exposure. Serum creatinine levels typically peak within 3 to 5 days before returning towards baseline over 1 to 2 weeks.}}",
+    "diagnosis": "{{Diagnosed by an absolute increase in serum creatinine of >=26.5 µmol/L (0.3 mg/dL) or a relative increase of >=50% from baseline within 48 to 72 hours following intravascular contrast administration, excluding alternative nephrotoxic causes. Urinalysis reveals low fractional excretion of sodium early in the course and may show muddy brown granular casts on microscopy.}}",
+    "treatment": "{{Intravenous crystalloid volume expansion (e.g. 0.9% sodium chloride or isotonic sodium bicarbonate) per local formulary/guideline administered as pre- and post-procedure prophylaxis in high-risk patients. Loop diuretics (e.g. frusemide) per local formulary/guideline only for managing overt clinical volume overload, not for prevention. Renal replacement therapy (e.g. intermittent haemodialysis) per local formulary/guideline reserved for refractory hyperkalaemia, severe acidaemia, or uremic complications.}}",
+    "management": "{{Pre-procedural risk assessment, minimization of contrast media volume, and preference for iso-osmolar or low-osmolar agents. Serial monitoring of serum creatinine and electrolytes at 48 to 72 hours post-procedure in high-risk individuals. Temporary withholding of concurrent nephrotoxic agents and renin-angiotensin-aldosterone system blockers prior to elective exposure.}}",
+    "prognosis": "{{Renal function recovers to baseline within 1 to 2 weeks in the vast majority of patients with mild injury. However, the occurrence of CA-AKI is associated with increased in-hospital mortality, accelerated progression of background chronic kidney disease, and prolonged hospitalization.}}",
+    "notes": "{{Never delay or withhold emergent, life-saving contrast-enhanced radiological procedures (e.g. primary coronary intervention in acute myocardial infarction or CT angiography in major trauma) purely out of concern for contrast nephropathy.}}",
+    "filters": {
+      "etiology": [
+        "Iodinated radiocontrast media",
+        "Pre-existing chronic kidney disease",
+        "Intravascular volume depletion"
+      ],
+      "clinical": [
+        "Asymptomatic creatinine rise",
+        "Transient oliguria",
+        "Peripheral oedema"
+      ],
+      "diagnosis": [
+        "Serum creatinine elevation post-contrast",
+        "Low fractional excretion of sodium",
+        "Muddy brown granular casts"
+      ],
+      "treatment": [
+        "Intravenous crystalloid volume expansion",
+        "Loop diuretics",
+        "Renal replacement therapy"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "EXP1-asymptomatic-bacteriuria",
+    "name": "Asymptomatic bacteriuria",
+    "etiology": [
+      "{{Colonization by uropathogenic Escherichia coli}}",
+      "{{Other Enterobacteriaceae including Klebsiella pneumoniae and Proteus mirabilis}}",
+      "{{Enterococcus species and Group B Streptococcus}}",
+      "{{Commensal colonization in long-term indwelling urinary catheterization}}"
+    ],
+    "pathogenesis": "{{Microorganisms colonize the perineal region, enter the urethra, and ascend into the urinary bladder where they establish stable bacterial colonization without provoking a symptomatic host mucosal inflammatory response. Bacterial strains in asymptomatic bacteriuria frequently lack classic virulence factors, such as hemolysin and specific fimbriae, resulting in mucosal tolerance, low cytokine release, and absence of tissue invasion or systemic inflammation.}}",
+    "morphology": "{{Urological imaging and cystoscopy, if performed, show normal lower urinary tract anatomy without mucosal erythema, ulceration, or inflammatory exudates. Histological examination of bladder mucosa demonstrates no significant neutrophilic or lymphocytic infiltrate.}}",
+    "clinicalFeatures": "{{By definition, the patient exhibits a complete absence of local urinary symptoms, including dysuria, frequency, urgency, hesitancy, and suprapubic discomfort. There are no systemic features of infection such as fever, chills, flank pain, or altered mental status attributable to the urinary tract. The condition is predominantly identified on screening cultures in pregnancy or pre-urological intervention.}}",
+    "diagnosis": "{{Diagnosed microbiologically by quantitative isolation of a single bacterial species in a person without urinary tract symptoms: two consecutive voided clean-catch specimens yielding >=10^5 CFU/mL in females, or a single clean-catch specimen yielding >=10^5 CFU/mL in males. A single catheterized specimen yielding >=10^2 CFU/mL is considered diagnostic. Pyuria on dipstick or microscopy is common but does not indicate symptomatic infection.}}",
+    "treatment": "{{Withholding of antibiotic therapy per local formulary/guideline for the vast majority of non-pregnant patients, including diabetic, elderly, or catheterized individuals. Targeted oral antibacterial agents (e.g. nitrofurantoin, cefalexin, or amoxicillin/clavulanic acid) per local formulary/guideline indicated ONLY during pregnancy or prior to invasive urological procedures breaching the mucosa. Avoidance of broad-spectrum empirical antibiotics per local formulary/guideline to prevent emergence of resistant pathogens.}}",
+    "management": "{{Routine screening and treatment are strictly limited to pregnant women at booking and patients undergoing mucosal-breaching urological surgery. Patient and staff education regarding the benign nature of colonization and the risks of unnecessary antimicrobial therapy (e.g. Clostridioides difficile infection, antimicrobial resistance). Monitoring for the appearance of genuine urinary tract infection symptoms.}}",
+    "prognosis": "{{Prognosis is benign without adverse clinical outcomes in the vast majority of non-pregnant patients, even if bacteriuria persists indefinitely. In untreated pregnant individuals, up to 20-40% progress to acute pyelonephritis with associated risks of preterm delivery and low birth weight.}}",
+    "notes": "{{Pyuria commonly accompanies asymptomatic bacteriuria and is not an indication for antibiotic treatment; antibiotics should be prescribed to treat the patient's symptoms, never the urinalysis or dipstick result alone.}}",
+    "filters": {
+      "etiology": [
+        "Escherichia coli colonization",
+        "Enterobacteriaceae",
+        "Indwelling urinary catheters"
+      ],
+      "clinical": [
+        "Absence of dysuria",
+        "Lack of systemic fever",
+        "Incidental screening finding"
+      ],
+      "diagnosis": [
+        "Quantitative urine culture",
+        "Clean-catch voided specimen",
+        "Asymptomatic pyuria"
+      ],
+      "treatment": [
+        "Antimicrobial withholding",
+        "Targeted oral antibacterial agents",
+        "Hydration advice"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "EXP1-asymptomatic-bacteriuria-PAEDS",
+    "name": "Asymptomatic bacteriuria",
+    "etiology": [
+      "{{Colonization by uropathogenic Escherichia coli}}",
+      "{{Other Enterobacteriaceae including Klebsiella pneumoniae and Proteus mirabilis}}",
+      "{{Enterococcus species and Group B Streptococcus}}",
+      "{{Commensal colonization in long-term indwelling urinary catheterization}}"
+    ],
+    "pathogenesis": "{{Microorganisms colonize the perineal region, enter the urethra, and ascend into the urinary bladder where they establish stable bacterial colonization without provoking a symptomatic host mucosal inflammatory response. Bacterial strains in asymptomatic bacteriuria frequently lack classic virulence factors, such as hemolysin and specific fimbriae, resulting in mucosal tolerance, low cytokine release, and absence of tissue invasion or systemic inflammation.}}",
+    "morphology": "{{Urological imaging and cystoscopy, if performed, show normal lower urinary tract anatomy without mucosal erythema, ulceration, or inflammatory exudates. Histological examination of bladder mucosa demonstrates no significant neutrophilic or lymphocytic infiltrate.}}",
+    "clinicalFeatures": "{{By definition, the patient exhibits a complete absence of local urinary symptoms, including dysuria, frequency, urgency, hesitancy, and suprapubic discomfort. There are no systemic features of infection such as fever, chills, flank pain, or altered mental status attributable to the urinary tract. The condition is predominantly identified on screening cultures in pregnancy or pre-urological intervention.}}",
+    "diagnosis": "{{Diagnosed microbiologically by quantitative isolation of a single bacterial species in a person without urinary tract symptoms: two consecutive voided clean-catch specimens yielding >=10^5 CFU/mL in females, or a single clean-catch specimen yielding >=10^5 CFU/mL in males. A single catheterized specimen yielding >=10^2 CFU/mL is considered diagnostic. Pyuria on dipstick or microscopy is common but does not indicate symptomatic infection.}}",
+    "treatment": "{{Withholding of antibiotic therapy per local formulary/guideline for the vast majority of non-pregnant patients, including diabetic, elderly, or catheterized individuals. Targeted oral antibacterial agents (e.g. nitrofurantoin, cefalexin, or amoxicillin/clavulanic acid) per local formulary/guideline indicated ONLY during pregnancy or prior to invasive urological procedures breaching the mucosa. Avoidance of broad-spectrum empirical antibiotics per local formulary/guideline to prevent emergence of resistant pathogens.}}",
+    "management": "{{Routine screening and treatment are strictly limited to pregnant women at booking and patients undergoing mucosal-breaching urological surgery. Patient and staff education regarding the benign nature of colonization and the risks of unnecessary antimicrobial therapy (e.g. Clostridioides difficile infection, antimicrobial resistance). Monitoring for the appearance of genuine urinary tract infection symptoms.}}",
+    "prognosis": "{{Prognosis is benign without adverse clinical outcomes in the vast majority of non-pregnant patients, even if bacteriuria persists indefinitely. In untreated pregnant individuals, up to 20-40% progress to acute pyelonephritis with associated risks of preterm delivery and low birth weight.}}",
+    "notes": "{{Pyuria commonly accompanies asymptomatic bacteriuria and is not an indication for antibiotic treatment; antibiotics should be prescribed to treat the patient's symptoms, never the urinalysis or dipstick result alone.}}",
+    "filters": {
+      "etiology": [
+        "Escherichia coli colonization",
+        "Enterobacteriaceae",
+        "Indwelling urinary catheters"
+      ],
+      "clinical": [
+        "Absence of dysuria",
+        "Lack of systemic fever",
+        "Incidental screening finding"
+      ],
+      "diagnosis": [
+        "Quantitative urine culture",
+        "Clean-catch voided specimen",
+        "Asymptomatic pyuria"
+      ],
+      "treatment": [
+        "Antimicrobial withholding",
+        "Targeted oral antibacterial agents",
+        "Hydration advice"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "EXP1-hyperphosphataemia",
+    "name": "Hyperphosphataemia",
+    "etiology": [
+      "{{Advanced chronic kidney disease or acute kidney injury with reduced glomerular filtration}}",
+      "{{Massive endogenous phosphate release from tumour lysis syndrome or rhabdomyolysis}}",
+      "{{Exogenous phosphate loading from sodium phosphate bowel preparations or enemas}}",
+      "{{Decreased urinary excretion due to hypoparathyroidism or pseudohypoparathyroidism}}"
+    ],
+    "pathogenesis": "{{Serum phosphate exceeds physiological limits when the filtered phosphate load exceeds maximal tubular reabsorption and renal excretory capacity, or when massive intracellular release overwhelms normal homeostasis. In chronic kidney disease, failing GFR impairs excretion despite maximal compensatory elevations in FGF23 and parathyroid hormone. Retained phosphate binds ionized calcium, forming calcium-phosphate precipitates in soft tissues and arteries, suppressing active vitamin D synthesis and driving severe secondary hyperparathyroidism.}}",
+    "morphology": "{{Histopathology reveals extensive metastatic calcification in soft tissues, vascular media (Mönckeberg sclerosis), and renal parenchyma (nephrocalcinosis). In calcific uraemic arteriolopathy, arteriolar medial calcification with intimal hyperplasia and microvascular thrombosis is observed.}}",
+    "clinicalFeatures": "{{Most cases are asymptomatic, with manifestations primarily arising from secondary hypocalcaemia and soft tissue calcification. Acute surges produce neuromuscular irritability, tetany, carpopedal spasms, perioral paresthesias, and seizures. Chronic elevation results in severe pruritus, bone pain, calciphylaxis, and accelerated cardiovascular disease secondary to progressive arterial stiffening.}}",
+    "diagnosis": "{{Venous biochemistry demonstrates an elevated serum phosphate concentration (>1.45 mmol/L in adults). Concurrent evaluation includes serum calcium, intact parathyroid hormone, 25-hydroxyvitamin D, renal function panel, and creatine kinase or uric acid if cellular lysis is suspected. Fractional excretion of phosphate helps differentiate decreased renal excretion from acute phosphate loads.}}",
+    "treatment": "{{Intestinal phosphate binders (e.g. calcium acetate, sevelamer carbonate, or lanthanum carbonate) per local formulary/guideline taken with meals to limit enteral absorption. Intravenous crystalloid fluids (e.g. 0.9% sodium chloride) per local formulary/guideline to promote renal excretion in individuals with preserved renal function. Renal replacement therapy (e.g. continuous haemodiafiltration or intermittent haemodialysis) per local formulary/guideline for acute refractory hyperphosphataemia in tumour lysis syndrome or renal failure.}}",
+    "management": "{{Dietary phosphate restriction with specialist renal dietetic counselling to limit dairy, processed foods, and phosphate additives. Routine surveillance of serum phosphate, calcium, intact PTH, and alkaline phosphatase in chronic kidney disease clinics. Cardiovascular risk modification and vascular calcification screening with lateral abdominal radiography or echocardiography.}}",
+    "prognosis": "{{Acute hyperphosphataemia resolves rapidly with appropriate fluid resuscitation and management of the primary insult. In chronic kidney disease, persistent hyperphosphataemia is an independent predictor of vascular calcification, secondary hyperparathyroidism, and increased cardiovascular mortality.}}",
+    "notes": "{{Administering intravenous calcium to treat mild or asymptomatic hypocalcaemia in the setting of severe hyperphosphataemia dramatically accelerates calcium-phosphate precipitation and fatal metastatic tissue calcification.}}",
+    "filters": {
+      "etiology": [
+        "Chronic kidney disease",
+        "Tumour lysis syndrome",
+        "Hypoparathyroidism"
+      ],
+      "clinical": [
+        "Neuromuscular tetany",
+        "Uraemic pruritus",
+        "Metastatic calcification"
+      ],
+      "diagnosis": [
+        "Elevated serum phosphate",
+        "Serum calcium and PTH",
+        "Fractional excretion of phosphate"
+      ],
+      "treatment": [
+        "Intestinal phosphate binders",
+        "Intravenous crystalloid fluids",
+        "Renal replacement therapy"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "EXP1-hyperphosphataemia-PAEDS",
+    "name": "Hyperphosphataemia",
+    "etiology": [
+      "{{Advanced chronic kidney disease or acute kidney injury with reduced glomerular filtration}}",
+      "{{Massive endogenous phosphate release from tumour lysis syndrome or rhabdomyolysis}}",
+      "{{Exogenous phosphate loading from sodium phosphate bowel preparations or enemas}}",
+      "{{Decreased urinary excretion due to hypoparathyroidism or pseudohypoparathyroidism}}"
+    ],
+    "pathogenesis": "{{Serum phosphate exceeds physiological limits when the filtered phosphate load exceeds maximal tubular reabsorption and renal excretory capacity, or when massive intracellular release overwhelms normal homeostasis. In chronic kidney disease, failing GFR impairs excretion despite maximal compensatory elevations in FGF23 and parathyroid hormone. Retained phosphate binds ionized calcium, forming calcium-phosphate precipitates in soft tissues and arteries, suppressing active vitamin D synthesis and driving severe secondary hyperparathyroidism.}}",
+    "morphology": "{{Histopathology reveals extensive metastatic calcification in soft tissues, vascular media (Mönckeberg sclerosis), and renal parenchyma (nephrocalcinosis). In calcific uraemic arteriolopathy, arteriolar medial calcification with intimal hyperplasia and microvascular thrombosis is observed.}}",
+    "clinicalFeatures": "{{Most cases are asymptomatic, with manifestations primarily arising from secondary hypocalcaemia and soft tissue calcification. Acute surges produce neuromuscular irritability, tetany, carpopedal spasms, perioral paresthesias, and seizures. Chronic elevation results in severe pruritus, bone pain, calciphylaxis, and accelerated cardiovascular disease secondary to progressive arterial stiffening.}}",
+    "diagnosis": "{{Venous biochemistry demonstrates an elevated serum phosphate concentration (>1.45 mmol/L in adults). Concurrent evaluation includes serum calcium, intact parathyroid hormone, 25-hydroxyvitamin D, renal function panel, and creatine kinase or uric acid if cellular lysis is suspected. Fractional excretion of phosphate helps differentiate decreased renal excretion from acute phosphate loads.}}",
+    "treatment": "{{Intestinal phosphate binders (e.g. calcium acetate, sevelamer carbonate, or lanthanum carbonate) per local formulary/guideline taken with meals to limit enteral absorption. Intravenous crystalloid fluids (e.g. 0.9% sodium chloride) per local formulary/guideline to promote renal excretion in individuals with preserved renal function. Renal replacement therapy (e.g. continuous haemodiafiltration or intermittent haemodialysis) per local formulary/guideline for acute refractory hyperphosphataemia in tumour lysis syndrome or renal failure.}}",
+    "management": "{{Dietary phosphate restriction with specialist renal dietetic counselling to limit dairy, processed foods, and phosphate additives. Routine surveillance of serum phosphate, calcium, intact PTH, and alkaline phosphatase in chronic kidney disease clinics. Cardiovascular risk modification and vascular calcification screening with lateral abdominal radiography or echocardiography.}}",
+    "prognosis": "{{Acute hyperphosphataemia resolves rapidly with appropriate fluid resuscitation and management of the primary insult. In chronic kidney disease, persistent hyperphosphataemia is an independent predictor of vascular calcification, secondary hyperparathyroidism, and increased cardiovascular mortality.}}",
+    "notes": "{{Administering intravenous calcium to treat mild or asymptomatic hypocalcaemia in the setting of severe hyperphosphataemia dramatically accelerates calcium-phosphate precipitation and fatal metastatic tissue calcification.}}",
+    "filters": {
+      "etiology": [
+        "Chronic kidney disease",
+        "Tumour lysis syndrome",
+        "Hypoparathyroidism"
+      ],
+      "clinical": [
+        "Neuromuscular tetany",
+        "Uraemic pruritus",
+        "Metastatic calcification"
+      ],
+      "diagnosis": [
+        "Elevated serum phosphate",
+        "Serum calcium and PTH",
+        "Fractional excretion of phosphate"
+      ],
+      "treatment": [
+        "Intestinal phosphate binders",
+        "Intravenous crystalloid fluids",
+        "Renal replacement therapy"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "EXP1-lithium-induced-nephropathy",
+    "name": "Lithium-induced nephropathy",
+    "etiology": [
+      "{{Long-term therapeutic administration of lithium carbonate for bipolar affective disorder}}",
+      "{{Recurrent episodes of acute lithium toxicity}}",
+      "{{Concurrent therapy with medications reducing lithium clearance such as thiazides, ACE inhibitors, or NSAIDs}}"
+    ],
+    "pathogenesis": "{{Lithium enters collecting duct principal cells via the epithelial sodium channel (ENaC) and accumulates intracellularly. It inhibits glycogen synthase kinase-3beta (GSK-3beta) and downregulates aquaporin-2 water channel expression and trafficking, rendering collecting ducts unresponsive to vasopressin and causing nephrogenic diabetes insipidus. Over years of exposure, ongoing lithium accumulation drives epithelial cell proliferation, microcyst formation, chronic interstitial inflammation, and progressive tubulointerstitial fibrosis.}}",
+    "morphology": "{{Renal MRI and high-resolution ultrasound classically reveal normal to slightly small kidneys containing innumerable, symmetrical, uniform microcysts (1 to 2 mm) scattered throughout the cortex and medulla. Renal biopsy demonstrates chronic tubulointerstitial nephritis, patchy tubular atrophy, interstitial fibrosis, and microcysts lined by flattened or hyperplastic epithelium.}}",
+    "clinicalFeatures": "{{Nephrogenic diabetes insipidus presents early in treatment with marked polyuria, polydipsia, nocturia, and persistent thirst. Decades of maintenance therapy lead to an insidious, slowly progressive chronic kidney disease characterized by a gradual rise in serum creatinine, mild tubular proteinuria, and bland urinary sediment. Intercurrent dehydration can rapidly trigger acute lithium toxicity with coarse tremors, ataxia, and confusion.}}",
+    "diagnosis": "{{Established by a history of prolonged lithium therapy accompanied by polyuria, renal impairment, and urine concentrating defects confirmed by a water deprivation test failing to show urine concentration after desmopressin. Contrast-free renal MRI demonstrating characteristic cortical and medullary microcysts strongly supports the diagnosis. Exclude alternative glomerulopathies, obstructive uropathy, and myeloma kidney.}}",
+    "treatment": "{{Potassium-sparing diuretics (e.g. amiloride) per local formulary/guideline to block lithium entry via collecting duct ENaC channels. Thiazide diuretics or non-steroidal anti-inflammatory drugs per local formulary/guideline with extreme caution to manage severe refractory polyuria. Discontinuation or dose reduction of lithium carbonate per local formulary/guideline conducted cautiously in collaborative consultation with psychiatry.}}",
+    "management": "{{Routine surveillance of therapeutic 12-hour trough lithium levels, estimated GFR, and serum electrolytes every 3 to 6 months. Annual assessment of urinary protein-to-creatinine ratio, serum calcium, and thyroid function to detect associated hyperparathyroidism or hypothyroidism. Joint nephrology and psychiatry consultations when eGFR falls below 30 mL/min/1.73m2 to manage transition to alternative mood stabilizers.}}",
+    "prognosis": "{{Nephrogenic diabetes insipidus may be reversible upon early drug cessation, but long-standing concentrating defects often persist indefinitely. Progression of chronic kidney disease is typically indolent, but established interstitial fibrosis and microcystic transformation are irreversible, with some patients progressing to end-stage kidney disease.}}",
+    "notes": "{{Amiloride selectively inhibits collecting duct ENaC channels, effectively mitigating lithium-induced nephrogenic diabetes insipidus without necessarily requiring immediate cessation of lithium if psychiatric stability depends on it.}}",
+    "filters": {
+      "etiology": [
+        "Long-term lithium therapy",
+        "Lithium toxicity episodes",
+        "ENaC-mediated accumulation"
+      ],
+      "clinical": [
+        "Polyuria and polydipsia",
+        "Nephrogenic diabetes insipidus",
+        "Slowly progressive renal impairment"
+      ],
+      "diagnosis": [
+        "Renal MRI microcysts",
+        "Water deprivation test",
+        "Serum lithium monitoring"
+      ],
+      "treatment": [
+        "Potassium-sparing diuretics",
+        "Thiazide diuretics",
+        "Lithium discontinuation or reduction"
+      ]
+    },
+    "population": "adult"
   }
 ]
