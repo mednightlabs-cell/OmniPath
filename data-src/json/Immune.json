@@ -2210,5 +2210,255 @@
     "population": "adult",
     "prognosis": "{{Usually self-limiting over days to a few weeks after antigen clearance; prognosis is excellent without renal or neurologic injury, but recurrence on re-exposure is a lasting risk.}}",
     "treatment": "{{Stop or avoid the culprit and document allergy. Mild disease: Paracetamol or an NSAID such as Ibuprofen and an antihistamine such as Cetirizine Hydrochloride, dosing per local reference (needs-review). Moderate or severe disease, renal involvement or disabling arthritis needs specialist-guided Prednisolone or equivalent (reference-only dosing). Treat airway compromise or shock as Anaphylaxis with Adrenaline/epinephrine and resuscitation.}}"
+  },
+  {
+    "id": "EXP1-selective-iga-deficiency",
+    "name": "Selective IgA deficiency",
+    "etiology": [
+      "{{Polygenic susceptibility associated with major histocompatibility complex ancestral haplotypes on chromosome 6}}",
+      "{{Maturation arrest in the terminal differentiation of B lymphocytes into IgA-producing plasma cells}}",
+      "{{Drug-induced immunomodulation secondary to agents such as sulfasalazine, penicillamine, or antiepileptics}}",
+      "{{Familial clustering exhibiting variable expressivity and shared genetic risk alleles with common variable immunodeficiency}}"
+    ],
+    "pathogenesis": "{{The disorder stems from an intrinsic cellular failure of mature B lymphocytes to undergo terminal differentiation into IgA-secreting plasma cells, despite normal total circulating B-cell numbers. The resultant absence of secretory IgA weakens the primary immunological barrier across the mucosal surfaces of the respiratory and gastrointestinal tracts. Compensatory mucosal transport of polymeric IgM partially preserves mucosal defence, which explains why the majority of affected individuals remain entirely asymptomatic.}}",
+    "morphology": "{{Histological evaluation of secondary lymphoid organs reveals preserved nodal architecture. Examination of small intestinal mucosal biopsies demonstrates a marked absence or profound reduction of IgA-positive plasma cells in the lamina propria on immunohistochemistry, frequently accompanied by a compensatory expansion of IgM-positive plasma cells.}}",
+    "clinicalFeatures": "{{Hallmark features in symptomatic individuals include recurrent sinopulmonary tract infections (such as otitis media, sinusitis, and bronchitis) and gastrointestinal disturbances including chronic giardiasis and persistent diarrhoea. Danger signs include severe, life-threatening anaphylactic transfusion reactions following exposure to blood products containing donor IgA, and the emergence of aggressive autoimmune disorders. Key differentials include common variable immunodeficiency, transient hypogammaglobulinaemia of infancy, secondary hypogammaglobulinaemia, and cystic fibrosis.}}",
+    "diagnosis": "{{Diagnosis is confirmed by demonstrating serum total IgA below 0.07 g/L (or undetectable levels) in patients older than four years, in the presence of normal serum IgG and IgM concentrations. Diagnostic evaluation must verify normal vaccine-specific IgG antibody responses to protein and polysaccharide antigens to exclude combined humoral defects. Routine extensive genetic sequencing or bone marrow biopsies are not indicated in uncomplicated presentations.}}",
+    "treatment": "{{Asymptomatic individuals require no routine pharmacological therapy. Symptomatic respiratory infections require prompt treatment with standard antibacterial classes (such as aminopenicillins or macrolides), and low-dose prophylactic antibacterials may be considered for patients with recurrent debilitating infections. In situations requiring blood transfusion, washed red blood cells or blood components derived strictly from confirmed IgA-deficient donors must be utilised to avert catastrophic anti-IgA anaphylaxis.}}",
+    "management": "{{Patients and their families must receive education regarding the risk of severe anaphylaxis to unwashed blood products and should be provided with a medical alert identifier. Routine surveillance for associated autoimmune conditions, such as coeliac disease and autoimmune endocrinopathies, is recommended, noting that IgG-based serology is mandatory for coeliac screening due to false-negative IgA assays. Clear safety-netting involves instructions to seek rapid medical review for persistent fever, respiratory symptoms, or chronic gastrointestinal upset.}}",
+    "prognosis": "{{The overall prognosis is excellent, with most individuals enjoying a normal lifespan and experiencing minimal or no excess infection burden. A small proportion may progress over time to common variable immunodeficiency, warranting periodic immunological review if symptoms change. Morbidity is primarily dictated by the co-occurrence of autoimmune diseases, atopic disorders, or chronic bronchiectasis resulting from poorly managed recurrent infections.}}",
+    "notes": "{{Patients with selective IgA deficiency commonly develop class-specific anti-IgA antibodies, predisposing them to anaphylactic reactions upon exposure to plasma-containing blood products. Coeliac disease screening in this cohort requires IgG-tissue transglutaminase or IgG-deamidated gliadin peptide testing rather than standard IgA-based tests.}}",
+    "filters": {
+      "etiology": [
+        "genetic",
+        "immune-dysregulation",
+        "iatrogenic"
+      ],
+      "clinical": [
+        "recurrent-respiratory-infections",
+        "gastrointestinal-infections",
+        "autoimmunity"
+      ],
+      "diagnosis": [
+        "serum-immunoglobulins",
+        "flow-cytometry",
+        "coeliac-serology"
+      ],
+      "treatment": [
+        "infection-management",
+        "prophylactic-antibiotics",
+        "immunisation"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "EXP1-selective-iga-deficiency-PAEDS",
+    "name": "Selective IgA deficiency",
+    "etiology": [
+      "{{Polygenic susceptibility associated with major histocompatibility complex ancestral haplotypes on chromosome 6}}",
+      "{{Maturation arrest in the terminal differentiation of B lymphocytes into IgA-producing plasma cells}}",
+      "{{Drug-induced immunomodulation secondary to agents such as sulfasalazine, penicillamine, or antiepileptics}}",
+      "{{Familial clustering exhibiting variable expressivity and shared genetic risk alleles with common variable immunodeficiency}}"
+    ],
+    "pathogenesis": "{{The disorder stems from an intrinsic cellular failure of mature B lymphocytes to undergo terminal differentiation into IgA-secreting plasma cells, despite normal total circulating B-cell numbers. The resultant absence of secretory IgA weakens the primary immunological barrier across the mucosal surfaces of the respiratory and gastrointestinal tracts. Compensatory mucosal transport of polymeric IgM partially preserves mucosal defence, which explains why the majority of affected individuals remain entirely asymptomatic.}}",
+    "morphology": "{{Histological evaluation of secondary lymphoid organs reveals preserved nodal architecture. Examination of small intestinal mucosal biopsies demonstrates a marked absence or profound reduction of IgA-positive plasma cells in the lamina propria on immunohistochemistry, frequently accompanied by a compensatory expansion of IgM-positive plasma cells.}}",
+    "clinicalFeatures": "{{Hallmark features in symptomatic individuals include recurrent sinopulmonary tract infections (such as otitis media, sinusitis, and bronchitis) and gastrointestinal disturbances including chronic giardiasis and persistent diarrhoea. Danger signs include severe, life-threatening anaphylactic transfusion reactions following exposure to blood products containing donor IgA, and the emergence of aggressive autoimmune disorders. Key differentials include common variable immunodeficiency, transient hypogammaglobulinaemia of infancy, secondary hypogammaglobulinaemia, and cystic fibrosis.}}",
+    "diagnosis": "{{Diagnosis is confirmed by demonstrating serum total IgA below 0.07 g/L (or undetectable levels) in patients older than four years, in the presence of normal serum IgG and IgM concentrations. Diagnostic evaluation must verify normal vaccine-specific IgG antibody responses to protein and polysaccharide antigens to exclude combined humoral defects. Routine extensive genetic sequencing or bone marrow biopsies are not indicated in uncomplicated presentations.}}",
+    "treatment": "{{Asymptomatic individuals require no routine pharmacological therapy. Symptomatic respiratory infections require prompt treatment with standard antibacterial classes (such as aminopenicillins or macrolides), and low-dose prophylactic antibacterials may be considered for patients with recurrent debilitating infections. In situations requiring blood transfusion, washed red blood cells or blood components derived strictly from confirmed IgA-deficient donors must be utilised to avert catastrophic anti-IgA anaphylaxis.}}",
+    "management": "{{Patients and their families must receive education regarding the risk of severe anaphylaxis to unwashed blood products and should be provided with a medical alert identifier. Routine surveillance for associated autoimmune conditions, such as coeliac disease and autoimmune endocrinopathies, is recommended, noting that IgG-based serology is mandatory for coeliac screening due to false-negative IgA assays. Clear safety-netting involves instructions to seek rapid medical review for persistent fever, respiratory symptoms, or chronic gastrointestinal upset.}}",
+    "prognosis": "{{The overall prognosis is excellent, with most individuals enjoying a normal lifespan and experiencing minimal or no excess infection burden. A small proportion may progress over time to common variable immunodeficiency, warranting periodic immunological review if symptoms change. Morbidity is primarily dictated by the co-occurrence of autoimmune diseases, atopic disorders, or chronic bronchiectasis resulting from poorly managed recurrent infections.}}",
+    "notes": "{{Patients with selective IgA deficiency commonly develop class-specific anti-IgA antibodies, predisposing them to anaphylactic reactions upon exposure to plasma-containing blood products. Coeliac disease screening in this cohort requires IgG-tissue transglutaminase or IgG-deamidated gliadin peptide testing rather than standard IgA-based tests.}}",
+    "filters": {
+      "etiology": [
+        "genetic",
+        "immune-dysregulation",
+        "iatrogenic"
+      ],
+      "clinical": [
+        "recurrent-respiratory-infections",
+        "gastrointestinal-infections",
+        "autoimmunity"
+      ],
+      "diagnosis": [
+        "serum-immunoglobulins",
+        "flow-cytometry",
+        "coeliac-serology"
+      ],
+      "treatment": [
+        "infection-management",
+        "prophylactic-antibiotics",
+        "immunisation"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "EXP1-dress-syndrome",
+    "name": "DRESS syndrome",
+    "etiology": [
+      "{{Exposure to aromatic anticonvulsants including carbamazepine, phenytoin, and lamotrigine}}",
+      "{{Exposure to other high-risk therapeutics such as allopurinol, sulfasalazine, minocycline, and vancomycin}}",
+      "{{Reactivation of latent human herpesviruses, predominantly HHV-6, HHV-7, Epstein-Barr virus, or cytomegalovirus}}",
+      "{{Genetic susceptibility linked to specific human leukocyte antigen (HLA) alleles altering drug presentation}}"
+    ],
+    "pathogenesis": "{{The syndrome is a severe type IVb/IVc T-cell-mediated hypersensitivity reaction triggered by a drug or its reactive metabolites in individuals with predisposing HLA genotypes. Massive activation and expansion of drug-specific cytotoxic CD4+ and CD8+ T lymphocytes provoke massive cytokine secretion, promoting marked eosinophilia and visceral tissue infiltration. Sequential reactivation of latent herpesviruses, particularly HHV-6, acts as a potent internal adjuvant that amplifies and sustains systemic inflammation long after the inciting chemical agent has cleared.}}",
+    "morphology": "{{Cutaneous examination reveals an extensive, polymorphic maculopapular exanthem that progresses to confluent erythema with marked facial and periorbital oedema. Histopathological examination of skin biopsies demonstrates interface dermatitis, superficial perivascular lymphocytic infiltration, dermal oedema, apoptotic keratinocytes, and extravasated erythrocytes with interstitial eosinophils, without full-thickness epidermal necrosis.}}",
+    "clinicalFeatures": "{{Hallmark features include high persistent pyrexia, an extensive morbilliform cutaneous eruption progressing to exfoliative erythroderma, marked facial oedema, diffuse lymphadenopathy, and visceral organ involvement (most commonly hepatitis, nephritis, or pneumonitis). Danger signs encompass acute fulminant liver failure, acute kidney injury, necrotising myocarditis, encephalopathy, and haemodynamic collapse. Key differentials include Stevens-Johnson syndrome/toxic epidermal necrolysis, acute generalised exanthematous pustulosis, hypereosinophilic syndrome, and secondary syphilis.}}",
+    "diagnosis": "{{Diagnosis is guided by established clinical criteria, such as the RegiSCAR scoring system, alongside urgent haematological and biochemical evaluations. Primary laboratory findings include marked peripheral blood eosinophilia, atypical lymphocytosis, and elevated transaminases or serum creatinine indicating visceral organ injury. Diagnostic skin biopsy is indicated to differentiate from epidermal necrolysis, while drug re-challenge testing is strictly contraindicated due to the risk of fatal recrudescence.}}",
+    "treatment": "{{Immediate and permanent cessation of the suspected culprit medication is the paramount therapeutic action. First-line systemic therapy for moderate-to-severe organ involvement consists of systemic corticosteroids (prednisolone or intravenous methylprednisolone), which must be tapered exceptionally slowly over several months. In cases refractory to corticosteroids or presenting with life-threatening organ involvement such as acute myocarditis, secondary immunomodulatory therapies (intravenous immunoglobulin or ciclosporin) should be instituted under intensive care or specialist dermatology supervision.}}",
+    "management": "{{Protracted clinical and laboratory monitoring must be maintained for several months due to the high propensity for delayed visceral flares and viral reactivation cycles. The patient must be provided with formal medical allergy documentation, an alert bracelet, and education on strict lifetime avoidance of the culprit medication and chemically related drug classes. First-degree relatives should be counselled regarding potential shared pharmacogenomic HLA susceptibility before being prescribed identical high-risk therapeutics.}}",
+    "prognosis": "{{Mortality is estimated at approximately 5 to 10 percent, with fatal outcomes most commonly resulting from fulminant hepatic necrosis, acute myocarditis, or secondary opportunistic infections. Complete clinical recovery is frequently prolonged, spanning several months, with frequent relapse during corticosteroid tapering. Survivors carry an increased long-term risk of developing delayed autoimmune diseases, such as autoimmune thyroiditis, type 1 diabetes mellitus, and systemic lupus erythematosus.}}",
+    "notes": "{{DRESS exhibits a characteristic delayed latency period of two to eight weeks between initial drug exposure and symptom onset, which distinguishes it from immediate-type drug eruptions. Premature or rapid tapering of systemic corticosteroids frequently triggers severe clinical rebounds; tapering should proceed cautiously over at least two to three months.}}",
+    "filters": {
+      "etiology": [
+        "adverse-drug-reaction",
+        "hla-associated",
+        "viral-reactivation"
+      ],
+      "clinical": [
+        "extensive-rash",
+        "facial-oedema",
+        "eosinophilia",
+        "organ-involvement"
+      ],
+      "diagnosis": [
+        "regiscar-criteria",
+        "liver-function-tests",
+        "full-blood-count"
+      ],
+      "treatment": [
+        "culprit-cessation",
+        "systemic-corticosteroids",
+        "supportive-care"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "EXP1-dress-syndrome-PAEDS",
+    "name": "DRESS syndrome",
+    "etiology": [
+      "{{Exposure to aromatic anticonvulsants including carbamazepine, phenytoin, and lamotrigine}}",
+      "{{Exposure to other high-risk therapeutics such as allopurinol, sulfasalazine, minocycline, and vancomycin}}",
+      "{{Reactivation of latent human herpesviruses, predominantly HHV-6, HHV-7, Epstein-Barr virus, or cytomegalovirus}}",
+      "{{Genetic susceptibility linked to specific human leukocyte antigen (HLA) alleles altering drug presentation}}"
+    ],
+    "pathogenesis": "{{The syndrome is a severe type IVb/IVc T-cell-mediated hypersensitivity reaction triggered by a drug or its reactive metabolites in individuals with predisposing HLA genotypes. Massive activation and expansion of drug-specific cytotoxic CD4+ and CD8+ T lymphocytes provoke massive cytokine secretion, promoting marked eosinophilia and visceral tissue infiltration. Sequential reactivation of latent herpesviruses, particularly HHV-6, acts as a potent internal adjuvant that amplifies and sustains systemic inflammation long after the inciting chemical agent has cleared.}}",
+    "morphology": "{{Cutaneous examination reveals an extensive, polymorphic maculopapular exanthem that progresses to confluent erythema with marked facial and periorbital oedema. Histopathological examination of skin biopsies demonstrates interface dermatitis, superficial perivascular lymphocytic infiltration, dermal oedema, apoptotic keratinocytes, and extravasated erythrocytes with interstitial eosinophils, without full-thickness epidermal necrosis.}}",
+    "clinicalFeatures": "{{Hallmark features include high persistent pyrexia, an extensive morbilliform cutaneous eruption progressing to exfoliative erythroderma, marked facial oedema, diffuse lymphadenopathy, and visceral organ involvement (most commonly hepatitis, nephritis, or pneumonitis). Danger signs encompass acute fulminant liver failure, acute kidney injury, necrotising myocarditis, encephalopathy, and haemodynamic collapse. Key differentials include Stevens-Johnson syndrome/toxic epidermal necrolysis, acute generalised exanthematous pustulosis, hypereosinophilic syndrome, and secondary syphilis.}}",
+    "diagnosis": "{{Diagnosis is guided by established clinical criteria, such as the RegiSCAR scoring system, alongside urgent haematological and biochemical evaluations. Primary laboratory findings include marked peripheral blood eosinophilia, atypical lymphocytosis, and elevated transaminases or serum creatinine indicating visceral organ injury. Diagnostic skin biopsy is indicated to differentiate from epidermal necrolysis, while drug re-challenge testing is strictly contraindicated due to the risk of fatal recrudescence.}}",
+    "treatment": "{{Immediate and permanent cessation of the suspected culprit medication is the paramount therapeutic action. First-line systemic therapy for moderate-to-severe organ involvement consists of systemic corticosteroids (prednisolone or intravenous methylprednisolone), which must be tapered exceptionally slowly over several months. In cases refractory to corticosteroids or presenting with life-threatening organ involvement such as acute myocarditis, secondary immunomodulatory therapies (intravenous immunoglobulin or ciclosporin) should be instituted under intensive care or specialist dermatology supervision.}}",
+    "management": "{{Protracted clinical and laboratory monitoring must be maintained for several months due to the high propensity for delayed visceral flares and viral reactivation cycles. The patient must be provided with formal medical allergy documentation, an alert bracelet, and education on strict lifetime avoidance of the culprit medication and chemically related drug classes. First-degree relatives should be counselled regarding potential shared pharmacogenomic HLA susceptibility before being prescribed identical high-risk therapeutics.}}",
+    "prognosis": "{{Mortality is estimated at approximately 5 to 10 percent, with fatal outcomes most commonly resulting from fulminant hepatic necrosis, acute myocarditis, or secondary opportunistic infections. Complete clinical recovery is frequently prolonged, spanning several months, with frequent relapse during corticosteroid tapering. Survivors carry an increased long-term risk of developing delayed autoimmune diseases, such as autoimmune thyroiditis, type 1 diabetes mellitus, and systemic lupus erythematosus.}}",
+    "notes": "{{DRESS exhibits a characteristic delayed latency period of two to eight weeks between initial drug exposure and symptom onset, which distinguishes it from immediate-type drug eruptions. Premature or rapid tapering of systemic corticosteroids frequently triggers severe clinical rebounds; tapering should proceed cautiously over at least two to three months.}}",
+    "filters": {
+      "etiology": [
+        "adverse-drug-reaction",
+        "hla-associated",
+        "viral-reactivation"
+      ],
+      "clinical": [
+        "extensive-rash",
+        "facial-oedema",
+        "eosinophilia",
+        "organ-involvement"
+      ],
+      "diagnosis": [
+        "regiscar-criteria",
+        "liver-function-tests",
+        "full-blood-count"
+      ],
+      "treatment": [
+        "culprit-cessation",
+        "systemic-corticosteroids",
+        "supportive-care"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "EXP1-mastocytosis",
+    "name": "Mastocytosis",
+    "etiology": [
+      "{{Activating somatic gain-of-function mutation in the KIT receptor tyrosine kinase gene, most commonly D816V}}",
+      "{{Alternative non-D816V KIT mutations or non-KIT kinase mutations occurring in rare paediatric or familial forms}}",
+      "{{Aberrant microenvironmental signalling supporting autonomous mast cell survival and resistance to apoptosis}}"
+    ],
+    "pathogenesis": "{{The disorder is characterised by the clonal expansion and pathological infiltration of morphologically and immunophenotypically abnormal mast cells into one or more tissues, predominantly the skin and bone marrow. Somatic KIT mutations induce constitutive, ligand-independent autophosphorylation of the receptor tyrosine kinase, resulting in autonomous cellular proliferation and protection from normal apoptotic mechanisms. The varied clinical manifestations arise from both chronic and episodic release of bioactive mediators (histamine, tryptase, leukotrienes, and prostaglandins) alongside direct tissue disruption caused by mast cell infiltrates in advanced variants.}}",
+    "morphology": "{{Cutaneous lesions present as hyperpigmented, reddish-brown macules, papules, or plaques (maculopapular cutaneous mastocytosis) that exhibit urtication upon mechanical friction. Histopathological examination of affected skin or bone marrow trephine biopsy demonstrates dense, compact aggregates of spindle-shaped, atypical mast cells displaying aberrant co-expression of CD2 and/or CD25 on flow cytometry or immunohistochemistry.}}",
+    "clinicalFeatures": "{{Hallmark features comprise characteristic hyperpigmented maculopapular skin lesions displaying a positive Darier sign, episodic intense flushing, pruritus, and abdominal cramping with episodic diarrhoea. Danger signs include spontaneous or trigger-induced severe anaphylaxis, unprovoked syncope, pathological bone fractures from osteolytic disease, and severe cytopenias. Key differentials include chronic spontaneous urticaria, carcinoid syndrome, hereditary alpha-tryptasaemia, pheochromocytoma, and primary hypereosinophilic syndromes.}}",
+    "diagnosis": "{{Initial diagnostic workup entails physical skin examination, confirmation of Darier's sign, measurement of baseline serum total tryptase, and a cutaneous punch biopsy. In adult patients or individuals with significantly elevated serum tryptase or systemic symptoms, bone marrow aspiration and trephine biopsy with KIT D816V mutation analysis and immunophenotyping are mandatory to establish systemic involvement. Routine extensive visceral imaging is not indicated in the absence of abnormal baseline haematology or organomegaly.}}",
+    "treatment": "{{First-line mediator-targeted therapy relies on non-sedating H1-receptor antagonists (such as cetirizine or fexofenadine), frequently combined with H2-receptor antagonists (such as famotidine) to control pruritus and gastric hypersecretion. Mast-cell stabilisers (sodium cromoglicate) and leukotriene receptor antagonists (montelukast) are added for refractory gastrointestinal and respiratory symptoms. Patients with systemic mastocytosis or prior severe reactions must carry intramuscular adrenaline autoinjectors, while advanced variants require targeted tyrosine kinase inhibitors (such as midostaurin or avapritinib) under specialist haematological direction.}}",
+    "management": "{{Patients must be educated on identifying and avoiding recognised mast cell degranulation triggers, including physical friction, extreme temperature changes, alcohol, hymenoptera stings, and certain medications (opioids, iodinated contrast agents, and NSAIDs). Those with venom hypersensitivity must be referred promptly for long-term venom immunotherapy. Regular follow-up includes serial serum tryptase monitoring and periodic dual-energy X-ray absorptiometry (DEXA) scans to screen for osteopenia and pathological osteoporosis.}}",
+    "prognosis": "{{Paediatric-onset cutaneous mastocytosis follows a benign course, with spontaneous regression occurring by puberty in the vast majority of cases. Indolent systemic mastocytosis in adults generally confers a normal life expectancy, although patients experience lifelong risks of anaphylaxis and persistent mediator-related symptoms. Advanced systemic subtypes (such as aggressive systemic mastocytosis and mast cell leukaemia) carry a guarded prognosis due to progressive bone marrow failure and end-organ dysfunction.}}",
+    "notes": "{{Darier's sign describes the rapid development of localized erythema and wheal formation in response to gentle mechanical stroking of a cutaneous lesion, representing a pathognomonic physical finding. Any adult presenting with unexplained or insect-sting-induced idiopathic anaphylaxis warrants baseline serum tryptase measurement to evaluate for occult systemic mastocytosis.}}",
+    "filters": {
+      "etiology": [
+        "somatic-mutation",
+        "kit-driven",
+        "neoplastic"
+      ],
+      "clinical": [
+        "urticaria-pigmentosa",
+        "flushing",
+        "anaphylaxis",
+        "dariers-sign"
+      ],
+      "diagnosis": [
+        "serum-tryptase",
+        "bone-marrow-biopsy",
+        "kit-mutation-analysis"
+      ],
+      "treatment": [
+        "h1-antihistamines",
+        "h2-antihistamines",
+        "mast-cell-stabilisers",
+        "adrenaline-autoinjector"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "EXP1-mastocytosis-PAEDS",
+    "name": "Mastocytosis",
+    "etiology": [
+      "{{Activating somatic gain-of-function mutation in the KIT receptor tyrosine kinase gene, most commonly D816V}}",
+      "{{Alternative non-D816V KIT mutations or non-KIT kinase mutations occurring in rare paediatric or familial forms}}",
+      "{{Aberrant microenvironmental signalling supporting autonomous mast cell survival and resistance to apoptosis}}"
+    ],
+    "pathogenesis": "{{The disorder is characterised by the clonal expansion and pathological infiltration of morphologically and immunophenotypically abnormal mast cells into one or more tissues, predominantly the skin and bone marrow. Somatic KIT mutations induce constitutive, ligand-independent autophosphorylation of the receptor tyrosine kinase, resulting in autonomous cellular proliferation and protection from normal apoptotic mechanisms. The varied clinical manifestations arise from both chronic and episodic release of bioactive mediators (histamine, tryptase, leukotrienes, and prostaglandins) alongside direct tissue disruption caused by mast cell infiltrates in advanced variants.}}",
+    "morphology": "{{Cutaneous lesions present as hyperpigmented, reddish-brown macules, papules, or plaques (maculopapular cutaneous mastocytosis) that exhibit urtication upon mechanical friction. Histopathological examination of affected skin or bone marrow trephine biopsy demonstrates dense, compact aggregates of spindle-shaped, atypical mast cells displaying aberrant co-expression of CD2 and/or CD25 on flow cytometry or immunohistochemistry.}}",
+    "clinicalFeatures": "{{Hallmark features comprise characteristic hyperpigmented maculopapular skin lesions displaying a positive Darier sign, episodic intense flushing, pruritus, and abdominal cramping with episodic diarrhoea. Danger signs include spontaneous or trigger-induced severe anaphylaxis, unprovoked syncope, pathological bone fractures from osteolytic disease, and severe cytopenias. Key differentials include chronic spontaneous urticaria, carcinoid syndrome, hereditary alpha-tryptasaemia, pheochromocytoma, and primary hypereosinophilic syndromes.}}",
+    "diagnosis": "{{Initial diagnostic workup entails physical skin examination, confirmation of Darier's sign, measurement of baseline serum total tryptase, and a cutaneous punch biopsy. In adult patients or individuals with significantly elevated serum tryptase or systemic symptoms, bone marrow aspiration and trephine biopsy with KIT D816V mutation analysis and immunophenotyping are mandatory to establish systemic involvement. Routine extensive visceral imaging is not indicated in the absence of abnormal baseline haematology or organomegaly.}}",
+    "treatment": "{{First-line mediator-targeted therapy relies on non-sedating H1-receptor antagonists (such as cetirizine or fexofenadine), frequently combined with H2-receptor antagonists (such as famotidine) to control pruritus and gastric hypersecretion. Mast-cell stabilisers (sodium cromoglicate) and leukotriene receptor antagonists (montelukast) are added for refractory gastrointestinal and respiratory symptoms. Patients with systemic mastocytosis or prior severe reactions must carry intramuscular adrenaline autoinjectors, while advanced variants require targeted tyrosine kinase inhibitors (such as midostaurin or avapritinib) under specialist haematological direction.}}",
+    "management": "{{Patients must be educated on identifying and avoiding recognised mast cell degranulation triggers, including physical friction, extreme temperature changes, alcohol, hymenoptera stings, and certain medications (opioids, iodinated contrast agents, and NSAIDs). Those with venom hypersensitivity must be referred promptly for long-term venom immunotherapy. Regular follow-up includes serial serum tryptase monitoring and periodic dual-energy X-ray absorptiometry (DEXA) scans to screen for osteopenia and pathological osteoporosis.}}",
+    "prognosis": "{{Paediatric-onset cutaneous mastocytosis follows a benign course, with spontaneous regression occurring by puberty in the vast majority of cases. Indolent systemic mastocytosis in adults generally confers a normal life expectancy, although patients experience lifelong risks of anaphylaxis and persistent mediator-related symptoms. Advanced systemic subtypes (such as aggressive systemic mastocytosis and mast cell leukaemia) carry a guarded prognosis due to progressive bone marrow failure and end-organ dysfunction.}}",
+    "notes": "{{Darier's sign describes the rapid development of localized erythema and wheal formation in response to gentle mechanical stroking of a cutaneous lesion, representing a pathognomonic physical finding. Any adult presenting with unexplained or insect-sting-induced idiopathic anaphylaxis warrants baseline serum tryptase measurement to evaluate for occult systemic mastocytosis.}}",
+    "filters": {
+      "etiology": [
+        "somatic-mutation",
+        "kit-driven",
+        "neoplastic"
+      ],
+      "clinical": [
+        "urticaria-pigmentosa",
+        "flushing",
+        "anaphylaxis",
+        "dariers-sign"
+      ],
+      "diagnosis": [
+        "serum-tryptase",
+        "bone-marrow-biopsy",
+        "kit-mutation-analysis"
+      ],
+      "treatment": [
+        "h1-antihistamines",
+        "h2-antihistamines",
+        "mast-cell-stabilisers",
+        "adrenaline-autoinjector"
+      ]
+    },
+    "population": "paediatric"
   }
 ]

@@ -1029,5 +1029,243 @@
       ]
     },
     "population": "adult"
+  },
+  {
+    "id": "EXP1-otitis-media-with-effusion",
+    "name": "Otitis media with effusion",
+    "etiology": [
+      "{{Eustachian tube dysfunction due to paediatric cranial anatomy or mucosal oedema}}",
+      "{{Incomplete clearance or inflammatory sequela of prior acute otitis media}}",
+      "{{Environmental triggers including passive tobacco smoke and day-care viral exposure}}"
+    ],
+    "pathogenesis": "{{Impaired ventilatory clearance and negative middle ear pressure promote transudation of fluid from the subepithelial capillary network. Persistent low-grade inflammation induces secretory cell metaplasia in the middle ear mucosa, maintaining a viscous, non-purulent effusion behind an intact tympanic membrane.}}",
+    "morphology": "{{The tympanic membrane appears dull, retracted, amber, yellowish, or greyish with reduced translucency, diminished cone of light, and visible air-fluid levels or bubbles. Histologically, there is middle ear mucosal thickening, ciliary loss, goblet cell hyperplasia, and serous or mucinous fluid filling the tympanic cavity.}}",
+    "clinicalFeatures": "{{Hallmark features include fluctuating, painless conductive hearing impairment, sensations of ear fullness, and noticeable behavioural, academic, or speech-language development delays. Danger signs include severe persistent otalgia, spontaneous otorrhoea, progressive sensorineural hearing loss, or unilateral presentation in older patients raising suspicion of nasopharyngeal pathology. Key differentials include acute otitis media, cerumen impaction, tympanosclerosis, and cholesteatoma.}}",
+    "diagnosis": "{{Diagnosis is confirmed via pneumatic otoscopy demonstrating impaired or absent tympanic membrane mobility, accompanied by colour change and opacity. Tympanometry characteristically exhibits a flat Type B tracing or high-negative Type C tracing, coupled with pure-tone or sound-field audiometry to quantify hearing thresholds. Routine prescribing of decongestants, systemic antihistamines, corticosteroids, or antibiotics is specifically not recommended.}}",
+    "treatment": "{{Active surveillance ('watchful waiting') for a minimum period of three months to allow spontaneous resolution. Non-pharmacological autoinflation devices (nasal balloons) can be utilised during the observation phase in cooperative children. Surgical insertion of tympanostomy tubes (grommets) with or without adjuvant adenoidectomy is indicated for persistent bilateral effusion causing documented hearing loss or speech impairment.}}",
+    "management": "{{Conductive hearing and developmental milestones must be monitored every three months until resolution. Parents should be advised on improving conversational environments, reading face-to-face, notifying educational staff, and strictly eliminating tobacco smoke exposure. Safety-netting includes urgent re-evaluation if acute ear pain, otorrhoea, or balance problems supervene.}}",
+    "prognosis": "{{Spontaneous resolution occurs in over half of children within three months, with the majority clearing within a year. A small subset exhibits recurrent or recalcitrant effusions requiring prolonged audiological monitoring to avoid long-term educational disadvantage.}}",
+    "notes": "{{Unilateral persistent middle ear effusion in adolescents or adults requires prompt flexible nasendoscopy to exclude nasopharyngeal carcinoma.}}",
+    "filters": {
+      "etiology": [
+        "Eustachian dysfunction",
+        "post-AOM sequela",
+        "smoke exposure"
+      ],
+      "clinical": [
+        "conductive hearing loss",
+        "speech delay",
+        "dull tympanic membrane"
+      ],
+      "diagnosis": [
+        "pneumatic otoscopy",
+        "tympanometry"
+      ],
+      "treatment": [
+        "watchful waiting",
+        "autoinflation",
+        "tympanostomy tubes"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "EXP1-adenoid-hypertrophy",
+    "name": "Adenoid hypertrophy",
+    "etiology": [
+      "{{Recurrent or chronic viral and bacterial upper respiratory tract infections}}",
+      "{{Allergic rhinitis and chronic environmental allergen exposure}}",
+      "{{Physiological lymphoid tissue hyperplasia during early childhood immune development}}"
+    ],
+    "pathogenesis": "{{Repetitive antigenic stimulation of mucosal-associated lymphoid tissue causes marked hyperplasia of germinal centres within the nasopharyngeal tonsil. The enlarged lymphoid mass mechanically obstructs the posterior choanae, impairs nasal airway airflow, and occludes the Eustachian tube orifices.}}",
+    "morphology": "{{Lobulated, exophytic, pale pink soft-tissue mass filling and effacing the nasopharyngeal vault and obstructing the posterior nasal apertures. Microscopic sectioning demonstrates benign follicular lymphoid hyperplasia with active germinal centres, expanded mantle zones, and an intact pseudostratified ciliated respiratory epithelial surface.}}",
+    "clinicalFeatures": "{{Hallmark features include obligatory mouth breathing, persistent snoring, hyponasal speech ('rhinolalia clausa'), and daytime fatigue from sleep fragmentation. Danger signs consist of witnessed apnoeic pauses, gasping, failure to thrive, secondary pulmonary hypertension, or pectus excavatum. Key differentials include allergic rhinitis, choanal atresia, nasal foreign body, and juvenile nasopharyngeal angiofibroma.}}",
+    "diagnosis": "{{Assessment is established by comprehensive clinical history and flexible nasendoscopy directly visualising choanal airway compromise. Lateral soft-tissue radiography of the nasopharynx or nocturnal polysomnography may be used to document structural narrowing and quantify obstructive sleep apnoea. Routine computed tomography imaging is avoided to minimise unnecessary ionising radiation exposure in children.}}",
+    "treatment": "{{Intranasal corticosteroids (mometasone, fluticasone) provide an initial conservative medical trial to reduce local lymphoid tissue oedema. Non-drug nasal saline irrigation can be employed to promote mucociliary clearance and alleviate secondary rhinorrhoea. Surgical intervention via adenoidectomy (using curettage, suction diathermy, or coblation) is indicated for severe airway obstruction, sleep apnoea, or recurrent middle ear disease.}}",
+    "management": "{{Postoperative monitoring must verify the resolution of obstructive breathing patterns, resumption of nasal respiration, and restorative sleep. Speech therapy and orthodontic surveillance are arranged if prolonged mouth breathing has induced craniofacial changes ('adenoid facies'). Safety-netting includes clear warnings regarding post-adenoidectomy secondary haemorrhage, halitosis, or persistent breathing pauses.}}",
+    "prognosis": "{{Prognosis following adenoidectomy is outstanding, with marked improvement in sleep architecture, breathing, and quality of life. Adenoid tissue naturally regresses and atrophies during late childhood and puberty.}}",
+    "notes": "{{Evaluate concurrent palatine tonsillar hypertrophy, as adenotonsillectomy is frequently necessary for comprehensive sleep-disordered breathing management.}}",
+    "filters": {
+      "etiology": [
+        "respiratory infections",
+        "allergic rhinitis",
+        "lymphoid hyperplasia"
+      ],
+      "clinical": [
+        "mouth breathing",
+        "nocturnal snoring",
+        "hyponasal speech"
+      ],
+      "diagnosis": [
+        "flexible nasendoscopy",
+        "polysomnography"
+      ],
+      "treatment": [
+        "intranasal corticosteroids",
+        "adenoidectomy",
+        "saline irrigation"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "EXP1-presbycusis",
+    "name": "Presbycusis",
+    "etiology": [
+      "{{Cumulative physiological aging and oxidative senescence of auditory structures}}",
+      "{{Lifelong occupational or recreational noise exposure inducing hair cell attrition}}",
+      "{{Genetic susceptibility combined with microvascular insufficiency from hypertension or diabetes}}"
+    ],
+    "pathogenesis": "{{Gradual apoptosis of cochlear sensory hair cells, primarily in the basal coil, is compounded by atrophy of the stria vascularis and loss of spiral ganglion neurons. These degenerative shifts diminish endolymphatic potential and reduce neural transmission speed along the auditory pathway, blunting high-frequency sound perception.}}",
+    "morphology": "{{Macroscopically, the external canal and tympanic membrane appear normal. Microscopically, there is selective loss of outer and inner hair cells in the basal turn of the cochlea, marked atrophy of the stria vascularis, and loss of primary cochlear nerve fibres with spiral ganglion cell degeneration.}}",
+    "clinicalFeatures": "{{Hallmark features are an insidious, progressive, symmetrical high-frequency sensorineural hearing loss, characterised by difficulty discerning speech in noisy surroundings and perception that others are mumbling. Danger signs include strictly unilateral hearing loss, sudden drop in hearing, asymmetrical subjective tinnitus, or focal neurological deficits suggesting a cerebellopontine angle tumour. Key differentials include chronic noise-induced hearing loss, otosclerosis, vestibular schwannoma, and Ménière disease.}}",
+    "diagnosis": "{{Diagnosis requires otoscopy to rule out canal occlusion or middle ear disease, coupled with tuning fork tests demonstrating positive Rinne and midline Weber. Pure-tone audiometry documents bilateral, symmetrical, down-sloping sensorineural deficits prominently affecting high frequencies, with speech audiometry illustrating reduced word discrimination. Routine neuroimaging is not recommended unless asymmetrical thresholds or unilateral vestibulocochlear signs are uncovered.}}",
+    "treatment": "{{Non-drug acoustic amplification via digital air-conduction hearing aids (receiver-in-canal, behind-the-ear) represents the cornerstone of management. Assistive listening devices such as personal amplifiers, telecoils, and vibrating alarm systems provide supplemental environmental support. Referral for unilateral or bilateral cochlear implantation is indicated for severe to profound hearing impairment that derives inadequate benefit from conventional acoustic aids.}}",
+    "management": "{{Communication strategies should be taught to the patient and their family, including facing the speaker, reducing ambient background noise, and speaking clearly without shouting. Regular audiological reviews every one to two years permit hearing aid fine-tuning and monitoring for threshold decline. Safety-netting includes screening for social withdrawal, depression, and cognitive decline associated with unmanaged hearing loss.}}",
+    "prognosis": "{{Presbycusis is an irreversible, gradually progressive condition that advances steadily over years. Timely audiological rehabilitation substantially improves communication ability, preserving cognitive function and social engagement.}}",
+    "notes": "{{Early fitting of hearing aids facilitates central auditory neuroplasticity and mitigates long-term cognitive deterioration associated with sensory deprivation.}}",
+    "filters": {
+      "etiology": [
+        "cochlear aging",
+        "cumulative noise",
+        "microvascular disease"
+      ],
+      "clinical": [
+        "bilateral hearing loss",
+        "poor speech discrimination",
+        "tinnitus"
+      ],
+      "diagnosis": [
+        "pure-tone audiometry",
+        "otoscopy"
+      ],
+      "treatment": [
+        "digital hearing aids",
+        "assistive listening devices",
+        "cochlear implant"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "EXP1-anosmia",
+    "name": "Anosmia",
+    "etiology": [
+      "{{Post-viral respiratory neuroepithelial damage, notably following SARS-CoV-2 or influenza}}",
+      "{{Sinonasal mucosal inflammation with nasal polyposis causing mechanical obstruction}}",
+      "{{Closed head trauma causing shearing of olfactory filia across the cribriform plate}}",
+      "{{Early neurodegenerative processes such as Parkinson disease or Alzheimer disease}}"
+    ],
+    "pathogenesis": "{{Olfactory dysfunction arises through physical prevention of odorants reaching the olfactory cleft (conductive), primary destruction of olfactory receptor neurons and sustentacular cells (sensorineural), or disruption of the olfactory bulbs and central projection tracts (central).}}",
+    "morphology": "{{In sinonasal disease, nasal endoscopy reveals oedematous polypoid mucosa, purulent secretions, or structural mucosal contact blocking the olfactory cleft. In neurosensory or traumatic anosmia, the nasal mucosa appears entirely normal, but magnetic resonance imaging may reveal volumetric atrophy of the olfactory bulbs and sulci.}}",
+    "clinicalFeatures": "{{Hallmark features are the complete inability to perceive ambient odours, invariably accompanied by blunted culinary flavour perception commonly described by patients as a loss of taste. Danger signs include unilateral anosmia, recurrent epistaxis, facial numbness, persistent rhinorrhoea suggesting a cerebrospinal fluid leak, or focal neurological deficits. Key differentials include hyposmia, dysosmia, parosmia, phantosmia, chronic rhinosinusitis, and anterior cranial fossa neoplasms.}}",
+    "diagnosis": "{{Clinical evaluation begins with anterior rhinoscopy and rigid or flexible nasendoscopy to distinguish conductive mechanical cleft obstruction from sensorineural pathology. Standardised psychophysical olfactory testing (such as the Sniffin' Sticks or University of Pennsylvania Smell Identification Test) objectively categorises olfactory deficit severity. Magnetic resonance imaging of the olfactory system and brain is indicated for unexplained, persistent, unilateral, or progressive non-conductive anosmia, but is not routinely required for acute post-viral loss.}}",
+    "treatment": "{{Intranasal corticosteroids (fluticasone, mometasone) or short-course oral corticosteroids (prednisolone) are first-line agents for conductive, inflammatory sinonasal obstruction. Non-drug olfactory training (systematic olfactory rehabilitation using essential oils twice daily) promotes neurogenesis in post-viral and post-traumatic neurosensory loss. Endoscopic sinus surgery is reserved for mechanical airway obstruction and nasal polyposis refractory to optimal medical therapy.}}",
+    "management": "{{Safety counselling is vital, advising patients to install functional household smoke and natural gas detectors and inspect food expiry labels carefully to avoid foodborne illness. Nutritional monitoring helps guard against unintentional weight loss and appetite suppression stemming from loss of flavour perception. Safety-netting includes instructing patients to seek emergency care if new neurological symptoms, diplopia, or clear watery rhinorrhoea occur.}}",
+    "prognosis": "{{Post-viral anosmia demonstrates variable recovery, with many patients achieving spontaneous or training-assisted improvement over twelve to eighteen months. Traumatic anosmia from severed olfactory filia and neurodegenerative etiologies carry a significantly poorer prognosis for olfactory restoration.}}",
+    "notes": "{{Patients often report 'loss of taste', but formal examination usually reveals that primary gustatory modalities (sweet, sour, salty, bitter) remain intact.}}",
+    "filters": {
+      "etiology": [
+        "post-viral infection",
+        "sinonasal disease",
+        "head injury"
+      ],
+      "clinical": [
+        "complete smell loss",
+        "impaired flavour sensation",
+        "parosmia"
+      ],
+      "diagnosis": [
+        "nasendoscopy",
+        "psychophysical smell test",
+        "MRI brain"
+      ],
+      "treatment": [
+        "olfactory training",
+        "intranasal corticosteroids",
+        "endoscopic sinus surgery"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "EXP1-anosmia-PAEDS",
+    "name": "Anosmia",
+    "etiology": [
+      "{{Post-viral respiratory neuroepithelial damage, notably following SARS-CoV-2 or influenza}}",
+      "{{Sinonasal mucosal inflammation with nasal polyposis causing mechanical obstruction}}",
+      "{{Closed head trauma causing shearing of olfactory filia across the cribriform plate}}",
+      "{{Early neurodegenerative processes such as Parkinson disease or Alzheimer disease}}"
+    ],
+    "pathogenesis": "{{Olfactory dysfunction arises through physical prevention of odorants reaching the olfactory cleft (conductive), primary destruction of olfactory receptor neurons and sustentacular cells (sensorineural), or disruption of the olfactory bulbs and central projection tracts (central).}}",
+    "morphology": "{{In sinonasal disease, nasal endoscopy reveals oedematous polypoid mucosa, purulent secretions, or structural mucosal contact blocking the olfactory cleft. In neurosensory or traumatic anosmia, the nasal mucosa appears entirely normal, but magnetic resonance imaging may reveal volumetric atrophy of the olfactory bulbs and sulci.}}",
+    "clinicalFeatures": "{{Hallmark features are the complete inability to perceive ambient odours, invariably accompanied by blunted culinary flavour perception commonly described by patients as a loss of taste. Danger signs include unilateral anosmia, recurrent epistaxis, facial numbness, persistent rhinorrhoea suggesting a cerebrospinal fluid leak, or focal neurological deficits. Key differentials include hyposmia, dysosmia, parosmia, phantosmia, chronic rhinosinusitis, and anterior cranial fossa neoplasms.}}",
+    "diagnosis": "{{Clinical evaluation begins with anterior rhinoscopy and rigid or flexible nasendoscopy to distinguish conductive mechanical cleft obstruction from sensorineural pathology. Standardised psychophysical olfactory testing (such as the Sniffin' Sticks or University of Pennsylvania Smell Identification Test) objectively categorises olfactory deficit severity. Magnetic resonance imaging of the olfactory system and brain is indicated for unexplained, persistent, unilateral, or progressive non-conductive anosmia, but is not routinely required for acute post-viral loss.}}",
+    "treatment": "{{Intranasal corticosteroids (fluticasone, mometasone) or short-course oral corticosteroids (prednisolone) are first-line agents for conductive, inflammatory sinonasal obstruction. Non-drug olfactory training (systematic olfactory rehabilitation using essential oils twice daily) promotes neurogenesis in post-viral and post-traumatic neurosensory loss. Endoscopic sinus surgery is reserved for mechanical airway obstruction and nasal polyposis refractory to optimal medical therapy.}}",
+    "management": "{{Safety counselling is vital, advising patients to install functional household smoke and natural gas detectors and inspect food expiry labels carefully to avoid foodborne illness. Nutritional monitoring helps guard against unintentional weight loss and appetite suppression stemming from loss of flavour perception. Safety-netting includes instructing patients to seek emergency care if new neurological symptoms, diplopia, or clear watery rhinorrhoea occur.}}",
+    "prognosis": "{{Post-viral anosmia demonstrates variable recovery, with many patients achieving spontaneous or training-assisted improvement over twelve to eighteen months. Traumatic anosmia from severed olfactory filia and neurodegenerative etiologies carry a significantly poorer prognosis for olfactory restoration.}}",
+    "notes": "{{Patients often report 'loss of taste', but formal examination usually reveals that primary gustatory modalities (sweet, sour, salty, bitter) remain intact.}}",
+    "filters": {
+      "etiology": [
+        "post-viral infection",
+        "sinonasal disease",
+        "head injury"
+      ],
+      "clinical": [
+        "complete smell loss",
+        "impaired flavour sensation",
+        "parosmia"
+      ],
+      "diagnosis": [
+        "nasendoscopy",
+        "psychophysical smell test",
+        "MRI brain"
+      ],
+      "treatment": [
+        "olfactory training",
+        "intranasal corticosteroids",
+        "endoscopic sinus surgery"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "EXP1-laryngopharyngeal-reflux",
+    "name": "Laryngopharyngeal reflux",
+    "etiology": [
+      "{{Retrograde ascent of gastric acid, pepsin, and bile salts past the upper oesophageal sphincter}}",
+      "{{Upper oesophageal sphincter transient relaxation or basal tone insufficiency}}",
+      "{{Dietary and lifestyle contributors including late-night meals, caffeine, alcohol, and obesity}}"
+    ],
+    "pathogenesis": "{{Aerosolised or liquid gastroduodenal secretions travel into the hypopharynx, where active pepsin deposits within the laryngeal and pharyngeal epithelium. Unlike oesophageal tissue, laryngeal mucosa lacks protective carbonic anhydrase and intracellular buffers, causing cell necrosis, vocal fold oedema, and heightened sensory reflex sensitivity.}}",
+    "morphology": "{{Flexible laryngoscopy reveals erythema and oedema of the posterior larynx, pachydermia of the interarytenoid notch, vocal fold oedema, and pseudosulcus vocalis. Histopathology displays non-specific squamous mucosal hyperplasia, basal cell thickening, and mild subepithelial lymphohistiocytic inflammation without cellular dysplasia.}}",
+    "clinicalFeatures": "{{Hallmark features include globus sensation, chronic throat clearing, persistent dry cough, hoarseness, and excessive post-nasal mucus, frequently occurring in the upright position without typical heartburn. Danger signs encompass progressive dysphagia, odynophagia, unexplained weight loss, hemoptysis, or hoarseness persisting past three weeks, necessitating urgent exclusion of malignancy. Key differentials include gastro-oesophageal reflux disease, muscle tension dysphonia, chronic bacterial or viral laryngitis, and vocal cord nodules or malignancy.}}",
+    "diagnosis": "{{Clinical diagnosis relies on symptom patterns supported by validated tools such as the Reflux Symptom Index and Reflux Finding Score documented during flexible nasolaryngoscopy. Twenty-four-hour multichannel intraluminal impedance-pH monitoring (with pharyngeal probes) is reserved for atypical, refractory, or diagnostically uncertain cases. Routine upper gastrointestinal endoscopy is not indicated unless gastrointestinal alarm signs or Barrett oesophagus screening are present.}}",
+    "treatment": "{{Non-drug lifestyle modifications including dietary alterations (reducing caffeine, chocolate, citrus, and fatty foods), smoking cessation, weight reduction, and elevating the head of the bed. Alginate raft-forming oral suspensions provide a physical barrier to prevent postprandial proximal reflux. Acid suppressants including proton pump inhibitors (omeprazole, lansoprazole) or histamine-2 receptor antagonists (famotidine) are utilised in empirical trials, while anti-reflux fundoplication surgery is reserved for severe refractory disease.}}",
+    "management": "{{Patient counselling emphasizes that laryngeal tissue recovery requires sustained lifestyle adherence and medication compliance for several months. Follow-up is scheduled after an empirical trial of two to three months to evaluate clinical improvement and de-escalate pharmacotherapy. Safety-netting mandates immediate ENT re-referral if red-flag symptoms such as dysphagia, persistent dysphonia, or unexplained weight loss develop.}}",
+    "prognosis": "{{Prognosis is generally positive with good symptom reduction when lifestyle interventions and barrier therapies are combined consistently. Relapses are common if precipitating dietary triggers and lifestyle measures are abandoned.}}",
+    "notes": "{{Unlike gastro-oesophageal reflux, laryngopharyngeal reflux predominantly occurs during daytime upright activity and frequently lacks retrosternal heartburn.}}",
+    "filters": {
+      "etiology": [
+        "gastroduodenal reflux",
+        "sphincter insufficiency",
+        "dietary triggers"
+      ],
+      "clinical": [
+        "globus sensation",
+        "throat clearing",
+        "hoarseness"
+      ],
+      "diagnosis": [
+        "flexible laryngoscopy",
+        "impedance-pH monitoring"
+      ],
+      "treatment": [
+        "alginates",
+        "lifestyle modification",
+        "proton pump inhibitors"
+      ]
+    },
+    "population": "adult"
   }
 ]

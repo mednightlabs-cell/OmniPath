@@ -1683,5 +1683,576 @@
     "population": "adult",
     "prognosis": "{{Recovery is possible but relapse is common without sustained supports; early treatment, reduced access, debt stabilisation and treatment of comorbidity improve outcomes. Untreated disorder can cause bankruptcy, relationship breakdown, job loss and suicide.}}",
     "treatment": "{{Cognitive behavioural therapy, motivational interviewing, relapse-prevention work and peer support such as Gamblers Anonymous are core treatments (needs-review). Practical measures include self-exclusion, blocking software, limiting access to money and debt advice. No medicine is universally approved specifically for gambling disorder; Naltrexone or other agents are specialist, off-label options in selected cases, while comorbid depression or anxiety should be treated on its merits (needs-review).}}"
+  },
+  {
+    "id": "EXP1-cyclothymic-disorder",
+    "name": "Cyclothymic disorder",
+    "etiology": [
+      "{{Polygenic heritability sharing genetic susceptibility with bipolar I and bipolar II disorders}}",
+      "{{Neurochemical dysregulation within monoaminergic neurotransmitter networks}}",
+      "{{Psychosocial stressors and unstable developmental attachments precipitating affective lability}}"
+    ],
+    "pathogenesis": "{{Pathophysiology involves frontolimbic network dysregulation characterised by impaired prefrontal cortical inhibitory control over hyperactive amygdala circuits. Circadian rhythm vulnerability and persistent monoaminergic instability underlie chronic subthreshold affective fluctuations without reaching major depressive or manic thresholds.}}",
+    "morphology": "{{No gross or microscopic macroscopic brain lesions are pathognomonic. Functional neuroimaging demonstrates subtle frontolimbic connectivity alterations and volume reductions in the anterior cingulate cortex without specific histological hallmarks on routine post-mortem examination.}}",
+    "clinicalFeatures": "{{Presents with persistent, chronic mood instability lasting at least two years. Patients alternate between periods of hypomanic symptoms (such as elevated self-esteem, reduced need for sleep, pressure of speech, and racing thoughts) and subthreshold depressive symptoms (such as fatigue, anhedonia, tearfulness, and feelings of worthlessness). Criteria for a full hypomanic, manic, or major depressive episode are never met. Red flags include high-risk impulsive behaviours, emerging substance misuse, and sudden escalation to suicidal ideation.}}",
+    "diagnosis": "{{Diagnosis is clinical using DSM-5-TR or ICD-11 criteria requiring at least two years of fluctuating affective symptoms present for at least half the time, without symptom-free intervals exceeding two consecutive months. Key differentials include bipolar II disorder, borderline personality disorder, recurrent depressive disorder, and substance-induced mood disorders. Mandatory evaluation includes thyroid function tests, toxicology screening, and a comprehensive psychiatric assessment to rule out primary endocrine or toxic causes.}}",
+    "treatment": "{{Pharmacotherapy is initiated under psychiatric guidance using mood stabilisers (such as lithium or sodium valproate) or second-generation antipsychotics (such as quetiapine or lurasidone) to mitigate mood oscillations. Antidepressant monotherapy should generally be avoided due to the risk of inducing rapid cycling or affective destabilisation.}}",
+    "management": "{{Structured psychoeducation regarding mood tracking, consistent sleep hygiene, and stress mitigation forms the core of long-term care. Psychotherapy, particularly cognitive behavioural therapy and interpersonal and social rhythm therapy, aids affect regulation. Regular review for emerging major affective episodes or suicidal intent is mandatory, with specialist crisis escalation pathways established.}}",
+    "prognosis": "{{A chronic, lifelong condition characterised by pervasive mood volatility. A substantial proportion of individuals eventually transition to bipolar I or bipolar II disorder, while others experience secondary marital, occupational, or legal impairment and heightened risk of substance abuse.}}",
+    "notes": "{{Differentiating cyclothymia from borderline personality disorder can be difficult; cyclothymia exhibits autonomy of mood shifts independent of interpersonal conflicts. Needs-review.}}",
+    "filters": {
+      "etiology": [
+        "Genetic",
+        "Neurochemical",
+        "Psychosocial"
+      ],
+      "clinical": [
+        "Mood Lability",
+        "Subthreshold Hypomania",
+        "Chronic Course",
+        "Affective Instability"
+      ],
+      "diagnosis": [
+        "Clinical Assessment",
+        "Symptom Diary",
+        "Exclusionary Labs",
+        "Differential Evaluation"
+      ],
+      "treatment": [
+        "Mood Stabilisers",
+        "Second-Generation Antipsychotics",
+        "Cognitive Behavioural Therapy",
+        "Psychoeducation"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "EXP1-tobacco-use-disorder",
+    "name": "Tobacco use disorder",
+    "etiology": [
+      "{{Nicotinic acetylcholine receptor stimulation triggering mesolimbic dopamine release}}",
+      "{{Polygenic susceptibility influencing nicotine metabolism and nicotinic receptor subunit sensitivity}}",
+      "{{Environmental conditioning, socio-economic deprivation, and behavioural cue reinforcement}}"
+    ],
+    "pathogenesis": "{{Inhaled nicotine rapidly crosses the blood-brain barrier to bind alpha-4-beta-2 nicotinic acetylcholine receptors in the ventral tegmental area. This induces pulsatile dopamine release in the nucleus accumbens, reinforcing dependence, neuroadaptation, receptor up-regulation, and severe withdrawal symptoms upon cessation.}}",
+    "morphology": "{{No primary structural brain lesion defines the condition. Associated systemic pathology includes widespread vascular atherosclerosis, pulmonary emphysema, chronic mucosal inflammation of the upper aerodigestive tract, and bronchial squamous metaplasia secondary to chronic tobacco smoke exposure.}}",
+    "clinicalFeatures": "{{Manifests as compulsive tobacco consumption despite known medical harm, unsuccessful efforts to cut down, tolerance, and intense craving. Abrupt cessation yields withdrawal symptoms: irritability, anxiety, restlessness, insomnia, dysphoria, increased appetite, and bradycardia. Red flags include severe cardiovascular disease, haemoptysis, chronic cough, and weight loss signalling respiratory malignancy.}}",
+    "diagnosis": "{{Established clinically via diagnostic criteria (DSM-5-TR or ICD-11) evaluating tolerance, withdrawal, and impaired behavioural control over tobacco use. Objective quantification of consumption and dependence severity is assisted by the Fagerström Test for Nicotine Dependence and expired carbon monoxide monitoring or urinary cotinine measurement.}}",
+    "treatment": "{{First-line pharmacotherapy comprises nicotine replacement therapy (such as transdermal nicotine patches combined with oral nicotine gum, lozenges, or inhalators), nicotinic receptor partial agonists (such as varenicline), or aminoketone antidepressants (such as bupropion). Relapse prevention involves tailored pharmacotherapeutic optimisation.}}",
+    "management": "{{Structured behavioural support, including motivational interviewing and cognitive behavioural coping strategies, substantially improves cessation rates. Routine screening for tobacco-related respiratory, cardiovascular, and neoplastic morbidity is essential. Public health interventions, quitline referrals, and scheduled follow-up assessments should be coordinated through primary care services.}}",
+    "prognosis": "{{Cessation dramatically reduces cardiovascular and neoplastic mortality at any age. Untreated, chronic dependence carries a high probability of premature death from tobacco-related systemic illnesses, with high rates of early relapse during unassisted quit attempts.}}",
+    "notes": "{{Combining a long-acting transdermal nicotine patch with an acute fast-acting oral formulation significantly outperforms single-agent replacement strategies. Needs-review.}}",
+    "filters": {
+      "etiology": [
+        "Addiction",
+        "Neurochemical",
+        "Genetic Predisposition",
+        "Behavioural"
+      ],
+      "clinical": [
+        "Nicotine Craving",
+        "Withdrawal Symptoms",
+        "Compulsive Use",
+        "Tolerance"
+      ],
+      "diagnosis": [
+        "Clinical Criteria",
+        "Fagerström Score",
+        "Expired Carbon Monoxide",
+        "Urinary Cotinine"
+      ],
+      "treatment": [
+        "Nicotine Replacement",
+        "Nicotinic Receptor Partial Agonists",
+        "Bupropion",
+        "Behavioural Counselling"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "EXP1-tobacco-use-disorder-PAEDS",
+    "name": "Tobacco use disorder",
+    "etiology": [
+      "{{Nicotinic acetylcholine receptor stimulation triggering mesolimbic dopamine release}}",
+      "{{Polygenic susceptibility influencing nicotine metabolism and nicotinic receptor subunit sensitivity}}",
+      "{{Environmental conditioning, socio-economic deprivation, and behavioural cue reinforcement}}"
+    ],
+    "pathogenesis": "{{Inhaled nicotine rapidly crosses the blood-brain barrier to bind alpha-4-beta-2 nicotinic acetylcholine receptors in the ventral tegmental area. This induces pulsatile dopamine release in the nucleus accumbens, reinforcing dependence, neuroadaptation, receptor up-regulation, and severe withdrawal symptoms upon cessation.}}",
+    "morphology": "{{No primary structural brain lesion defines the condition. Associated systemic pathology includes widespread vascular atherosclerosis, pulmonary emphysema, chronic mucosal inflammation of the upper aerodigestive tract, and bronchial squamous metaplasia secondary to chronic tobacco smoke exposure.}}",
+    "clinicalFeatures": "{{Manifests as compulsive tobacco consumption despite known medical harm, unsuccessful efforts to cut down, tolerance, and intense craving. Abrupt cessation yields withdrawal symptoms: irritability, anxiety, restlessness, insomnia, dysphoria, increased appetite, and bradycardia. Red flags include severe cardiovascular disease, haemoptysis, chronic cough, and weight loss signalling respiratory malignancy.}}",
+    "diagnosis": "{{Established clinically via diagnostic criteria (DSM-5-TR or ICD-11) evaluating tolerance, withdrawal, and impaired behavioural control over tobacco use. Objective quantification of consumption and dependence severity is assisted by the Fagerström Test for Nicotine Dependence and expired carbon monoxide monitoring or urinary cotinine measurement.}}",
+    "treatment": "{{First-line pharmacotherapy comprises nicotine replacement therapy (such as transdermal nicotine patches combined with oral nicotine gum, lozenges, or inhalators), nicotinic receptor partial agonists (such as varenicline), or aminoketone antidepressants (such as bupropion). Relapse prevention involves tailored pharmacotherapeutic optimisation.}}",
+    "management": "{{Structured behavioural support, including motivational interviewing and cognitive behavioural coping strategies, substantially improves cessation rates. Routine screening for tobacco-related respiratory, cardiovascular, and neoplastic morbidity is essential. Public health interventions, quitline referrals, and scheduled follow-up assessments should be coordinated through primary care services.}}",
+    "prognosis": "{{Cessation dramatically reduces cardiovascular and neoplastic mortality at any age. Untreated, chronic dependence carries a high probability of premature death from tobacco-related systemic illnesses, with high rates of early relapse during unassisted quit attempts.}}",
+    "notes": "{{Combining a long-acting transdermal nicotine patch with an acute fast-acting oral formulation significantly outperforms single-agent replacement strategies. Needs-review.}}",
+    "filters": {
+      "etiology": [
+        "Addiction",
+        "Neurochemical",
+        "Genetic Predisposition",
+        "Behavioural"
+      ],
+      "clinical": [
+        "Nicotine Craving",
+        "Withdrawal Symptoms",
+        "Compulsive Use",
+        "Tolerance"
+      ],
+      "diagnosis": [
+        "Clinical Criteria",
+        "Fagerström Score",
+        "Expired Carbon Monoxide",
+        "Urinary Cotinine"
+      ],
+      "treatment": [
+        "Nicotine Replacement",
+        "Nicotinic Receptor Partial Agonists",
+        "Bupropion",
+        "Behavioural Counselling"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "EXP1-body-dysmorphic-disorder",
+    "name": "Body dysmorphic disorder",
+    "etiology": [
+      "{{Heritable vulnerability shared with the obsessive-compulsive disease spectrum}}",
+      "{{Abnormal visual processing characterised by local detail bias over global feature integration}}",
+      "{{Adverse childhood experiences including teasing, appearance-related trauma, and perfectionism}}"
+    ],
+    "pathogenesis": "{{Neurofunctional alterations involve aberrant connectivity between visual processing regions (extrastriate cortex) and frontostriatal networks. Deficits in executive function and contextual perceptual synthesis foster distorted self-perception, hyper-focus on perceived minor imperfections, and compulsive safety-seeking behaviours.}}",
+    "morphology": "{{No gross macroscopic or microscopic neuropathological lesions exist. Neuroimaging studies show volume differences in the orbitofrontal cortex and caudate nucleus alongside abnormal visual-evoked potentials, without associated diagnostic histopathological alterations.}}",
+    "clinicalFeatures": "{{Characterised by severe preoccupation with one or more nonexistent or slight defects in physical appearance (commonly skin, hair, nose, or body shape). Individuals engage in repetitive, time-consuming behaviours such as mirror-checking, skin-picking, camouflaging, and reassurance-seeking. Insight ranges from good to absent (delusional). Red flags include profound social isolation, unnecessary aesthetic surgeries, severe depressive decompensation, and prominent suicidality.}}",
+    "diagnosis": "{{Clinical diagnosis requires preoccupation with perceived defects not observable or appearing slight to others, causing significant distress or functional impairment, and repetitive behaviours. It must be differentiated from eating disorders, major depressive disorder, social anxiety disorder, and obsessive-compulsive disorder. Standardised rating scales (e.g., Yale-Brown Obsessive Compulsive Scale modified for BDD) aid clinical quantification.}}",
+    "treatment": "{{Pharmacological management involves selective serotonin reuptake inhibitors (such as fluoxetine, sertraline, or escitalopram). For treatment-refractory cases, second-generation antipsychotics (such as aripiprazole) may be considered as augmenting agents under psychiatric guidance.}}",
+    "management": "{{Cognitive behavioural therapy tailored specifically for body dysmorphic disorder, incorporating exposure with response prevention and perceptual retraining, is the premier psychotherapeutic intervention. Surgical, dermatological, and aesthetic procedures should be actively discouraged as they invariably fail to resolve distress. Urgent crisis escalation is required for active suicidal ideation.}}",
+    "prognosis": "{{Typically a chronic disorder with fluctuating severity. Early identification and adherence to intensive cognitive and pharmacological therapies improve functional outcomes, but rates of relapse and persistent disability remain high if left untreated.}}",
+    "notes": "{{Patients frequently seek cosmetic or dermatological procedures rather than psychiatric help; aesthetic procedures almost never satisfy the underlying preoccupation and can worsen symptoms. Needs-review.}}",
+    "filters": {
+      "etiology": [
+        "Neurobiological",
+        "Obsessive-Compulsive Spectrum",
+        "Perceptual Deficit",
+        "Psychological"
+      ],
+      "clinical": [
+        "Appearance Preoccupation",
+        "Mirror Checking",
+        "Skin Picking",
+        "Social Avoidance"
+      ],
+      "diagnosis": [
+        "Clinical Assessment",
+        "DSM Criteria",
+        "BDD-YBOCS Scale",
+        "Differential Screening"
+      ],
+      "treatment": [
+        "Selective Serotonin Reuptake Inhibitors",
+        "Cognitive Behavioural Therapy",
+        "Exposure and Response Prevention",
+        "Antipsychotic Augmentation"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "EXP1-body-dysmorphic-disorder-PAEDS",
+    "name": "Body dysmorphic disorder",
+    "etiology": [
+      "{{Heritable vulnerability shared with the obsessive-compulsive disease spectrum}}",
+      "{{Abnormal visual processing characterised by local detail bias over global feature integration}}",
+      "{{Adverse childhood experiences including teasing, appearance-related trauma, and perfectionism}}"
+    ],
+    "pathogenesis": "{{Neurofunctional alterations involve aberrant connectivity between visual processing regions (extrastriate cortex) and frontostriatal networks. Deficits in executive function and contextual perceptual synthesis foster distorted self-perception, hyper-focus on perceived minor imperfections, and compulsive safety-seeking behaviours.}}",
+    "morphology": "{{No gross macroscopic or microscopic neuropathological lesions exist. Neuroimaging studies show volume differences in the orbitofrontal cortex and caudate nucleus alongside abnormal visual-evoked potentials, without associated diagnostic histopathological alterations.}}",
+    "clinicalFeatures": "{{Characterised by severe preoccupation with one or more nonexistent or slight defects in physical appearance (commonly skin, hair, nose, or body shape). Individuals engage in repetitive, time-consuming behaviours such as mirror-checking, skin-picking, camouflaging, and reassurance-seeking. Insight ranges from good to absent (delusional). Red flags include profound social isolation, unnecessary aesthetic surgeries, severe depressive decompensation, and prominent suicidality.}}",
+    "diagnosis": "{{Clinical diagnosis requires preoccupation with perceived defects not observable or appearing slight to others, causing significant distress or functional impairment, and repetitive behaviours. It must be differentiated from eating disorders, major depressive disorder, social anxiety disorder, and obsessive-compulsive disorder. Standardised rating scales (e.g., Yale-Brown Obsessive Compulsive Scale modified for BDD) aid clinical quantification.}}",
+    "treatment": "{{Pharmacological management involves selective serotonin reuptake inhibitors (such as fluoxetine, sertraline, or escitalopram). For treatment-refractory cases, second-generation antipsychotics (such as aripiprazole) may be considered as augmenting agents under psychiatric guidance.}}",
+    "management": "{{Cognitive behavioural therapy tailored specifically for body dysmorphic disorder, incorporating exposure with response prevention and perceptual retraining, is the premier psychotherapeutic intervention. Surgical, dermatological, and aesthetic procedures should be actively discouraged as they invariably fail to resolve distress. Urgent crisis escalation is required for active suicidal ideation.}}",
+    "prognosis": "{{Typically a chronic disorder with fluctuating severity. Early identification and adherence to intensive cognitive and pharmacological therapies improve functional outcomes, but rates of relapse and persistent disability remain high if left untreated.}}",
+    "notes": "{{Patients frequently seek cosmetic or dermatological procedures rather than psychiatric help; aesthetic procedures almost never satisfy the underlying preoccupation and can worsen symptoms. Needs-review.}}",
+    "filters": {
+      "etiology": [
+        "Neurobiological",
+        "Obsessive-Compulsive Spectrum",
+        "Perceptual Deficit",
+        "Psychological"
+      ],
+      "clinical": [
+        "Appearance Preoccupation",
+        "Mirror Checking",
+        "Skin Picking",
+        "Social Avoidance"
+      ],
+      "diagnosis": [
+        "Clinical Assessment",
+        "DSM Criteria",
+        "BDD-YBOCS Scale",
+        "Differential Screening"
+      ],
+      "treatment": [
+        "Selective Serotonin Reuptake Inhibitors",
+        "Cognitive Behavioural Therapy",
+        "Exposure and Response Prevention",
+        "Antipsychotic Augmentation"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "EXP1-hoarding-disorder",
+    "name": "Hoarding disorder",
+    "etiology": [
+      "{{Substantial genetic heritability with family aggregation distinct from classic OCD}}",
+      "{{Executive cognitive dysfunction involving categorisation, decision-making, and memory encoding deficits}}",
+      "{{Emotional vulnerability and trauma resulting in exaggerated sentimental attachment to inanimate possessions}}"
+    ],
+    "pathogenesis": "{{Involves neurocognitive deficits in frontostriatal and anterior cingulate networks mediating salience attribution, categorisation, and emotional regulation. Discarding items triggers intense distress associated with perceived loss of utility, emotional security, or memory, leading to active avoidance of discarding and progressive environmental clutter.}}",
+    "morphology": "{{No diagnostic macroscopic or microscopic structural cerebral lesion is identifiable. Associated physical manifestations relate to environmental hazards, including toxic mould exposure, insect/rodent infestations, severe physical trauma from falling debris, and neglect-associated dermatological or nutritional sequelae.}}",
+    "clinicalFeatures": "{{Persistent difficulty discarding or parting with possessions regardless of their actual value, driven by a perceived need to save items and distress associated with discarding. This leads to the accumulation of clutter that congests and compromises active living spaces. Insight is frequently poor. Red flags include extreme squalor, fire hazards, blocked egress routes, vermin infestation, and severe self-neglect.}}",
+    "diagnosis": "{{Clinical diagnosis requires persistent difficulty parting with possessions resulting in cluttered living areas compromising their intended use, not explained by another medical condition (e.g., neurocognitive disorders, brain injury) or mental disorder. Multi-agency environmental hoarding assessment tools (such as the Clutter Image Scale) assist in grading environmental severity and functional risk.}}",
+    "treatment": "{{Pharmacotherapy is generally secondary; selective serotonin reuptake inhibitors (such as sertraline or venlafaxine) may be trialled, particularly when comorbid anxiety or depression is present, though response is often modest compared to other obsessive-compulsive spectrum conditions.}}",
+    "management": "{{Specialised cognitive behavioural therapy targeting hoarding disorder (including decision-making training, cognitive restructuring, and in-home exposure to sorting and discarding) is the primary intervention. Collaborative multi-agency management involving adult social care, environmental health, and fire services is essential. Forced clearance should be avoided where possible as it leads to rapid relapse and severe distress.}}",
+    "prognosis": "{{A chronic, progressive condition that typically worsens across successive decades of life. Complete recovery is uncommon, but targeted psycho-behavioural and environmental interventions can improve living conditions, reduce safety risks, and preserve independent living.}}",
+    "notes": "{{Avoid unilateral forced cleanouts without ongoing psychotherapy; they almost always cause extreme psychological trauma and trigger rapid re-hoarding to pre-clean levels or worse. Needs-review.}}",
+    "filters": {
+      "etiology": [
+        "Neurocognitive",
+        "Genetic",
+        "Attachment Trauma",
+        "Executive Dysfunction"
+      ],
+      "clinical": [
+        "Clutter Accumulation",
+        "Discarding Difficulty",
+        "Poor Insight",
+        "Living Space Compromise"
+      ],
+      "diagnosis": [
+        "Clinical Evaluation",
+        "Clutter Image Scale",
+        "Environmental Assessment",
+        "Cognitive Screening"
+      ],
+      "treatment": [
+        "Cognitive Behavioural Therapy",
+        "Selective Serotonin Reuptake Inhibitors",
+        "Multi-Agency Support",
+        "Harm Reduction"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "EXP1-narcissistic-personality-disorder",
+    "name": "Narcissistic personality disorder",
+    "etiology": [
+      "{{Heritable temperament traits interacting with dysfunctional early caregiving environments}}",
+      "{{Parental overvaluation, excessive indulgence, or alternatively cold, rejectionist parenting}}",
+      "{{Psychological defence mechanisms shielding deep-seated fragile self-esteem and shame vulnerability}}"
+    ],
+    "pathogenesis": "{{Rooted in structural dysfunction of self-esteem regulation and empathy circuitry, specifically within the anterior insula and medial prefrontal cortex. The individual relies on grandiose compensatory fantasies and interpersonal exploitation to protect a deeply vulnerable, shame-prone inner self from feelings of worthlessness.}}",
+    "morphology": "{{No focal gross macroscopic or microscopic neuropathological lesions exist. Structural and functional imaging reveals reduced gray matter volume in the anterior insula and altered default mode network connectivity during empathy-eliciting tasks, but these do not serve as diagnostic criteria.}}",
+    "clinicalFeatures": "{{A pervasive pattern of grandiosity, need for excessive admiration, and lack of empathy starting by early adulthood. Features include preoccupation with fantasies of unlimited success, sense of entitlement, arrogance, envy, and interpersonal exploitation. Manifests in grandiose (overt) or vulnerable (covert) forms. Red flags include profound narcissistic rage, severe depression, and suicidal crises triggered by perceived failure, rejection, or status loss.}}",
+    "diagnosis": "{{Established via comprehensive psychiatric and personality evaluation matching DSM-5-TR or ICD-11 criteria. Must be distinguished from antisocial, histrionic, and borderline personality disorders, as well as bipolar mania and substance use disorders. Structured diagnostic interviews (e.g., SCID-5-PD) can assist in differentiating trait pathology from affective illness.}}",
+    "treatment": "{{There are no approved specific medications for narcissistic personality disorder. Psychotropic medications, such as selective serotonin reuptake inhibitors (e.g., fluoxetine) or mood stabilisers, are strictly reserved for managing comorbid affective, anxiety, or impulse-control symptoms under specialist supervision.}}",
+    "management": "{{Long-term psychodynamic psychotherapy, transference-focused psychotherapy, or mentalisation-based therapy represent the primary treatment modalities. Focus is placed on establishing a durable therapeutic alliance, addressing narcissistic vulnerability, and expanding empathic capacity. Acute crisis planning and suicide risk monitoring are essential during periods of severe ego injury.}}",
+    "prognosis": "{{Generally persistent and difficult to treat due to poor insight, ego-syntonic pathology, and frequent premature termination of therapy. Modest gradual softening of maladaptive traits may occur over the lifespan, especially when motivated by significant life events or meaningful therapeutic engagement.}}",
+    "notes": "{{Patients presenting with acute suicidal crises following a severe blow to self-esteem ('narcissistic mortification') require high-vigilance monitoring despite appearing emotionally detached or disdainful. Needs-review.}}",
+    "filters": {
+      "etiology": [
+        "Developmental",
+        "Psychological Defence",
+        "Genetic",
+        "Environmental"
+      ],
+      "clinical": [
+        "Grandiosity",
+        "Need for Admiration",
+        "Lack of Empathy",
+        "Entitlement"
+      ],
+      "diagnosis": [
+        "Personality Assessment",
+        "SCID-5-PD",
+        "Clinical Evaluation",
+        "Differential Diagnosis"
+      ],
+      "treatment": [
+        "Psychodynamic Psychotherapy",
+        "Mentalisation-Based Therapy",
+        "Transference-Focused Therapy",
+        "Comorbidity Management"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "EXP1-obsessive-compulsive-personality-disorder",
+    "name": "Obsessive-compulsive personality disorder",
+    "etiology": [
+      "{{Substantial genetic predisposition influencing compulsive and perfectionistic personality traits}}",
+      "{{Over-controlling, rigid, or excessively demanding parenting styles during childhood development}}",
+      "{{Cognitive schemas characterised by intolerance of uncertainty, perfectionism, and excessive moral stringency}}"
+    ],
+    "pathogenesis": "{{Involves aberrant frontostriatal and orbitofrontal connectivity leading to hyperactive error-monitoring signals and excessive cognitive control. A deep-seated drive to maintain emotional safety manifests as rigid behavioural inflexibility, hyper-morality, and inability to delegate tasks or tolerate imperfect outcomes.}}",
+    "morphology": "{{No gross anatomical or microscopic neuropathological alterations are observed. Functional neuroimaging reveals heightened frontoparietal and orbitofrontal engagement during cognitive flexibility and set-shifting tasks, reflecting neural inefficiency in behavioural adaptation.}}",
+    "clinicalFeatures": "{{A pervasive pattern of preoccupation with orderliness, perfectionism, and mental and interpersonal control, at the expense of flexibility, openness, and efficiency. Patients present with meticulous attention to rules, lists, and schedules; reluctance to delegate; stubbornness; miserliness; and excessive devotion to work excluding leisure. Distinct from OCD, these patterns are ego-syntonic. Red flags include severe burnout, interpersonal isolation, secondary depressive episodes, and cardiovascular stress.}}",
+    "diagnosis": "{{Diagnosis is clinical based on established criteria (DSM-5-TR, ICD-11) demonstrating pervasive rigid perfectionism across multiple settings. Critical differential diagnosis includes obsessive-compulsive disorder (where intrusions are ego-dystonic), autistic spectrum conditions, and other cluster C personality disorders. Validated personality inventories and clinical interviews clarify the diagnosis.}}",
+    "treatment": "{{No primary pharmacotherapy exists for the core personality structure. Selective serotonin reuptake inhibitors (such as sertraline or escitalopram) or serotonin-noradrenaline reuptake inhibitors (such as venlafaxine) may be prescribed to treat co-occurring depressive disorders or severe anxiety under medical supervision.}}",
+    "management": "{{Cognitive behavioural therapy focused on perfectionism, cognitive flexibility, and tolerance of uncertainty is the mainstay of psychological care. Schema therapy and psychodynamic therapy are also beneficial. Clinicians should foster self-compassion and balance between work and life, while monitoring for secondary depressive illness.}}",
+    "prognosis": "{{Typically stable and chronic throughout adult life. While traits often promote academic or occupational success early on, rigidity and interpersonal friction often cause significant marital and occupational strain later in life, with heightened vulnerability to chronic depression.}}",
+    "notes": "{{Distinguish OCPD from OCD: in OCPD, traits are ego-syntonic (viewed as correct, rational, and desirable), whereas in OCD, obsessions and compulsions are typically distressing and ego-dystonic. Needs-review.}}",
+    "filters": {
+      "etiology": [
+        "Genetic",
+        "Developmental",
+        "Cognitive Vulnerability",
+        "Personality"
+      ],
+      "clinical": [
+        "Perfectionism",
+        "Orderliness",
+        "Rigidity",
+        "Reluctance to Delegate"
+      ],
+      "diagnosis": [
+        "Clinical Assessment",
+        "DSM-5-TR Criteria",
+        "Personality Inventories",
+        "Differential Evaluation"
+      ],
+      "treatment": [
+        "Cognitive Behavioural Therapy",
+        "Schema Therapy",
+        "Selective Serotonin Reuptake Inhibitors",
+        "Supportive Psychotherapy"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "EXP1-avoidant-restrictive-food-intake-disorder",
+    "name": "Avoidant/restrictive food intake disorder",
+    "etiology": [
+      "{{Sensory hyper-reactivity to taste, texture, smell, or appearance of foods}}",
+      "{{Conditioned fear avoidance following aversive oral events (e.g., choking, vomiting, painful dysphagia)}}",
+      "{{Neurodevelopmental conditions such as autism spectrum disorder and attention-deficit/hyperactivity disorder}}"
+    ],
+    "pathogenesis": "{{Driven by heightened somatosensory sensitivity and insular cortex dysfunction in gustatory processing, or by amygdala-mediated fear conditioning following an acute gastrointestinal or choking episode. Food restriction occurs in the absence of shape or weight concerns, leading to caloric and micronutrient deficiencies.}}",
+    "morphology": "{{No primary structural brain abnormalities exist. Pathological findings stem from malnutrition and micronutrient depletion, including muscle wasting, loss of subcutaneous adipose tissue, osteopenia, marrow hypoplasia (gelatinous transformation), and secondary organ atrophy (such as left ventricular hypoplasia).}}",
+    "clinicalFeatures": "{{Persistent failure to meet appropriate nutritional or energy needs. Manifests as lack of interest in eating, avoidance based on sensory characteristics, or fear of aversive consequences (e.g., choking, vomiting). Causes significant weight loss, nutritional deficiency, dependence on enteral feeding/oral supplements, or marked psychosocial impairment. Red flags include bradycardia, postural hypotension, hypothermia, electrolyte derangement, and faltering growth in children.}}",
+    "diagnosis": "{{Clinical diagnosis requires persistent food intake restriction causing substantial weight loss, nutritional deficiency, or oral nutritional supplement dependence, without distorted body image or intentional weight-loss behaviours. Exclude anorexia nervosa, major depression, gastrointestinal pathology (e.g., coeliac disease, eosinophilic oesophagitis), and systemic illness with appropriate blood tests, coeliac serology, and endoscopic workup when indicated.}}",
+    "treatment": "{{Medical stabilisation requires nutritional rehabilitation, oral nutritional supplements, or nasogastric enteral feeding under specialist dietetic supervision. Pharmacological options are adjunctive and specialist-led, including atypical antipsychotics (such as olanzapine) to alleviate acute mealtime anxiety or cyproheptadine to stimulate appetite.}}",
+    "management": "{{Multidisciplinary care involves feeding therapy, speech and language therapy (for sensory/oral-motor processing), and specialised cognitive behavioural therapy adapted for ARFID (incorporating graded sensory exposure and desensitisation). Family-based treatment approaches are critical for paediatric patients. Inpatient admission is indicated for cardiovascular instability or severe malnutrition.}}",
+    "prognosis": "{{Prognosis varies by subtype: fear-based presentations often resolve rapidly with targeted exposure therapy, whereas sensory-based avoidance linked to neurodivergence is more chronic and requires long-term accommodations and nutritional support.}}",
+    "notes": "{{Unlike anorexia nervosa, ARFID involves zero body shape or weight concerns; restricting food intake is driven strictly by sensory aversion, lack of interest, or fear of choking/vomiting. Needs-review.}}",
+    "filters": {
+      "etiology": [
+        "Sensory Processing",
+        "Conditioned Fear",
+        "Neurodevelopmental",
+        "Nutritional"
+      ],
+      "clinical": [
+        "Selective Eating",
+        "Nutritional Deficiency",
+        "Weight Loss",
+        "Fear of Choking"
+      ],
+      "diagnosis": [
+        "Clinical Diagnostic Criteria",
+        "Dietary Intake Assessment",
+        "Nutritional Labs",
+        "Exclusionary Endoscopy"
+      ],
+      "treatment": [
+        "Dietetic Rehabilitation",
+        "Exposure Therapy",
+        "Cognitive Behavioural Therapy",
+        "Nutritional Supplements"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "EXP1-avoidant-restrictive-food-intake-disorder-PAEDS",
+    "name": "Avoidant/restrictive food intake disorder",
+    "etiology": [
+      "{{Sensory hyper-reactivity to taste, texture, smell, or appearance of foods}}",
+      "{{Conditioned fear avoidance following aversive oral events (e.g., choking, vomiting, painful dysphagia)}}",
+      "{{Neurodevelopmental conditions such as autism spectrum disorder and attention-deficit/hyperactivity disorder}}"
+    ],
+    "pathogenesis": "{{Driven by heightened somatosensory sensitivity and insular cortex dysfunction in gustatory processing, or by amygdala-mediated fear conditioning following an acute gastrointestinal or choking episode. Food restriction occurs in the absence of shape or weight concerns, leading to caloric and micronutrient deficiencies.}}",
+    "morphology": "{{No primary structural brain abnormalities exist. Pathological findings stem from malnutrition and micronutrient depletion, including muscle wasting, loss of subcutaneous adipose tissue, osteopenia, marrow hypoplasia (gelatinous transformation), and secondary organ atrophy (such as left ventricular hypoplasia).}}",
+    "clinicalFeatures": "{{Persistent failure to meet appropriate nutritional or energy needs. Manifests as lack of interest in eating, avoidance based on sensory characteristics, or fear of aversive consequences (e.g., choking, vomiting). Causes significant weight loss, nutritional deficiency, dependence on enteral feeding/oral supplements, or marked psychosocial impairment. Red flags include bradycardia, postural hypotension, hypothermia, electrolyte derangement, and faltering growth in children.}}",
+    "diagnosis": "{{Clinical diagnosis requires persistent food intake restriction causing substantial weight loss, nutritional deficiency, or oral nutritional supplement dependence, without distorted body image or intentional weight-loss behaviours. Exclude anorexia nervosa, major depression, gastrointestinal pathology (e.g., coeliac disease, eosinophilic oesophagitis), and systemic illness with appropriate blood tests, coeliac serology, and endoscopic workup when indicated.}}",
+    "treatment": "{{Medical stabilisation requires nutritional rehabilitation, oral nutritional supplements, or nasogastric enteral feeding under specialist dietetic supervision. Pharmacological options are adjunctive and specialist-led, including atypical antipsychotics (such as olanzapine) to alleviate acute mealtime anxiety or cyproheptadine to stimulate appetite.}}",
+    "management": "{{Multidisciplinary care involves feeding therapy, speech and language therapy (for sensory/oral-motor processing), and specialised cognitive behavioural therapy adapted for ARFID (incorporating graded sensory exposure and desensitisation). Family-based treatment approaches are critical for paediatric patients. Inpatient admission is indicated for cardiovascular instability or severe malnutrition.}}",
+    "prognosis": "{{Prognosis varies by subtype: fear-based presentations often resolve rapidly with targeted exposure therapy, whereas sensory-based avoidance linked to neurodivergence is more chronic and requires long-term accommodations and nutritional support.}}",
+    "notes": "{{Unlike anorexia nervosa, ARFID involves zero body shape or weight concerns; restricting food intake is driven strictly by sensory aversion, lack of interest, or fear of choking/vomiting. Needs-review.}}",
+    "filters": {
+      "etiology": [
+        "Sensory Processing",
+        "Conditioned Fear",
+        "Neurodevelopmental",
+        "Nutritional"
+      ],
+      "clinical": [
+        "Selective Eating",
+        "Nutritional Deficiency",
+        "Weight Loss",
+        "Fear of Choking"
+      ],
+      "diagnosis": [
+        "Clinical Diagnostic Criteria",
+        "Dietary Intake Assessment",
+        "Nutritional Labs",
+        "Exclusionary Endoscopy"
+      ],
+      "treatment": [
+        "Dietetic Rehabilitation",
+        "Exposure Therapy",
+        "Cognitive Behavioural Therapy",
+        "Nutritional Supplements"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "EXP1-tardive-dyskinesia",
+    "name": "Tardive dyskinesia",
+    "etiology": [
+      "{{Prolonged exposure to dopamine receptor-blocking agents including first- and second-generation antipsychotics}}",
+      "{{Chronic exposure to antiemetic dopamine antagonists such as metoclopramide or prochlorperazine}}",
+      "{{Genetic polymorphisms influencing dopamine receptor turnover, vesicular transport, and oxidative stress pathways}}"
+    ],
+    "pathogenesis": "{{Prolonged blockade of postsynaptic dopamine D2 receptors within the nigrostriatal pathway leads to receptor up-regulation and hypersensitivity. Concurrently, neurotoxic oxidative stress, free radical generation, and progressive loss of striatal GABAergic interneurons produce an uninhibited, hyperkinetic hyperdopaminergic motor output.}}",
+    "morphology": "{{Routine post-mortem neuropathology rarely shows macroscopic lesions. Histological and electron-microscopic findings demonstrate subtle degeneration of striatal GABAergic interneurons, striatal synaptosomal modifications, and signs of chronic oxidative neuronal injury in the basal ganglia.}}",
+    "clinicalFeatures": "{{Characterised by delayed-onset, involuntary, repetitive, choreiform, athetoid, or stereotypic movements. Classically affects the orofacial musculature (lip smacking, tongue protrusion, chewing, facial grimacing), but may involve the trunk, limbs (piano-playing fingers), and respiratory muscles. Movements increase with stress and abate during sleep. Red flags include severe dysarthria, progressive dysphagia with aspiration risk, and respiratory dyskinesia causing dyspnoea.}}",
+    "diagnosis": "{{Diagnosis requires clinical observation of characteristic choreoathetoid movements persisting after at least several months of dopamine receptor antagonist exposure (shorter in elderly individuals). Structured assessment using the Abnormal Involuntary Movement Scale (AIMS) is standard. Differentiate from acute dystonia, parkinsonian tremor, akathisia, Huntington disease, and Wilson disease.}}",
+    "treatment": "{{First-line medical treatment involves vesicular monoamine transporter 2 (VMAT2) inhibitors (such as deutetrabenazine or valbenazine). Antipsychotic regimens should be systematically reviewed under specialist guidance, often tapering the offending agent or switching to a lower-affinity antipsychotic (such as clozapine or quetiapine). Anticholinergics should be discontinued as they exacerbate dyskinesia.}}",
+    "management": "{{Regular baseline and periodic longitudinal screening using the AIMS scale is mandatory for all individuals on prolonged neuroleptic therapy. Speech and language evaluation for swallowing safety and dental assessments are indicated in severe orofacial involvement. In refractory severe tardive dystonia, deep brain stimulation of the globus pallidus internus can be considered.}}",
+    "prognosis": "{{May be irreversible even following discontinuation of the causative dopamine antagonist. Early detection and prompt therapeutic adjustment or introduction of VMAT2 inhibitors improve the likelihood of symptom stabilisation or regression, but persistent movement dysfunction is common.}}",
+    "notes": "{{Anticholinergic medications (e.g., procyclidine) prescribed for parkinsonian side-effects worsen tardive dyskinesia and must be tapered off when tardive movements appear. Needs-review.}}",
+    "filters": {
+      "etiology": [
+        "Iatrogenic",
+        "Dopamine Antagonism",
+        "Neurotoxicity",
+        "Pharmacological"
+      ],
+      "clinical": [
+        "Orofacial Dyskinesia",
+        "Choreoathetosis",
+        "Tongue Protrusion",
+        "Involuntary Movements"
+      ],
+      "diagnosis": [
+        "AIMS Examination",
+        "Medication History",
+        "Neurological Assessment",
+        "Differential Workup"
+      ],
+      "treatment": [
+        "VMAT2 Inhibitors",
+        "Antipsychotic Rationalisation",
+        "Clozapine Switch",
+        "Deep Brain Stimulation"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "EXP1-prolonged-grief-disorder",
+    "name": "Prolonged grief disorder",
+    "etiology": [
+      "{{Bereavement involving the death of a person close to the bereaved (e.g., child, partner, sudden or violent loss)}}",
+      "{{Insecure attachment styles and high emotional dependency on the deceased individual}}",
+      "{{Pre-existing vulnerability to anxiety, depressive illness, or lack of social support systems}}"
+    ],
+    "pathogenesis": "{{Involves failure of the normal biobehavioural transition from acute grief to integrated grief. Neural mechanisms show persistent hyper-activation of reward-craving circuitry (nucleus accumbens) upon exposure to deceased-related cues, alongside impaired emotional processing within the ventral striatum and medial prefrontal cortex, hindering emotional restructuring.}}",
+    "morphology": "{{No structural brain alterations or characteristic histopathological features exist. Secondary systemic physiological changes may include elevated inflammatory cytokines, autonomic hyperarousal, and cardiovascular strain consistent with chronic psychological stress.}}",
+    "clinicalFeatures": "{{Intense yearning, longing, or persistent preoccupation with the deceased, lasting at least 12 months post-loss (or 6 months under ICD-11). Accompanied by intense emotional pain, identity disruption, disbelief, avoidance of reminders, feeling life is meaningless, and profound loneliness. Symptoms significantly exceed cultural or religious norms. Red flags include active suicidal ideation, desire to die to join the deceased, and total self-neglect.}}",
+    "diagnosis": "{{Clinical diagnosis requires persistent, pervasive, and disabling yearning or preoccupation with the deceased persisting beyond accepted cultural or temporal norms (12 months post-bereavement in DSM-5-TR, 6 months in ICD-11). Must be formally differentiated from uncomplicated bereavement, major depressive disorder, and post-traumatic stress disorder using structured clinical interviews.}}",
+    "treatment": "{{Pharmacotherapy is strictly adjunctive; selective serotonin reuptake inhibitors (such as sertraline or escitalopram) or serotonin-noradrenaline reuptake inhibitors may be prescribed under psychiatric care to treat co-occurring clinical depression or severe generalized anxiety, though they do not resolve core yearning.}}",
+    "management": "{{Prolonged Grief Disorder Therapy (PGDT), a specialised manualised cognitive behavioural intervention incorporating exposure techniques, narrative processing, and re-engagement with life goals, represents the gold-standard treatment. Regular monitoring of suicidal risk, bereavement support groups, and strengthening interpersonal social networks are integral components of holistic management.}}",
+    "prognosis": "{{Without treatment, prolonged grief disorder tends to run a chronic, unremitting course, leading to severe functional impairment, physical morbidity, and increased mortality from suicide or cardiovascular events. Specialist psychotherapy produces robust, durable clinical improvement.}}",
+    "notes": "{{Unlike major depression where negative feelings are diffuse and guilt-centred, distress in prolonged grief is specifically tethered to the deceased, yearning, and loss-related cues. Needs-review.}}",
+    "filters": {
+      "etiology": [
+        "Bereavement",
+        "Attachment Trauma",
+        "Sudden Loss",
+        "Psychological"
+      ],
+      "clinical": [
+        "Persistent Yearning",
+        "Emotional Pain",
+        "Identity Disruption",
+        "Social Detachment"
+      ],
+      "diagnosis": [
+        "Clinical Diagnostic Criteria",
+        "Prolonged Grief Scale",
+        "Depression Differential",
+        "Psychiatric Evaluation"
+      ],
+      "treatment": [
+        "Prolonged Grief Therapy",
+        "Cognitive Behavioural Therapy",
+        "Selective Serotonin Reuptake Inhibitors",
+        "Bereavement Support"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "EXP1-specific-learning-disorder",
+    "name": "Specific learning disorder",
+    "etiology": [
+      "{{High polygenic heritability affecting early neurodevelopmental language and numerical processing}}",
+      "{{Atypical prenatal or perinatal brain development (e.g., prematurity, low birth weight, prenatal nicotine exposure)}}",
+      "{{Environmental interactions including early childhood linguistic deprivation and inadequate educational opportunities}}"
+    ],
+    "pathogenesis": "{{Involves abnormal neurodevelopmental organisation of specialized cortical networks. Reading deficits (dyslexia) relate to aberrant connectivity within left temporoparietal and occipitotemporal regions mediating phonological decoding. Impairments in mathematics (dyscalculia) reflect structural and functional anomalies in the intraparietal sulcus and associated parietofrontal calculation circuits.}}",
+    "morphology": "{{No gross macroscopic structural lesions are visible on routine clinical imaging. Post-mortem cytoarchitectural studies reveal subtle microscopic focal cortical ectopias and dysplasias, primarily localized to perisylvian and left temporoparietal cortical regions.}}",
+    "clinicalFeatures": "{{Persistent difficulties learning and using key academic skills, manifesting in reading (inaccurate or slow and effortful word reading, poor comprehension), written expression (poor spelling, grammatical inaccuracy), or mathematics (poor number sense, memorisation of arithmetic facts, mathematical reasoning). Skills are substantially below expectations for age despite standard schooling. Red flags include emerging school refusal, severe anxiety, secondary behavioural outbursts, and depressive withdrawal.}}",
+    "diagnosis": "{{Multidisciplinary assessment combining standardised psychoeducational achievement testing, cognitive ability measures, and developmental history. Diagnosis requires academic difficulties persisting for at least six months despite targeted educational interventions, not better explained by sensory impairment, intellectual disability, neurological disease, or severe psychosocial adversity.}}",
+    "treatment": "{{Direct pharmacotherapy is not indicated for the primary learning disorder. Psychostimulants (such as methylphenidate or lisdexamfetamine) or selective noradrenaline reuptake inhibitors (such as atomoxetine) may be indicated to manage comorbid attention-deficit/hyperactivity disorder under paediatric or child psychiatric guidance.}}",
+    "management": "{{Individualised educational programmes (IEPs) offering structured, phonics-based multisensory reading instruction or specialized numeracy interventions are essential. School-based accommodations include extra time in examinations, assistive reading technologies, and speech and language therapy. Psychological support should target secondary emotional distress, anxiety, and low self-esteem.}}",
+    "prognosis": "{{A lifelong neurodevelopmental condition. With early evidence-based remedial education and appropriate environmental adjustments, individuals often achieve normal educational and vocational potential; unaddressed cases risk chronic underachievement, early school dropout, and secondary affective disorders.}}",
+    "notes": "{{Never diagnose a learning disorder without formal audiometric and visual acuity testing to exclude unrecognised primary sensory deficits as the underlying cause. Needs-review.}}",
+    "filters": {
+      "etiology": [
+        "Neurodevelopmental",
+        "Genetic",
+        "Perinatal Factors",
+        "Cognitive Vulnerability"
+      ],
+      "clinical": [
+        "Dyslexia",
+        "Dyscalculia",
+        "Academic Underachievement",
+        "Effortful Reading"
+      ],
+      "diagnosis": [
+        "Psychoeducational Testing",
+        "Cognitive Assessment",
+        "Sensory Screening",
+        "Multidisciplinary Review"
+      ],
+      "treatment": [
+        "Individualised Educational Programme",
+        "Multisensory Remediations",
+        "Assistive Technology",
+        "Comorbidity Management"
+      ]
+    },
+    "population": "paediatric"
   }
 ]

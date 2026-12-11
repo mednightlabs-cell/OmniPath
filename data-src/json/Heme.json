@@ -7426,5 +7426,603 @@
       ]
     },
     "population": "adult"
+  },
+  {
+    "id": "EXP1-hairy-cell-leukaemia",
+    "name": "Hairy cell leukaemia",
+    "etiology": [
+      "{{Somatic activating BRAF V600E point mutation in virtually all cases}}",
+      "{{Clonal mature B-cell lymphoproliferative disorder}}",
+      "{{Occasional variant cases lacking BRAF mutation with MAP2K1 mutations}}"
+    ],
+    "pathogenesis": "{{Constitutive activation of the RAF-MEK-ERK mitogen-activated protein kinase signalling pathway driven by the BRAF V600E mutation leads to uncontrolled mature B-cell proliferation, survival, and characteristic cytoplasmic projections. Neoplastic B cells infiltrate the red pulp of the spleen and bone marrow, inducing marked reticulin fibrosis via autocrine production of transforming growth factor-beta and basic fibroblast growth factor, culminating in marrow failure and hypersplenism.}}",
+    "morphology": "{{Peripheral blood smear shows small-to-medium mature lymphoid cells with abundant pale blue cytoplasm, circumferential fine hair-like cytoplasmic projections, and eccentric round-to-oval nuclei with spongy chromatin. Bone marrow aspirate characteristically yields a dry tap; trephine biopsy demonstrates a diffuse, interstitial, or patchy infiltrate with wide intercellular spacing producing a distinctive fried-egg appearance against reticulin-dense stroma.}}",
+    "clinicalFeatures": "{{Typically presents in middle-aged to elderly males with progressive fatigue, lethargy, recurrent pyogenic or atypical mycobacterial infections, or easy bruising secondary to pancytopenia. Marked splenomegaly, often massive and causing left upper quadrant fullness or early satiety, is present in the vast majority of cases, whereas peripheral lymphadenopathy is conspicuously absent. Profound monocytopenia is an early and characteristic haematological hallmark.}}",
+    "diagnosis": "{{Definitive diagnosis requires flow cytometry of peripheral blood or bone marrow showing mature clonal B cells positive for CD19, CD20, and CD22, with bright expression of CD11c, CD25, CD103, and CD123. Bone marrow trephine core biopsy with immunohistochemistry is essential and demonstrates tartrate-resistant acid phosphatase (TRAP) and annexin A1 positivity alongside BRAF V600E expression. Important differentials include hairy cell leukaemia-variant (annexin A1 and CD25 negative), splenic marginal zone lymphoma, and mantle cell lymphoma.}}",
+    "treatment": "{{Purine nucleoside analogues (e.g. cladribine, pentostatin) constitute the first-line therapy per local formulary/guideline. Anti-CD20 monoclonal antibodies (e.g. rituximab) may be combined with purine analogues for relapsed or refractory disease per local formulary/guideline. Targeted BRAF inhibitors (e.g. vemurafenib) with or without MEK inhibitors are indicated for multiply relapsed or refractory disease failing standard purine analogue regimens per local formulary/guideline. Splenectomy remains an option for palliation of refractory cytopenias or massive symptomatic splenomegaly per local formulary/guideline.}}",
+    "management": "{{Perform baseline staging including full blood count, renal and liver function panels, and screening for latent infections (hepatitis B, hepatitis C, tuberculosis). Routine long-term surveillance with clinical review and full blood counts is indicated following treatment due to the lifelong risk of late relapse. Provide opportunistic infection prophylaxis (e.g. co-trimoxazole, aciclovir) and irradiated cellular blood products during and after purine analogue therapy to prevent transfusion-associated graft-versus-host disease.}}",
+    "prognosis": "{{Prognosis is generally excellent with first-line purine analogue therapy yielding overall response rates exceeding 90% and median complete remission durations of greater than ten years. Relapse occurs in approximately 30-40% of patients over extended follow-up but patients typically retain sensitivity to re-treatment. A small subset exhibits variant histology or unmutated IGHV status, conferring an aggressive course and poorer durability of remission.}}",
+    "notes": "{{Profound isolated monocytopenia accompanying cytopenias and massive splenomegaly without significant peripheral lymphadenopathy is a classic clue pointing specifically to hairy cell leukaemia.}}",
+    "filters": {
+      "etiology": [
+        "BRAF V600E mutation",
+        "Mature B-cell neoplasm"
+      ],
+      "clinical": [
+        "Massive splenomegaly",
+        "Pancytopenia",
+        "Opportunistic infections"
+      ],
+      "diagnosis": [
+        "Flow cytometry (CD103, CD25, CD11c, CD123)",
+        "Bone marrow trephine with annexin A1",
+        "BRAF V600E mutation testing"
+      ],
+      "treatment": [
+        "Purine nucleoside analogues",
+        "Anti-CD20 monoclonal antibodies",
+        "BRAF inhibitors"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "EXP1-burkitt-lymphoma",
+    "name": "Burkitt lymphoma",
+    "etiology": [
+      "{{Endemic form strongly associated with latent Epstein-Barr virus (EBV) infection}}",
+      "{{Sporadic form with occasional EBV association}}",
+      "{{Immunodeficiency-associated form predominantly arising in HIV infection}}"
+    ],
+    "pathogenesis": "{{Hallmark reciprocal chromosomal translocation t(8;14)(q24;q32) juxtaposes the MYC proto-oncogene with the immunoglobulin heavy-chain gene locus, resulting in constitutive overexpression of the MYC transcription factor; variant translocations t(2;8) and t(8;22) involve light-chain loci. Dysregulated MYC drives exceptionally rapid cell cycle progression, altered cellular metabolism, and inhibition of apoptosis, producing the fastest doubling time of any human malignancy. Synergistic EBV latent membrane protein expression fosters immortalisation and prevents apoptosis in endemic and immunodeficiency-related subtypes.}}",
+    "morphology": "{{Tissue biopsy demonstrates a diffuse, monotonous sheet of medium-sized mature lymphoid cells with round nuclei, clumped chromatin, multiple prominent basophilic nucleoli, and deeply basophilic cytoplasm containing fine lipid vacuoles. Extremely high apoptotic cell turnover with abundant tangible-body macrophages engulfing nuclear debris produces the classic 'starry-sky' architectural pattern at low-power magnification; the Ki-67 proliferative index approaches 100%.}}",
+    "clinicalFeatures": "{{Presents with an acutely expanding, rapidly doubling mass causing compressive symptoms or constitutional B symptoms (fever, drenching night sweats, weight loss). Endemic variant classically manifests as jaw, facial, or orbital swelling in children, whereas sporadic and HIV-associated forms most commonly present with rapidly progressive ileocaecal or abdominal masses, ascites, acute bowel obstruction, or gastrointestinal bleeding. Renal impairment, hyperuricaemia, and spontaneous tumour lysis syndrome are frequent and life-threatening initial presentations.}}",
+    "diagnosis": "{{Urgent excisional or core needle tissue biopsy is mandatory, showing CD19, CD20, CD10, and BCL6 positivity with strong MYC overexpression and BCL2 negativity, alongside a Ki-67 labelling index of virtually 100%. Fluorescence in situ hybridisation (FISH) confirming MYC translocation and excluding concurrent BCL2 and BCL6 rearrangements (to rule out high-grade double/triple-hit B-cell lymphoma) is diagnostic. Essential staging includes urgent serum electrolytes, LDH, urate, renal function, lumbar puncture with CSF flow cytometry, and contrast-enhanced CT or PET-CT imaging.}}",
+    "treatment": "{{Urgent pre-phase hyperhydration and hypouricaemic agents (e.g. rasburicase, allopurinol) for aggressive tumour lysis syndrome prevention per local formulary/guideline. Intensive multi-agent dose-dense immunochemotherapy (e.g. alternating regimens incorporating cyclophosphamide, vincristine, doxorubicin, methotrexate, cytarabine, and rituximab) is initiated without delay per local formulary/guideline. Mandatory central nervous system prophylaxis using intrathecal chemotherapy (e.g. methotrexate, cytarabine) or high-dose systemic agents per local formulary/guideline. Haemodialysis may be urgently required for refractory tumour lysis syndrome per local formulary/guideline.}}",
+    "management": "{{Admit immediately to a high-dependency or haematology intensive care unit with continuous telemetry and strict fluid balance monitoring. Monitor serum potassium, phosphate, calcium, uric acid, and creatinine every four to six hours during initial treatment phases. Screen for and manage concurrent human immunodeficiency virus and opportunistic infections; conduct multidisciplinary surveillance for late treatment-related toxicities, including secondary neoplasms and cardiomyopathy.}}",
+    "prognosis": "{{Highly curable despite aggressive presentation when managed with modern dose-adjusted intensive chemoimmunotherapy; paediatric long-term event-free survival exceeds 90% and adult cure rates range between 70% and 80%. Poor prognostic factors include advanced age, poor performance status, central nervous system or bone marrow involvement, and elevated baseline LDH. Patients who suffer early disease progression or relapse carry a grim prognosis, as salvage therapy is rarely curative.}}",
+    "notes": "{{Burkitt lymphoma is a medical and oncological emergency with a doubling time under 24 hours; treatment for tumour lysis syndrome prophylaxis and staging workup must proceed concurrently without delaying chemotherapy initiation.}}",
+    "filters": {
+      "etiology": [
+        "MYC translocation",
+        "Epstein-Barr virus",
+        "HIV immunodeficiency"
+      ],
+      "clinical": [
+        "Rapidly enlarging jaw or abdominal mass",
+        "Tumour lysis syndrome",
+        "High-grade B symptoms"
+      ],
+      "diagnosis": [
+        "Tissue biopsy with starry-sky pattern",
+        "FISH for MYC translocation",
+        "Ki-67 approaching 100%"
+      ],
+      "treatment": [
+        "Rasburicase tumour lysis prophylaxis",
+        "Intensive dose-dense chemoimmunotherapy",
+        "Intrathecal CNS prophylaxis"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "EXP1-burkitt-lymphoma-PAEDS",
+    "name": "Burkitt lymphoma",
+    "etiology": [
+      "{{Endemic form strongly associated with latent Epstein-Barr virus (EBV) infection}}",
+      "{{Sporadic form with occasional EBV association}}",
+      "{{Immunodeficiency-associated form predominantly arising in HIV infection}}"
+    ],
+    "pathogenesis": "{{Hallmark reciprocal chromosomal translocation t(8;14)(q24;q32) juxtaposes the MYC proto-oncogene with the immunoglobulin heavy-chain gene locus, resulting in constitutive overexpression of the MYC transcription factor; variant translocations t(2;8) and t(8;22) involve light-chain loci. Dysregulated MYC drives exceptionally rapid cell cycle progression, altered cellular metabolism, and inhibition of apoptosis, producing the fastest doubling time of any human malignancy. Synergistic EBV latent membrane protein expression fosters immortalisation and prevents apoptosis in endemic and immunodeficiency-related subtypes.}}",
+    "morphology": "{{Tissue biopsy demonstrates a diffuse, monotonous sheet of medium-sized mature lymphoid cells with round nuclei, clumped chromatin, multiple prominent basophilic nucleoli, and deeply basophilic cytoplasm containing fine lipid vacuoles. Extremely high apoptotic cell turnover with abundant tangible-body macrophages engulfing nuclear debris produces the classic 'starry-sky' architectural pattern at low-power magnification; the Ki-67 proliferative index approaches 100%.}}",
+    "clinicalFeatures": "{{Presents with an acutely expanding, rapidly doubling mass causing compressive symptoms or constitutional B symptoms (fever, drenching night sweats, weight loss). Endemic variant classically manifests as jaw, facial, or orbital swelling in children, whereas sporadic and HIV-associated forms most commonly present with rapidly progressive ileocaecal or abdominal masses, ascites, acute bowel obstruction, or gastrointestinal bleeding. Renal impairment, hyperuricaemia, and spontaneous tumour lysis syndrome are frequent and life-threatening initial presentations.}}",
+    "diagnosis": "{{Urgent excisional or core needle tissue biopsy is mandatory, showing CD19, CD20, CD10, and BCL6 positivity with strong MYC overexpression and BCL2 negativity, alongside a Ki-67 labelling index of virtually 100%. Fluorescence in situ hybridisation (FISH) confirming MYC translocation and excluding concurrent BCL2 and BCL6 rearrangements (to rule out high-grade double/triple-hit B-cell lymphoma) is diagnostic. Essential staging includes urgent serum electrolytes, LDH, urate, renal function, lumbar puncture with CSF flow cytometry, and contrast-enhanced CT or PET-CT imaging.}}",
+    "treatment": "{{Urgent pre-phase hyperhydration and hypouricaemic agents (e.g. rasburicase, allopurinol) for aggressive tumour lysis syndrome prevention per local formulary/guideline. Intensive multi-agent dose-dense immunochemotherapy (e.g. alternating regimens incorporating cyclophosphamide, vincristine, doxorubicin, methotrexate, cytarabine, and rituximab) is initiated without delay per local formulary/guideline. Mandatory central nervous system prophylaxis using intrathecal chemotherapy (e.g. methotrexate, cytarabine) or high-dose systemic agents per local formulary/guideline. Haemodialysis may be urgently required for refractory tumour lysis syndrome per local formulary/guideline.}}",
+    "management": "{{Admit immediately to a high-dependency or haematology intensive care unit with continuous telemetry and strict fluid balance monitoring. Monitor serum potassium, phosphate, calcium, uric acid, and creatinine every four to six hours during initial treatment phases. Screen for and manage concurrent human immunodeficiency virus and opportunistic infections; conduct multidisciplinary surveillance for late treatment-related toxicities, including secondary neoplasms and cardiomyopathy.}}",
+    "prognosis": "{{Highly curable despite aggressive presentation when managed with modern dose-adjusted intensive chemoimmunotherapy; paediatric long-term event-free survival exceeds 90% and adult cure rates range between 70% and 80%. Poor prognostic factors include advanced age, poor performance status, central nervous system or bone marrow involvement, and elevated baseline LDH. Patients who suffer early disease progression or relapse carry a grim prognosis, as salvage therapy is rarely curative.}}",
+    "notes": "{{Burkitt lymphoma is a medical and oncological emergency with a doubling time under 24 hours; treatment for tumour lysis syndrome prophylaxis and staging workup must proceed concurrently without delaying chemotherapy initiation.}}",
+    "filters": {
+      "etiology": [
+        "MYC translocation",
+        "Epstein-Barr virus",
+        "HIV immunodeficiency"
+      ],
+      "clinical": [
+        "Rapidly enlarging jaw or abdominal mass",
+        "Tumour lysis syndrome",
+        "High-grade B symptoms"
+      ],
+      "diagnosis": [
+        "Tissue biopsy with starry-sky pattern",
+        "FISH for MYC translocation",
+        "Ki-67 approaching 100%"
+      ],
+      "treatment": [
+        "Rasburicase tumour lysis prophylaxis",
+        "Intensive dose-dense chemoimmunotherapy",
+        "Intrathecal CNS prophylaxis"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "EXP1-diffuse-large-b-cell-lymphoma",
+    "name": "Diffuse large B-cell lymphoma",
+    "etiology": [
+      "{{De novo clonal expansion of mature antigen-experienced B cells}}",
+      "{{Histological transformation from an indolent B-cell lymphoma (e.g. follicular lymphoma, chronic lymphocytic leukaemia)}}",
+      "{{Underlying chronic immunosuppression, autoimmune disease, or severe viral coinfection (EBV, HIV)}}"
+    ],
+    "pathogenesis": "{{Originates from mature B cells arrested at various points of germinal-centre or post-germinal-centre differentiation, classified molecularly into germinal centre B-cell-like (GCB) and activated B-cell-like (ABC) subtypes. Pathogenesis involves dysregulation of transcription factors (e.g. BCL6, MYC mutations or rearrangements), constitutive activation of the nuclear factor-kappa B (NF-kB) pathway (frequently via MYD88 or CD79B mutations in the ABC subtype), and evasion of apoptosis through BCL2 overexpression. These alterations promote sustained proliferation, genomic instability, and diffuse architectural effacement of normal tissue.}}",
+    "morphology": "{{Histopathology demonstrates diffuse effacement of the normal nodal architecture by non-cleaved or cleaved large transformed lymphoid cells measuring at least twice the diameter of normal small lymphocytes. Tumour cells exhibit vesicular chromatin, prominent multiple peripheral or single central nucleoli, and moderate amounts of amphophilic cytoplasm; extensive geographic necrosis and high mitotic activity are standardly encountered.}}",
+    "clinicalFeatures": "{{Presents rapidly over weeks with an enlarging, painless, firm lymph node mass, most frequently in the neck, abdomen, or groin. Extranodal involvement occurs in up to 40% of cases, commonly manifesting as gastrointestinal obstruction, cutaneous lesions, testicular masses, or focal neurological deficits from central nervous system localisation. Systemic B symptoms (drenching night sweats, persistent unexplained fever >38°C, and unintended weight loss >10% over six months) are present in approximately one-third of individuals.}}",
+    "diagnosis": "{{Excisional or substantial core needle tissue biopsy is required; fine-needle aspiration alone is inadequate for definitive architectural and molecular subtyping. Immunohistochemistry demonstrates pan-B-cell marker positivity (CD19, CD20, CD22, CD79a, PAX5) alongside markers for cell-of-origin subtyping (CD10, BCL6, MUM1 via the Hans algorithm). Fluorescent in situ hybridisation (FISH) for MYC, BCL2, and BCL6 translocations is mandatory to identify high-grade 'double-hit' or 'triple-hit' lymphomas; baseline staging requires 18F-FDG PET-CT scan, LDH level, and CNS risk assessment.}}",
+    "treatment": "{{Combination chemoimmunotherapy (e.g. R-CHOP: rituximab, cyclophosphamide, doxorubicin, vincristine, and prednisolone, or polatuzumab vedotin with R-CHP) is the standard first-line curative regimen per local formulary/guideline. Central nervous system prophylaxis (e.g. high-dose systemic methotrexate or intrathecal chemotherapy) is indicated for patients with high CNS-IPI scores or high-risk anatomical involvement per local formulary/guideline. Salvage regimens followed by autologous stem cell transplantation or chimeric antigen receptor (CAR) T-cell therapy are utilised for primary refractory or relapsed disease per local formulary/guideline.}}",
+    "management": "{{Perform baseline cardiac assessment with echocardiography prior to anthracycline administration, alongside comprehensive viral serology (hepatitis B, hepatitis C, HIV). Re-stage with 18F-FDG PET-CT at interim and end-of-treatment intervals to determine metabolic response using the Lugano criteria (Deauville five-point scale). Post-treatment surveillance involves periodic clinical review, laboratory monitoring, and symptom-directed imaging; counsel patients on long-term risks such as secondary malignancies, cardiotoxicity, and fertility compromise.}}",
+    "prognosis": "{{Approximately 60-70% of patients achieve long-term disease-free survival and cure with standard front-line chemoimmunotherapy. The International Prognostic Index (IPI), based on age, performance status, stage, LDH, and extranodal sites, robustly stratifies outcome. Patients with the ABC molecular phenotype, transformed disease, or dual MYC and BCL2 rearrangements ('double-hit') have substantially worse outcomes and higher relapse rates.}}",
+    "notes": "{{Fine-needle aspiration is insufficient to diagnose DLBCL; an intact tissue architecture via core or excisional biopsy is critical to distinguish it from other high-grade B-cell malignancies and guide molecular classification.}}",
+    "filters": {
+      "etiology": [
+        "De novo mature B-cell clonal expansion",
+        "Transformed indolent lymphoma",
+        "Underlying immunosuppression"
+      ],
+      "clinical": [
+        "Rapidly enlarging lymphadenopathy",
+        "Extranodal mass",
+        "Systemic B symptoms"
+      ],
+      "diagnosis": [
+        "Excisional/core tissue biopsy",
+        "FISH for MYC, BCL2, BCL6",
+        "18F-FDG PET-CT staging"
+      ],
+      "treatment": [
+        "Anti-CD20 chemoimmunotherapy (R-CHOP)",
+        "CAR T-cell therapy",
+        "Autologous stem cell transplantation"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "EXP1-follicular-lymphoma",
+    "name": "Follicular lymphoma",
+    "etiology": [
+      "{{Somatic reciprocal chromosomal translocation t(14;18)(q32;q21)}}",
+      "{{Neoplastic transformation of germinal centre B lymphocytes}}",
+      "{{Acquisition of secondary epigenetic mutations (e.g. KMT2D, CREBBP, EZH2)}}"
+    ],
+    "pathogenesis": "{{The hallmark t(14;18)(q32;q21) translocation juxtaposes the BCL2 proto-oncogene with the immunoglobulin heavy-chain locus (IGH), resulting in constitutive overexpression of the anti-apoptotic protein BCL2. This prevents physiological apoptosis of germinal-centre centrocytes and centroblasts that fail positive selection, permitting inappropriate cell survival. Secondary cooperating genetic and epigenetic mutations in chromatin-modifying enzymes facilitate clonal evolution, immune evasion, and prolonged follicular expansion within the microenvironment.}}",
+    "morphology": "{{Lymph node architecture is effaced by closely packed, uniformly sized neoplastic lymphoid follicles that lack tangible-body macrophages and distinct mantle zones. The infiltrate consists of an admixed population of small, cleaved centrocytes with irregular nuclear contours and larger non-cleaved centroblasts with vesicular nuclei and multiple nucleoli; histological grading (Grades 1-3B) is determined by the absolute number of centroblasts per high-power field.}}",
+    "clinicalFeatures": "{{Characteristically presents as painless, generalised, waxing-and-waning peripheral lymphadenopathy, frequently involving the cervical, axillary, and inguinal stations over several months or years. The majority of patients are asymptomatic at initial diagnosis, but up to 20% experience constitutional B symptoms or abdominal discomfort from hepatosplenomegaly or retroperitoneal adenopathy. Bone marrow involvement is present in up to 70% of individuals, although symptomatic cytopenias are uncommon in early-stage disease.}}",
+    "diagnosis": "{{Diagnosis requires an excisional or surgical core lymph node biopsy demonstrating follicular architecture with neoplastic follicles co-expressing CD19, CD20, CD10, and BCL6, accompanied by strong aberrant cytoplasmic BCL2 positivity. Fluorescent in situ hybridisation (FISH) or PCR confirming the t(14;18) translocation supports the diagnosis. Staging requires full blood count, LDH, beta-2 microglobulin, contrast-enhanced CT or 18F-FDG PET-CT imaging, and a baseline bone marrow trephine biopsy.}}",
+    "treatment": "{{Active surveillance ('watch and wait') is standard for asymptomatic, low-tumour-burden, advanced-stage disease without organ compromise per local formulary/guideline. Involved-site radiotherapy is curative in intent for localised stage I or contiguous stage II disease per local formulary/guideline. Anti-CD20 monoclonal antibody monotherapy (e.g. rituximab) or combination chemoimmunotherapy (e.g. bendamustine-rituximab, R-CHOP, R-CVP) is indicated for symptomatic or high-tumour-burden disease (GELF criteria) per local formulary/guideline. Maintenance anti-CD20 monoclonal antibody therapy may be utilised following induction response per local formulary/guideline.}}",
+    "management": "{{Systematic regular monitoring of blood counts, lymph node basins, and clinical symptoms is advised during observation periods. Assess regularly for sudden localised nodal growth, rapid symptom acceleration, new hypercalcaemia, or discordant LDH elevations that suggest histological transformation to diffuse large B-cell lymphoma. Manage infection risks associated with long-term B-cell depletion, and provide prophylaxis for pneumocystis and herpesvirus where applicable during immunochemotherapy.}}",
+    "prognosis": "{{Typically behaves as an indolent incurable malignancy with a median overall survival exceeding 15 to 20 years with modern therapies. Disease characteristically follows a relapsing and remitting course with progressively shorter remissions between treatment lines. Histological transformation to diffuse large B-cell lymphoma occurs at a rate of 2-3% per year and dramatically worsens overall prognosis; early progression of disease within 24 months of front-line therapy (POD24) identifies a subset with significantly shortened survival.}}",
+    "notes": "{{Unlike normal reactive germinal centres which are BCL2-negative, neoplastic follicles in follicular lymphoma stain intensely positive for BCL2, which represents a crucial diagnostic discriminator.}}",
+    "filters": {
+      "etiology": [
+        "t(14;18) BCL2-IGH translocation",
+        "Germinal centre B cell derivation",
+        "Epigenetic modifier mutations"
+      ],
+      "clinical": [
+        "Waxing and waning lymphadenopathy",
+        "Asymptomatic presentation",
+        "Splenomegaly"
+      ],
+      "diagnosis": [
+        "Excisional lymph node biopsy",
+        "BCL2/BCL6/CD10 co-expression",
+        "FISH for t(14;18)"
+      ],
+      "treatment": [
+        "Watch and wait surveillance",
+        "Anti-CD20 chemoimmunotherapy",
+        "Involved-site radiotherapy"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "EXP1-waldenstrom-macroglobulinaemia",
+    "name": "Waldenström macroglobulinaemia",
+    "etiology": [
+      "{{Somatic activating MYD88 L265P gene mutation present in over 90% of cases}}",
+      "{{Clonal lymphoplasmacytic lymphoma producing monoclonal IgM}}",
+      "{{Acquired CXCR4 somatic activating mutations in up to 30-40% of cases}}"
+    ],
+    "pathogenesis": "{{A distinct B-cell lymphoproliferative disorder characterised by bone marrow infiltration with clonally expanded lymphoplasmacytoid cells that synthesise and secrete massive quantities of monoclonal immunoglobulin M (IgM). The pathognomonic MYD88 L265P mutation triggers continuous downstream IRAK1/IRAK4-mediated NF-kB signaling and Bruton tyrosine kinase (BTK) activation, sustaining malignant clone survival. The high molecular weight and pentameric configuration of secreted IgM expand plasma volume and elevate serum viscosity, leading to microvascular sluggishness, hyperviscosity syndrome, and cryoglobulin-mediated complications.}}",
+    "morphology": "{{Bone marrow trephine biopsy shows an extensive intertrabecular infiltrate composed of a polymorphic mixture of small mature B lymphocytes, plasmacytoid lymphocytes, and mature plasma cells, often accompanied by mast cell hyperplasia. Dutcher bodies (periodic acid-Schiff-positive intranuclear pseudoinclusions of IgM) and Russell bodies (intracytoplasmic inclusions) are frequently observed on bone marrow smears.}}",
+    "clinicalFeatures": "{{Commonly presents insidiously with constitutionally mediated fatigue, weight loss, and oronasal bleeding secondary to hyperviscosity and mucosal platelet dysfunction. Hyperviscosity manifestations include neurological disturbances (headaches, vertigo, confusion, ataxia), visual impairment (blurred vision, 'sausaging' of retinal veins, flame haemorrhages), and exertional dyspnoea from hypervolaemia. Peripheral symmetrical sensory or sensorimotor neuropathy (often anti-MAG antibody-mediated), cold agglutinin autoimmune haemolytic anaemia, and cryoglobulinaemic vasculitis may also occur.}}",
+    "diagnosis": "{{Diagnosis requires detection of a serum monoclonal IgM paraprotein by protein electrophoresis and immunofixation, combined with demonstration of bone marrow infiltration by lymphoplasmacytic lymphoma on trephine biopsy. Flow cytometry demonstrates a light-chain restricted clonal B-cell population expressing CD19, CD20, and CD22, typically negative for CD5, CD10, and CD23, alongside CD138-positive plasma cells. Molecular testing demonstrating the MYD88 L265P mutation is pivotal to rule out marginal zone lymphoma and myeloma; serum viscosity and fundoscopy should be evaluated if paraprotein is high.}}",
+    "treatment": "{{Observation is indicated for asymptomatic smouldering macroglobulinaemia per local formulary/guideline. Urgent therapeutic plasma exchange (plasmapheresis) is mandatory as initial intervention for symptomatic hyperviscosity syndrome or prior to rituximab therapy in patients with high IgM per local formulary/guideline. Bruton tyrosine kinase (BTK) inhibitors (e.g. ibrutinib, zanubrutinib) represent standard targeted systemic therapy per local formulary/guideline. Chemoimmunotherapy combinations (e.g. bendamustine plus rituximab, or dexamethasone, rituximab, and cyclophosphamide) are alternative highly effective first-line regimens per local formulary/guideline.}}",
+    "management": "{{Regular clinical follow-up with monitoring of serum IgM levels, full blood count, and formal dilated retinal examination is recommended. Avoid red blood cell transfusions prior to plasmapheresis in patients with impending or manifest hyperviscosity, as this precipitates acute cardiovascular and neurological deterioration. Counsel patients regarding cold avoidance if cold agglutinins or type I/II cryoglobulins are identified, and monitor for treatment-induced neuropathy or cardiac arrhythmias.}}",
+    "prognosis": "{{Indolent malignancy with an overall median survival of 10 to 12 years from diagnosis, with many patients achieving prolonged disease control with modern targeted therapies. Prognosis is stratified using the International Prognostic Scoring System for Waldenström Macroglobulinaemia (IPSSWM), incorporating age, haemoglobin, platelet count, beta-2 microglobulin, and IgM level. Histological transformation to diffuse large B-cell lymphoma (Richter-type transformation) occurs in a small minority (2-5%) and confers a poor outcome.}}",
+    "notes": "{{Rituximab can cause a transient, dramatic paradoxical surge in serum IgM levels (the 'IgM flare'), which can acutely precipitate hyperviscosity syndrome; plasmapheresis must precede rituximab if baseline IgM is significantly elevated.}}",
+    "filters": {
+      "etiology": [
+        "MYD88 L265P mutation",
+        "Lymphoplasmacytic lymphoma",
+        "Monoclonal IgM secretion"
+      ],
+      "clinical": [
+        "Hyperviscosity syndrome",
+        "Retinal haemorrhages",
+        "Peripheral neuropathy"
+      ],
+      "diagnosis": [
+        "Monoclonal IgM paraprotein",
+        "Bone marrow lymphoplasmacytic infiltrate",
+        "MYD88 mutation analysis"
+      ],
+      "treatment": [
+        "Therapeutic plasma exchange",
+        "BTK inhibitors",
+        "Chemoimmunotherapy (e.g. BR)"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "EXP1-transfusion-associated-circulatory-overload",
+    "name": "Transfusion-associated circulatory overload",
+    "etiology": [
+      "{{Rapid or excessive infusion of blood products exceeding cardiopulmonary capacity}}",
+      "{{Pre-existing cardiovascular compromise, renal impairment, or severe chronic anaemia}}",
+      "{{Extremes of age (elderly and neonates) receiving high-volume fluid challenge}}"
+    ],
+    "pathogenesis": "{{Infusion of cellular or plasma blood products increases intravascular hydrostatic volume and oncotic pressure beyond the circulatory compensatory threshold. In patients with compromised left ventricular compliance or impaired renal excretory function, the sudden volume expansion causes a surge in pulmonary venous pressure. Hydrostatic transudation of fluid into the pulmonary interstitium and alveoli overcomes lymphatic drainage, culminating in acute, non-cardiogenic-sparing hydrostatic pulmonary oedema and systemic venous congestion.}}",
+    "morphology": "{{Chest radiography characteristically demonstrates cardiomegaly, bilateral perihilar batwing alveolar infiltrates, cephalisation of pulmonary vessels, prominent interstitial Kerley B lines, and widening of the vascular pedicle, often accompanied by bilateral pleural effusions.}}",
+    "clinicalFeatures": "{{Typically manifests during or within 6 to 12 hours of completing a blood product transfusion with acute respiratory distress, tachypnoea, cough, and orthopnoea. Physical examination reveals hypertension (though severe cases may exhibit cardiogenic shock), tachycardia, elevated jugular venous pressure, gallop rhythm (S3), and bilateral basilar inspiratory crackles or wheezes ('cardiac asthma'). Diaphoresis, restlessness, cyanosis, and peripheral oedema frequently accompany the respiratory compromise.}}",
+    "diagnosis": "{{Clinical diagnosis confirmed according to international consensus criteria (ISBT/IHN) requiring acute onset or exacerbation of respiratory distress during or up to 12 hours post-transfusion, accompanied by at least two of: evidence of acute pulmonary oedema on chest imaging, cardiovascular changes (new hypertension, tachycardia, jugular venous distension), and positive fluid balance. Post-transfusion elevation of B-type natriuretic peptide (BNP) or NT-proBNP (>1.5 times pre-transfusion level) strongly supports the diagnosis. The primary critical differential is transfusion-related acute lung injury (TRALI), which typically presents with fever, hypotension, normal JVP, and normal natriuretic peptides.}}",
+    "treatment": "{{Immediate cessation of the blood product transfusion and maintenance of patent intravenous access per local formulary/guideline. Supplemental high-flow oxygen therapy titrated to achieve normal peripheral oxygen saturations per local formulary/guideline. Loop diuretics (e.g. intravenous furosemide) administered promptly to accelerate volume reduction and reduce ventricular preload per local formulary/guideline. Non-invasive positive pressure ventilation (CPAP or BiPAP) or invasive mechanical ventilation for severe hypoxaemic or hypercapnic respiratory failure per local formulary/guideline. Vasodilators (e.g. intravenous nitrates) for patients with severe concomitant hypertension and preserved systolic function per local formulary/guideline.}}",
+    "management": "{{Place the patient in an upright sitting posture to reduce venous return. Continuously monitor vital signs, pulse oximetry, fluid balance, and cardiac rhythm in a high-dependency setting until pulmonary oedema resolves. Report the event to the hospital transfusion service and national haemovigilance system. Prior to future transfusions, mandate pre-transfusion risk assessment, consider prophylactic oral or intravenous loop diuretics, restrict infusion rates, and administer transfusions as single units with inter-unit clinical reassessment.}}",
+    "prognosis": "{{Carries significant morbidity and is one of the leading causes of transfusion-related mortality worldwide. With rapid recognition, transfusion cessation, and aggressive diuretic therapy, most patients exhibit marked symptomatic and radiological improvement within hours. However, in-hospital mortality remains between 5% and 15%, driven predominantly by severe underlying cardiac, renal, or critical illness comorbidities.}}",
+    "notes": "{{Distinguishing TACO from TRALI is vital: TACO features hypertension, elevated JVP, cardiomegaly, and a dramatic response to diuretics, whereas TRALI typically features hypotension, fever, normal JVP, and is exacerbated by diuretics.}}",
+    "filters": {
+      "etiology": [
+        "Iatrogenic fluid overload",
+        "Underlying heart failure",
+        "Renal insufficiency"
+      ],
+      "clinical": [
+        "Acute dyspnoea during transfusion",
+        "Elevated JVP and hypertension",
+        "Bilateral pulmonary crackles"
+      ],
+      "diagnosis": [
+        "Elevated BNP/NT-proBNP",
+        "Bilateral infiltrates on CXR",
+        "ISBT consensus diagnostic criteria"
+      ],
+      "treatment": [
+        "Stop transfusion immediately",
+        "Intravenous loop diuretics",
+        "High-flow oxygen and NIV"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "EXP1-transfusion-associated-circulatory-overload-PAEDS",
+    "name": "Transfusion-associated circulatory overload",
+    "etiology": [
+      "{{Rapid or excessive infusion of blood products exceeding cardiopulmonary capacity}}",
+      "{{Pre-existing cardiovascular compromise, renal impairment, or severe chronic anaemia}}",
+      "{{Extremes of age (elderly and neonates) receiving high-volume fluid challenge}}"
+    ],
+    "pathogenesis": "{{Infusion of cellular or plasma blood products increases intravascular hydrostatic volume and oncotic pressure beyond the circulatory compensatory threshold. In patients with compromised left ventricular compliance or impaired renal excretory function, the sudden volume expansion causes a surge in pulmonary venous pressure. Hydrostatic transudation of fluid into the pulmonary interstitium and alveoli overcomes lymphatic drainage, culminating in acute, non-cardiogenic-sparing hydrostatic pulmonary oedema and systemic venous congestion.}}",
+    "morphology": "{{Chest radiography characteristically demonstrates cardiomegaly, bilateral perihilar batwing alveolar infiltrates, cephalisation of pulmonary vessels, prominent interstitial Kerley B lines, and widening of the vascular pedicle, often accompanied by bilateral pleural effusions.}}",
+    "clinicalFeatures": "{{Typically manifests during or within 6 to 12 hours of completing a blood product transfusion with acute respiratory distress, tachypnoea, cough, and orthopnoea. Physical examination reveals hypertension (though severe cases may exhibit cardiogenic shock), tachycardia, elevated jugular venous pressure, gallop rhythm (S3), and bilateral basilar inspiratory crackles or wheezes ('cardiac asthma'). Diaphoresis, restlessness, cyanosis, and peripheral oedema frequently accompany the respiratory compromise.}}",
+    "diagnosis": "{{Clinical diagnosis confirmed according to international consensus criteria (ISBT/IHN) requiring acute onset or exacerbation of respiratory distress during or up to 12 hours post-transfusion, accompanied by at least two of: evidence of acute pulmonary oedema on chest imaging, cardiovascular changes (new hypertension, tachycardia, jugular venous distension), and positive fluid balance. Post-transfusion elevation of B-type natriuretic peptide (BNP) or NT-proBNP (>1.5 times pre-transfusion level) strongly supports the diagnosis. The primary critical differential is transfusion-related acute lung injury (TRALI), which typically presents with fever, hypotension, normal JVP, and normal natriuretic peptides.}}",
+    "treatment": "{{Immediate cessation of the blood product transfusion and maintenance of patent intravenous access per local formulary/guideline. Supplemental high-flow oxygen therapy titrated to achieve normal peripheral oxygen saturations per local formulary/guideline. Loop diuretics (e.g. intravenous furosemide) administered promptly to accelerate volume reduction and reduce ventricular preload per local formulary/guideline. Non-invasive positive pressure ventilation (CPAP or BiPAP) or invasive mechanical ventilation for severe hypoxaemic or hypercapnic respiratory failure per local formulary/guideline. Vasodilators (e.g. intravenous nitrates) for patients with severe concomitant hypertension and preserved systolic function per local formulary/guideline.}}",
+    "management": "{{Place the patient in an upright sitting posture to reduce venous return. Continuously monitor vital signs, pulse oximetry, fluid balance, and cardiac rhythm in a high-dependency setting until pulmonary oedema resolves. Report the event to the hospital transfusion service and national haemovigilance system. Prior to future transfusions, mandate pre-transfusion risk assessment, consider prophylactic oral or intravenous loop diuretics, restrict infusion rates, and administer transfusions as single units with inter-unit clinical reassessment.}}",
+    "prognosis": "{{Carries significant morbidity and is one of the leading causes of transfusion-related mortality worldwide. With rapid recognition, transfusion cessation, and aggressive diuretic therapy, most patients exhibit marked symptomatic and radiological improvement within hours. However, in-hospital mortality remains between 5% and 15%, driven predominantly by severe underlying cardiac, renal, or critical illness comorbidities.}}",
+    "notes": "{{Distinguishing TACO from TRALI is vital: TACO features hypertension, elevated JVP, cardiomegaly, and a dramatic response to diuretics, whereas TRALI typically features hypotension, fever, normal JVP, and is exacerbated by diuretics.}}",
+    "filters": {
+      "etiology": [
+        "Iatrogenic fluid overload",
+        "Underlying heart failure",
+        "Renal insufficiency"
+      ],
+      "clinical": [
+        "Acute dyspnoea during transfusion",
+        "Elevated JVP and hypertension",
+        "Bilateral pulmonary crackles"
+      ],
+      "diagnosis": [
+        "Elevated BNP/NT-proBNP",
+        "Bilateral infiltrates on CXR",
+        "ISBT consensus diagnostic criteria"
+      ],
+      "treatment": [
+        "Stop transfusion immediately",
+        "Intravenous loop diuretics",
+        "High-flow oxygen and NIV"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "EXP1-systemic-mastocytosis",
+    "name": "Systemic mastocytosis",
+    "etiology": [
+      "{{Somatic activating point mutation KIT D816V present in >90% of cases}}",
+      "{{Clonal neoplastic proliferation and accumulation of morphologically abnormal mast cells}}",
+      "{{Rare non-D816V KIT mutations or cooperating epigenetic alterations (e.g. TET2, SRSF2, ASXL1)}}"
+    ],
+    "pathogenesis": "{{The KIT D816V mutation causes ligand-independent, constitutive autophosphorylation of the KIT receptor tyrosine kinase. This leads to aberrant mast-cell differentiation, hyper-responsiveness, enhanced survival, and pathological accumulation within extra-cutaneous organs including the bone marrow, liver, spleen, gastrointestinal tract, and bone. Clinical manifestations stem both from physical organ infiltration and the acute or chronic release of potent vasoactive and inflammatory mast-cell mediators (histamine, tryptase, leukotrienes, prostaglandins, platelet-activating factor).}}",
+    "morphology": "{{Bone marrow trephine biopsy demonstrates multifocal, dense, cohesive aggregates of at least 15 mast cells, preferentially located in perivascular and paratrabecular compartments. The neoplastic mast cells display an atypical, spindled, hypogranulated, or elongated morphology with oval or indented nuclei, frequently associated with localized reticulin fibrosis and mixed eosinophilic or lymphocytic infiltrates.}}",
+    "clinicalFeatures": "{{Exhibits an extremely broad clinical spectrum ranging from indolent to highly aggressive disease. Episodic mediator-related symptoms include flushing, pruritus, severe urticaria, sudden unexplained presyncope or hypotensive anaphylactoid shock (often triggered by hymenoptera stings, alcohol, or medications), abdominal cramping, and explosive diarrhoea. Indolent forms frequently show maculopapular cutaneous lesions (urticaria pigmentosa exhibiting Darier's sign), whilst advanced variants manifest with 'B-findings' (organomegaly, high burden) and 'C-findings' (cytopenias, pathological osteolytic fractures, portal hypertension, and malabsorption).}}",
+    "diagnosis": "{{Diagnosis requires meeting the WHO major criterion (multifocal dense infiltrates of ≥15 mast cells in bone marrow or extracutaneous organs) plus one minor criterion, or at least three minor criteria: atypical spindled mast cell morphology in >25% of cells; detection of KIT D816V mutation in blood, bone marrow, or extracutaneous tissue; mast cell aberrant expression of CD2 and/or CD25 (and/or CD30); and persistent baseline serum tryptase exceeding 20 ng/mL. Full haematological evaluation is mandatory to rule out an associated haematological neoplasm (SM-AHN).}}",
+    "treatment": "{{First-generation and second-generation H1 and H2 antihistamines, leukotriene receptor antagonists, and mast-cell stabilisers (e.g. sodium cromoglicate) form the baseline symptomatic mediator-directed therapy per local formulary/guideline. Intramuscular adrenaline auto-injectors are universally prescribed for emergency self-administration in anaphylaxis per local formulary/guideline. Targeted KIT tyrosine kinase inhibitors (e.g. avapritinib, midostaurin) are indicated for advanced systemic mastocytosis, aggressive systemic mastocytosis, or mast cell leukaemia per local formulary/guideline. Bisphosphonates or denosumab are used to treat mastocytosis-induced osteopenia and osteoporosis per local formulary/guideline.}}",
+    "management": "{{Mandate comprehensive patient education regarding universal mast-cell degranulation trigger avoidance (temperature extremes, mechanical friction, alcohol, venoms, NSAIDs, radiocontrast media, general anaesthetic agents). Provide a personalized anaphylaxis management plan and register the patient for medical alert jewellery. Multidisciplinary follow-up involves periodic monitoring of complete blood counts, baseline serum tryptase, bone densitometry (DEXA), abdominal ultrasound for organomegaly, and gastroenterology or allergy consultation.}}",
+    "prognosis": "{{Prognosis depends entirely on the WHO subclassification. Indolent systemic mastocytosis (ISM) confers a near-normal life expectancy with a transformation rate to aggressive disease of less than 5%. Conversely, advanced systemic mastocytosis variants—including aggressive systemic mastocytosis (ASM), SM with an associated haematological neoplasm (SM-AHN), and mast cell leukaemia—carry an adverse prognosis with median overall survival ranging from months to a few years without targeted tyrosine kinase inhibitor intervention.}}",
+    "notes": "{{An unexplained severe hypotensive collapse following an insect sting or general anaesthesia in an adult should always prompt investigation for underlying systemic mastocytosis via baseline serum tryptase testing.}}",
+    "filters": {
+      "etiology": [
+        "KIT D816V somatic mutation",
+        "Clonal mast cell neoplasm"
+      ],
+      "clinical": [
+        "Episodic flushing and anaphylaxis",
+        "Urticaria pigmentosa (Darier sign)",
+        "Osteopenia and fractures"
+      ],
+      "diagnosis": [
+        "Bone marrow mast cell aggregates",
+        "Serum tryptase >20 ng/mL",
+        "Aberrant CD25/CD2 expression"
+      ],
+      "treatment": [
+        "H1/H2 antihistamines and cromoglicate",
+        "Adrenaline auto-injectors",
+        "KIT inhibitors (avapritinib, midostaurin)"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "EXP1-methaemoglobinaemia",
+    "name": "Methaemoglobinaemia",
+    "etiology": [
+      "{{Acquired exposure to oxidant xenobiotics (dapsone, benzocaine, prilocaine, aniline dyes, nitrates/nitrites)}}",
+      "{{Congenital deficiency of cytochrome b5 reductase enzyme (autosomal recessive)}}",
+      "{{Congenital haemoglobin M variants causing intrinsic resistance to reduction}}"
+    ],
+    "pathogenesis": "{{Oxidant stressors or enzyme deficiencies induce the oxidation of normal ferrous iron (Fe2+) in haem moieties to the ferric state (Fe3+), forming methaemoglobin. Ferric haem is incapable of binding oxygen; furthermore, it allosterically shifts the oxygen-haemoglobin dissociation curve of remaining ferrous haems to the left, markedly impairing peripheral tissue oxygen unloading. When the rate of oxidation overwhelms the endogenous reducing capacity of the NADH-dependent cytochrome b5 reductase system, profound cellular hypoxia and metabolic acidosis develop despite normal dissolved arterial oxygen levels.}}",
+    "morphology": "{{Freshly drawn venous and arterial blood exhibits a pathognomonic dark chocolate-brown or slate-grey colour that does not turn red upon prolonged exposure to ambient oxygen or atmospheric air. Peripheral blood film may occasionally demonstrate bite cells and Heinz bodies (denatured haemoglobin precipitates visible with supravital stains) in drug-induced oxidative haemolysis.}}",
+    "clinicalFeatures": "{{Presents with sudden-onset peripheral and central slate-grey cyanosis that is conspicuously refractory to high-flow supplemental oxygen therapy. Mild elevations (10-20%) cause asymptomatic cyanosis; moderate levels (20-50%) produce fatigue, dizziness, exertional dyspnoea, throbbing headache, syncope, and tachycardia. Severe levels exceeding 50-70% lead to central nervous system depression, seizures, severe metabolic acidosis, lethal cardiac dysrhythmias, and circulatory collapse. A classic 'saturation gap' (discordance of >5% between standard pulse oximeter SpO2 and true arterial blood gas SaO2) is characteristic.}}",
+    "diagnosis": "{{Definitive diagnosis requires arterial or venous blood co-oximetry, which directly and photometrically measures methaemoglobin percentage alongside oxyhaemoglobin and deoxyhaemoglobin. Arterial blood gas shows a falsely reassuring normal or elevated partial pressure of arterial oxygen (PaO2) despite visible cyanosis and low oxygen saturation. Standard bedside pulse oximetry is unreliable as methaemoglobin absorbs light at both 660 nm and 940 nm wavelengths equally, typically plateauing near 85% regardless of true physiological hypoxaemia.}}",
+    "treatment": "{{Immediate removal and discontinuation of the offending oxidative substance per local formulary/guideline. High-flow supplemental oxygen therapy initiated immediately per local formulary/guideline. Intravenous reducing agents (e.g. methylthioninium chloride [methylene blue]) indicated for symptomatic patients or methaemoglobin levels exceeding 30% per local formulary/guideline. Intravenous ascorbic acid (vitamin C) is an alternative reducing agent indicated when methylthioninium chloride is contraindicated (notably in glucose-6-phosphate dehydrogenase [G6PD] deficiency) per local formulary/guideline. Hyperbaric oxygen therapy or exchange transfusion for refractory, life-threatening cases failing pharmacological reduction per local formulary/guideline.}}",
+    "management": "{{Maintain continuous telemetry, arterial co-oximetry monitoring, and serial acid-base evaluations in an intensive care setting. Rapidly check G6PD status prior to or concurrently with methylene blue therapy where feasible, as methylene blue requires NADPH generated by G6PD and can precipitate severe haemolysis in deficient individuals. Provide toxicological consultation, review all inpatient medication charts, and test domestic well-water for nitrates in paediatric or recurrent cases.}}",
+    "prognosis": "{{Acquired toxic methaemoglobinaemia carries an excellent prognosis with rapid and complete resolution within 1 to 2 hours following timely administration of methylthioninium chloride. Unrecognised cases or delays in therapy carry significant mortality when methaemoglobin levels exceed 70% or when compounded by underlying cardiopulmonary disease. Congenital forms generally have a benign, chronic course without life-threatening hypoxaemia, primarily causing cosmetic cyanosis.}}",
+    "notes": "{{Suspect methaemoglobinaemia whenever cyanosis fails to improve with oxygen and pulse oximetry paradoxically hovers near 85% while the arterial blood PaO2 remains completely normal; never administer methylene blue to patients known to have severe G6PD deficiency.}}",
+    "filters": {
+      "etiology": [
+        "Oxidant drugs (dapsone, benzocaine)",
+        "Cytochrome b5 reductase deficiency",
+        "Haemoglobin M disease"
+      ],
+      "clinical": [
+        "Refractory cyanosis on oxygen",
+        "Chocolate-brown blood",
+        "Pulse oximeter saturation gap"
+      ],
+      "diagnosis": [
+        "Blood gas co-oximetry",
+        "Normal PaO2 with low SpO2",
+        "G6PD enzyme assay"
+      ],
+      "treatment": [
+        "Methylthioninium chloride (methylene blue)",
+        "Intravenous ascorbic acid",
+        "Exchange transfusion"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "EXP1-methaemoglobinaemia-PAEDS",
+    "name": "Methaemoglobinaemia",
+    "etiology": [
+      "{{Acquired exposure to oxidant xenobiotics (dapsone, benzocaine, prilocaine, aniline dyes, nitrates/nitrites)}}",
+      "{{Congenital deficiency of cytochrome b5 reductase enzyme (autosomal recessive)}}",
+      "{{Congenital haemoglobin M variants causing intrinsic resistance to reduction}}"
+    ],
+    "pathogenesis": "{{Oxidant stressors or enzyme deficiencies induce the oxidation of normal ferrous iron (Fe2+) in haem moieties to the ferric state (Fe3+), forming methaemoglobin. Ferric haem is incapable of binding oxygen; furthermore, it allosterically shifts the oxygen-haemoglobin dissociation curve of remaining ferrous haems to the left, markedly impairing peripheral tissue oxygen unloading. When the rate of oxidation overwhelms the endogenous reducing capacity of the NADH-dependent cytochrome b5 reductase system, profound cellular hypoxia and metabolic acidosis develop despite normal dissolved arterial oxygen levels.}}",
+    "morphology": "{{Freshly drawn venous and arterial blood exhibits a pathognomonic dark chocolate-brown or slate-grey colour that does not turn red upon prolonged exposure to ambient oxygen or atmospheric air. Peripheral blood film may occasionally demonstrate bite cells and Heinz bodies (denatured haemoglobin precipitates visible with supravital stains) in drug-induced oxidative haemolysis.}}",
+    "clinicalFeatures": "{{Presents with sudden-onset peripheral and central slate-grey cyanosis that is conspicuously refractory to high-flow supplemental oxygen therapy. Mild elevations (10-20%) cause asymptomatic cyanosis; moderate levels (20-50%) produce fatigue, dizziness, exertional dyspnoea, throbbing headache, syncope, and tachycardia. Severe levels exceeding 50-70% lead to central nervous system depression, seizures, severe metabolic acidosis, lethal cardiac dysrhythmias, and circulatory collapse. A classic 'saturation gap' (discordance of >5% between standard pulse oximeter SpO2 and true arterial blood gas SaO2) is characteristic.}}",
+    "diagnosis": "{{Definitive diagnosis requires arterial or venous blood co-oximetry, which directly and photometrically measures methaemoglobin percentage alongside oxyhaemoglobin and deoxyhaemoglobin. Arterial blood gas shows a falsely reassuring normal or elevated partial pressure of arterial oxygen (PaO2) despite visible cyanosis and low oxygen saturation. Standard bedside pulse oximetry is unreliable as methaemoglobin absorbs light at both 660 nm and 940 nm wavelengths equally, typically plateauing near 85% regardless of true physiological hypoxaemia.}}",
+    "treatment": "{{Immediate removal and discontinuation of the offending oxidative substance per local formulary/guideline. High-flow supplemental oxygen therapy initiated immediately per local formulary/guideline. Intravenous reducing agents (e.g. methylthioninium chloride [methylene blue]) indicated for symptomatic patients or methaemoglobin levels exceeding 30% per local formulary/guideline. Intravenous ascorbic acid (vitamin C) is an alternative reducing agent indicated when methylthioninium chloride is contraindicated (notably in glucose-6-phosphate dehydrogenase [G6PD] deficiency) per local formulary/guideline. Hyperbaric oxygen therapy or exchange transfusion for refractory, life-threatening cases failing pharmacological reduction per local formulary/guideline.}}",
+    "management": "{{Maintain continuous telemetry, arterial co-oximetry monitoring, and serial acid-base evaluations in an intensive care setting. Rapidly check G6PD status prior to or concurrently with methylene blue therapy where feasible, as methylene blue requires NADPH generated by G6PD and can precipitate severe haemolysis in deficient individuals. Provide toxicological consultation, review all inpatient medication charts, and test domestic well-water for nitrates in paediatric or recurrent cases.}}",
+    "prognosis": "{{Acquired toxic methaemoglobinaemia carries an excellent prognosis with rapid and complete resolution within 1 to 2 hours following timely administration of methylthioninium chloride. Unrecognised cases or delays in therapy carry significant mortality when methaemoglobin levels exceed 70% or when compounded by underlying cardiopulmonary disease. Congenital forms generally have a benign, chronic course without life-threatening hypoxaemia, primarily causing cosmetic cyanosis.}}",
+    "notes": "{{Suspect methaemoglobinaemia whenever cyanosis fails to improve with oxygen and pulse oximetry paradoxically hovers near 85% while the arterial blood PaO2 remains completely normal; never administer methylene blue to patients known to have severe G6PD deficiency.}}",
+    "filters": {
+      "etiology": [
+        "Oxidant drugs (dapsone, benzocaine)",
+        "Cytochrome b5 reductase deficiency",
+        "Haemoglobin M disease"
+      ],
+      "clinical": [
+        "Refractory cyanosis on oxygen",
+        "Chocolate-brown blood",
+        "Pulse oximeter saturation gap"
+      ],
+      "diagnosis": [
+        "Blood gas co-oximetry",
+        "Normal PaO2 with low SpO2",
+        "G6PD enzyme assay"
+      ],
+      "treatment": [
+        "Methylthioninium chloride (methylene blue)",
+        "Intravenous ascorbic acid",
+        "Exchange transfusion"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "EXP1-langerhans-cell-histiocytosis",
+    "name": "Langerhans cell histiocytosis",
+    "etiology": [
+      "{{Somatic activating BRAF V600E mutations identified in 50-60% of cases}}",
+      "{{Alternative activating mutations in the MAPK pathway (e.g. MAP2K1, ARAF, ERBB3)}}",
+      "{{Clonal myeloid dendritic cell-derived neoplastic disorder}}"
+    ],
+    "pathogenesis": "{{Constitutive hyperactivation of the mitogen-activated protein kinase (RAS-RAF-MEK-ERK) signalling cascade in myeloid precursor cells arrests normal dendritic cell differentiation. The resulting clonal, pathological Langerhans-like histiocytes migrate to and infiltrate bone, skin, liver, spleen, lungs, and the hypothalamic-pituitary axis. The pathological cells secrete an intense cytokine and chemokine storm (interleukin-1, tumour necrosis factor-alpha, RANKL), recruiting prominent eosinophils, T lymphocytes, and multinucleated osteoclast-like giant cells, resulting in extensive tissue destruction and osteolysis.}}",
+    "morphology": "{{Microscopically characterised by cohesive sheets or clusters of clonal Langerhans cells with abundant pale eosinophilic cytoplasm, irregular eccentric nuclei featuring prominent nuclear grooves ('coffee-bean' appearance), and delicate chromatin, intermixed with dense eosinophilic microabscesses and multinucleated giant cells. Electron microscopy historically demonstrates pentalaminar rod-shaped cytoplasmic Birbeck granules with a tennis-racket configuration; cells stain strongly positive for CD1a, langerin (CD207), and S100.}}",
+    "clinicalFeatures": "{{Clinical spectrum ranges from solitary, self-limiting osteolytic lesions to life-threatening multisystem disease. Painful, localized, punched-out bone lesions frequently involve the skull, femurs, ribs, or vertebrae (causing vertebra plana). Cutaneous lesions present as a persistent, recalcitrant seborrhoeic dermatitis-like or scaly brownish-papular rash over the scalp, groins, and flexural folds. Multisystem disease in young children may feature hepatosplenomegaly, jaundice, cytopenias from bone marrow infiltration, and central diabetes insipidus resulting from pituitary stalk infiltration.}}",
+    "diagnosis": "{{Definitive diagnosis necessitates tissue biopsy of an accessible lesion showing the characteristic histopathology combined with positive immunohistochemical staining for both CD1a and langerin (CD207). Staging requires a complete skeletal survey or low-dose whole-body CT/PET-CT, chest imaging (identifying reticulonodular and cystic changes in pulmonary LCH), liver function tests, full blood count, and dedicated pituitary MRI if polyuria or polydipsia is present. Molecular profiling for BRAF V600E and MAP2K1 mutations should be performed on biopsy tissue.}}",
+    "treatment": "{{Local intervention (e.g. surgical curettage, intralesional corticosteroid injection, or low-dose radiotherapy) for isolated single-system bone lesions per local formulary/guideline. Systemic combination chemotherapy incorporating corticosteroids (e.g. prednisolone) and vinca alkaloids (e.g. vinblastine) constitutes standard first-line treatment for multisystem disease per local formulary/guideline. Targeted BRAF inhibitors (e.g. dabrafenib, vemurafenib) or MEK inhibitors (e.g. trametinib) are indicated for refractory, relapsed, or high-risk disease carrying relevant pathway mutations per local formulary/guideline. Smoking cessation is the primary and essential intervention for isolated pulmonary LCH in adults per local formulary/guideline.}}",
+    "management": "{{Stratify patients rigorously into low-risk or high-risk groups based on involvement of 'risk organs' (liver, spleen, and haematopoietic bone marrow). Long-term multidisciplinary follow-up by paediatric or adult haematologists, endocrinologists, and orthopaedic surgeons is essential to detect late sequelae, such as permanent diabetes insipidus, anterior pituitary deficiencies, neurodegenerative central nervous system syndromes, and secondary malignancies. Monitor fluid and electrolyte balance closely when pituitary involvement is suspected.}}",
+    "prognosis": "{{Patients with single-system disease or multisystem disease without risk-organ involvement have an excellent overall survival rate approaching 95-100%. Conversely, multisystem disease with haematopoietic, hepatic, or splenic involvement carries a significant mortality risk (overall survival 70-80%), which rises markedly if early disease progression occurs at 6 to 12 weeks of induction therapy. Permanent neuroendocrine or orthopaedic sequelae occur in up to 30-50% of long-term survivors.}}",
+    "notes": "{{Tissue diagnosis must confirm both CD1a and langerin (CD207) positivity; S100 alone is non-specific, and isolated skull osteolytic lesions in children should always raise clinical suspicion for LCH.}}",
+    "filters": {
+      "etiology": [
+        "BRAF V600E mutation",
+        "MAPK pathway activation",
+        "Clonal myeloid dendritic neoplasm"
+      ],
+      "clinical": [
+        "Punched-out osteolytic bone lesions",
+        "Seborrhoeic-like scalp rash",
+        "Central diabetes insipidus"
+      ],
+      "diagnosis": [
+        "Langerin (CD207) and CD1a positive",
+        "Coffee-bean nuclear grooves",
+        "Skeletal survey / whole-body CT"
+      ],
+      "treatment": [
+        "Systemic vinblastine and prednisolone",
+        "Targeted BRAF/MEK inhibitors",
+        "Smoking cessation for pulmonary LCH"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "EXP1-langerhans-cell-histiocytosis-PAEDS",
+    "name": "Langerhans cell histiocytosis",
+    "etiology": [
+      "{{Somatic activating BRAF V600E mutations identified in 50-60% of cases}}",
+      "{{Alternative activating mutations in the MAPK pathway (e.g. MAP2K1, ARAF, ERBB3)}}",
+      "{{Clonal myeloid dendritic cell-derived neoplastic disorder}}"
+    ],
+    "pathogenesis": "{{Constitutive hyperactivation of the mitogen-activated protein kinase (RAS-RAF-MEK-ERK) signalling cascade in myeloid precursor cells arrests normal dendritic cell differentiation. The resulting clonal, pathological Langerhans-like histiocytes migrate to and infiltrate bone, skin, liver, spleen, lungs, and the hypothalamic-pituitary axis. The pathological cells secrete an intense cytokine and chemokine storm (interleukin-1, tumour necrosis factor-alpha, RANKL), recruiting prominent eosinophils, T lymphocytes, and multinucleated osteoclast-like giant cells, resulting in extensive tissue destruction and osteolysis.}}",
+    "morphology": "{{Microscopically characterised by cohesive sheets or clusters of clonal Langerhans cells with abundant pale eosinophilic cytoplasm, irregular eccentric nuclei featuring prominent nuclear grooves ('coffee-bean' appearance), and delicate chromatin, intermixed with dense eosinophilic microabscesses and multinucleated giant cells. Electron microscopy historically demonstrates pentalaminar rod-shaped cytoplasmic Birbeck granules with a tennis-racket configuration; cells stain strongly positive for CD1a, langerin (CD207), and S100.}}",
+    "clinicalFeatures": "{{Clinical spectrum ranges from solitary, self-limiting osteolytic lesions to life-threatening multisystem disease. Painful, localized, punched-out bone lesions frequently involve the skull, femurs, ribs, or vertebrae (causing vertebra plana). Cutaneous lesions present as a persistent, recalcitrant seborrhoeic dermatitis-like or scaly brownish-papular rash over the scalp, groins, and flexural folds. Multisystem disease in young children may feature hepatosplenomegaly, jaundice, cytopenias from bone marrow infiltration, and central diabetes insipidus resulting from pituitary stalk infiltration.}}",
+    "diagnosis": "{{Definitive diagnosis necessitates tissue biopsy of an accessible lesion showing the characteristic histopathology combined with positive immunohistochemical staining for both CD1a and langerin (CD207). Staging requires a complete skeletal survey or low-dose whole-body CT/PET-CT, chest imaging (identifying reticulonodular and cystic changes in pulmonary LCH), liver function tests, full blood count, and dedicated pituitary MRI if polyuria or polydipsia is present. Molecular profiling for BRAF V600E and MAP2K1 mutations should be performed on biopsy tissue.}}",
+    "treatment": "{{Local intervention (e.g. surgical curettage, intralesional corticosteroid injection, or low-dose radiotherapy) for isolated single-system bone lesions per local formulary/guideline. Systemic combination chemotherapy incorporating corticosteroids (e.g. prednisolone) and vinca alkaloids (e.g. vinblastine) constitutes standard first-line treatment for multisystem disease per local formulary/guideline. Targeted BRAF inhibitors (e.g. dabrafenib, vemurafenib) or MEK inhibitors (e.g. trametinib) are indicated for refractory, relapsed, or high-risk disease carrying relevant pathway mutations per local formulary/guideline. Smoking cessation is the primary and essential intervention for isolated pulmonary LCH in adults per local formulary/guideline.}}",
+    "management": "{{Stratify patients rigorously into low-risk or high-risk groups based on involvement of 'risk organs' (liver, spleen, and haematopoietic bone marrow). Long-term multidisciplinary follow-up by paediatric or adult haematologists, endocrinologists, and orthopaedic surgeons is essential to detect late sequelae, such as permanent diabetes insipidus, anterior pituitary deficiencies, neurodegenerative central nervous system syndromes, and secondary malignancies. Monitor fluid and electrolyte balance closely when pituitary involvement is suspected.}}",
+    "prognosis": "{{Patients with single-system disease or multisystem disease without risk-organ involvement have an excellent overall survival rate approaching 95-100%. Conversely, multisystem disease with haematopoietic, hepatic, or splenic involvement carries a significant mortality risk (overall survival 70-80%), which rises markedly if early disease progression occurs at 6 to 12 weeks of induction therapy. Permanent neuroendocrine or orthopaedic sequelae occur in up to 30-50% of long-term survivors.}}",
+    "notes": "{{Tissue diagnosis must confirm both CD1a and langerin (CD207) positivity; S100 alone is non-specific, and isolated skull osteolytic lesions in children should always raise clinical suspicion for LCH.}}",
+    "filters": {
+      "etiology": [
+        "BRAF V600E mutation",
+        "MAPK pathway activation",
+        "Clonal myeloid dendritic neoplasm"
+      ],
+      "clinical": [
+        "Punched-out osteolytic bone lesions",
+        "Seborrhoeic-like scalp rash",
+        "Central diabetes insipidus"
+      ],
+      "diagnosis": [
+        "Langerin (CD207) and CD1a positive",
+        "Coffee-bean nuclear grooves",
+        "Skeletal survey / whole-body CT"
+      ],
+      "treatment": [
+        "Systemic vinblastine and prednisolone",
+        "Targeted BRAF/MEK inhibitors",
+        "Smoking cessation for pulmonary LCH"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "EXP1-hypersplenism",
+    "name": "Hypersplenism",
+    "etiology": [
+      "{{Portal hypertension secondary to liver cirrhosis, portal vein thrombosis, or schistosomiasis}}",
+      "{{Haematological malignancies (e.g. myelofibrosis, chronic lymphocytic leukaemia, lymphomas)}}",
+      "{{Chronic infections, autoimmune conditions, or storage diseases (e.g. visceral leishmaniasis, Felty syndrome, Gaucher disease)}}"
+    ],
+    "pathogenesis": "{{Splenic enlargement from vascular congestion, cellular infiltration, or reticuloendothelial hyperplasia causes marked expansion and sluggish flow through the splenic red pulp cords and sinusoids. Normal physiological pooling of circulating cellular elements increases exponentially; up to 90% of circulating platelets and a third of the red cell mass become sequestered within the splenic parenchyma. Prolonged transit through an acidotic, hypoglycaemic, and macrophage-dense environment promotes premature mechanical destruction and phagocytic clearance of otherwise structurally normal erythrocytes, leucocytes, and platelets.}}",
+    "morphology": "{{Peripheral blood smear reveals varying degrees of cytopenia without intrinsic cellular dysplasia; normocytic normochromic erythrocytes or target cells (if liver disease is co-present) are typically observed. Bone marrow aspirate and trephine biopsy show compensatory hypercellularity with hyperplasia of normal erythroid, myeloid, and megakaryocytic lineages, confirming intact marrow productive capacity.}}",
+    "clinicalFeatures": "{{Frequently presents insidiously with symptoms referable to the underlying aetiology or left upper quadrant abdominal discomfort, dragging sensation, and early satiety from physical splenomegaly. Cytopenias manifest clinically as fatigue or pallor from anaemia, mucosal purpura or easy ecchymosis from thrombocytopenia, and, rarely, recurrent infections from neutropenia. Despite marked splenic pooling and severe peripheral thrombocytopenia, spontaneous life-threatening haemorrhage is surprisingly uncommon because sequestered platelets remain functional and can be mobilised under acute haemostatic stress.}}",
+    "diagnosis": "{{Diagnosis is clinical and haematological, defined by the classic diagnostic tetrad: demonstrated splenomegaly (on palpation or ultrasound/CT cross-sectional imaging); reduction in one or more peripheral blood cell lines (haemoglobin, neutrophils, or platelets); compensatory hyperplastic cellularity of the corresponding lineages in the bone marrow; and correction or improvement of the cytopenias following splenectomy or splenic reduction. Primary bone marrow failure states (aplastic anaemia, myelodysplastic syndromes) and immune peripheral destruction must be ruled out.}}",
+    "treatment": "{{Directed medical or procedural therapy targeted at the underlying primary aetiological disorder (e.g. portal decompression, treatment of haematological malignancy) per local formulary/guideline. Splenectomy (open or laparoscopic) is reserved for severe symptomatic cytopenias, painful massive splenomegaly, or recurrent splenic infarction refractory to medical treatment per local formulary/guideline. Partial splenic embolisation (PSE) represents an alternative interventional radiological option for high-risk surgical candidates with portal hypertension per local formulary/guideline. Prophylactic platelet or red cell transfusions are generally avoided unless active major bleeding occurs per local formulary/guideline.}}",
+    "management": "{{Serial monitoring of complete blood counts and abdominal imaging to track spleen dimensions and prevent unexpected profound cytopenias. If splenectomy or partial embolisation is planned, administer mandatory elective vaccinations against encapsulated bacteria (Streptococcus pneumoniae, Neisseria meningitidis, Haemophilus influenzae type b) at least two weeks beforehand. Provide long-term counselling regarding overwhelming post-splenectomy infection (OPSI), educate on rapid self-administration of emergency antibiotics for febrile illness, and prescribe prophylactic oral penicillin per local formulary/guideline.}}",
+    "prognosis": "{{Prognosis is almost entirely determined by the severity and nature of the underlying causative disease (such as decompensated liver cirrhosis or high-grade haematological malignancy) rather than the cytopenias themselves. Complete haematological recovery typically follows surgical splenectomy or successful reduction of splenic volume. However, splenectomy introduces a permanent lifelong risk of overwhelming post-splenectomy sepsis and increases postoperative risks of splanchnic and deep venous thrombosis.}}",
+    "notes": "{{Peripheral cytopenias due to hypersplenism are primarily driven by reversible physiological sequestration rather than accelerated immune destruction; bone marrow examination confirms hyperactive, normal cell production.}}",
+    "filters": {
+      "etiology": [
+        "Portal hypertension/cirrhosis",
+        "Haematological malignancies",
+        "Storage diseases and chronic infection"
+      ],
+      "clinical": [
+        "Splenomegaly with early satiety",
+        "Thrombocytopenia, anaemia, neutropenia",
+        "Low bleeding risk despite low platelets"
+      ],
+      "diagnosis": [
+        "Demonstrated splenomegaly",
+        "Peripheral cytopenias",
+        "Bone marrow compensatory hyperplasia"
+      ],
+      "treatment": [
+        "Treatment of underlying cause",
+        "Surgical splenectomy",
+        "Partial splenic embolisation"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "EXP1-hypersplenism-PAEDS",
+    "name": "Hypersplenism",
+    "etiology": [
+      "{{Portal hypertension secondary to liver cirrhosis, portal vein thrombosis, or schistosomiasis}}",
+      "{{Haematological malignancies (e.g. myelofibrosis, chronic lymphocytic leukaemia, lymphomas)}}",
+      "{{Chronic infections, autoimmune conditions, or storage diseases (e.g. visceral leishmaniasis, Felty syndrome, Gaucher disease)}}"
+    ],
+    "pathogenesis": "{{Splenic enlargement from vascular congestion, cellular infiltration, or reticuloendothelial hyperplasia causes marked expansion and sluggish flow through the splenic red pulp cords and sinusoids. Normal physiological pooling of circulating cellular elements increases exponentially; up to 90% of circulating platelets and a third of the red cell mass become sequestered within the splenic parenchyma. Prolonged transit through an acidotic, hypoglycaemic, and macrophage-dense environment promotes premature mechanical destruction and phagocytic clearance of otherwise structurally normal erythrocytes, leucocytes, and platelets.}}",
+    "morphology": "{{Peripheral blood smear reveals varying degrees of cytopenia without intrinsic cellular dysplasia; normocytic normochromic erythrocytes or target cells (if liver disease is co-present) are typically observed. Bone marrow aspirate and trephine biopsy show compensatory hypercellularity with hyperplasia of normal erythroid, myeloid, and megakaryocytic lineages, confirming intact marrow productive capacity.}}",
+    "clinicalFeatures": "{{Frequently presents insidiously with symptoms referable to the underlying aetiology or left upper quadrant abdominal discomfort, dragging sensation, and early satiety from physical splenomegaly. Cytopenias manifest clinically as fatigue or pallor from anaemia, mucosal purpura or easy ecchymosis from thrombocytopenia, and, rarely, recurrent infections from neutropenia. Despite marked splenic pooling and severe peripheral thrombocytopenia, spontaneous life-threatening haemorrhage is surprisingly uncommon because sequestered platelets remain functional and can be mobilised under acute haemostatic stress.}}",
+    "diagnosis": "{{Diagnosis is clinical and haematological, defined by the classic diagnostic tetrad: demonstrated splenomegaly (on palpation or ultrasound/CT cross-sectional imaging); reduction in one or more peripheral blood cell lines (haemoglobin, neutrophils, or platelets); compensatory hyperplastic cellularity of the corresponding lineages in the bone marrow; and correction or improvement of the cytopenias following splenectomy or splenic reduction. Primary bone marrow failure states (aplastic anaemia, myelodysplastic syndromes) and immune peripheral destruction must be ruled out.}}",
+    "treatment": "{{Directed medical or procedural therapy targeted at the underlying primary aetiological disorder (e.g. portal decompression, treatment of haematological malignancy) per local formulary/guideline. Splenectomy (open or laparoscopic) is reserved for severe symptomatic cytopenias, painful massive splenomegaly, or recurrent splenic infarction refractory to medical treatment per local formulary/guideline. Partial splenic embolisation (PSE) represents an alternative interventional radiological option for high-risk surgical candidates with portal hypertension per local formulary/guideline. Prophylactic platelet or red cell transfusions are generally avoided unless active major bleeding occurs per local formulary/guideline.}}",
+    "management": "{{Serial monitoring of complete blood counts and abdominal imaging to track spleen dimensions and prevent unexpected profound cytopenias. If splenectomy or partial embolisation is planned, administer mandatory elective vaccinations against encapsulated bacteria (Streptococcus pneumoniae, Neisseria meningitidis, Haemophilus influenzae type b) at least two weeks beforehand. Provide long-term counselling regarding overwhelming post-splenectomy infection (OPSI), educate on rapid self-administration of emergency antibiotics for febrile illness, and prescribe prophylactic oral penicillin per local formulary/guideline.}}",
+    "prognosis": "{{Prognosis is almost entirely determined by the severity and nature of the underlying causative disease (such as decompensated liver cirrhosis or high-grade haematological malignancy) rather than the cytopenias themselves. Complete haematological recovery typically follows surgical splenectomy or successful reduction of splenic volume. However, splenectomy introduces a permanent lifelong risk of overwhelming post-splenectomy sepsis and increases postoperative risks of splanchnic and deep venous thrombosis.}}",
+    "notes": "{{Peripheral cytopenias due to hypersplenism are primarily driven by reversible physiological sequestration rather than accelerated immune destruction; bone marrow examination confirms hyperactive, normal cell production.}}",
+    "filters": {
+      "etiology": [
+        "Portal hypertension/cirrhosis",
+        "Haematological malignancies",
+        "Storage diseases and chronic infection"
+      ],
+      "clinical": [
+        "Splenomegaly with early satiety",
+        "Thrombocytopenia, anaemia, neutropenia",
+        "Low bleeding risk despite low platelets"
+      ],
+      "diagnosis": [
+        "Demonstrated splenomegaly",
+        "Peripheral cytopenias",
+        "Bone marrow compensatory hyperplasia"
+      ],
+      "treatment": [
+        "Treatment of underlying cause",
+        "Surgical splenectomy",
+        "Partial splenic embolisation"
+      ]
+    },
+    "population": "paediatric"
   }
 ]

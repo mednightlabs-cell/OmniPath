@@ -1899,5 +1899,965 @@
       ]
     },
     "population": "adult"
+  },
+  {
+    "id": "EXP1-electrical-injury",
+    "name": "Electrical injury",
+    "etiology": [
+      "{{low-voltage alternating current contact}}",
+      "{{high-voltage transmission line exposure}}",
+      "{{lightning strike energy transfer}}"
+    ],
+    "pathogenesis": "{{Electrical injury is tissue damage caused by the passage of electrical current through the body, converting electrical energy into thermal energy and causing direct cell membrane electroporation. Current travels along paths of least resistance such as nerves, blood vessels, and muscles, leading to deep internal tissue necrosis while potentially showing minimal external skin burns. Extensive muscle destruction releases myoglobin into the circulation, precipitating acute kidney injury. Cardiac arrhythmias frequently occur due to disruption of the intrinsic conduction system by the electrical field.}}",
+    "morphology": "{{Characterised by entrance and exit cutaneous burns, deep thermal coagulation of muscle bundles, charred subcutaneous fat, and thrombosed blood vessels. Histological examination reveals skeletal muscle fibre disruption, coagulation necrosis, and endothelial cell damage.}}",
+    "clinicalFeatures": "{{Electrical injury presents as tissue damage resulting from electric current passing through the body. Patients exhibit varying presentations from minor dermal burns to cardiac arrest, severe deep tissue destruction, compartment syndrome, neurological deficits, and myoglobinuric renal failure. Red flags include loss of consciousness, cardiac arrhythmias, severe extremity pain, dark urine indicating rhabdomyolysis, and diminished distal pulses. In paediatric patients, low-voltage oral commissure burns from cords carry a high risk of delayed labial artery haemorrhage.}}",
+    "diagnosis": "{{Diagnosis relies on detailed history of exposure and comprehensive clinical evaluation. Key investigations include immediate twelve-lead electrocardiography, serial cardiac telemetry, baseline blood tests including renal function, creatine kinase, and urinalysis for myoglobin. Diagnostic limits include underestimating deep internal injuries based on small skin burn surface areas. Key differentials include thermal burns and blast injuries.}}",
+    "treatment": "{{Treatment prioritises immediate scene safety and disconnection of power sources before patient contact. Initial resuscitation involves fluid administration using crystalloid solutions at a rate to maintain adequate urine output, guided by local fluid protocols (needs-review). Analgesia should be administered using standard pain relief agents. Management requires continuous cardiac monitoring and prompt surgical consultation for potential fasciotomy or debridement.}}",
+    "management": "{{Management focuses on early resuscitation, continuous cardiac monitoring for at least twenty-four hours in significant exposures, and serial laboratory assessment for rhabdomyolysis. Multidisciplinary involvement includes surgical teams for deep burns and critical care support.}}",
+    "prognosis": "{{Prognosis varies widely from full recovery in minor low-voltage exposures to high mortality or permanent neurological and limb disability in severe high-voltage or lightning injuries.}}",
+    "notes": "{{Beware of hidden deep tissue necrosis that far exceeds visible skin lesions. Correlates with trauma protocols and burn unit referral pathways.}}",
+    "filters": {
+      "etiology": [
+        "electrical",
+        "current"
+      ],
+      "clinical": [
+        "burns",
+        "rhabdomyolysis"
+      ],
+      "diagnosis": [
+        "ecg",
+        "creatine kinase"
+      ],
+      "treatment": [
+        "resuscitation",
+        "surgical debridement"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "EXP1-electrical-injury-PAEDS",
+    "name": "Electrical injury",
+    "etiology": [
+      "{{low-voltage alternating current contact}}",
+      "{{high-voltage transmission line exposure}}",
+      "{{lightning strike energy transfer}}"
+    ],
+    "pathogenesis": "{{Electrical injury is tissue damage caused by the passage of electrical current through the body, converting electrical energy into thermal energy and causing direct cell membrane electroporation. Current travels along paths of least resistance such as nerves, blood vessels, and muscles, leading to deep internal tissue necrosis while potentially showing minimal external skin burns. Extensive muscle destruction releases myoglobin into the circulation, precipitating acute kidney injury. Cardiac arrhythmias frequently occur due to disruption of the intrinsic conduction system by the electrical field.}}",
+    "morphology": "{{Characterised by entrance and exit cutaneous burns, deep thermal coagulation of muscle bundles, charred subcutaneous fat, and thrombosed blood vessels. Histological examination reveals skeletal muscle fibre disruption, coagulation necrosis, and endothelial cell damage.}}",
+    "clinicalFeatures": "{{Electrical injury presents as tissue damage resulting from electric current passing through the body. Patients exhibit varying presentations from minor dermal burns to cardiac arrest, severe deep tissue destruction, compartment syndrome, neurological deficits, and myoglobinuric renal failure. Red flags include loss of consciousness, cardiac arrhythmias, severe extremity pain, dark urine indicating rhabdomyolysis, and diminished distal pulses. In paediatric patients, low-voltage oral commissure burns from cords carry a high risk of delayed labial artery haemorrhage.}}",
+    "diagnosis": "{{Diagnosis relies on detailed history of exposure and comprehensive clinical evaluation. Key investigations include immediate twelve-lead electrocardiography, serial cardiac telemetry, baseline blood tests including renal function, creatine kinase, and urinalysis for myoglobin. Diagnostic limits include underestimating deep internal injuries based on small skin burn surface areas. Key differentials include thermal burns and blast injuries.}}",
+    "treatment": "{{Treatment prioritises immediate scene safety and disconnection of power sources before patient contact. Initial resuscitation involves fluid administration using crystalloid solutions at a rate to maintain adequate urine output, guided by local fluid protocols (needs-review). Analgesia should be administered using standard pain relief agents. Management requires continuous cardiac monitoring and prompt surgical consultation for potential fasciotomy or debridement.}}",
+    "management": "{{Management focuses on early resuscitation, continuous cardiac monitoring for at least twenty-four hours in significant exposures, and serial laboratory assessment for rhabdomyolysis. Multidisciplinary involvement includes surgical teams for deep burns and critical care support.}}",
+    "prognosis": "{{Prognosis varies widely from full recovery in minor low-voltage exposures to high mortality or permanent neurological and limb disability in severe high-voltage or lightning injuries.}}",
+    "notes": "{{Beware of hidden deep tissue necrosis that far exceeds visible skin lesions. Correlates with trauma protocols and burn unit referral pathways.}}",
+    "filters": {
+      "etiology": [
+        "electrical",
+        "current"
+      ],
+      "clinical": [
+        "burns",
+        "rhabdomyolysis"
+      ],
+      "diagnosis": [
+        "ecg",
+        "creatine kinase"
+      ],
+      "treatment": [
+        "resuscitation",
+        "surgical debridement"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "EXP1-frostbite",
+    "name": "Frostbite",
+    "etiology": [
+      "{{prolonged exposure to freezing environmental temperatures}}",
+      "{{direct contact with cryogenic liquids or metals}}",
+      "{{windchill acceleration of heat loss}}"
+    ],
+    "pathogenesis": "{{Frostbite is freezing of tissue fluids with ice crystal formation in extracellular spaces, causing cellular dehydration, microvascular stasis, thrombosis, and subsequent ischaemic necrosis. As temperatures drop below freezing, ice crystals form, leading to cell membrane destruction and local vasoconstriction. Upon thawing, inflammatory cascades, endothelial damage, and progressive dermal ischaemia occur, mirroring the pathology of thermal burns. Deep structures can suffer irreversible damage if rapid rewarming is delayed.}}",
+    "morphology": "{{Gross inspection reveals pale, hard, insensate skin with clear or haemorrhagic blister formation upon thawing. Microscopic findings show microvascular thrombosis, dermal vascular congestion, and full-thickness coagulative necrosis of affected digits or tissues.}}",
+    "clinicalFeatures": "{{Frostbite presents as freezing injury to peripheral tissues, most commonly affecting fingers, toes, nose, and ears. Patients report initial cold sensation followed by numbness, clumsiness, and stiffness. On rewarming, throbbing pain, erythema, and oedema develop, alongside clear or blood-filled blisters indicating tissue viability depth. Red flags include dark, mummified tissue, persistent insensateness, and absence of distal pulses. Paediatric patients are at increased risk due to impaired cold perception and smaller body mass.}}",
+    "diagnosis": "{{Diagnosis is clinical, based on history of cold exposure and physical appearance of the affected tissue. Investigations include baseline blood tests, core temperature assessment, and imaging such as bone scans or magnetic resonance angiography to assess tissue viability. Diagnostic limits include difficulty determining final tissue demarcation early in the course. Key differentials include trench foot and non-freezing cold injury.}}",
+    "treatment": "{{Treatment centres on rapid rewarming in circulating warm water baths supplemented by systemic analgesia for severe pain during the thaw phase. Care must be taken to prevent refreezing of thawed tissue, which causes catastrophic cellular destruction. Anticoagulation or thrombolytic therapy may be considered within specific time windows per specialist vascular protocols (needs-review). Tetanus prophylaxis and wound care with sterile dressings are essential.}}",
+    "management": "{{Management requires admission to a specialist burns or plastic surgery unit for ongoing wound care, blister management, and monitoring for compartment syndrome or infection.}}",
+    "prognosis": "{{Prognosis depends on the depth of tissue freezing and speed of appropriate rewarming, ranging from complete resolution to permanent tissue loss, chronic pain, and cold sensitivity.}}",
+    "notes": "{{Never warm frostbitten tissue if there is any risk of refreezing before reaching definitive care. Cross-links with hypothermia management protocols.}}",
+    "filters": {
+      "etiology": [
+        "cold exposure",
+        "freezing"
+      ],
+      "clinical": [
+        "numbness",
+        "blisters"
+      ],
+      "diagnosis": [
+        "clinical evaluation",
+        "vascular imaging"
+      ],
+      "treatment": [
+        "rapid rewarming",
+        "analgesia"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "EXP1-frostbite-PAEDS",
+    "name": "Frostbite",
+    "etiology": [
+      "{{prolonged exposure to freezing environmental temperatures}}",
+      "{{direct contact with cryogenic liquids or metals}}",
+      "{{windchill acceleration of heat loss}}"
+    ],
+    "pathogenesis": "{{Frostbite is freezing of tissue fluids with ice crystal formation in extracellular spaces, causing cellular dehydration, microvascular stasis, thrombosis, and subsequent ischaemic necrosis. As temperatures drop below freezing, ice crystals form, leading to cell membrane destruction and local vasoconstriction. Upon thawing, inflammatory cascades, endothelial damage, and progressive dermal ischaemia occur, mirroring the pathology of thermal burns. Deep structures can suffer irreversible damage if rapid rewarming is delayed.}}",
+    "morphology": "{{Gross inspection reveals pale, hard, insensate skin with clear or haemorrhagic blister formation upon thawing. Microscopic findings show microvascular thrombosis, dermal vascular congestion, and full-thickness coagulative necrosis of affected digits or tissues.}}",
+    "clinicalFeatures": "{{Frostbite presents as freezing injury to peripheral tissues, most commonly affecting fingers, toes, nose, and ears. Patients report initial cold sensation followed by numbness, clumsiness, and stiffness. On rewarming, throbbing pain, erythema, and oedema develop, alongside clear or blood-filled blisters indicating tissue viability depth. Red flags include dark, mummified tissue, persistent insensateness, and absence of distal pulses. Paediatric patients are at increased risk due to impaired cold perception and smaller body mass.}}",
+    "diagnosis": "{{Diagnosis is clinical, based on history of cold exposure and physical appearance of the affected tissue. Investigations include baseline blood tests, core temperature assessment, and imaging such as bone scans or magnetic resonance angiography to assess tissue viability. Diagnostic limits include difficulty determining final tissue demarcation early in the course. Key differentials include trench foot and non-freezing cold injury.}}",
+    "treatment": "{{Treatment centres on rapid rewarming in circulating warm water baths supplemented by systemic analgesia for severe pain during the thaw phase. Care must be taken to prevent refreezing of thawed tissue, which causes catastrophic cellular destruction. Anticoagulation or thrombolytic therapy may be considered within specific time windows per specialist vascular protocols (needs-review). Tetanus prophylaxis and wound care with sterile dressings are essential.}}",
+    "management": "{{Management requires admission to a specialist burns or plastic surgery unit for ongoing wound care, blister management, and monitoring for compartment syndrome or infection.}}",
+    "prognosis": "{{Prognosis depends on the depth of tissue freezing and speed of appropriate rewarming, ranging from complete resolution to permanent tissue loss, chronic pain, and cold sensitivity.}}",
+    "notes": "{{Never warm frostbitten tissue if there is any risk of refreezing before reaching definitive care. Cross-links with hypothermia management protocols.}}",
+    "filters": {
+      "etiology": [
+        "cold exposure",
+        "freezing"
+      ],
+      "clinical": [
+        "numbness",
+        "blisters"
+      ],
+      "diagnosis": [
+        "clinical evaluation",
+        "vascular imaging"
+      ],
+      "treatment": [
+        "rapid rewarming",
+        "analgesia"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "EXP1-flail-chest",
+    "name": "Flail chest",
+    "etiology": [
+      "{{high-energy blunt chest wall trauma}}",
+      "{{motor vehicle collisions with steering wheel impact}}",
+      "{{severe falls from height}}"
+    ],
+    "pathogenesis": "{{Flail chest is a life-threatening structural instability of the thoracic cage resulting from multiple consecutive ribs fractured in at least two places. This creates an isolated segment of chest wall that moves paradoxically relative to the rest of the thorax during respiration. During inspiration, negative intrapleural pressure pulls the flail segment inward, while outward movement occurs during expiration, severely impairing effective alveolar ventilation and causing underlying pulmonary contusion and hypoxia.}}",
+    "morphology": "{{Pathology includes multiple segmental rib fractures, localized costochondral separation, pulmonary parenchymal haemorrhage, and alveolar collapse beneath the unstable chest wall segment.}}",
+    "clinicalFeatures": "{{Flail chest presents as severe thoracic wall instability caused by multiple segmental rib fractures. Patients exhibit paradoxical chest wall movement, severe pleuritic pain, respiratory distress, tachypnoea, and signs of underlying pulmonary contusion. Red flags include cyanosis, progressive hypoxaemia, hypercapnia, and signs of tension pneumothorax or shock. Paediatric chest walls are highly compliant, meaning significant internal injury can occur with minimal external rib breakage.}}",
+    "diagnosis": "{{Diagnosis is primarily clinical, supported by chest radiography and computed tomography of the thorax to delineate fracture patterns and underlying lung injury. Arterial blood gases reveal hypoxia and potential hypercapnia. Diagnostic limits include plain radiographs missing non-displaced rib fractures. Key differentials include isolated rib fractures, pulmonary contusion without flail segment, and simple pneumothorax.}}",
+    "treatment": "{{Treatment prioritises aggressive pain relief using regional nerve blocks or epidural analgesia to allow adequate deep breathing, alongside supplemental oxygen therapy. Mechanical ventilation with positive end-expiratory pressure may be required for respiratory failure per critical care guidelines (needs-review). Surgical stabilisation of the chest wall is increasingly utilised to shorten intensive care stays.}}",
+    "management": "{{Management requires admission to a high dependency or intensive care unit for close monitoring of respiratory status, aggressive pulmonary toilet, and multidisciplinary trauma care.}}",
+    "prognosis": "{{Prognosis depends on the severity of the underlying pulmonary contusion and patient age, carrying significant morbidity and mortality if respiratory failure ensues.}}",
+    "notes": "{{Pain control is paramount to prevent hypoventilation and secondary pneumonia. Cross-links with advanced trauma life support protocols.}}",
+    "filters": {
+      "etiology": [
+        "blunt trauma",
+        "rib fractures"
+      ],
+      "clinical": [
+        "paradoxical breathing",
+        "respiratory distress"
+      ],
+      "diagnosis": [
+        "computed tomography",
+        "arterial blood gas"
+      ],
+      "treatment": [
+        "analgesia",
+        "mechanical ventilation"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "EXP1-flail-chest-PAEDS",
+    "name": "Flail chest",
+    "etiology": [
+      "{{high-energy blunt chest wall trauma}}",
+      "{{motor vehicle collisions with steering wheel impact}}",
+      "{{severe falls from height}}"
+    ],
+    "pathogenesis": "{{Flail chest is a life-threatening structural instability of the thoracic cage resulting from multiple consecutive ribs fractured in at least two places. This creates an isolated segment of chest wall that moves paradoxically relative to the rest of the thorax during respiration. During inspiration, negative intrapleural pressure pulls the flail segment inward, while outward movement occurs during expiration, severely impairing effective alveolar ventilation and causing underlying pulmonary contusion and hypoxia.}}",
+    "morphology": "{{Pathology includes multiple segmental rib fractures, localized costochondral separation, pulmonary parenchymal haemorrhage, and alveolar collapse beneath the unstable chest wall segment.}}",
+    "clinicalFeatures": "{{Flail chest presents as severe thoracic wall instability caused by multiple segmental rib fractures. Patients exhibit paradoxical chest wall movement, severe pleuritic pain, respiratory distress, tachypnoea, and signs of underlying pulmonary contusion. Red flags include cyanosis, progressive hypoxaemia, hypercapnia, and signs of tension pneumothorax or shock. Paediatric chest walls are highly compliant, meaning significant internal injury can occur with minimal external rib breakage.}}",
+    "diagnosis": "{{Diagnosis is primarily clinical, supported by chest radiography and computed tomography of the thorax to delineate fracture patterns and underlying lung injury. Arterial blood gases reveal hypoxia and potential hypercapnia. Diagnostic limits include plain radiographs missing non-displaced rib fractures. Key differentials include isolated rib fractures, pulmonary contusion without flail segment, and simple pneumothorax.}}",
+    "treatment": "{{Treatment prioritises aggressive pain relief using regional nerve blocks or epidural analgesia to allow adequate deep breathing, alongside supplemental oxygen therapy. Mechanical ventilation with positive end-expiratory pressure may be required for respiratory failure per critical care guidelines (needs-review). Surgical stabilisation of the chest wall is increasingly utilised to shorten intensive care stays.}}",
+    "management": "{{Management requires admission to a high dependency or intensive care unit for close monitoring of respiratory status, aggressive pulmonary toilet, and multidisciplinary trauma care.}}",
+    "prognosis": "{{Prognosis depends on the severity of the underlying pulmonary contusion and patient age, carrying significant morbidity and mortality if respiratory failure ensues.}}",
+    "notes": "{{Pain control is paramount to prevent hypoventilation and secondary pneumonia. Cross-links with advanced trauma life support protocols.}}",
+    "filters": {
+      "etiology": [
+        "blunt trauma",
+        "rib fractures"
+      ],
+      "clinical": [
+        "paradoxical breathing",
+        "respiratory distress"
+      ],
+      "diagnosis": [
+        "computed tomography",
+        "arterial blood gas"
+      ],
+      "treatment": [
+        "analgesia",
+        "mechanical ventilation"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "EXP1-acute-abdomen",
+    "name": "Acute abdomen",
+    "etiology": [
+      "{{acute appendicitis or diverticulitis}}",
+      "{{gastrointestinal perforation or obstruction}}",
+      "{{acute mesenteric ischaemia or cholecystitis}}"
+    ],
+    "pathogenesis": "{{Acute abdomen is a rapid onset of severe abdominal pain indicating intra-abdominal pathology that frequently requires surgical intervention. The underlying mechanism involves luminal obstruction, mucosal ischaemia, chemical or bacterial peritoneal irritation, and wall tension within hollow or solid viscera. Visceral pain is typically vague and poorly localised, whereas parietal peritoneal irritation produces sharp, well-localised somatic pain. Progression leads to systemic inflammatory response, sepsis, and hypovolaemic shock if untreated.}}",
+    "morphology": "{{Varies by underlying cause, demonstrating peritoneal inflammation, fibrin exudation, pus or bowel contents in the peritoneal cavity, and areas of ischemic or necrotic bowel wall.}}",
+    "clinicalFeatures": "{{Acute abdomen presents as severe, sudden-onset abdominal pain requiring urgent evaluation and potential surgical intervention. Patients typically report acute pain accompanied by nausea, vomiting, fever, changes in bowel habit, and guarding or rigidity on abdominal palpation. Red flags include hemodynamic instability, generalised peritoneal signs, absent bowel sounds, and board-like rigidity. Paediatric presentations of appendicitis or intussusception can be atypical, requiring high clinical suspicion.}}",
+    "diagnosis": "{{Diagnosis combines clinical assessment with targeted laboratory tests including complete blood count, inflammatory markers, amylase, and renal function. Imaging modalities such as computed tomography or ultrasound provide high diagnostic accuracy. Diagnostic limits include equivocal presentations in elderly or immunosuppressed patients. Key differentials include non-surgical causes like diabetic ketoacidosis, myocardial infarction, and lower lobe pneumonia.}}",
+    "treatment": "{{Treatment involves prompt resuscitation with intravenous fluid administration and early surgical consultation. Broad-spectrum antimicrobial therapy should be initiated when perforation or sepsis is suspected per local guidelines (needs-review). Analgesia should be administered without hesitation to relieve distress while awaiting surgical review.}}",
+    "management": "{{Management requires urgent surgical assessment, nil-by-mouth status, regular abdominal re-evaluation by the same clinician, and preparation for operative intervention.}}",
+    "prognosis": "{{Prognosis is highly dependent on early diagnosis and timely surgical intervention, with delays significantly increasing morbidity and mortality.}}",
+    "notes": "{{Avoid withholding analgesia out of fear of masking signs; modern evidence shows pain relief aids examination. Cross-links with surgical referral pathways.}}",
+    "filters": {
+      "etiology": [
+        "perforation",
+        "inflammation"
+      ],
+      "clinical": [
+        "severe pain",
+        "guarding"
+      ],
+      "diagnosis": [
+        "computed tomography",
+        "blood tests"
+      ],
+      "treatment": [
+        "surgical consultation",
+        "resuscitation"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "EXP1-acute-abdomen-PAEDS",
+    "name": "Acute abdomen",
+    "etiology": [
+      "{{acute appendicitis or diverticulitis}}",
+      "{{gastrointestinal perforation or obstruction}}",
+      "{{acute mesenteric ischaemia or cholecystitis}}"
+    ],
+    "pathogenesis": "{{Acute abdomen is a rapid onset of severe abdominal pain indicating intra-abdominal pathology that frequently requires surgical intervention. The underlying mechanism involves luminal obstruction, mucosal ischaemia, chemical or bacterial peritoneal irritation, and wall tension within hollow or solid viscera. Visceral pain is typically vague and poorly localised, whereas parietal peritoneal irritation produces sharp, well-localised somatic pain. Progression leads to systemic inflammatory response, sepsis, and hypovolaemic shock if untreated.}}",
+    "morphology": "{{Varies by underlying cause, demonstrating peritoneal inflammation, fibrin exudation, pus or bowel contents in the peritoneal cavity, and areas of ischemic or necrotic bowel wall.}}",
+    "clinicalFeatures": "{{Acute abdomen presents as severe, sudden-onset abdominal pain requiring urgent evaluation and potential surgical intervention. Patients typically report acute pain accompanied by nausea, vomiting, fever, changes in bowel habit, and guarding or rigidity on abdominal palpation. Red flags include hemodynamic instability, generalised peritoneal signs, absent bowel sounds, and board-like rigidity. Paediatric presentations of appendicitis or intussusception can be atypical, requiring high clinical suspicion.}}",
+    "diagnosis": "{{Diagnosis combines clinical assessment with targeted laboratory tests including complete blood count, inflammatory markers, amylase, and renal function. Imaging modalities such as computed tomography or ultrasound provide high diagnostic accuracy. Diagnostic limits include equivocal presentations in elderly or immunosuppressed patients. Key differentials include non-surgical causes like diabetic ketoacidosis, myocardial infarction, and lower lobe pneumonia.}}",
+    "treatment": "{{Treatment involves prompt resuscitation with intravenous fluid administration and early surgical consultation. Broad-spectrum antimicrobial therapy should be initiated when perforation or sepsis is suspected per local guidelines (needs-review). Analgesia should be administered without hesitation to relieve distress while awaiting surgical review.}}",
+    "management": "{{Management requires urgent surgical assessment, nil-by-mouth status, regular abdominal re-evaluation by the same clinician, and preparation for operative intervention.}}",
+    "prognosis": "{{Prognosis is highly dependent on early diagnosis and timely surgical intervention, with delays significantly increasing morbidity and mortality.}}",
+    "notes": "{{Avoid withholding analgesia out of fear of masking signs; modern evidence shows pain relief aids examination. Cross-links with surgical referral pathways.}}",
+    "filters": {
+      "etiology": [
+        "perforation",
+        "inflammation"
+      ],
+      "clinical": [
+        "severe pain",
+        "guarding"
+      ],
+      "diagnosis": [
+        "computed tomography",
+        "blood tests"
+      ],
+      "treatment": [
+        "surgical consultation",
+        "resuscitation"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "EXP1-wernicke-encephalopathy",
+    "name": "Wernicke encephalopathy",
+    "etiology": [
+      "{{chronic alcohol dependence and malnutrition}}",
+      "{{severe gastrointestinal malabsorption states}}",
+      "{{prolonged parenteral nutrition without vitamin supplementation}}"
+    ],
+    "pathogenesis": "{{Wernicke encephalopathy is an acute neurological condition caused by thiamine deficiency, leading to impaired cerebral energy metabolism and selective neuronal death. Thiamine acts as an essential cofactor for key enzymes in the Krebs cycle and pentose phosphate pathway, including transketolase and pyruvate dehydrogenase. Deficiency leads to reduced ATP production, cellular energy failure, lactic acidosis, and cytotoxic oedema, particularly affecting vulnerable periventricular structures such as the thalamus, mamillary bodies, and brainstem.}}",
+    "morphology": "{{Pathology reveals petechial haemorrhages, neuronal loss, microglial proliferation, and gliosis in the mamillary bodies, walls of the third ventricle, and periaqueductal grey matter.}}",
+    "clinicalFeatures": "{{Wernicke encephalopathy presents as an acute neurological disorder caused by thiamine deficiency, classically characterised by ophthalmoplegia, ataxia, and confusion. Patients present with horizontal nystagmus, ophthalmoparesis, gait ataxia, and global confusional state, though the full triad is present in a minority of cases. Red flags include coma, hypothermia, and cardiovascular collapse. Adult patients with history of alcohol misuse or malabsorption are at highest risk.}}",
+    "diagnosis": "{{Diagnosis is primarily clinical, relying on dietary history and characteristic clinical presentation rather than laboratory tests. Investigations include blood tests for thiamine levels, liver function, and magnetic resonance imaging showing symmetrical hyperintensities in medial thalami and periaqueductal areas. Diagnostic limits include low sensitivity of blood thiamine assays and normal initial neuroimaging in many cases. Key differentials include alcohol withdrawal delirium, hepatic encephalopathy, and stroke.}}",
+    "treatment": "{{Treatment requires urgent parenteral administration of high-dose thiamine replacement therapy before or concurrently with any glucose-containing intravenous fluids to prevent precipitating or worsening neurological damage per clinical guidelines (needs-review). Magnesium correction is often necessary as it acts as a cofactor for thiamine utilisation. Supportive care includes electrolyte and nutritional repletion.}}",
+    "management": "{{Management involves admission for parenteral thiamine therapy, multidisciplinary nutritional assessment, and addiction support services where applicable.}}",
+    "prognosis": "{{Prognosis depends on early recognition and treatment; delayed intervention frequently leads to irreversible Korsakoff syndrome characterised by profound memory impairment.}}",
+    "notes": "{{Never administer glucose before thiamine in malnourished patients. Cross-links with neurology and addiction medicine guidelines.}}",
+    "filters": {
+      "etiology": [
+        "thiamine deficiency",
+        "malnutrition"
+      ],
+      "clinical": [
+        "ataxia",
+        "confusion"
+      ],
+      "diagnosis": [
+        "clinical evaluation",
+        "mri brain"
+      ],
+      "treatment": [
+        "thiamine replacement",
+        "nutritional support"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "EXP1-neutropenic-sepsis",
+    "name": "Neutropenic sepsis",
+    "etiology": [
+      "{{cytotoxic chemotherapy-induced bone marrow suppression}}",
+      "{{haematological malignancies affecting white cell production}}",
+      "{{immunosuppressive therapy for autoimmune conditions}}"
+    ],
+    "pathogenesis": "{{Neutropenic sepsis is a life-threatening medical emergency defined by fever in the setting of abnormally low circulating neutrophil counts, permitting rapid bacterial proliferation and systemic inflammatory response. Depleted neutrophils compromise the primary cellular defence against endogenous and environmental pathogens, allowing normal mucosal flora to translocate into the bloodstream. The resulting systemic release of inflammatory cytokines causes vasodilatation, capillary leak, distributive shock, and multi-organ failure if not promptly interrupted.}}",
+    "morphology": "{{Pathology demonstrates systemic microvascular thrombosis, tissue hypoperfusion, and signs of bacterial localisation without surrounding inflammatory cellular infiltration due to the absence of neutrophils.}}",
+    "clinicalFeatures": "{{Neutropenic sepsis presents as systemic infection in an immunocompromised patient with abnormally low neutrophil counts. Patients exhibit fever, chills, rigors, tachycardia, tachypnoea, and subtle signs of infection such as mild sore throat or localized pain. Red flags include hypotension, altered mental status, oliguria, and mottled skin indicating septic shock. Paediatric patients receiving oncology treatment require immediate evaluation for any fever.}}",
+    "diagnosis": "{{Diagnosis is established by measuring a core temperature threshold alongside a profoundly reduced absolute neutrophil count on full blood count. Investigations include blood cultures from peripheral sites and central venous catheters, serum lactate, inflammatory markers, and site-specific cultures. Diagnostic limits include the absence of classic inflammatory signs due to neutropenia. Key differentials include non-infectious drug fever and transfusion reactions.}}",
+    "treatment": "{{Treatment requires immediate administration of empirical broad-spectrum intravenous antimicrobial therapy within one hour of recognition per local neutropenic sepsis protocols (needs-review). Fluid resuscitation with balanced crystalloids and vasopressor support should be initiated promptly if shock is present. Colony-stimulating factors are reserved for specific clinical indications.}}",
+    "management": "{{Management mandates urgent hospital admission, protective isolation, serial vital sign monitoring, and review by oncology or critical care teams.}}",
+    "prognosis": "{{Prognosis is critically time-sensitive; delayed antibiotic administration is directly correlated with significantly increased mortality rates.}}",
+    "notes": "{{Do not wait for blood culture results before initiating antibiotics. Cross-links with oncology and infectious disease guidelines.}}",
+    "filters": {
+      "etiology": [
+        "chemotherapy",
+        "immunosuppression"
+      ],
+      "clinical": [
+        "fever",
+        "septic shock"
+      ],
+      "diagnosis": [
+        "full blood count",
+        "blood cultures"
+      ],
+      "treatment": [
+        "broad-spectrum antibiotics",
+        "fluid resuscitation"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "EXP1-neutropenic-sepsis-PAEDS",
+    "name": "Neutropenic sepsis",
+    "etiology": [
+      "{{cytotoxic chemotherapy-induced bone marrow suppression}}",
+      "{{haematological malignancies affecting white cell production}}",
+      "{{immunosuppressive therapy for autoimmune conditions}}"
+    ],
+    "pathogenesis": "{{Neutropenic sepsis is a life-threatening medical emergency defined by fever in the setting of abnormally low circulating neutrophil counts, permitting rapid bacterial proliferation and systemic inflammatory response. Depleted neutrophils compromise the primary cellular defence against endogenous and environmental pathogens, allowing normal mucosal flora to translocate into the bloodstream. The resulting systemic release of inflammatory cytokines causes vasodilatation, capillary leak, distributive shock, and multi-organ failure if not promptly interrupted.}}",
+    "morphology": "{{Pathology demonstrates systemic microvascular thrombosis, tissue hypoperfusion, and signs of bacterial localisation without surrounding inflammatory cellular infiltration due to the absence of neutrophils.}}",
+    "clinicalFeatures": "{{Neutropenic sepsis presents as systemic infection in an immunocompromised patient with abnormally low neutrophil counts. Patients exhibit fever, chills, rigors, tachycardia, tachypnoea, and subtle signs of infection such as mild sore throat or localized pain. Red flags include hypotension, altered mental status, oliguria, and mottled skin indicating septic shock. Paediatric patients receiving oncology treatment require immediate evaluation for any fever.}}",
+    "diagnosis": "{{Diagnosis is established by measuring a core temperature threshold alongside a profoundly reduced absolute neutrophil count on full blood count. Investigations include blood cultures from peripheral sites and central venous catheters, serum lactate, inflammatory markers, and site-specific cultures. Diagnostic limits include the absence of classic inflammatory signs due to neutropenia. Key differentials include non-infectious drug fever and transfusion reactions.}}",
+    "treatment": "{{Treatment requires immediate administration of empirical broad-spectrum intravenous antimicrobial therapy within one hour of recognition per local neutropenic sepsis protocols (needs-review). Fluid resuscitation with balanced crystalloids and vasopressor support should be initiated promptly if shock is present. Colony-stimulating factors are reserved for specific clinical indications.}}",
+    "management": "{{Management mandates urgent hospital admission, protective isolation, serial vital sign monitoring, and review by oncology or critical care teams.}}",
+    "prognosis": "{{Prognosis is critically time-sensitive; delayed antibiotic administration is directly correlated with significantly increased mortality rates.}}",
+    "notes": "{{Do not wait for blood culture results before initiating antibiotics. Cross-links with oncology and infectious disease guidelines.}}",
+    "filters": {
+      "etiology": [
+        "chemotherapy",
+        "immunosuppression"
+      ],
+      "clinical": [
+        "fever",
+        "septic shock"
+      ],
+      "diagnosis": [
+        "full blood count",
+        "blood cultures"
+      ],
+      "treatment": [
+        "broad-spectrum antibiotics",
+        "fluid resuscitation"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "EXP1-massive-haemoptysis",
+    "name": "Massive haemoptysis",
+    "etiology": [
+      "{{bronchiectasis and chronic suppurative lung disease}}",
+      "{{pulmonary tuberculosis or cavitating fungal infection}}",
+      "{{bronchogenic carcinoma eroding bronchial vessels}}"
+    ],
+    "pathogenesis": "{{Massive haemoptysis is the expectoration of large volumes of blood from the respiratory tract, posing an immediate threat to life through asphyxiation rather than exsanguination. Bleeding typically originates from the high-pressure bronchial arterial circulation, which undergoes hypertrophy and erosion in chronic inflammatory states. As blood floods the tracheobronchial tree, gas exchange is severely compromised, leading to acute hypoxaemic respiratory failure and airway obstruction.}}",
+    "morphology": "{{Pathology shows eroded bronchial arteries, destroyed or cavitated lung parenchyma, bronchial wall inflammation, and blood clots occluding major airway passages.}}",
+    "clinicalFeatures": "{{Massive haemoptysis presents as expectoration of large quantities of blood from the lower respiratory tract, threatening airway patency and gas exchange. Patients present with coughing up large volumes of bright red blood, choking sensations, dyspnoea, and signs of acute hypoxaemia. Red flags include hemodynamic instability, cyanosis, exhaustion, and inability to clear secretions. Paediatric causes include foreign body aspiration and vascular anomalies.}}",
+    "diagnosis": "{{Diagnosis is established through clinical history and urgent airway assessment, supplemented by computed tomography pulmonary angiography to identify the bleeding source. Chest radiography helps locate gross parenchymal disease. Diagnostic limits include inability to perform bronchoscopy during active massive haemorrhage. Key differentials include haematemesis and pseudo-haemoptysis from upper airway sources.}}",
+    "treatment": "{{Treatment prioritises immediate airway protection and positioning the patient with the suspected bleeding lung in the dependent position to protect the healthy lung. Resuscitation involves supplemental oxygen and correction of coagulopathy per haematology guidelines (needs-review). Definitive intervention includes urgent bronchial artery embolisation via interventional radiology or surgical resection.}}",
+    "management": "{{Management requires urgent transfer to a specialist respiratory or critical care unit, emergency bronchoscopy capabilities, and interventional radiology support.}}",
+    "prognosis": "{{Prognosis depends on the underlying aetiology and rapidity of airway control and vascular embolisation, carrying high mortality from asphyxiation if untreated.}}",
+    "notes": "{{Death is usually from asphyxiation, not blood loss. Cross-links with interventional radiology and thoracic surgery pathways.}}",
+    "filters": {
+      "etiology": [
+        "bronchiectasis",
+        "tuberculosis"
+      ],
+      "clinical": [
+        "bloody sputum",
+        "respiratory distress"
+      ],
+      "diagnosis": [
+        "ct angiography",
+        "bronchoscopy"
+      ],
+      "treatment": [
+        "airway protection",
+        "arterial embolisation"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "EXP1-massive-haemoptysis-PAEDS",
+    "name": "Massive haemoptysis",
+    "etiology": [
+      "{{bronchiectasis and chronic suppurative lung disease}}",
+      "{{pulmonary tuberculosis or cavitating fungal infection}}",
+      "{{bronchogenic carcinoma eroding bronchial vessels}}"
+    ],
+    "pathogenesis": "{{Massive haemoptysis is the expectoration of large volumes of blood from the respiratory tract, posing an immediate threat to life through asphyxiation rather than exsanguination. Bleeding typically originates from the high-pressure bronchial arterial circulation, which undergoes hypertrophy and erosion in chronic inflammatory states. As blood floods the tracheobronchial tree, gas exchange is severely compromised, leading to acute hypoxaemic respiratory failure and airway obstruction.}}",
+    "morphology": "{{Pathology shows eroded bronchial arteries, destroyed or cavitated lung parenchyma, bronchial wall inflammation, and blood clots occluding major airway passages.}}",
+    "clinicalFeatures": "{{Massive haemoptysis presents as expectoration of large quantities of blood from the lower respiratory tract, threatening airway patency and gas exchange. Patients present with coughing up large volumes of bright red blood, choking sensations, dyspnoea, and signs of acute hypoxaemia. Red flags include hemodynamic instability, cyanosis, exhaustion, and inability to clear secretions. Paediatric causes include foreign body aspiration and vascular anomalies.}}",
+    "diagnosis": "{{Diagnosis is established through clinical history and urgent airway assessment, supplemented by computed tomography pulmonary angiography to identify the bleeding source. Chest radiography helps locate gross parenchymal disease. Diagnostic limits include inability to perform bronchoscopy during active massive haemorrhage. Key differentials include haematemesis and pseudo-haemoptysis from upper airway sources.}}",
+    "treatment": "{{Treatment prioritises immediate airway protection and positioning the patient with the suspected bleeding lung in the dependent position to protect the healthy lung. Resuscitation involves supplemental oxygen and correction of coagulopathy per haematology guidelines (needs-review). Definitive intervention includes urgent bronchial artery embolisation via interventional radiology or surgical resection.}}",
+    "management": "{{Management requires urgent transfer to a specialist respiratory or critical care unit, emergency bronchoscopy capabilities, and interventional radiology support.}}",
+    "prognosis": "{{Prognosis depends on the underlying aetiology and rapidity of airway control and vascular embolisation, carrying high mortality from asphyxiation if untreated.}}",
+    "notes": "{{Death is usually from asphyxiation, not blood loss. Cross-links with interventional radiology and thoracic surgery pathways.}}",
+    "filters": {
+      "etiology": [
+        "bronchiectasis",
+        "tuberculosis"
+      ],
+      "clinical": [
+        "bloody sputum",
+        "respiratory distress"
+      ],
+      "diagnosis": [
+        "ct angiography",
+        "bronchoscopy"
+      ],
+      "treatment": [
+        "airway protection",
+        "arterial embolisation"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "EXP1-fournier-gangrene",
+    "name": "Fournier gangrene",
+    "etiology": [
+      "{{colorectal or urogenital infections tracking to the perineum}}",
+      "{{perineal trauma or local cutaneous abrasion}}",
+      "{{uncontrolled diabetes mellitus and immunocompromise}}"
+    ],
+    "pathogenesis": "{{Fournier gangrene is a necrotising fasciitis of the perineal, genital, or perianal regions characterised by rapidly progressive tissue destruction and systemic toxicity. Polymicrobial infection involving aerobic and anaerobic bacteria spreads along fascial planes, producing gas and toxins that cause microvascular thrombosis and ischaemic necrosis of overlying skin and subcutaneous tissue. The infection advances rapidly, often leading to severe sepsis, multi-organ failure, and high mortality.}}",
+    "morphology": "{{Pathology reveals extensive necrosis of superficial fascia, subcutaneous fat, and skin, with thrombosis of subcutaneous vessels, purulent exudate, and crepitus from gas-producing organisms.}}",
+    "clinicalFeatures": "{{Fournier gangrene presents as necrotising fasciitis of the perineum and genitalia, characterised by rapid tissue destruction and severe systemic toxicity. Patients present with severe perineal pain out of proportion to physical findings, localised swelling, erythema, and crepitus. Red flags include rapid spread of skin discoloration, foul-smelling discharge, septic shock, and altered mental status. Adult patients with diabetes mellitus or immunosuppression are at exceptionally high risk.}}",
+    "diagnosis": "{{Diagnosis is primarily clinical, based on physical examination revealing disproportionate pain, crepitus, and rapid progression. Investigations include blood tests showing marked leucocytosis, acute kidney injury, elevated lactate, and imaging such as computed tomography showing subcutaneous gas along fascial planes. Diagnostic limits include early signs mimicking simple cellulitis or abscess. Key differentials include scrotal abscess, epididymitis, and severe cellulitis.}}",
+    "treatment": "{{Treatment requires urgent, aggressive surgical debridement of all necrotic tissue, which is the cornerstone of survival alongside broad-spectrum intravenous antimicrobial therapy per surgical guidelines (needs-review). Resuscitation with fluid administration and hemodynamic support is vital. Repeated surgical debridements are frequently required until the infection is controlled.}}",
+    "management": "{{Management requires immediate admission to an intensive care unit or surgical high-dependency unit, wide-spectrum antimicrobial therapy, and planned repeat surgical evaluations.}}",
+    "prognosis": "{{Prognosis is guarded, carrying significant mortality driven by delayed surgical intervention and underlying systemic comorbidities.}}",
+    "notes": "{{Crepitus is a late sign; do not wait for it to operate. Cross-links with surgical and critical care pathways.}}",
+    "filters": {
+      "etiology": [
+        "necrotising infection",
+        "diabetes"
+      ],
+      "clinical": [
+        "perineal pain",
+        "sepsis"
+      ],
+      "diagnosis": [
+        "clinical evaluation",
+        "computed tomography"
+      ],
+      "treatment": [
+        "surgical debridement",
+        "broad-spectrum antibiotics"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "EXP1-button-battery-ingestion",
+    "name": "Button battery ingestion",
+    "etiology": [
+      "{{accidental ingestion of miniature disc batteries by young children}}",
+      "{{swallowing batteries from toys or household electronics}}",
+      "{{insertion of disc batteries into bodily orifices}}"
+    ],
+    "pathogenesis": "{{Button battery ingestion is the accidental swallowing of disc-shaped lithium cells that can cause catastrophic tissue damage within the gastrointestinal tract, particularly the oesophagus. When lodged in the oesophagus, the battery creates an electrical circuit across its poles, generating hydroxide ions and alkaline burns at the negative pole. Simultaneously, mechanical pressure necrosis and leakage of caustic battery contents accelerate full-thickness mucosal erosion, risking tracheooesophageal fistula and major vascular catastrophe.}}",
+    "morphology": "{{Pathology reveals circular mucosal ulceration, liquefactive necrosis, deep muscularis layer destruction, and potential erosion into adjacent structures such as the aorta or trachea.}}",
+    "clinicalFeatures": "{{Button battery ingestion presents as accidental swallowing of miniature disc batteries, posing severe risk of rapid mucosal injury and fistulisation. Paediatric patients present with drooling, dysphagia, vomiting, refusal to feed, or chest discomfort, though ingestion is frequently unwitnessed. Red flags include haematemesis, respiratory distress, stridor, and signs of mediastinitis. Paediatric patients under six years old are at highest risk for impaction and severe complications.}}",
+    "diagnosis": "{{Diagnosis is established through immediate plain radiography of the neck, chest, and abdomen, which reveals the characteristic double-ring sign or step-off on lateral views. Investigations include baseline blood tests and emergent endoscopic evaluation. Diagnostic limits include mistaking a coin for a button battery on anteroposterior radiographs without lateral views. Key differentials include coin ingestion and foreign body food bolus.}}",
+    "treatment": "{{Treatment mandates immediate endoscopic removal of any battery located in the oesophagus without delay per paediatric gastroenterology guidelines (needs-review). Honey administration prior to hospital arrival may be recommended in specific age groups and timeframes. Surgical consultation is essential if vascular or airway erosion is suspected.}}",
+    "management": "{{Management requires emergency transfer to a paediatric facility with immediate endoscopy capabilities, nil-by-mouth status, and close monitoring for delayed complications.}}",
+    "prognosis": "{{Prognosis depends entirely on the location of the battery and time elapsed before removal; oesophageal impaction left unmanaged leads to catastrophic mortality.}}",
+    "notes": "{{Time is critical; severe tissue damage can occur within two hours of impaction. Cross-links with paediatric emergency and gastroenterology pathways.}}",
+    "filters": {
+      "etiology": [
+        "foreign body",
+        "battery ingestion"
+      ],
+      "clinical": [
+        "dysphagia",
+        "drooling"
+      ],
+      "diagnosis": [
+        "radiography",
+        "endoscopy"
+      ],
+      "treatment": [
+        "endoscopic removal",
+        "emergency referral"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "EXP1-lightning-injury",
+    "name": "Lightning injury",
+    "etiology": [
+      "{{Direct lightning strike}}",
+      "{{Contact voltage, ground current, or side splash}}",
+      "{{Barotrauma and blast wave from acoustic shockwave}}"
+    ],
+    "pathogenesis": "{{Lightning injury is multisystem trauma caused by exposure to natural atmospheric high-voltage, high-current electrical discharge occurring over fractions of a millisecond, which causes simultaneous massive depolarization of cardiac and neural tissues, electroporation of cell membranes, thermal injury from flashover currents, and blunt mechanical trauma from acoustic blast waves.}}",
+    "morphology": "{{Pathological and tissue findings include pathognomonic Lichtenberg figures (erythematous fern-like arborizing cutaneous markings), linear or punctate skin burns, ruptured tympanic membranes, thermal singeing of clothing and hair, and skeletal fractures or visceral contusions from blast displacement.}}",
+    "clinicalFeatures": "{{Presenting features encompass sudden cardiopulmonary arrest (typically asystole or ventricular fibrillation), transient lower-extremity motor and sensory paralysis (keraunoparalysis), cutaneous burns, Lichtenberg patterns, sensorineural hearing loss, altered sensorium, amnesia, and blunt traumatic injuries.}}",
+    "diagnosis": "{{Diagnosis is established clinically through history and physical exam, supplemented by 12-lead electrocardiogram, cardiac biomarkers, serial neurological assessments, and computed tomography trauma imaging to evaluate concomitant blunt force injury.}}",
+    "treatment": "{{Advanced cardiovascular life support class (immediate cardiopulmonary resuscitation per resuscitation guidelines), airway management class (endotracheal intubation per airway protocol), intravenous fluid class (isotonic crystalloids titrated per local burn and resuscitation formulary/guideline), topical burn therapy class (antimicrobial wound dressings per local burn guideline).}}",
+    "management": "{{Prioritize pulseless victims via reverse triage principles, maintain continuous cardiac telemetry, provide spinal immobilization until cleared, perform comprehensive otologic and ophthalmologic evaluations for tympanic perforation or cataractogenesis, and arrange multidisciplinary rehabilitation for neurological sequelae.}}",
+    "prognosis": "{{Mortality is high in victims suffering initial hypoxic cardiopulmonary arrest without prompt bystander resuscitation; survivors frequently endure chronic neurocognitive deficits, sleep disturbances, chronic neuropathic pain, or delayed cataract formation.}}",
+    "notes": "{{Reverse triage protocols are unique to multi-victim lightning incidents because patients without signs of life may successfully recover spontaneous circulation if immediate ventilatory and circulatory support is provided.}}",
+    "filters": {
+      "etiology": [
+        "atmospheric electricity",
+        "environmental trauma",
+        "electrical shock"
+      ],
+      "clinical": [
+        "keraunoparalysis",
+        "asystole",
+        "Lichtenberg figures",
+        "tympanic membrane rupture"
+      ],
+      "diagnosis": [
+        "12-lead ECG",
+        "cardiac biomarkers",
+        "trauma CT"
+      ],
+      "treatment": [
+        "cardiopulmonary resuscitation",
+        "endotracheal intubation",
+        "isotonic crystalloids",
+        "topical burn dressings"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "EXP1-lightning-injury-PAEDS",
+    "name": "Lightning injury",
+    "etiology": [
+      "{{Direct lightning strike}}",
+      "{{Contact voltage, ground current, or side splash}}",
+      "{{Barotrauma and blast wave from acoustic shockwave}}"
+    ],
+    "pathogenesis": "{{Lightning injury is multisystem trauma caused by exposure to natural atmospheric high-voltage, high-current electrical discharge occurring over fractions of a millisecond, which causes simultaneous massive depolarization of cardiac and neural tissues, electroporation of cell membranes, thermal injury from flashover currents, and blunt mechanical trauma from acoustic blast waves.}}",
+    "morphology": "{{Pathological and tissue findings include pathognomonic Lichtenberg figures (erythematous fern-like arborizing cutaneous markings), linear or punctate skin burns, ruptured tympanic membranes, thermal singeing of clothing and hair, and skeletal fractures or visceral contusions from blast displacement.}}",
+    "clinicalFeatures": "{{Presenting features encompass sudden cardiopulmonary arrest (typically asystole or ventricular fibrillation), transient lower-extremity motor and sensory paralysis (keraunoparalysis), cutaneous burns, Lichtenberg patterns, sensorineural hearing loss, altered sensorium, amnesia, and blunt traumatic injuries.}}",
+    "diagnosis": "{{Diagnosis is established clinically through history and physical exam, supplemented by 12-lead electrocardiogram, cardiac biomarkers, serial neurological assessments, and computed tomography trauma imaging to evaluate concomitant blunt force injury.}}",
+    "treatment": "{{Advanced cardiovascular life support class (immediate cardiopulmonary resuscitation per resuscitation guidelines), airway management class (endotracheal intubation per airway protocol), intravenous fluid class (isotonic crystalloids titrated per local burn and resuscitation formulary/guideline), topical burn therapy class (antimicrobial wound dressings per local burn guideline).}}",
+    "management": "{{Prioritize pulseless victims via reverse triage principles, maintain continuous cardiac telemetry, provide spinal immobilization until cleared, perform comprehensive otologic and ophthalmologic evaluations for tympanic perforation or cataractogenesis, and arrange multidisciplinary rehabilitation for neurological sequelae.}}",
+    "prognosis": "{{Mortality is high in victims suffering initial hypoxic cardiopulmonary arrest without prompt bystander resuscitation; survivors frequently endure chronic neurocognitive deficits, sleep disturbances, chronic neuropathic pain, or delayed cataract formation.}}",
+    "notes": "{{Reverse triage protocols are unique to multi-victim lightning incidents because patients without signs of life may successfully recover spontaneous circulation if immediate ventilatory and circulatory support is provided.}}",
+    "filters": {
+      "etiology": [
+        "atmospheric electricity",
+        "environmental trauma",
+        "electrical shock"
+      ],
+      "clinical": [
+        "keraunoparalysis",
+        "asystole",
+        "Lichtenberg figures",
+        "tympanic membrane rupture"
+      ],
+      "diagnosis": [
+        "12-lead ECG",
+        "cardiac biomarkers",
+        "trauma CT"
+      ],
+      "treatment": [
+        "cardiopulmonary resuscitation",
+        "endotracheal intubation",
+        "isotonic crystalloids",
+        "topical burn dressings"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "EXP1-acute-mountain-sickness",
+    "name": "Acute mountain sickness",
+    "etiology": [
+      "{{Rapid ascent to altitudes typically exceeding 2500 meters}}",
+      "{{Hypobaric hypoxia leading to reduced arterial oxygen content}}",
+      "{{Inadequate physiological acclimatization or excessive physical exertion at altitude}}"
+    ],
+    "pathogenesis": "{{Acute mountain sickness is an environmental neurological disorder triggered by rapid ascent to hypobaric hypoxic environments, where decreased ambient oxygen tension causes systemic hypoxemia, cerebral vasodilation, elevated cerebral capillary hydrostatic pressure, impaired blood-brain barrier integrity, and consequent mild vasogenic cerebral edema.}}",
+    "morphology": "{{Gross morphology is typically non-specific; experimental and advanced neuroimaging studies demonstrate mild diffuse vasogenic white-matter cerebral edema and microvascular engorgement without initial gross tissue necrosis.}}",
+    "clinicalFeatures": "{{Patients present with a throbbing bifrontal or diffuse headache exacerbated by bending or exertion, accompanied by anorexia, nausea, vomiting, dizziness, generalized fatigue, sleep fragmentation, and lightheadedness.}}",
+    "diagnosis": "{{Diagnosis is established clinically using the Lake Louise criteria, requiring the presence of a characteristic headache following recent ascent plus at least one accompanying constitutional symptom (anorexia/nausea, fatigue, dizziness, or sleep disturbance).}}",
+    "treatment": "{{Carbonic anhydrase inhibitor class (acetazolamide per local formulary/guideline), systemic corticosteroid class (dexamethasone per local formulary/guideline), nonsteroidal anti-inflammatory drug class (ibuprofen per local formulary/guideline), antiemetic class (ondansetron per local formulary/guideline).}}",
+    "management": "{{Immediate cessation of further ascent, descent to lower altitude if symptoms do not improve within 24 hours or if red-flag signs emerge, provision of low-flow supplemental oxygen therapy, hydration, and avoidance of sedative-hypnotics or respiratory depressants.}}",
+    "prognosis": "{{Prognosis is excellent with conservative management, descent, or pharmacotherapy, with complete resolution within several days; however, failure to recognize worsening signs can lead to fatal high-altitude cerebral edema (HACE).}}",
+    "notes": "{{Acetazolamide works by inducing renal bicarbonate wasting, which produces a mild hyperchloremic metabolic acidosis that stimulates central chemoreceptors and promotes compensatory hyperventilation.}}",
+    "filters": {
+      "etiology": [
+        "high altitude",
+        "hypobaric hypoxia",
+        "rapid ascent"
+      ],
+      "clinical": [
+        "throbbing headache",
+        "nausea",
+        "dizziness",
+        "insomnia"
+      ],
+      "diagnosis": [
+        "Lake Louise score",
+        "clinical diagnosis"
+      ],
+      "treatment": [
+        "acetazolamide",
+        "dexamethasone",
+        "ibuprofen",
+        "supplemental oxygen"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "EXP1-acute-mountain-sickness-PAEDS",
+    "name": "Acute mountain sickness",
+    "etiology": [
+      "{{Rapid ascent to altitudes typically exceeding 2500 meters}}",
+      "{{Hypobaric hypoxia leading to reduced arterial oxygen content}}",
+      "{{Inadequate physiological acclimatization or excessive physical exertion at altitude}}"
+    ],
+    "pathogenesis": "{{Acute mountain sickness is an environmental neurological disorder triggered by rapid ascent to hypobaric hypoxic environments, where decreased ambient oxygen tension causes systemic hypoxemia, cerebral vasodilation, elevated cerebral capillary hydrostatic pressure, impaired blood-brain barrier integrity, and consequent mild vasogenic cerebral edema.}}",
+    "morphology": "{{Gross morphology is typically non-specific; experimental and advanced neuroimaging studies demonstrate mild diffuse vasogenic white-matter cerebral edema and microvascular engorgement without initial gross tissue necrosis.}}",
+    "clinicalFeatures": "{{Patients present with a throbbing bifrontal or diffuse headache exacerbated by bending or exertion, accompanied by anorexia, nausea, vomiting, dizziness, generalized fatigue, sleep fragmentation, and lightheadedness.}}",
+    "diagnosis": "{{Diagnosis is established clinically using the Lake Louise criteria, requiring the presence of a characteristic headache following recent ascent plus at least one accompanying constitutional symptom (anorexia/nausea, fatigue, dizziness, or sleep disturbance).}}",
+    "treatment": "{{Carbonic anhydrase inhibitor class (acetazolamide per local formulary/guideline), systemic corticosteroid class (dexamethasone per local formulary/guideline), nonsteroidal anti-inflammatory drug class (ibuprofen per local formulary/guideline), antiemetic class (ondansetron per local formulary/guideline).}}",
+    "management": "{{Immediate cessation of further ascent, descent to lower altitude if symptoms do not improve within 24 hours or if red-flag signs emerge, provision of low-flow supplemental oxygen therapy, hydration, and avoidance of sedative-hypnotics or respiratory depressants.}}",
+    "prognosis": "{{Prognosis is excellent with conservative management, descent, or pharmacotherapy, with complete resolution within several days; however, failure to recognize worsening signs can lead to fatal high-altitude cerebral edema (HACE).}}",
+    "notes": "{{Acetazolamide works by inducing renal bicarbonate wasting, which produces a mild hyperchloremic metabolic acidosis that stimulates central chemoreceptors and promotes compensatory hyperventilation.}}",
+    "filters": {
+      "etiology": [
+        "high altitude",
+        "hypobaric hypoxia",
+        "rapid ascent"
+      ],
+      "clinical": [
+        "throbbing headache",
+        "nausea",
+        "dizziness",
+        "insomnia"
+      ],
+      "diagnosis": [
+        "Lake Louise score",
+        "clinical diagnosis"
+      ],
+      "treatment": [
+        "acetazolamide",
+        "dexamethasone",
+        "ibuprofen",
+        "supplemental oxygen"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "EXP1-decompression-sickness",
+    "name": "Decompression sickness",
+    "etiology": [
+      "{{Rapid reduction in surrounding ambient pressure following underwater diving}}",
+      "{{Omission of required decompression stops during ascent}}",
+      "{{Dehydration, cold water exposure, or vigorous physical exertion around dive intervals}}"
+    ],
+    "pathogenesis": "{{Decompression sickness is a barotraumatic systemic disorder characterized by the emergence of dissolved inert gases (primarily nitrogen) from tissues into supersaturated gaseous bubbles within blood and tissue compartments upon rapid ambient depressurization, triggering mechanical vessel occlusion, endothelial activation, platelet aggregation, and local tissue ischemia.}}",
+    "morphology": "{{Microvascular intravascular gas emboli, endothelial denudation, local platelet-leukocyte thrombi, extravascular bubble formation within lipid-rich tissues, and petechial hemorrhages or vacuolar changes in spinal cord white matter.}}",
+    "clinicalFeatures": "{{Manifestations include deep, dull periarticular joint pain ('the bends'), pruritic or mottled violaceous skin lesions (cutis marmorata), spinal cord deficits (paresthesias, paraparesis, sensory level, urinary retention), cardiorespiratory distress ('the chokes' with cough and tachypnea), and labyrinthine vestibulocochlear impairment ('the staggers').}}",
+    "diagnosis": "{{Diagnosis is clinical, derived from a compatible dive profile and characteristic symptom presentation, structured into Type I (musculoskeletal and cutaneous) versus Type II (neurological, cardiorespiratory, and inner ear) disease, supported by point-of-care ultrasound or imaging to exclude arterial gas embolism.}}",
+    "treatment": "{{Hyperbaric oxygen therapy class (recompression therapy per US Navy diving tables or local hyperbaric guideline), normobaric hyperoxia class (high-flow 100% oxygen via non-rebreather mask per emergency protocol), intravenous crystalloid class (isotonic crystalloids per local resuscitation formulary/guideline).}}",
+    "management": "{{Administer immediate continuous high-flow normobaric oxygen, provide oral or intravenous isotonic hydration while avoiding hypoosmolar fluids, insert an indwelling urinary catheter for acute neurogenic bladder, avoid patient flight or high-altitude transport without sea-level cabin pressurization, and arrange rapid transport to a recompression chamber facility.}}",
+    "prognosis": "{{Prompt recompression with hyperbaric oxygen yields high rates of full recovery; delayed or incomplete treatment significantly increases the risk of residual neurological deficits or delayed dysbaric osteonecrosis.}}",
+    "notes": "{{In contrast to arterial gas embolism, which typically presents catastrophically within minutes of surfacing, decompression sickness symptoms frequently evolve insidiously over several hours post-dive.}}",
+    "filters": {
+      "etiology": [
+        "scuba diving",
+        "decompression",
+        "inert gas supersaturation"
+      ],
+      "clinical": [
+        "joint pain",
+        "cutis marmorata",
+        "paraparesis",
+        "dyspnea"
+      ],
+      "diagnosis": [
+        "dive profile evaluation",
+        "clinical classification",
+        "rule-out gas embolism"
+      ],
+      "treatment": [
+        "hyperbaric oxygen therapy",
+        "normobaric oxygen",
+        "isotonic crystalloids"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "EXP1-decompression-sickness-PAEDS",
+    "name": "Decompression sickness",
+    "etiology": [
+      "{{Rapid reduction in surrounding ambient pressure following underwater diving}}",
+      "{{Omission of required decompression stops during ascent}}",
+      "{{Dehydration, cold water exposure, or vigorous physical exertion around dive intervals}}"
+    ],
+    "pathogenesis": "{{Decompression sickness is a barotraumatic systemic disorder characterized by the emergence of dissolved inert gases (primarily nitrogen) from tissues into supersaturated gaseous bubbles within blood and tissue compartments upon rapid ambient depressurization, triggering mechanical vessel occlusion, endothelial activation, platelet aggregation, and local tissue ischemia.}}",
+    "morphology": "{{Microvascular intravascular gas emboli, endothelial denudation, local platelet-leukocyte thrombi, extravascular bubble formation within lipid-rich tissues, and petechial hemorrhages or vacuolar changes in spinal cord white matter.}}",
+    "clinicalFeatures": "{{Manifestations include deep, dull periarticular joint pain ('the bends'), pruritic or mottled violaceous skin lesions (cutis marmorata), spinal cord deficits (paresthesias, paraparesis, sensory level, urinary retention), cardiorespiratory distress ('the chokes' with cough and tachypnea), and labyrinthine vestibulocochlear impairment ('the staggers').}}",
+    "diagnosis": "{{Diagnosis is clinical, derived from a compatible dive profile and characteristic symptom presentation, structured into Type I (musculoskeletal and cutaneous) versus Type II (neurological, cardiorespiratory, and inner ear) disease, supported by point-of-care ultrasound or imaging to exclude arterial gas embolism.}}",
+    "treatment": "{{Hyperbaric oxygen therapy class (recompression therapy per US Navy diving tables or local hyperbaric guideline), normobaric hyperoxia class (high-flow 100% oxygen via non-rebreather mask per emergency protocol), intravenous crystalloid class (isotonic crystalloids per local resuscitation formulary/guideline).}}",
+    "management": "{{Administer immediate continuous high-flow normobaric oxygen, provide oral or intravenous isotonic hydration while avoiding hypoosmolar fluids, insert an indwelling urinary catheter for acute neurogenic bladder, avoid patient flight or high-altitude transport without sea-level cabin pressurization, and arrange rapid transport to a recompression chamber facility.}}",
+    "prognosis": "{{Prompt recompression with hyperbaric oxygen yields high rates of full recovery; delayed or incomplete treatment significantly increases the risk of residual neurological deficits or delayed dysbaric osteonecrosis.}}",
+    "notes": "{{In contrast to arterial gas embolism, which typically presents catastrophically within minutes of surfacing, decompression sickness symptoms frequently evolve insidiously over several hours post-dive.}}",
+    "filters": {
+      "etiology": [
+        "scuba diving",
+        "decompression",
+        "inert gas supersaturation"
+      ],
+      "clinical": [
+        "joint pain",
+        "cutis marmorata",
+        "paraparesis",
+        "dyspnea"
+      ],
+      "diagnosis": [
+        "dive profile evaluation",
+        "clinical classification",
+        "rule-out gas embolism"
+      ],
+      "treatment": [
+        "hyperbaric oxygen therapy",
+        "normobaric oxygen",
+        "isotonic crystalloids"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "EXP1-methanol-poisoning",
+    "name": "Methanol poisoning",
+    "etiology": [
+      "{{Ingestion of adulterated or bootleg alcoholic beverages}}",
+      "{{Ingestion of automotive windshield washer fluid or industrial solvents}}",
+      "{{Extensive dermal or inhalational industrial exposure to methanol vapors}}"
+    ],
+    "pathogenesis": "{{Methanol poisoning is a severe toxic metabolic disorder wherein parent methanol is oxidized in the liver by alcohol dehydrogenase to formaldehyde, which is subsequently converted by aldehyde dehydrogenase to formic acid; the accumulation of formic acid inhibits cytochrome oxidase, causing cellular histotoxic hypoxia, profound high-anion-gap metabolic acidosis, and selective cytotoxicity to retinal ganglion cells and the basal ganglia.}}",
+    "morphology": "{{Symmetric bilateral hemorrhagic necrosis of the putamen, cerebral edema, optic disc hyperemia, and degeneration of retinal ganglion cells with loss of axonal myelin.}}",
+    "clinicalFeatures": "{{Patients exhibit an initial mild central nervous system depression followed by a characteristic 12-to-24 hour latent period, culminating in severe metabolic acidosis, Kussmaul respirations, visual disturbances described as 'being in a snowstorm', optic disc edema, fixed dilated pupils, severe epigastric pain, seizures, and coma.}}",
+    "diagnosis": "{{Diagnosis is suspected based on severe high-anion-gap metabolic acidosis with elevated osmolar gap, confirmed by serum methanol quantitation via gas chromatography, arterial blood gas analysis, elevated serum lactate, and neuroimaging demonstrating putaminal lesions.}}",
+    "treatment": "{{Competitive alcohol dehydrogenase inhibitor class (fomepizole per local toxicology formulary/guideline, or pharmaceutical ethanol per local guideline if fomepizole unavailable), urinary alkalinizer class (sodium bicarbonate per local acid-base management formulary/guideline), folate analog class (folinic acid or folic acid per local toxicology formulary/guideline), extracorporeal clearance class (intermittent hemodialysis per toxicology-nephrology guidelines).}}",
+    "management": "{{Provide definitive airway stabilization for altered mental status or severe acidemia, perform continuous invasive hemodynamic and metabolic monitoring, consult medical toxicology and nephrology immediately for emergent hemodialysis, and assess serial visual acuity and fundoscopic findings.}}",
+    "prognosis": "{{Mortality and irreversible visual impairment or permanent parkinsonian extrapyramidal disability are directly related to the severity of presenting acidemia, elevated formic acid levels, and the delay prior to antidote administration and hemodialysis initiation.}}",
+    "notes": "{{The serum osmolar gap is highest early after ingestion when parent methanol concentration peaks, whereas the anion gap widens later as methanol is biotransformed into toxic formic acid.}}",
+    "filters": {
+      "etiology": [
+        "adulterated alcohol",
+        "windshield washer fluid",
+        "toxic alcohol ingestion"
+      ],
+      "clinical": [
+        "visual blurring",
+        "snowfield vision",
+        "Kussmaul breathing",
+        "putaminal necrosis"
+      ],
+      "diagnosis": [
+        "high-anion-gap acidosis",
+        "elevated osmolar gap",
+        "gas chromatography",
+        "fundoscopy"
+      ],
+      "treatment": [
+        "fomepizole",
+        "ethanol",
+        "folinic acid",
+        "hemodialysis"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "EXP1-methanol-poisoning-PAEDS",
+    "name": "Methanol poisoning",
+    "etiology": [
+      "{{Ingestion of adulterated or bootleg alcoholic beverages}}",
+      "{{Ingestion of automotive windshield washer fluid or industrial solvents}}",
+      "{{Extensive dermal or inhalational industrial exposure to methanol vapors}}"
+    ],
+    "pathogenesis": "{{Methanol poisoning is a severe toxic metabolic disorder wherein parent methanol is oxidized in the liver by alcohol dehydrogenase to formaldehyde, which is subsequently converted by aldehyde dehydrogenase to formic acid; the accumulation of formic acid inhibits cytochrome oxidase, causing cellular histotoxic hypoxia, profound high-anion-gap metabolic acidosis, and selective cytotoxicity to retinal ganglion cells and the basal ganglia.}}",
+    "morphology": "{{Symmetric bilateral hemorrhagic necrosis of the putamen, cerebral edema, optic disc hyperemia, and degeneration of retinal ganglion cells with loss of axonal myelin.}}",
+    "clinicalFeatures": "{{Patients exhibit an initial mild central nervous system depression followed by a characteristic 12-to-24 hour latent period, culminating in severe metabolic acidosis, Kussmaul respirations, visual disturbances described as 'being in a snowstorm', optic disc edema, fixed dilated pupils, severe epigastric pain, seizures, and coma.}}",
+    "diagnosis": "{{Diagnosis is suspected based on severe high-anion-gap metabolic acidosis with elevated osmolar gap, confirmed by serum methanol quantitation via gas chromatography, arterial blood gas analysis, elevated serum lactate, and neuroimaging demonstrating putaminal lesions.}}",
+    "treatment": "{{Competitive alcohol dehydrogenase inhibitor class (fomepizole per local toxicology formulary/guideline, or pharmaceutical ethanol per local guideline if fomepizole unavailable), urinary alkalinizer class (sodium bicarbonate per local acid-base management formulary/guideline), folate analog class (folinic acid or folic acid per local toxicology formulary/guideline), extracorporeal clearance class (intermittent hemodialysis per toxicology-nephrology guidelines).}}",
+    "management": "{{Provide definitive airway stabilization for altered mental status or severe acidemia, perform continuous invasive hemodynamic and metabolic monitoring, consult medical toxicology and nephrology immediately for emergent hemodialysis, and assess serial visual acuity and fundoscopic findings.}}",
+    "prognosis": "{{Mortality and irreversible visual impairment or permanent parkinsonian extrapyramidal disability are directly related to the severity of presenting acidemia, elevated formic acid levels, and the delay prior to antidote administration and hemodialysis initiation.}}",
+    "notes": "{{The serum osmolar gap is highest early after ingestion when parent methanol concentration peaks, whereas the anion gap widens later as methanol is biotransformed into toxic formic acid.}}",
+    "filters": {
+      "etiology": [
+        "adulterated alcohol",
+        "windshield washer fluid",
+        "toxic alcohol ingestion"
+      ],
+      "clinical": [
+        "visual blurring",
+        "snowfield vision",
+        "Kussmaul breathing",
+        "putaminal necrosis"
+      ],
+      "diagnosis": [
+        "high-anion-gap acidosis",
+        "elevated osmolar gap",
+        "gas chromatography",
+        "fundoscopy"
+      ],
+      "treatment": [
+        "fomepizole",
+        "ethanol",
+        "folinic acid",
+        "hemodialysis"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "EXP1-lithium-toxicity",
+    "name": "Lithium toxicity",
+    "etiology": [
+      "{{Acute deliberate self-poisoning with therapeutic lithium formulations}}",
+      "{{Impaired renal elimination from intravascular volume depletion, dehydration, or concurrent NSAID, ACEi/ARB, or diuretic therapy}}",
+      "{{Chronic accumulation secondary to a narrow therapeutic window and declining renal glomerular function}}"
+    ],
+    "pathogenesis": "{{Lithium toxicity is a toxic encephalopathy and nephropathy caused by the accumulation of the monovalent cation lithium, which substitutes for endogenous cations (such as sodium and potassium), inhibits inositol monophosphatase and glycogen synthase kinase-3, disrupts cellular signal transduction, impairs renal aquaporin-2 water channel expression leading to nephrogenic diabetes insipidus, and exerts direct cerebellar and neurocortical cytotoxicity.}}",
+    "morphology": "{{Histological abnormalities in protracted or chronic neurotoxicity include widespread cerebellar Purkinje cell loss, astrogliosis, and chronic tubulointerstitial nephritis with renal microcyst formation.}}",
+    "clinicalFeatures": "{{Presenting symptoms range from gastrointestinal distress (nausea, vomiting, profuse watery diarrhea) in acute ingestion to dominant neurological manifestations in chronic toxicity, including coarse tremors, hyperreflexia, ataxia, dysarthria, clonus, myoclonus, delirium, encephalopathy, and generalized seizures.}}",
+    "diagnosis": "{{Diagnosis is based on an elevated serum lithium concentration correlated with clinical signs, supported by serum electrolytes, blood urea nitrogen, serum creatinine, urinalysis to evaluate urine concentrating capacity, and 12-lead ECG assessing for T-wave flattening, bradyarrhythmias, or QT prolongation.}}",
+    "treatment": "{{Intravenous crystalloid class (isotonic 0.9% sodium chloride per local fluid resuscitation formulary/guideline), gastrointestinal decontamination class (whole-bowel irrigation with polyethylene glycol electrolyte solution per local toxicology guideline for massive sustained-release ingestions), extracorporeal removal class (intermittent hemodialysis per EXTRIP/toxicology guidelines).}}",
+    "management": "{{Immediately discontinue lithium therapy, perform serial serum lithium level assessments every 2 to 4 hours to detect ongoing absorption, monitor strict fluid balance and urine output, avoid nephrotoxic or interacting pharmacotherapy, and obtain urgent nephrology consultation if hemodialysis criteria are met.}}",
+    "prognosis": "{{Most patients recover fully if treated before irreversible central nervous system injury occurs; severe or protracted toxicity carries a risk of permanent cerebellar ataxia and cognitive sequelae, termed the syndrome of irreversible lithium-effectuated neurotoxicity (SILENT).}}",
+    "notes": "{{Hemodialysis is the definitive method of extracorporeal clearance because lithium is a small, water-soluble, unbound ion; however, post-dialytic rebound increases in serum concentrations occur due to slow redistribution from intracellular compartments.}}",
+    "filters": {
+      "etiology": [
+        "lithium overdose",
+        "dehydration",
+        "drug interaction",
+        "reduced renal clearance"
+      ],
+      "clinical": [
+        "coarse tremor",
+        "ataxia",
+        "polyuria",
+        "confusion",
+        "myoclonus"
+      ],
+      "diagnosis": [
+        "serum lithium level",
+        "basic metabolic panel",
+        "12-lead ECG"
+      ],
+      "treatment": [
+        "isotonic sodium chloride",
+        "whole-bowel irrigation",
+        "hemodialysis"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "EXP1-lithium-toxicity-PAEDS",
+    "name": "Lithium toxicity",
+    "etiology": [
+      "{{Acute deliberate self-poisoning with therapeutic lithium formulations}}",
+      "{{Impaired renal elimination from intravascular volume depletion, dehydration, or concurrent NSAID, ACEi/ARB, or diuretic therapy}}",
+      "{{Chronic accumulation secondary to a narrow therapeutic window and declining renal glomerular function}}"
+    ],
+    "pathogenesis": "{{Lithium toxicity is a toxic encephalopathy and nephropathy caused by the accumulation of the monovalent cation lithium, which substitutes for endogenous cations (such as sodium and potassium), inhibits inositol monophosphatase and glycogen synthase kinase-3, disrupts cellular signal transduction, impairs renal aquaporin-2 water channel expression leading to nephrogenic diabetes insipidus, and exerts direct cerebellar and neurocortical cytotoxicity.}}",
+    "morphology": "{{Histological abnormalities in protracted or chronic neurotoxicity include widespread cerebellar Purkinje cell loss, astrogliosis, and chronic tubulointerstitial nephritis with renal microcyst formation.}}",
+    "clinicalFeatures": "{{Presenting symptoms range from gastrointestinal distress (nausea, vomiting, profuse watery diarrhea) in acute ingestion to dominant neurological manifestations in chronic toxicity, including coarse tremors, hyperreflexia, ataxia, dysarthria, clonus, myoclonus, delirium, encephalopathy, and generalized seizures.}}",
+    "diagnosis": "{{Diagnosis is based on an elevated serum lithium concentration correlated with clinical signs, supported by serum electrolytes, blood urea nitrogen, serum creatinine, urinalysis to evaluate urine concentrating capacity, and 12-lead ECG assessing for T-wave flattening, bradyarrhythmias, or QT prolongation.}}",
+    "treatment": "{{Intravenous crystalloid class (isotonic 0.9% sodium chloride per local fluid resuscitation formulary/guideline), gastrointestinal decontamination class (whole-bowel irrigation with polyethylene glycol electrolyte solution per local toxicology guideline for massive sustained-release ingestions), extracorporeal removal class (intermittent hemodialysis per EXTRIP/toxicology guidelines).}}",
+    "management": "{{Immediately discontinue lithium therapy, perform serial serum lithium level assessments every 2 to 4 hours to detect ongoing absorption, monitor strict fluid balance and urine output, avoid nephrotoxic or interacting pharmacotherapy, and obtain urgent nephrology consultation if hemodialysis criteria are met.}}",
+    "prognosis": "{{Most patients recover fully if treated before irreversible central nervous system injury occurs; severe or protracted toxicity carries a risk of permanent cerebellar ataxia and cognitive sequelae, termed the syndrome of irreversible lithium-effectuated neurotoxicity (SILENT).}}",
+    "notes": "{{Hemodialysis is the definitive method of extracorporeal clearance because lithium is a small, water-soluble, unbound ion; however, post-dialytic rebound increases in serum concentrations occur due to slow redistribution from intracellular compartments.}}",
+    "filters": {
+      "etiology": [
+        "lithium overdose",
+        "dehydration",
+        "drug interaction",
+        "reduced renal clearance"
+      ],
+      "clinical": [
+        "coarse tremor",
+        "ataxia",
+        "polyuria",
+        "confusion",
+        "myoclonus"
+      ],
+      "diagnosis": [
+        "serum lithium level",
+        "basic metabolic panel",
+        "12-lead ECG"
+      ],
+      "treatment": [
+        "isotonic sodium chloride",
+        "whole-bowel irrigation",
+        "hemodialysis"
+      ]
+    },
+    "population": "paediatric"
   }
 ]
