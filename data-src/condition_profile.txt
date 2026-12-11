@@ -4583,7 +4583,6 @@ CON:other-forms-of-chronic-ischemic-heart-disease | 2 | a | S | L |
 CON:primary-pulmonary-hypertension | 3 | s | U | T | within 24 hours
 CON:kyphoscoliotic-heart-disease | 4 | c | I | R | within 24 hours
 CON:secondary-pulmonary-arterial-hypertension | 1 | h | R | P | 
-CON:chronic-thromboembolic-pulmonary-hypertension | 2 | a | S | K | 
 CON:other-secondary-pulmonary-hypertension | 3 | s | U | L | within 24 hours
 CON:endocarditis-and-heart-valve-disorders-in-diseases-classified-elsewhere | 4 | c | I | T | within 24 hours
 CON:re-entry-ventricular-arrhythmia | 1 | h | R | R | 
@@ -4892,7 +4891,6 @@ CON:infantile-papular-acrodermatitis-gianotti-crosti | 1 | h | R | T |
 CON:acute-radiodermatitis | 2 | a | S | R | 
 CON:chronic-radiodermatitis | 3 | s | U | P | within 24 hours
 CON:erythema-ab-igne-dermatitis-ab-igne | 4 | c | I | K | within 24 hours
-CON:perioral-dermatitis | 1 | h | R | L | 
 CON:pressure-ulcer-of-right-elbow-unstageable | 2 | a | S | T | 
 CON:pressure-ulcer-of-right-elbow-stage-1 | 3 | s | U | R | within 24 hours
 CON:pressure-ulcer-of-right-elbow-stage-2 | 4 | c | I | P | within 24 hours
@@ -5679,3 +5677,165 @@ CON:avoidant-personality-disorder|2|c|R|K|
 CON:gambling-disorder|2|c|R|R|
 CON:dialysis-vascular-access-infection|3|a|U|T|cultures and antibiotics promptly; urgent nephrology and access-surgery review
 CON:lung-carcinoid-tumour|3|c|S|P|respiratory and thoracic oncology referral for staging and resection assessment
+
+# --- expansion step 1 (AI-drafted, needs-review) ---
+CON:pelvic-inflammatory-disease|2|a|S|T|
+CON:cat-scratch-disease|2|s|S|L|
+CON:scrub-typhus|3|a|U|T|
+CON:melioidosis|4|a|U|T|
+CON:prosthetic-joint-infection|3|s|S|T|
+CON:catheter-associated-urinary-tract-infection|2|a|S|T|
+CON:central-line-associated-bloodstream-infection|3|a|U|T|
+CON:dental-abscess|2|a|U|T|same-day dental drainage assessment
+CON:epididymo-orchitis|2|a|U|T|exclude testicular torsion urgently
+CON:cor-pulmonale|3|c|S|P|
+CON:eosinophilic-pneumonia|3|s|S|T|
+CON:tracheomalacia|2|c|S|K|
+CON:inducible-laryngeal-obstruction|2|h|S|R|
+CON:chylothorax|3|s|S|T|
+CON:diaphragmatic-paralysis|2|s|S|K|
+CON:hypercapnic-respiratory-failure|4|a|I|T|controlled oxygen and ventilation assessment at once
+CON:allergic-bronchopulmonary-aspergillosis|3|c|S|R|
+CON:chronic-thromboembolic-pulmonary-hypertension|3|c|S|P|
+CON:checkpoint-inhibitor-pneumonitis|3|s|U|T|withhold checkpoint inhibitor and assess urgently
+CON:acute-coronary-syndrome|4|h|I|T|ECG within 10 min; reperfusion pathway at once if STEMI equivalent
+CON:eisenmenger-syndrome|3|c|S|P|
+CON:brugada-syndrome|3|g|S|K|
+CON:critical-limb-threatening-ischaemia|3|c|U|P|urgent vascular assessment; do not delay if acute deterioration
+CON:lymphoedema|2|c|R|K|
+CON:cardiac-amyloidosis|3|c|S|P|
+CON:microvascular-angina|2|c|S|R|
+CON:post-thrombotic-syndrome|2|c|R|K|
+CON:left-ventricular-thrombus|3|a|U|T|
+CON:cardiorenal-syndrome|3|a|U|K|
+CON:electrical-injury|4|h|I|T|
+CON:frostbite|3|h|U|T|rewarm promptly once refreezing can be prevented
+CON:flail-chest|4|h|I|T|
+CON:acute-abdomen|3|h|U|T|
+CON:wernicke-encephalopathy|3|a|U|T|thiamine before or with glucose; do not wait for the full triad
+CON:neutropenic-sepsis|4|h|I|T|antibiotics within 1 hour of recognition
+CON:massive-haemoptysis|4|h|I|T|protect airway; bleeding side down if known
+CON:fournier-gangrene|4|h|I|T|immediate surgical debridement pathway
+CON:button-battery-ingestion|4|h|I|T|immediate removal pathway if oesophageal; do not delay
+CON:hyperprolactinaemia|2|c|R|L|
+CON:insulinoma|3|s|U|P|1w
+CON:empty-sella-syndrome|1|c|R|L|
+CON:kallmann-syndrome|2|g|R|L|
+CON:non-thyroidal-illness-syndrome|2|a|S|T|1w
+CON:ectopic-acth-syndrome|3|s|U|P|1w
+CON:lymphocytic-hypophysitis|3|s|U|P|1w
+CON:familial-hypocalciuric-hypercalcaemia|1|c|R|L|
+CON:amiodarone-induced-thyrotoxicosis|3|s|U|T|1w
+CON:adrenal-incidentaloma|2|c|S|P|4w
+CON:renal-tubular-acidosis|2|c|S|L|4w
+CON:bartter-syndrome|3|g|S|L|4w
+CON:gitelman-syndrome|2|g|R|L|
+CON:renal-fanconi-syndrome|3|c|S|P|4w
+CON:c3-glomerulopathy|3|s|U|P|1w
+CON:renal-vein-thrombosis|3|a|U|T|24h
+CON:contrast-associated-acute-kidney-injury|3|a|U|T|24h
+CON:asymptomatic-bacteriuria|1|c|R|T|
+CON:hyperphosphataemia|2|c|S|P|4w
+CON:lithium-induced-nephropathy|2|c|S|P|4w
+CON:small-intestinal-bacterial-overgrowth|2|c|R|R|
+CON:bile-acid-diarrhoea|2|c|R|R|
+CON:autoimmune-pancreatitis|2|s|S|R|4w
+CON:zollinger-ellison-syndrome|3|c|S|P|4w
+CON:acute-colonic-pseudo-obstruction|4|a|I|T|24h
+CON:toxic-megacolon|4|a|I|T|24h
+CON:zenker-diverticulum|2|c|S|P|4w
+CON:schatzki-ring|2|c|R|L|
+CON:adenomatous-colorectal-polyp|2|c|S|P|4w
+CON:acute-on-chronic-liver-failure|4|a|I|P|24h
+CON:hairy-cell-leukaemia|3|c|S|P|4w
+CON:burkitt-lymphoma|4|s|I|P|24h
+CON:diffuse-large-b-cell-lymphoma|4|s|U|P|1w
+CON:follicular-lymphoma|3|c|S|R|4w
+CON:waldenstrom-macroglobulinaemia|3|c|S|P|4w
+CON:transfusion-associated-circulatory-overload|4|h|I|T|6h
+CON:systemic-mastocytosis|3|c|S|P|4w
+CON:methaemoglobinaemia|4|h|I|T|1h
+CON:langerhans-cell-histiocytosis|3|s|S|R|4w
+CON:hypersplenism|2|c|S|P|4w
+CON:chronic-subdural-haematoma|3|s|U|T|urgent imaging and neurosurgical assessment if symptomatic
+CON:cervical-spondylotic-myelopathy|3|c|S|P|
+CON:postherpetic-neuralgia|2|s|R|K|
+CON:charcot-marie-tooth-disease|2|c|R|P|
+CON:progressive-supranuclear-palsy|3|c|R|P|
+CON:multiple-system-atrophy|3|c|R|P|
+CON:transverse-myelitis|3|a|U|T|urgent MRI and specialist treatment within hours
+CON:chronic-inflammatory-demyelinating-polyneuropathy|3|s|S|R|
+CON:posterior-reversible-encephalopathy-syndrome|4|a|I|T|control seizures and blood pressure immediately
+CON:cyclothymic-disorder|2|c|R|K|
+CON:tobacco-use-disorder|2|c|R|K|
+CON:body-dysmorphic-disorder|3|c|S|K|
+CON:hoarding-disorder|2|c|R|K|
+CON:narcissistic-personality-disorder|2|c|R|K|
+CON:obsessive-compulsive-personality-disorder|2|c|R|K|
+CON:avoidant-restrictive-food-intake-disorder|2|c|S|K|
+CON:tardive-dyskinesia|2|c|S|K|
+CON:prolonged-grief-disorder|2|c|R|K|
+CON:specific-learning-disorder|1|c|R|K|
+CON:adhesive-capsulitis|2|c|R|L|
+CON:subacromial-impingement-syndrome|2|c|R|K|
+CON:patellofemoral-pain-syndrome|1|c|R|K|
+CON:greater-trochanteric-pain-syndrome|2|c|R|K|
+CON:iliotibial-band-syndrome|1|s|R|L|
+CON:hallux-valgus|1|c|R|P|
+CON:morton-s-neuroma|1|c|R|K|
+CON:degenerative-disc-disease|2|c|R|P|
+CON:ehlers-danlos-syndrome|2|g|R|K|
+CON:baker-cyst|1|c|R|L|
+CON:relapsing-polychondritis|3|s|S|R|
+CON:adult-onset-still-disease|3|s|S|R|
+CON:palindromic-rheumatism|2|a|R|R|
+CON:antisynthetase-syndrome|3|s|S|K|
+CON:undifferentiated-connective-tissue-disease|2|c|R|K|
+CON:diffuse-idiopathic-skeletal-hyperostosis|1|c|R|P|
+CON:cryoglobulinaemic-vasculitis|3|s|S|K|
+CON:non-radiographic-axial-spondyloarthritis|2|c|R|K|
+CON:immune-mediated-necrotizing-myopathy|3|s|S|K|
+CON:lyme-arthritis|2|s|S|T|
+CON:perioral-dermatitis|1|s|R|R|
+CON:hyperhidrosis|1|c|R|P|
+CON:sunburn|2|a|S|T|assess burn extent and hydration same day if blistering or systemic symptoms
+CON:epidermal-inclusion-cyst|1|g|R|P|
+CON:otitis-media-with-effusion|2|g|S|R|hearing and speech review if effusion persists beyond about 3 months
+CON:adenoid-hypertrophy|2|g|R|P|
+CON:presbycusis|2|g|R|P|
+CON:anosmia|2|a|S|T|assess cause promptly; urgent if neurological signs or head injury
+CON:laryngopharyngeal-reflux|1|c|R|R|
+CON:myopia|2|g|R|P|
+CON:presbyopia|1|g|R|P|
+CON:episcleritis|1|a|S|R|eye review within days; sooner if pain or vision change
+CON:entropion|2|g|S|P|ophthalmology review soon to protect cornea
+CON:posterior-vitreous-detachment|2|a|U|T|same-day dilated retinal examination to exclude tear
+CON:bruxism|1|c|R|R|
+CON:impacted-wisdom-tooth|2|s|S|R|dental review within days; urgent if swelling, fever or trismus
+CON:alveolar-osteitis|2|a|S|T|dental review promptly for socket dressing and pain control
+CON:angular-cheilitis|1|s|R|R|
+CON:fibroadenoma|1|g|R|P|
+CON:cervical-ectropion|1|c|R|P|
+CON:endometrial-polyp|2|g|S|P|gynaecology review soon, especially with postmenopausal bleeding
+CON:vulvodynia|2|c|R|R|
+CON:priapism|3|a|I|T|emergency urology at once; ischaemic priapism beyond 4 hours threatens tissue
+CON:delayed-ejaculation|1|c|R|P|
+CON:prostatic-abscess|3|s|U|T|same-day urology, antibiotics and imaging; drain if indicated
+CON:selenium-deficiency|2|c|S|P|correct deficiency and review cause soon; urgent if cardiomyopathy signs
+CON:copper-deficiency|2|c|S|P|replace copper and stop excess zinc; neurology review if myelopathy
+CON:magnesium-deficiency|3|a|U|T|replace magnesium promptly and monitor ECG if symptomatic or severe
+CON:selective-iga-deficiency|1|c|R|P|
+CON:dress-syndrome|4|s|U|T|stop culprit drug and urgent specialist assessment; monitor organs for weeks
+CON:mastocytosis|2|c|S|R|specialist assessment soon; emergency plan if anaphylaxis
+CON:napkin-dermatitis|1|a|R|R|
+CON:infantile-colic|1|a|R|T|
+CON:fragile-x-syndrome|2|g|R|P|
+CON:polydactyly|1|c|R|P|
+CON:lightning-injury|4|h|I|T|immediate
+CON:acute-mountain-sickness|2|a|U|T|<24 hours
+CON:decompression-sickness|3|a|I|T|<2 hours
+CON:methanol-poisoning|4|a|I|T|<4 hours
+CON:lithium-toxicity|3|a|U|T|<6 hours
+CON:toxic-shock-syndrome|4|a|I|R|2-6 hours
+CON:invasive-aspergillosis|4|s|U|P|24-48 hours
+CON:cryptococcal-meningitis|4|s|I|P|24-48 hours

@@ -182,8 +182,11 @@ def read_profile(path, condition_ids):
     # specific target from CMDT/NICE/BNF/CDC or the relevant specialty guideline.
     # Explicit profiles are mandatory for every manifest condition (no backfill).
     manifest_ids = set()
+    import glob as _glob
     for manifest_name in ('v44_p1_manifest.json', 'v45_manifest.json',
-                          'v46_manifest.json', 'v47_manifest.json'):
+                          'v46_manifest.json', 'v47_manifest.json') + tuple(
+            os.path.basename(p) for p in sorted(_glob.glob(
+                os.path.join(ROOT, 'data-src', 'expansion_step*_manifest.json')))):
         manifest_path = os.path.join(ROOT, 'data-src', manifest_name)
         if os.path.exists(manifest_path):
             manifest = json.load(open(manifest_path, encoding='utf-8'))

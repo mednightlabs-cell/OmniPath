@@ -38,7 +38,15 @@ ADULT_FILES = [('Cardio', 'cardio', 'Cardiovascular'), ('CNS', 'nervous', 'Nervo
 PAEDS_FILES = [('Cardio', 'cardio', 'Cardiovascular'), ('CNS', 'nervous', 'Nervous system'), ('Endo', 'endocrine', 'Endocrine'),
                ('Nutrition', 'nutrition', 'Nutrition & metabolism'), ('GeneralPaediatrics', 'paed-general', 'General paediatrics'),
                ('Infectious', 'infectious', 'Infectious diseases'), ('GIT', 'gi', 'Gastrointestinal'),
-               ('Heme', 'haem', 'Haematology'), ('Respa', 'resp', 'Respiratory'), ('Rheum', 'rheum', 'Rheumatology')]
+               ('Heme', 'haem', 'Haematology'), ('Respa', 'resp', 'Respiratory'), ('Rheum', 'rheum', 'Rheumatology'),
+               # Expansion steps add paediatric records to the remaining system files;
+               # appended after the original order so existing grouping is unchanged.
+               ('Female', 'female', 'Female reproductive'), ('General', 'general', 'General pathology'),
+               ('Male', 'male', 'Male reproductive'), ('MSK', 'msk', 'Musculoskeletal'),
+               ('Renal', 'renal', 'Renal & urinary'), ('Skin', 'skin', 'Skin'),
+               ('Psychiatry', 'psychiatry', 'Psychiatry'), ('ENT', 'ent', 'Ear, nose & throat'),
+               ('Eye', 'eye', 'Eye'), ('Dental', 'dental', 'Dental'),
+               ('Emergency', 'emergency', 'Emergency, toxicology & trauma'), ('Immune', 'immune', 'Immunology')]
 PAEDS_SYS = {'Cardio': ('cardio', 'Cardiovascular'), 'CNS': ('nervous', 'Nervous system'), 'ENDO': ('endocrine', 'Endocrine'),
              'GEN': ('paed-general', 'General paediatrics'), 'GIT': ('gi', 'Gastrointestinal'), 'HEME': ('haem', 'Haematology'),
              'INF': ('infectious', 'Infectious diseases'), 'NUT': ('nutrition', 'Nutrition & metabolism'), 'RESPA': ('resp', 'Respiratory'),
@@ -309,7 +317,8 @@ def load_conditions():
             e['persp'][pk] = 'Paediatric' if len(rs) == 1 else f'Paediatric · {r["_sname"]}'
             if r['_sid'] not in e['systems']: e['systems'].append(r['_sid'])
             eid = e['id']
-            add_section(eid, pk, 'Aetiology', r.get('etiology'))
+            et = r.get('etiology')
+            add_section(eid, pk, 'Aetiology', flat(et) if isinstance(et, list) else et)
             add_section(eid, pk, 'Pathogenesis', r.get('pathogenesis'))
             add_section(eid, pk, 'Clinical features', r.get('clinicalFeatures'))
             dg = r.get('diagnosis')
