@@ -1,818 +1,1018 @@
 [
-  {
-    "id": "V45-aphthous-ulcer",
-    "name": "Aphthous ulcer",
-    "etiology": [
-      "{{Idiopathic recurrent minor aphthous ulceration, minor trauma}}",
-      "{{Iron, folate or vitamin B12 deficiency, coeliac disease}}",
-      "{{Behcet disease, inflammatory bowel disease, HIV/immunodeficiency in severe cases}}"
-    ],
-    "pathogenesis": "{{Immune-mediated mucosal ulceration with loss of epithelium and fibrinous base; recurrent minor ulcers heal without scar, major ulcers are larger/deeper and may scar.}}",
-    "morphology": "{{Round/oval shallow ulcer with yellow-grey pseudomembrane and erythematous halo on non-keratinised mucosa; no vesicles.}}",
-    "clinicalFeatures": "{{Painful mouth ulcer affecting eating/speaking, usually under 1 cm healing in 7-14 days. Danger: ulcer over 3 weeks, induration, bleeding, weight loss, genital/eye inflammation, dysphagia - exclude malignancy/systemic disease. Differentials: herpes simplex stomatitis, Oral candidiasis, traumatic ulcer, squamous cell carcinoma, hand-foot-and-mouth disease.}}",
-    "diagnosis": "{{Clinical diagnosis, size/number/site/duration, medication and systemic review; FBC, ferritin, folate/B12, coeliac serology if recurrent/severe, HIV test if risk, biopsy/referral for persistent indurated ulcer.}}",
-    "treatment": "{{Reassurance, avoid irritants, topical protective/anaesthetic or corticosteroid preparations per local formulary, correct deficiencies, treat systemic cause. Antibiotics/antifungals not indicated for uncomplicated aphthae.}}",
-    "management": "{{Trigger diary, dental hygiene, review if frequency/size increases, safety-net for non-healing ulcer beyond 3 weeks.}}",
-    "prognosis": "{{Minor aphthae self-limiting and recurrent; major/systemic forms cause nutritional and quality-of-life impact.}}",
-    "notes": "{{Cross-links: Oral candidiasis; Coeliac disease; Inflammatory bowel disease. A single non-healing indurated ulcer is not aphthous until proved otherwise.}}",
-    "filters": {
-      "etiology": [
-        "Idiopathic",
-        "Nutrient deficiency"
-      ],
-      "clinical": [
-        "Painful mouth ulcer"
-      ],
-      "diagnosis": [
-        "Clinical diagnosis",
-        "Ferritin"
-      ],
-      "treatment": [
-        "Topical therapy",
-        "Correct deficiency"
-      ]
-    },
-    "population": "adult"
+ {
+  "id": "V45-aphthous-ulcer",
+  "name": "Aphthous ulcer",
+  "etiology": [
+   "{{Idiopathic recurrent minor aphthous ulceration, minor trauma}}",
+   "{{Iron, folate or vitamin B12 deficiency, coeliac disease}}",
+   "{{Behcet disease, inflammatory bowel disease, HIV/immunodeficiency in severe cases}}"
+  ],
+  "pathogenesis": "{{Immune-mediated mucosal ulceration with loss of epithelium and fibrinous base; recurrent minor ulcers heal without scar, major ulcers are larger/deeper and may scar.}}",
+  "morphology": "{{Round/oval shallow ulcer with yellow-grey pseudomembrane and erythematous halo on non-keratinised mucosa; no vesicles.}}",
+  "clinicalFeatures": "{{Painful mouth ulcer affecting eating/speaking, usually under 1 cm healing in 7-14 days. Danger: ulcer over 3 weeks, induration, bleeding, weight loss, genital/eye inflammation, dysphagia - exclude malignancy/systemic disease. Differentials: herpes simplex stomatitis, Oral candidiasis, traumatic ulcer, squamous cell carcinoma, hand-foot-and-mouth disease.}}",
+  "diagnosis": "{{Clinical diagnosis, size/number/site/duration, medication and systemic review; FBC, ferritin, folate/B12, coeliac serology if recurrent/severe, HIV test if risk, biopsy/referral for persistent indurated ulcer.}}",
+  "treatment": "{{Reassurance, avoid irritants, topical protective/anaesthetic or corticosteroid preparations per local formulary, correct deficiencies, treat systemic cause. Antibiotics/antifungals not indicated for uncomplicated aphthae.}}",
+  "management": "{{Trigger diary, dental hygiene, review if frequency/size increases, safety-net for non-healing ulcer beyond 3 weeks.}}",
+  "prognosis": "{{Minor aphthae self-limiting and recurrent; major/systemic forms cause nutritional and quality-of-life impact.}}",
+  "notes": "{{Cross-links: Oral candidiasis; Coeliac disease; Inflammatory bowel disease. A single non-healing indurated ulcer is not aphthous until proved otherwise.}}",
+  "filters": {
+   "etiology": [
+    "Idiopathic",
+    "Nutrient deficiency"
+   ],
+   "clinical": [
+    "Painful mouth ulcer"
+   ],
+   "diagnosis": [
+    "Clinical diagnosis",
+    "Ferritin"
+   ],
+   "treatment": [
+    "Topical therapy",
+    "Correct deficiency"
+   ]
   },
-  {
-    "id": "V45-dental-caries",
-    "name": "Dental caries",
-    "etiology": [
-      "{{Dental plaque bacteria metabolising free sugars to acid}}",
-      "{{Frequent sugar intake, poor oral hygiene, low fluoride exposure}}",
-      "{{Dry mouth, exposed roots, orthodontic appliances, socioeconomic barriers}}"
-    ],
-    "pathogenesis": "{{Repeated acid demineralisation exceeds remineralisation, progressing from enamel white spot to cavitation into dentine/pulp, causing pulpitis and periapical infection if untreated.}}",
-    "morphology": "{{White/brown spot, cavitated lesion, dentine softening, pulp exposure, periapical radiolucency in advanced disease.}}",
-    "clinicalFeatures": "{{Often painless early; sensitivity to sweet/cold, food trapping, visible hole, bad breath; severe throbbing night pain suggests irreversible pulpitis. Danger: facial swelling, fever, trismus, difficulty swallowing/breathing - spreading dental infection. Differentials: Gingivitis, dental erosion, cracked tooth, Aphthous ulcer, sinusitis pain.}}",
-    "diagnosis": "{{Dental examination with drying/light, bitewing/periapical radiographs for approximal/periapical lesions, pulp vitality testing, diet/fluoride/saliva risk assessment.}}",
-    "treatment": "{{Fluoride toothpaste/varnish, diet sugar reduction, fissure sealants, minimally invasive restoration; pulp therapy or extraction for irreversible pulpitis/necrosis. Antibiotics only for spreading infection/systemic signs per protocol, not pain alone - definitive dental treatment required.}}",
-    "management": "{{Recall interval by risk, brushing/spit-not-rinse advice, smoking/alcohol review, dry-mouth management, school/workplace sugar exposure reduction.}}",
-    "prognosis": "{{Early lesions reversible; untreated caries leads to pain, tooth loss and occasionally life-threatening deep neck infection.}}",
-    "notes": "{{Cross-links: Gingivitis; Dental trauma; Oral candidiasis. Antibiotics do not cure a carious tooth.}}",
-    "filters": {
-      "etiology": [
-        "Plaque",
-        "Sugar",
-        "Low fluoride"
-      ],
-      "clinical": [
-        "Tooth sensitivity",
-        "Cavity"
-      ],
-      "diagnosis": [
-        "Dental examination",
-        "Bitewing radiograph"
-      ],
-      "treatment": [
-        "Fluoride",
-        "Restoration",
-        "Extraction"
-      ]
-    },
-    "population": "adult"
+  "population": "adult"
+ },
+ {
+  "id": "V45-dental-caries",
+  "name": "Dental caries",
+  "etiology": [
+   "{{Dental plaque bacteria metabolising free sugars to acid}}",
+   "{{Frequent sugar intake, poor oral hygiene, low fluoride exposure}}",
+   "{{Dry mouth, exposed roots, orthodontic appliances, socioeconomic barriers}}"
+  ],
+  "pathogenesis": "{{Repeated acid demineralisation exceeds remineralisation, progressing from enamel white spot to cavitation into dentine/pulp, causing pulpitis and periapical infection if untreated.}}",
+  "morphology": "{{White/brown spot, cavitated lesion, dentine softening, pulp exposure, periapical radiolucency in advanced disease.}}",
+  "clinicalFeatures": "{{Often painless early; sensitivity to sweet/cold, food trapping, visible hole, bad breath; severe throbbing night pain suggests irreversible pulpitis. Danger: facial swelling, fever, trismus, difficulty swallowing/breathing - spreading dental infection. Differentials: Gingivitis, dental erosion, cracked tooth, Aphthous ulcer, sinusitis pain.}}",
+  "diagnosis": "{{Dental examination with drying/light, bitewing/periapical radiographs for approximal/periapical lesions, pulp vitality testing, diet/fluoride/saliva risk assessment.}}",
+  "treatment": "{{Fluoride toothpaste/varnish, diet sugar reduction, fissure sealants, minimally invasive restoration; pulp therapy or extraction for irreversible pulpitis/necrosis. Antibiotics only for spreading infection/systemic signs per protocol, not pain alone - definitive dental treatment required.}}",
+  "management": "{{Recall interval by risk, brushing/spit-not-rinse advice, smoking/alcohol review, dry-mouth management, school/workplace sugar exposure reduction.}}",
+  "prognosis": "{{Early lesions reversible; untreated caries leads to pain, tooth loss and occasionally life-threatening deep neck infection.}}",
+  "notes": "{{Cross-links: Gingivitis; Dental trauma; Oral candidiasis. Antibiotics do not cure a carious tooth.}}",
+  "filters": {
+   "etiology": [
+    "Plaque",
+    "Sugar",
+    "Low fluoride"
+   ],
+   "clinical": [
+    "Tooth sensitivity",
+    "Cavity"
+   ],
+   "diagnosis": [
+    "Dental examination",
+    "Bitewing radiograph"
+   ],
+   "treatment": [
+    "Fluoride",
+    "Restoration",
+    "Extraction"
+   ]
   },
-  {
-    "id": "V45-dental-trauma",
-    "name": "Dental trauma",
-    "etiology": [
-      "{{Falls, sport, road-traffic injury, assault}}",
-      "{{Associated facial fracture, head injury, soft-tissue laceration}}",
-      "{{Non-accidental injury in children with inconsistent history}}"
-    ],
-    "pathogenesis": "{{Force fractures crown/root or displaces tooth in socket; avulsion tears periodontal ligament, and extra-oral dry time determines ligament cell survival and reimplantation success.}}",
-    "morphology": "{{Crown/root fracture, luxation, intrusion/extrusion, avulsed tooth, alveolar fracture, lip/gingival laceration, embedded tooth fragments.}}",
-    "clinicalFeatures": "{{Tooth pain, bleeding, mobility, displacement, missing tooth, malocclusion. Danger: airway compromise, reduced consciousness, uncontrolled bleeding, aspirated tooth/fragment, eye/neurological injury. Differentials: facial fracture, temporomandibular dislocation, soft-tissue injury, Traumatic brain injury.}}",
-    "diagnosis": "{{ABCDE and head/neck assessment, locate missing tooth/fragment, dental examination, periapical/panoramic radiographs, CT if facial fracture/aspiration suspected, tetanus status, safeguarding assessment in children.}}",
-    "treatment": "{{Avulsed permanent tooth: handle by crown, rinse briefly if dirty, reimplant immediately or store in milk/saliva and urgent dental care - reference local protocol; do not reimplant primary tooth. Splint luxated/reimplanted teeth, pulp management, analgesia, antibiotics/tetanus per protocol, repair lacerations, refer oral surgery for alveolar/facial fractures.}}",
-    "management": "{{Dental follow-up for pulp necrosis, root resorption, ankylosis; mouthguard advice, document injury photographs/consent where appropriate, safeguarding referral if concern.}}",
-    "prognosis": "{{Prognosis best with immediate reimplantation and short dry time; delayed care risks tooth loss, infection and growth disturbance in children.}}",
-    "notes": "{{Cross-links: Dental caries; Gingivitis; Traumatic brain injury. Minutes matter for an avulsed permanent tooth.}}",
-    "filters": {
-      "etiology": [
-        "Trauma",
-        "Sport",
-        "Assault"
-      ],
-      "clinical": [
-        "Missing tooth",
-        "Bleeding",
-        "Mobility"
-      ],
-      "diagnosis": [
-        "Dental radiograph",
-        "CT if indicated"
-      ],
-      "treatment": [
-        "Reimplantation",
-        "Splinting"
-      ]
-    },
-    "population": "adult"
+  "population": "adult"
+ },
+ {
+  "id": "V45-dental-trauma",
+  "name": "Dental trauma",
+  "etiology": [
+   "{{Falls, sport, road-traffic injury, assault}}",
+   "{{Associated facial fracture, head injury, soft-tissue laceration}}",
+   "{{Non-accidental injury in children with inconsistent history}}"
+  ],
+  "pathogenesis": "{{Force fractures crown/root or displaces tooth in socket; avulsion tears periodontal ligament, and extra-oral dry time determines ligament cell survival and reimplantation success.}}",
+  "morphology": "{{Crown/root fracture, luxation, intrusion/extrusion, avulsed tooth, alveolar fracture, lip/gingival laceration, embedded tooth fragments.}}",
+  "clinicalFeatures": "{{Tooth pain, bleeding, mobility, displacement, missing tooth, malocclusion. Danger: airway compromise, reduced consciousness, uncontrolled bleeding, aspirated tooth/fragment, eye/neurological injury. Differentials: facial fracture, temporomandibular dislocation, soft-tissue injury, Traumatic brain injury.}}",
+  "diagnosis": "{{ABCDE and head/neck assessment, locate missing tooth/fragment, dental examination, periapical/panoramic radiographs, CT if facial fracture/aspiration suspected, tetanus status, safeguarding assessment in children.}}",
+  "treatment": "{{Avulsed permanent tooth: handle by crown, rinse briefly if dirty, reimplant immediately or store in milk/saliva and urgent dental care - reference local protocol; do not reimplant primary tooth. Splint luxated/reimplanted teeth, pulp management, analgesia, antibiotics/tetanus per protocol, repair lacerations, refer oral surgery for alveolar/facial fractures.}}",
+  "management": "{{Dental follow-up for pulp necrosis, root resorption, ankylosis; mouthguard advice, document injury photographs/consent where appropriate, safeguarding referral if concern.}}",
+  "prognosis": "{{Prognosis best with immediate reimplantation and short dry time; delayed care risks tooth loss, infection and growth disturbance in children.}}",
+  "notes": "{{Cross-links: Dental caries; Gingivitis; Traumatic brain injury. Minutes matter for an avulsed permanent tooth.}}",
+  "filters": {
+   "etiology": [
+    "Trauma",
+    "Sport",
+    "Assault"
+   ],
+   "clinical": [
+    "Missing tooth",
+    "Bleeding",
+    "Mobility"
+   ],
+   "diagnosis": [
+    "Dental radiograph",
+    "CT if indicated"
+   ],
+   "treatment": [
+    "Reimplantation",
+    "Splinting"
+   ]
   },
-  {
-    "id": "V45-gingivitis",
-    "name": "Gingivitis",
-    "etiology": [
-      "{{Dental plaque accumulation at gum margin}}",
-      "{{Smoking, Diabetes mellitus, hormonal change in pregnancy/puberty}}",
-      "{{Mouth breathing, ill-fitting appliances, drugs causing gingival enlargement}}"
-    ],
-    "pathogenesis": "{{Plaque biofilm triggers reversible gingival inflammation without attachment loss; persistent inflammation in susceptible hosts progresses to periodontitis with bone loss.}}",
-    "morphology": "{{Red swollen gingiva, bleeding on probing, plaque/calculus; no periodontal pocketing/attachment loss in gingivitis alone.}}",
-    "clinicalFeatures": "{{Bleeding on brushing, sore/red gums, halitosis, bad taste. Danger: fever, facial swelling, ulcerated necrotic gums, loose teeth, uncontrolled diabetes. Differentials: periodontitis, Oral candidiasis, Aphthous ulcer, leukaemia infiltration, scurvy.}}",
-    "diagnosis": "{{Dental/periodontal examination, bleeding on probing, plaque score, periodontal charting and radiographs if attachment loss suspected; HbA1c/smoking review, medication review.}}",
-    "treatment": "{{Professional plaque/calculus removal, tailored brushing/interdental cleaning, fluoride toothpaste, smoking cessation, diabetes control; short-term chlorhexidine only dental advice. Antibiotics not for uncomplicated gingivitis.}}",
-    "management": "{{Maintenance recall, technique reinforcement, monitor progression to periodontitis, pregnancy dental care, review gingival-enlarging drugs with prescriber.}}",
-    "prognosis": "{{Fully reversible with plaque control; untreated susceptible patients progress to periodontitis and tooth loss.}}",
-    "notes": "{{Cross-links: Dental caries; Diabetes mellitus; Oral candidiasis. Bleeding gums are inflammation, not a reason to stop brushing.}}",
-    "filters": {
-      "etiology": [
-        "Plaque",
-        "Smoking",
-        "Diabetes mellitus"
-      ],
-      "clinical": [
-        "Bleeding gums",
-        "Halitosis"
-      ],
-      "diagnosis": [
-        "Periodontal examination"
-      ],
-      "treatment": [
-        "Plaque removal",
-        "Oral hygiene"
-      ]
-    },
-    "population": "adult"
+  "population": "adult"
+ },
+ {
+  "id": "V45-gingivitis",
+  "name": "Gingivitis",
+  "etiology": [
+   "{{Dental plaque accumulation at gum margin}}",
+   "{{Smoking, Diabetes mellitus, hormonal change in pregnancy/puberty}}",
+   "{{Mouth breathing, ill-fitting appliances, drugs causing gingival enlargement}}"
+  ],
+  "pathogenesis": "{{Plaque biofilm triggers reversible gingival inflammation without attachment loss; persistent inflammation in susceptible hosts progresses to periodontitis with bone loss.}}",
+  "morphology": "{{Red swollen gingiva, bleeding on probing, plaque/calculus; no periodontal pocketing/attachment loss in gingivitis alone.}}",
+  "clinicalFeatures": "{{Bleeding on brushing, sore/red gums, halitosis, bad taste. Danger: fever, facial swelling, ulcerated necrotic gums, loose teeth, uncontrolled diabetes. Differentials: periodontitis, Oral candidiasis, Aphthous ulcer, leukaemia infiltration, scurvy.}}",
+  "diagnosis": "{{Dental/periodontal examination, bleeding on probing, plaque score, periodontal charting and radiographs if attachment loss suspected; HbA1c/smoking review, medication review.}}",
+  "treatment": "{{Professional plaque/calculus removal, tailored brushing/interdental cleaning, fluoride toothpaste, smoking cessation, diabetes control; short-term chlorhexidine only dental advice. Antibiotics not for uncomplicated gingivitis.}}",
+  "management": "{{Maintenance recall, technique reinforcement, monitor progression to periodontitis, pregnancy dental care, review gingival-enlarging drugs with prescriber.}}",
+  "prognosis": "{{Fully reversible with plaque control; untreated susceptible patients progress to periodontitis and tooth loss.}}",
+  "notes": "{{Cross-links: Dental caries; Diabetes mellitus; Oral candidiasis. Bleeding gums are inflammation, not a reason to stop brushing.}}",
+  "filters": {
+   "etiology": [
+    "Plaque",
+    "Smoking",
+    "Diabetes mellitus"
+   ],
+   "clinical": [
+    "Bleeding gums",
+    "Halitosis"
+   ],
+   "diagnosis": [
+    "Periodontal examination"
+   ],
+   "treatment": [
+    "Plaque removal",
+    "Oral hygiene"
+   ]
   },
-  {
-    "id": "V45-oral-candidiasis",
-    "name": "Oral candidiasis",
-    "etiology": [
-      "{{Candida albicans overgrowth after antibiotics or inhaled corticosteroids}}",
-      "{{Diabetes mellitus, HIV/immunodeficiency, chemotherapy, dentures}}",
-      "{{Dry mouth, iron deficiency, broad-spectrum antibiotics}}"
-    ],
-    "pathogenesis": "{{Disrupted oral ecology/immunity allows Candida albicans pseudohyphae to invade superficial epithelium, forming removable white plaques or erythematous atrophic areas.}}",
-    "morphology": "{{Creamy white curd-like plaques that scrape off leaving erythematous/bleeding base; angular cheilitis, denture stomatitis, median rhomboid glossitis variants.}}",
-    "clinicalFeatures": "{{Sore mouth, altered taste, cottony feeling, dysphagia if oesophageal extension, denture discomfort. Danger: dysphagia/odynophagia, weight loss, fever, neutropenia, inability to swallow. Differentials: Aphthous ulcer, oral lichen planus, leukoplakia, herpes stomatitis, milk residue in infants.}}",
-    "diagnosis": "{{Clinical appearance and scrape test, denture/inhaler/medication review, glucose/HbA1c, HIV test if unexplained/recurrent, FBC/immune review; swab/culture if refractory, endoscopy if oesophageal symptoms.}}",
-    "treatment": "{{Topical antifungal per local formulary for mild disease, systemic fluconazole for extensive/oesophageal/immunocompromised per protocol with interaction check; rinse mouth after inhaled steroids, denture hygiene/removal at night, correct hyperglycaemia. Reference-only dosing - verify local protocol.}}",
-    "management": "{{Review antibiotics/steroids necessity, oral hygiene, smoking, nutrition, follow-up if not resolving in 1-2 weeks, investigate underlying immunodeficiency if recurrent without cause.}}",
-    "prognosis": "{{Usually resolves with antifungal and cause correction; recurrence signals ongoing local/systemic predisposition.}}",
-    "notes": "{{Cross-links: Candida albicans; Aphthous ulcer; Diabetes mellitus; HIV infection. White plaques that do not scrape off need dental/oral medicine review.}}",
-    "filters": {
-      "etiology": [
-        "Candida albicans",
-        "Antibiotics",
-        "Immunodeficiency"
-      ],
-      "clinical": [
-        "White plaques",
-        "Sore mouth"
-      ],
-      "diagnosis": [
-        "Clinical diagnosis",
-        "HbA1c"
-      ],
-      "treatment": [
-        "Antifungal",
-        "Denture hygiene"
-      ]
-    },
-    "population": "adult"
+  "population": "adult"
+ },
+ {
+  "id": "V45-oral-candidiasis",
+  "name": "Oral candidiasis",
+  "etiology": [
+   "{{Candida albicans overgrowth after antibiotics or inhaled corticosteroids}}",
+   "{{Diabetes mellitus, HIV/immunodeficiency, chemotherapy, dentures}}",
+   "{{Dry mouth, iron deficiency, broad-spectrum antibiotics}}"
+  ],
+  "pathogenesis": "{{Disrupted oral ecology/immunity allows Candida albicans pseudohyphae to invade superficial epithelium, forming removable white plaques or erythematous atrophic areas.}}",
+  "morphology": "{{Creamy white curd-like plaques that scrape off leaving erythematous/bleeding base; angular cheilitis, denture stomatitis, median rhomboid glossitis variants.}}",
+  "clinicalFeatures": "{{Sore mouth, altered taste, cottony feeling, dysphagia if oesophageal extension, denture discomfort. Danger: dysphagia/odynophagia, weight loss, fever, neutropenia, inability to swallow. Differentials: Aphthous ulcer, oral lichen planus, leukoplakia, herpes stomatitis, milk residue in infants.}}",
+  "diagnosis": "{{Clinical appearance and scrape test, denture/inhaler/medication review, glucose/HbA1c, HIV test if unexplained/recurrent, FBC/immune review; swab/culture if refractory, endoscopy if oesophageal symptoms.}}",
+  "treatment": "{{Topical antifungal per local formulary for mild disease, systemic fluconazole for extensive/oesophageal/immunocompromised per protocol with interaction check; rinse mouth after inhaled steroids, denture hygiene/removal at night, correct hyperglycaemia. Reference-only dosing - verify local protocol.}}",
+  "management": "{{Review antibiotics/steroids necessity, oral hygiene, smoking, nutrition, follow-up if not resolving in 1-2 weeks, investigate underlying immunodeficiency if recurrent without cause.}}",
+  "prognosis": "{{Usually resolves with antifungal and cause correction; recurrence signals ongoing local/systemic predisposition.}}",
+  "notes": "{{Cross-links: Candida albicans; Aphthous ulcer; Diabetes mellitus; HIV infection. White plaques that do not scrape off need dental/oral medicine review.}}",
+  "filters": {
+   "etiology": [
+    "Candida albicans",
+    "Antibiotics",
+    "Immunodeficiency"
+   ],
+   "clinical": [
+    "White plaques",
+    "Sore mouth"
+   ],
+   "diagnosis": [
+    "Clinical diagnosis",
+    "HbA1c"
+   ],
+   "treatment": [
+    "Antifungal",
+    "Denture hygiene"
+   ]
   },
-  {
-    "id": "V45-oral-leukoplakia",
-    "name": "Oral leukoplakia",
-    "etiology": [
-      "{{Tobacco smoking or chewing and heavy alcohol use}}",
-      "{{Chronic mucosal trauma from sharp tooth, denture or cheek biting}}",
-      "{{Human papillomavirus and chronic Candida infection in some lesions}}",
-      "{{Idiopathic; proliferative verrucous leukoplakia is a high-risk subtype}}"
-    ],
-    "pathogenesis": "{{Chronic carcinogen and inflammatory injury causes keratinocyte hyperplasia and hyperkeratosis; a subset develops epithelial dysplasia and progresses to Oral squamous cell carcinoma.}}",
-    "morphology": "{{White plaque that cannot be wiped off, homogeneous flat or non-homogeneous speckled, nodular or verrucous; red areas (erythroleukoplakia) suggest dysplasia.}}",
-    "clinicalFeatures": "{{Usually painless persistent white patch on tongue, floor of mouth, buccal mucosa or gingiva; may be rough or sore. Danger signs: induration, ulceration, red speckling, rapid growth, bleeding, fixation, neck lump. Differentials: oral candidiasis (wipes off), lichen planus, frictional keratosis, white sponge naevus, Oral squamous cell carcinoma.}}",
-    "diagnosis": "{{Examine whole mouth and neck, photograph/measure, document tobacco, alcohol, betel/areca and denture history. Persistent unexplained lesion needs specialist assessment and incisional biopsy; histology ranges from hyperkeratosis to severe dysplasia/carcinoma in situ. No blood test excludes malignancy.}}",
-    "treatment": "{{Remove cause: stop tobacco/areca, reduce alcohol, smooth sharp tooth and adjust denture. Specialist may excise or laser-ablate dysplastic or high-risk lesions; antifungal treatment only if Candida confirmed. Do not watch a suspicious lesion without biopsy.}}",
-    "management": "{{Long-term oral-medicine/dental surveillance because recurrence and malignant transformation can occur years later; reinforce cessation, oral hygiene and prompt review of ulcer, lump or colour change.}}",
-    "prognosis": "{{Most lesions remain benign, but transformation risk rises with non-homogeneous appearance, tongue/floor-of-mouth site and dysplasia grade.}}",
-    "notes": "{{Cross-links: Oral squamous cell carcinoma; oral candidiasis; lichen planus. A white patch persisting beyond about two weeks after removing irritation needs referral.}}",
-    "filters": {
-      "etiology": [
-        "Tobacco",
-        "Alcohol",
-        "Chronic trauma"
-      ],
-      "clinical": [
-        "White plaque",
-        "Painless",
-        "Dysplasia risk"
-      ],
-      "diagnosis": [
-        "Biopsy",
-        "Histology"
-      ],
-      "treatment": [
-        "Excision",
-        "Tobacco cessation",
-        "Surveillance"
-      ]
-    },
-    "population": "adult"
+  "population": "adult"
+ },
+ {
+  "id": "V45-oral-leukoplakia",
+  "name": "Oral leukoplakia",
+  "etiology": [
+   "{{Tobacco smoking or chewing and heavy alcohol use}}",
+   "{{Chronic mucosal trauma from sharp tooth, denture or cheek biting}}",
+   "{{Human papillomavirus and chronic Candida infection in some lesions}}",
+   "{{Idiopathic; proliferative verrucous leukoplakia is a high-risk subtype}}"
+  ],
+  "pathogenesis": "{{Chronic carcinogen and inflammatory injury causes keratinocyte hyperplasia and hyperkeratosis; a subset develops epithelial dysplasia and progresses to Oral squamous cell carcinoma.}}",
+  "morphology": "{{White plaque that cannot be wiped off, homogeneous flat or non-homogeneous speckled, nodular or verrucous; red areas (erythroleukoplakia) suggest dysplasia.}}",
+  "clinicalFeatures": "{{Usually painless persistent white patch on tongue, floor of mouth, buccal mucosa or gingiva; may be rough or sore. Danger signs: induration, ulceration, red speckling, rapid growth, bleeding, fixation, neck lump. Differentials: oral candidiasis (wipes off), lichen planus, frictional keratosis, white sponge naevus, Oral squamous cell carcinoma.}}",
+  "diagnosis": "{{Examine whole mouth and neck, photograph/measure, document tobacco, alcohol, betel/areca and denture history. Persistent unexplained lesion needs specialist assessment and incisional biopsy; histology ranges from hyperkeratosis to severe dysplasia/carcinoma in situ. No blood test excludes malignancy.}}",
+  "treatment": "{{Remove cause: stop tobacco/areca, reduce alcohol, smooth sharp tooth and adjust denture. Specialist may excise or laser-ablate dysplastic or high-risk lesions; antifungal treatment only if Candida confirmed. Do not watch a suspicious lesion without biopsy.}}",
+  "management": "{{Long-term oral-medicine/dental surveillance because recurrence and malignant transformation can occur years later; reinforce cessation, oral hygiene and prompt review of ulcer, lump or colour change.}}",
+  "prognosis": "{{Most lesions remain benign, but transformation risk rises with non-homogeneous appearance, tongue/floor-of-mouth site and dysplasia grade.}}",
+  "notes": "{{Cross-links: Oral squamous cell carcinoma; oral candidiasis; lichen planus. A white patch persisting beyond about two weeks after removing irritation needs referral.}}",
+  "filters": {
+   "etiology": [
+    "Tobacco",
+    "Alcohol",
+    "Chronic trauma"
+   ],
+   "clinical": [
+    "White plaque",
+    "Painless",
+    "Dysplasia risk"
+   ],
+   "diagnosis": [
+    "Biopsy",
+    "Histology"
+   ],
+   "treatment": [
+    "Excision",
+    "Tobacco cessation",
+    "Surveillance"
+   ]
   },
-  {
-    "id": "V45-oral-squamous-cell-carcinoma",
-    "name": "Oral squamous cell carcinoma",
-    "etiology": [
-      "{{Tobacco smoking/chewing, betel/areca nut and heavy alcohol, acting synergistically}}",
-      "{{Human papillomavirus in a minority of oral-cavity tumours}}",
-      "{{Chronic trauma, poor dentition and pre-existing Oral leukoplakia or erythroplakia}}",
-      "{{Immunosuppression, prior head-neck radiation and inherited DNA-repair disorders}}"
-    ],
-    "pathogenesis": "{{Accumulated genetic damage in mucosal squamous cells produces invasive carcinoma with local destruction and lymphatic spread to cervical nodes; distant spread is usually late.}}",
-    "morphology": "{{Non-healing ulcer with rolled/everted indurated edges, exophytic mass, red-white speckled plaque, loosening teeth or non-healing extraction socket; histology shows invasive squamous nests and keratin pearls.}}",
-    "clinicalFeatures": "{{Painless or painful persistent mouth ulcer/lump, bleeding, foul taste, dysphagia, odynophagia, speech change, referred ear pain, trismus, weight loss and neck lump. Danger: airway obstruction, major bleeding, rapid growth, fixation. Differentials: traumatic/aphthous ulcer, tuberculosis, syphilis, deep fungal infection, lymphoma, salivary gland tumour.}}",
-    "diagnosis": "{{Urgent head-neck/oral-maxillofacial referral, full oral and neck examination, flexible nasendoscopy where indicated, incisional biopsy for histology, MRI/CT for local extent and nodes, chest imaging/PET-CT for staging as directed; dental, nutrition, speech-swallow and anaesthetic assessment.}}",
-    "treatment": "{{Specialist multidisciplinary treatment: surgical excision with margins and neck dissection for many resectable tumours, reconstruction as needed, adjuvant radiotherapy with or without Cisplatin for adverse features; definitive chemoradiation or systemic therapy for selected unresectable disease. Analgesia, nutrition and airway protection meanwhile.}}",
-    "management": "{{Smoking/alcohol cessation, dental rehabilitation, speech and swallowing therapy, surveillance for recurrence and second primary tumours, palliative care integration for advanced disease.}}",
-    "prognosis": "{{Early small node-negative tumours are often curable; nodal spread, deep invasion and continued smoking worsen survival substantially.}}",
-    "notes": "{{Cross-links: Oral leukoplakia; Cisplatin; dysphagia. Any unexplained oral ulcer or lump persisting beyond three weeks is cancer until proven otherwise.}}",
-    "filters": {
-      "etiology": [
-        "Tobacco",
-        "Alcohol",
-        "Areca nut"
-      ],
-      "clinical": [
-        "Non-healing ulcer",
-        "Neck lump",
-        "Induration"
-      ],
-      "diagnosis": [
-        "Biopsy",
-        "MRI",
-        "CT staging"
-      ],
-      "treatment": [
-        "Surgery",
-        "Radiotherapy",
-        "Chemotherapy"
-      ]
-    },
-    "population": "adult"
+  "population": "adult"
+ },
+ {
+  "id": "V45-oral-squamous-cell-carcinoma",
+  "name": "Oral squamous cell carcinoma",
+  "etiology": [
+   "{{Tobacco smoking/chewing, betel/areca nut and heavy alcohol, acting synergistically}}",
+   "{{Human papillomavirus in a minority of oral-cavity tumours}}",
+   "{{Chronic trauma, poor dentition and pre-existing Oral leukoplakia or erythroplakia}}",
+   "{{Immunosuppression, prior head-neck radiation and inherited DNA-repair disorders}}"
+  ],
+  "pathogenesis": "{{Accumulated genetic damage in mucosal squamous cells produces invasive carcinoma with local destruction and lymphatic spread to cervical nodes; distant spread is usually late.}}",
+  "morphology": "{{Non-healing ulcer with rolled/everted indurated edges, exophytic mass, red-white speckled plaque, loosening teeth or non-healing extraction socket; histology shows invasive squamous nests and keratin pearls.}}",
+  "clinicalFeatures": "{{Painless or painful persistent mouth ulcer/lump, bleeding, foul taste, dysphagia, odynophagia, speech change, referred ear pain, trismus, weight loss and neck lump. Danger: airway obstruction, major bleeding, rapid growth, fixation. Differentials: traumatic/aphthous ulcer, tuberculosis, syphilis, deep fungal infection, lymphoma, salivary gland tumour.}}",
+  "diagnosis": "{{Urgent head-neck/oral-maxillofacial referral, full oral and neck examination, flexible nasendoscopy where indicated, incisional biopsy for histology, MRI/CT for local extent and nodes, chest imaging/PET-CT for staging as directed; dental, nutrition, speech-swallow and anaesthetic assessment.}}",
+  "treatment": "{{Specialist multidisciplinary treatment: surgical excision with margins and neck dissection for many resectable tumours, reconstruction as needed, adjuvant radiotherapy with or without Cisplatin for adverse features; definitive chemoradiation or systemic therapy for selected unresectable disease. Analgesia, nutrition and airway protection meanwhile.}}",
+  "management": "{{Smoking/alcohol cessation, dental rehabilitation, speech and swallowing therapy, surveillance for recurrence and second primary tumours, palliative care integration for advanced disease.}}",
+  "prognosis": "{{Early small node-negative tumours are often curable; nodal spread, deep invasion and continued smoking worsen survival substantially.}}",
+  "notes": "{{Cross-links: Oral leukoplakia; Cisplatin; dysphagia. Any unexplained oral ulcer or lump persisting beyond three weeks is cancer until proven otherwise.}}",
+  "filters": {
+   "etiology": [
+    "Tobacco",
+    "Alcohol",
+    "Areca nut"
+   ],
+   "clinical": [
+    "Non-healing ulcer",
+    "Neck lump",
+    "Induration"
+   ],
+   "diagnosis": [
+    "Biopsy",
+    "MRI",
+    "CT staging"
+   ],
+   "treatment": [
+    "Surgery",
+    "Radiotherapy",
+    "Chemotherapy"
+   ]
   },
-  {
-    "id": "V45-periapical-abscess",
-    "name": "Periapical abscess",
-    "etiology": [
-      "{{Dental caries with pulp necrosis and bacterial invasion of root apex}}",
-      "{{Cracked tooth, deep restoration or dental trauma}}",
-      "{{Failed root-canal treatment or periodontal-endodontic lesion}}"
-    ],
-    "pathogenesis": "{{Polymicrobial oral bacteria, including streptococci and anaerobes, spread from necrotic pulp to periapical bone forming pus; infection can extend to facial spaces, orbit, cavernous sinus or neck.}}",
-    "morphology": "{{Periapical radiolucency around root apex, localised fluctuant gingival swelling, facial cellulitis in spreading infection.}}",
-    "clinicalFeatures": "{{Severe throbbing tooth pain, tenderness to biting/percussion, tooth feels raised, bad taste, gum swelling, fever and facial swelling. Danger: trismus, drooling, dysphagia, voice change, eye swelling/vision change, neck swelling, sepsis. Differentials: Pulpitis, Periodontitis, Pericoronitis, sinusitis, salivary gland infection.}}",
-    "diagnosis": "{{Dental examination and periapical/panoramic radiograph showing widened periodontal ligament or periapical radiolucency; vitality testing often negative. CT neck/face with contrast if deep-space spread, eye involvement or airway concern; bloods/cultures if systemically unwell.}}",
-    "treatment": "{{Definitive source control by dentist: drain abscess, root-canal treatment or extraction; analgesia with Paracetamol and Ibuprofen if safe. Antibiotics such as Amoxicillin, with Metronidazole for spreading/anaerobic infection, only as adjunct when systemic spread, immunocompromise or drainage delayed, per local protocol. Emergency airway/ENT/maxillofacial escalation for deep neck or orbital spread.}}",
-    "management": "{{Complete dental treatment, oral hygiene, fluoride and caries prevention, review if swelling or fever persists; admit for IV therapy and observation if spreading infection.}}",
-    "prognosis": "{{Usually resolves after drainage and tooth treatment; delayed care risks Ludwig angina, mediastinitis, cavernous sinus thrombosis and Sepsis.}}",
-    "notes": "{{Cross-links: Pulpitis; Periodontitis; Sepsis; Amoxicillin; Metronidazole. Antibiotics alone do not cure a closed dental abscess.}}",
-    "filters": {
-      "etiology": [
-        "Dental caries",
-        "Pulp necrosis",
-        "Anaerobes"
-      ],
-      "clinical": [
-        "Tooth pain",
-        "Facial swelling",
-        "Fever"
-      ],
-      "diagnosis": [
-        "Dental radiograph",
-        "CT if spreading"
-      ],
-      "treatment": [
-        "Drainage",
-        "Extraction",
-        "Root canal"
-      ]
-    },
-    "population": "adult"
+  "population": "adult"
+ },
+ {
+  "id": "V45-periapical-abscess",
+  "name": "Periapical abscess",
+  "etiology": [
+   "{{Dental caries with pulp necrosis and bacterial invasion of root apex}}",
+   "{{Cracked tooth, deep restoration or dental trauma}}",
+   "{{Failed root-canal treatment or periodontal-endodontic lesion}}"
+  ],
+  "pathogenesis": "{{Polymicrobial oral bacteria, including streptococci and anaerobes, spread from necrotic pulp to periapical bone forming pus; infection can extend to facial spaces, orbit, cavernous sinus or neck.}}",
+  "morphology": "{{Periapical radiolucency around root apex, localised fluctuant gingival swelling, facial cellulitis in spreading infection.}}",
+  "clinicalFeatures": "{{Severe throbbing tooth pain, tenderness to biting/percussion, tooth feels raised, bad taste, gum swelling, fever and facial swelling. Danger: trismus, drooling, dysphagia, voice change, eye swelling/vision change, neck swelling, sepsis. Differentials: Pulpitis, Periodontitis, Pericoronitis, sinusitis, salivary gland infection.}}",
+  "diagnosis": "{{Dental examination and periapical/panoramic radiograph showing widened periodontal ligament or periapical radiolucency; vitality testing often negative. CT neck/face with contrast if deep-space spread, eye involvement or airway concern; bloods/cultures if systemically unwell.}}",
+  "treatment": "{{Definitive source control by dentist: drain abscess, root-canal treatment or extraction; analgesia with Paracetamol and Ibuprofen if safe. Antibiotics such as Amoxicillin, with Metronidazole for spreading/anaerobic infection, only as adjunct when systemic spread, immunocompromise or drainage delayed, per local protocol. Emergency airway/ENT/maxillofacial escalation for deep neck or orbital spread.}}",
+  "management": "{{Complete dental treatment, oral hygiene, fluoride and caries prevention, review if swelling or fever persists; admit for IV therapy and observation if spreading infection.}}",
+  "prognosis": "{{Usually resolves after drainage and tooth treatment; delayed care risks Ludwig angina, mediastinitis, cavernous sinus thrombosis and Sepsis.}}",
+  "notes": "{{Cross-links: Pulpitis; Periodontitis; Sepsis; Amoxicillin; Metronidazole. Antibiotics alone do not cure a closed dental abscess.}}",
+  "filters": {
+   "etiology": [
+    "Dental caries",
+    "Pulp necrosis",
+    "Anaerobes"
+   ],
+   "clinical": [
+    "Tooth pain",
+    "Facial swelling",
+    "Fever"
+   ],
+   "diagnosis": [
+    "Dental radiograph",
+    "CT if spreading"
+   ],
+   "treatment": [
+    "Drainage",
+    "Extraction",
+    "Root canal"
+   ]
   },
-  {
-    "id": "V45-pericoronitis",
-    "name": "Pericoronitis",
-    "etiology": [
-      "{{Partially erupted lower third molar with operculum trapping plaque and food}}",
-      "{{Poor oral hygiene and local trauma from opposing upper tooth}}",
-      "{{Immunosuppression or diabetes increasing spread risk}}"
-    ],
-    "pathogenesis": "{{Bacterial infection under the gum flap over an erupting wisdom tooth causes local inflammation and pus; spread can involve submandibular and parapharyngeal spaces.}}",
-    "morphology": "{{Swollen erythematous operculum over partially erupted molar, pus on pressure, regional lymphadenopathy; radiograph shows tooth position and bone.}}",
-    "clinicalFeatures": "{{Posterior jaw pain, bad taste, halitosis, sore swollen gum, trismus, dysphagia, ear pain and fever. Danger: drooling, inability to open mouth or swallow, neck swelling, voice change, sepsis. Differentials: Periapical abscess, Pulpitis, tonsillitis, temporomandibular disorder, salivary gland stone.}}",
-    "diagnosis": "{{Oral examination, assess mouth opening, swallowing and airway; dental radiograph/panoramic imaging for eruption, caries and roots. CT neck if deep-space spread suspected; bloods if systemically unwell.}}",
-    "treatment": "{{Irrigate and clean under operculum, remove debris, analgesia, warm saline mouthwash and oral hygiene; dentist may remove opposing tooth trauma or plan wisdom-tooth extraction after acute inflammation settles, or urgently if source control needed. Antibiotics such as Amoxicillin with or without Metronidazole for spreading infection/fever per local protocol.}}",
-    "management": "{{Definitive extraction of recurrently infected or non-functional third molar, smoking cessation, review until trismus and swelling resolve; escalate to maxillofacial surgery for deep-space infection.}}",
-    "prognosis": "{{Usually settles in days with local care; recurrence is common until the tooth erupts fully or is removed.}}",
-    "notes": "{{Cross-links: Periapical abscess; Temporomandibular disorder; Amoxicillin; Metronidazole. Trismus plus drooling is an airway warning, not simple toothache.}}",
-    "filters": {
-      "etiology": [
-        "Erupting wisdom tooth",
-        "Operculum",
-        "Plaque"
-      ],
-      "clinical": [
-        "Jaw pain",
-        "Trismus",
-        "Bad taste"
-      ],
-      "diagnosis": [
-        "Dental radiograph"
-      ],
-      "treatment": [
-        "Irrigation",
-        "Extraction",
-        "Analgesia"
-      ]
-    },
-    "population": "adult"
+  "population": "adult"
+ },
+ {
+  "id": "V45-pericoronitis",
+  "name": "Pericoronitis",
+  "etiology": [
+   "{{Partially erupted lower third molar with operculum trapping plaque and food}}",
+   "{{Poor oral hygiene and local trauma from opposing upper tooth}}",
+   "{{Immunosuppression or diabetes increasing spread risk}}"
+  ],
+  "pathogenesis": "{{Bacterial infection under the gum flap over an erupting wisdom tooth causes local inflammation and pus; spread can involve submandibular and parapharyngeal spaces.}}",
+  "morphology": "{{Swollen erythematous operculum over partially erupted molar, pus on pressure, regional lymphadenopathy; radiograph shows tooth position and bone.}}",
+  "clinicalFeatures": "{{Posterior jaw pain, bad taste, halitosis, sore swollen gum, trismus, dysphagia, ear pain and fever. Danger: drooling, inability to open mouth or swallow, neck swelling, voice change, sepsis. Differentials: Periapical abscess, Pulpitis, tonsillitis, temporomandibular disorder, salivary gland stone.}}",
+  "diagnosis": "{{Oral examination, assess mouth opening, swallowing and airway; dental radiograph/panoramic imaging for eruption, caries and roots. CT neck if deep-space spread suspected; bloods if systemically unwell.}}",
+  "treatment": "{{Irrigate and clean under operculum, remove debris, analgesia, warm saline mouthwash and oral hygiene; dentist may remove opposing tooth trauma or plan wisdom-tooth extraction after acute inflammation settles, or urgently if source control needed. Antibiotics such as Amoxicillin with or without Metronidazole for spreading infection/fever per local protocol.}}",
+  "management": "{{Definitive extraction of recurrently infected or non-functional third molar, smoking cessation, review until trismus and swelling resolve; escalate to maxillofacial surgery for deep-space infection.}}",
+  "prognosis": "{{Usually settles in days with local care; recurrence is common until the tooth erupts fully or is removed.}}",
+  "notes": "{{Cross-links: Periapical abscess; Temporomandibular disorder; Amoxicillin; Metronidazole. Trismus plus drooling is an airway warning, not simple toothache.}}",
+  "filters": {
+   "etiology": [
+    "Erupting wisdom tooth",
+    "Operculum",
+    "Plaque"
+   ],
+   "clinical": [
+    "Jaw pain",
+    "Trismus",
+    "Bad taste"
+   ],
+   "diagnosis": [
+    "Dental radiograph"
+   ],
+   "treatment": [
+    "Irrigation",
+    "Extraction",
+    "Analgesia"
+   ]
   },
-  {
-    "id": "V45-periodontitis",
-    "name": "Periodontitis",
-    "etiology": [
-      "{{Dental plaque biofilm in a susceptible host; smoking is a major modifier}}",
-      "{{Diabetes mellitus, obesity and genetic susceptibility}}",
-      "{{Poor oral hygiene, calculus, overhanging restorations and xerostomia}}",
-      "{{Immunosuppression and certain drugs causing gingival enlargement}}"
-    ],
-    "pathogenesis": "{{Chronic dysbiotic plaque triggers host inflammatory destruction of periodontal ligament and alveolar bone, forming pockets, attachment loss and eventual tooth mobility.}}",
-    "morphology": "{{Gingival inflammation, deep periodontal pockets, calculus, alveolar bone loss on radiographs, root exposure and drifting teeth.}}",
-    "clinicalFeatures": "{{Often painless bleeding gums, halitosis, receding gums, sensitivity, loose or drifting teeth and recurrent gum abscesses; acute pain suggests abscess. Differentials: gingivitis without attachment loss, Periapical abscess, oral lichen planus, scurvy, leukaemic gum infiltration.}}",
-    "diagnosis": "{{Dental probing depths, bleeding on probing, attachment levels, mobility and radiographs showing bone loss; assess smoking, Diabetes mellitus control (HbA1c), medicines and cardiovascular risk. Microbiological testing is rarely needed.}}",
-    "treatment": "{{Professional plaque/calculus removal and root surface debridement, tailored oral hygiene and interdental cleaning, smoking cessation and diabetes optimisation; periodontal surgery or regenerative procedures for selected deep defects. Systemic antibiotics are not routine and only specialist-directed.}}",
-    "management": "{{Regular periodontal maintenance, fluoride, risk-factor control and monitoring pocket depths; treat acute abscess by drainage and local debridement.}}",
-    "prognosis": "{{Controllable but lost attachment rarely fully regrows; untreated disease causes tooth loss and is associated with worse glycaemic and cardiovascular outcomes.}}",
-    "notes": "{{Cross-links: Diabetes mellitus; Xerostomia; smoking cessation. Bleeding gums are a sign to treat, not a reason to stop brushing.}}",
-    "filters": {
-      "etiology": [
-        "Plaque",
-        "Smoking",
-        "Diabetes"
-      ],
-      "clinical": [
-        "Bleeding gums",
-        "Loose teeth",
-        "Halitosis"
-      ],
-      "diagnosis": [
-        "Periodontal probing",
-        "Dental radiograph"
-      ],
-      "treatment": [
-        "Scaling",
-        "Root debridement",
-        "Maintenance"
-      ]
-    },
-    "population": "adult"
+  "population": "adult"
+ },
+ {
+  "id": "V45-periodontitis",
+  "name": "Periodontitis",
+  "etiology": [
+   "{{Dental plaque biofilm in a susceptible host; smoking is a major modifier}}",
+   "{{Diabetes mellitus, obesity and genetic susceptibility}}",
+   "{{Poor oral hygiene, calculus, overhanging restorations and xerostomia}}",
+   "{{Immunosuppression and certain drugs causing gingival enlargement}}"
+  ],
+  "pathogenesis": "{{Chronic dysbiotic plaque triggers host inflammatory destruction of periodontal ligament and alveolar bone, forming pockets, attachment loss and eventual tooth mobility.}}",
+  "morphology": "{{Gingival inflammation, deep periodontal pockets, calculus, alveolar bone loss on radiographs, root exposure and drifting teeth.}}",
+  "clinicalFeatures": "{{Often painless bleeding gums, halitosis, receding gums, sensitivity, loose or drifting teeth and recurrent gum abscesses; acute pain suggests abscess. Differentials: gingivitis without attachment loss, Periapical abscess, oral lichen planus, scurvy, leukaemic gum infiltration.}}",
+  "diagnosis": "{{Dental probing depths, bleeding on probing, attachment levels, mobility and radiographs showing bone loss; assess smoking, Diabetes mellitus control (HbA1c), medicines and cardiovascular risk. Microbiological testing is rarely needed.}}",
+  "treatment": "{{Professional plaque/calculus removal and root surface debridement, tailored oral hygiene and interdental cleaning, smoking cessation and diabetes optimisation; periodontal surgery or regenerative procedures for selected deep defects. Systemic antibiotics are not routine and only specialist-directed.}}",
+  "management": "{{Regular periodontal maintenance, fluoride, risk-factor control and monitoring pocket depths; treat acute abscess by drainage and local debridement.}}",
+  "prognosis": "{{Controllable but lost attachment rarely fully regrows; untreated disease causes tooth loss and is associated with worse glycaemic and cardiovascular outcomes.}}",
+  "notes": "{{Cross-links: Diabetes mellitus; Xerostomia; smoking cessation. Bleeding gums are a sign to treat, not a reason to stop brushing.}}",
+  "filters": {
+   "etiology": [
+    "Plaque",
+    "Smoking",
+    "Diabetes"
+   ],
+   "clinical": [
+    "Bleeding gums",
+    "Loose teeth",
+    "Halitosis"
+   ],
+   "diagnosis": [
+    "Periodontal probing",
+    "Dental radiograph"
+   ],
+   "treatment": [
+    "Scaling",
+    "Root debridement",
+    "Maintenance"
+   ]
   },
-  {
-    "id": "V45-pulpitis",
-    "name": "Pulpitis",
-    "etiology": [
-      "{{Deep dental caries reaching pulp}}",
-      "{{Cracked tooth, leaking restoration, repeated dental procedures or trauma}}",
-      "{{Severe attrition/erosion exposing dentine and pulp}}"
-    ],
-    "pathogenesis": "{{Bacterial toxins and inflammation raise pressure inside rigid pulp chamber; reversible inflammation may settle, irreversible pulpitis progresses to necrosis and Periapical abscess.}}",
-    "morphology": "{{Inflamed hyperaemic pulp, deep carious lesion close to pulp chamber; later pulp necrosis with periapical change.}}",
-    "clinicalFeatures": "{{Reversible: brief sharp pain to cold/sweet that settles quickly. Irreversible: spontaneous throbbing pain, lingering pain after cold, pain worse lying flat or at night, referred pain. Danger: facial swelling, fever, trismus suggests abscess spread. Differentials: Periapical abscess, dentine hypersensitivity, cracked tooth, sinusitis, Temporomandibular disorder, trigeminal neuralgia.}}",
-    "diagnosis": "{{Dental history and examination, cold/electric vitality testing (lingering exaggerated response in irreversible pulpitis), percussion, bite test and radiograph for caries depth/periapical change. Identify the causative tooth before treatment.}}",
-    "treatment": "{{Analgesia with Paracetamol and Ibuprofen if safe. Dentist removes caries and places restoration/pulp cap if reversible; irreversible pulpitis needs pulpotomy, root-canal treatment or extraction. Antibiotics do not treat pulpitis without spreading infection.}}",
-    "management": "{{Definitive dental restoration, fluoride and diet advice, review persistent pain for missed canal, crack or periapical disease.}}",
-    "prognosis": "{{Reversible pulpitis can heal; irreversible pulpitis does not resolve without dental intervention and may progress to abscess.}}",
-    "notes": "{{Cross-links: Periapical abscess; Paracetamol; Ibuprofen. Lingering night pain is the classic clue to irreversible pulpitis.}}",
-    "filters": {
-      "etiology": [
-        "Dental caries",
-        "Cracked tooth",
-        "Trauma"
-      ],
-      "clinical": [
-        "Lingering cold pain",
-        "Night pain"
-      ],
-      "diagnosis": [
-        "Vitality testing",
-        "Dental radiograph"
-      ],
-      "treatment": [
-        "Restoration",
-        "Root canal",
-        "Extraction"
-      ]
-    },
-    "population": "adult"
+  "population": "adult"
+ },
+ {
+  "id": "V45-pulpitis",
+  "name": "Pulpitis",
+  "etiology": [
+   "{{Deep dental caries reaching pulp}}",
+   "{{Cracked tooth, leaking restoration, repeated dental procedures or trauma}}",
+   "{{Severe attrition/erosion exposing dentine and pulp}}"
+  ],
+  "pathogenesis": "{{Bacterial toxins and inflammation raise pressure inside rigid pulp chamber; reversible inflammation may settle, irreversible pulpitis progresses to necrosis and Periapical abscess.}}",
+  "morphology": "{{Inflamed hyperaemic pulp, deep carious lesion close to pulp chamber; later pulp necrosis with periapical change.}}",
+  "clinicalFeatures": "{{Reversible: brief sharp pain to cold/sweet that settles quickly. Irreversible: spontaneous throbbing pain, lingering pain after cold, pain worse lying flat or at night, referred pain. Danger: facial swelling, fever, trismus suggests abscess spread. Differentials: Periapical abscess, dentine hypersensitivity, cracked tooth, sinusitis, Temporomandibular disorder, trigeminal neuralgia.}}",
+  "diagnosis": "{{Dental history and examination, cold/electric vitality testing (lingering exaggerated response in irreversible pulpitis), percussion, bite test and radiograph for caries depth/periapical change. Identify the causative tooth before treatment.}}",
+  "treatment": "{{Analgesia with Paracetamol and Ibuprofen if safe. Dentist removes caries and places restoration/pulp cap if reversible; irreversible pulpitis needs pulpotomy, root-canal treatment or extraction. Antibiotics do not treat pulpitis without spreading infection.}}",
+  "management": "{{Definitive dental restoration, fluoride and diet advice, review persistent pain for missed canal, crack or periapical disease.}}",
+  "prognosis": "{{Reversible pulpitis can heal; irreversible pulpitis does not resolve without dental intervention and may progress to abscess.}}",
+  "notes": "{{Cross-links: Periapical abscess; Paracetamol; Ibuprofen. Lingering night pain is the classic clue to irreversible pulpitis.}}",
+  "filters": {
+   "etiology": [
+    "Dental caries",
+    "Cracked tooth",
+    "Trauma"
+   ],
+   "clinical": [
+    "Lingering cold pain",
+    "Night pain"
+   ],
+   "diagnosis": [
+    "Vitality testing",
+    "Dental radiograph"
+   ],
+   "treatment": [
+    "Restoration",
+    "Root canal",
+    "Extraction"
+   ]
   },
-  {
-    "id": "V45-salivary-gland-stone",
-    "name": "Salivary gland stone",
-    "etiology": [
-      "{{Sialolithiasis, most often submandibular gland due to viscous alkaline saliva and upward duct course}}",
-      "{{Dehydration, Xerostomia and reduced salivary flow}}",
-      "{{Duct stricture, chronic Sialadenitis and gout or calcium disorders rarely}}"
-    ],
-    "pathogenesis": "{{Calcium phosphate deposits around a mucus nidus obstruct the duct; saliva backs up at meals causing gland swelling and predisposing to bacterial Sialadenitis.}}",
-    "morphology": "{{Hard calculus in Wharton or Stensen duct, dilated duct and swollen gland; stone may be palpable in floor of mouth.}}",
-    "clinicalFeatures": "{{Meal-related painful swelling under jaw or in cheek that settles over hours, dry mouth, bad taste if pus drains. Danger: persistent swelling, fever, floor-of-mouth swelling, trismus or drooling suggests infection/abscess. Differentials: Sialadenitis without stone, lymphadenitis, dental abscess, salivary tumour, mumps.}}",
-    "diagnosis": "{{Bimanual palpation of gland and duct, inspect duct orifice for pus; ultrasound often shows stone and duct dilatation, CT or sialography/MR sialography for deep or radiolucent stones. Assess hydration and medicines causing dry mouth.}}",
-    "treatment": "{{Hydration, warm compress, gland massage toward duct, sour sweets/sialogogues if not infected, analgesia; antibiotics only for Sialadenitis. Specialist sialendoscopy, duct dilation or stone removal; gland excision for recurrent destructive disease.}}",
-    "management": "{{Treat Xerostomia and dehydration, oral hygiene, review recurrent swelling to exclude stricture or tumour.}}",
-    "prognosis": "{{Small stones may pass spontaneously; recurrent obstruction can permanently damage gland function.}}",
-    "notes": "{{Cross-links: Sialadenitis; Xerostomia. Swelling that balloons at meals is obstruction until proven otherwise.}}",
-    "filters": {
-      "etiology": [
-        "Sialolithiasis",
-        "Dehydration",
-        "Xerostomia"
-      ],
-      "clinical": [
-        "Meal-related swelling",
-        "Jaw pain"
-      ],
-      "diagnosis": [
-        "Ultrasound",
-        "CT",
-        "Sialography"
-      ],
-      "treatment": [
-        "Massage",
-        "Sialendoscopy",
-        "Stone removal"
-      ]
-    },
-    "population": "adult"
+  "population": "adult"
+ },
+ {
+  "id": "V45-salivary-gland-stone",
+  "name": "Salivary gland stone",
+  "etiology": [
+   "{{Sialolithiasis, most often submandibular gland due to viscous alkaline saliva and upward duct course}}",
+   "{{Dehydration, Xerostomia and reduced salivary flow}}",
+   "{{Duct stricture, chronic Sialadenitis and gout or calcium disorders rarely}}"
+  ],
+  "pathogenesis": "{{Calcium phosphate deposits around a mucus nidus obstruct the duct; saliva backs up at meals causing gland swelling and predisposing to bacterial Sialadenitis.}}",
+  "morphology": "{{Hard calculus in Wharton or Stensen duct, dilated duct and swollen gland; stone may be palpable in floor of mouth.}}",
+  "clinicalFeatures": "{{Meal-related painful swelling under jaw or in cheek that settles over hours, dry mouth, bad taste if pus drains. Danger: persistent swelling, fever, floor-of-mouth swelling, trismus or drooling suggests infection/abscess. Differentials: Sialadenitis without stone, lymphadenitis, dental abscess, salivary tumour, mumps.}}",
+  "diagnosis": "{{Bimanual palpation of gland and duct, inspect duct orifice for pus; ultrasound often shows stone and duct dilatation, CT or sialography/MR sialography for deep or radiolucent stones. Assess hydration and medicines causing dry mouth.}}",
+  "treatment": "{{Hydration, warm compress, gland massage toward duct, sour sweets/sialogogues if not infected, analgesia; antibiotics only for Sialadenitis. Specialist sialendoscopy, duct dilation or stone removal; gland excision for recurrent destructive disease.}}",
+  "management": "{{Treat Xerostomia and dehydration, oral hygiene, review recurrent swelling to exclude stricture or tumour.}}",
+  "prognosis": "{{Small stones may pass spontaneously; recurrent obstruction can permanently damage gland function.}}",
+  "notes": "{{Cross-links: Sialadenitis; Xerostomia. Swelling that balloons at meals is obstruction until proven otherwise.}}",
+  "filters": {
+   "etiology": [
+    "Sialolithiasis",
+    "Dehydration",
+    "Xerostomia"
+   ],
+   "clinical": [
+    "Meal-related swelling",
+    "Jaw pain"
+   ],
+   "diagnosis": [
+    "Ultrasound",
+    "CT",
+    "Sialography"
+   ],
+   "treatment": [
+    "Massage",
+    "Sialendoscopy",
+    "Stone removal"
+   ]
   },
-  {
-    "id": "V45-sialadenitis",
-    "name": "Sialadenitis",
-    "etiology": [
-      "{{Bacterial infection, often Staphylococcus aureus, in dehydrated or postoperative patients}}",
-      "{{Duct obstruction by Salivary gland stone or stricture}}",
-      "{{Viral causes including mumps; autoimmune Sjögren syndrome predisposes}}",
-      "{{Xerostomia from medicines, radiotherapy or Diabetes mellitus}}"
-    ],
-    "pathogenesis": "{{Reduced salivary flow and duct obstruction allow oral bacteria to ascend into gland, causing acute suppurative inflammation and sometimes abscess.}}",
-    "morphology": "{{Enlarged tender parotid or submandibular gland, erythema, pus expressed from duct orifice, duct dilatation or abscess on imaging.}}",
-    "clinicalFeatures": "{{Acute painful gland swelling, fever, malaise, dry mouth, foul taste and pus at duct opening; trismus or dysphagia in severe disease. Danger: floor-of-mouth swelling, drooling, airway compromise, sepsis, facial nerve weakness. Differentials: Salivary gland stone, mumps, lymphadenitis, dental abscess, salivary tumour, Sjögren syndrome flare.}}",
-    "diagnosis": "{{Examine gland, duct orifice, mouth and hydration; ultrasound for stone/abscess, CT neck with contrast if deep spread or no improvement. Bloods, cultures of pus/blood if febrile; glucose and medicine review.}}",
-    "treatment": "{{Rehydration, warm compress, massage, sialogogues and oral hygiene; antibiotics covering staphylococci and oral anaerobes per local protocol, IV if severe. Drain abscess and remove obstructing stone by specialist; escalate airway swelling immediately.}}",
-    "management": "{{Correct dehydration and xerostomia causes, dental care, investigate recurrent episodes for stone, stricture or Sjögren syndrome.}}",
-    "prognosis": "{{Usually resolves with fluids, antibiotics and drainage of obstruction; abscess or deep-neck spread can be life-threatening.}}",
-    "notes": "{{Cross-links: Salivary gland stone; Xerostomia; Staphylococcus aureus; Sepsis. Pus from the duct orifice confirms bacterial sialadenitis.}}",
-    "filters": {
-      "etiology": [
-        "Staphylococcus aureus",
-        "Stone obstruction",
-        "Dehydration"
-      ],
-      "clinical": [
-        "Painful gland swelling",
-        "Pus from duct",
-        "Fever"
-      ],
-      "diagnosis": [
-        "Ultrasound",
-        "CT neck"
-      ],
-      "treatment": [
-        "Antibiotics",
-        "Hydration",
-        "Drainage"
-      ]
-    },
-    "population": "adult"
+  "population": "adult"
+ },
+ {
+  "id": "V45-sialadenitis",
+  "name": "Sialadenitis",
+  "etiology": [
+   "{{Bacterial infection, often Staphylococcus aureus, in dehydrated or postoperative patients}}",
+   "{{Duct obstruction by Salivary gland stone or stricture}}",
+   "{{Viral causes including mumps; autoimmune Sjögren syndrome predisposes}}",
+   "{{Xerostomia from medicines, radiotherapy or Diabetes mellitus}}"
+  ],
+  "pathogenesis": "{{Reduced salivary flow and duct obstruction allow oral bacteria to ascend into gland, causing acute suppurative inflammation and sometimes abscess.}}",
+  "morphology": "{{Enlarged tender parotid or submandibular gland, erythema, pus expressed from duct orifice, duct dilatation or abscess on imaging.}}",
+  "clinicalFeatures": "{{Acute painful gland swelling, fever, malaise, dry mouth, foul taste and pus at duct opening; trismus or dysphagia in severe disease. Danger: floor-of-mouth swelling, drooling, airway compromise, sepsis, facial nerve weakness. Differentials: Salivary gland stone, mumps, lymphadenitis, dental abscess, salivary tumour, Sjögren syndrome flare.}}",
+  "diagnosis": "{{Examine gland, duct orifice, mouth and hydration; ultrasound for stone/abscess, CT neck with contrast if deep spread or no improvement. Bloods, cultures of pus/blood if febrile; glucose and medicine review.}}",
+  "treatment": "{{Rehydration, warm compress, massage, sialogogues and oral hygiene; antibiotics covering staphylococci and oral anaerobes per local protocol, IV if severe. Drain abscess and remove obstructing stone by specialist; escalate airway swelling immediately.}}",
+  "management": "{{Correct dehydration and xerostomia causes, dental care, investigate recurrent episodes for stone, stricture or Sjögren syndrome.}}",
+  "prognosis": "{{Usually resolves with fluids, antibiotics and drainage of obstruction; abscess or deep-neck spread can be life-threatening.}}",
+  "notes": "{{Cross-links: Salivary gland stone; Xerostomia; Staphylococcus aureus; Sepsis. Pus from the duct orifice confirms bacterial sialadenitis.}}",
+  "filters": {
+   "etiology": [
+    "Staphylococcus aureus",
+    "Stone obstruction",
+    "Dehydration"
+   ],
+   "clinical": [
+    "Painful gland swelling",
+    "Pus from duct",
+    "Fever"
+   ],
+   "diagnosis": [
+    "Ultrasound",
+    "CT neck"
+   ],
+   "treatment": [
+    "Antibiotics",
+    "Hydration",
+    "Drainage"
+   ]
   },
-  {
-    "id": "V45-temporomandibular-disorder",
-    "name": "Temporomandibular disorder",
-    "etiology": [
-      "{{Bruxism, jaw clenching, stress and sleep disturbance}}",
-      "{{Malocclusion, tooth loss, prolonged dental opening or jaw trauma}}",
-      "{{Arthritis of temporomandibular joint and myofascial pain syndromes}}",
-      "{{Hypermobility and disc displacement with or without reduction}}"
-    ],
-    "pathogenesis": "{{Muscle overuse, joint disc displacement and central pain sensitisation produce jaw pain and dysfunction; most cases are musculoskeletal rather than destructive joint disease.}}",
-    "morphology": "{{Usually normal joint; disc displacement, joint effusion or degenerative change in a minority on MRI/CT.}}",
-    "clinicalFeatures": "{{Jaw, temple or ear pain worse with chewing/yawning, clicking or locking, limited opening, headache and tender masseter/temporalis muscles. Danger: inability to close mouth after dislocation, swelling/fever, trauma, neurological signs. Differentials: Pulpitis, Pericoronitis, otitis media, trigeminal neuralgia, giant cell arteritis, parotid disease.}}",
-    "diagnosis": "{{History of bruxism, stress, trauma and dental symptoms; examine opening, deviation, joint sounds and muscle tenderness, teeth and ears. Imaging only for trauma, locking, swelling, degenerative disease or failure to improve.}}",
-    "treatment": "{{Education, soft diet, jaw rest, heat, physiotherapy and habit reversal; short-course Paracetamol or Ibuprofen if safe. Dentist-fitted occlusal splint for bruxism; avoid irreversible bite changes. Urgent reduction for jaw dislocation.}}",
-    "management": "{{Stress and sleep management, physiotherapy exercises, dental review, chronic-pain support; specialist oral-maxillofacial referral for persistent locking or structural disease.}}",
-    "prognosis": "{{Most improve with conservative care over weeks to months; a minority develop chronic facial pain.}}",
-    "notes": "{{Cross-links: Pulpitis; Pericoronitis; bruxism. Clicking without pain usually needs reassurance, not surgery.}}",
-    "filters": {
-      "etiology": [
-        "Bruxism",
-        "Stress",
-        "Disc displacement"
-      ],
-      "clinical": [
-        "Jaw pain",
-        "Clicking",
-        "Limited opening"
-      ],
-      "diagnosis": [
-        "Clinical examination",
-        "MRI if indicated"
-      ],
-      "treatment": [
-        "Physiotherapy",
-        "Occlusal splint",
-        "Analgesia"
-      ]
-    },
-    "population": "adult"
+  "population": "adult"
+ },
+ {
+  "id": "V45-temporomandibular-disorder",
+  "name": "Temporomandibular disorder",
+  "etiology": [
+   "{{Bruxism, jaw clenching, stress and sleep disturbance}}",
+   "{{Malocclusion, tooth loss, prolonged dental opening or jaw trauma}}",
+   "{{Arthritis of temporomandibular joint and myofascial pain syndromes}}",
+   "{{Hypermobility and disc displacement with or without reduction}}"
+  ],
+  "pathogenesis": "{{Muscle overuse, joint disc displacement and central pain sensitisation produce jaw pain and dysfunction; most cases are musculoskeletal rather than destructive joint disease.}}",
+  "morphology": "{{Usually normal joint; disc displacement, joint effusion or degenerative change in a minority on MRI/CT.}}",
+  "clinicalFeatures": "{{Jaw, temple or ear pain worse with chewing/yawning, clicking or locking, limited opening, headache and tender masseter/temporalis muscles. Danger: inability to close mouth after dislocation, swelling/fever, trauma, neurological signs. Differentials: Pulpitis, Pericoronitis, otitis media, trigeminal neuralgia, giant cell arteritis, parotid disease.}}",
+  "diagnosis": "{{History of bruxism, stress, trauma and dental symptoms; examine opening, deviation, joint sounds and muscle tenderness, teeth and ears. Imaging only for trauma, locking, swelling, degenerative disease or failure to improve.}}",
+  "treatment": "{{Education, soft diet, jaw rest, heat, physiotherapy and habit reversal; short-course Paracetamol or Ibuprofen if safe. Dentist-fitted occlusal splint for bruxism; avoid irreversible bite changes. Urgent reduction for jaw dislocation.}}",
+  "management": "{{Stress and sleep management, physiotherapy exercises, dental review, chronic-pain support; specialist oral-maxillofacial referral for persistent locking or structural disease.}}",
+  "prognosis": "{{Most improve with conservative care over weeks to months; a minority develop chronic facial pain.}}",
+  "notes": "{{Cross-links: Pulpitis; Pericoronitis; bruxism. Clicking without pain usually needs reassurance, not surgery.}}",
+  "filters": {
+   "etiology": [
+    "Bruxism",
+    "Stress",
+    "Disc displacement"
+   ],
+   "clinical": [
+    "Jaw pain",
+    "Clicking",
+    "Limited opening"
+   ],
+   "diagnosis": [
+    "Clinical examination",
+    "MRI if indicated"
+   ],
+   "treatment": [
+    "Physiotherapy",
+    "Occlusal splint",
+    "Analgesia"
+   ]
   },
-  {
-    "id": "V45-xerostomia",
-    "name": "Xerostomia",
-    "etiology": [
-      "{{Medicines: anticholinergics, tricyclic antidepressants, antihistamines, opioids and diuretics}}",
-      "{{Sjögren syndrome and other autoimmune disease}}",
-      "{{Head-neck radiotherapy and salivary gland surgery}}",
-      "{{Diabetes mellitus, dehydration, anxiety and mouth breathing}}"
-    ],
-    "pathogenesis": "{{Reduced salivary production or altered saliva composition impairs lubrication, taste, swallowing and antimicrobial protection, accelerating caries and candidiasis.}}",
-    "morphology": "{{Dry glazed mucosa, frothy saliva, fissured tongue, dental caries at gumline and angular cheilitis; gland atrophy in chronic autoimmune disease.}}",
-    "clinicalFeatures": "{{Persistent dry mouth, difficulty eating dry food or speaking, altered taste, halitosis, denture discomfort, recurrent caries and oral thrush. Danger: rapid dental destruction, dysphagia with weight loss, parotid swelling. Differentials: dehydration, anxiety, Diabetes mellitus, Sjögren syndrome, medication effect.}}",
-    "diagnosis": "{{Medicine review, oral/dental examination, glucose/HbA1c, hydration assessment; anti-Ro/La, ANA, Schirmer test and salivary flow or gland biopsy via specialist if Sjögren syndrome suspected. Assess eyes, joints and systemic autoimmune features.}}",
-    "treatment": "{{Treat cause, review/stop culprit medicines where safe, frequent water sips, sugar-free gum/lozenges, saliva substitutes, high-fluoride toothpaste and dental fluoride. Pilocarpine only specialist-directed; treat candidiasis with antifungal therapy.}}",
-    "management": "{{Regular dental surveillance, diet low in sugar/acid, humidified air, monitor autoimmune disease and lymphoma risk in Sjögren syndrome.}}",
-    "prognosis": "{{Drug-induced dryness may reverse; autoimmune or radiation damage is usually permanent but complications are preventable.}}",
-    "notes": "{{Cross-links: Sjögren syndrome; Periodontitis; Sialadenitis; Pilocarpine. Dry mouth is a dental emergency in slow motion because caries accelerates.}}",
-    "filters": {
-      "etiology": [
-        "Anticholinergic medicines",
-        "Sjögren syndrome",
-        "Radiotherapy"
-      ],
-      "clinical": [
-        "Dry mouth",
-        "Caries",
-        "Oral thrush"
-      ],
-      "diagnosis": [
-        "Medicine review",
-        "Anti-Ro/La",
-        "Salivary flow"
-      ],
-      "treatment": [
-        "Saliva substitutes",
-        "Fluoride",
-        "Pilocarpine"
-      ]
-    },
-    "population": "adult"
+  "population": "adult"
+ },
+ {
+  "id": "V45-xerostomia",
+  "name": "Xerostomia",
+  "etiology": [
+   "{{Medicines: anticholinergics, tricyclic antidepressants, antihistamines, opioids and diuretics}}",
+   "{{Sjögren syndrome and other autoimmune disease}}",
+   "{{Head-neck radiotherapy and salivary gland surgery}}",
+   "{{Diabetes mellitus, dehydration, anxiety and mouth breathing}}"
+  ],
+  "pathogenesis": "{{Reduced salivary production or altered saliva composition impairs lubrication, taste, swallowing and antimicrobial protection, accelerating caries and candidiasis.}}",
+  "morphology": "{{Dry glazed mucosa, frothy saliva, fissured tongue, dental caries at gumline and angular cheilitis; gland atrophy in chronic autoimmune disease.}}",
+  "clinicalFeatures": "{{Persistent dry mouth, difficulty eating dry food or speaking, altered taste, halitosis, denture discomfort, recurrent caries and oral thrush. Danger: rapid dental destruction, dysphagia with weight loss, parotid swelling. Differentials: dehydration, anxiety, Diabetes mellitus, Sjögren syndrome, medication effect.}}",
+  "diagnosis": "{{Medicine review, oral/dental examination, glucose/HbA1c, hydration assessment; anti-Ro/La, ANA, Schirmer test and salivary flow or gland biopsy via specialist if Sjögren syndrome suspected. Assess eyes, joints and systemic autoimmune features.}}",
+  "treatment": "{{Treat cause, review/stop culprit medicines where safe, frequent water sips, sugar-free gum/lozenges, saliva substitutes, high-fluoride toothpaste and dental fluoride. Pilocarpine only specialist-directed; treat candidiasis with antifungal therapy.}}",
+  "management": "{{Regular dental surveillance, diet low in sugar/acid, humidified air, monitor autoimmune disease and lymphoma risk in Sjögren syndrome.}}",
+  "prognosis": "{{Drug-induced dryness may reverse; autoimmune or radiation damage is usually permanent but complications are preventable.}}",
+  "notes": "{{Cross-links: Sjögren syndrome; Periodontitis; Sialadenitis; Pilocarpine. Dry mouth is a dental emergency in slow motion because caries accelerates.}}",
+  "filters": {
+   "etiology": [
+    "Anticholinergic medicines",
+    "Sjögren syndrome",
+    "Radiotherapy"
+   ],
+   "clinical": [
+    "Dry mouth",
+    "Caries",
+    "Oral thrush"
+   ],
+   "diagnosis": [
+    "Medicine review",
+    "Anti-Ro/La",
+    "Salivary flow"
+   ],
+   "treatment": [
+    "Saliva substitutes",
+    "Fluoride",
+    "Pilocarpine"
+   ]
   },
-  {
-    "id": "EXP1-bruxism",
-    "name": "Bruxism",
-    "etiology": [
-      "{{Central nervous system dysregulation of sleep arousal mechanisms and micro-arousal phenomena}}",
-      "{{Psychological stress, anxiety disorders, and heightened sympathetic autonomic tone}}",
-      "{{Exogenous chemical triggers including caffeine, nicotine, alcohol, and centrally acting medications such as selective serotonin reuptake inhibitors}}"
-    ],
-    "pathogenesis": "{{In sleep bruxism, transient micro-arousals during sleep trigger rhythmic masticatory muscle activity characterized by sustained clenching and grinding phases. Awake bruxism is predominantly characterized by semi-voluntary sustained clenching in response to mental concentration, emotional stress, or sustained muscle tension, leading to mechanical overload of dental and articular structures.}}",
-    "morphology": "{{Dental inspection reveals flattened occlusal surfaces, abnormal wear facets uncoordinated with normal mastication, chipped enamel, and abfraction lesions. Intraoral examination often demonstrates scalloping of the lateral tongue borders, a white linear keratosis along the buccal mucosa (linea alba), and masseter muscle hypertrophy.}}",
-    "clinicalFeatures": "{{Hallmark features include morning masticatory muscle fatigue, temporomandibular joint pain, tooth hypersensitivity to temperature changes, and reports of grinding noises from sleep partners. Red-flag symptoms include severe trismus, acute locking of the jaw in an open or closed position, or focal temporal tenderness with visual changes in older adults suggesting giant cell arteritis. Key differentials include temporomandibular joint internal derangement, odontogenic pulpitis, nocturnal epilepsy, and secondary drug-induced dystonia.}}",
-    "diagnosis": "{{Diagnosis is primarily clinical, established by consistent history, partner confirmation of grinding sounds, and physical examination demonstrating typical tooth wear and masticatory tenderness. Polysomnography with masseter electromyography is considered the reference standard for research or refractory cases, but is not routinely required in primary dental practice. Routine skull radiography is unnecessary unless bony temporomandibular joint pathology is suspected.}}",
-    "treatment": "{{First-line physical intervention entails custom-made hard acrylic occlusal splints (nightguards or Michigan splints) to protect tooth structure and redistribute occlusal forces. Pharmacological options for severe refractory sleep cases include short-term muscle relaxants (benzodiazepines or cyclobenzaprine) or alpha-2 adrenergic agonists (clonidine) under specialist guidance. Botulinum neurotoxin injections into the masseter and temporalis muscles offer significant procedural relief in refractory myofascial pain.}}",
-    "management": "{{Implement behavioural interventions including sleep hygiene optimisation, cognitive behavioural therapy, and progressive muscle relaxation training. Screen for and manage comorbid conditions, particularly obstructive sleep apnoea and concurrent psychotropic medication side effects. Arrange periodic dental follow-up to monitor splint wear, occlusal stability, and ongoing tooth restoration needs.}}",
-    "prognosis": "{{Chronic condition with a fluctuating course that often correlates with life stress levels and sleep fragmentation. Dental wear and muscular symptoms can be effectively managed with splints and stress mitigation, although complete cessation of central motor patterns is difficult to achieve.}}",
-    "notes": "{{Bruxism is subcategorised into sleep bruxism and awake bruxism, which represent distinct entities with differing central pathophysiological drivers.}}",
-    "filters": {
-      "etiology": [
-        "sleep microarousal",
-        "psychological stress",
-        "SSRIs"
-      ],
-      "clinical": [
-        "occlusal tooth wear",
-        "morning jaw fatigue",
-        "trismus red flag"
-      ],
-      "diagnosis": [
-        "clinical dental examination",
-        "polysomnography electromyography"
-      ],
-      "treatment": [
-        "occlusal splint",
-        "botulinum toxin",
-        "muscle relaxants"
-      ]
-    },
-    "population": "adult"
+  "population": "adult"
+ },
+ {
+  "id": "EXP1-bruxism",
+  "name": "Bruxism",
+  "etiology": [
+   "{{Central nervous system dysregulation of sleep arousal mechanisms and micro-arousal phenomena}}",
+   "{{Psychological stress, anxiety disorders, and heightened sympathetic autonomic tone}}",
+   "{{Exogenous chemical triggers including caffeine, nicotine, alcohol, and centrally acting medications such as selective serotonin reuptake inhibitors}}"
+  ],
+  "pathogenesis": "{{In sleep bruxism, transient micro-arousals during sleep trigger rhythmic masticatory muscle activity characterized by sustained clenching and grinding phases. Awake bruxism is predominantly characterized by semi-voluntary sustained clenching in response to mental concentration, emotional stress, or sustained muscle tension, leading to mechanical overload of dental and articular structures.}}",
+  "morphology": "{{Dental inspection reveals flattened occlusal surfaces, abnormal wear facets uncoordinated with normal mastication, chipped enamel, and abfraction lesions. Intraoral examination often demonstrates scalloping of the lateral tongue borders, a white linear keratosis along the buccal mucosa (linea alba), and masseter muscle hypertrophy.}}",
+  "clinicalFeatures": "{{Hallmark features include morning masticatory muscle fatigue, temporomandibular joint pain, tooth hypersensitivity to temperature changes, and reports of grinding noises from sleep partners. Red-flag symptoms include severe trismus, acute locking of the jaw in an open or closed position, or focal temporal tenderness with visual changes in older adults suggesting giant cell arteritis. Key differentials include temporomandibular joint internal derangement, odontogenic pulpitis, nocturnal epilepsy, and secondary drug-induced dystonia.}}",
+  "diagnosis": "{{Diagnosis is primarily clinical, established by consistent history, partner confirmation of grinding sounds, and physical examination demonstrating typical tooth wear and masticatory tenderness. Polysomnography with masseter electromyography is considered the reference standard for research or refractory cases, but is not routinely required in primary dental practice. Routine skull radiography is unnecessary unless bony temporomandibular joint pathology is suspected.}}",
+  "treatment": "{{First-line physical intervention entails custom-made hard acrylic occlusal splints (nightguards or Michigan splints) to protect tooth structure and redistribute occlusal forces. Pharmacological options for severe refractory sleep cases include short-term muscle relaxants (benzodiazepines or cyclobenzaprine) or alpha-2 adrenergic agonists (clonidine) under specialist guidance. Botulinum neurotoxin injections into the masseter and temporalis muscles offer significant procedural relief in refractory myofascial pain.}}",
+  "management": "{{Implement behavioural interventions including sleep hygiene optimisation, cognitive behavioural therapy, and progressive muscle relaxation training. Screen for and manage comorbid conditions, particularly obstructive sleep apnoea and concurrent psychotropic medication side effects. Arrange periodic dental follow-up to monitor splint wear, occlusal stability, and ongoing tooth restoration needs.}}",
+  "prognosis": "{{Chronic condition with a fluctuating course that often correlates with life stress levels and sleep fragmentation. Dental wear and muscular symptoms can be effectively managed with splints and stress mitigation, although complete cessation of central motor patterns is difficult to achieve.}}",
+  "notes": "{{Bruxism is subcategorised into sleep bruxism and awake bruxism, which represent distinct entities with differing central pathophysiological drivers.}}",
+  "filters": {
+   "etiology": [
+    "sleep microarousal",
+    "psychological stress",
+    "SSRIs"
+   ],
+   "clinical": [
+    "occlusal tooth wear",
+    "morning jaw fatigue",
+    "trismus red flag"
+   ],
+   "diagnosis": [
+    "clinical dental examination",
+    "polysomnography electromyography"
+   ],
+   "treatment": [
+    "occlusal splint",
+    "botulinum toxin",
+    "muscle relaxants"
+   ]
   },
-  {
-    "id": "EXP1-bruxism-PAEDS",
-    "name": "Bruxism",
-    "etiology": [
-      "{{Central nervous system dysregulation of sleep arousal mechanisms and micro-arousal phenomena}}",
-      "{{Psychological stress, anxiety disorders, and heightened sympathetic autonomic tone}}",
-      "{{Exogenous chemical triggers including caffeine, nicotine, alcohol, and centrally acting medications such as selective serotonin reuptake inhibitors}}"
-    ],
-    "pathogenesis": "{{In sleep bruxism, transient micro-arousals during sleep trigger rhythmic masticatory muscle activity characterized by sustained clenching and grinding phases. Awake bruxism is predominantly characterized by semi-voluntary sustained clenching in response to mental concentration, emotional stress, or sustained muscle tension, leading to mechanical overload of dental and articular structures.}}",
-    "morphology": "{{Dental inspection reveals flattened occlusal surfaces, abnormal wear facets uncoordinated with normal mastication, chipped enamel, and abfraction lesions. Intraoral examination often demonstrates scalloping of the lateral tongue borders, a white linear keratosis along the buccal mucosa (linea alba), and masseter muscle hypertrophy.}}",
-    "clinicalFeatures": "{{Hallmark features include morning masticatory muscle fatigue, temporomandibular joint pain, tooth hypersensitivity to temperature changes, and reports of grinding noises from sleep partners. Red-flag symptoms include severe trismus, acute locking of the jaw in an open or closed position, or focal temporal tenderness with visual changes in older adults suggesting giant cell arteritis. Key differentials include temporomandibular joint internal derangement, odontogenic pulpitis, nocturnal epilepsy, and secondary drug-induced dystonia.}}",
-    "diagnosis": "{{Diagnosis is primarily clinical, established by consistent history, partner confirmation of grinding sounds, and physical examination demonstrating typical tooth wear and masticatory tenderness. Polysomnography with masseter electromyography is considered the reference standard for research or refractory cases, but is not routinely required in primary dental practice. Routine skull radiography is unnecessary unless bony temporomandibular joint pathology is suspected.}}",
-    "treatment": "{{First-line physical intervention entails custom-made hard acrylic occlusal splints (nightguards or Michigan splints) to protect tooth structure and redistribute occlusal forces. Pharmacological options for severe refractory sleep cases include short-term muscle relaxants (benzodiazepines or cyclobenzaprine) or alpha-2 adrenergic agonists (clonidine) under specialist guidance. Botulinum neurotoxin injections into the masseter and temporalis muscles offer significant procedural relief in refractory myofascial pain.}}",
-    "management": "{{Implement behavioural interventions including sleep hygiene optimisation, cognitive behavioural therapy, and progressive muscle relaxation training. Screen for and manage comorbid conditions, particularly obstructive sleep apnoea and concurrent psychotropic medication side effects. Arrange periodic dental follow-up to monitor splint wear, occlusal stability, and ongoing tooth restoration needs.}}",
-    "prognosis": "{{Chronic condition with a fluctuating course that often correlates with life stress levels and sleep fragmentation. Dental wear and muscular symptoms can be effectively managed with splints and stress mitigation, although complete cessation of central motor patterns is difficult to achieve.}}",
-    "notes": "{{Bruxism is subcategorised into sleep bruxism and awake bruxism, which represent distinct entities with differing central pathophysiological drivers.}}",
-    "filters": {
-      "etiology": [
-        "sleep microarousal",
-        "psychological stress",
-        "SSRIs"
-      ],
-      "clinical": [
-        "occlusal tooth wear",
-        "morning jaw fatigue",
-        "trismus red flag"
-      ],
-      "diagnosis": [
-        "clinical dental examination",
-        "polysomnography electromyography"
-      ],
-      "treatment": [
-        "occlusal splint",
-        "botulinum toxin",
-        "muscle relaxants"
-      ]
-    },
-    "population": "paediatric"
+  "population": "adult"
+ },
+ {
+  "id": "EXP1-bruxism-PAEDS",
+  "name": "Bruxism",
+  "etiology": [
+   "{{Central nervous system dysregulation of sleep arousal mechanisms and micro-arousal phenomena}}",
+   "{{Psychological stress, anxiety disorders, and heightened sympathetic autonomic tone}}",
+   "{{Exogenous chemical triggers including caffeine, nicotine, alcohol, and centrally acting medications such as selective serotonin reuptake inhibitors}}"
+  ],
+  "pathogenesis": "{{In sleep bruxism, transient micro-arousals during sleep trigger rhythmic masticatory muscle activity characterized by sustained clenching and grinding phases. Awake bruxism is predominantly characterized by semi-voluntary sustained clenching in response to mental concentration, emotional stress, or sustained muscle tension, leading to mechanical overload of dental and articular structures.}}",
+  "morphology": "{{Dental inspection reveals flattened occlusal surfaces, abnormal wear facets uncoordinated with normal mastication, chipped enamel, and abfraction lesions. Intraoral examination often demonstrates scalloping of the lateral tongue borders, a white linear keratosis along the buccal mucosa (linea alba), and masseter muscle hypertrophy.}}",
+  "clinicalFeatures": "{{Hallmark features include morning masticatory muscle fatigue, temporomandibular joint pain, tooth hypersensitivity to temperature changes, and reports of grinding noises from sleep partners. Red-flag symptoms include severe trismus, acute locking of the jaw in an open or closed position, or focal temporal tenderness with visual changes in older adults suggesting giant cell arteritis. Key differentials include temporomandibular joint internal derangement, odontogenic pulpitis, nocturnal epilepsy, and secondary drug-induced dystonia.}}",
+  "diagnosis": "{{Diagnosis is primarily clinical, established by consistent history, partner confirmation of grinding sounds, and physical examination demonstrating typical tooth wear and masticatory tenderness. Polysomnography with masseter electromyography is considered the reference standard for research or refractory cases, but is not routinely required in primary dental practice. Routine skull radiography is unnecessary unless bony temporomandibular joint pathology is suspected.}}",
+  "treatment": "{{First-line physical intervention entails custom-made hard acrylic occlusal splints (nightguards or Michigan splints) to protect tooth structure and redistribute occlusal forces. Pharmacological options for severe refractory sleep cases include short-term muscle relaxants (benzodiazepines or cyclobenzaprine) or alpha-2 adrenergic agonists (clonidine) under specialist guidance. Botulinum neurotoxin injections into the masseter and temporalis muscles offer significant procedural relief in refractory myofascial pain.}}",
+  "management": "{{Implement behavioural interventions including sleep hygiene optimisation, cognitive behavioural therapy, and progressive muscle relaxation training. Screen for and manage comorbid conditions, particularly obstructive sleep apnoea and concurrent psychotropic medication side effects. Arrange periodic dental follow-up to monitor splint wear, occlusal stability, and ongoing tooth restoration needs.}}",
+  "prognosis": "{{Chronic condition with a fluctuating course that often correlates with life stress levels and sleep fragmentation. Dental wear and muscular symptoms can be effectively managed with splints and stress mitigation, although complete cessation of central motor patterns is difficult to achieve.}}",
+  "notes": "{{Bruxism is subcategorised into sleep bruxism and awake bruxism, which represent distinct entities with differing central pathophysiological drivers.}}",
+  "filters": {
+   "etiology": [
+    "sleep microarousal",
+    "psychological stress",
+    "SSRIs"
+   ],
+   "clinical": [
+    "occlusal tooth wear",
+    "morning jaw fatigue",
+    "trismus red flag"
+   ],
+   "diagnosis": [
+    "clinical dental examination",
+    "polysomnography electromyography"
+   ],
+   "treatment": [
+    "occlusal splint",
+    "botulinum toxin",
+    "muscle relaxants"
+   ]
   },
-  {
-    "id": "EXP1-impacted-wisdom-tooth",
-    "name": "Impacted wisdom tooth",
-    "etiology": [
-      "{{Disproportion between mandibular or maxillary arch length and cumulative mesiodistal tooth dimension}}",
-      "{{Obstruction of eruptive path by adjacent second permanent molar or dense cortical alveolar bone}}",
-      "{{Abnormal tooth germ angulation (mesioangular, distoangular, horizontal, or vertical orientation)}}"
-    ],
-    "pathogenesis": "{{Inadequate space within the retromolar space prevents complete eruption into normal functional occlusion, arresting the tooth in a partially or fully bone-encased position. Partial emergence creates an open communication with the oral cavity, facilitating stagnation of plaque and debris under the overlying operculum, precipitating recurrent pericoronal inflammation or secondary caries in the adjacent second molar.}}",
-    "morphology": "{{Macroscopically, a partially erupted crown is observed with an overlying inflamed mucosal flap (operculum), or the tooth remains entirely submucosal and subosseous. Surrounding bone may exhibit resorption or pathological expansion if complicated by dentigerous cyst formation or distal cervical caries on the adjacent second molar crown.}}",
-    "clinicalFeatures": "{{Hallmark features include localized retromolar pain, gingival swelling around the operculum, halitosis, and mild limitation of jaw opening (pericoronitis). Red-flag signs include severe trismus, dysphagia, floor-of-mouth elevation, high fever, or spreading submandibular swelling indicative of Ludwig's angina or deep fascial space infection. Key differentials include deep periodontal abscess, odontogenic keratocyst, peritonsillar abscess, and primary temporomandibular joint dysfunction.}}",
-    "diagnosis": "{{Diagnosis is established through intraoral inspection assessing angulation, visibility, and opercular inflammation, followed by dental panoramic tomogram (orthopantomogram) to assess root anatomy, angulation, and relationship to the inferior alveolar nerve. Cone-beam computed tomography is indicated if conventional radiography suggests intimate contact with or darkening of the inferior alveolar canal. Routine pre-operative blood tests are not required unless systemic sepsis is suspected.}}",
-    "treatment": "{{Acute opercular inflammation is managed conservatively with local debridement, warm saline irrigation, and antiseptic mouthwashes (chlorhexidine gluconate). Systemic antibacterial agents (amoxicillin or metronidazole) are indicated solely when systemic involvement, spreading cellulitis, or regional lymphadenopathy is present. Definitive management entails surgical tooth extraction (coronectomy or surgical odontectomy), indicated in recurrent pericoronitis, non-restorable caries, external root resorption, or cyst formation under national guidance criteria.}}",
-    "management": "{{Safety-net patients regarding signs of deep fascial space extension (dysphagia, stridor, neck swelling, rapid trismus progression), mandating emergency hospital admission. Discuss operative risks prior to surgery, including temporary or permanent inferior alveolar and lingual nerve paresthesia, alveolar osteitis, and postoperative infection. Counsel on stringent retromolar hygiene practices while awaiting definitive surgical assessment.}}",
-    "prognosis": "{{Complete resolution follows uneventful surgical extraction or coronectomy. Asymptomatic deeply impacted teeth may remain stable for life, though they require periodic radiographic surveillance to monitor for cystic change or adjacent root resorption.}}",
-    "notes": "{{Prophylactic removal of completely disease-free, asymptomatic impacted wisdom teeth is generally discouraged under current evidence-based clinical guidelines.}}",
-    "filters": {
-      "etiology": [
-        "arch length discrepancy",
-        "eruptive path obstruction",
-        "angulation failure"
-      ],
-      "clinical": [
-        "pericoronitis",
-        "retromolar swelling",
-        "dysphagia red flag"
-      ],
-      "diagnosis": [
-        "orthopantomogram",
-        "cone beam CT"
-      ],
-      "treatment": [
-        "antiseptic mouthwash",
-        "systemic antibiotics",
-        "surgical extraction"
-      ]
-    },
-    "population": "adult"
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP1-impacted-wisdom-tooth",
+  "name": "Impacted wisdom tooth",
+  "etiology": [
+   "{{Disproportion between mandibular or maxillary arch length and cumulative mesiodistal tooth dimension}}",
+   "{{Obstruction of eruptive path by adjacent second permanent molar or dense cortical alveolar bone}}",
+   "{{Abnormal tooth germ angulation (mesioangular, distoangular, horizontal, or vertical orientation)}}"
+  ],
+  "pathogenesis": "{{Inadequate space within the retromolar space prevents complete eruption into normal functional occlusion, arresting the tooth in a partially or fully bone-encased position. Partial emergence creates an open communication with the oral cavity, facilitating stagnation of plaque and debris under the overlying operculum, precipitating recurrent pericoronal inflammation or secondary caries in the adjacent second molar.}}",
+  "morphology": "{{Macroscopically, a partially erupted crown is observed with an overlying inflamed mucosal flap (operculum), or the tooth remains entirely submucosal and subosseous. Surrounding bone may exhibit resorption or pathological expansion if complicated by dentigerous cyst formation or distal cervical caries on the adjacent second molar crown.}}",
+  "clinicalFeatures": "{{Hallmark features include localized retromolar pain, gingival swelling around the operculum, halitosis, and mild limitation of jaw opening (pericoronitis). Red-flag signs include severe trismus, dysphagia, floor-of-mouth elevation, high fever, or spreading submandibular swelling indicative of Ludwig's angina or deep fascial space infection. Key differentials include deep periodontal abscess, odontogenic keratocyst, peritonsillar abscess, and primary temporomandibular joint dysfunction.}}",
+  "diagnosis": "{{Diagnosis is established through intraoral inspection assessing angulation, visibility, and opercular inflammation, followed by dental panoramic tomogram (orthopantomogram) to assess root anatomy, angulation, and relationship to the inferior alveolar nerve. Cone-beam computed tomography is indicated if conventional radiography suggests intimate contact with or darkening of the inferior alveolar canal. Routine pre-operative blood tests are not required unless systemic sepsis is suspected.}}",
+  "treatment": "{{Acute opercular inflammation is managed conservatively with local debridement, warm saline irrigation, and antiseptic mouthwashes (chlorhexidine gluconate). Systemic antibacterial agents (amoxicillin or metronidazole) are indicated solely when systemic involvement, spreading cellulitis, or regional lymphadenopathy is present. Definitive management entails surgical tooth extraction (coronectomy or surgical odontectomy), indicated in recurrent pericoronitis, non-restorable caries, external root resorption, or cyst formation under national guidance criteria.}}",
+  "management": "{{Safety-net patients regarding signs of deep fascial space extension (dysphagia, stridor, neck swelling, rapid trismus progression), mandating emergency hospital admission. Discuss operative risks prior to surgery, including temporary or permanent inferior alveolar and lingual nerve paresthesia, alveolar osteitis, and postoperative infection. Counsel on stringent retromolar hygiene practices while awaiting definitive surgical assessment.}}",
+  "prognosis": "{{Complete resolution follows uneventful surgical extraction or coronectomy. Asymptomatic deeply impacted teeth may remain stable for life, though they require periodic radiographic surveillance to monitor for cystic change or adjacent root resorption.}}",
+  "notes": "{{Prophylactic removal of completely disease-free, asymptomatic impacted wisdom teeth is generally discouraged under current evidence-based clinical guidelines.}}",
+  "filters": {
+   "etiology": [
+    "arch length discrepancy",
+    "eruptive path obstruction",
+    "angulation failure"
+   ],
+   "clinical": [
+    "pericoronitis",
+    "retromolar swelling",
+    "dysphagia red flag"
+   ],
+   "diagnosis": [
+    "orthopantomogram",
+    "cone beam CT"
+   ],
+   "treatment": [
+    "antiseptic mouthwash",
+    "systemic antibiotics",
+    "surgical extraction"
+   ]
   },
-  {
-    "id": "EXP1-alveolar-osteitis",
-    "name": "Alveolar osteitis",
-    "etiology": [
-      "{{Premature physical dislodgement, mechanical suction, or dissolution of the primary intra-alveolar blood clot}}",
-      "{{Excessive local fibrinolytic activity driven by salivary chemical mediators, bacterial enzymes, or surgical trauma}}",
-      "{{Patient-specific predisposing factors including tobacco smoking, oral contraceptive use, poor oral hygiene, and difficult mandibular extraction}}"
-    ],
-    "pathogenesis": "{{Following tooth extraction, normal healing relies on a stable intra-socket blood clot which undergoes subsequent fibrovascular organisation and osteogenesis. In alveolar osteitis, tissue plasminogen activator from stressed alveolar bone cells or oral bacteria converts plasminogen to plasmin, causing premature clot lysis; the resulting denuded alveolar bone is directly exposed to saliva, food debris, and air, triggering severe osteoneurogenic pain.}}",
-    "morphology": "{{Intraoral inspection reveals an empty, hollow extraction socket that lacks a healthy dark red blood clot, exposing bare, yellowish-white alveolar bone walls. The socket often contains foul-smelling degraded food debris without active gross purulent exudate or significant fluctuant abscess formation.}}",
-    "clinicalFeatures": "{{Hallmark features include severe, throbbing, deep ache developing two to four days following an initially uneventful tooth extraction, classically radiating to the ipsilateral ear, temple, or neck, accompanied by halitosis and foul taste. Red-flag symptoms include high pyrexia, regional lymphadenopathy, neck or facial cellulitis, and true trismus, which point toward spreading suppurative osteomyelitis or deep fascial infection. Key differentials include acute retained root fragment infection, acute alveolar abscess, foreign body reaction, and fracture of the alveolar plate.}}",
-    "diagnosis": "{{Diagnosis is clinical based on typical timing, intense pain refractory to routine analgesia, and direct visualization of exposed alveolar bone on gentle probing. The socket is typically tender to touch, and irrigation washes out putrid debris rather than frank pus. Diagnostic radiographs (periapical or panoramic views) should be taken only to exclude retained root remnants or bony fractures; routine bacterial swabs are not indicated.}}",
-    "treatment": "{{Management is primarily palliative, commencing with gentle socket irrigation using warm sterile saline or aqueous chlorhexidine to evacuate degraded material. Placement of an analgesic and antiseptic intra-alveolar dressing (such as zinc oxide-eugenol paste with iodoform, or Alveogyl) into the bare socket provides prompt mechanical barrier protection and pain relief. Systemic analgesics including oral non-steroidal anti-inflammatory drugs (ibuprofen) or paracetamol are prescribed, whereas systemic antibiotics are not indicated in the absence of regional infection.}}",
-    "management": "{{Instruct the patient to avoid smoking, vigorous mouth rinsing, and using drinking straws during the healing phase to avoid repeating mechanical insult. Arrange follow-up in two to three days to monitor pain relief, assess mucosal granulations over the exposed bone, and replace or remove non-resorbable socket dressings. Provide safety-net instructions regarding swelling, fever, or increasing difficulty in swallowing.}}",
-    "prognosis": "{{Self-limiting localized condition that typically resolves over one to two weeks as secondary granulation tissue re-epithelializes the bony socket. Long-term dental or osseous sequelae are exceedingly rare following symptomatic management.}}",
-    "notes": "{{Alveolar osteitis is a non-suppurative condition; systemic antibiotics are ineffective and strongly discouraged unless frank cellulitis supervenes.}}",
-    "filters": {
-      "etiology": [
-        "clot fibrinolysis",
-        "tobacco smoking",
-        "surgical trauma"
-      ],
-      "clinical": [
-        "delayed socket pain",
-        "bare socket bone",
-        "fever red flag"
-      ],
-      "diagnosis": [
-        "socket inspection",
-        "periapical radiography"
-      ],
-      "treatment": [
-        "socket irrigation",
-        "sedative dressing",
-        "oral NSAIDs"
-      ]
-    },
-    "population": "adult"
+  "population": "adult"
+ },
+ {
+  "id": "EXP1-alveolar-osteitis",
+  "name": "Alveolar osteitis",
+  "etiology": [
+   "{{Premature physical dislodgement, mechanical suction, or dissolution of the primary intra-alveolar blood clot}}",
+   "{{Excessive local fibrinolytic activity driven by salivary chemical mediators, bacterial enzymes, or surgical trauma}}",
+   "{{Patient-specific predisposing factors including tobacco smoking, oral contraceptive use, poor oral hygiene, and difficult mandibular extraction}}"
+  ],
+  "pathogenesis": "{{Following tooth extraction, normal healing relies on a stable intra-socket blood clot which undergoes subsequent fibrovascular organisation and osteogenesis. In alveolar osteitis, tissue plasminogen activator from stressed alveolar bone cells or oral bacteria converts plasminogen to plasmin, causing premature clot lysis; the resulting denuded alveolar bone is directly exposed to saliva, food debris, and air, triggering severe osteoneurogenic pain.}}",
+  "morphology": "{{Intraoral inspection reveals an empty, hollow extraction socket that lacks a healthy dark red blood clot, exposing bare, yellowish-white alveolar bone walls. The socket often contains foul-smelling degraded food debris without active gross purulent exudate or significant fluctuant abscess formation.}}",
+  "clinicalFeatures": "{{Hallmark features include severe, throbbing, deep ache developing two to four days following an initially uneventful tooth extraction, classically radiating to the ipsilateral ear, temple, or neck, accompanied by halitosis and foul taste. Red-flag symptoms include high pyrexia, regional lymphadenopathy, neck or facial cellulitis, and true trismus, which point toward spreading suppurative osteomyelitis or deep fascial infection. Key differentials include acute retained root fragment infection, acute alveolar abscess, foreign body reaction, and fracture of the alveolar plate.}}",
+  "diagnosis": "{{Diagnosis is clinical based on typical timing, intense pain refractory to routine analgesia, and direct visualization of exposed alveolar bone on gentle probing. The socket is typically tender to touch, and irrigation washes out putrid debris rather than frank pus. Diagnostic radiographs (periapical or panoramic views) should be taken only to exclude retained root remnants or bony fractures; routine bacterial swabs are not indicated.}}",
+  "treatment": "{{Management is primarily palliative, commencing with gentle socket irrigation using warm sterile saline or aqueous chlorhexidine to evacuate degraded material. Placement of an analgesic and antiseptic intra-alveolar dressing (such as zinc oxide-eugenol paste with iodoform, or Alveogyl) into the bare socket provides prompt mechanical barrier protection and pain relief. Systemic analgesics including oral non-steroidal anti-inflammatory drugs (ibuprofen) or paracetamol are prescribed, whereas systemic antibiotics are not indicated in the absence of regional infection.}}",
+  "management": "{{Instruct the patient to avoid smoking, vigorous mouth rinsing, and using drinking straws during the healing phase to avoid repeating mechanical insult. Arrange follow-up in two to three days to monitor pain relief, assess mucosal granulations over the exposed bone, and replace or remove non-resorbable socket dressings. Provide safety-net instructions regarding swelling, fever, or increasing difficulty in swallowing.}}",
+  "prognosis": "{{Self-limiting localized condition that typically resolves over one to two weeks as secondary granulation tissue re-epithelializes the bony socket. Long-term dental or osseous sequelae are exceedingly rare following symptomatic management.}}",
+  "notes": "{{Alveolar osteitis is a non-suppurative condition; systemic antibiotics are ineffective and strongly discouraged unless frank cellulitis supervenes.}}",
+  "filters": {
+   "etiology": [
+    "clot fibrinolysis",
+    "tobacco smoking",
+    "surgical trauma"
+   ],
+   "clinical": [
+    "delayed socket pain",
+    "bare socket bone",
+    "fever red flag"
+   ],
+   "diagnosis": [
+    "socket inspection",
+    "periapical radiography"
+   ],
+   "treatment": [
+    "socket irrigation",
+    "sedative dressing",
+    "oral NSAIDs"
+   ]
   },
-  {
-    "id": "EXP1-angular-cheilitis",
-    "name": "Angular cheilitis",
-    "etiology": [
-      "{{Infection with opportunistic fungal species (Candida albicans) or bacterial organisms (Staphylococcus aureus, beta-hemolytic streptococci)}}",
-      "{{Maceration of the labial commissures due to saliva pooling secondary to loss of vertical occlusal dimension, deep skin folds, or drooling}}",
-      "{{Nutritional deficiencies, notably iron deficiency anaemia, vitamin B12, folate, or riboflavin deficiency, and systemic immunocompromise}}"
-    ],
-    "pathogenesis": "{{Persistent salivary accumulation at the angles of the mouth promotes cutaneous maceration, softening the stratum corneum and breaking down the epidermal protective barrier. This localized microenvironment provides an ideal niche for opportunistic microbial colonisation and proliferation of yeasts and pyogenic bacteria, triggering superficial cutaneous inflammatory infiltration and tissue breakdown.}}",
-    "morphology": "{{Macroscopically, bilateral or unilateral labial commissures exhibit erythema, maceration, scaling, and painful linear fissures. Chronic lesions may form golden or yellowish crusts if staphylococcal infection predominates, or show white curd-like superficial plaques indicative of candidiasis, with surrounding inflammatory lichenification.}}",
-    "clinicalFeatures": "{{Hallmark features include painful cracking, soreness, scaling, and burning at the labial commissures, exacerbated by opening the mouth wide to speak or eat. Red-flag symptoms include persistent indurated ulceration that does not heal, progressive regional lymphadenopathy, or spreading facial cellulitis, which demand exclusion of squamous cell carcinoma or deep infection. Key differentials include herpes simplex labialis, contact cheilitis, atopic dermatitis, and secondary syphilis (split papules).}}",
-    "diagnosis": "{{Diagnosis is primarily clinical based on the characteristic appearance and location of fissures and erythema at the oral angles. Skin swabs for bacterial microscopy/culture and fungal scraping for potassium hydroxide preparation or fungal culture are indicated in recurrent or therapy-refractory cases. Baseline blood investigations (full blood count, ferritin, serum folate, vitamin B12) should be performed if lesions are bilateral, chronic, or accompanied by glossitis.}}",
-    "treatment": "{{Antimicrobial therapy is directed at the underlying pathogen, utilising topical antifungal agents (miconazole cream, clotrimazole cream, nystatin ointment) or topical antibacterial agents (fusidic acid cream) if staphylococcal crusting is prominent. Combined formulations incorporating a mild topical corticosteroid (hydrocortisone one percent) reduce marked local inflammation during early management. Barrier ointments (white soft paraffin, zinc oxide paste) protect against continuous salivary maceration, while correction of dental vertical dimension with new prostheses is definitive in denture wearers.}}",
-    "management": "{{Counsel denture wearers regarding meticulous overnight denture hygiene, including cleaning with appropriate disinfectants and removing prostheses while sleeping to reduce intraoral Candida reservoirs. Encourage smoking cessation, frequent application of protective lip barrier ointments, and maintenance of oral hydration. Safety-net for non-healing fissures after several weeks of topical therapy to arrange biopsy to rule out neoplastic lesions.}}",
-    "prognosis": "{{Prognosis is generally excellent with resolution within one to two weeks following targeted topical treatment and correction of predisposing maceration. Recurrence is frequent if underlying anatomical factors, poorly fitting dentures, or systemic nutritional deficiencies remain uncorrected.}}",
-    "notes": "{{Angular cheilitis in denture wearers is frequently associated with denture stomatitis and requires simultaneous treatment of the upper dental prosthesis.}}",
-    "filters": {
-      "etiology": [
-        "Candida albicans",
-        "salivary maceration",
-        "nutritional deficiency"
-      ],
-      "clinical": [
-        "commissural fissures",
-        "erythema and crusting",
-        "indurated ulcer red flag"
-      ],
-      "diagnosis": [
-        "clinical examination",
-        "microbiological swab",
-        "haematinic screen"
-      ],
-      "treatment": [
-        "topical antifungals",
-        "topical hydrocortisone",
-        "barrier emollients"
-      ]
-    },
-    "population": "adult"
+  "population": "adult"
+ },
+ {
+  "id": "EXP1-angular-cheilitis",
+  "name": "Angular cheilitis",
+  "etiology": [
+   "{{Infection with opportunistic fungal species (Candida albicans) or bacterial organisms (Staphylococcus aureus, beta-hemolytic streptococci)}}",
+   "{{Maceration of the labial commissures due to saliva pooling secondary to loss of vertical occlusal dimension, deep skin folds, or drooling}}",
+   "{{Nutritional deficiencies, notably iron deficiency anaemia, vitamin B12, folate, or riboflavin deficiency, and systemic immunocompromise}}"
+  ],
+  "pathogenesis": "{{Persistent salivary accumulation at the angles of the mouth promotes cutaneous maceration, softening the stratum corneum and breaking down the epidermal protective barrier. This localized microenvironment provides an ideal niche for opportunistic microbial colonisation and proliferation of yeasts and pyogenic bacteria, triggering superficial cutaneous inflammatory infiltration and tissue breakdown.}}",
+  "morphology": "{{Macroscopically, bilateral or unilateral labial commissures exhibit erythema, maceration, scaling, and painful linear fissures. Chronic lesions may form golden or yellowish crusts if staphylococcal infection predominates, or show white curd-like superficial plaques indicative of candidiasis, with surrounding inflammatory lichenification.}}",
+  "clinicalFeatures": "{{Hallmark features include painful cracking, soreness, scaling, and burning at the labial commissures, exacerbated by opening the mouth wide to speak or eat. Red-flag symptoms include persistent indurated ulceration that does not heal, progressive regional lymphadenopathy, or spreading facial cellulitis, which demand exclusion of squamous cell carcinoma or deep infection. Key differentials include herpes simplex labialis, contact cheilitis, atopic dermatitis, and secondary syphilis (split papules).}}",
+  "diagnosis": "{{Diagnosis is primarily clinical based on the characteristic appearance and location of fissures and erythema at the oral angles. Skin swabs for bacterial microscopy/culture and fungal scraping for potassium hydroxide preparation or fungal culture are indicated in recurrent or therapy-refractory cases. Baseline blood investigations (full blood count, ferritin, serum folate, vitamin B12) should be performed if lesions are bilateral, chronic, or accompanied by glossitis.}}",
+  "treatment": "{{Antimicrobial therapy is directed at the underlying pathogen, utilising topical antifungal agents (miconazole cream, clotrimazole cream, nystatin ointment) or topical antibacterial agents (fusidic acid cream) if staphylococcal crusting is prominent. Combined formulations incorporating a mild topical corticosteroid (hydrocortisone one percent) reduce marked local inflammation during early management. Barrier ointments (white soft paraffin, zinc oxide paste) protect against continuous salivary maceration, while correction of dental vertical dimension with new prostheses is definitive in denture wearers.}}",
+  "management": "{{Counsel denture wearers regarding meticulous overnight denture hygiene, including cleaning with appropriate disinfectants and removing prostheses while sleeping to reduce intraoral Candida reservoirs. Encourage smoking cessation, frequent application of protective lip barrier ointments, and maintenance of oral hydration. Safety-net for non-healing fissures after several weeks of topical therapy to arrange biopsy to rule out neoplastic lesions.}}",
+  "prognosis": "{{Prognosis is generally excellent with resolution within one to two weeks following targeted topical treatment and correction of predisposing maceration. Recurrence is frequent if underlying anatomical factors, poorly fitting dentures, or systemic nutritional deficiencies remain uncorrected.}}",
+  "notes": "{{Angular cheilitis in denture wearers is frequently associated with denture stomatitis and requires simultaneous treatment of the upper dental prosthesis.}}",
+  "filters": {
+   "etiology": [
+    "Candida albicans",
+    "salivary maceration",
+    "nutritional deficiency"
+   ],
+   "clinical": [
+    "commissural fissures",
+    "erythema and crusting",
+    "indurated ulcer red flag"
+   ],
+   "diagnosis": [
+    "clinical examination",
+    "microbiological swab",
+    "haematinic screen"
+   ],
+   "treatment": [
+    "topical antifungals",
+    "topical hydrocortisone",
+    "barrier emollients"
+   ]
   },
-  {
-    "id": "EXP1-angular-cheilitis-PAEDS",
-    "name": "Angular cheilitis",
-    "etiology": [
-      "{{Infection with opportunistic fungal species (Candida albicans) or bacterial organisms (Staphylococcus aureus, beta-hemolytic streptococci)}}",
-      "{{Maceration of the labial commissures due to saliva pooling secondary to loss of vertical occlusal dimension, deep skin folds, or drooling}}",
-      "{{Nutritional deficiencies, notably iron deficiency anaemia, vitamin B12, folate, or riboflavin deficiency, and systemic immunocompromise}}"
-    ],
-    "pathogenesis": "{{Persistent salivary accumulation at the angles of the mouth promotes cutaneous maceration, softening the stratum corneum and breaking down the epidermal protective barrier. This localized microenvironment provides an ideal niche for opportunistic microbial colonisation and proliferation of yeasts and pyogenic bacteria, triggering superficial cutaneous inflammatory infiltration and tissue breakdown.}}",
-    "morphology": "{{Macroscopically, bilateral or unilateral labial commissures exhibit erythema, maceration, scaling, and painful linear fissures. Chronic lesions may form golden or yellowish crusts if staphylococcal infection predominates, or show white curd-like superficial plaques indicative of candidiasis, with surrounding inflammatory lichenification.}}",
-    "clinicalFeatures": "{{Hallmark features include painful cracking, soreness, scaling, and burning at the labial commissures, exacerbated by opening the mouth wide to speak or eat. Red-flag symptoms include persistent indurated ulceration that does not heal, progressive regional lymphadenopathy, or spreading facial cellulitis, which demand exclusion of squamous cell carcinoma or deep infection. Key differentials include herpes simplex labialis, contact cheilitis, atopic dermatitis, and secondary syphilis (split papules).}}",
-    "diagnosis": "{{Diagnosis is primarily clinical based on the characteristic appearance and location of fissures and erythema at the oral angles. Skin swabs for bacterial microscopy/culture and fungal scraping for potassium hydroxide preparation or fungal culture are indicated in recurrent or therapy-refractory cases. Baseline blood investigations (full blood count, ferritin, serum folate, vitamin B12) should be performed if lesions are bilateral, chronic, or accompanied by glossitis.}}",
-    "treatment": "{{Antimicrobial therapy is directed at the underlying pathogen, utilising topical antifungal agents (miconazole cream, clotrimazole cream, nystatin ointment) or topical antibacterial agents (fusidic acid cream) if staphylococcal crusting is prominent. Combined formulations incorporating a mild topical corticosteroid (hydrocortisone one percent) reduce marked local inflammation during early management. Barrier ointments (white soft paraffin, zinc oxide paste) protect against continuous salivary maceration, while correction of dental vertical dimension with new prostheses is definitive in denture wearers.}}",
-    "management": "{{Counsel denture wearers regarding meticulous overnight denture hygiene, including cleaning with appropriate disinfectants and removing prostheses while sleeping to reduce intraoral Candida reservoirs. Encourage smoking cessation, frequent application of protective lip barrier ointments, and maintenance of oral hydration. Safety-net for non-healing fissures after several weeks of topical therapy to arrange biopsy to rule out neoplastic lesions.}}",
-    "prognosis": "{{Prognosis is generally excellent with resolution within one to two weeks following targeted topical treatment and correction of predisposing maceration. Recurrence is frequent if underlying anatomical factors, poorly fitting dentures, or systemic nutritional deficiencies remain uncorrected.}}",
-    "notes": "{{Angular cheilitis in denture wearers is frequently associated with denture stomatitis and requires simultaneous treatment of the upper dental prosthesis.}}",
-    "filters": {
-      "etiology": [
-        "Candida albicans",
-        "salivary maceration",
-        "nutritional deficiency"
-      ],
-      "clinical": [
-        "commissural fissures",
-        "erythema and crusting",
-        "indurated ulcer red flag"
-      ],
-      "diagnosis": [
-        "clinical examination",
-        "microbiological swab",
-        "haematinic screen"
-      ],
-      "treatment": [
-        "topical antifungals",
-        "topical hydrocortisone",
-        "barrier emollients"
-      ]
-    },
-    "population": "paediatric"
-  }
+  "population": "adult"
+ },
+ {
+  "id": "EXP1-angular-cheilitis-PAEDS",
+  "name": "Angular cheilitis",
+  "etiology": [
+   "{{Infection with opportunistic fungal species (Candida albicans) or bacterial organisms (Staphylococcus aureus, beta-hemolytic streptococci)}}",
+   "{{Maceration of the labial commissures due to saliva pooling secondary to loss of vertical occlusal dimension, deep skin folds, or drooling}}",
+   "{{Nutritional deficiencies, notably iron deficiency anaemia, vitamin B12, folate, or riboflavin deficiency, and systemic immunocompromise}}"
+  ],
+  "pathogenesis": "{{Persistent salivary accumulation at the angles of the mouth promotes cutaneous maceration, softening the stratum corneum and breaking down the epidermal protective barrier. This localized microenvironment provides an ideal niche for opportunistic microbial colonisation and proliferation of yeasts and pyogenic bacteria, triggering superficial cutaneous inflammatory infiltration and tissue breakdown.}}",
+  "morphology": "{{Macroscopically, bilateral or unilateral labial commissures exhibit erythema, maceration, scaling, and painful linear fissures. Chronic lesions may form golden or yellowish crusts if staphylococcal infection predominates, or show white curd-like superficial plaques indicative of candidiasis, with surrounding inflammatory lichenification.}}",
+  "clinicalFeatures": "{{Hallmark features include painful cracking, soreness, scaling, and burning at the labial commissures, exacerbated by opening the mouth wide to speak or eat. Red-flag symptoms include persistent indurated ulceration that does not heal, progressive regional lymphadenopathy, or spreading facial cellulitis, which demand exclusion of squamous cell carcinoma or deep infection. Key differentials include herpes simplex labialis, contact cheilitis, atopic dermatitis, and secondary syphilis (split papules).}}",
+  "diagnosis": "{{Diagnosis is primarily clinical based on the characteristic appearance and location of fissures and erythema at the oral angles. Skin swabs for bacterial microscopy/culture and fungal scraping for potassium hydroxide preparation or fungal culture are indicated in recurrent or therapy-refractory cases. Baseline blood investigations (full blood count, ferritin, serum folate, vitamin B12) should be performed if lesions are bilateral, chronic, or accompanied by glossitis.}}",
+  "treatment": "{{Antimicrobial therapy is directed at the underlying pathogen, utilising topical antifungal agents (miconazole cream, clotrimazole cream, nystatin ointment) or topical antibacterial agents (fusidic acid cream) if staphylococcal crusting is prominent. Combined formulations incorporating a mild topical corticosteroid (hydrocortisone one percent) reduce marked local inflammation during early management. Barrier ointments (white soft paraffin, zinc oxide paste) protect against continuous salivary maceration, while correction of dental vertical dimension with new prostheses is definitive in denture wearers.}}",
+  "management": "{{Counsel denture wearers regarding meticulous overnight denture hygiene, including cleaning with appropriate disinfectants and removing prostheses while sleeping to reduce intraoral Candida reservoirs. Encourage smoking cessation, frequent application of protective lip barrier ointments, and maintenance of oral hydration. Safety-net for non-healing fissures after several weeks of topical therapy to arrange biopsy to rule out neoplastic lesions.}}",
+  "prognosis": "{{Prognosis is generally excellent with resolution within one to two weeks following targeted topical treatment and correction of predisposing maceration. Recurrence is frequent if underlying anatomical factors, poorly fitting dentures, or systemic nutritional deficiencies remain uncorrected.}}",
+  "notes": "{{Angular cheilitis in denture wearers is frequently associated with denture stomatitis and requires simultaneous treatment of the upper dental prosthesis.}}",
+  "filters": {
+   "etiology": [
+    "Candida albicans",
+    "salivary maceration",
+    "nutritional deficiency"
+   ],
+   "clinical": [
+    "commissural fissures",
+    "erythema and crusting",
+    "indurated ulcer red flag"
+   ],
+   "diagnosis": [
+    "clinical examination",
+    "microbiological swab",
+    "haematinic screen"
+   ],
+   "treatment": [
+    "topical antifungals",
+    "topical hydrocortisone",
+    "barrier emollients"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP2-noma",
+  "name": "Noma",
+  "etiology": [
+   "{{Severe malnutrition}}",
+   "{{Extreme poverty}}",
+   "{{Polymicrobial opportunistic infection}}"
+  ],
+  "pathogenesis": "{{Severe malnutrition and immunosuppression compromise oral mucosal integrity and host defences. Synergistic polymicrobial infection by oral commensals leads to rapidly progressive gangrenous destruction. Ischaemic necrosis destroys both soft tissue and underlying facial bone structures.}}",
+  "morphology": "{{Inspection reveals a necrotising stomatitis originating in the gingiva, progressing to full-thickness facial gangrene. A sharply demarcated area of black, necrotic tissue perforates the cheek and lip. Exposed maxilla or mandible bones are frequently visible within the wound defect.}}",
+  "clinicalFeatures": "{{Children present with painful gingival inflammation, foul-smelling breath, and progressive facial swelling. Rapidly spreading tissue necrosis, severe trismus, and systemic sepsis are critical red flags requiring emergency intervention. Survival often leaves severe facial disfigurement and functional impairment.}}",
+  "diagnosis": "{{Diagnosis is primarily clinical, based on characteristic history and rapid gangrenous facial destruction in vulnerable children. Key differentials include acute necrotising ulcerative gingivitis, malignancy, and deep fungal infections. Investigations involve nutritional assessment and screening for underlying systemic infections.}}",
+  "treatment": "{{Immediate administration of systemic broad-spectrum antibiotics and correction of severe malnutrition are critical. Rehydration and electrolyte replenishment stabilise the child's acute metabolic state. Wound debridement is performed once the acute necrotising phase has been arrested.}}",
+  "management": "{{Multidisciplinary care involves paediatricians, nutritionists, plastic surgeons, and psychosocial support teams. Long-term management requires complex reconstructive plastic surgery to address facial defects and restore function. Public health strategies focus on poverty alleviation, improved nutrition, and oral hygiene education.}}",
+  "prognosis": "{{Mortality rate is extremely high without prompt antibiotic and nutritional intervention. Survivors suffer from severe physical disfigurement, difficulty eating, and social stigmatisation. Reconstructive surgery offers modest improvement in functional and cosmetic outcomes.}}",
+  "notes": "{{Noma is a devastating gangrenous disease of the face occurring predominantly in malnourished children. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Severe Malnutrition",
+    "Polymicrobial Infection",
+    "Extreme Poverty"
+   ],
+   "clinical": [
+    "Necrotising Stomatitis",
+    "Facial Gangrene",
+    "Exposed Bone"
+   ],
+   "diagnosis": [
+    "Clinical Inspection",
+    "Nutritional Assessment",
+    "Exclusion of Mimics"
+   ],
+   "treatment": [
+    "Systemic Antibiotics",
+    "Nutritional Rehabilitation",
+    "Reconstructive Surgery"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP2-dry-socket",
+  "name": "Dry socket",
+  "etiology": [
+   "{{Premature loss of blood clot}}",
+   "{{Local fibrinolysis activation}}",
+   "{{Bacterial contamination of socket}}"
+  ],
+  "pathogenesis": "{{Local trauma or infection triggers excessive tissue plasminogen activator activity, leading to premature dissolution of the intra-alveolar blood clot. Exposed alveolar bone becomes vulnerable to chemical and bacterial irritation, inciting localized inflammation and severe pain. Normal bone healing is significantly delayed due to the absence of a protective vascular matrix.}}",
+  "morphology": "{{Examination reveals an empty tooth socket with partially or completely missing dark blood clot. Bare, greyish bone surfaces are visible within the alveolar walls, often accompanied by surrounding gingival erythema and necrotic debris. No active suppuration is typically present unless secondary infection has developed.}}",
+  "clinicalFeatures": "{{Patients present with severe, throbbing local pain radiating towards the ear or temple, beginning days after extraction. Halitosis and an unpleasant taste are frequent complaints. Red flag features include spreading cellulitis, high fever, or cervical lymphadenopathy indicating deep fascial space infection.}}",
+  "diagnosis": "{{Diagnosis is primarily clinical, based on history of recent extraction and characteristic focal socket pain without purulence. Key differentials include acute apical periodontitis and osteomyelitis. Investigations such as dental radiographs are performed to exclude retained root fragments or underlying bone pathology.}}",
+  "treatment": "{{Management focuses on gentle irrigation of the socket with warm sterile saline to remove debris. Placement of medicated sedative dressings containing soothing agents provides rapid pain relief. Non-opioid analgesics are prescribed for pain control alongside adequate oral hygiene instructions.}}",
+  "management": "{{Regular clinical review is arranged to ensure progressive reduction of pain and secondary tissue healing. Patients are advised to avoid smoking, vigorous rinsing, and suction through straws to protect healing tissues. Dietary modifications to soft foods are recommended during the acute phase.}}",
+  "prognosis": "{{Prognosis is excellent with prompt intervention, and complete resolution of pain typically occurs within days of dressing placement. Complications are rare but may include delayed mucosal coverage and localized osteitis requiring prolonged care. Needs-review.}}",
+  "notes": "{{Careful surgical technique and avoidance of early rinsing help minimize occurrence rates. Post-operative instructions must be reinforced for high-risk patients. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Clot Loss",
+    "Fibrinolysis",
+    "Bacterial Action"
+   ],
+   "clinical": [
+    "Severe Pain",
+    "Empty Socket",
+    "Halitosis"
+   ],
+   "diagnosis": [
+    "Clinical Exam",
+    "Exclude Retained Roots",
+    "Differential Check"
+   ],
+   "treatment": [
+    "Socket Irrigation",
+    "Sedative Dressing",
+    "Analgesia"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP2-recurrent-aphthous-stomatitis",
+  "name": "Recurrent aphthous stomatitis",
+  "etiology": [
+   "{{T-cell mediated immune response}}",
+   "{{Genetic predisposition and family history}}",
+   "{{Local mucosal trauma or stress}}"
+  ],
+  "pathogenesis": "{{Cell-mediated immune reactions trigger local mucosal destruction through T-lymphocyte infiltration and tumour necrosis factor release. This inflammatory cascade leads to localized epithelial necrosis and painful ulceration of non-keratinized oral mucosa. Resolution occurs spontaneously as local immunoregulation restores mucosal integrity.}}",
+  "morphology": "{{Lesions present as well-circumscribed, round or oval shallow ulcers with a central yellowish-white pseudomembrane surrounded by an erythematous halo. They predominantly affect the labial and buccal mucosa, ventral tongue, and floor of the mouth. Keratinized surfaces such as the hard palate and dorsum of the tongue are typically spared.}}",
+  "clinicalFeatures": "{{Individuals experience recurring episodes of painful oral ulceration that interfere with eating and speaking. Prodromal burning or tingling sensations often precede visible blister breakdown and ulcer formation. Red flag features include systemic symptoms such as weight loss, ocular inflammation, or concomitant genital ulcers suggesting underlying systemic disease.}}",
+  "diagnosis": "{{Diagnosis relies upon clinical history of recurrent painful ulcers and characteristic visual appearance. Key differentials include herpes simplex infection, Behçet disease, and inflammatory bowel manifestations. Investigations such as complete blood counts and serum iron, folate, and vitamin levels are performed to rule out systemic deficiencies.}}",
+  "treatment": "{{Management involves topical anti-inflammatory agents and barrier preparations to reduce pain and accelerate healing. Topical corticosteroids are widely used for moderate to severe painful episodes. Antiseptic mouthwashes help prevent secondary bacterial superinfection of the ulcer beds.}}",
+  "management": "{{Patients are educated on identifying and avoiding individual trigger factors such as specific foods or trauma from sharp teeth. Referral to specialist immunology or dermatology clinics is considered for severe recalcitrant presentations. Regular follow-up monitors treatment response and excludes systemic associations.}}",
+  "prognosis": "{{Prognosis is benign, although recurrences are frequent and can significantly impact quality of life. Lesions heal without scarring over designated periods depending on subtype severity. Needs-review.}}",
+  "notes": "{{Exclusion of underlying systemic disorders is crucial for patients with frequent or unusually severe outbreaks. Dietary diaries can assist in pinpointing individual triggers. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Immune Response",
+    "Genetic Factors",
+    "Mucosal Trauma"
+   ],
+   "clinical": [
+    "Painful Ulcers",
+    "Erythematous Halo",
+    "Recurrent Episodes"
+   ],
+   "diagnosis": [
+    "Clinical History",
+    "Blood Screen",
+    "Exclude Systemic Disease"
+   ],
+   "treatment": [
+    "Topical Steroids",
+    "Barrier Gels",
+    "Antiseptic Rinses"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP2-recurrent-aphthous-stomatitis-PAEDS",
+  "name": "Recurrent aphthous stomatitis",
+  "etiology": [
+   "{{T-cell mediated immune response}}",
+   "{{Genetic predisposition and family history}}",
+   "{{Local mucosal trauma or stress}}"
+  ],
+  "pathogenesis": "{{Cell-mediated immune reactions trigger local mucosal destruction through T-lymphocyte infiltration and tumour necrosis factor release. This inflammatory cascade leads to localized epithelial necrosis and painful ulceration of non-keratinized oral mucosa. Resolution occurs spontaneously as local immunoregulation restores mucosal integrity.}}",
+  "morphology": "{{Lesions present as well-circumscribed, round or oval shallow ulcers with a central yellowish-white pseudomembrane surrounded by an erythematous halo. They predominantly affect the labial and buccal mucosa, ventral tongue, and floor of the mouth. Keratinized surfaces such as the hard palate and dorsum of the tongue are typically spared.}}",
+  "clinicalFeatures": "{{Individuals experience recurring episodes of painful oral ulceration that interfere with eating and speaking. Prodromal burning or tingling sensations often precede visible blister breakdown and ulcer formation. Red flag features include systemic symptoms such as weight loss, ocular inflammation, or concomitant genital ulcers suggesting underlying systemic disease.}}",
+  "diagnosis": "{{Diagnosis relies upon clinical history of recurrent painful ulcers and characteristic visual appearance. Key differentials include herpes simplex infection, Behçet disease, and inflammatory bowel manifestations. Investigations such as complete blood counts and serum iron, folate, and vitamin levels are performed to rule out systemic deficiencies.}}",
+  "treatment": "{{Management involves topical anti-inflammatory agents and barrier preparations to reduce pain and accelerate healing. Topical corticosteroids are widely used for moderate to severe painful episodes. Antiseptic mouthwashes help prevent secondary bacterial superinfection of the ulcer beds.}}",
+  "management": "{{Patients are educated on identifying and avoiding individual trigger factors such as specific foods or trauma from sharp teeth. Referral to specialist immunology or dermatology clinics is considered for severe recalcitrant presentations. Regular follow-up monitors treatment response and excludes systemic associations.}}",
+  "prognosis": "{{Prognosis is benign, although recurrences are frequent and can significantly impact quality of life. Lesions heal without scarring over designated periods depending on subtype severity. Needs-review.}}",
+  "notes": "{{Exclusion of underlying systemic disorders is crucial for patients with frequent or unusually severe outbreaks. Dietary diaries can assist in pinpointing individual triggers. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Immune Response",
+    "Genetic Factors",
+    "Mucosal Trauma"
+   ],
+   "clinical": [
+    "Painful Ulcers",
+    "Erythematous Halo",
+    "Recurrent Episodes"
+   ],
+   "diagnosis": [
+    "Clinical History",
+    "Blood Screen",
+    "Exclude Systemic Disease"
+   ],
+   "treatment": [
+    "Topical Steroids",
+    "Barrier Gels",
+    "Antiseptic Rinses"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP2-oral-submucous-fibrosis",
+  "name": "Oral submucous fibrosis",
+  "etiology": [
+   "{{Chronicareca nut chewing habit}}",
+   "{{Alkaloid-induced collagen dysregulation}}",
+   "{{Genetic susceptibility factors}}"
+  ],
+  "pathogenesis": "{{Alkaloids and flavonoids from areca nut stimulate fibroblasts and upregulate collagen synthesis while inhibiting collagen degradation enzymes. Chronic inflammation leads to progressive juxta-epithelial fibrosis of the oral mucosa and submucosa. This relentless fibrotic process causes tissue rigidity, blanching, and severe trismus.}}",
+  "morphology": "{{Mucosa exhibits a blanched, marble-like appearance with palpable fibrous bands running through the cheeks, lips, and soft palate. The uvula is often shrunken, thickened, and tomato-shaped in advanced stages. Atrophic epithelium and depapillated tongue surfaces are commonly observed alongside restricted oral openings.}}",
+  "clinicalFeatures": "{{Patients report a progressive burning sensation in the mouth exacerbated by spicy foods, accompanied by increasing difficulty opening the mouth. Difficulty swallowing and speech impairment develop as fibrosis advances. Red flag features include mucosal ulceration, induration, or non-healing masses indicative of malignant transformation into squamous cell carcinoma.}}",
+  "diagnosis": "{{Diagnosis is established through clinical history of areca nut use and characteristic mucosal appearance and palpable fibrosis. Key differentials include scleroderma and oral lichenoid lesions. Investigations include incisional biopsy to confirm fibrosis and evaluate epithelial dysplasia or malignancy.}}",
+  "treatment": "{{Primary treatment involves immediate and permanent cessation of all areca nut and tobacco habits. Medical management utilizes intralesional corticosteroid injections or hyaluronidase to soften fibrous bands and improve mouth opening. Surgical release of fibrous bands combined with mucosal grafts is reserved for severe restricted cases.}}",
+  "management": "{{Multidisciplinary care involves dental hygienists, oral medicine specialists, and psychological support for habit cessation. Long-term surveillance is mandatory due to the high risk of malignant transformation. Physiotherapy using mouth-opening devices helps maintain functional gains.}}",
+  "prognosis": "{{Prognosis is guarded, as the condition is progressive and irreversible without aggressive intervention. Malignant transformation rates are significant, necessitating vigilant lifelong oncological follow-up. Needs-review.}}",
+  "notes": "{{Early recognition and cessation of causative habits are vital to prevent debilitating trismus. Public health initiatives remain key to reducing regional prevalence. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Areca Nut Use",
+    "Collagen Dysregulation",
+    "Genetic Susceptibility"
+   ],
+   "clinical": [
+    "Mucosal Fibrosis",
+    "Trismus",
+    "Burning Sensation"
+   ],
+   "diagnosis": [
+    "Clinical Examination",
+    "Incisional Biopsy",
+    "Dysplasia Assessment"
+   ],
+   "treatment": [
+    "Habit Cessation",
+    "Intralesional Steroids",
+    "Surgical Release"
+   ]
+  },
+  "population": "adult"
+ }
 ]
