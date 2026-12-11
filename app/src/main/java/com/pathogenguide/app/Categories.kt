@@ -142,6 +142,7 @@ internal fun MainActivity.organismCard(o: JSONObject): View {
     addCardHeader(card, d, id, id, o.optString("name"), accentC, selected)
 
     val badgeRow = wrapRow().apply { setPadding(0, dp(8), 0, 0) }
+    if (showSuggestedBadge("ORG:$id")) badgeRow.addView(badge("Suggested starting point", false))
     badgeRow.addView(badge(typeLabels[o.optString("pathogenType")] ?: prettyType(o.optString("pathogenType")), false))
     if (d.perRow == 1) {
         badgeRow.addView(badge(categoryLabel(o.optString("category")), true), LinearLayout.LayoutParams(-2, dp(30)).apply { marginStart = dp(6) })
@@ -189,8 +190,8 @@ internal fun MainActivity.mainCatButton(cat: String, label: String, count: Int):
         gravity = Gravity.CENTER
         setTextColor(onColor(fill))
         setLineSpacing(0f, 1.1f)
-        setPadding(dp(9), dp(17), dp(9), dp(17))
-        minHeight = dp(88)
+        setPadding(dp(9), dp(10), dp(9), dp(10))
+        minHeight = dp(62)
         background = roundedBtn(fill, if (selected) fg() else blend(lineColor(), base, 0.35f), 17, if (selected) 2 else 1)
         elevation = if (selected) dp(6).toFloat() else dp(1).toFloat()
         isClickable = true
@@ -236,19 +237,19 @@ internal fun MainActivity.applyCategoryTexts() {
         "DRG" -> {
             heroEyebrow?.text = "DRUGS · ${counts["DRG"] ?: 0} ENTRIES · BNF / BNFC EXTRACTS"
             heroTitle?.text = "Browse drugs."
-            heroSub?.text = "Pick a drug class, then a subclass, then filter by route, dosing population, molecular target and pregnancy category."
+            heroSub?.text = "Suggested starting points first."
             resultTitle?.text = "Drugs"
         }
         "ORG" -> {
             heroEyebrow?.text = "ORGANISMS · $organismCount ENTRIES · VIRUSES, BACTERIA, FUNGI, PARASITES"
             heroTitle?.text = "Browse organisms."
-            heroSub?.text = "Pick a pathogen group, then a subcategory, then filter by shared concepts such as transmission, diagnosis and treatment."
+            heroSub?.text = "Suggested starting points first."
             resultTitle?.text = "Organisms"
         }
         else -> {
             heroEyebrow?.text = "CONDITIONS · ${counts["CON"] ?: 0} ENTRIES · ADULT & PAEDIATRIC"
             heroTitle?.text = "Browse conditions."
-            heroSub?.text = "Pick a body system and age group, then filter by aetiology, clinical features, diagnosis and treatment."
+            heroSub?.text = "Suggested starting points first."
             resultTitle?.text = "Conditions"
         }
     }
@@ -1097,6 +1098,7 @@ internal fun MainActivity.entityCard(r: KnowledgeDb.Row): View {
     addCardHeader(card, d, id, whereText.uppercase(Locale.US), r.name, accentC, selected)
 
     val badges = FlowLayout(this).apply { horizontalGap = dp(7); verticalGap = dp(7); setPadding(0, dp(9), 0, 0) }
+    if (showSuggestedBadge(id)) badges.addView(badge("Suggested starting point", false))
     if (r.type == "CON" && r.tags.isNotBlank()) badges.addView(badge(r.tags, false))
     if (r.type == "DRG" && r.subtitle.isNotBlank()) badges.addView(badge(r.subtitle.substringBefore(" — "), false))
     if (r.type == "ORG" || badges.childCount == 0) badges.addView(badge(typeLabel(r.type), true))

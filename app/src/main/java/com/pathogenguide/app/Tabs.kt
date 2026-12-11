@@ -157,6 +157,8 @@ internal fun MainActivity.selectTab(tab: String) {
         panelHolder.visibility = View.VISIBLE
     }
     renderNav()
+    updateHowChip(tab)
+    onTabFirstShown(tab)
 }
 
 private fun MainActivity.panelFor(tab: String): View = when (tab) {
@@ -751,6 +753,13 @@ internal fun MainActivity.buildOptionsPanel(): View {
         setTextColor(muted())
         setPadding(0, dp(6), 0, 0)
     })
+
+    heading("Guided tour")
+    col.addView(menuTitleRow("Guided tour", "5-card introduction", "Replay") {
+        showFirstRunDemo(force = true)
+    })
+    col.addView(textButton("How this page works") { showWalkthrough(TAB_OPTIONS, force = true) },
+        LinearLayout.LayoutParams(-2, -2).apply { topMargin = dp(8) })
 
     heading("About this reference")
     col.addView(libraryStats())

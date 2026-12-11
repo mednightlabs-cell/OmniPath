@@ -54,7 +54,10 @@ class KnowledgeDb private constructor(private val db: SQLiteDatabase) {
         val classId: String? = null,
         val filters: Map<String, Set<String>> = emptyMap(),
         val deep: Boolean = false,
-        val entityIds: Set<String> = emptySet()
+        val entityIds: Set<String> = emptySet(),
+        /** Exact entity IDs to rank first, in order (Suggested-first / Recently viewed).
+         *  Applied in the query ORDER BY, before LIMIT/OFFSET paging. Empty = A–Z. */
+        val sortIds: List<String> = emptyList()
     )
 
     private fun <T> query(sql: String, args: List<String> = emptyList(), read: (Cursor) -> T): List<T> {
@@ -290,6 +293,9 @@ class KnowledgeDb private constructor(private val db: SQLiteDatabase) {
         val useFts = fts5Available && phrase.isNotEmpty() && words.isNotEmpty() &&
             query("SELECT 1 FROM $ftsTable WHERE $ftsTable MATCH ? LIMIT 1", listOf(match)) { 1 }.isNotEmpty()
         val order = when {
+            phrase.isEmpty() && spec.sortIds.isNotEmpty() ->
+                "CASE e.id " + spec.sortIds.indices.joinToString(" ") { "WHEN ? THEN $it" } +
+                    " ELSE ${spec.sortIds.size} END, e.name_norm, e.id"
             phrase.isEmpty() -> "e.name_norm, e.id"
             useFts -> "${rankExpression()}, " +
                 "(SELECT bm25($ftsTable) FROM $ftsTable WHERE $ftsTable MATCH ? AND rowid = e.rowid), " +
@@ -300,6 +306,8 @@ class KnowledgeDb private constructor(private val db: SQLiteDatabase) {
         if (phrase.isNotEmpty()) {
             args.addAll(rankArgs(phrase))      // 4 placeholders in rankExpression()
             if (useFts) args.add(match)        // 1 placeholder in the bm25 subquery, after the rank args
+        } else if (spec.sortIds.isNotEmpty()) {
+            args.addAll(spec.sortIds)          // placeholders in the CASE rank, after WHERE args
         }
         return query(
             "SELECT e.id, e.name, e.type, e.subtitle, e.system, e.summary, e.tags FROM entity e " +

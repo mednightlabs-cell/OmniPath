@@ -242,6 +242,8 @@ class MainActivity : AppCompatActivity() {
             restoreUserState()
             buildUi()
             renderHome()
+            maybeShowFirstRunDemo()
+            onTabFirstShown(TAB_EXPLORE)
         }
     }
 
@@ -449,7 +451,7 @@ class MainActivity : AppCompatActivity() {
         val resultHeading = LinearLayout(this).apply {
             gravity = Gravity.BOTTOM
             orientation = LinearLayout.HORIZONTAL
-            setPadding(dp(18), dp(16), dp(18), dp(12))
+            setPadding(dp(18), dp(6), dp(18), dp(6))
         }
         val refBlock = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         refBlock.addView(eyebrow("YOUR REFERENCE"))
@@ -465,8 +467,15 @@ class MainActivity : AppCompatActivity() {
         resultHeading.addView(refBlock, LinearLayout.LayoutParams(0, -2, 1f))
         resultHeading.addView(TextView(this).apply { tag = "resultCount"; textSize = ts(TypeScale.SP_BODY_SM); setTextColor(muted()) }, LinearLayout.LayoutParams(-2, -2))
         content.addView(resultHeading, LinearLayout.LayoutParams(-1, -2).apply {
-            topMargin = dp(4)
+            topMargin = dp(2)
         })
+        sortRow = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(dp(14), dp(2), dp(14), dp(6))
+        }
+        content.addView(sortRow, LinearLayout.LayoutParams(-1, -2))
+        renderSortRow()
 
         activeFiltersRow = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
@@ -493,36 +502,127 @@ class MainActivity : AppCompatActivity() {
 
     internal fun buildHomeHeader() {
         val hero = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            setPadding(dp(18), dp(22), dp(18), dp(10))
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(dp(18), dp(12), dp(14), dp(4))
         }
-        hero.addView(eyebrow("EXPLORE"))
-        hero.addView(TextView(this).apply {
+        val texts = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        texts.addView(eyebrow("EXPLORE"))
+        texts.addView(TextView(this).apply {
             text = "Browse the reference."
-            textSize = ts(TypeScale.SP_TITLE)
+            textSize = ts(TypeScale.SP_HEAD_MD)
             setTypeface(typeface, Typeface.BOLD)
             letterSpacing = -0.03f
             setTextColor(fg())
-            setPadding(0, dp(6), 0, dp(6))
+            setPadding(0, dp(3), 0, dp(2))
         })
-        hero.addView(TextView(this).apply {
-            text = "Choose a type, then narrow it down. Use the Search tab to find something by name or symptom."
-            textSize = ts(TypeScale.SP_BODY_LG)
+        texts.addView(TextView(this).apply {
+            text = "Suggested starting points first."
+            textSize = ts(TypeScale.SP_BODY_MD)
             setTextColor(muted())
-            setLineSpacing(0f, 1.25f)
+            maxLines = 1
+            ellipsize = android.text.TextUtils.TruncateAt.END
         })
-        heroEyebrow = hero.getChildAt(0) as? TextView
-        heroTitle = hero.getChildAt(1) as? TextView
-        heroSub = hero.getChildAt(2) as? TextView
+        hero.addView(texts, LinearLayout.LayoutParams(0, -2, 1f))
+        hero.addView(smallButton("⌕ Search") { selectTab(TAB_SEARCH) }.apply {
+            contentDescription = "Search by name or symptom"
+        })
+        hero.addView(textButton("How this page works") { showWalkthrough(TAB_EXPLORE, force = true) })
+        heroEyebrow = texts.getChildAt(0) as? TextView
+        heroTitle = texts.getChildAt(1) as? TextView
+        heroSub = texts.getChildAt(2) as? TextView
         content.addView(hero)
     }
 
     internal fun buildCategoryNavigator() {
+        browseByRow = TextView(this).apply {
+            textSize = ts(TypeScale.SP_BODY_MD)
+            setTypeface(typeface, Typeface.BOLD)
+            setTextColor(fg())
+            gravity = Gravity.CENTER_VERTICAL
+            minHeight = dp(48)
+            setPadding(dp(16), dp(12), dp(16), dp(12))
+            background = roundedBtn(cardBg(), lineColor(), 14)
+            isClickable = true
+            isFocusable = true
+            foreground = selectableOverlay()
+            setOnClickListener {
+                browseByExpanded = !browseByExpanded
+                updateBrowseBy()
+            }
+        }
+        content.addView(browseByRow, LinearLayout.LayoutParams(-1, -2).apply {
+            leftMargin = dp(10); rightMargin = dp(10); topMargin = dp(2); bottomMargin = dp(4)
+        })
         categoryRow = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(18), dp(8), dp(18), dp(10))
         }
         content.addView(categoryRow, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(4) })
+        updateBrowseBy()
+    }
+
+    /** Selected Browse-by path label; hierarchy grids stay collapsed until opened (remembered). */
+    internal fun browseByPath(): String {
+        if (emergencyMode) return "Emergencies · $emergencyAge" +
+            (emergencySystem?.let { " · ${systemName(it)}" } ?: "")
+        val age = kbFilters[mainCat]?.get("age")?.firstOrNull()
+        val parts = when (mainCat) {
+            "DRG" -> listOfNotNull(kbClassName, kbSubclassName)
+            "ORG" -> listOfNotNull(
+                pathogenType.takeIf { it != "All" }?.let { typeLabels[it] ?: pretty(it) },
+                category.takeIf { it != "All" }?.let { categoryLabel(it) }
+            )
+            else -> listOfNotNull(kbSystem?.let { systemName(it) }, age)
+        }
+        return if (parts.isEmpty()) when (mainCat) {
+            "DRG" -> "All drug classes"
+            "ORG" -> "All organisms"
+            else -> "All systems"
+        } else parts.joinToString(" · ")
+    }
+
+    internal fun updateBrowseBy() {
+        val expanded = browseByExpanded
+        browseByRow?.text = "Browse by: ${browseByPath()}  ${if (expanded) "▾" else "▸"}"
+        browseByRow?.contentDescription =
+            "Browse by, ${browseByPath()}. Tap to ${if (expanded) "collapse" else "expand"}."
+        if (::categoryRow.isInitialized) categoryRow.visibility = if (expanded) View.VISIBLE else View.GONE
+    }
+
+    internal fun renderSortRow() {
+        val row = sortRow ?: return
+        row.removeAllViews()
+        listOf(
+            SORT_SUGGESTED to "Suggested first",
+            SORT_AZ to "A–Z",
+            SORT_RECENT to "Recently viewed"
+        ).forEach { (key, label) ->
+            val selected = exploreSort == key && !emergencyMode
+            row.addView(TextView(this).apply {
+                text = label
+                textSize = ts(TypeScale.SP_CAPTION_LG)
+                setTypeface(typeface, Typeface.BOLD)
+                gravity = Gravity.CENTER
+                setTextColor(if (selected) onPrimary() else fg())
+                minHeight = dp(38)
+                setPadding(dp(12), dp(8), dp(12), dp(8))
+                background = roundedBtn(if (selected) primary() else cardBg(), if (selected) primary() else lineColor(), 99)
+                isClickable = true
+                isFocusable = true
+                foreground = selectableOverlay()
+                contentDescription = "Sort: $label" + if (selected) ", selected" else ""
+                setOnClickListener {
+                    if (exploreSort != key) { exploreSort = key; renderHome(false) }
+                }
+            }, LinearLayout.LayoutParams(-2, -2).apply { marginEnd = dp(7) })
+        }
+        if (emergencyMode) row.addView(TextView(this).apply {
+            text = "Emergencies keep their own order"
+            textSize = ts(TypeScale.SP_CAPTION)
+            setTextColor(muted())
+            gravity = Gravity.CENTER_VERTICAL
+        })
     }
 
     internal fun buildFilterBar() {
@@ -555,8 +655,9 @@ class MainActivity : AppCompatActivity() {
 
     internal fun renderHome(focusSearch: Boolean = true) {
         pruneSelections()
-        categoryRow.visibility = View.VISIBLE
         renderMainCategories()
+        updateBrowseBy()
+        renderSortRow()
         applyCategoryTexts()
         renderCategories()
         renderFilters()
@@ -649,9 +750,9 @@ class MainActivity : AppCompatActivity() {
     internal fun browseSpec(): KnowledgeDb.BrowseSpec {
         fun picked(type: String) = kbFilters[type].orEmpty().mapValues { it.value.toSet() }
         return when (mainCat) {
-            "CON" -> if (emergencyMode) KnowledgeDb.BrowseSpec(listOf("CON"), "", filters = picked("CON") + ("age" to setOf(emergencyAge)), entityIds = emergencyConditionIds(emergencyAge, emergencySystem)) else KnowledgeDb.BrowseSpec(listOf("CON"), "", system = kbSystem, filters = picked("CON"))
-            "DRG" -> KnowledgeDb.BrowseSpec(listOf("DRG"), "", classId = kbSubclass ?: kbClass, filters = picked("DRG"))
-            else -> KnowledgeDb.BrowseSpec(listOf("ORG"), "", filters = organismFilters())
+            "CON" -> if (emergencyMode) KnowledgeDb.BrowseSpec(listOf("CON"), "", filters = picked("CON") + ("age" to setOf(emergencyAge)), entityIds = emergencyConditionIds(emergencyAge, emergencySystem)) else KnowledgeDb.BrowseSpec(listOf("CON"), "", system = kbSystem, filters = picked("CON"), sortIds = exploreSortIds())
+            "DRG" -> KnowledgeDb.BrowseSpec(listOf("DRG"), "", classId = kbSubclass ?: kbClass, filters = picked("DRG"), sortIds = exploreSortIds())
+            else -> KnowledgeDb.BrowseSpec(listOf("ORG"), "", filters = organismFilters(), sortIds = exploreSortIds())
         }
     }
 
@@ -897,6 +998,14 @@ class MainActivity : AppCompatActivity() {
     internal val kbValueCache = HashMap<String, List<KnowledgeDb.Count>>()
     internal var cmpAge = "adult"
     internal lateinit var mainCatRow: LinearLayout
+    internal var browseByRow: TextView? = null
+    internal var sortRow: LinearLayout? = null
+    internal var browseByExpanded: Boolean
+        get() = getPreferences(0).getBoolean("browseByExpanded", false)
+        set(v) { getPreferences(0).edit().putBoolean("browseByExpanded", v).apply() }
+    internal var exploreSort: String
+        get() = getPreferences(0).getString("exploreSort", SORT_SUGGESTED) ?: SORT_SUGGESTED
+        set(v) { getPreferences(0).edit().putString("exploreSort", v).apply() }
     internal var heroEyebrow: TextView? = null
     internal var heroTitle: TextView? = null
     internal var heroSub: TextView? = null
