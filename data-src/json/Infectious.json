@@ -10111,5 +10111,730 @@
       ]
     },
     "population": "paediatric"
+  },
+  {
+    "id": "EXP1-pelvic-inflammatory-disease",
+    "name": "Pelvic inflammatory disease",
+    "etiology": [
+      "{{Neisseria gonorrhoeae}}",
+      "{{Chlamydia trachomatis and Mycoplasma genitalium}}",
+      "{{Endogenous vaginal and enteric flora (anaerobes, Gardnerella vaginalis, enteric Gram-negative bacilli)}}"
+    ],
+    "pathogenesis": "{{Pelvic inflammatory disease is an ascending infectious and inflammatory disorder affecting the upper female genital tract, encompassing endometritis, salpingitis, and tubo-ovarian abscess. The infection arises from the ascent of endocervical microorganisms across the physiological cervical barrier into the sterile uterine cavity, fallopian tubes, and pelvic peritoneum. Disruption of cervical mucus or mucosal barrier enables microbial invasion. Subsequent host immune responses trigger intense epithelial inflammation, mucosal oedema, purulent exudation, and fibrinous adhesion formation, which can culminate in permanent tubal deciliation, lumen occlusion, and pelvic anatomical distortion.}}",
+    "morphology": "{{Macroscopic appearance shows hyperaemic, edematous fallopian tubes with purulent discharge oozing from fimbriae, and fibrinous pelvic adhesions. Microscopic examination demonstrates marked mucosal neutrophilic and plasma cell infiltration, deciliation and plical flattening of the endosalpinx, and stromal microabscesses.}}",
+    "clinicalFeatures": "{{Pelvic inflammatory disease typically presents in young sexually active females with bilateral lower abdominal and pelvic pain, often accompanied by abnormal vaginal or cervical discharge and intermenstrual or postcoital bleeding. Systemic features include pyrexia and malaise. Physical examination classically demonstrates cervical motion tenderness, uterine tenderness, and adnexal tenderness on bimanual examination. Red flags include high-grade fever, signs of generalised peritonitis, hemodynamic instability, or palpable adnexal mass suggesting tubo-ovarian abscess. Mild or subclinical presentations are common, yet these silent variants carry an equivalent risk of late reproductive sequelae.}}",
+    "diagnosis": "{{Diagnosis is primarily clinical, supported by low threshold criteria (uterine, adnexal, or cervical motion tenderness) to prevent long-term damage. Diagnostic investigations include nucleic acid amplification testing for Chlamydia trachomatis, Neisseria gonorrhoeae, and Mycoplasma genitalium from endocervical or vulvovaginal swabs. Pregnancy testing is mandatory to exclude ectopic pregnancy. Transvaginal ultrasound evaluates for thickened, fluid-filled fallopian tubes (hydrosalpinx/pyosalpinx) or complex tubo-ovarian collections. Differentials include acute appendicitis, ruptured ovarian cyst, endometriosis, urinary tract infection, and ectopic pregnancy.}}",
+    "treatment": "{{Treatment requires broad-spectrum antimicrobial cover directed against gonococcal, chlamydial, and anaerobic pathogens without waiting for laboratory confirmation. Outpatient regimens typically utilise a third-generation cephalosporin such as ceftriaxone combined with oral tetracyclines like doxycycline and nitroimidazole agents like metronidazole, dose per local formulary/guideline (needs-review). Hospitalisation with parenteral cephalosporins and tetracyclines or lincosamides is indicated for severe illness, pregnancy, tubo-ovarian abscess, surgical emergencies, or failure of oral outpatient therapy. Sexual contacts within sixty days require tracing, empirical screening, and concurrent treatment to prevent reinfection.}}",
+    "management": "{{Assess response within forty-eight to seventy-two hours of commencing antimicrobial therapy; failure to improve necessitates inpatient admission and repeat transvaginal imaging to exclude tubo-ovarian abscess. Emphasise abstinence from sexual intercourse until both patient and partner complete treatment. Offer comprehensive sexual health screening, contraception counselling, and discuss long-term risks including tubal-factor subfertility.}}",
+    "prognosis": "{{Prompt antimicrobial administration produces excellent symptomatic cure. However, delayed intervention substantially elevates the risk of permanent sequelae, including chronic pelvic pain, ectopic pregnancy, and tubal-factor infertility, the risk of which escalates dramatically with each recurrent episode.}}",
+    "notes": "{{Maintain a high index of suspicion; lack of fever or discharge does not exclude disease. Always exclude ectopic pregnancy with a urine pregnancy test before initiating therapy. Test for concurrent sexually transmitted infections including HIV.}}",
+    "filters": {
+      "etiology": [
+        "sexually transmitted",
+        "polymicrobial",
+        "chlamydial"
+      ],
+      "clinical": [
+        "pelvic pain",
+        "cervical motion tenderness",
+        "vaginal discharge"
+      ],
+      "diagnosis": [
+        "NAAT",
+        "transvaginal ultrasound",
+        "pregnancy test"
+      ],
+      "treatment": [
+        "broad-spectrum antibiotics",
+        "partner notification",
+        "cephalosporin"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "EXP1-cat-scratch-disease",
+    "name": "Cat-scratch disease",
+    "etiology": [
+      "{{Bartonella henselae}}",
+      "{{Bartonella quintana (rarely)}}",
+      "{{Bartonella clarridgeiae (infrequent)}}"
+    ],
+    "pathogenesis": "{{Cat-scratch disease is a subacute zoonotic bacterial infection characterised by regional lymphadenitis following animal contact. Inoculation occurs when Bartonella henselae, carried in flea faeces contaminating feline claws or saliva, breaches the dermis via scratches, bites, or mucous membrane contact. Bacteria infect endothelial cells and erythroid progenitor cells, inducing local primary cutaneous papules. Organisms migrate through lymphatic channels to draining regional lymph nodes, stimulating a robust cellular immune response that evolves from lymphoid hyperplasia to granulomatous microabscesses and necrotising stellate granulomas.}}",
+    "morphology": "{{Involved lymph nodes exhibit follicular hyperplasia evolving into necrotising granulomas with central acellular debris surrounded by palisading epithelioid histiocytes, multinucleated giant cells, and microabscesses. Warthin-Starry silver staining demonstrates pleomorphic, intracellular and extracellular argyrophilic coccobacilli within necrotic areas.}}",
+    "clinicalFeatures": "{{Cat-scratch disease characteristically manifests as solitary, persistent regional lymphadenopathy developing weeks after contact with a feline, especially kittens. A non-tender, non-pruritic erythematous primary cutaneous papule or pustule appears at the inoculation site prior to adenopathy. Involved nodes (most commonly axillary, cervical, or epitrochlear) are enlarged, firm, and moderately tender, occasionally becoming fluctuant. Mild constitutional symptoms such as low-grade pyrexia, fatigue, and headache are frequent. Red flags include hepatosplenomegaly, prolonged fever of unknown origin, encephalopathy, neuroretinitis with macular star formation, and bacillary angiomatosis in immunocompromised individuals. Paediatric cases may display Parinaud oculoglandular syndrome.}}",
+    "diagnosis": "{{Diagnosis relies on characteristic exposure history, clinical features, and laboratory confirmation. Indirect fluorescent antibody or enzyme-linked immunosorbent serology against Bartonella henselae provides supportive diagnostic confirmation, though cross-reactivity occurs. Polymerase chain reaction assay from aspirated lymph node pus or primary lesion tissue offers high specificity. Routine cultures are insensitive due to fastidious, slow growth requirements. Node biopsy is reserved for atypical presentations to exclude malignancy. Differentials include mycobacterial lymphadenitis, tularemia, toxoplasmosis, lymphoma, infectious mononucleosis, and pyogenic bacterial lymphadenitis.}}",
+    "treatment": "{{Classic cat-scratch disease in immunocompetent hosts is predominantly self-limiting; reassurance and symptomatic analgesia are standard. When therapy is warranted to hasten nodal reduction, macrolides such as oral azithromycin constitute first-line therapy, dose per local formulary/guideline (needs-review). In severe, systemic, or neuroretinitis presentations, combination regimens incorporating oral tetracyclines like doxycycline and rifamycins or aminoglycosides are administered, dose per local formulary/guideline (needs-review). Fluctuant nodes causing severe discomfort should undergo needle aspiration to relieve tension; formal incision and drainage must be avoided to avert chronic draining sinus tract formation.}}",
+    "management": "{{Provide symptomatic management with paracetamol or non-steroidal anti-inflammatory agents. Monitor lymph node dimensions and constitutional signs over several weeks to months. Counsel patients on domestic flea control and gentle handling of cats to prevent repeat scratches. Review immunocompromised individuals closely for disseminated systemic vascular proliferation such as bacillary angiomatosis or peliosis hepatis.}}",
+    "prognosis": "{{Prognosis in immunocompetent hosts is outstanding, with spontaneous nodal resolution typically occurring over two to four months without permanent sequelae. Systemic manifestations carry good recovery rates when appropriately treated, although optic neuropathy may cause mild persistent visual deficit.}}",
+    "notes": "{{Never perform incision and drainage of fluctuant nodes due to risk of persistent sinus tract ulceration; opt for needle aspiration instead. Consider neuroretinitis in any patient presenting with acute painless unilateral vision loss and cat contact.}}",
+    "filters": {
+      "etiology": [
+        "zoonotic",
+        "bacterial",
+        "bartonella"
+      ],
+      "clinical": [
+        "lymphadenopathy",
+        "inoculation papule",
+        "fever",
+        "neuroretinitis"
+      ],
+      "diagnosis": [
+        "Bartonella serology",
+        "PCR assay",
+        "node aspiration"
+      ],
+      "treatment": [
+        "macrolide",
+        "tetracycline",
+        "needle aspiration"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "EXP1-cat-scratch-disease-PAEDS",
+    "name": "Cat-scratch disease",
+    "etiology": [
+      "{{Bartonella henselae}}",
+      "{{Bartonella quintana (rarely)}}",
+      "{{Bartonella clarridgeiae (infrequent)}}"
+    ],
+    "pathogenesis": "{{Cat-scratch disease is a subacute zoonotic bacterial infection characterised by regional lymphadenitis following animal contact. Inoculation occurs when Bartonella henselae, carried in flea faeces contaminating feline claws or saliva, breaches the dermis via scratches, bites, or mucous membrane contact. Bacteria infect endothelial cells and erythroid progenitor cells, inducing local primary cutaneous papules. Organisms migrate through lymphatic channels to draining regional lymph nodes, stimulating a robust cellular immune response that evolves from lymphoid hyperplasia to granulomatous microabscesses and necrotising stellate granulomas.}}",
+    "morphology": "{{Involved lymph nodes exhibit follicular hyperplasia evolving into necrotising granulomas with central acellular debris surrounded by palisading epithelioid histiocytes, multinucleated giant cells, and microabscesses. Warthin-Starry silver staining demonstrates pleomorphic, intracellular and extracellular argyrophilic coccobacilli within necrotic areas.}}",
+    "clinicalFeatures": "{{Cat-scratch disease characteristically manifests as solitary, persistent regional lymphadenopathy developing weeks after contact with a feline, especially kittens. A non-tender, non-pruritic erythematous primary cutaneous papule or pustule appears at the inoculation site prior to adenopathy. Involved nodes (most commonly axillary, cervical, or epitrochlear) are enlarged, firm, and moderately tender, occasionally becoming fluctuant. Mild constitutional symptoms such as low-grade pyrexia, fatigue, and headache are frequent. Red flags include hepatosplenomegaly, prolonged fever of unknown origin, encephalopathy, neuroretinitis with macular star formation, and bacillary angiomatosis in immunocompromised individuals. Paediatric cases may display Parinaud oculoglandular syndrome.}}",
+    "diagnosis": "{{Diagnosis relies on characteristic exposure history, clinical features, and laboratory confirmation. Indirect fluorescent antibody or enzyme-linked immunosorbent serology against Bartonella henselae provides supportive diagnostic confirmation, though cross-reactivity occurs. Polymerase chain reaction assay from aspirated lymph node pus or primary lesion tissue offers high specificity. Routine cultures are insensitive due to fastidious, slow growth requirements. Node biopsy is reserved for atypical presentations to exclude malignancy. Differentials include mycobacterial lymphadenitis, tularemia, toxoplasmosis, lymphoma, infectious mononucleosis, and pyogenic bacterial lymphadenitis.}}",
+    "treatment": "{{Classic cat-scratch disease in immunocompetent hosts is predominantly self-limiting; reassurance and symptomatic analgesia are standard. When therapy is warranted to hasten nodal reduction, macrolides such as oral azithromycin constitute first-line therapy, dose per local formulary/guideline (needs-review). In severe, systemic, or neuroretinitis presentations, combination regimens incorporating oral tetracyclines like doxycycline and rifamycins or aminoglycosides are administered, dose per local formulary/guideline (needs-review). Fluctuant nodes causing severe discomfort should undergo needle aspiration to relieve tension; formal incision and drainage must be avoided to avert chronic draining sinus tract formation.}}",
+    "management": "{{Provide symptomatic management with paracetamol or non-steroidal anti-inflammatory agents. Monitor lymph node dimensions and constitutional signs over several weeks to months. Counsel patients on domestic flea control and gentle handling of cats to prevent repeat scratches. Review immunocompromised individuals closely for disseminated systemic vascular proliferation such as bacillary angiomatosis or peliosis hepatis.}}",
+    "prognosis": "{{Prognosis in immunocompetent hosts is outstanding, with spontaneous nodal resolution typically occurring over two to four months without permanent sequelae. Systemic manifestations carry good recovery rates when appropriately treated, although optic neuropathy may cause mild persistent visual deficit.}}",
+    "notes": "{{Never perform incision and drainage of fluctuant nodes due to risk of persistent sinus tract ulceration; opt for needle aspiration instead. Consider neuroretinitis in any patient presenting with acute painless unilateral vision loss and cat contact.}}",
+    "filters": {
+      "etiology": [
+        "zoonotic",
+        "bacterial",
+        "bartonella"
+      ],
+      "clinical": [
+        "lymphadenopathy",
+        "inoculation papule",
+        "fever",
+        "neuroretinitis"
+      ],
+      "diagnosis": [
+        "Bartonella serology",
+        "PCR assay",
+        "node aspiration"
+      ],
+      "treatment": [
+        "macrolide",
+        "tetracycline",
+        "needle aspiration"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "EXP1-scrub-typhus",
+    "name": "Scrub typhus",
+    "etiology": [
+      "{{Orientia tsutsugamushi}}",
+      "{{Orientia chuto (infrequently recognised variant)}}",
+      "{{Bacterial transmission via larval Leptotrombidium mites (chiggers)}}"
+    ],
+    "pathogenesis": "{{Scrub typhus is an acute vector-borne zoonotic rickettsial illness transmitted by the bite of larval trombiculid mites (chiggers). Following inoculation into the dermis, Orientia tsutsugamushi targets microvascular endothelial cells and monocyte-macrophages. Intracellular replication causes endothelial injury, generalised microvascular vasculitis, and perivascular mononuclear cell infiltration. This widespread endothelial disruption induces microvascular permeability, microthrombi formation, and end-organ hypoperfusion. Severe disease manifests as systemic vascular leak, non-cardiogenic pulmonary oedema, meningoencephalitis, acute kidney injury, and multifocal organ dysfunction mediated by inflammatory cytokines.}}",
+    "morphology": "{{The characteristic cutaneous eschar demonstrates focal epidermal necrosis, dermal ulceration, and prominent perivascular lymphohistiocytic cuffing. Systemic autopsy findings reveal disseminated endothelial swelling, multi-organ perivascular mononuclear infiltration, interstitial pneumonitis, myocarditis, and non-occlusive sinusoidal microthrombi in liver and spleen.}}",
+    "clinicalFeatures": "{{Scrub typhus presents acutely following an incubation period of one to two weeks with high fever, severe headache, myalgia, cough, and generalised lymphadenopathy. A pathognomonic cutaneous eschar—a painless, non-pruritic black necrotic crust on an erythematous base—develops at the chigger bite site, commonly located in skin folds, groin, or axillae. A transient maculopapular rash may appear on the trunk. Red flags include respiratory distress from acute respiratory distress syndrome, altered mental status, severe hypotension, and oliguria. In children, typical features often include prominent gastrointestinal symptoms, hepatosplenomegaly, and generalised lymphadenopathy, while the diagnostic eschar may easily be overlooked.}}",
+    "diagnosis": "{{Clinical diagnosis is confirmed by identifying the characteristic eschar alongside appropriate epidemiological exposure in endemic regions (the tsutsugamushi triangle). Serological testing via indirect immunofluorescence assay or enzyme-linked immunosorbent assay detects antibodies, though early testing may be negative. Whole-blood or eschar-crust polymerase chain reaction provides rapid, highly sensitive and specific confirmation before seroconversion. Laboratory abnormalities include transaminitis, thrombocytopenia, and leucocytosis or leucopenia. Differentials include dengue fever, malaria, leptospirosis, typhoid fever, and murine typhus. Empiric treatment should never await confirmatory laboratory results.}}",
+    "treatment": "{{Prompt antimicrobial chemotherapy is imperative to prevent catastrophic complications. Tetracyclines, specifically oral or parenteral doxycycline, represent first-line treatment for adults and non-pregnant patients, dose per local formulary/guideline (needs-review). In severe disease or in pregnant women and young children where tetracyclines carry caveats, macrolides such as azithromycin serve as an effective alternative, dose per local formulary/guideline (needs-review). Chloramphenicol remains a reserve option. Patients typically defervesce dramatically within twenty-four to forty-eight hours of initiating active therapy; failure to respond should prompt immediate re-evaluation for alternative diagnoses or antimicrobial resistance.}}",
+    "management": "{{Institute close observation for complications such as acute respiratory distress syndrome, acute renal failure, and septic shock. Provide aggressive supportive care, cautious fluid resuscitation to avoid precipitating pulmonary oedema, and supplemental oxygen. Emphasise thorough examination of concealed body areas (perineum, axillae, scalp) to identify the eschar. Educate travellers on personal protective measures and mite repellents.}}",
+    "prognosis": "{{Prognosis is uniformly excellent when appropriate antimicrobial therapy is administered early. Untreated or delayed cases carry substantial mortality due to multi-organ failure, circulatory collapse, or secondary bacterial infection. Full recovery without neurological or pulmonary deficits is typical following timely cure.}}",
+    "notes": "{{Search thoroughly for the eschar in hidden anatomical sites such as the groin, axillae, and behind the ears. Do not withhold empiric doxycycline while awaiting laboratory confirmation if scrub typhus is suspected.}}",
+    "filters": {
+      "etiology": [
+        "vector-borne",
+        "rickettsial",
+        "chigger"
+      ],
+      "clinical": [
+        "eschar",
+        "acute fever",
+        "headache",
+        "lymphadenopathy"
+      ],
+      "diagnosis": [
+        "eschar PCR",
+        "serology IFA",
+        "blood film"
+      ],
+      "treatment": [
+        "doxycycline",
+        "macrolide",
+        "tetracyclines"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "EXP1-scrub-typhus-PAEDS",
+    "name": "Scrub typhus",
+    "etiology": [
+      "{{Orientia tsutsugamushi}}",
+      "{{Orientia chuto (infrequently recognised variant)}}",
+      "{{Bacterial transmission via larval Leptotrombidium mites (chiggers)}}"
+    ],
+    "pathogenesis": "{{Scrub typhus is an acute vector-borne zoonotic rickettsial illness transmitted by the bite of larval trombiculid mites (chiggers). Following inoculation into the dermis, Orientia tsutsugamushi targets microvascular endothelial cells and monocyte-macrophages. Intracellular replication causes endothelial injury, generalised microvascular vasculitis, and perivascular mononuclear cell infiltration. This widespread endothelial disruption induces microvascular permeability, microthrombi formation, and end-organ hypoperfusion. Severe disease manifests as systemic vascular leak, non-cardiogenic pulmonary oedema, meningoencephalitis, acute kidney injury, and multifocal organ dysfunction mediated by inflammatory cytokines.}}",
+    "morphology": "{{The characteristic cutaneous eschar demonstrates focal epidermal necrosis, dermal ulceration, and prominent perivascular lymphohistiocytic cuffing. Systemic autopsy findings reveal disseminated endothelial swelling, multi-organ perivascular mononuclear infiltration, interstitial pneumonitis, myocarditis, and non-occlusive sinusoidal microthrombi in liver and spleen.}}",
+    "clinicalFeatures": "{{Scrub typhus presents acutely following an incubation period of one to two weeks with high fever, severe headache, myalgia, cough, and generalised lymphadenopathy. A pathognomonic cutaneous eschar—a painless, non-pruritic black necrotic crust on an erythematous base—develops at the chigger bite site, commonly located in skin folds, groin, or axillae. A transient maculopapular rash may appear on the trunk. Red flags include respiratory distress from acute respiratory distress syndrome, altered mental status, severe hypotension, and oliguria. In children, typical features often include prominent gastrointestinal symptoms, hepatosplenomegaly, and generalised lymphadenopathy, while the diagnostic eschar may easily be overlooked.}}",
+    "diagnosis": "{{Clinical diagnosis is confirmed by identifying the characteristic eschar alongside appropriate epidemiological exposure in endemic regions (the tsutsugamushi triangle). Serological testing via indirect immunofluorescence assay or enzyme-linked immunosorbent assay detects antibodies, though early testing may be negative. Whole-blood or eschar-crust polymerase chain reaction provides rapid, highly sensitive and specific confirmation before seroconversion. Laboratory abnormalities include transaminitis, thrombocytopenia, and leucocytosis or leucopenia. Differentials include dengue fever, malaria, leptospirosis, typhoid fever, and murine typhus. Empiric treatment should never await confirmatory laboratory results.}}",
+    "treatment": "{{Prompt antimicrobial chemotherapy is imperative to prevent catastrophic complications. Tetracyclines, specifically oral or parenteral doxycycline, represent first-line treatment for adults and non-pregnant patients, dose per local formulary/guideline (needs-review). In severe disease or in pregnant women and young children where tetracyclines carry caveats, macrolides such as azithromycin serve as an effective alternative, dose per local formulary/guideline (needs-review). Chloramphenicol remains a reserve option. Patients typically defervesce dramatically within twenty-four to forty-eight hours of initiating active therapy; failure to respond should prompt immediate re-evaluation for alternative diagnoses or antimicrobial resistance.}}",
+    "management": "{{Institute close observation for complications such as acute respiratory distress syndrome, acute renal failure, and septic shock. Provide aggressive supportive care, cautious fluid resuscitation to avoid precipitating pulmonary oedema, and supplemental oxygen. Emphasise thorough examination of concealed body areas (perineum, axillae, scalp) to identify the eschar. Educate travellers on personal protective measures and mite repellents.}}",
+    "prognosis": "{{Prognosis is uniformly excellent when appropriate antimicrobial therapy is administered early. Untreated or delayed cases carry substantial mortality due to multi-organ failure, circulatory collapse, or secondary bacterial infection. Full recovery without neurological or pulmonary deficits is typical following timely cure.}}",
+    "notes": "{{Search thoroughly for the eschar in hidden anatomical sites such as the groin, axillae, and behind the ears. Do not withhold empiric doxycycline while awaiting laboratory confirmation if scrub typhus is suspected.}}",
+    "filters": {
+      "etiology": [
+        "vector-borne",
+        "rickettsial",
+        "chigger"
+      ],
+      "clinical": [
+        "eschar",
+        "acute fever",
+        "headache",
+        "lymphadenopathy"
+      ],
+      "diagnosis": [
+        "eschar PCR",
+        "serology IFA",
+        "blood film"
+      ],
+      "treatment": [
+        "doxycycline",
+        "macrolide",
+        "tetracyclines"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "EXP1-melioidosis",
+    "name": "Melioidosis",
+    "etiology": [
+      "{{Burkholderia pseudomallei}}",
+      "{{Percutaneous inoculation through contaminated soil and surface water}}",
+      "{{Inhalation or aspiration of aerosolised contaminated mud or flood water}}"
+    ],
+    "pathogenesis": "{{Melioidosis is a severe, polymorphic environmental infection caused by the saprophytic Gram-negative bacterium Burkholderia pseudomallei. Following percutaneous inoculation, inhalation, or ingestion of contaminated soil or surface water, the pathogen invades non-phagocytic and phagocytic host cells. Utilising type III and type VI secretion systems, it escapes endosomes into the cytoplasm, polymerises host actin to form multinucleated giant cells, and spreads intercellularly while resisting complement-mediated lysis. The resulting intense cell-mediated inflammatory response leads to widespread microabscess formation, suppurative tissue destruction, severe sepsis, and potential latency with recrudescence years after primary exposure.}}",
+    "morphology": "{{Tissue pathology reveals widespread necrotising granulomas, suppurative microabscesses, and extensive tissue necrosis. Microscopic sections display characteristic large multinucleated giant cells containing intracellular Gram-negative bacilli demonstrating prominent bipolar 'safety-pin' staining on Wright-Giemsa or Wayson stains, surrounded by acute neutrophilic exudates.}}",
+    "clinicalFeatures": "{{Melioidosis presents across a broad spectrum ranging from localized skin abscesses to fulminant septic shock with multi-organ failure. The most common presentation is acute pneumonia with high fever, productive cough, pleuritic chest pain, and cavity formation. Visceral abscesses—frequently in the spleen, liver, and prostate—are characteristic hallmarks. Red flags include refractory septic shock, multi-lobar pulmonary consolidation, and neurological melioidosis (brainstem encephalitis). Patients with diabetes mellitus, chronic renal disease, or hazardous alcohol use are profoundly susceptible. In paediatric patients, localised suppurative parotitis is a classical distinctive presentation, typically presenting with unilateral facial swelling and fever without immediate bacteremia.}}",
+    "diagnosis": "{{Definitive diagnosis requires isolation of Burkholderia pseudomallei on culture from blood, sputum, urine, abscess pus, or throat swabs using selective media (e.g., Ashdown medium). Laboratory personnel must be alerted due to laboratory-acquired infection hazards. Polymerase chain reaction provides rapid detection in blood and tissues. Imaging, including contrast-enhanced computed tomography or abdominal ultrasonography, characteristically reveals multiple discreet 'honeycomb' or 'Swiss cheese' microabscesses within the spleen, liver, or prostate. Key differentials include tuberculosis, pyogenic abscesses, community-acquired pneumonia, and malaria.}}",
+    "treatment": "{{Management mandates a biphasic regimen consisting of prolonged initial intravenous therapy followed by an eradication phase to prevent relapse. The acute intensive phase requires high-dose intravenous carbapenems (e.g., meropenem) or extended-spectrum cephalosporins (e.g., ceftazidime) for at least two weeks, dose per local formulary/guideline (needs-review). Following clinical improvement, the oral eradication phase comprises oral sulfonamide combinations such as trimethoprim-sulfamethoxazole (co-trimoxazole) for a minimum of three months, dose per local formulary/guideline (needs-review). Adjuvant granulocyte colony-stimulating factor may be indicated in severe septic shock. Percutaneous drainage of large visceral or prostatic abscesses is often required.}}",
+    "management": "{{Admit all patients for inpatient intensive care monitoring during the initial phase. Perform systematic screening imaging (computed tomography of chest, abdomen, and pelvis) to identify occult visceral foci. Monitor full blood counts and renal function closely during prolonged co-trimoxazole therapy. Optimise glycaemic control in diabetic patients and reinforce strict adherence to eradicate latent intracellular bacteria.}}",
+    "prognosis": "{{Mortality remains substantial even with optimal therapy and is highest in severe septic shock. Recurrence or recrudescence can occur, largely driven by premature discontinuation of oral eradication therapy.}}",
+    "notes": "{{Alert the microbiology laboratory whenever melioidosis is suspected; Burkholderia pseudomallei is a high-risk biosafety pathogen that is easily misidentified as an environmental contaminant or Pseudomonas species on automated systems.}}",
+    "filters": {
+      "etiology": [
+        "soil-transmitted",
+        "bacterial",
+        "Burkholderia"
+      ],
+      "clinical": [
+        "visceral abscess",
+        "sepsis",
+        "parotitis",
+        "pneumonia"
+      ],
+      "diagnosis": [
+        "Ashdown culture",
+        "abdominal CT",
+        "safety-pin staining"
+      ],
+      "treatment": [
+        "ceftazidime",
+        "meropenem",
+        "co-trimoxazole"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "EXP1-melioidosis-PAEDS",
+    "name": "Melioidosis",
+    "etiology": [
+      "{{Burkholderia pseudomallei}}",
+      "{{Percutaneous inoculation through contaminated soil and surface water}}",
+      "{{Inhalation or aspiration of aerosolised contaminated mud or flood water}}"
+    ],
+    "pathogenesis": "{{Melioidosis is a severe, polymorphic environmental infection caused by the saprophytic Gram-negative bacterium Burkholderia pseudomallei. Following percutaneous inoculation, inhalation, or ingestion of contaminated soil or surface water, the pathogen invades non-phagocytic and phagocytic host cells. Utilising type III and type VI secretion systems, it escapes endosomes into the cytoplasm, polymerises host actin to form multinucleated giant cells, and spreads intercellularly while resisting complement-mediated lysis. The resulting intense cell-mediated inflammatory response leads to widespread microabscess formation, suppurative tissue destruction, severe sepsis, and potential latency with recrudescence years after primary exposure.}}",
+    "morphology": "{{Tissue pathology reveals widespread necrotising granulomas, suppurative microabscesses, and extensive tissue necrosis. Microscopic sections display characteristic large multinucleated giant cells containing intracellular Gram-negative bacilli demonstrating prominent bipolar 'safety-pin' staining on Wright-Giemsa or Wayson stains, surrounded by acute neutrophilic exudates.}}",
+    "clinicalFeatures": "{{Melioidosis presents across a broad spectrum ranging from localized skin abscesses to fulminant septic shock with multi-organ failure. The most common presentation is acute pneumonia with high fever, productive cough, pleuritic chest pain, and cavity formation. Visceral abscesses—frequently in the spleen, liver, and prostate—are characteristic hallmarks. Red flags include refractory septic shock, multi-lobar pulmonary consolidation, and neurological melioidosis (brainstem encephalitis). Patients with diabetes mellitus, chronic renal disease, or hazardous alcohol use are profoundly susceptible. In paediatric patients, localised suppurative parotitis is a classical distinctive presentation, typically presenting with unilateral facial swelling and fever without immediate bacteremia.}}",
+    "diagnosis": "{{Definitive diagnosis requires isolation of Burkholderia pseudomallei on culture from blood, sputum, urine, abscess pus, or throat swabs using selective media (e.g., Ashdown medium). Laboratory personnel must be alerted due to laboratory-acquired infection hazards. Polymerase chain reaction provides rapid detection in blood and tissues. Imaging, including contrast-enhanced computed tomography or abdominal ultrasonography, characteristically reveals multiple discreet 'honeycomb' or 'Swiss cheese' microabscesses within the spleen, liver, or prostate. Key differentials include tuberculosis, pyogenic abscesses, community-acquired pneumonia, and malaria.}}",
+    "treatment": "{{Management mandates a biphasic regimen consisting of prolonged initial intravenous therapy followed by an eradication phase to prevent relapse. The acute intensive phase requires high-dose intravenous carbapenems (e.g., meropenem) or extended-spectrum cephalosporins (e.g., ceftazidime) for at least two weeks, dose per local formulary/guideline (needs-review). Following clinical improvement, the oral eradication phase comprises oral sulfonamide combinations such as trimethoprim-sulfamethoxazole (co-trimoxazole) for a minimum of three months, dose per local formulary/guideline (needs-review). Adjuvant granulocyte colony-stimulating factor may be indicated in severe septic shock. Percutaneous drainage of large visceral or prostatic abscesses is often required.}}",
+    "management": "{{Admit all patients for inpatient intensive care monitoring during the initial phase. Perform systematic screening imaging (computed tomography of chest, abdomen, and pelvis) to identify occult visceral foci. Monitor full blood counts and renal function closely during prolonged co-trimoxazole therapy. Optimise glycaemic control in diabetic patients and reinforce strict adherence to eradicate latent intracellular bacteria.}}",
+    "prognosis": "{{Mortality remains substantial even with optimal therapy and is highest in severe septic shock. Recurrence or recrudescence can occur, largely driven by premature discontinuation of oral eradication therapy.}}",
+    "notes": "{{Alert the microbiology laboratory whenever melioidosis is suspected; Burkholderia pseudomallei is a high-risk biosafety pathogen that is easily misidentified as an environmental contaminant or Pseudomonas species on automated systems.}}",
+    "filters": {
+      "etiology": [
+        "soil-transmitted",
+        "bacterial",
+        "Burkholderia"
+      ],
+      "clinical": [
+        "visceral abscess",
+        "sepsis",
+        "parotitis",
+        "pneumonia"
+      ],
+      "diagnosis": [
+        "Ashdown culture",
+        "abdominal CT",
+        "safety-pin staining"
+      ],
+      "treatment": [
+        "ceftazidime",
+        "meropenem",
+        "co-trimoxazole"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "EXP1-prosthetic-joint-infection",
+    "name": "Prosthetic joint infection",
+    "etiology": [
+      "{{Staphylococcus aureus (including MRSA)}}",
+      "{{Coagulase-negative staphylococci (e.g., Staphylococcus epidermidis)}}",
+      "{{Streptococci, Enterococci, and aerobic Gram-negative bacilli}}",
+      "{{Cutibacterium acnes (especially in prosthetic shoulders)}}"
+    ],
+    "pathogenesis": "{{Prosthetic joint infection is a major complication of arthroplasty resulting from bacterial colonisation of an artificial joint prosthesis and surrounding periprosthetic tissue. Inoculation occurs intra-operatively through direct contamination, via early postoperative wound breakdown, or via late haematogenous seeding from transient bacteremias. Pathogens adhere to foreign biomaterials, secreting an extracellular polymeric matrix to construct an established biofilm. The biofilm phenotype substantially suppresses bacterial metabolic activity, impairs host phagocyte penetration, and shields microorganisms from systemic antimicrobial agents, leading to recalcitrant chronic inflammation, osteoclast activation, and periprosthetic osteolysis with implant loosening.}}",
+    "morphology": "{{Gross findings show thickened, hyperaemic synovial pseudocapsules with purulent or turbid fluid collections. Histopathology reveals acute periprosthetic membrane inflammation defined by dense neutrophilic sheets (greater than five neutrophils per high-power field in multiple fields), foreign body giant cells, and extensive microvascular thrombosis.}}",
+    "clinicalFeatures": "{{Prosthetic joint infection presents heterogeneously depending on the timing of onset and causative organism. Early acute infections (within three months of surgery) typically feature sudden joint pain, persistent surgical site erythema, wound dehiscence, purulent drainage, and systemic fever. Delayed or chronic infections (months to years post-implantation) manifest subtly with gradual progressive joint pain, mechanical instability, joint stiffness, and insidious implant loosening without prominent systemic signs. Red flags include a sinus tract communicating directly with the prosthesis, spreading periprosthetic cellulitis, and signs of systemic sepsis. An unexplained painful joint prosthesis must always be presumed infected until proven otherwise.}}",
+    "diagnosis": "{{Diagnosis combines clinical, serological, microbiological, and histopathological criteria. Serology demonstrates elevated serum C-reactive protein and erythrocyte sedimentation rate. Diagnostic arthrocentesis is essential prior to antibiotic administration; synovial fluid analysis demonstrates elevated leucocyte counts, neutrophil percentages, and elevated synovial biomarkers (e.g., alpha-defensin). Multiple intra-operative tissue biopsies (at least five specimens) for aerobic and anaerobic culture provide microbiological confirmation. Plain radiographs evaluate for periprosthetic lucency and implant migration. Differentials include aseptic implant loosening, periprosthetic fracture, adverse local tissue reaction to metal debris, and gout.}}",
+    "treatment": "{{Successful eradication necessitates integrated surgical intervention and targeted antimicrobial therapy. Surgical options encompass debridement, antibiotics, and implant retention (DAIR) for acute early infections, or one-stage or two-stage revision arthroplasty using temporary antibiotic-impregnated cement spacers for chronic infections. Empiric broad-spectrum intravenous therapy, such as glycopeptides (e.g., vancomycin) combined with broad-spectrum beta-lactams or cephalosporins, is initiated post-sampling, dose per local formulary/guideline (needs-review). Biofilm-active regimens, specifically rifamycins combined with fluoroquinolones for staphylococcal infections, are administered following surgical source control, dose per local formulary/guideline (needs-review). Chronic suppressive oral antibiotics are reserved for patients unfit for surgery.}}",
+    "management": "{{Manage within a multidisciplinary team involving orthopaedic surgeons, infectious disease physicians, and microbiologists. Monitor wound healing, mobility, and inflammatory markers serial weekly. Ensure deep tissue cultures are incubated for up to fourteen days to detect slow-growing organisms like Cutibacterium acnes. Supervise physiotherapy protocols tailored to whether an implant was retained or revised.}}",
+    "prognosis": "{{Infection control is often achieved with two-stage revision arthroplasty, but success falls with resistant organisms or delayed debridement. Recurrence can lead to chronic functional disability, repeated surgeries, joint arthrodesis, or permanent limb amputation.}}",
+    "notes": "{{Never start empiric antibiotics before synovial aspiration or intra-operative tissue collection unless the patient is in overt septic shock. A communicating sinus tract directly to the prosthesis is pathognomonic for infection.}}",
+    "filters": {
+      "etiology": [
+        "biofilm",
+        "staphylococcal",
+        "implant-related"
+      ],
+      "clinical": [
+        "joint pain",
+        "sinus tract",
+        "wound drainage",
+        "loosening"
+      ],
+      "diagnosis": [
+        "arthrocentesis",
+        "alpha-defensin",
+        "periprosthetic biopsy"
+      ],
+      "treatment": [
+        "revision arthroplasty",
+        "DAIR",
+        "rifamycin"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "EXP1-catheter-associated-urinary-tract-infection",
+    "name": "Catheter-associated urinary tract infection",
+    "etiology": [
+      "{{Escherichia coli}}",
+      "{{Klebsiella pneumoniae and Proteus mirabilis}}",
+      "{{Pseudomonas aeruginosa and Enterococcus species}}",
+      "{{Candida species (fungal colonization/infection)}}"
+    ],
+    "pathogenesis": "{{Catheter-associated urinary tract infection is a symptomatic infection of the urinary tract occurring in an individual with current or recent indwelling urinary catheterisation. Insertion of the catheter compromises normal urethral and bladder defence mechanisms. Microorganisms gain access via the intraluminal route through reflux of contaminated drainage bags or the extraluminal route along the mucosal-catheter interface. Bacteria attach to the catheter surface, elaborating an extracellular polymeric matrix that produces a protective biofilm. Biofilm-encased bacteria resist host immune clearance and antimicrobials; urease-producing organisms further generate struvite encrustations, leading to mucosal ulceration and invasive tissue infection.}}",
+    "morphology": "{{Bladder mucosa exhibits diffuse erythema, mucosal edema, submucosal haemorrhages, and neutrophilic infiltration within the lamina propria. The catheter surface demonstrates encrusted crystalline biofilms composed of struvite and calcium phosphate intermixed with dense bacterial colonies and desquamated urothelial debris.}}",
+    "clinicalFeatures": "{{Catheter-associated urinary tract infection presents with new or worsening systemic signs of infection in the presence of an indwelling catheter. Common clinical features include pyrexia, rigors, altered mental status or acute delirium in elderly patients, new costovertebral angle tenderness, suprapubic pain, or acute autonomic dysreflexia in spinal cord injury patients. Local symptoms like dysuria and frequency are typically absent while catheterised. Cloudy or malodorous urine alone does not distinguish infection from asymptomatic bacteriuria. Red flags include hemodynamic instability, refractory hypothermia, rigors, and signs of ascending pyelonephritis or uroseptic shock requiring immediate aggressive resuscitation.}}",
+    "diagnosis": "{{Diagnosis mandates the presence of systemic symptoms or signs compatible with urinary tract infection combined with significant bacteriuria in a catheterised patient. Urine specimens must be collected aseptically from the catheter sampling port after replacing the catheter, or from midstream urine if catheter was removed, never from the collection bag. Significant bacteriuria is defined by quantitative culture growth. Pyuria confirms inflammation but does not differentiate true infection from asymptomatic bacteriuria. Differentials include asymptomatic catheter-associated bacteriuria, catheter-related bladder spasm, non-urinary sources of sepsis, and acute bacterial prostatitis.}}",
+    "treatment": "{{The immediate priority is the removal or exchange of the indwelling catheter if it has been in place for more than two weeks, as biofilms protect pathogens from therapeutic eradication. Empiric antimicrobial therapy is guided by local resistance patterns and the patient’s clinical acuity. In non-severe presentations, oral or parenteral cephalosporins, aminopenicillins with beta-lactamase inhibitors, or fluoroquinolones are initiated, dose per local formulary/guideline (needs-review). Severe sepsis or uroseptic shock warrants broad-spectrum intravenous carbapenems, extended-spectrum beta-lactams, or aminoglycosides, dose per local formulary/guideline (needs-review). Therapy is subsequently streamlined according to antimicrobial susceptibility results for a duration of seven to fourteen days.}}",
+    "management": "{{Review the daily necessity of the urinary catheter; prompt removal remains the most effective preventive measure. Ensure closed drainage systems remain dependent and unkinked. Do not treat asymptomatic bacteriuria, as antimicrobial exposure promotes multi-drug resistance and Clostridioides difficile colitis. Monitor fluid balances, urine output, and renal function closely during systemic treatment.}}",
+    "prognosis": "{{Prognosis is generally favourable with prompt catheter exchange and appropriate antimicrobial therapy. Complications include secondary bloodstream infection, pyelonephritis, renal abscess, and uroseptic shock, which significantly increase morbidity and hospital length of stay, particularly in frail hospitalized patients.}}",
+    "notes": "{{Do not treat asymptomatic catheter-associated bacteriuria with antimicrobials. Always sample urine from a freshly placed catheter or sampling port, never directly from the collection bag. Re-evaluate catheter necessity on a daily clinical basis.}}",
+    "filters": {
+      "etiology": [
+        "nosocomial",
+        "biofilm",
+        "Gram-negative"
+      ],
+      "clinical": [
+        "fever",
+        "delirium",
+        "suprapubic pain",
+        "rigors"
+      ],
+      "diagnosis": [
+        "urine culture",
+        "catheter replacement",
+        "pyuria"
+      ],
+      "treatment": [
+        "catheter removal",
+        "cephalosporins",
+        "carbapenems"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "EXP1-central-line-associated-bloodstream-infection",
+    "name": "Central line-associated bloodstream infection",
+    "etiology": [
+      "{{Coagulase-negative staphylococci (e.g., Staphylococcus epidermidis)}}",
+      "{{Staphylococcus aureus (including MRSA)}}",
+      "{{Candida species (e.g., Candida albicans, Candida parapsilosis)}}",
+      "{{Enteric Gram-negative bacilli and Pseudomonas aeruginosa}}"
+    ],
+    "pathogenesis": "{{Central line-associated bloodstream infection is a primary bloodstream infection occurring in a patient with a central venous catheter in place within forty-eight hours of onset. Pathogens gain entry extraluminally via cutaneous microflora migration along the insertion tract, or intraluminally via contaminated hubs during fluid administration. Microorganisms adhere to the intravascular biomaterial, synthesising a protective biofilm. Detachment of microbial aggregates from the mature biofilm seeds the systemic circulation continuously, provoking severe inflammatory cascades, bacteremia, septic shock, and potential metastatic focal infections.}}",
+    "morphology": "{{Histopathological examination of explanted catheter segments reveals a dense fibrin sheath encasing the exterior and interior surfaces, populated by bacterial microcolonies and inflammatory cells embedded within an amorphous extracellular matrix. Catheter entry sites may exhibit epidermal necrosis and suppurative dermal inflammation.}}",
+    "clinicalFeatures": "{{Central line-associated bloodstream infection characteristically presents with sudden onset pyrexia, rigors, diaphoresis, and unexplained tachycardia or hypotension in a catheterised patient. Fever may coincide dramatically with the flushing of the catheter lumen or infusion of intravenous fluids. Signs of localized catheter infection, such as insertion site erythema, induration, warmth, or purulent exit-site discharge, are diagnostic when present but frequently absent. Red flags include refractory septic shock, multi-organ dysfunction, metastatic seeding (such as endocarditis, septic pulmonary emboli, or osteomyelitis), and persistent bacteremia. In neonates and paediatric patients, presentation often manifests non-specifically with lethargy, apnea, feed intolerance, temperature instability, and glucose dysregulation.}}",
+    "diagnosis": "{{Definitive diagnosis requires pairing blood cultures drawn simultaneously from the central line and a peripheral vein before starting antibiotics. Paired blood cultures demonstrating differential time to positivity (central line culture turning positive at least two hours before the peripheral set) confirm catheter-related infection. Alternatively, identical quantitative blood cultures showing three- to five-fold higher colony counts from the catheter lumen, or positive semi-quantitative tip cultures (greater than fifteen colony-forming units) upon removal, confirm the diagnosis. Differentials include secondary bloodstream infections from pneumonia or intra-abdominal sepsis, endocarditis, and infusion phlebitis.}}",
+    "treatment": "{{Empirical intravenous broad-spectrum antimicrobial therapy should be initiated immediately after blood culture collection. Initial coverage routinely includes a glycopeptide, such as vancomycin, combined with an antipseudomonal beta-lactam or carbapenem, dose per local formulary/guideline (needs-review). Empirical echinocandins are added if the patient is severely immunocompromised or receiving total parenteral nutrition. Prompt catheter removal is mandatory for infections involving Staphylococcus aureus, Pseudomonas aeruginosa, fungi (Candida), mycobacteria, or in cases of hemodynamic instability, persistent bacteremia beyond seventy-two hours, tunnel infection, or septic thrombosis. Antibiotic lock therapy may be considered only for uncomplicated infections in salvageable long-term lines.}}",
+    "management": "{{Obtain surveillance blood cultures every twenty-four to forty-eight hours until clearance is documented. Perform transthoracic or transoesophageal echocardiography to exclude infective endocarditis in all cases of Staphylococcus aureus or persistent candidemia. Re-evaluate central lines daily and remove all unnecessary vascular catheters. Implement strict aseptic catheter insertion bundles and chlorhexidine-impregnated dressings to prevent reinfection.}}",
+    "prognosis": "{{Attributable mortality is significant, rising substantially with delayed line removal in Staphylococcus aureus or fungal infections. Early catheter removal and appropriate antimicrobial therapy lead to clinical resolution in most cases without long-term metastatic sequelae.}}",
+    "notes": "{{Never ignore positive blood cultures growing Staphylococcus aureus or Candida species from a central line as contamination; always treat fully and remove the catheter. Ensure paired peripheral and central blood cultures are drawn prior to antibiotic administration.}}",
+    "filters": {
+      "etiology": [
+        "biofilm",
+        "catheter-related",
+        "staphylococcal",
+        "fungal"
+      ],
+      "clinical": [
+        "fever",
+        "rigors",
+        "hypotension",
+        "line flushing"
+      ],
+      "diagnosis": [
+        "differential time to positivity",
+        "paired blood cultures",
+        "catheter tip culture"
+      ],
+      "treatment": [
+        "catheter removal",
+        "vancomycin",
+        "echinocandins"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "EXP1-central-line-associated-bloodstream-infection-PAEDS",
+    "name": "Central line-associated bloodstream infection",
+    "etiology": [
+      "{{Coagulase-negative staphylococci (e.g., Staphylococcus epidermidis)}}",
+      "{{Staphylococcus aureus (including MRSA)}}",
+      "{{Candida species (e.g., Candida albicans, Candida parapsilosis)}}",
+      "{{Enteric Gram-negative bacilli and Pseudomonas aeruginosa}}"
+    ],
+    "pathogenesis": "{{Central line-associated bloodstream infection is a primary bloodstream infection occurring in a patient with a central venous catheter in place within forty-eight hours of onset. Pathogens gain entry extraluminally via cutaneous microflora migration along the insertion tract, or intraluminally via contaminated hubs during fluid administration. Microorganisms adhere to the intravascular biomaterial, synthesising a protective biofilm. Detachment of microbial aggregates from the mature biofilm seeds the systemic circulation continuously, provoking severe inflammatory cascades, bacteremia, septic shock, and potential metastatic focal infections.}}",
+    "morphology": "{{Histopathological examination of explanted catheter segments reveals a dense fibrin sheath encasing the exterior and interior surfaces, populated by bacterial microcolonies and inflammatory cells embedded within an amorphous extracellular matrix. Catheter entry sites may exhibit epidermal necrosis and suppurative dermal inflammation.}}",
+    "clinicalFeatures": "{{Central line-associated bloodstream infection characteristically presents with sudden onset pyrexia, rigors, diaphoresis, and unexplained tachycardia or hypotension in a catheterised patient. Fever may coincide dramatically with the flushing of the catheter lumen or infusion of intravenous fluids. Signs of localized catheter infection, such as insertion site erythema, induration, warmth, or purulent exit-site discharge, are diagnostic when present but frequently absent. Red flags include refractory septic shock, multi-organ dysfunction, metastatic seeding (such as endocarditis, septic pulmonary emboli, or osteomyelitis), and persistent bacteremia. In neonates and paediatric patients, presentation often manifests non-specifically with lethargy, apnea, feed intolerance, temperature instability, and glucose dysregulation.}}",
+    "diagnosis": "{{Definitive diagnosis requires pairing blood cultures drawn simultaneously from the central line and a peripheral vein before starting antibiotics. Paired blood cultures demonstrating differential time to positivity (central line culture turning positive at least two hours before the peripheral set) confirm catheter-related infection. Alternatively, identical quantitative blood cultures showing three- to five-fold higher colony counts from the catheter lumen, or positive semi-quantitative tip cultures (greater than fifteen colony-forming units) upon removal, confirm the diagnosis. Differentials include secondary bloodstream infections from pneumonia or intra-abdominal sepsis, endocarditis, and infusion phlebitis.}}",
+    "treatment": "{{Empirical intravenous broad-spectrum antimicrobial therapy should be initiated immediately after blood culture collection. Initial coverage routinely includes a glycopeptide, such as vancomycin, combined with an antipseudomonal beta-lactam or carbapenem, dose per local formulary/guideline (needs-review). Empirical echinocandins are added if the patient is severely immunocompromised or receiving total parenteral nutrition. Prompt catheter removal is mandatory for infections involving Staphylococcus aureus, Pseudomonas aeruginosa, fungi (Candida), mycobacteria, or in cases of hemodynamic instability, persistent bacteremia beyond seventy-two hours, tunnel infection, or septic thrombosis. Antibiotic lock therapy may be considered only for uncomplicated infections in salvageable long-term lines.}}",
+    "management": "{{Obtain surveillance blood cultures every twenty-four to forty-eight hours until clearance is documented. Perform transthoracic or transoesophageal echocardiography to exclude infective endocarditis in all cases of Staphylococcus aureus or persistent candidemia. Re-evaluate central lines daily and remove all unnecessary vascular catheters. Implement strict aseptic catheter insertion bundles and chlorhexidine-impregnated dressings to prevent reinfection.}}",
+    "prognosis": "{{Attributable mortality is significant, rising substantially with delayed line removal in Staphylococcus aureus or fungal infections. Early catheter removal and appropriate antimicrobial therapy lead to clinical resolution in most cases without long-term metastatic sequelae.}}",
+    "notes": "{{Never ignore positive blood cultures growing Staphylococcus aureus or Candida species from a central line as contamination; always treat fully and remove the catheter. Ensure paired peripheral and central blood cultures are drawn prior to antibiotic administration.}}",
+    "filters": {
+      "etiology": [
+        "biofilm",
+        "catheter-related",
+        "staphylococcal",
+        "fungal"
+      ],
+      "clinical": [
+        "fever",
+        "rigors",
+        "hypotension",
+        "line flushing"
+      ],
+      "diagnosis": [
+        "differential time to positivity",
+        "paired blood cultures",
+        "catheter tip culture"
+      ],
+      "treatment": [
+        "catheter removal",
+        "vancomycin",
+        "echinocandins"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "EXP1-dental-abscess",
+    "name": "Dental abscess",
+    "etiology": [
+      "{{Polymicrobial oral flora (Viridans group Streptococci)}}",
+      "{{Obligate oral anaerobes (Fusobacterium, Peptostreptococcus, Prevotella species)}}",
+      "{{Treponema species and occasional microaerophilic bacteria}}"
+    ],
+    "pathogenesis": "{{A dental abscess is an acute localised accumulation of pus within the tissues surrounding a tooth, predominantly occurring as a periapical or periodontal infection. Pathogenesis begins with dental caries or periodontal pocketing allowing oral microflora to breach enamel and dentine into the pulp chamber. Bacterial infection causes pulpitis and subsequent pulp necrosis. Microorganisms and their endotoxins extend through the apical foramen into the periapical alveolar bone. The ensuing acute neutrophilic immune response generates purulent liquefactive necrosis, accumulating under pressure within the bone before eroding cortical plates into adjacent fascial spaces and soft tissues.}}",
+    "morphology": "{{Histopathological examination shows a central zone of liquefactive tissue necrosis with dense aggregates of degenerating neutrophils (pus), surrounded by hyperaemic granulation tissue, chronic inflammatory cells, and peripheral fibrovascular proliferation. The adjacent alveolar bone demonstrates osteoclastic resorption and cortical perforation.}}",
+    "clinicalFeatures": "{{A dental abscess characteristically presents as severe, throbbing, localized toothache that often radiates to the jaw, ear, or neck, exacerbated by chewing, percussion, or thermal stimuli. Local examination reveals a tender, mobile tooth with fluctuant erythema and swelling of the adjacent alveolar gingiva or vestibular mucosa. Halitosis and foul taste are common. Red flags include spreading facial cellulitis, trismus (inability to open the mouth), elevation of the floor of the mouth, dysphagia, dysphonia, stridor, or bilateral submandibular swelling indicative of Ludwig's angina. Paediatric patients frequently present with high fever, irritability, facial cellulitis, and refusal of food or oral fluids.}}",
+    "diagnosis": "{{Diagnosis is primarily clinical, established through dental examination including visual inspection, gentle tooth percussion, and palpation of the alveolar sulcus and cervical lymph nodes. Intra-oral periapical or panoramic dental radiographs reveal periapical radiolucency, tooth decay, or alveolar bone loss, although early bone changes may be subtle. Contrast-enhanced computed tomography of the neck is indicated if deep fascial space extension, trismus, or Ludwig's angina is suspected. Differentials include pulpitis without abscess, pericoronitis, temporomandibular joint dysfunction, salivary gland infections (sialadenitis), and facial osteomyelitis.}}",
+    "treatment": "{{The definitive cornerstone of treatment is immediate surgical drainage and removal of the infectious source; antibiotics are an adjunct, not a substitute. Definitive treatment requires urgent dental referral for root canal therapy, tooth extraction, or intra-oral incision and drainage. Systemic antimicrobial therapy is indicated only for systemic involvement, spreading cellulitis, deep fascial space spread, or immunocompromised status. When indicated, empirical coverage includes oral aminopenicillins (such as amoxicillin or co-amoxiclav) or a combination of phenoxymethylpenicillin and a nitroimidazole (metronidazole), dose per local formulary/guideline (needs-review). Macrolides or lincosamides (such as clindamycin) serve as alternatives in penicillin allergy, dose per local formulary/guideline (needs-review).}}",
+    "management": "{{Arrange immediate same-day dental surgical assessment for decompression. Provide robust analgesia with non-steroidal anti-inflammatory drugs and paracetamol. In patients demonstrating airway compromise, deep fascial neck extension, or severe trismus, initiate immediate emergency airway evaluation and admit for urgent maxillofacial surgical intervention with intravenous antimicrobials. Emphasise long-term preventative oral hygiene.}}",
+    "prognosis": "{{Prognosis is excellent following timely dental drainage or extraction, with rapid symptom resolution and soft-tissue healing. Delays can lead to life-threatening complications, including Ludwig’s angina, descending necrotising mediastinitis, cavernous sinus thrombosis, or systemic sepsis.}}",
+    "notes": "{{Antibiotics cannot cure a dental abscess without operative drainage or tooth extraction. Any signs of airway compromise, floor of mouth elevation, or inability to swallow secretions demand emergency airway management and maxillofacial surgical admission.}}",
+    "filters": {
+      "etiology": [
+        "polymicrobial",
+        "odontogenic",
+        "anaerobic"
+      ],
+      "clinical": [
+        "toothache",
+        "facial swelling",
+        "trismus",
+        "gingival swelling"
+      ],
+      "diagnosis": [
+        "dental radiograph",
+        "percussion test",
+        "neck CT"
+      ],
+      "treatment": [
+        "dental extraction",
+        "incision and drainage",
+        "amoxicillin"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "EXP1-dental-abscess-PAEDS",
+    "name": "Dental abscess",
+    "etiology": [
+      "{{Polymicrobial oral flora (Viridans group Streptococci)}}",
+      "{{Obligate oral anaerobes (Fusobacterium, Peptostreptococcus, Prevotella species)}}",
+      "{{Treponema species and occasional microaerophilic bacteria}}"
+    ],
+    "pathogenesis": "{{A dental abscess is an acute localised accumulation of pus within the tissues surrounding a tooth, predominantly occurring as a periapical or periodontal infection. Pathogenesis begins with dental caries or periodontal pocketing allowing oral microflora to breach enamel and dentine into the pulp chamber. Bacterial infection causes pulpitis and subsequent pulp necrosis. Microorganisms and their endotoxins extend through the apical foramen into the periapical alveolar bone. The ensuing acute neutrophilic immune response generates purulent liquefactive necrosis, accumulating under pressure within the bone before eroding cortical plates into adjacent fascial spaces and soft tissues.}}",
+    "morphology": "{{Histopathological examination shows a central zone of liquefactive tissue necrosis with dense aggregates of degenerating neutrophils (pus), surrounded by hyperaemic granulation tissue, chronic inflammatory cells, and peripheral fibrovascular proliferation. The adjacent alveolar bone demonstrates osteoclastic resorption and cortical perforation.}}",
+    "clinicalFeatures": "{{A dental abscess characteristically presents as severe, throbbing, localized toothache that often radiates to the jaw, ear, or neck, exacerbated by chewing, percussion, or thermal stimuli. Local examination reveals a tender, mobile tooth with fluctuant erythema and swelling of the adjacent alveolar gingiva or vestibular mucosa. Halitosis and foul taste are common. Red flags include spreading facial cellulitis, trismus (inability to open the mouth), elevation of the floor of the mouth, dysphagia, dysphonia, stridor, or bilateral submandibular swelling indicative of Ludwig's angina. Paediatric patients frequently present with high fever, irritability, facial cellulitis, and refusal of food or oral fluids.}}",
+    "diagnosis": "{{Diagnosis is primarily clinical, established through dental examination including visual inspection, gentle tooth percussion, and palpation of the alveolar sulcus and cervical lymph nodes. Intra-oral periapical or panoramic dental radiographs reveal periapical radiolucency, tooth decay, or alveolar bone loss, although early bone changes may be subtle. Contrast-enhanced computed tomography of the neck is indicated if deep fascial space extension, trismus, or Ludwig's angina is suspected. Differentials include pulpitis without abscess, pericoronitis, temporomandibular joint dysfunction, salivary gland infections (sialadenitis), and facial osteomyelitis.}}",
+    "treatment": "{{The definitive cornerstone of treatment is immediate surgical drainage and removal of the infectious source; antibiotics are an adjunct, not a substitute. Definitive treatment requires urgent dental referral for root canal therapy, tooth extraction, or intra-oral incision and drainage. Systemic antimicrobial therapy is indicated only for systemic involvement, spreading cellulitis, deep fascial space spread, or immunocompromised status. When indicated, empirical coverage includes oral aminopenicillins (such as amoxicillin or co-amoxiclav) or a combination of phenoxymethylpenicillin and a nitroimidazole (metronidazole), dose per local formulary/guideline (needs-review). Macrolides or lincosamides (such as clindamycin) serve as alternatives in penicillin allergy, dose per local formulary/guideline (needs-review).}}",
+    "management": "{{Arrange immediate same-day dental surgical assessment for decompression. Provide robust analgesia with non-steroidal anti-inflammatory drugs and paracetamol. In patients demonstrating airway compromise, deep fascial neck extension, or severe trismus, initiate immediate emergency airway evaluation and admit for urgent maxillofacial surgical intervention with intravenous antimicrobials. Emphasise long-term preventative oral hygiene.}}",
+    "prognosis": "{{Prognosis is excellent following timely dental drainage or extraction, with rapid symptom resolution and soft-tissue healing. Delays can lead to life-threatening complications, including Ludwig’s angina, descending necrotising mediastinitis, cavernous sinus thrombosis, or systemic sepsis.}}",
+    "notes": "{{Antibiotics cannot cure a dental abscess without operative drainage or tooth extraction. Any signs of airway compromise, floor of mouth elevation, or inability to swallow secretions demand emergency airway management and maxillofacial surgical admission.}}",
+    "filters": {
+      "etiology": [
+        "polymicrobial",
+        "odontogenic",
+        "anaerobic"
+      ],
+      "clinical": [
+        "toothache",
+        "facial swelling",
+        "trismus",
+        "gingival swelling"
+      ],
+      "diagnosis": [
+        "dental radiograph",
+        "percussion test",
+        "neck CT"
+      ],
+      "treatment": [
+        "dental extraction",
+        "incision and drainage",
+        "amoxicillin"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "EXP1-epididymo-orchitis",
+    "name": "Epididymo-orchitis",
+    "etiology": [
+      "{{Chlamydia trachomatis (common in males under 35 years)}}",
+      "{{Neisseria gonorrhoeae (sexually transmitted)}}",
+      "{{Enteric coliforms (e.g., Escherichia coli, Proteus species in older men or post-instrumentation)}}",
+      "{{Mumps virus and other viral etiologies (less common)}}"
+    ],
+    "pathogenesis": "{{Epididymo-orchitis is an acute inflammatory and infectious condition affecting the epididymis and contiguous testis. Pathogenesis typically arises from retrograde ascent of infected urine or urethral secretions via the prostatic urethra and vas deferens into the epididymal ductules. In younger males, sexually acquired urethritis pathogens drive infection, whereas in older men, urinary tract outflow obstruction or catheterisation facilitates enteric pathogen migration. Intense neutrophilic inflammation causes ductal congestion, tissue oedema, and microvascular ischaemia. Without control, inflammation spreads contiguously to the testicular parenchyma, resulting in interstitial hemorrhage, testicular infarction, or abscess formation.}}",
+    "morphology": "{{Gross examination shows an enlarged, tense, congestive epididymis and testis with overlying tunica vaginalis fibrinous exudates or reactive hydrocele. Histology demonstrates acute suppurative inflammation with marked neutrophilic infiltration of epididymal tubules, interstitial oedema, vascular congestion, focal microabscesses, and secondary seminiferous tubule necrosis.}}",
+    "clinicalFeatures": "{{Epididymo-orchitis classically presents with acute or subacute unilateral scrotal pain and swelling that develops over several hours to days, frequently radiating along the spermatic cord into the ipsilateral groin or lower abdomen. Associated symptoms include dysuria, urinary frequency, pyrexia, and urethral discharge. Physical examination reveals an enlarged, tender epididymis that may become indistinguishable from the testis as swelling progresses, along with scrotal wall erythema and an elevated, reactive hydrocele. Prehn's sign (pain relief on testicular elevation) is notoriously unreliable. Red flags include sudden-onset severe pain, absent cremasteric reflex, hard testicular mass, or systemic toxicity.}}",
+    "diagnosis": "{{The critical initial priority is ruling out testicular torsion, an emergency requiring surgical exploration if cannot be unequivocally excluded. Urgent colour Doppler ultrasonography demonstrates increased epididymal and testicular blood flow, excluding testicular torsion (which shows decreased or absent flow) and detecting complications like abscess or testicular infarction. First-void urine nucleic acid amplification tests for Chlamydia trachomatis and Neisseria gonorrhoeae, alongside midstream urine culture, identify the offending pathogen. Urethral swabs evaluate for purulent urethritis. Differentials include testicular torsion, torsion of the testicular appendix, scrotal abscess, testicular tumour, and strangulated hernia.}}",
+    "treatment": "{{Empirical antimicrobial chemotherapy is started promptly and tailored to the patient’s age and sexual history. In younger sexually active males suspected of sexually transmitted infection, treatment comprises a single intramuscular dose of a third-generation cephalosporin (such as ceftriaxone) combined with oral tetracyclines (such as doxycycline), dose per local formulary/guideline (needs-review). In older men or those with enteric pathogen risk, an oral fluoroquinolone or co-amoxiclav is preferred, dose per local formulary/guideline (needs-review). Analgesia with non-steroidal anti-inflammatory drugs, scrotal elevation, and bed rest are essential supportive measures. Sexual partners must be notified and treated if sexually transmitted pathogens are identified.}}",
+    "management": "{{Instruct the patient to avoid strenuous physical exertion and sexual activity until acute inflammation settles. Re-evaluate within forty-eight to seventy-two hours; lack of clinical improvement mandates repeat ultrasound evaluation to rule out testicular abscess or ischaemic infarction. For sexually acquired infections, trace and treat sexual contacts. In older men, investigate for underlying bladder outflow obstruction after infection resolves.}}",
+    "prognosis": "{{Prognosis is generally excellent with rapid antimicrobial treatment and supportive care, leading to complete recovery within two to four weeks. Potential complications include chronic epididymal pain, testicular atrophy, abscess formation requiring surgical drainage or orchidectomy, and impaired fertility from ductal fibrosis.}}",
+    "notes": "{{Always consider testicular torsion in any acute scrotal pain presentation; never rely on Prehn's sign or ultrasound to rule out torsion if clinical suspicion remains high—prompt surgical exploration is mandatory.}}",
+    "filters": {
+      "etiology": [
+        "sexually transmitted",
+        "enteric",
+        "ascending"
+      ],
+      "clinical": [
+        "scrotal pain",
+        "epididymal swelling",
+        "dysuria",
+        "fever"
+      ],
+      "diagnosis": [
+        "Doppler ultrasound",
+        "urine NAAT",
+        "urine culture"
+      ],
+      "treatment": [
+        "ceftriaxone",
+        "doxycycline",
+        "fluoroquinolone",
+        "scrotal support"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "EXP1-toxic-shock-syndrome",
+    "name": "Toxic shock syndrome",
+    "etiology": [
+      "{{Staphylococcus aureus exotoxins, primarily Toxic Shock Syndrome Toxin-1 (TSST-1) and enterotoxins}}",
+      "{{Streptococcus pyogenes (Group A Streptococcus) pyrogenic exotoxins, including SpeA, SpeB, and SpeC}}",
+      "{{Associated risk factors including prolonged superabsorbent tampon usage, barrier contraceptives, surgical wound infections, postpartum state, or soft tissue trauma}}"
+    ],
+    "pathogenesis": "{{Toxic shock syndrome is an acute, toxin-mediated systemic inflammatory disorder characterized by massive, uncontrolled cytokine release. Bacterial superantigens bypass conventional antigen processing by binding directly and simultaneously to major histocompatibility complex (MHC) class II molecules on antigen-presenting cells and the variable beta domain of T-cell receptors. This interaction bypasses normal antigen-specific restriction, causing polyclonal activation of up to twenty percent of circulating T lymphocytes. The subsequent massive release of pro-inflammatory cytokines, including interleukin-1, interleukin-2, interleukin-6, tumor necrosis factor-alpha, and interferon-gamma, leads to extensive capillary endothelial leakage, profound vasodilation, refractory distributive shock, and multi-organ failure.}}",
+    "morphology": "{{Histopathologic evaluation of involved skin reveals subepidermal edema, focal necrosis of keratinocytes, and perivascular mononuclear and neutrophilic inflammatory infiltrates within the dermis. Late-stage cutaneous changes demonstrate extensive separation of the stratum corneum with full-thickness desquamation. Affected internal organs demonstrate non-specific changes of septic shock, including microthrombi formation, capillary congestion, ischemic necrosis, and interstitial edema.}}",
+    "clinicalFeatures": "{{Toxic shock syndrome presents with sudden-onset high fever, profound hypotension, and a diffuse, blanching erythematous macular erythroderma resembling a severe sunburn. Accompanying constitutional and systemic features include severe myalgias, nausea, profuse watery diarrhea, vomiting, headache, altered mental status, and mucosal hyperemia such as strawberry tongue or conjunctival injection. Multi-organ failure manifests as acute renal failure, hepatic injury, thrombocytopenia, and acute respiratory distress syndrome. Convalescent full-thickness desquamation characteristically develops one to two weeks following illness onset, prominently involving the palms and soles.}}",
+    "diagnosis": "{{Diagnostic evaluation is based on established clinical case definitions requiring fever, hypotension, diffuse erythroderma with subsequent desquamation, and evidence of multi-organ involvement across three or more organ systems. Laboratory testing demonstrates marked leukocytosis with left shift or leukopenia, severe thrombocytopenia, elevated blood urea nitrogen and serum creatinine, elevated transaminases, elevated serum creatine kinase, and abnormal coagulation parameters. Aerobic and anaerobic blood, mucosal, and wound cultures must be collected; blood cultures are frequently positive in streptococcal toxic shock syndrome but are usually sterile in staphylococcal cases. Molecular testing, such as polymerase chain reaction for superantigen toxin genes, provides supportive confirmation.}}",
+    "treatment": "{{Initial management requires aggressive intravenous isotonic crystalloid fluid resuscitation combined with immediate empiric broad-spectrum antimicrobial therapy per local formulary guidelines, typically utilizing a bactericidal cell-wall-active agent such as an antistaphylococcal penicillin, carbapenem, or glycopeptide combined with a protein synthesis inhibitor such as clindamycin to rapidly suppress superantigen synthesis. Adjunctive intravenous immunoglobulin may be administered to neutralize circulating superantigen toxins in severe or refractory disease according to local protocols. Emergent source control is vital and involves removal of foreign bodies such as retained tampons, alongside urgent surgical exploration, drainage, or debridement of infected wounds and necrotizing soft-tissue foci.}}",
+    "management": "{{Critical care management focuses on intensive care unit admission with continuous invasive hemodynamic monitoring, central venous access, and early administration of vasopressors such as norepinephrine for fluid-refractory distributive shock. Supportive interventions include invasive mechanical ventilation for acute respiratory distress syndrome, continuous renal replacement therapy for acute tubular necrosis, and blood product transfusion for profound coagulopathy or thrombocytopenia. Patients require regular assessment of wound sites for progressive infection and daily microbiological review to de-escalate antimicrobial therapy once culture and susceptibility data are confirmed.}}",
+    "prognosis": "{{Prognosis varies considerably depending on the offending microorganism, with staphylococcal toxic shock syndrome associated with a mortality rate of approximately three to five percent, whereas streptococcal toxic shock syndrome carries a mortality rate of thirty to fifty percent or higher due to associated invasive soft-tissue destruction. Survivors are at risk for post-critical illness syndrome, chronic renal impairment, amputations from peripheral ischemia, and potential disease recurrence if protective neutralising antitoxin antibodies fail to develop.}}",
+    "notes": "{{Streptococcal toxic shock syndrome typically occurs secondary to invasive soft-tissue infections such as necrotizing fasciitis or cellulitis with positive blood cultures, whereas staphylococcal toxic shock syndrome is predominantly a mucosal or localized colonization phenomenon without frank bacteremia.}}",
+    "filters": {
+      "etiology": [],
+      "clinical": [],
+      "diagnosis": [],
+      "treatment": []
+    },
+    "population": "adult"
+  },
+  {
+    "id": "EXP1-toxic-shock-syndrome-PAEDS",
+    "name": "Toxic shock syndrome",
+    "etiology": [
+      "{{Staphylococcus aureus exotoxins, primarily Toxic Shock Syndrome Toxin-1 (TSST-1) and enterotoxins}}",
+      "{{Streptococcus pyogenes (Group A Streptococcus) pyrogenic exotoxins, including SpeA, SpeB, and SpeC}}",
+      "{{Associated risk factors including prolonged superabsorbent tampon usage, barrier contraceptives, surgical wound infections, postpartum state, or soft tissue trauma}}"
+    ],
+    "pathogenesis": "{{Toxic shock syndrome is an acute, toxin-mediated systemic inflammatory disorder characterized by massive, uncontrolled cytokine release. Bacterial superantigens bypass conventional antigen processing by binding directly and simultaneously to major histocompatibility complex (MHC) class II molecules on antigen-presenting cells and the variable beta domain of T-cell receptors. This interaction bypasses normal antigen-specific restriction, causing polyclonal activation of up to twenty percent of circulating T lymphocytes. The subsequent massive release of pro-inflammatory cytokines, including interleukin-1, interleukin-2, interleukin-6, tumor necrosis factor-alpha, and interferon-gamma, leads to extensive capillary endothelial leakage, profound vasodilation, refractory distributive shock, and multi-organ failure.}}",
+    "morphology": "{{Histopathologic evaluation of involved skin reveals subepidermal edema, focal necrosis of keratinocytes, and perivascular mononuclear and neutrophilic inflammatory infiltrates within the dermis. Late-stage cutaneous changes demonstrate extensive separation of the stratum corneum with full-thickness desquamation. Affected internal organs demonstrate non-specific changes of septic shock, including microthrombi formation, capillary congestion, ischemic necrosis, and interstitial edema.}}",
+    "clinicalFeatures": "{{Toxic shock syndrome presents with sudden-onset high fever, profound hypotension, and a diffuse, blanching erythematous macular erythroderma resembling a severe sunburn. Accompanying constitutional and systemic features include severe myalgias, nausea, profuse watery diarrhea, vomiting, headache, altered mental status, and mucosal hyperemia such as strawberry tongue or conjunctival injection. Multi-organ failure manifests as acute renal failure, hepatic injury, thrombocytopenia, and acute respiratory distress syndrome. Convalescent full-thickness desquamation characteristically develops one to two weeks following illness onset, prominently involving the palms and soles.}}",
+    "diagnosis": "{{Diagnostic evaluation is based on established clinical case definitions requiring fever, hypotension, diffuse erythroderma with subsequent desquamation, and evidence of multi-organ involvement across three or more organ systems. Laboratory testing demonstrates marked leukocytosis with left shift or leukopenia, severe thrombocytopenia, elevated blood urea nitrogen and serum creatinine, elevated transaminases, elevated serum creatine kinase, and abnormal coagulation parameters. Aerobic and anaerobic blood, mucosal, and wound cultures must be collected; blood cultures are frequently positive in streptococcal toxic shock syndrome but are usually sterile in staphylococcal cases. Molecular testing, such as polymerase chain reaction for superantigen toxin genes, provides supportive confirmation.}}",
+    "treatment": "{{Initial management requires aggressive intravenous isotonic crystalloid fluid resuscitation combined with immediate empiric broad-spectrum antimicrobial therapy per local formulary guidelines, typically utilizing a bactericidal cell-wall-active agent such as an antistaphylococcal penicillin, carbapenem, or glycopeptide combined with a protein synthesis inhibitor such as clindamycin to rapidly suppress superantigen synthesis. Adjunctive intravenous immunoglobulin may be administered to neutralize circulating superantigen toxins in severe or refractory disease according to local protocols. Emergent source control is vital and involves removal of foreign bodies such as retained tampons, alongside urgent surgical exploration, drainage, or debridement of infected wounds and necrotizing soft-tissue foci.}}",
+    "management": "{{Critical care management focuses on intensive care unit admission with continuous invasive hemodynamic monitoring, central venous access, and early administration of vasopressors such as norepinephrine for fluid-refractory distributive shock. Supportive interventions include invasive mechanical ventilation for acute respiratory distress syndrome, continuous renal replacement therapy for acute tubular necrosis, and blood product transfusion for profound coagulopathy or thrombocytopenia. Patients require regular assessment of wound sites for progressive infection and daily microbiological review to de-escalate antimicrobial therapy once culture and susceptibility data are confirmed.}}",
+    "prognosis": "{{Prognosis varies considerably depending on the offending microorganism, with staphylococcal toxic shock syndrome associated with a mortality rate of approximately three to five percent, whereas streptococcal toxic shock syndrome carries a mortality rate of thirty to fifty percent or higher due to associated invasive soft-tissue destruction. Survivors are at risk for post-critical illness syndrome, chronic renal impairment, amputations from peripheral ischemia, and potential disease recurrence if protective neutralising antitoxin antibodies fail to develop.}}",
+    "notes": "{{Streptococcal toxic shock syndrome typically occurs secondary to invasive soft-tissue infections such as necrotizing fasciitis or cellulitis with positive blood cultures, whereas staphylococcal toxic shock syndrome is predominantly a mucosal or localized colonization phenomenon without frank bacteremia.}}",
+    "filters": {
+      "etiology": [],
+      "clinical": [],
+      "diagnosis": [],
+      "treatment": []
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "EXP1-invasive-aspergillosis",
+    "name": "Invasive aspergillosis",
+    "etiology": [
+      "{{Aspergillus fumigatus as the predominant etiologic opportunistic mold}}",
+      "{{Non-fumigatus Aspergillus species including Aspergillus flavus, Aspergillus terreus, and Aspergillus niger}}",
+      "{{Host immunocompromise factors including prolonged profound neutropenia, allogeneic hematopoietic stem cell transplantation, solid organ transplantation, and prolonged high-dose glucocorticoid therapy}}"
+    ],
+    "pathogenesis": "{{Invasive aspergillosis is a life-threatening, progressive fungal disease initiated by the inhalation of microscopic airborne fungal conidia into the distal respiratory tract. In immunocompetent hosts, alveolar macrophages eliminate conidia and circulating neutrophils kill hyphae; in severely immunocompromised individuals, conidia evade host defenses, germinate, and form invasive vegetative hyphae. Hyphae exhibit prominent angioinvasion, penetrating pulmonary arterial walls and causing mechanical occlusion, localized thrombosis, extensive coagulative necrosis, and tissue infarction. From the lungs, angioinvasive fungal elements can disseminate hematogenously across the endothelium to secondary sites, including the central nervous system, heart, kidneys, and skin.}}",
+    "morphology": "{{Microscopic analysis of tissue biopsy specimens demonstrates narrow, uniform, septate hyphae measuring three to six micrometers in width that characteristically display dichotomous, acute-angle (forty-five-degree) branching. Special fungal stains, including Grocott-Gomori methenamine silver (GMS) and periodic acid-Schiff (PAS), clearly delineate angioinvasive hyphal networks infiltrating blood vessel lumens, accompanied by surrounding transmural ischemic necrosis and minimal inflammatory infiltrate in neutropenic tissue.}}",
+    "clinicalFeatures": "{{Invasive aspergillosis presents most frequently as invasive pulmonary disease characterized by persistent or recurrent fever refractory to broad-spectrum antibacterial therapy, non-productive cough, pleuritic chest pain, progressive dyspnea, and hemoptysis, which may range from mild streaking to fatal massive pulmonary hemorrhage. Extrapulmonary dissemination presents with manifestations dependent on target organs, such as focal neurological deficits, altered mental state, and seizures in cerebral aspergillosis, painful necrotic skin papules with central ulceration or eschar in cutaneous dissemination, or severe facial pain and proptosis in sino-orbital invasion.}}",
+    "diagnosis": "{{Diagnostic evaluation incorporates high-resolution computed tomography of the chest, which classically demonstrates nodular lesions surrounded by ground-glass attenuation reflecting alveolar hemorrhage (the halo sign) in early neutropenic disease, progressing to cavitary lesions with air crescent signs upon neutrophil recovery. Laboratory evaluation includes serum and bronchoalveolar lavage fluid galactomannan enzyme immunoassay, along with serum beta-D-glucan assay. Definitive diagnosis requires histopathologic documentation of dichotomously branching septate hyphae in biopsy specimens and recovery of Aspergillus species on fungal culture, supplemented by respiratory tract Aspergillus polymerase chain reaction assays.}}",
+    "treatment": "{{Primary targeted pharmacotherapy consists of extended-spectrum triazole antifungal therapy, with intravenous or oral voriconazole or isavuconazole designated as the preferred first-line class per local formulary guidelines. Alternative or rescue systemic antifungal agents include lipid formulations of amphotericin B or echinocandins such as caspofungin, indicated in cases of triazole intolerance, severe drug interactions, or refractory infection. Urgent surgical intervention, including anatomic pulmonary resection or wide debridement of infected paranasal sinuses, is indicated for invasive disease causing life-threatening hemoptysis, lesions abutting major thoracic vessels, or necrotic Sino-cranial invasion.}}",
+    "management": "{{Clinical management requires therapeutic drug monitoring for voriconazole to balance antifungal efficacy against neurotoxicity and hepatotoxicity, alongside serial assessments of liver function, renal function, and electrocardiography for QTc interval changes. Reversal or reduction of immunosuppressive therapies, coupled with the administration of granulocyte colony-stimulating factors to shorten neutropenia duration, should be pursued whenever feasible. Serial monitoring of serum galactomannan levels and repeat cross-sectional imaging are recommended to assess therapeutic response and determine the required duration of antifungal therapy.}}",
+    "prognosis": "{{Prognosis remains guarded, with overall mortality rates ranging from thirty to eighty percent depending on the rapidity of diagnosis, the host's underlying immune state, and the anatomical extent of disease. Central nervous system involvement, persistent neutropenia, and severe graft-versus-host disease are associated with poor clinical outcomes and treatment failure.}}",
+    "notes": "{{Aspergillus terreus exhibits intrinsic resistance to amphotericin B formulations; identification of this species necessitates the immediate use of triazole or echinocandin-based therapeutic regimens.}}",
+    "filters": {
+      "etiology": [],
+      "clinical": [],
+      "diagnosis": [],
+      "treatment": []
+    },
+    "population": "adult"
+  },
+  {
+    "id": "EXP1-invasive-aspergillosis-PAEDS",
+    "name": "Invasive aspergillosis",
+    "etiology": [
+      "{{Aspergillus fumigatus as the predominant etiologic opportunistic mold}}",
+      "{{Non-fumigatus Aspergillus species including Aspergillus flavus, Aspergillus terreus, and Aspergillus niger}}",
+      "{{Host immunocompromise factors including prolonged profound neutropenia, allogeneic hematopoietic stem cell transplantation, solid organ transplantation, and prolonged high-dose glucocorticoid therapy}}"
+    ],
+    "pathogenesis": "{{Invasive aspergillosis is a life-threatening, progressive fungal disease initiated by the inhalation of microscopic airborne fungal conidia into the distal respiratory tract. In immunocompetent hosts, alveolar macrophages eliminate conidia and circulating neutrophils kill hyphae; in severely immunocompromised individuals, conidia evade host defenses, germinate, and form invasive vegetative hyphae. Hyphae exhibit prominent angioinvasion, penetrating pulmonary arterial walls and causing mechanical occlusion, localized thrombosis, extensive coagulative necrosis, and tissue infarction. From the lungs, angioinvasive fungal elements can disseminate hematogenously across the endothelium to secondary sites, including the central nervous system, heart, kidneys, and skin.}}",
+    "morphology": "{{Microscopic analysis of tissue biopsy specimens demonstrates narrow, uniform, septate hyphae measuring three to six micrometers in width that characteristically display dichotomous, acute-angle (forty-five-degree) branching. Special fungal stains, including Grocott-Gomori methenamine silver (GMS) and periodic acid-Schiff (PAS), clearly delineate angioinvasive hyphal networks infiltrating blood vessel lumens, accompanied by surrounding transmural ischemic necrosis and minimal inflammatory infiltrate in neutropenic tissue.}}",
+    "clinicalFeatures": "{{Invasive aspergillosis presents most frequently as invasive pulmonary disease characterized by persistent or recurrent fever refractory to broad-spectrum antibacterial therapy, non-productive cough, pleuritic chest pain, progressive dyspnea, and hemoptysis, which may range from mild streaking to fatal massive pulmonary hemorrhage. Extrapulmonary dissemination presents with manifestations dependent on target organs, such as focal neurological deficits, altered mental state, and seizures in cerebral aspergillosis, painful necrotic skin papules with central ulceration or eschar in cutaneous dissemination, or severe facial pain and proptosis in sino-orbital invasion.}}",
+    "diagnosis": "{{Diagnostic evaluation incorporates high-resolution computed tomography of the chest, which classically demonstrates nodular lesions surrounded by ground-glass attenuation reflecting alveolar hemorrhage (the halo sign) in early neutropenic disease, progressing to cavitary lesions with air crescent signs upon neutrophil recovery. Laboratory evaluation includes serum and bronchoalveolar lavage fluid galactomannan enzyme immunoassay, along with serum beta-D-glucan assay. Definitive diagnosis requires histopathologic documentation of dichotomously branching septate hyphae in biopsy specimens and recovery of Aspergillus species on fungal culture, supplemented by respiratory tract Aspergillus polymerase chain reaction assays.}}",
+    "treatment": "{{Primary targeted pharmacotherapy consists of extended-spectrum triazole antifungal therapy, with intravenous or oral voriconazole or isavuconazole designated as the preferred first-line class per local formulary guidelines. Alternative or rescue systemic antifungal agents include lipid formulations of amphotericin B or echinocandins such as caspofungin, indicated in cases of triazole intolerance, severe drug interactions, or refractory infection. Urgent surgical intervention, including anatomic pulmonary resection or wide debridement of infected paranasal sinuses, is indicated for invasive disease causing life-threatening hemoptysis, lesions abutting major thoracic vessels, or necrotic Sino-cranial invasion.}}",
+    "management": "{{Clinical management requires therapeutic drug monitoring for voriconazole to balance antifungal efficacy against neurotoxicity and hepatotoxicity, alongside serial assessments of liver function, renal function, and electrocardiography for QTc interval changes. Reversal or reduction of immunosuppressive therapies, coupled with the administration of granulocyte colony-stimulating factors to shorten neutropenia duration, should be pursued whenever feasible. Serial monitoring of serum galactomannan levels and repeat cross-sectional imaging are recommended to assess therapeutic response and determine the required duration of antifungal therapy.}}",
+    "prognosis": "{{Prognosis remains guarded, with overall mortality rates ranging from thirty to eighty percent depending on the rapidity of diagnosis, the host's underlying immune state, and the anatomical extent of disease. Central nervous system involvement, persistent neutropenia, and severe graft-versus-host disease are associated with poor clinical outcomes and treatment failure.}}",
+    "notes": "{{Aspergillus terreus exhibits intrinsic resistance to amphotericin B formulations; identification of this species necessitates the immediate use of triazole or echinocandin-based therapeutic regimens.}}",
+    "filters": {
+      "etiology": [],
+      "clinical": [],
+      "diagnosis": [],
+      "treatment": []
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "EXP1-cryptococcal-meningitis",
+    "name": "Cryptococcal meningitis",
+    "etiology": [
+      "{{Cryptococcus neoformans, an opportunistic encapsulated environmental yeast causing disease primarily in immunocompromised individuals}}",
+      "{{Cryptococcus gattii, a pathogen capable of causing invasive disease in both immunocompromised and immunocompetent hosts}}",
+      "{{Underlying cell-mediated immunodeficiency, particularly advanced HIV/AIDS with low CD4 counts, solid organ transplantation, hematologic malignancies, and prolonged immunosuppressive medication use}}"
+    ],
+    "pathogenesis": "{{Cryptococcal meningitis is an opportunistic subacute neuroinfection initiated by the inhalation of aerosolized basidiospores or desiccated yeast cells from environmental reservoirs into the lungs. Surviving yeasts express prominent virulence factors, notably a thick glucuronoxylomannan polysaccharide capsule, laccase-mediated melanin production, and urease, which inhibit phagocytosis, neutralize oxidative stress, and facilitate survival within macrophages. Fungi disseminate hematogenously and cross the blood-brain barrier via transcellular passage, paracellular tight junction disruption, or a Trojan horse mechanism inside monocyte-macrophages. Once established in the subarachnoid space, rapid fungal proliferation produces leptomeningeal inflammation, while accumulation of capsular polysaccharide blocks cerebrospinal fluid outflow at the arachnoid villi, resulting in severe intracranial hypertension.}}",
+    "morphology": "{{Microscopic examination reveals round-to-oval, budding yeast forms measuring four to ten micrometers in diameter, characterized by narrow-based budding and surrounded by a wide, gelatinous, non-staining polysaccharide capsule. On cerebrospinal fluid analysis, the halo-like capsule is highlighted against a dark background using India ink preparation. In histopathologic sections, the capsule stains prominently with mucicarmine and Alcian blue, while the yeast cell wall is highlighted by Fontana-Masson silver; brain tissue may reveal perivascular pseudocysts ('soap-bubble' lesions) in basal ganglia and cortical gray matter with minimal parenchymal inflammation.}}",
+    "clinicalFeatures": "{{Cryptococcal meningitis typically manifests as an insidious or subacute syndrome developing over days to weeks, characterized by progressive, dull, persistent headache, low-grade fever, malaise, lethargy, and memory impairment. Classic signs of meningeal irritation, such as nuchal rigidity, Kernig sign, and Brudzinski sign, are frequently absent or minimal in immunocompromised patients. Elevated intracranial pressure produces nausea, projectile vomiting, papilledema, visual disturbances, and sixth cranial nerve (abducens) palsy causing diplopia. Untreated or advanced disease progresses to delirium, seizures, stupor, coma, and life-threatening transtentorial brain herniation.}}",
+    "diagnosis": "{{Diagnostic evaluation requires urgent lumbar puncture with an accurate measurement of opening pressure, which is elevated above two hundred millimeters of water in the majority of patients. Cerebrospinal fluid analysis reveals lymphocytic pleocytosis with mildly elevated protein and decreased glucose, although fluid parameters may be deceptively normal in severely immunocompromised individuals. Rapid diagnosis is confirmed via cerebrospinal fluid and serum cryptococcal antigen testing using lateral flow immunochromatographic assays or latex agglutination. Supportive diagnostics include India ink microscopy of cerebrospinal fluid, definitive fungal culture on Sabouraud dextrose agar, and neuroimaging with contrast-enhanced magnetic resonance imaging to detect leptomeningeal enhancement, dilated Virchow-Robin spaces, or cryptococcomas.}}",
+    "treatment": "{{Induction antifungal therapy consists of a synergistic combination regimen incorporating a polyene antifungal, such as amphotericin B deoxycholate or liposomal amphotericin B, plus an antimetabolite antifungal, flucytosine, administered for the designated induction timeframe per local formulary guidelines. Alternative single-dose liposomal amphotericin B induction regimens paired with oral flucytosine and fluconazole are recommended in guideline-directed protocols where prolonged parenteral infusions are constrained. Induction is followed by high-dose oral fluconazole for consolidation therapy, transitioned to lower-dose fluconazole maintenance therapy until sustained immune reconstitution is verified. Intracranial pressure control requires immediate and repeated therapeutic lumbar punctures to maintain opening pressures below two hundred millimeters of water.}}",
+    "management": "{{Comprehensive management centers on active control of elevated intracranial pressure through daily serial therapeutic lumbar punctures, lumbar drainage, or temporary external ventricular drain placement for refractory intracranial hypertension. Close laboratory monitoring is essential to detect and manage amphotericin B-associated nephrotoxicity, hypokalemia, and hypomagnesemia, as well as flucytosine-induced myelosuppression. In patients with HIV-associated disease, the initiation of antiretroviral therapy must be strategically delayed for two to six weeks following antifungal therapy induction to minimize the incidence of fatal cryptococcal immune reconstitution inflammatory syndrome (IRIS).}}",
+    "prognosis": "{{Prognosis remains guarded, with acute mortality rates between ten and thirty percent in well-resourced health settings and exceeding forty to fifty percent in resource-constrained environments. Independent predictors of poor prognosis include altered sensorium at presentation, high initial cerebrospinal fluid opening pressure, high baseline cryptococcal antigen titers, low cerebrospinal fluid leukocyte count, and delay in starting induction antifungal therapy. Permanent neurologic sequelae among survivors include visual impairment, sensorineural hearing loss, and persistent cognitive deficits.}}",
+    "notes": "{{Cryptococcus gattii infection often presents in immunocompetent hosts and has a greater propensity to form mass-like lung or brain cryptococcomas, frequently necessitating prolonged induction antifungal therapy and potential neurosurgical resection.}}",
+    "filters": {
+      "etiology": [],
+      "clinical": [],
+      "diagnosis": [],
+      "treatment": []
+    },
+    "population": "adult"
+  },
+  {
+    "id": "EXP1-cryptococcal-meningitis-PAEDS",
+    "name": "Cryptococcal meningitis",
+    "etiology": [
+      "{{Cryptococcus neoformans, an opportunistic encapsulated environmental yeast causing disease primarily in immunocompromised individuals}}",
+      "{{Cryptococcus gattii, a pathogen capable of causing invasive disease in both immunocompromised and immunocompetent hosts}}",
+      "{{Underlying cell-mediated immunodeficiency, particularly advanced HIV/AIDS with low CD4 counts, solid organ transplantation, hematologic malignancies, and prolonged immunosuppressive medication use}}"
+    ],
+    "pathogenesis": "{{Cryptococcal meningitis is an opportunistic subacute neuroinfection initiated by the inhalation of aerosolized basidiospores or desiccated yeast cells from environmental reservoirs into the lungs. Surviving yeasts express prominent virulence factors, notably a thick glucuronoxylomannan polysaccharide capsule, laccase-mediated melanin production, and urease, which inhibit phagocytosis, neutralize oxidative stress, and facilitate survival within macrophages. Fungi disseminate hematogenously and cross the blood-brain barrier via transcellular passage, paracellular tight junction disruption, or a Trojan horse mechanism inside monocyte-macrophages. Once established in the subarachnoid space, rapid fungal proliferation produces leptomeningeal inflammation, while accumulation of capsular polysaccharide blocks cerebrospinal fluid outflow at the arachnoid villi, resulting in severe intracranial hypertension.}}",
+    "morphology": "{{Microscopic examination reveals round-to-oval, budding yeast forms measuring four to ten micrometers in diameter, characterized by narrow-based budding and surrounded by a wide, gelatinous, non-staining polysaccharide capsule. On cerebrospinal fluid analysis, the halo-like capsule is highlighted against a dark background using India ink preparation. In histopathologic sections, the capsule stains prominently with mucicarmine and Alcian blue, while the yeast cell wall is highlighted by Fontana-Masson silver; brain tissue may reveal perivascular pseudocysts ('soap-bubble' lesions) in basal ganglia and cortical gray matter with minimal parenchymal inflammation.}}",
+    "clinicalFeatures": "{{Cryptococcal meningitis typically manifests as an insidious or subacute syndrome developing over days to weeks, characterized by progressive, dull, persistent headache, low-grade fever, malaise, lethargy, and memory impairment. Classic signs of meningeal irritation, such as nuchal rigidity, Kernig sign, and Brudzinski sign, are frequently absent or minimal in immunocompromised patients. Elevated intracranial pressure produces nausea, projectile vomiting, papilledema, visual disturbances, and sixth cranial nerve (abducens) palsy causing diplopia. Untreated or advanced disease progresses to delirium, seizures, stupor, coma, and life-threatening transtentorial brain herniation.}}",
+    "diagnosis": "{{Diagnostic evaluation requires urgent lumbar puncture with an accurate measurement of opening pressure, which is elevated above two hundred millimeters of water in the majority of patients. Cerebrospinal fluid analysis reveals lymphocytic pleocytosis with mildly elevated protein and decreased glucose, although fluid parameters may be deceptively normal in severely immunocompromised individuals. Rapid diagnosis is confirmed via cerebrospinal fluid and serum cryptococcal antigen testing using lateral flow immunochromatographic assays or latex agglutination. Supportive diagnostics include India ink microscopy of cerebrospinal fluid, definitive fungal culture on Sabouraud dextrose agar, and neuroimaging with contrast-enhanced magnetic resonance imaging to detect leptomeningeal enhancement, dilated Virchow-Robin spaces, or cryptococcomas.}}",
+    "treatment": "{{Induction antifungal therapy consists of a synergistic combination regimen incorporating a polyene antifungal, such as amphotericin B deoxycholate or liposomal amphotericin B, plus an antimetabolite antifungal, flucytosine, administered for the designated induction timeframe per local formulary guidelines. Alternative single-dose liposomal amphotericin B induction regimens paired with oral flucytosine and fluconazole are recommended in guideline-directed protocols where prolonged parenteral infusions are constrained. Induction is followed by high-dose oral fluconazole for consolidation therapy, transitioned to lower-dose fluconazole maintenance therapy until sustained immune reconstitution is verified. Intracranial pressure control requires immediate and repeated therapeutic lumbar punctures to maintain opening pressures below two hundred millimeters of water.}}",
+    "management": "{{Comprehensive management centers on active control of elevated intracranial pressure through daily serial therapeutic lumbar punctures, lumbar drainage, or temporary external ventricular drain placement for refractory intracranial hypertension. Close laboratory monitoring is essential to detect and manage amphotericin B-associated nephrotoxicity, hypokalemia, and hypomagnesemia, as well as flucytosine-induced myelosuppression. In patients with HIV-associated disease, the initiation of antiretroviral therapy must be strategically delayed for two to six weeks following antifungal therapy induction to minimize the incidence of fatal cryptococcal immune reconstitution inflammatory syndrome (IRIS).}}",
+    "prognosis": "{{Prognosis remains guarded, with acute mortality rates between ten and thirty percent in well-resourced health settings and exceeding forty to fifty percent in resource-constrained environments. Independent predictors of poor prognosis include altered sensorium at presentation, high initial cerebrospinal fluid opening pressure, high baseline cryptococcal antigen titers, low cerebrospinal fluid leukocyte count, and delay in starting induction antifungal therapy. Permanent neurologic sequelae among survivors include visual impairment, sensorineural hearing loss, and persistent cognitive deficits.}}",
+    "notes": "{{Cryptococcus gattii infection often presents in immunocompetent hosts and has a greater propensity to form mass-like lung or brain cryptococcomas, frequently necessitating prolonged induction antifungal therapy and potential neurosurgical resection.}}",
+    "filters": {
+      "etiology": [],
+      "clinical": [],
+      "diagnosis": [],
+      "treatment": []
+    },
+    "population": "paediatric"
   }
 ]
