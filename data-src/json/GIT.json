@@ -10866,5 +10866,447 @@
       ]
     },
     "population": "adult"
+  },
+  {
+    "id": "EXP1-small-intestinal-bacterial-overgrowth",
+    "name": "Small intestinal bacterial overgrowth",
+    "etiology": [
+      "{{Altered small bowel motility (e.g., scleroderma, diabetic enteropathy)}}",
+      "{{Anatomical alterations (e.g., surgical blind loops, strictures, diverticula)}}",
+      "{{Hypochlorhydria or impaired mucosal immunity}}"
+    ],
+    "pathogenesis": "{{Excessive bacterial proliferation in the small bowel leads to premature deconjugation of bile acids, carbohydrate malabsorption, and mucosal microtrauma. Unabsorbed solutes cause osmotic diarrhoea, while bacterial fermentation of nutrients yields excessive hydrogen and methane gases.}}",
+    "morphology": "{{Endoscopy is typically macroscopically unremarkable, but small bowel mucosal biopsies may show blunted villi, crypt hyperplasia, and intraepithelial lymphocytosis mimicking coeliac disease.}}",
+    "clinicalFeatures": "{{Patients typically present with chronic watery diarrhoea, abdominal bloating, excessive flatulence, and early satiety. Severe or longstanding disease can cause steatorrhoea, macrocytic anaemia from vitamin B12 deficiency, and fat-soluble vitamin malabsorption.}}",
+    "diagnosis": "{{Diagnosis is confirmed by non-invasive carbohydrate breath testing (glucose or lactulose breath test) showing early rise in hydrogen or methane, or quantitative jejunal aspirate culture demonstrating elevated colony counts. Stool studies and coeliac serology are used to exclude common mimics.}}",
+    "treatment": "{{Targeted non-absorbable or broad-spectrum antibacterial therapy (e.g., rifaximin, ciprofloxacin, or co-amoxiclav) is initiated per local formulary/guideline. Nutritional supplementation with fat-soluble vitamins and vitamin B12 should be administered where deficiencies are confirmed. Escalation to repeat or cyclical courses of alternating antibiotics is considered for frequent relapses.}}",
+    "management": "{{Identify and modify underlying anatomical or motility risk factors, including rationalisation of antimotility agents and proton pump inhibitors. Dietary modifications, such as a low-FODMAP diet, may provide symptomatic relief under dietetic supervision. Monitor micronutrient status and body weight periodically.}}",
+    "prognosis": "{{Prognosis is generally favourable with symptom resolution following eradication, although recurrence rates exceed forty percent within nine months if underlying dysmotility persists. Chronic untreated disease may lead to progressive malabsorption and nutritional failure.}}",
+    "notes": "{{Serum folate is characteristically normal or elevated due to bacterial synthesis, whereas vitamin B12 is often depleted due to competitive bacterial consumption.}}",
+    "filters": {
+      "etiology": [
+        "Motility disorder",
+        "Anatomical abnormality",
+        "Immune/secretory failure"
+      ],
+      "clinical": [
+        "Chronic diarrhoea",
+        "Abdominal bloating",
+        "Micronutrient deficiency"
+      ],
+      "diagnosis": [
+        "Glucose breath test",
+        "Lactulose breath test",
+        "Jejunal aspirate culture"
+      ],
+      "treatment": [
+        "Non-absorbable antibiotic",
+        "Broad-spectrum antibiotic",
+        "Nutritional supplementation"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "EXP1-bile-acid-diarrhoea",
+    "name": "Bile acid diarrhoea",
+    "etiology": [
+      "{{Terminal ileal resection or disease (e.g., Crohn disease)}}",
+      "{{Idiopathic bile acid malabsorption / FGF19 dysregulation}}",
+      "{{Post-cholecystectomy or secondary to vagotomy}}"
+    ],
+    "pathogenesis": "{{Failure of active ileal reabsorption leads to an excess of bile acids reaching the colon. Within the colonic lumen, bile acids stimulate cyclic AMP-mediated active water and chloride secretion and accelerate colonic motility, producing watery diarrhoea.}}",
+    "morphology": "{{Colonic mucosa appears structurally normal on colonoscopy and microscopic assessment, lacking inflammatory or architectural disruption.}}",
+    "clinicalFeatures": "{{Characterised by chronic, voluminous, non-bloody watery diarrhoea and faecal urgency, often occurring postprandially. Patients frequently report nocturnal diarrhoea, abdominal cramping, and steatorrhoea in severe ileal disease.}}",
+    "diagnosis": "{{Confirmed using selenium-75 homocholic acid taurine (75SeHCAT) scanning with reduced 7-day retention, or serum 7-alpha-hydroxy-4-cholesten-3-one (C4) and FGF19 assays where available. A positive therapeutic response to an empirical trial of bile acid sequestrants is commonly accepted in clinical practice where nuclear imaging is unavailable.}}",
+    "treatment": "{{Bile acid sequestrants (e.g., colestyramine, colestipol, or colesevelam) represent the first-line therapy per local formulary/guideline. Antimotility agents (e.g., loperamide) may be used adjunctively for refractory symptoms. Failure of response warrants re-evaluation for alternative malabsorptive or inflammatory aetiologies.}}",
+    "management": "{{Adjust administration timing of concurrent oral medications, as sequestrants bind and impair the absorption of other drugs. Advise a low-fat diet to reduce hepatic bile acid synthesis and diminish symptoms under nutritional guidance. Monitor for fat-soluble vitamin (A, D, E, K) deficiencies during prolonged therapy.}}",
+    "prognosis": "{{Prognosis is excellent with prompt and lifelong adherence to bile acid sequestrant therapy, leading to complete symptom control in the majority of patients. Failure to treat can cause significant impairment in quality of life and secondary fat-soluble vitamin malabsorption.}}",
+    "notes": "{{Bile acid diarrhoea is frequently misdiagnosed as diarrhoea-predominant irritable bowel syndrome (IBS-D), accounting for up to one-third of such presentations.}}",
+    "filters": {
+      "etiology": [
+        "Terminal ileal pathology",
+        "Cholecystectomy",
+        "Idiopathic"
+      ],
+      "clinical": [
+        "Watery diarrhoea",
+        "Faecal urgency",
+        "Nocturnal stooling"
+      ],
+      "diagnosis": [
+        "SeHCAT scan",
+        "Serum C4 assay",
+        "Therapeutic trial"
+      ],
+      "treatment": [
+        "Bile acid sequestrant",
+        "Antimotility agent",
+        "Dietary modification"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "EXP1-autoimmune-pancreatitis",
+    "name": "Autoimmune pancreatitis",
+    "etiology": [
+      "{{IgG4-related systemic disease (Type 1 AIP)}}",
+      "{{Idiopathic duct-centric pancreatitis without IgG4 association (Type 2 AIP)}}",
+      "{{Genetic susceptibility and immune dysregulation}}"
+    ],
+    "pathogenesis": "{{In Type 1, dense lymphoplasmacytic infiltration with IgG4-positive plasma cells and storiform fibrosis obliterates pancreatic lobules and ducts. In Type 2, granulocytic epithelial lesions cause destructive infiltration of interlobular and main duct epithelium, leading to ductal narrowing and secondary organ swelling.}}",
+    "morphology": "{{Cross-sectional imaging classically reveals diffuse pancreatic enlargement with loss of lobular architecture (sausage-shaped pancreas) and a hypoattenuating capsule-like rim. Histology exhibits dense lymphoplasmacytic infiltrate, storiform fibrosis, and obliterative phlebitis.}}",
+    "clinicalFeatures": "{{Patients most commonly present with painless obstructive jaundice and weight loss, frequently mimicking pancreatic adenocarcinoma. Mild abdominal pain and new-onset or worsening diabetes mellitus may be present.}}",
+    "diagnosis": "{{Established via the International Consensus Diagnostic Criteria (ICDC), integrating imaging findings, elevated serum IgG4 levels, and histopathology. Imaging typically shows focal or diffuse duct narrowing on MRCP or ERCP, and endoscopic ultrasound-guided core biopsy confirms characteristic histological features while ruling out malignancy.}}",
+    "treatment": "{{Systemic corticosteroids (e.g., oral prednisolone) are the primary induction therapy per local formulary/guideline. Immunomodulatory agents (e.g., azathioprine or rituximab) are introduced for disease relapse or steroid-dependent cases. Urgent biliary decompression via endoscopic stenting is reserved for severe cholangitis or persistent biliary obstruction before steroid response.}}",
+    "management": "{{Perform surveillance cross-sectional imaging and monitor serum IgG4 levels to confirm response and detect relapses. Screen for extra-pancreatic manifestations, including sclerosing cholangitis, retroperitoneal fibrosis, and tubulointerstitial nephritis. Monitor glycaemic control and pancreatic exocrine function, replacing enzymes if steatorrhoea develops.}}",
+    "prognosis": "{{Prognosis is good with high rates of initial remission exceeding ninety percent following corticosteroid induction. However, relapse is common, occurring in up to fifty percent of Type 1 cases, requiring maintenance immunosuppression.}}",
+    "notes": "{{A dramatic radiological and clinical response to corticosteroids is a hallmark of AIP, but malignancy must be rigorously excluded before steroid initiation to avoid delaying cancer management.}}",
+    "filters": {
+      "etiology": [
+        "IgG4-related disease",
+        "Autoimmune/idiopathic",
+        "Genetic predisposition"
+      ],
+      "clinical": [
+        "Obstructive jaundice",
+        "Weight loss",
+        "Pancreatic mass"
+      ],
+      "diagnosis": [
+        "Serum IgG4",
+        "Pancreatic CT/MRCP",
+        "Endoscopic core biopsy"
+      ],
+      "treatment": [
+        "Systemic corticosteroids",
+        "Immunosuppressant",
+        "Biliary stenting"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "EXP1-zollinger-ellison-syndrome",
+    "name": "Zollinger-Ellison syndrome",
+    "etiology": [
+      "{{Sporadic neuroendocrine gastrinoma}}",
+      "{{Multiple endocrine neoplasia type 1 (MEN1) association}}",
+      "{{Duodenal or pancreatic neuroendocrine neoplasm}}"
+    ],
+    "pathogenesis": "{{Unregulated gastrin secretion by a neuroendocrine tumour drives massive parietal cell hyperplasia and hypersecretion of gastric acid. Excessive acid overwhelms duodenal buffering capacity, causing severe mucosal ulceration and inactivating pancreatic enzymes to produce malabsorption.}}",
+    "morphology": "{{Gastric mucosa demonstrates marked hypertrophy of oxyntic mucosal folds. Histopathology shows neuroendocrine architecture with uniform round cells, salt-and-pepper chromatin, and synaptophysin/chromogranin immunoreactivity.}}",
+    "clinicalFeatures": "{{Severe, refractory peptic ulcer disease, often presenting in unusual locations such as the distal duodenum or jejunum. Persistent watery diarrhoea and heartburn are prominent, which resolve with gastric acid aspiration or suppression.}}",
+    "diagnosis": "{{Confirmed by elevated fasting serum gastrin in the presence of gastric acid hypersecretion (gastric pH less than 2). Secretin stimulation testing is diagnostic when gastrin levels are equivocal, producing a paradoxical rise in serum gastrin. Somatostatin receptor imaging (e.g., 68Ga-DOTATATE PET-CT) and endoscopic ultrasound localise the primary tumour and metastases.}}",
+    "treatment": "{{High-dose proton pump inhibitors (e.g., omeprazole or esomeprazole) represent the primary medical therapy per local formulary/guideline. Somatostatin analogues (e.g., octreotide, lanreotide) may be added for acid and tumour control. Surgical resection is indicated for resectable sporadic tumours and should be escalated to specialised neuroendocrine multidisciplinary care.}}",
+    "management": "{{Regular surveillance with functional imaging (e.g., DOTATATE PET-CT) and serum gastrin/chromogranin A measurements. Screen all patients for MEN1 with serum calcium, parathyroid hormone, and prolactin tests. Monitor long-term high-dose proton pump inhibitor use for hypomagnesaemia, bone density loss, and vitamin B12 deficiency.}}",
+    "prognosis": "{{Prognosis depends primarily on tumour resectability and metastatic stage; overall ten-year survival exceeds ninety percent for localized disease but falls to thirty percent in the presence of diffuse hepatic metastases. MEN1-associated tumours tend to follow an indolent but multifocal course.}}",
+    "notes": "{{Always withhold proton pump inhibitors for appropriate duration prior to fasting gastrin measurement if clinically safe, as hypochlorhydria from PPIs is the commonest cause of elevated serum gastrin.}}",
+    "filters": {
+      "etiology": [
+        "Gastrinoma",
+        "MEN1 syndrome",
+        "Neuroendocrine tumour"
+      ],
+      "clinical": [
+        "Refractory peptic ulcers",
+        "Watery diarrhoea",
+        "Gastro-oesophageal reflux"
+      ],
+      "diagnosis": [
+        "Fasting serum gastrin",
+        "Secretin stimulation test",
+        "DOTATATE PET-CT"
+      ],
+      "treatment": [
+        "High-dose PPI",
+        "Somatostatin analogue",
+        "Surgical resection"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "EXP1-acute-colonic-pseudo-obstruction",
+    "name": "Acute colonic pseudo-obstruction",
+    "etiology": [
+      "{{Severe medical illness (e.g., sepsis, pneumonia, myocardial infarction)}}",
+      "{{Recent surgery (e.g., orthopaedic, pelvic, or cardiothoracic)}}",
+      "{{Metabolic and electrolyte disturbances (e.g., hypokalaemia, hypomagnesaemia)}}",
+      "{{Neuroactive and anticholinergic medications or opioids}}"
+    ],
+    "pathogenesis": "{{Autonomic dysregulation leads to an imbalance of sympathetic overactivity and parasympathetic suppression to the colonic wall. This causes functional failure of propulsive peristalsis and progressive massive dilation of the proximal colon in the absence of mechanical obstruction.}}",
+    "morphology": "{{Plain radiography or CT shows prominent dilation of the caecum and ascending colon, often with a transitional cut-off near the splenic flexure without a mechanical mass or stricture. Bowel wall thinning and pneumatosis intestinalis indicate impending or established ischaemic perforation.}}",
+    "clinicalFeatures": "{{Marked abdominal distension develops over several days, accompanied by nausea, vomiting, and obstipation. Severe abdominal tenderness, peritoneal signs, and haemodynamic instability indicate colonic ischaemia or perforation.}}",
+    "diagnosis": "{{Contrast-enhanced abdominal CT confirms massive colonic dilation without mechanical obstruction and rules out toxic megacolon. Serum electrolytes, arterial blood gas, and inflammatory markers assess for secondary ischaemia or perforation.}}",
+    "treatment": "{{Conservative measures include bowel rest, nasogastric and rectal decompression, and correction of electrolytes per local formulary/guideline. Pharmacological parasympathomimetic therapy (e.g., intravenous neostigmine) is indicated if conservative management fails, administered under continuous cardiac monitoring. Escalation to endoscopic colonic decompression or emergency surgical resection (e.g., subtotal colectomy) is mandatory if perforation or ischaemia ensues.}}",
+    "management": "{{Serial monitoring of caecal diameter via plain abdominal radiography every 12 to 24 hours. Frequent abdominal examinations to detect emerging peritonism or guarding. Discontinue offending medications such as opioids, anticholinergics, and calcium channel blockers.}}",
+    "prognosis": "{{Prognosis is favourable if identified and decompressed early, with resolution rates exceeding eighty percent. Colonic perforation or ischaemia increases mortality substantially, exceeding thirty to forty percent.}}",
+    "notes": "{{Caecal diameter exceeding 12 cm or duration beyond 6 days sharply increases the risk of spontaneous perforation, mandating urgent intervention.}}",
+    "filters": {
+      "etiology": [
+        "Postoperative state",
+        "Electrolyte disturbance",
+        "Autonomic dysregulation"
+      ],
+      "clinical": [
+        "Abdominal distension",
+        "Obstipation",
+        "Nausea and vomiting"
+      ],
+      "diagnosis": [
+        "Abdominal CT",
+        "Abdominal radiograph",
+        "Serum electrolytes"
+      ],
+      "treatment": [
+        "Parasympathomimetic agent",
+        "Endoscopic decompression",
+        "Correction of electrolytes"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "EXP1-toxic-megacolon",
+    "name": "Toxic megacolon",
+    "etiology": [
+      "{{Ulcerative colitis or Crohn colitis flare}}",
+      "{{Clostridioides difficile colitis}}",
+      "{{Infectious colitis (e.g., Salmonella, Shigella, CMV in immunocompromised)}}"
+    ],
+    "pathogenesis": "{{Severe transmural inflammation extends into the circular and longitudinal muscularis propria, causing neural plexus destruction and inducible nitric oxide synthase upregulation. Excessive nitric oxide induces complete smooth muscle relaxation, rapid colonic dilation, microvascular thrombosis, and high risk of perforation.}}",
+    "morphology": "{{Grossly, the colon shows severe dilation, deep fissuring ulcerations, mucosal sloughing, and marked wall thinning. Histopathology confirms transmural necrosis, dense neutrophilic infiltrates, and microvascular thrombi.}}",
+    "clinicalFeatures": "{{Patients present with acute, severe abdominal distension, tachycardia, fever, and altered mental status in the context of bloody diarrhoea. Physical examination demonstrates marked localised or generalised peritonism with absent or hypoactive bowel sounds.}}",
+    "diagnosis": "{{Established by radiological evidence of non-obstructive colonic dilation (transverse colon diameter > 6 cm) alongside at least three toxic criteria: fever, tachycardia, leukocytosis, or anaemia, plus at least one systemic sign: dehydration, hypotension, or electrolyte disturbance. Contrast-enhanced CT is preferred over colonoscopy, which is contraindicated due to perforation risk.}}",
+    "treatment": "{{Aggressive intravenous fluid resuscitation, correction of electrolyte derangements, and bowel rest are initiated per local formulary/guideline. Broad-spectrum intravenous antimicrobials (e.g., piperacillin-tazobactam or cephalosporin plus metronidazole) and disease-specific therapy (e.g., intravenous corticosteroids for IBD, oral/rectal vancomycin for C. difficile) must be started immediately. Escalation to urgent emergency subtotal colectomy with end ileostomy is required if there is no improvement within 24 to 72 hours or upon sign of perforation or peritonitis.}}",
+    "management": "{{Intensive care unit admission with continuous haemodynamic and urine output monitoring. Serial abdominal radiographs and surgical consults every 12 to 24 hours to track colonic calibre. Avoid all antimotility agents, opioids, and non-steroidal anti-inflammatory drugs.}}",
+    "prognosis": "{{Prognosis remains guarded with overall mortality ranging between ten and twenty percent, rising dramatically if colonic perforation occurs. Prompt surgical intervention in non-responders significantly reduces mortality compared to delayed operative management.}}",
+    "notes": "{{Complete colonoscopy is strictly contraindicated due to extreme risk of iatrogenic bowel perforation; evaluation must rely on cross-sectional imaging or gentle limited flexible sigmoidoscopy without air insufflation.}}",
+    "filters": {
+      "etiology": [
+        "Inflammatory bowel disease",
+        "Clostridioides difficile",
+        "Severe infectious colitis"
+      ],
+      "clinical": [
+        "Colonic dilation",
+        "Systemic toxicity",
+        "Peritonism"
+      ],
+      "diagnosis": [
+        "Abdominal CT",
+        "Abdominal radiograph",
+        "Stool C. diff PCR/toxin"
+      ],
+      "treatment": [
+        "Broad-spectrum intravenous antibiotics",
+        "Intravenous corticosteroids",
+        "Emergency subtotal colectomy"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "EXP1-toxic-megacolon-PAEDS",
+    "name": "Toxic megacolon",
+    "etiology": [
+      "{{Ulcerative colitis or Crohn colitis flare}}",
+      "{{Clostridioides difficile colitis}}",
+      "{{Infectious colitis (e.g., Salmonella, Shigella, CMV in immunocompromised)}}"
+    ],
+    "pathogenesis": "{{Severe transmural inflammation extends into the circular and longitudinal muscularis propria, causing neural plexus destruction and inducible nitric oxide synthase upregulation. Excessive nitric oxide induces complete smooth muscle relaxation, rapid colonic dilation, microvascular thrombosis, and high risk of perforation.}}",
+    "morphology": "{{Grossly, the colon shows severe dilation, deep fissuring ulcerations, mucosal sloughing, and marked wall thinning. Histopathology confirms transmural necrosis, dense neutrophilic infiltrates, and microvascular thrombi.}}",
+    "clinicalFeatures": "{{Patients present with acute, severe abdominal distension, tachycardia, fever, and altered mental status in the context of bloody diarrhoea. Physical examination demonstrates marked localised or generalised peritonism with absent or hypoactive bowel sounds.}}",
+    "diagnosis": "{{Established by radiological evidence of non-obstructive colonic dilation (transverse colon diameter > 6 cm) alongside at least three toxic criteria: fever, tachycardia, leukocytosis, or anaemia, plus at least one systemic sign: dehydration, hypotension, or electrolyte disturbance. Contrast-enhanced CT is preferred over colonoscopy, which is contraindicated due to perforation risk.}}",
+    "treatment": "{{Aggressive intravenous fluid resuscitation, correction of electrolyte derangements, and bowel rest are initiated per local formulary/guideline. Broad-spectrum intravenous antimicrobials (e.g., piperacillin-tazobactam or cephalosporin plus metronidazole) and disease-specific therapy (e.g., intravenous corticosteroids for IBD, oral/rectal vancomycin for C. difficile) must be started immediately. Escalation to urgent emergency subtotal colectomy with end ileostomy is required if there is no improvement within 24 to 72 hours or upon sign of perforation or peritonitis.}}",
+    "management": "{{Intensive care unit admission with continuous haemodynamic and urine output monitoring. Serial abdominal radiographs and surgical consults every 12 to 24 hours to track colonic calibre. Avoid all antimotility agents, opioids, and non-steroidal anti-inflammatory drugs.}}",
+    "prognosis": "{{Prognosis remains guarded with overall mortality ranging between ten and twenty percent, rising dramatically if colonic perforation occurs. Prompt surgical intervention in non-responders significantly reduces mortality compared to delayed operative management.}}",
+    "notes": "{{Complete colonoscopy is strictly contraindicated due to extreme risk of iatrogenic bowel perforation; evaluation must rely on cross-sectional imaging or gentle limited flexible sigmoidoscopy without air insufflation.}}",
+    "filters": {
+      "etiology": [
+        "Inflammatory bowel disease",
+        "Clostridioides difficile",
+        "Severe infectious colitis"
+      ],
+      "clinical": [
+        "Colonic dilation",
+        "Systemic toxicity",
+        "Peritonism"
+      ],
+      "diagnosis": [
+        "Abdominal CT",
+        "Abdominal radiograph",
+        "Stool C. diff PCR/toxin"
+      ],
+      "treatment": [
+        "Broad-spectrum intravenous antibiotics",
+        "Intravenous corticosteroids",
+        "Emergency subtotal colectomy"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "EXP1-zenker-diverticulum",
+    "name": "Zenker diverticulum",
+    "etiology": [
+      "{{Cricopharyngeal muscle incoordination or hypertonicity}}",
+      "{{Anatomical weakness in Killian triangle}}",
+      "{{Age-related loss of tissue elasticity}}"
+    ],
+    "pathogenesis": "{{Failure of the cricopharyngeus muscle to relax during swallowing creates abnormally high intraluminal pressure in the hypopharynx. This pulsion force causes mucosal and submucosal herniation posteriorly through Killian triangle, an area of natural weakness between the thyropharyngeal and cricopharyngeal muscles.}}",
+    "morphology": "{{Pulsion false diverticulum composed solely of mucosa and submucosa without a muscular layer. Grossly appears as a posterior midline pouch originating just above the upper oesophageal sphincter.}}",
+    "clinicalFeatures": "{{Progressive high oropharyngeal dysphagia, regurgitation of undigested food hours after meals, halitosis, and chronic cough. Patients may present with a soft, compressible swelling in the left neck that gurgles upon palpation (Boyce sign) or recurrent aspiration pneumonia.}}",
+    "diagnosis": "{{Confirmed using a dynamic barium swallow with lateral fluoroscopy, showing a contrast-filled posterior pouch at the C5-C6 level. Upper gastrointestinal endoscopy must be performed with extreme caution to prevent accidental pouch cannulation and perforation.}}",
+    "treatment": "{{Endoscopic diverticulotomy/cricopharyngeal myotomy (e.g., flexible or rigid stapling/laser) is the preferred minimally invasive intervention per local formulary/guideline. Open surgical diverticulectomy with cricopharyngeal myotomy is considered for large or endoscopically inaccessible pouches. Asymptomatic small diverticula require watchful waiting without procedural intervention.}}",
+    "management": "{{Post-procedure monitoring for pneumomediastinum, subcutaneous emphysema, or mediastinitis indicating perforation. Nutritional support and swallowing therapy to optimise intake and minimise aspiration risk. Routine follow-up to monitor for symptom recurrence or late stricture formation.}}",
+    "prognosis": "{{Prognosis after successful endoscopic or surgical intervention is excellent, with high rates of symptom relief and low recurrence rates. Untreated diverticula carry an ongoing risk of recurrent aspiration pneumonia, progressive malnutrition, or rare malignant transformation within the pouch.}}",
+    "notes": "{{Blind placement of nasogastric tubes or unguided rigid endoscopes is strictly contraindicated due to high risk of pouch perforation into the retropharyngeal space.}}",
+    "filters": {
+      "etiology": [
+        "Cricopharyngeal dysfunction",
+        "Pulsion mechanism",
+        "Anatomical weakness"
+      ],
+      "clinical": [
+        "Oropharyngeal dysphagia",
+        "Halitosis",
+        "Regurgitation of undigested food"
+      ],
+      "diagnosis": [
+        "Barium swallow",
+        "Lateral neck fluoroscopy",
+        "Gentle endoscopy"
+      ],
+      "treatment": [
+        "Endoscopic diverticulotomy",
+        "Cricopharyngeal myotomy",
+        "Surgical diverticulectomy"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "EXP1-schatzki-ring",
+    "name": "Schatzki ring",
+    "etiology": [
+      "{{Chronic gastro-oesophageal reflux disease (GORD)}}",
+      "{{Presence of sliding hiatus hernia}}",
+      "{{Congenital mucosal fold predisposition}}"
+    ],
+    "pathogenesis": "{{Chronic reflux-induced acid injury and repetitive microtrauma at the squamocolumnar junction provoke mucosal inflammation and circumferential fibrosis. The resulting circumferential ring of mucosal and submucosal tissue narrows the oesophagogastric junction, causing mechanical bolus arrest.}}",
+    "morphology": "{{Smooth, thin (usually 2-4 mm thick), concentric membranous constriction covered by squamous mucosa on the proximal aspect and columnar mucosa on the distal aspect.}}",
+    "clinicalFeatures": "{{Intermittent, episodic dysphagia exclusively to solids (especially poorly chewed meat or bread, known as steakhouse syndrome). Sudden, painful food bolus obstruction with inability to manage secretions may require emergency presentation.}}",
+    "diagnosis": "{{Identified on barium swallow with full luminal distension, revealing a symmetrical thin web-like narrowing at the squamocolumnar junction. Upper gastrointestinal endoscopy confirms the mucosal ring and excludes malignant strictures, eosinophilic oesophagitis, or reflux oesophagitis.}}",
+    "treatment": "{{Mechanical disruption via endoscopic balloon dilation or bougienage represents the definitive initial therapy per local formulary/guideline. Acid suppression therapy (e.g., proton pump inhibitors) is initiated post-dilation to reduce recurrence risk. Emergency endoscopic food bolus extraction is indicated if acute impaction occurs.}}",
+    "management": "{{Patient counselling regarding thorough mastication of food, eating slowly, and consuming adequate liquids with meals. Follow-up for recurrence of dysphagia symptoms, which may necessitate repeat endoscopic dilation. Long-term surveillance or maintenance PPI therapy for underlying gastro-oesophageal reflux.}}",
+    "prognosis": "{{Prognosis is excellent following endoscopic dilatation, which yields immediate relief in over ninety percent of patients. Symptom recurrence is common over several years, but responds reliably to repeat dilatation and maintenance acid suppression.}}",
+    "notes": "{{Schatzki rings are frequently missed on endoscopy unless the distal oesophagus is adequately distended with retroflexion or during a solid barium swallow (barium tablet or bread bolus).}}",
+    "filters": {
+      "etiology": [
+        "GORD",
+        "Hiatus hernia",
+        "Mucosal fibrosis"
+      ],
+      "clinical": [
+        "Intermittent solid dysphagia",
+        "Food bolus obstruction",
+        "Steakhouse syndrome"
+      ],
+      "diagnosis": [
+        "Barium swallow",
+        "Upper endoscopy",
+        "Biopsy to exclude EoE"
+      ],
+      "treatment": [
+        "Endoscopic dilation",
+        "Proton pump inhibitor",
+        "Endoscopic bolus extraction"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "EXP1-adenomatous-colorectal-polyp",
+    "name": "Adenomatous colorectal polyp",
+    "etiology": [
+      "{{Chromosomal instability pathway (APC gene mutation, KRAS, TP53)}}",
+      "{{Familial adenomatous polyposis (FAP)}}",
+      "{{Lifestyle factors (smoking, high red meat intake, obesity)}}"
+    ],
+    "pathogenesis": "{{Somatic or germline inactivation of the APC tumour suppressor gene dysregulates the Wnt/beta-catenin signalling pathway, promoting uncontrolled epithelial proliferation. Subsequent accumulation of KRAS, SMAD4, and TP53 mutations drives dysplasia progression through the classic adenoma-carcinoma sequence.}}",
+    "morphology": "{{Macroscopically pedunculated, sessile, or flat mucosal projections. Microscopically categorised into tubular, tubulovillous, or villous architectures displaying nuclear hyperchromasia, crowding, elongation (pseudostratification), and variable degrees of dysplasia.}}",
+    "clinicalFeatures": "{{Typically completely asymptomatic and discovered incidentally during screening or investigation for other indications. Larger or distal adenomas may present with occult or overt lower gastrointestinal bleeding, iron deficiency anaemia, or rarely mucus discharge and altered bowel habit.}}",
+    "diagnosis": "{{Visualised and sampled or resected during diagnostic or screening colonoscopy. Histopathological examination of the excised specimen is definitive to confirm adenoma subtype, assess grade of dysplasia, and evaluate resection margins.}}",
+    "treatment": "{{Complete endoscopic polypectomy (e.g., cold snare, hot snare, endoscopic mucosal resection, or endoscopic submucosal dissection) is the definitive management per local formulary/guideline. Surgical resection (e.g., segmental colectomy) is reserved for non-lifting lesions, malignant polyps with high-risk features, or polyps endoscopically unresectable. Escalation to urgent surgical consultation is indicated if deep thermal injury or full-thickness perforation is suspected.}}",
+    "management": "{{Post-polypectomy surveillance colonoscopy stratified according to adenoma number, size, and presence of high-risk histological features (villous components, high-grade dysplasia) according to national post-polypectomy surveillance guidelines. Genetic counselling and screening if polyposis syndromes (e.g., FAP) are suspected due to high polyp counts. Lifestyle advice regarding dietary fibre, physical activity, and smoking cessation.}}",
+    "prognosis": "{{Prognosis following complete endoscopic resection is excellent, interrupting the adenoma-carcinoma sequence and reducing subsequent colorectal cancer mortality. Ongoing prognosis is dictated by adherence to risk-stratified surveillance colonoscopy to detect metachronous lesions.}}",
+    "notes": "{{Villous histology and size greater than 10 mm confer a substantially higher risk of harbouring occult high-grade dysplasia or invasive adenocarcinoma compared to small tubular adenomas.}}",
+    "filters": {
+      "etiology": [
+        "APC mutation",
+        "Wnt pathway dysregulation",
+        "Familial polyposis"
+      ],
+      "clinical": [
+        "Asymptomatic screening",
+        "Rectal bleeding",
+        "Iron deficiency anaemia"
+      ],
+      "diagnosis": [
+        "Colonoscopy",
+        "Histopathology",
+        "Faecal immunochemical test"
+      ],
+      "treatment": [
+        "Endoscopic polypectomy",
+        "Endoscopic mucosal resection",
+        "Segmental colectomy"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "EXP1-acute-on-chronic-liver-failure",
+    "name": "Acute-on-chronic liver failure",
+    "etiology": [
+      "{{Bacterial infections (e.g., spontaneous bacterial peritonitis, pneumonia)}}",
+      "{{Severe acute alcohol-induced hepatitis}}",
+      "{{Gastrointestinal haemorrhage (e.g., variceal bleeding)}}",
+      "{{Reactivation of viral hepatitis or hepatotoxic insults}}"
+    ],
+    "pathogenesis": "{{An acute precipitating event in a patient with underlying chronic liver disease triggers exaggerated systemic inflammation, immune paresis, and massive cytokine release. Profound circulatory dysfunction with systemic vasodilation leads to tissue hypoperfusion, mitochondrial dysfunction, and rapid development of multi-organ failure.}}",
+    "morphology": "{{Cirrhotic liver parenchyma with bridging fibrous septa and regenerative nodules, overlaid with extensive acute hepatic necrosis, severe cholestasis, and ductular reaction.}}",
+    "clinicalFeatures": "{{Rapid deterioration characterised by worsening jaundice, sudden onset or worsening of ascites, and hepatic encephalopathy in a patient with cirrhosis. Complicated by extrahepatic organ failures, including renal dysfunction (hepatorenal syndrome), cardiovascular collapse, and respiratory failure.}}",
+    "diagnosis": "{{Defined by the EASL-CLIF criteria, which require underlying cirrhosis plus acute hepatic decompensation and the presence of organ failure (graded ACLF 1, 2, or 3 based on CLIF-C Organ Failure score). Comprehensive workup includes blood cultures, diagnostic paracentesis to exclude SBP, viral serologies, and chest imaging to identify triggers.}}",
+    "treatment": "{{Immediate organ support in an intensive care or high-dependency unit, alongside treatment of precipitating causes per local formulary/guideline. Broad-spectrum empiric antimicrobial therapy (e.g., piperacillin-tazobactam or carbapenems) and intravenous albumin with vasopressors (e.g., terlipressin, noradrenaline) for circulatory/renal failure are indicated. Emergency assessment for urgent liver transplantation is essential for eligible patients failing medical stabilisation.}}",
+    "management": "{{Daily reassessment of organ failure scores (e.g., CLIF-C ACLF score) to establish trajectory and prognostication within the first 3 to 7 days. Early palliative care involvement and goal-of-care discussions if multi-organ failure progresses and transplant is contraindicated. Routine infection surveillance with repeated cultures and biomarker tracking.}}",
+    "prognosis": "{{Prognosis is poor with short-term twenty-eight-day mortality exceeding thirty percent in grade 1 and rising over seventy percent in grade 3 disease. Early liver transplantation offers the only definitive curative survival benefit for eligible non-recovering candidates.}}",
+    "notes": "{{ACLF carries a very high 28-day mortality (over 30% to 80% depending on grade); early identification and aggressive reversal of precipitating infections within the golden window are critical for survival.}}",
+    "filters": {
+      "etiology": [
+        "Bacterial infection",
+        "Alcoholic hepatitis",
+        "Variceal haemorrhage"
+      ],
+      "clinical": [
+        "Rapid jaundice",
+        "Hepatic encephalopathy",
+        "Multi-organ failure"
+      ],
+      "diagnosis": [
+        "CLIF-C OF score",
+        "Diagnostic paracentesis",
+        "Blood cultures"
+      ],
+      "treatment": [
+        "Intravenous albumin",
+        "Systemic vasopressors",
+        "Liver transplantation"
+      ]
+    },
+    "population": "adult"
   }
 ]

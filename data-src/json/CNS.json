@@ -10601,5 +10601,477 @@
     "population": "adult",
     "prognosis": "{{Course is variable: some syrinxes remain stable for years, while others progress to permanent weakness, sensory loss and disability. Surgery can stabilise or improve symptoms when a correctable cause is present but established cord damage may not reverse.}}",
     "treatment": "{{Treatment targets the cause and symptoms rather than the cavity alone: posterior-fossa decompression for symptomatic Chiari malformation, tumour removal, untethering or shunt procedures in selected cases under neurosurgical care (needs-review). Neuropathic pain may respond to Gabapentin or Pregabalin and spasticity to physiotherapy or Baclofen, with dosing and suitability needs-review.}}"
+  },
+  {
+    "id": "EXP1-chronic-subdural-haematoma",
+    "name": "Chronic subdural haematoma",
+    "etiology": [
+      "{{Minor head trauma often unremembered in elderly or anticoagulated patients}}",
+      "{{Tearing of bridging veins between cerebral cortex and dural venous sinuses}}",
+      "{{Brain atrophy increasing subdural space distance and venous tension}}"
+    ],
+    "pathogenesis": "{{Slow venous bleeding accumulates in the subdural space over weeks. A neomembrane forms with fragile microvessels prone to recurrent microhaemorrhages and hyperfibrinolysis, driving osmotic and inflammatory fluid expansion that progressively compresses the underlying cerebral hemisphere.}}",
+    "morphology": "{{A well-encapsulated collection of old liquefied blood, xanthochromic fluid, and fresh clots situated between the dura mater and the arachnoid mater, exerting mass effect with effacement of cortical sulci and ventricular compression.}}",
+    "clinicalFeatures": "{{Presents indolently with headache, progressive cognitive decline, apathy, focal neurological deficits like hemiparesis, gait instability, and occasionally seizures. Symptoms mimic dementia or stroke, particularly in older individuals following trivial trauma. Red flags include decreasing conscious level, pupillary asymmetry, and acute motor collapse.}}",
+    "diagnosis": "{{Confirmed via urgent neuroimaging using unenhanced computed tomography brain scan demonstrating a crescent-shaped hypodense, isodense, or mixed-density extra-axial collection. Magnetic resonance imaging is utilised for chronic or isodense collections. Key differentials include subdural hygroma, chronic epidural haematoma, and primary neurodegenerative dementias.}}",
+    "treatment": "{{Management ranges from conservative observation in asymptomatic cases to surgical decompression via burr hole craniostomy or craniotomy. Medical management involves reversal of anticoagulation using reversal agents and blood products, alongside corticosteroids or antifibrinolytic agents in trial contexts.}}",
+    "management": "{{Urgent neurosurgical consultation for symptomatic patients with mass effect. Postoperative monitoring in a high dependency setting for seizure activity, neurological deterioration, and recurrence. Rehabilitation involving physiotherapy and occupational therapy for safe mobility return.}}",
+    "prognosis": "{{Generally favourable with prompt surgical evacuation and reversal of anticoagulation, though underlying brain atrophy and advanced age increase recurrence rates and cognitive recovery duration.}}",
+    "notes": "{{Always check coagulation profiles and recent minor trauma history in elderly patients presenting with unexplained cognitive decline or subtle focal signs. Needs-review.}}",
+    "filters": {
+      "etiology": [
+        "Trauma",
+        "Anticoagulation",
+        "Venous Tear"
+      ],
+      "clinical": [
+        "Headache",
+        "Cognitive Decline",
+        "Gait Disturbance"
+      ],
+      "diagnosis": [
+        "CT Scan",
+        "MRI",
+        "Neuroimaging"
+      ],
+      "treatment": [
+        "Neurosurgery",
+        "Burr Holes",
+        "Reversal Agents"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "EXP1-cervical-spondylotic-myelopathy",
+    "name": "Cervical spondylotic myelopathy",
+    "etiology": [
+      "{{Age-related degenerative disc disease and intervertebral disc herniation}}",
+      "{{Cervical osteophyte formation and uncinate process hypertrophy}}",
+      "{{Ligamentum flavum buckling and posterior longitudinal ligament ossification}}"
+    ],
+    "pathogenesis": "{{Chronic mechanical compression and ischaemia of the cervical spinal cord lead to demyelination, axonal loss, and neuronal death. Dynamic factors such as flexion and extension exacerbate spinal canal narrowing, compounding microvascular compromise and parenchymal damage over time.}}",
+    "morphology": "{{Flattening and indentation of the cervical spinal cord with areas of myelomalacia, gliosis, and loss of large motor neurons and ascending or descending nerve fibre tracts visible on structural pathology.}}",
+    "clinicalFeatures": "{{Insidious onset of clumsy hands, difficulty with fine motor tasks such as buttoning shirts, unbalanced wide-based gait, neck stiffness, and dysaesthesias in the upper limbs. Lhermitte sign may be present. Examination reveals hyperreflexia, spasticity, upgoing plantars, and sensory levels.}}",
+    "diagnosis": "{{Established through magnetic resonance imaging of the cervical spine demonstrating spinal canal stenosis, cord compression, and intrinsic cord signal changes. Computed tomography myelography serves as an alternative. Key differentials include amyotrophic lateral sclerosis, multiple sclerosis, and subacute combined degeneration.}}",
+    "treatment": "{{Surgical decompression via anterior cervical discectomy and fusion, corpectomy, or posterior laminectomy with or without fusion for progressive neurological decline. Non-surgical measures include cervical immobilization collars and physiotherapy for mild stable cases.}}",
+    "management": "{{Urgent spinal surgery referral for progressive motor deficits or bowel and bladder dysfunction. Multidisciplinary rehabilitation focusing on gait training, occupational therapy adaptations, and pain management support.}}",
+    "prognosis": "{{Variable depending on symptom duration and severity prior to intervention; surgery arrests progression and often improves function, but full recovery of long-standing deficits is uncommon.}}",
+    "notes": "{{Look for inverted radial reflex and finger escape sign as early clinical clues of cervical cord compression. Needs-review.}}",
+    "filters": {
+      "etiology": [
+        "Degeneration",
+        "Osteophytes",
+        "Disc Herniation"
+      ],
+      "clinical": [
+        "Clumsy Hands",
+        "Spastic Gait",
+        "Neck Pain"
+      ],
+      "diagnosis": [
+        "MRI Cervical Spine",
+        "CT Myelogram",
+        "Neurological Exam"
+      ],
+      "treatment": [
+        "Cervical Decompression",
+        "Fusion",
+        "Physiotherapy"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "EXP1-postherpetic-neuralgia",
+    "name": "Postherpetic neuralgia",
+    "etiology": [
+      "{{Reactsovaion of varicella zoster virus residing dormant in sensory dorsal root ganglia}}",
+      "{{Acute herpes zoster infection causing severe localized tissue inflammation}}",
+      "{{Peripheral nerve damage and central nervous system sensitisation following shingles}}"
+    ],
+    "pathogenesis": "{{Persistent pain arises from chronic peripheral nerve inflammation, loss of small inhibitory nerve fibres, ectopic discharges from damaged nociceptors, and dorsal horn neuronal hyperexcitability resulting in central sensitization that outlasts the epithelial healing phase.}}",
+    "morphology": "{{Histological examination of affected dorsal root ganglia and peripheral nerves reveals neuronal loss, fibrosis, chronic inflammatory infiltrates, and degeneration of myelinated and unmyelinated nerve fibres.}}",
+    "clinicalFeatures": "{{Characterized by constant burning, aching, or sharp neuropathic pain persisting for months or years after the resolution of the acute shingles rash in the same dermatomal distribution. Often accompanied by debilitating allodynia, hyperalgesia, and sensory loss.}}",
+    "diagnosis": "{{Clinical diagnosis based on a history of acute herpes zoster infection and pain persisting beyond a defined threshold after rash healing, typically ninety days. Diagnostic investigations are directed at ruling out alternative secondary causes of radicular pain.}}",
+    "treatment": "{{Neuromodulating agents including calcium channel alpha-2-delta ligands (e.g. gabapentin), tricyclic antidepressants (e.g. amitriptyline), and serotonin-norepinephrine reuptake inhibitors. Topical local anaesthetics (e.g. lidocaine patches) and topical counterirritants (e.g. capsaicin) offer localized relief.}}",
+    "management": "{{Multidisciplinary pain clinic referral for refractory cases. Consideration of targeted nerve blocks or spinal cord stimulation. Patient education regarding chronic pain coping mechanisms and sleep hygiene.}}",
+    "prognosis": "{{Can be refractory and significantly impact quality of life, sleep, and mental health, although spontaneous gradual improvement over years occurs in a proportion of patients.}}",
+    "notes": "{{Allodynia where light clothing triggers severe pain is a hallmark feature distinguishing postherpetic neuralgia from musculoskeletal pain. Needs-review.}}",
+    "filters": {
+      "etiology": [
+        "Varicella Zoster",
+        "Nerve Damage",
+        "Inflammation"
+      ],
+      "clinical": [
+        "Neuropathic Pain",
+        "Allodynia",
+        "Dermatomal Pain"
+      ],
+      "diagnosis": [
+        "Clinical History",
+        "Dermatomal Exam"
+      ],
+      "treatment": [
+        "Neuromodulators",
+        "Topical Agents",
+        "Pain Clinic"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "EXP1-charcot-marie-tooth-disease",
+    "name": "Charcot-Marie-Tooth disease",
+    "etiology": [
+      "{{Inherited genetic mutations affecting peripheral nerve proteins}}",
+      "{{Duplications of the PMP22 gene on chromosome 17}}",
+      "{{Mutations in connexin or myelin protein zero genes}}"
+    ],
+    "pathogenesis": "{{Genetic mutations disrupt myelin formation or axonal integrity within peripheral nerves. Demyelinating types feature impaired saltatory conduction and Schwann cell abnormalities, whereas axonal types show progressive distal axonal degeneration.}}",
+    "morphology": "{{Onion bulb formations resulting from repeated cycles of demyelination and remyelination in demyelinating forms, alongside chronic axonal loss and replacement fibrosis in distal nerve biopsy specimens.}}",
+    "clinicalFeatures": "{{Progressive distal muscle weakness and atrophy starting in the lower limbs, leading to high-arched feet pes cavus, hammer toes, and foot drop with a steppage gait. Distal sensory loss and absent deep tendon reflexes are typical. Later stages involve intrinsic hand muscle wasting.}}",
+    "diagnosis": "{{Confirmed via genetic testing identifying specific mutations. Nerve conduction studies differentiate demyelinating forms with uniformly slowed velocities from axonal forms with reduced amplitudes. Key differentials include chronic inflammatory demyelinating polyneuropathy and hereditary sensory neuropathies.}}",
+    "treatment": "{{No disease-modifying pharmacological therapy is currently available. Management focuses on supportive care, orthotic devices such as ankle-foot orthoses, orthopaedic surgery for foot deformities, and regular physical therapy.}}",
+    "management": "{{Multidisciplinary care involving neurology, clinical genetics, orthotics, and physiotherapy. Assessment for safe mobility and prevention of secondary joint contractures.}}",
+    "prognosis": "{{Slowly progressive over decades with preserved life expectancy, though severe physical disability and mobility impairment frequently develop in older individuals.}}",
+    "notes": "{{Inverted champagne bottle leg appearance due to severe distal muscle wasting is a classic clinical visual clue. Needs-review.}}",
+    "filters": {
+      "etiology": [
+        "Genetic Mutation",
+        "PMP22 Duplication",
+        "Inherited Neuropathy"
+      ],
+      "clinical": [
+        "Pes Cavus",
+        "Foot Drop",
+        "Muscle Atrophy"
+      ],
+      "diagnosis": [
+        "Genetic Testing",
+        "Nerve Conduction Studies"
+      ],
+      "treatment": [
+        "Orthotics",
+        "Physiotherapy",
+        "Orthopedic Surgery"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "EXP1-charcot-marie-tooth-disease-PAEDS",
+    "name": "Charcot-Marie-Tooth disease",
+    "etiology": [
+      "{{Inherited genetic mutations affecting peripheral nerve proteins}}",
+      "{{Duplications of the PMP22 gene on chromosome 17}}",
+      "{{Mutations in connexin or myelin protein zero genes}}"
+    ],
+    "pathogenesis": "{{Genetic mutations disrupt myelin formation or axonal integrity within peripheral nerves. Demyelinating types feature impaired saltatory conduction and Schwann cell abnormalities, whereas axonal types show progressive distal axonal degeneration.}}",
+    "morphology": "{{Onion bulb formations resulting from repeated cycles of demyelination and remyelination in demyelinating forms, alongside chronic axonal loss and replacement fibrosis in distal nerve biopsy specimens.}}",
+    "clinicalFeatures": "{{Progressive distal muscle weakness and atrophy starting in the lower limbs, leading to high-arched feet pes cavus, hammer toes, and foot drop with a steppage gait. Distal sensory loss and absent deep tendon reflexes are typical. Later stages involve intrinsic hand muscle wasting.}}",
+    "diagnosis": "{{Confirmed via genetic testing identifying specific mutations. Nerve conduction studies differentiate demyelinating forms with uniformly slowed velocities from axonal forms with reduced amplitudes. Key differentials include chronic inflammatory demyelinating polyneuropathy and hereditary sensory neuropathies.}}",
+    "treatment": "{{No disease-modifying pharmacological therapy is currently available. Management focuses on supportive care, orthotic devices such as ankle-foot orthoses, orthopaedic surgery for foot deformities, and regular physical therapy.}}",
+    "management": "{{Multidisciplinary care involving neurology, clinical genetics, orthotics, and physiotherapy. Assessment for safe mobility and prevention of secondary joint contractures.}}",
+    "prognosis": "{{Slowly progressive over decades with preserved life expectancy, though severe physical disability and mobility impairment frequently develop in older individuals.}}",
+    "notes": "{{Inverted champagne bottle leg appearance due to severe distal muscle wasting is a classic clinical visual clue. Needs-review.}}",
+    "filters": {
+      "etiology": [
+        "Genetic Mutation",
+        "PMP22 Duplication",
+        "Inherited Neuropathy"
+      ],
+      "clinical": [
+        "Pes Cavus",
+        "Foot Drop",
+        "Muscle Atrophy"
+      ],
+      "diagnosis": [
+        "Genetic Testing",
+        "Nerve Conduction Studies"
+      ],
+      "treatment": [
+        "Orthotics",
+        "Physiotherapy",
+        "Orthopedic Surgery"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "EXP1-progressive-supranuclear-palsy",
+    "name": "Progressive supranuclear palsy",
+    "etiology": [
+      "{{Sporadic neurodegenerative tauopathy}}",
+      "{{Accumulation of four-repeat tau protein isoforms in neurons and glia}}",
+      "{{Genetic susceptibility loci including MAPT gene variants}}"
+    ],
+    "pathogenesis": "{{Intracellular aggregation of hyperphosphorylated tau protein forms neurofibrillary tangles and tufted astrocytes, predominantly affecting the basal ganglia, brainstem, diencephalon, and cerebellum, leading to progressive neuronal loss and neurotransmitter depletion.}}",
+    "morphology": "{{Atrophy of the midbrain, superior cerebellar peduncles, and globus pallidus. Histology reveals widespread neurofibrillary tangles, neuropil threads, and glial inclusions reactive for tau protein.}}",
+    "clinicalFeatures": "{{Characterized by early postural instability with unexplained backward falls, vertical supranuclear gaze palsy particularly downward gaze, axial rigidity, pseudobulbar palsy with dysarthria and dysphagia, and frontal lobe cognitive decline. Red flags include severe choking episodes and aspiration pneumonia.}}",
+    "diagnosis": "{{Clinical diagnosis based on consensus criteria incorporating axial rigidity, early falls, and vertical gaze abnormalities. Magnetic resonance imaging brain scan demonstrates midbrain atrophy with a hummingbird sign. Key differentials include Parkinson disease and multiple system atrophy.}}",
+    "treatment": "{{Symptomatic relief using dopaminergic agents (e.g. levodopa), though response is typically poor and short-lived. Non-pharmacological interventions include speech therapy, swallowing assessments, and physical therapy for balance training.}}",
+    "management": "{{Specialist neurology and palliative care involvement. Proactive management of dysphagia with dietary modifications and consideration of percutaneous endoscopic gastrostomy feeding tubes in advanced disease.}}",
+    "prognosis": "{{Progressive and debilitating course with a median survival of approximately seven to nine years from symptom onset, commonly leading to death from aspiration or immobility complications.}}",
+    "notes": "{{Inability to voluntarily move eyes in the vertical plane while reflex eye movements remain intact confirms supranuclear ophthalmoplegia. Needs-review.}}",
+    "filters": {
+      "etiology": [
+        "Tauopathy",
+        "Neurodegeneration",
+        "MAPT Gene"
+      ],
+      "clinical": [
+        "Vertical Gaze Palsy",
+        "Early Falls",
+        "Axial Rigidity"
+      ],
+      "diagnosis": [
+        "MRI Midbrain Atrophy",
+        "Clinical Criteria"
+      ],
+      "treatment": [
+        "Dopaminergic Agents",
+        "Speech Therapy",
+        "Palliative Care"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "EXP1-multiple-system-atrophy",
+    "name": "Multiple system atrophy",
+    "etiology": [
+      "{{Sporadic neurodegenerative alpha-synucleinopathy}}",
+      "{{Accumulation of misfolded alpha-synuclein in oligodendrocytes}}",
+      "{{Cellular oxidative stress and mitochondrial dysfunction}}"
+    ],
+    "pathogenesis": "{{Alpha-synuclein aggregates form glial cytoplasmic inclusions, predominantly in oligodendrocytes, driving secondary neuronal degeneration in striatonigral and olivopontocerebellar pathways, leading to autonomic failure and severe motor impairment.}}",
+    "morphology": "{{Atrophy of the putamen, middle cerebellar peduncles, pons, and cerebellum. Histopathology shows glial cytoplasmic inclusions containing alpha-synuclein alongside neuronal loss and myelin pallor.}}",
+    "clinicalFeatures": "{{Presents with parkinsonism, cerebellar ataxia, and prominent autonomic failure manifesting as severe orthostatic hypotension, urinary urgency, retention, or erectile dysfunction. Red flags include inspiratory stridor, sudden death, and profound autonomic instability.}}",
+    "diagnosis": "{{Clinical diagnosis supported by magnetic resonance imaging findings showing putaminal rim hyperintensity, cerebellar atrophy, and a hot cross bun sign in the pons. Key differentials include Parkinson disease, progressive supranuclear palsy, and pure autonomic failure.}}",
+    "treatment": "{{Symptomatic treatment with dopaminergic agents (e.g. levodopa) for parkinsonism, though benefits are usually limited. Management of orthostatic hypotension with volume expansion, compression garments, and vasopressor medications.}}",
+    "management": "{{Multidisciplinary specialist management including neurology, urology, and palliative care. Regular monitoring of blood pressure, bladder function with catheterisation when required, and nutritional support.}}",
+    "prognosis": "{{Rapidly progressive neurodegenerative disorder with a median survival of around six to ten years from symptom onset, characterised by poor treatment response and severe disability.}}",
+    "notes": "{{Early and severe autonomic failure preceding or concurrent with motor symptoms points towards multiple system atrophy over Parkinson disease. Needs-review.}}",
+    "filters": {
+      "etiology": [
+        "Alpha-Synucleinopathy",
+        "Oligodendroglial Inclusions",
+        "Neurodegeneration"
+      ],
+      "clinical": [
+        "Orthostatic Hypotension",
+        "Autonomic Failure",
+        "Ataxia"
+      ],
+      "diagnosis": [
+        "MRI Pons Sign",
+        "Autonomic Testing"
+      ],
+      "treatment": [
+        "Vasopressors",
+        "Dopaminergics",
+        "Supportive Care"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "EXP1-transverse-myelitis",
+    "name": "Transverse myelitis",
+    "etiology": [
+      "{{Post-infectious or parainfectious immune-mediated inflammation}}",
+      "{{Autoimmune disorders such as neuromyelitis optica spectrum disorder or multiple sclerosis}}",
+      "{{Systemic autoimmune diseases or direct viral infections of the spinal cord}}"
+    ],
+    "pathogenesis": "{{Immune-mediated inflammation targets spinal cord white and grey matter, causing local demyelination, axonal injury, oedema, and necrosis. Vascular compromise from inflammatory endothelial damage exacerbates tissue ischaemia and parenchymal destruction.}}",
+    "morphology": "{{Swelling of the spinal cord with inflammatory perivascular infiltrates, microglial activation, extensive myelin destruction, axonal transection, and reactive astrogliosis spanning several spinal segments on histology.}}",
+    "clinicalFeatures": "{{Rapidly developing motor weakness, sensory level, and autonomic dysfunction including bowel and bladder incontinence over hours to days. Red flags include ascending paralysis affecting respiratory muscles, urinary retention, and complete paraplegia.}}",
+    "diagnosis": "{{Confirmed via urgent magnetic resonance imaging of the spine showing hyperintense T2 cord lesions spanning multiple segments with contrast enhancement, alongside lumbar puncture demonstrating pleocytosis and elevated protein. Key differentials include spinal cord compression, cord infarction, and Guillain-Barre syndrome.}}",
+    "treatment": "{{High-dose intravenous glucocorticoids (e.g. methylprednisolone) as first-line therapy. Plasmapheresis or intravenous immunoglobulins are utilised for steroid-refractory cases. Disease-modifying agents are initiated if an underlying systemic autoimmune condition is identified.}}",
+    "management": "{{Emergency hospital admission with neurology and spinal specialist involvement. Close monitoring of respiratory function via forced vital capacity, bladder catheterisation, and prevention of pressure sores and deep vein thrombosis.}}",
+    "prognosis": "{{Variable outcome ranging from complete recovery to permanent severe neurological disability, paraplegia, and chronic neuropathic pain, depending on the severity of initial inflammation and axonal damage.}}",
+    "notes": "{{A clear sensory level combined with rapid paraparesis and urinary retention is an emergency requiring immediate spinal MRI. Needs-review.}}",
+    "filters": {
+      "etiology": [
+        "Autoimmune",
+        "Post-Infectious",
+        "Inflammatory"
+      ],
+      "clinical": [
+        "Sensory Level",
+        "Paraparesis",
+        "Urinary Retention"
+      ],
+      "diagnosis": [
+        "Spine MRI",
+        "Lumbar Puncture"
+      ],
+      "treatment": [
+        "High-Dose Corticosteroids",
+        "Plasmapheresis",
+        "Supportive Care"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "EXP1-transverse-myelitis-PAEDS",
+    "name": "Transverse myelitis",
+    "etiology": [
+      "{{Post-infectious or parainfectious immune-mediated inflammation}}",
+      "{{Autoimmune disorders such as neuromyelitis optica spectrum disorder or multiple sclerosis}}",
+      "{{Systemic autoimmune diseases or direct viral infections of the spinal cord}}"
+    ],
+    "pathogenesis": "{{Immune-mediated inflammation targets spinal cord white and grey matter, causing local demyelination, axonal injury, oedema, and necrosis. Vascular compromise from inflammatory endothelial damage exacerbates tissue ischaemia and parenchymal destruction.}}",
+    "morphology": "{{Swelling of the spinal cord with inflammatory perivascular infiltrates, microglial activation, extensive myelin destruction, axonal transection, and reactive astrogliosis spanning several spinal segments on histology.}}",
+    "clinicalFeatures": "{{Rapidly developing motor weakness, sensory level, and autonomic dysfunction including bowel and bladder incontinence over hours to days. Red flags include ascending paralysis affecting respiratory muscles, urinary retention, and complete paraplegia.}}",
+    "diagnosis": "{{Confirmed via urgent magnetic resonance imaging of the spine showing hyperintense T2 cord lesions spanning multiple segments with contrast enhancement, alongside lumbar puncture demonstrating pleocytosis and elevated protein. Key differentials include spinal cord compression, cord infarction, and Guillain-Barre syndrome.}}",
+    "treatment": "{{High-dose intravenous glucocorticoids (e.g. methylprednisolone) as first-line therapy. Plasmapheresis or intravenous immunoglobulins are utilised for steroid-refractory cases. Disease-modifying agents are initiated if an underlying systemic autoimmune condition is identified.}}",
+    "management": "{{Emergency hospital admission with neurology and spinal specialist involvement. Close monitoring of respiratory function via forced vital capacity, bladder catheterisation, and prevention of pressure sores and deep vein thrombosis.}}",
+    "prognosis": "{{Variable outcome ranging from complete recovery to permanent severe neurological disability, paraplegia, and chronic neuropathic pain, depending on the severity of initial inflammation and axonal damage.}}",
+    "notes": "{{A clear sensory level combined with rapid paraparesis and urinary retention is an emergency requiring immediate spinal MRI. Needs-review.}}",
+    "filters": {
+      "etiology": [
+        "Autoimmune",
+        "Post-Infectious",
+        "Inflammatory"
+      ],
+      "clinical": [
+        "Sensory Level",
+        "Paraparesis",
+        "Urinary Retention"
+      ],
+      "diagnosis": [
+        "Spine MRI",
+        "Lumbar Puncture"
+      ],
+      "treatment": [
+        "High-Dose Corticosteroids",
+        "Plasmapheresis",
+        "Supportive Care"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "EXP1-chronic-inflammatory-demyelinating-polyneuropathy",
+    "name": "Chronic inflammatory demyelinating polyneuropathy",
+    "etiology": [
+      "{{Autoimmune-mediated attack targeting peripheral nerve myelin and antigens}}",
+      "{{Cell-mediated and humoral immune responses against Schwann cells}}",
+      "{{Molecular mimicry following infections or immunisations in susceptible individuals}}"
+    ],
+    "pathogenesis": "{{T-cell and macrophage infiltration into peripheral nerves alongside autoantibody deposition leads to complement-mediated attack on myelin, causing focal demyelination, secondary axonal loss, and impaired nerve conduction over a protracted timeframe exceeding eight weeks.}}",
+    "morphology": "{{Onion bulb formations from recurrent remyelination, inflammatory cell infiltrates surrounding endoneurial vessels, macrophage-mediated myelin stripping, and patchy axonal degeneration visible on nerve biopsy.}}",
+    "clinicalFeatures": "{{Progressive or relapsing-remitting symmetrical proximal and distal weakness, sensory loss, and absent or diminished deep tendon reflexes developing over months. Cranial nerves may be involved. Red flags include respiratory muscle weakness and severe autonomic instability.}}",
+    "diagnosis": "{{Established using nerve conduction studies demonstrating hallmark features of demyelination such as conduction block, prolonged distal latencies, and reduced conduction velocities, supported by cerebrospinal fluid analysis showing elevated protein with normal cell count.}}",
+    "treatment": "{{First-line immunotherapy includes glucocorticoids (e.g. prednisolone), intravenous immunoglobulins, and plasma exchange. Long-term maintenance immunosuppressive or immunomodulating agents are often required to prevent relapse.}}",
+    "management": "{{Specialist neurology outpatient care with multidisciplinary input from physiotherapy and occupational therapy for functional restoration, fatigue management, and assessment for mobility aids.}}",
+    "prognosis": "{{Chronic relapsing or progressive course that responds well to immunotherapy in most patients, though delayed treatment increases the risk of irreversible secondary axonal loss and permanent disability.}}",
+    "notes": "{{Symmetrical involvement of both proximal and distal muscle groups distinguishes chronic inflammatory demyelinating polyneuropathy from most other neuropathies. Needs-review.}}",
+    "filters": {
+      "etiology": [
+        "Autoimmune",
+        "Demyelination",
+        "Immune-Mediated"
+      ],
+      "clinical": [
+        "Proximal Weakness",
+        "Areflexia",
+        "Sensory Ataxia"
+      ],
+      "diagnosis": [
+        "Nerve Conduction Studies",
+        "CSF Analysis",
+        "Nerve Biopsy"
+      ],
+      "treatment": [
+        "Immunoglobulins",
+        "Corticosteroids",
+        "Plasma Exchange"
+      ]
+    },
+    "population": "adult"
+  },
+  {
+    "id": "EXP1-chronic-inflammatory-demyelinating-polyneuropathy-PAEDS",
+    "name": "Chronic inflammatory demyelinating polyneuropathy",
+    "etiology": [
+      "{{Autoimmune-mediated attack targeting peripheral nerve myelin and antigens}}",
+      "{{Cell-mediated and humoral immune responses against Schwann cells}}",
+      "{{Molecular mimicry following infections or immunisations in susceptible individuals}}"
+    ],
+    "pathogenesis": "{{T-cell and macrophage infiltration into peripheral nerves alongside autoantibody deposition leads to complement-mediated attack on myelin, causing focal demyelination, secondary axonal loss, and impaired nerve conduction over a protracted timeframe exceeding eight weeks.}}",
+    "morphology": "{{Onion bulb formations from recurrent remyelination, inflammatory cell infiltrates surrounding endoneurial vessels, macrophage-mediated myelin stripping, and patchy axonal degeneration visible on nerve biopsy.}}",
+    "clinicalFeatures": "{{Progressive or relapsing-remitting symmetrical proximal and distal weakness, sensory loss, and absent or diminished deep tendon reflexes developing over months. Cranial nerves may be involved. Red flags include respiratory muscle weakness and severe autonomic instability.}}",
+    "diagnosis": "{{Established using nerve conduction studies demonstrating hallmark features of demyelination such as conduction block, prolonged distal latencies, and reduced conduction velocities, supported by cerebrospinal fluid analysis showing elevated protein with normal cell count.}}",
+    "treatment": "{{First-line immunotherapy includes glucocorticoids (e.g. prednisolone), intravenous immunoglobulins, and plasma exchange. Long-term maintenance immunosuppressive or immunomodulating agents are often required to prevent relapse.}}",
+    "management": "{{Specialist neurology outpatient care with multidisciplinary input from physiotherapy and occupational therapy for functional restoration, fatigue management, and assessment for mobility aids.}}",
+    "prognosis": "{{Chronic relapsing or progressive course that responds well to immunotherapy in most patients, though delayed treatment increases the risk of irreversible secondary axonal loss and permanent disability.}}",
+    "notes": "{{Symmetrical involvement of both proximal and distal muscle groups distinguishes chronic inflammatory demyelinating polyneuropathy from most other neuropathies. Needs-review.}}",
+    "filters": {
+      "etiology": [
+        "Autoimmune",
+        "Demyelination",
+        "Immune-Mediated"
+      ],
+      "clinical": [
+        "Proximal Weakness",
+        "Areflexia",
+        "Sensory Ataxia"
+      ],
+      "diagnosis": [
+        "Nerve Conduction Studies",
+        "CSF Analysis",
+        "Nerve Biopsy"
+      ],
+      "treatment": [
+        "Immunoglobulins",
+        "Corticosteroids",
+        "Plasma Exchange"
+      ]
+    },
+    "population": "paediatric"
+  },
+  {
+    "id": "EXP1-posterior-reversible-encephalopathy-syndrome",
+    "name": "Posterior reversible encephalopathy syndrome",
+    "etiology": [
+      "{{Acute severe hypertension and blood pressure dysregulation}}",
+      "{{Endothelial dysfunction and blood-brain barrier breakdown}}",
+      "{{Immunosuppressive medications, cytotoxic drugs, eclampsia, or renal failure}}"
+    ],
+    "pathogenesis": "{{Rapid blood pressure elevations exceed cerebral autoregulation limits, causing hyperperfusion, endothelial injury, and leakage of plasma into the brain parenchyma. Alternatively, direct endothelial toxicity from drugs causes vasogenic oedema predominantly in posterior circulation watersheds.}}",
+    "morphology": "{{Vasogenic cerebral oedema, predominantly affecting the parietal and occipital lobes in a symmetrical distribution. Microscopic examination shows endothelial swelling, astrocytic foot process oedema, and occasional petechial microhaemorrhages without frank infarction.}}",
+    "clinicalFeatures": "{{Presents with acute headache, altered mental status, visual disturbances ranging from cortical blindness to hemianopia, nausea, and generalised tonic-clonic seizures. Red flags include status epilepticus, severe intracranial pressure elevation, and herniation.}}",
+    "diagnosis": "{{Confirmed via magnetic resonance imaging of the brain demonstrating symmetrical hyperintense vasogenic oedema on T2-weighted and fluid-attenuated inversion recovery sequences, characteristically involving the posterior parieto-occipital white and grey matter. Key differentials include cerebral venous sinus thrombosis, acute ischemic stroke, and central nervous system infection.}}",
+    "treatment": "{{Immediate management involves controlled reduction of blood pressure using intravenous antihypertensive infusions (e.g. labetalol, nicardipine). Cessation or adjustment of offending immunosuppressive agents and urgent administration of antiseizure medications for seizures.}}",
+    "management": "{{Emergency department and high dependency unit admission for neurological monitoring, blood pressure titration, and seizure control. Investigation of underlying triggers such as renal function and eclampsia screen.}}",
+    "prognosis": "{{Typically reversible with prompt blood pressure control and removal of triggers, with clinical and radiological resolution expected within days to weeks, though delayed treatment can cause permanent infarction or death.}}",
+    "notes": "{{Despite the name, lesions can extend beyond posterior regions into the frontal lobes and brainstem, and permanent damage can occur if untreated. Needs-review.}}",
+    "filters": {
+      "etiology": [
+        "Hypertension",
+        "Endothelial Dysfunction",
+        "Immunosuppression"
+      ],
+      "clinical": [
+        "Seizures",
+        "Visual Disturbance",
+        "Encephalopathy"
+      ],
+      "diagnosis": [
+        "MRI Brain",
+        "CT Head"
+      ],
+      "treatment": [
+        "Antihypertensives",
+        "Antiseizure Agents",
+        "Supportive Care"
+      ]
+    },
+    "population": "adult"
   }
 ]
