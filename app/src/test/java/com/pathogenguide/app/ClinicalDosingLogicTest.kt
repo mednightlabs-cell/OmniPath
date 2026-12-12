@@ -3,6 +3,7 @@ package com.pathogenguide.app
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class ClinicalDosingLogicTest {
@@ -75,5 +76,57 @@ class ClinicalDosingLogicTest {
     @Test
     fun dropFactorsAreTheStandardSets() {
         assertEquals(listOf(15, 20, 60), DROP_FACTORS)
+    }
+
+    @Test
+    fun recalculatePerHourToDailyAndPerDose() {
+        val s = recalculateDose(2.0, null, DoseBasis.PER_HOUR, DoseFrequency(4.0, 4.0, false, "4 doses/day"))
+        assertEquals(48.0, s.perDayLow!!, 0.001)
+        assertEquals(12.0, s.perDoseLow!!, 0.001)
+        assertEquals(2.0, s.perHourLow!!, 0.001)
+    }
+
+    @Test
+    fun recalculateDailyTotalDivided() {
+        val s = recalculateDose(60.0, null, DoseBasis.PER_DAY, DoseFrequency(3.0, 3.0, true, "in 3 divided doses"))
+        assertEquals(20.0, s.perDoseLow!!, 0.001)
+        assertEquals(2.5, s.perHourLow!!, 0.001)
+    }
+
+    @Test
+    fun concentrationUnitsConvertMgMcgOnly() {
+        assertEquals(1000.0, convertAmountUnit(1.0, "mg", "mcg")!!, 0.001)
+        assertEquals(0.5, convertAmountUnit(500.0, "mcg", "mg")!!, 0.001)
+        assertEquals(50.0, convertAmountUnit(50.0, "units", "units")!!, 0.001)
+        assertNull(convertAmountUnit(50.0, "units", "mg"))
+        assertNull(convertAmountUnit(50.0, "IU", "mcg"))
+    }
+
+    @Test
+    fun doseUnitsRestrictedToDrugData() {
+        assertEquals(listOf("mg", "mcg/kg"), doseUnitsPresent(listOf("mcg/kg", "mg", "mg")))
+        assertTrue(doseUnitsPresent(emptyList()).isEmpty())
+    }
+
+    @Test
+    fun renalLinesComeFromStoredSectionsNotIndications() {
+        val sections = listOf(
+            "Dosing (reference)" to "• Adult: 0.5-2 micrograms daily (renal osteodystrophy)\n• Adult: reduce dose in renal impairment",
+            "Contraindications" to "• Avoid in severe renal impairment",
+            "Monitoring" to "• Monitor renal function and electrolytes",
+            "Indications" to "• Treatment of renal cell carcinoma"
+        )
+        val lines = renalCautionLines(sections).map { it.second }
+        assertTrue(lines.any { it.contains("Avoid in severe renal impairment") })
+        assertTrue(lines.any { it.contains("Monitor renal function") })
+        assertTrue(lines.any { it.contains("reduce dose in renal impairment") })
+        assertTrue(lines.none { it.contains("osteodystrophy") })
+        assertTrue(lines.none { it.contains("carcinoma") })
+    }
+
+    @Test
+    fun renalExplainerSaysNotAdjusted() {
+        assertTrue(populationExplainer("Renal impairment").contains("NOT renal-adjusted"))
+        assertTrue(populationExplainer("Child").contains("per-kg"))
     }
 }

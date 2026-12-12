@@ -20,14 +20,28 @@ internal data class StoredDose(
     val max: Double? = null,
     val maxUnit: String = "",
     val needsReview: Boolean = false,
-    val reason: String = ""
-)
+    val reason: String = "",
+    /** Frequency parsed from the stored text, used to recalculate per-dose/per-day/per-hour. */
+    val frequency: DoseFrequency? = null
+) {
+    /** What the stored amount is expressed per, from [time] and the parsed frequency. */
+    val basis: DoseBasis get() = when (time) {
+        "/day" -> DoseBasis.PER_DAY
+        "/hour" -> DoseBasis.PER_HOUR
+        "/min" -> DoseBasis.PER_MIN
+        else -> if (frequency?.dailyTotal == true) DoseBasis.PER_DAY else DoseBasis.PER_DOSE
+    }
+}
 
 internal data class DoseCalc(
     val headline: String,
     val detail: String,
     val formula: String,
-    val needsReview: Boolean
+    val needsReview: Boolean,
+    /** Labelled result rows (per dose / frequency / daily total / per hour / maximum / stored). */
+    val rows: List<Pair<String, String>> = emptyList(),
+    /** Warnings shown separately from the numbers: cap applied, needs-review, missing frequency. */
+    val warnings: List<String> = emptyList()
 )
 
 private val DOSE_RX = Regex(
@@ -82,6 +96,7 @@ internal fun parseStoredDoseLine(raw: String): StoredDose {
     val maxValue = max?.groupValues?.getOrNull(1)?.toDoubleOrNull()
     val maxUnit = max?.groupValues?.getOrNull(2)?.let { normDoseUnit(it) }.orEmpty()
     val divided = DIV_RX.find(clean)?.groupValues?.getOrNull(1)?.toIntOrNull()
+    val frequency = parseDoseFrequency(clean)
     return StoredDose(
         kind = if (high == null) StoredDoseKind.PARSED else StoredDoseKind.RANGE,
         original = raw,
@@ -94,7 +109,8 @@ internal fun parseStoredDoseLine(raw: String): StoredDose {
         divided = divided,
         max = maxValue,
         maxUnit = maxUnit,
-        needsReview = needsReview
+        needsReview = needsReview,
+        frequency = frequency
     )
 }
 
@@ -125,22 +141,76 @@ internal fun calculateStoredDose(dose: StoredDose, weightKg: Double?): DoseCalc 
     fun calc(x: Double): Double = if (dose.perKg) x * weightKg!! else x
     val low = calc(dose.low)
     val high = dose.high?.let { calc(it) }
-    val uncappedText = if (high == null) doseAmountText(low, dose.unit) else "${doseAmountText(low, dose.unit)} – ${doseAmountText(high, dose.unit)}"
-    val maxApplies = dose.max != null && (dose.maxUnit.isBlank() || dose.maxUnit == dose.unit)
-    val cap = if (maxApplies) dose.max else null
+    fun amountText(lo: Double?, hi: Double?): String? {
+        if (lo == null) return null
+        return if (hi == null || hi == lo) doseAmountText(lo, dose.unit)
+        else "${doseAmountText(lo, dose.unit)} – ${doseAmountText(hi, dose.unit)}"
+    }
+    val uncappedText = amountText(low, high)!!
+    // Maximum stated in the stored text, converted into the dose unit when it is a mass unit
+    // (a "max 1g" cap on a milligram dose used to be silently ignored).
+    val cap = dose.max?.let { m ->
+        if (dose.maxUnit.isBlank() || dose.maxUnit == dose.unit) m
+        else convertAmountUnit(m, dose.maxUnit, dose.unit)
+    }
     val cappedLow = if (cap != null) minOf(low, cap) else low
     val cappedHigh = if (cap != null && high != null) minOf(high, cap) else high
     val capped = cap != null && ((high ?: low) > cap)
-    val answer = if (cappedHigh == null) doseAmountText(cappedLow, dose.unit) else "${doseAmountText(cappedLow, dose.unit)} – ${doseAmountText(cappedHigh, dose.unit)}"
-    val per = if (dose.time == "per dose") "" else " ${dose.time}"
-    val div = dose.divided?.let { " in $it divided doses" }.orEmpty()
-    val review = if (dose.needsReview) " This dose line is marked needs-review in the source; the calculated number inherits that marking." else ""
+
+    // Recalculate the schedule from the amount + frequency (iteration #13): per-dose, daily
+    // total and per-hour amounts are derived from each other, not copied from the stored line.
+    val basis = dose.basis
+    val schedule = recalculateDose(cappedLow, cappedHigh, basis, dose.frequency)
+    val perDoseText = amountText(schedule.perDoseLow, schedule.perDoseHigh)
+    val perDayText = amountText(schedule.perDayLow, schedule.perDayHigh)
+    val perHourText = amountText(schedule.perHourLow, schedule.perHourHigh)
+    val freq = dose.frequency
+    val lessThanDaily = freq?.dosesPerDayHigh?.let { it < 1.0 } == true
+
+    val rows = ArrayList<Pair<String, String>>()
+    if (perDoseText != null) rows.add("Per dose" to perDoseText)
+    if (freq != null) rows.add("Frequency" to freq.label)
+    if (perDayText != null) rows.add((if (lessThanDaily) "Average per day" else "Daily total") to "$perDayText/day")
+    if (perHourText != null && basis != DoseBasis.PER_DOSE) rows.add("Per hour" to "$perHourText/hour")
+    if (cap != null) rows.add("Maximum (stored)" to doseAmountText(cap, dose.unit) + if (capped) " — cap applied" else "")
+    rows.add("Stored" to dose.original.replace("{{", "").replace("}}", ""))
+
+    val warnings = ArrayList<String>()
+    if (capped) warnings.add("Maximum cap applied: uncapped calculation was $uncappedText ${basis.label}; the stated maximum is ${doseAmountText(cap!!, dose.unit)}.")
+    if (dose.needsReview) warnings.add("Needs-review source: this dose line is marked needs-review in the source; the calculated number inherits that marking.")
+    if (freq == null && basis == DoseBasis.PER_DOSE) warnings.add("Frequency is not stated in the stored text, so no daily total is calculated. Check the drug page for how often this dose is given.")
+    if (freq != null && !freq.known && freq.dailyTotal) warnings.add("The stored amount is a daily total; how it is split into doses is not stated, so no per-dose amount is calculated.")
+
+    val headline = when {
+        perDoseText != null -> "$perDoseText per dose"
+        perDayText != null -> "$perDayText/day"
+        else -> "$uncappedText ${basis.label}"
+    } + if (capped) " (capped)" else ""
+
+    val detail = buildString {
+        rows.forEach { (label, value) -> append(label).append(": ").append(value).append("\n") }
+        if (capped) append("Uncapped calculation: ").append(uncappedText).append(" ").append(basis.label).append(".\n")
+        if (dose.needsReview) append("This dose line is marked needs-review in the source; the calculated number inherits that marking.")
+    }.trim()
+
+    val formula = buildString {
+        if (dose.perKg) append("Amount = stored ${dose.low}${if (dose.high != null) "–${dose.high}" else ""} ${dose.unit}/kg × weight kg. ")
+        else append("Amount = stored amount. ")
+        append("Basis: ${basis.label}. ")
+        if (freq?.known == true) {
+            append("Frequency ${freq.label}: daily total = per-dose × doses/day; per-dose = daily total ÷ doses/day; per hour = daily total ÷ 24.")
+        } else {
+            append("No usable frequency stated, so only amounts on the stored basis (and per-hour from a daily/hourly amount) are derived.")
+        }
+        if (cap != null) append(" Maximum cap applied when stated.")
+    }
+
     return DoseCalc(
-        headline = if (capped) "$answer$per (capped)" else "$answer$per",
-        detail = if (capped) "Uncapped calculation: $uncappedText$per. Maximum stated in stored text: ${doseAmountText(cap!!, dose.unit)}.$div$review"
-            else "Calculated from stored text: $uncappedText$per$div.$review",
-        formula = if (dose.perKg) "Dose = stored ${dose.low}${if (dose.high != null) "–${dose.high}" else ""} ${dose.unit}/kg × weight kg; maximum cap applied when stated."
-            else "Dose = stored amount; maximum cap applied when stated.",
-        needsReview = dose.needsReview
+        headline = headline,
+        detail = detail,
+        formula = formula,
+        needsReview = dose.needsReview,
+        rows = rows,
+        warnings = warnings
     )
 }

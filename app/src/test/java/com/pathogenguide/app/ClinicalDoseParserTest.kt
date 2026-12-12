@@ -1,6 +1,7 @@
 package com.pathogenguide.app
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -19,7 +20,9 @@ class ClinicalDoseParserTest {
         assertEquals(StoredDoseKind.RANGE, p.kind)
         assertTrue(p.perKg)
         val c = calculateStoredDose(p, 20.0)
-        assertEquals("20 mg – 50 mg", c.headline.substringBefore(" /"))
+        // Daily total 20-50 mg split into 1-2 doses: per-dose range widens to 10-50 mg.
+        assertEquals("10 mg – 50 mg per dose", c.headline)
+        assertTrue(c.rows.any { it.first == "Daily total" && it.second == "20 mg – 50 mg/day" })
     }
 
     @Test fun appliesMaximumCapAsAnswer() {
@@ -64,5 +67,53 @@ class ClinicalDoseParserTest {
             "Over 16 years: as adult dose" to StoredDoseKind.NOT_PARSED
         )
         corpus.forEach { (text, kind) -> assertEquals(text, kind, parseStoredDoseLine(text).kind) }
+    }
+
+    @Test fun frequencyRecalculatesDailyTotal() {
+        val p = parseStoredDoseLine("250-500mg · every 6 hours")
+        assertEquals(4.0, p.frequency!!.dosesPerDayLow!!, 0.001)
+        val c = calculateStoredDose(p, null)
+        assertEquals("250 mg – 500 mg per dose", c.headline)
+        assertTrue(c.rows.any { it.first == "Daily total" && it.second == "1 g – 2 g/day" })
+        assertTrue(c.rows.any { it.first == "Frequency" && it.second.contains("4 doses/day") })
+    }
+
+    @Test fun onceDailyIsPerDoseNotUnspecifiedTotal() {
+        val c = calculateStoredDose(parseStoredDoseLine("10mg once daily"), null)
+        assertEquals("10 mg per dose", c.headline)
+        assertTrue(c.rows.any { it.first == "Daily total" && it.second == "10 mg/day" })
+    }
+
+    @Test fun bareDailyTotalHasNoInventedPerDose() {
+        val c = calculateStoredDose(parseStoredDoseLine("30mg/kg daily"), 10.0)
+        assertEquals("300 mg/day", c.headline)
+        assertTrue(c.rows.none { it.first == "Per dose" })
+        assertTrue(c.warnings.any { it.contains("daily total") })
+    }
+
+    @Test fun intervalRangeGivesFrequencyRange() {
+        val f = parseDoseFrequency("250 micrograms 6-8 hourly")!!
+        assertEquals(3.0, f.dosesPerDayLow!!, 0.001)
+        assertEquals(4.0, f.dosesPerDayHigh!!, 0.001)
+    }
+
+    @Test fun wordFrequencyAndAbbreviations() {
+        assertEquals(3.0, parseDoseFrequency("267mg three times daily")!!.dosesPerDayLow!!, 0.001)
+        assertEquals(2.0, parseDoseFrequency("500mg BD")!!.dosesPerDayLow!!, 0.001)
+        assertNull(parseDoseFrequency("500mg bd"))
+        assertEquals(0.5, parseDoseFrequency("10mg once daily on alternate days")!!.dosesPerDayLow!!, 0.001)
+    }
+
+    @Test fun maximumInGramsCapsMilligramDose() {
+        val c = calculateStoredDose(parseStoredDoseLine("20mg/kg maximum 1g"), 80.0)
+        assertTrue(c.headline.contains("1 g"))
+        assertTrue(c.headline.contains("capped"))
+    }
+
+    @Test fun missingFrequencyWarnsInsteadOfInventingDailyTotal() {
+        val c = calculateStoredDose(parseStoredDoseLine("250mg"), null)
+        assertEquals("250 mg per dose", c.headline)
+        assertTrue(c.rows.none { it.first == "Daily total" })
+        assertTrue(c.warnings.any { it.contains("Frequency is not stated") })
     }
 }

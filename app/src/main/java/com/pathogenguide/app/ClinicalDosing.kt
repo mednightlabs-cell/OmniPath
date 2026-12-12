@@ -88,18 +88,24 @@ internal fun MainActivity.fillDripRateTool(body: LinearLayout) {
     })
 
     val volume = numField("Volume to infuse (mL)")
-    body.addView(volume, LinearLayout.LayoutParams(-1, dp(50)))
-
-    val timeRow = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
     val time = numField("Time")
     val timeUnit = spinnerOf(listOf("hours", "minutes"))
-    timeRow.addView(time, LinearLayout.LayoutParams(0, dp(50), 1f))
-    timeRow.addView(timeUnit, LinearLayout.LayoutParams(0, dp(50), 1f).apply { marginStart = dp(6) })
-    body.addView(timeRow, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(7) })
-
-    body.addView(sectionLabel("DROP FACTOR (drops per mL)"))
     val factor = spinnerOf(DROP_FACTORS.map { "$it drops/mL" }, 2)
-    body.addView(factor, LinearLayout.LayoutParams(-1, dp(50)))
+    body.addView(labelledBox("VOLUME · TIME · DROP FACTOR") {
+        addView(volume, LinearLayout.LayoutParams(-1, dp(50)))
+        val timeRow = LinearLayout(this@fillDripRateTool).apply { orientation = LinearLayout.HORIZONTAL }
+        timeRow.addView(time, LinearLayout.LayoutParams(0, dp(50), 1f))
+        timeRow.addView(timeUnit, LinearLayout.LayoutParams(0, dp(50), 1f).apply { marginStart = dp(6) })
+        addView(timeRow, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(7) })
+        addView(TextView(this@fillDripRateTool).apply {
+            text = "Drop factor (drops per mL, printed on the giving set)"
+            textSize = ts(TypeScale.SP_CAPTION_LG)
+            setTypeface(typeface, Typeface.BOLD)
+            setTextColor(primary())
+            setPadding(0, dp(10), 0, dp(5))
+        })
+        addView(factor, LinearLayout.LayoutParams(-1, dp(50)))
+    }, LinearLayout.LayoutParams(-1, -2))
 
     val panel = resultPanel()
     body.addView(panel.view, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(12) })
@@ -114,12 +120,17 @@ internal fun MainActivity.fillDripRateTool(body: LinearLayout) {
             panel.show("Check the inputs", dripErrorText(error ?: DripError.NO_VOLUME))
             return
         }
-        panel.show(
+        panel.showRows(
             "${fmtVal(result.dropsPerMinute)} drops/min",
-            "Pump equivalent ${fmtVal(result.mlPerHour)} mL/hour.\n" +
-                "Reverse check: ${fmtVal(result.dropsPerMinute)} drops/min on a $df drops/mL set delivers " +
-                "${fmtVal(dropsPerMinuteToMlPerHour(result.dropsPerMinute, df))} mL/hour.",
-            "Arithmetic only. Confirm the volume, the time and the set against the prescription and your local policy.",
+            listOf(
+                "Drip rate" to "${fmtVal(result.dropsPerMinute)} drops/min",
+                "Pump equivalent" to "${fmtVal(result.mlPerHour)} mL/hour",
+                "Drop factor" to "$df drops/mL",
+                "Reverse check" to "${fmtVal(result.dropsPerMinute)} drops/min delivers " +
+                    "${fmtVal(dropsPerMinuteToMlPerHour(result.dropsPerMinute, df))} mL/hour"
+            ),
+            listOf("Confirm the volume, the time and the set against the prescription and your local policy."),
+            "Arithmetic only.",
             "mL/hour = volume (mL) × 60 ÷ time (minutes)\n" +
                 "drops/min = mL/hour × drop factor ÷ 60"
         )
@@ -128,7 +139,23 @@ internal fun MainActivity.fillDripRateTool(body: LinearLayout) {
     body.addView(primaryButton("Calculate") { calculate() }, LinearLayout.LayoutParams(-2, dp(42)).apply { topMargin = dp(12) })
 }
 
-/** Infusion dose ↔ pump rate with explicit units and reverse check (v43). */
+/** Concentration amount units offered in the infusion tool; mg/mcg are the usual pair. */
+private val CONCENTRATION_UNITS = listOf("mcg", "mg", "g", "units", "IU")
+
+/** The amount unit a dose-rate unit is expressed in, so concentration can be converted to match. */
+private fun doseNumeratorUnit(unit: InfusionUnit): String = when (unit) {
+    InfusionUnit.MCG_KG_MIN, InfusionUnit.MCG_KG_HOUR -> "mcg"
+    InfusionUnit.MG_HOUR -> "mg"
+    InfusionUnit.UNITS_HOUR -> "units"
+}
+
+/**
+ * Infusion dose ↔ pump rate with explicit units and reverse check (v43).
+ * Iteration #12: dose rate and concentration sit in labelled boxes in the main colour, and the
+ * concentration amount carries its own mg/mcg unit, converted to the dose unit before the
+ * calculation — previously the amount unit was unlabelled and assumed to match the dose, so
+ * entering a milligram amount against a mcg/kg/min dose silently gave a 1000× wrong rate.
+ */
 internal fun MainActivity.fillInfusionTool(body: LinearLayout) {
     body.addView(TextView(this).apply {
         text = "Infusion"
@@ -138,42 +165,115 @@ internal fun MainActivity.fillInfusionTool(body: LinearLayout) {
         setPadding(0, 0, 0, dp(4))
     })
     body.addView(TextView(this).apply {
-        text = "Arithmetic conversion only. Enter the prescribed dose, patient weight if required, and the prepared concentration."
+        text = "Arithmetic conversion only. Enter the prescribed dose rate, patient weight if required, and the prepared concentration with its unit."
         textSize = ts(TypeScale.SP_BODY_SM)
         setTextColor(muted())
         setLineSpacing(0f, 1.25f)
         setPadding(0, 0, 0, dp(8))
     })
 
-    val dose = numField("Dose")
-    body.addView(dose, LinearLayout.LayoutParams(-1, dp(50)))
-
+    val dose = numField("Dose rate")
     val unit = spinnerOf(InfusionUnit.values().map { it.label })
-    body.addView(unit, LinearLayout.LayoutParams(-1, dp(50)).apply { topMargin = dp(7) })
+    body.addView(labelledBox("DOSE RATE — PER HOUR / MINUTE") {
+        val row = LinearLayout(this@fillInfusionTool).apply { orientation = LinearLayout.HORIZONTAL }
+        row.addView(dose, LinearLayout.LayoutParams(0, dp(50), 1f))
+        row.addView(unit, LinearLayout.LayoutParams(0, dp(50), 1f).apply { marginStart = dp(6) })
+        addView(row, LinearLayout.LayoutParams(-1, -2))
+    }, LinearLayout.LayoutParams(-1, -2))
 
     val weight = numField("Weight (kg, required for per-kg units)")
-    body.addView(weight, LinearLayout.LayoutParams(-1, dp(50)).apply { topMargin = dp(7) })
+    body.addView(labelledBox("PATIENT WEIGHT") {
+        addView(weight, LinearLayout.LayoutParams(-1, dp(50)))
+    }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8) })
 
-    val concRow = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
     val amount = numField("Amount in bag/syringe")
+    val amountUnit = spinnerOf(CONCENTRATION_UNITS)
     val volume = numField("Volume (mL)")
-    concRow.addView(amount, LinearLayout.LayoutParams(0, dp(50), 1f))
-    concRow.addView(volume, LinearLayout.LayoutParams(0, dp(50), 1f).apply { marginStart = dp(6) })
-    body.addView(concRow, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(7) })
+    val concentrationText = TextView(this).apply {
+        text = "Concentration will be shown here in the dose unit."
+        textSize = ts(TypeScale.SP_BODY_SM)
+        setTypeface(typeface, Typeface.BOLD)
+        setTextColor(primary())
+        setLineSpacing(0f, 1.25f)
+        setPadding(0, dp(8), 0, 0)
+    }
+    body.addView(labelledBox("CONCENTRATION — AMOUNT (mg / mcg) IN VOLUME") {
+        val amountRow = LinearLayout(this@fillInfusionTool).apply { orientation = LinearLayout.HORIZONTAL }
+        amountRow.addView(amount, LinearLayout.LayoutParams(0, dp(50), 1.4f))
+        amountRow.addView(amountUnit, LinearLayout.LayoutParams(0, dp(50), 1f).apply { marginStart = dp(6) })
+        addView(amountRow, LinearLayout.LayoutParams(-1, -2))
+        addView(volume, LinearLayout.LayoutParams(-1, dp(50)).apply { topMargin = dp(7) })
+        addView(concentrationText)
+    }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8) })
 
     val panel = resultPanel()
     body.addView(panel.view, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(12) })
 
+    fun refreshConcentration() {
+        val doseUnit = InfusionUnit.values()[unit.selectedItemPosition.coerceIn(InfusionUnit.values().indices)]
+        val numerator = doseNumeratorUnit(doseUnit)
+        val a = amount.text.toString().toDoubleOrNull()
+        val v = volume.text.toString().toDoubleOrNull()
+        val enteredUnit = CONCENTRATION_UNITS[amountUnit.selectedItemPosition.coerceIn(CONCENTRATION_UNITS.indices)]
+        val converted = a?.let { convertAmountUnit(it, enteredUnit, numerator) }
+        concentrationText.text = when {
+            a == null || v == null || v <= 0 -> "Concentration will be shown here in $numerator/mL."
+            converted == null -> "⚠ $enteredUnit cannot be converted to $numerator — check the concentration unit."
+            else -> "Concentration = ${fmtVal(converted / v)} $numerator/mL  (${fmtVal(a)} $enteredUnit in ${fmtVal(v)} mL)"
+        }
+    }
+    // Keep the concentration unit matched to the dose unit unless the user changes it after.
+    unit.onItemSelectedListener = object : android.widget.AdapterView.OnItemSelectedListener {
+        override fun onItemSelected(parent: android.widget.AdapterView<*>?, view: View?, position: Int, id: Long) {
+            val numerator = doseNumeratorUnit(InfusionUnit.values()[position.coerceIn(InfusionUnit.values().indices)])
+            val idx = CONCENTRATION_UNITS.indexOf(numerator)
+            if (idx >= 0) amountUnit.setSelection(idx)
+            refreshConcentration()
+        }
+        override fun onNothingSelected(parent: android.widget.AdapterView<*>?) {}
+    }
+    amountUnit.onItemSelectedListener = object : android.widget.AdapterView.OnItemSelectedListener {
+        override fun onItemSelected(parent: android.widget.AdapterView<*>?, view: View?, position: Int, id: Long) = refreshConcentration()
+        override fun onNothingSelected(parent: android.widget.AdapterView<*>?) {}
+    }
+    amount.addTextChangedListener(SimpleTextWatcher { refreshConcentration() })
+    volume.addTextChangedListener(SimpleTextWatcher { refreshConcentration() })
+    refreshConcentration()
+
     fun calculate() {
+        val doseUnit = InfusionUnit.values()[unit.selectedItemPosition.coerceIn(InfusionUnit.values().indices)]
+        val numerator = doseNumeratorUnit(doseUnit)
+        val enteredUnit = CONCENTRATION_UNITS[amountUnit.selectedItemPosition.coerceIn(CONCENTRATION_UNITS.indices)]
+        val rawAmount = amount.text.toString().toDoubleOrNull()
+        val convertedAmount = rawAmount?.let { convertAmountUnit(it, enteredUnit, numerator) }
+        if (rawAmount != null && convertedAmount == null) {
+            panel.show(
+                "Check concentration unit",
+                "$enteredUnit cannot be converted to $numerator, the unit of the entered dose rate. " +
+                    "Re-enter the amount in the bag/syringe in mg or mcg, or change the dose-rate unit.",
+                "No rate was calculated.", ""
+            )
+            return
+        }
         val r = infusionPumpRate(
             dose.text.toString().toDoubleOrNull() ?: Double.NaN,
-            InfusionUnit.values()[unit.selectedItemPosition],
+            doseUnit,
             weight.text.toString().toDoubleOrNull(),
-            amount.text.toString().toDoubleOrNull() ?: Double.NaN,
+            convertedAmount ?: Double.NaN,
             volume.text.toString().toDoubleOrNull() ?: Double.NaN
         )
         when (r) {
-            is ToolResult.Ok -> panel.show(r.headline, r.detail, "Confirm the prepared concentration and the prescription before setting a pump.", r.formula)
+            is ToolResult.Ok -> panel.showRows(
+                r.headline,
+                listOf(
+                    "Pump rate" to r.headline,
+                    "Dose rate" to "${dose.text} ${doseUnit.label}",
+                    "Concentration" to concentrationText.text.toString().substringAfter("= ").substringBefore("  (")
+                ),
+                listOf("Confirm the prepared concentration and the prescription before setting a pump."),
+                r.detail,
+                r.formula
+            )
             is ToolResult.Error -> panel.show("Check ${r.field}", r.error.label, "", "")
         }
     }
