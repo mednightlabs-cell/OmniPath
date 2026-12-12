@@ -16116,5 +16116,805 @@
    ]
   },
   "population": "adult"
+ },
+ {
+  "id": "EXP8-congenital-malaria",
+  "name": "Congenital malaria",
+  "etiology": [
+   "{{Transplacental transmission of Plasmodium species}}",
+   "{{Maternal malarial infection during pregnancy}}",
+   "{{Perinatal maternal-fetal microhaemorrhage}}"
+  ],
+  "pathogenesis": "{{Plasmodium parasites cross the placental barrier via maternal blood or during labor through maternal-fetal microhaemorrhages. Erythrocytic invasion leads to intravascular haemolysis, capillary sequestration of infected red cells, and systemic inflammatory cytokine release. This causes neonatal microvascular occlusion, tissue hypoxia, severe anaemia, and organ dysfunction.}}",
+  "morphology": "{{Placental histology demonstrates heavy malarial pigment accumulation, syncytiotrophoblast thickening, and intervillous mononuclear inflammatory infiltrates. Peripheral blood films reveal intraerythrocytic ring forms, trophozoites, and schizonts within infant erythrocytes. Splenic tissue shows marked congestion with reticuloendothelial hyperplasia and haemoidin deposits.}}",
+  "clinicalFeatures": "{{Affected neonates present within the first few weeks of life with fever, irritability, lethargy, and poor feeding. Physical examination typically reveals marked hepatosplenomegaly, jaundice, and pallor secondary to haemolytic anaemia. Severe cases may manifest respiratory distress, seizures, and marked thrombocytopenia with bleeding tendencies.}}",
+  "diagnosis": "{{Diagnosis relies on microscopic examination of thick and thin peripheral blood smears stained with Giemsa to visualize parasites. Rapid diagnostic tests detecting plasmodial histidine-rich protein two or lactate dehydrogenase provide rapid confirmation. Polymerase chain reaction assays offer high sensitivity for identifying specific Plasmodium species.}}",
+  "treatment": "{{First-line treatment for uncomplicated Plasmodium falciparum congenital malaria involves oral artemisinin-based combination therapy such as artemether-lumefantrine. Severe congenital malaria requires immediate intravenous administration of artesunate until oral therapy can be tolerated. Non-falciparum species are treated with oral chloroquine followed by careful monitoring.}}",
+  "management": "{{Serial thick and thin blood films must be evaluated to confirm parasite clearance and monitor treatment response. Neonates require supportive care including blood transfusions for severe anaemia and hydration monitoring. Maternal screening and treatment must be verified to ensure comprehensive care.}}",
+  "prognosis": "{{Prognosis is favorable when rapid diagnosis and effective antimalarial therapy are promptly initiated. Delayed recognition can lead to severe neonatal anaemia, neurological sequelae, or death. Relapse is rare following complete eradication of the parasite.}}",
+  "notes": "{{Symptoms typically manifest between ten and thirty days after birth due to passive maternal antibody protection. High index of suspicion is required in infants born to mothers residing in or travelling to endemic regions. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Transplacental Transmission",
+    "Maternal Malaria",
+    "Parasitic Infection"
+   ],
+   "clinical": [
+    "Neonatal Fever",
+    "Hepatosplenomegaly",
+    "Haemolytic Anaemia"
+   ],
+   "diagnosis": [
+    "Blood Smear Microscopy",
+    "Rapid Diagnostic Testing",
+    "Polymerase Chain Reaction"
+   ],
+   "treatment": [
+    "Artemisinin Combination Therapy",
+    "Intravenous Artesunate",
+    "Blood Transfusion"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP8-malaria-in-pregnancy",
+  "name": "Malaria in pregnancy",
+  "etiology": [
+   "{{Plasmodium falciparum infection transmitted via female Anopheles mosquito bites}}",
+   "{{Plasmodium vivax relapse from dormant liver hypnozoites during gestation}}",
+   "{{Sequestration of parasitised erythrocytes within placental intervillous spaces}}"
+  ],
+  "pathogenesis": "{{Infection occurs when sporozoites injected by Anopheles mosquitoes infect hepatocytes and subsequently erythrocytes. Parasitised red blood cells express surface proteins that bind to chondroitin sulphate A on syncytiotrophoblasts, leading to massive placental cytoadherence. This intervillous sequestration causes local inflammation, placental microvascular insufficiency, compromised nutrient transport, and systemic maternal immune dysregulation. Maternal sequestration leads to impaired fetal development and severe maternal anaemia.}}",
+  "morphology": "{{Placental histology demonstrates heavy accumulation of parasitised erythrocytes, maternal macrophages containing haemozoin pigment, and intervillous fibrin deposition. Syncytiotrophoblast thickening, loss of microvilli, and focal necrosis of placental villi are frequently observed. Fetal capillary damage and basement membrane thickening impair gas and nutrient exchange.}}",
+  "clinicalFeatures": "{{Pregnant women present with cyclical fever, chills, diaphoresis, severe maternal anaemia, and jaundice. Obstetric manifestations include intrauterine growth restriction, preterm labour, low birth weight, and spontaneous miscarriage. Severe red flag features comprise cerebral malaria, pulmonary oedema, hypoglycemia, severe lactic acidosis, and intrapartum maternal collapse.}}",
+  "diagnosis": "{{Giemsa-stained thick and thin blood films remain the primary diagnostic standard to identify parasite species and density. Rapid diagnostic tests detecting histidine-rich protein two or lactate dehydrogenase provide prompt point-of-care confirmation. Laboratory evaluation reveals normocytic anaemia, thrombocytopenia, elevated bilirubin levels, and placental histological confirmation post delivery.}}",
+  "treatment": "{{First trimester falciparum malaria is treated with oral quinine combined with clindamycin, whereas artemether-lumefantrine or dihydroartemisinin-piperaquine is indicated in later trimesters. Non-falciparum species require chloroquine or artemisinin-based combination therapies alongside supportive anti-pyretics. Severe malaria mandates immediate intravenous artesunate administration regardless of gestational age.}}",
+  "management": "{{Maternal monitoring requires serial hemoglobin measurements, blood glucose tracking, and parasite clearance blood films. Fetal surveillance involves regular obstetric ultrasound assessments of growth, umbilical artery Doppler flow, and cardiotocography. Intermittent preventive treatment with sulfadoxine-pyrimethamine should be administered at antenatal visits starting in the second trimester in endemic areas.}}",
+  "prognosis": "{{Prompt initiation of effective antimalarial therapy leads to complete parasite clearance and favorable maternal survival. However, placental malaria significantly increases the risks of low birth weight, neonatal mortality, and maternal severe anaemia. Subsequent pregnancies remain at risk upon re-exposure in endemic geographic regions.}}",
+  "notes": "{{Gestational malaria represents a major cause of maternal morbidity and adverse perinatal outcomes in tropical regions. Multidisciplinary care involving obstetricians and infectious disease specialists is critical to prevent severe complications. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Parasitic Vector Infection",
+    "Placental Erythrocyte Sequestration",
+    "Anopheles Mosquito Transmission"
+   ],
+   "clinical": [
+    "Cyclical Maternal Fever",
+    "Severe Maternal Anaemia",
+    "Intrauterine Growth Restriction"
+   ],
+   "diagnosis": [
+    "Thick Blood Film",
+    "Rapid Diagnostic Test",
+    "Placental Histopathology"
+   ],
+   "treatment": [
+    "Intravenous Artesunate Therapy",
+    "Artemisinin Combination Regimen",
+    "Intermittent Preventive Treatment"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP8-dengue-in-pregnancy",
+  "name": "Dengue in pregnancy",
+  "etiology": [
+   "{{Dengue virus serotypes transmitted by Aedes aegypti and Aedes albopictus mosquitoes}}",
+   "{{Antibody-dependent enhancement following secondary heterologous flavivirus infection}}",
+   "{{Maternal-fetal vertical transmission of dengue viral RNA during acute infection}}"
+  ],
+  "pathogenesis": "{{Infection initiates replication in dendritic cells and macrophages followed by systemic viremia and immune activation. Severe dengue in pregnancy is mediated by exaggerated inflammatory cytokine release causing endothelial dysfunction and plasma leakage. This capillary permeability leads to intravascular volume depletion, ascites, pleural effusion, maternal shock, and compromised uteroplacental perfusion.}}",
+  "morphology": "{{Histopathology of affected organs demonstrates vascular congestion, endothelial swelling, and perivascular mononuclear cell infiltration. Placental examination reveals syncytial knots, intervillous fibrin deposits, stromal oedema, and focal villous infarction without structural viral inclusions. Bone marrow aspirates show transient hypoplasia followed by megakaryocytic hyperplasia.}}",
+  "clinicalFeatures": "{{Clinical presentation includes sudden high fever, retro-orbital pain, severe myalgia, arthralgia, and a maculopapular rash. Critical phase transitions feature plasma leakage, severe abdominal pain, persistent vomiting, mucosal haemorrhage, hepatomegaly, and maternal hypotension. Adverse fetal complications encompass preterm delivery, fetal distress, stillbirth, and neonatal dengue manifest as fever, thrombocytopenia, and hepatomegaly.}}",
+  "diagnosis": "{{Diagnosis during the early febrile phase relies on reverse transcriptase polymerase chain reaction assay and non-structural protein one antigen detection. Serological testing utilizing enzyme-linked immunosorbent assay detects specific immunoglobulin M and immunoglobulin G conversion in later phases. Laboratory monitoring demonstrates leukopenia, progressive thrombocytopenia, elevated hematocrit reflecting hemoconcentration, and altered transaminase levels.}}",
+  "treatment": "{{Treatment is primarily supportive with meticulous fluid management using isotonic crystalloid solutions to maintain intravascular volume. Analgesia is limited to paracetamol, strictly avoiding non-steroidal anti-inflammatory drugs and aspirin due to bleeding risks. Platelet transfusions and packed red blood cells are reserved for severe haemorrhage or profound symptomatic thrombocytopenia near delivery.}}",
+  "management": "{{Maternal monitoring requires frequent vital sign checks, strict fluid balance recording, serial hematocrit levels, and daily platelet counts. Fetal well-being demands regular cardiotocography and ultrasound evaluation of amniotic fluid volume and growth. Delivery planning must minimize invasive procedures and regional anesthesia during the critical phase of severe plasma leakage or marked thrombocytopenia.}}",
+  "prognosis": "{{Most maternal infections resolve completely with appropriate supportive fluid resuscitation and close monitoring. Severe dengue near term increases the risk of peripartum maternal haemorrhage, emergency caesarean section, and vertical transmission to the newborn. Long-term maternal recovery is typically excellent without chronic sequelae.}}",
+  "notes": "{{Dengue during pregnancy requires early recognition of warning signs to avoid fluid overload or maternal cardiovascular collapse. Intrapartum management should involve close collaboration between maternal-fetal medicine specialists and intensive care teams. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Flavivirus Vector Transmission",
+    "Antibody Dependent Enhancement",
+    "Vertical Viral Transmission"
+   ],
+   "clinical": [
+    "Plasma Leakage Syndrome",
+    "Mucosal Haemorrhage Risk",
+    "Fetal Preterm Delivery"
+   ],
+   "diagnosis": [
+    "Nonstructural Protein Antigen",
+    "Polymerase Chain Reaction",
+    "Serial Hematocrit Monitoring"
+   ],
+   "treatment": [
+    "Isotonic Crystalloid Resuscitation",
+    "Paracetamol Pain Management",
+    "Judicious Blood Transfusion"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP8-rift-valley-fever-in-pregnancy",
+  "name": "Rift Valley fever in pregnancy",
+  "etiology": [
+   "{{Phlebovirus transmission via Aedes mosquito bites}}",
+   "{{Direct contact with infected livestock tissues or fluid}}",
+   "{{Vertical transplacental transmission of Rift Valley fever virus}}"
+  ],
+  "pathogenesis": "{{Rift Valley fever virus is a phlebovirus that enters the maternal bloodstream following vector bites or contact with infected animal products, resulting in viraemia and hepatic necrosis. The virus crosses the syncytiotrophoblast layer of the placenta, causing severe placentitis, necrosis of chorionic villi, and direct fetal viral infection. Vascular disruption and endothelial damage within the placental bed lead to retroplacental haemorrhage and severe fetal hypoxia.}}",
+  "morphology": "{{Placental histopathology reveals diffuse trophoblastic necrosis, intravillus fibrin deposition, and neutrophilic placentitis. Maternal liver pathology demonstrates focal hepatic necrosis with acidophilic Councilman-like bodies and nuclear inclusions. Fetal autopsy findings show severe hepatic and splenic necrosis alongside diffuse visceral haemorrhages.}}",
+  "clinicalFeatures": "{{Pregnant women present with an acute febrile illness accompanied by severe myalgia, retro-orbital headache, and progressive jaundice. Obstetric complications include spontaneous miscarriage, intrauterine fetal death, and abruptio placentae. Red flag manifestations involve fulminant hepatic impairment, diffuse mucosal haemorrhage, ocular retinitis, and encephalitis.}}",
+  "diagnosis": "{{Reverse transcription polymerase chain reaction assay detects viral ribonucleic acid in maternal serum or amniotic fluid during the initial acute febrile phase. Enzyme-linked immunosorbent assay demonstrates early immunoglobulin M seroconversion or a significant rise in immunoglobulin G titles. Diagnostic imaging using ultrasonography highlights fetal hydrops, oligohydramnios, or intrauterine fetal demise.}}",
+  "treatment": "{{Therapy relies predominantly on intensive supportive care, intravenous fluid resuscitation, and transfusion of blood components to correct severe coagulopathy. Antiviral treatment with ribavirin may be considered with caution after weighing maternal benefit against potential fetal risks. Severe cases require maternal transfer to an intensive care unit for advanced hemodynamic and respiratory support.}}",
+  "management": "{{Continuous fetal wellbeing monitoring via serial obstetric ultrasonography is essential throughout the acute phase of infection. Postpartum surveillance includes histological examination of the placenta and pediatric evaluation of the neonate for congenital transmission. Strict barrier precautions and infection control protocols must be enforced within the clinical setting.}}",
+  "prognosis": "{{Maternal mortality remains elevated in cases complicated by haemorrhagic fever or acute hepatic necrosis. Fetal loss rates are high, with significant risk of miscarriage, stillbirth, and preterm birth following maternal infection. Long-term maternal sequelae may include permanent visual impairment secondary to severe retinitis.}}",
+  "notes": "{{Rift Valley fever is an important zoonotic arboviral infection in endemic pastoral regions. Vertical transmission poses a grave threat to fetal survival during any trimester. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Phlebovirus Infection",
+    "Mosquito Vector Transmission",
+    "Zoonotic Animal Exposure"
+   ],
+   "clinical": [
+    "Acute Febrile Illness",
+    "Maternal Haemorrhagic Diathesis",
+    "Spontaneous Miscarriage Risk"
+   ],
+   "diagnosis": [
+    "Reverse Transcription PCR",
+    "Serological Antibody Assay",
+    "Obstetric Ultrasonography"
+   ],
+   "treatment": [
+    "Intensive Supportive Care",
+    "Transfusion Coagulopathy Management",
+    "Cautious Antiviral Therapy"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP8-brucellar-endocarditis",
+  "name": "Brucellar endocarditis",
+  "etiology": [
+   "{{Brucella melitensis invasive cardiovascular infection}}",
+   "{{Brucella abortus infection from unpasteurised dairy}}",
+   "{{Occupational exposure to infected livestock tissue}}"
+  ],
+  "pathogenesis": "{{Brucella species invade host macrophages, evading phagolysosomal destruction and establishing chronic intracellular persistence. Circulating bacteria adhere to native or prosthetic cardiac valves, preferentially damaging the aortic valve through destructive inflammation and ulceration. Granulomatous inflammation and severe tissue destruction cause valvular incompetence, annular abscess formation, and systemic embolisation.}}",
+  "morphology": "{{Gross pathology reveals large, friable, highly destructive valvular vegetations predominantly affecting the aortic leaflets. Histopathological evaluation demonstrates necrotising granulomatous inflammation with intracellular coccobacilli, macrophage infiltration, and extensive tissue necrosis. Microscopic examination of valve tissue shows destruction of elastic fibers and extensive myocardial abscess formation.}}",
+  "clinicalFeatures": "{{Patients present with persistent relapsing fever, night sweats, weight loss, and progressive dyspnoea indicative of heart failure. A newly developed cardiac murmur or acute worsening of an existing murmur is typically audible on cardiac auscultation. Complications include systemic arterial embolisation, peripheral petechiae, splenomegaly, and rapid hemodynamic collapse.}}",
+  "diagnosis": "{{Serial blood cultures with extended incubation periods are performed to isolate the fastidious intracellular organism. Serological testing using the standard tube agglutination test confirms high antibody titres against Brucella antigens. Transthoracic and transoesophageal echocardiography detect large valvular vegetations, leaflet perforation, or perivalvular abscesses.}}",
+  "treatment": "{{Combination antimicrobial therapy utilizing doxycycline, rifampicin, and an aminoglycoside such as gentamicin is mandated for an extended duration. Surgical intervention involving valve replacement or debridement is frequently required to control infection and restore hemodynamic stability. Supportive medical management of heart failure includes diuretics and inotropic support as clinically indicated.}}",
+  "management": "{{Continuous cardiac telemetry and regular echocardiographic assessments monitor for progressive valve destruction or abscess enlargement. Serial serological titers and inflammatory markers track treatment response and detect disease relapse. Post-surgical follow-up involves long-term antimicrobial suppression and monitoring for prosthetic valve dysfunction.}}",
+  "prognosis": "{{Brucellar endocarditis carries a high mortality rate if recognized late or managed with antimicrobial therapy alone. Surgical intervention combined with targeted multidrug regimens significantly improves survival and functional recovery. Heart failure and destructive tissue damage remain the primary causes of long-term morbidity.}}",
+  "notes": "{{Endocarditis is the primary cause of mortality in patients suffering from chronic systemic brucellosis. Prompt recognition requires high clinical suspicion in endemic areas or among high-risk occupational groups. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Brucella Species Infection",
+    "Unpasteurised Dairy Ingestion",
+    "Occupational Exposure"
+   ],
+   "clinical": [
+    "Relapsing Undulant Fever",
+    "New Cardiac Murmur",
+    "Progressive Heart Failure"
+   ],
+   "diagnosis": [
+    "Extended Blood Cultures",
+    "Tube Agglutination Test",
+    "Transoesophageal Echocardiography"
+   ],
+   "treatment": [
+    "Combination Antibiotic Therapy",
+    "Surgical Valve Replacement",
+    "Heart Failure Management"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP8-brucellar-endocarditis-PAEDS",
+  "name": "Brucellar endocarditis",
+  "etiology": [
+   "{{Brucella melitensis invasive cardiovascular infection}}",
+   "{{Brucella abortus infection from unpasteurised dairy}}",
+   "{{Occupational exposure to infected livestock tissue}}"
+  ],
+  "pathogenesis": "{{Brucella species invade host macrophages, evading phagolysosomal destruction and establishing chronic intracellular persistence. Circulating bacteria adhere to native or prosthetic cardiac valves, preferentially damaging the aortic valve through destructive inflammation and ulceration. Granulomatous inflammation and severe tissue destruction cause valvular incompetence, annular abscess formation, and systemic embolisation.}}",
+  "morphology": "{{Gross pathology reveals large, friable, highly destructive valvular vegetations predominantly affecting the aortic leaflets. Histopathological evaluation demonstrates necrotising granulomatous inflammation with intracellular coccobacilli, macrophage infiltration, and extensive tissue necrosis. Microscopic examination of valve tissue shows destruction of elastic fibers and extensive myocardial abscess formation.}}",
+  "clinicalFeatures": "{{Patients present with persistent relapsing fever, night sweats, weight loss, and progressive dyspnoea indicative of heart failure. A newly developed cardiac murmur or acute worsening of an existing murmur is typically audible on cardiac auscultation. Complications include systemic arterial embolisation, peripheral petechiae, splenomegaly, and rapid hemodynamic collapse.}}",
+  "diagnosis": "{{Serial blood cultures with extended incubation periods are performed to isolate the fastidious intracellular organism. Serological testing using the standard tube agglutination test confirms high antibody titres against Brucella antigens. Transthoracic and transoesophageal echocardiography detect large valvular vegetations, leaflet perforation, or perivalvular abscesses.}}",
+  "treatment": "{{Combination antimicrobial therapy utilizing doxycycline, rifampicin, and an aminoglycoside such as gentamicin is mandated for an extended duration. Surgical intervention involving valve replacement or debridement is frequently required to control infection and restore hemodynamic stability. Supportive medical management of heart failure includes diuretics and inotropic support as clinically indicated.}}",
+  "management": "{{Continuous cardiac telemetry and regular echocardiographic assessments monitor for progressive valve destruction or abscess enlargement. Serial serological titers and inflammatory markers track treatment response and detect disease relapse. Post-surgical follow-up involves long-term antimicrobial suppression and monitoring for prosthetic valve dysfunction.}}",
+  "prognosis": "{{Brucellar endocarditis carries a high mortality rate if recognized late or managed with antimicrobial therapy alone. Surgical intervention combined with targeted multidrug regimens significantly improves survival and functional recovery. Heart failure and destructive tissue damage remain the primary causes of long-term morbidity.}}",
+  "notes": "{{Endocarditis is the primary cause of mortality in patients suffering from chronic systemic brucellosis. Prompt recognition requires high clinical suspicion in endemic areas or among high-risk occupational groups. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Brucella Species Infection",
+    "Unpasteurised Dairy Ingestion",
+    "Occupational Exposure"
+   ],
+   "clinical": [
+    "Relapsing Undulant Fever",
+    "New Cardiac Murmur",
+    "Progressive Heart Failure"
+   ],
+   "diagnosis": [
+    "Extended Blood Cultures",
+    "Tube Agglutination Test",
+    "Transoesophageal Echocardiography"
+   ],
+   "treatment": [
+    "Combination Antibiotic Therapy",
+    "Surgical Valve Replacement",
+    "Heart Failure Management"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP8-brucellar-orchitis",
+  "name": "Brucellar orchitis",
+  "etiology": [
+   "{{Brucella melitensis infection}}",
+   "{{Brucella abortus infection}}",
+   "{{Zoonotic occupational exposure}}"
+  ],
+  "pathogenesis": "{{Infection spreads hematogenously from a primary systemic focus to involve the testicular and epididymal parenchyma. The intracellular pathogen survives within macrophages, inciting a granulomatous inflammatory response characterised by lymphocytic infiltration and tissue necrosis. Chronic immune-mediated damage leads to structural compromise of the seminiferous tubules and interstitial oedema.}}",
+  "morphology": "{{Macroscopic examination reveals testicular enlargement with areas of focal yellowish necrosis and fibrous scarring. Histopathology demonstrates non-caseating granulomas composed of epithelioid histiocytes, lymphocytes, and plasma cells surrounding seminiferous tubules. Interstitial spaces show marked mononuclear infiltration and vascular congestion.}}",
+  "clinicalFeatures": "{{Patients typically present with acute or subacute unilateral testicular pain, swelling, and scrotal tenderness accompanied by systemic features like undulant fever, arthralgia, and diaphoresis. Complications include testicular abscess formation, epididymitis, and potential chronic impairment of spermatogenesis. Red flags include severe scrotal sepsis and signs of systemic dissemination such as endocarditis.}}",
+  "diagnosis": "{{Diagnosis relies on serological assays demonstrating rising antibody titres alongside blood cultures yielding the causative organism. Ultrasonography reveals heterogeneous testicular enlargement with areas of increased vascularity and potential focal abscesses. Polymerase chain reaction assays on blood or tissue samples provide high specificity when culture results are equivocal.}}",
+  "treatment": "{{Management requires prolonged combination antimicrobial therapy using oral tetracyclines paired with aminoglycosides or rifampicin to clear intracellular bacteria. Surgical intervention via incision and drainage is reserved for localized abscess formation or refractory disease. Supportive care includes analgesia and scrotal elevation to reduce acute local discomfort.}}",
+  "management": "{{Clinical follow-up involves monitoring resolution of systemic symptoms and normalization of inflammatory markers through regular outpatient reviews. Scrotal ultrasonography is repeated to confirm the clearance of inflammatory lesions and exclude persistent abscesses. Patients are advised on occupational safety measures to prevent reinfection from livestock sources.}}",
+  "prognosis": "{{The prognosis is generally favourable with prompt and prolonged antimicrobial administration, achieving full resolution of infection and local symptoms. Delayed diagnosis increases the risk of chronic pain, recurrent epididymo-orchitis, and permanent testicular atrophy with associated fertility impairment. Systemic complications remain rare but significantly worsen the overall outlook if endocarditis develops.}}",
+  "notes": "{{Brucellar involvement of the genitourinary tract can mimic tuberculosis or pyogenic bacterial orchitis, necessitating careful epidemiological evaluation and specific serological testing. Relapse is a recognized challenge if the treatment duration is insufficient or adherence is poor, requiring re-treatment with alternative regimens. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Brucella Species",
+    "Zoonotic Transmission",
+    "Systemic Spread"
+   ],
+   "clinical": [
+    "Testicular Pain",
+    "Undulant Fever",
+    "Scrotal Swelling"
+   ],
+   "diagnosis": [
+    "Serological Assays",
+    "Blood Cultures",
+    "Scrotal Ultrasound"
+   ],
+   "treatment": [
+    "Combination Antibiotics",
+    "Surgical Drainage",
+    "Supportive Care"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP8-brucellar-orchitis-PAEDS",
+  "name": "Brucellar orchitis",
+  "etiology": [
+   "{{Brucella melitensis infection}}",
+   "{{Brucella abortus infection}}",
+   "{{Zoonotic occupational exposure}}"
+  ],
+  "pathogenesis": "{{Infection spreads hematogenously from a primary systemic focus to involve the testicular and epididymal parenchyma. The intracellular pathogen survives within macrophages, inciting a granulomatous inflammatory response characterised by lymphocytic infiltration and tissue necrosis. Chronic immune-mediated damage leads to structural compromise of the seminiferous tubules and interstitial oedema.}}",
+  "morphology": "{{Macroscopic examination reveals testicular enlargement with areas of focal yellowish necrosis and fibrous scarring. Histopathology demonstrates non-caseating granulomas composed of epithelioid histiocytes, lymphocytes, and plasma cells surrounding seminiferous tubules. Interstitial spaces show marked mononuclear infiltration and vascular congestion.}}",
+  "clinicalFeatures": "{{Patients typically present with acute or subacute unilateral testicular pain, swelling, and scrotal tenderness accompanied by systemic features like undulant fever, arthralgia, and diaphoresis. Complications include testicular abscess formation, epididymitis, and potential chronic impairment of spermatogenesis. Red flags include severe scrotal sepsis and signs of systemic dissemination such as endocarditis.}}",
+  "diagnosis": "{{Diagnosis relies on serological assays demonstrating rising antibody titres alongside blood cultures yielding the causative organism. Ultrasonography reveals heterogeneous testicular enlargement with areas of increased vascularity and potential focal abscesses. Polymerase chain reaction assays on blood or tissue samples provide high specificity when culture results are equivocal.}}",
+  "treatment": "{{Management requires prolonged combination antimicrobial therapy using oral tetracyclines paired with aminoglycosides or rifampicin to clear intracellular bacteria. Surgical intervention via incision and drainage is reserved for localized abscess formation or refractory disease. Supportive care includes analgesia and scrotal elevation to reduce acute local discomfort.}}",
+  "management": "{{Clinical follow-up involves monitoring resolution of systemic symptoms and normalization of inflammatory markers through regular outpatient reviews. Scrotal ultrasonography is repeated to confirm the clearance of inflammatory lesions and exclude persistent abscesses. Patients are advised on occupational safety measures to prevent reinfection from livestock sources.}}",
+  "prognosis": "{{The prognosis is generally favourable with prompt and prolonged antimicrobial administration, achieving full resolution of infection and local symptoms. Delayed diagnosis increases the risk of chronic pain, recurrent epididymo-orchitis, and permanent testicular atrophy with associated fertility impairment. Systemic complications remain rare but significantly worsen the overall outlook if endocarditis develops.}}",
+  "notes": "{{Brucellar involvement of the genitourinary tract can mimic tuberculosis or pyogenic bacterial orchitis, necessitating careful epidemiological evaluation and specific serological testing. Relapse is a recognized challenge if the treatment duration is insufficient or adherence is poor, requiring re-treatment with alternative regimens. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Brucella Species",
+    "Zoonotic Transmission",
+    "Systemic Spread"
+   ],
+   "clinical": [
+    "Testicular Pain",
+    "Undulant Fever",
+    "Scrotal Swelling"
+   ],
+   "diagnosis": [
+    "Serological Assays",
+    "Blood Cultures",
+    "Scrotal Ultrasound"
+   ],
+   "treatment": [
+    "Combination Antibiotics",
+    "Surgical Drainage",
+    "Supportive Care"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP8-inhalational-anthrax",
+  "name": "Inhalational anthrax",
+  "etiology": [
+   "{{Bacillus anthracis spores}}",
+   "{{Inhalation of aerosolised spores}}",
+   "{{Bioterrorism exposure}}"
+  ],
+  "pathogenesis": "{{Inhaled spores are phagocytosed by alveolar macrophages and transported to mediastinal lymph nodes where they germinate and replicate. The bacteria release potent exotoxins, namely lethal toxin and oedema toxin, causing extensive cellular necrosis, haemorrhage, and severe vascular collapse. The resulting mediastinitis and pleural effusion lead rapidly to respiratory failure and systemic shock.}}",
+  "morphology": "{{Gross inspection of the thorax reveals massive hemorrhagic mediastinitis with gelatinous oedema and extensive pleural effusions. Histological examination shows necrotic lymph nodes with massive bacterial bacilli aggregates, severe vascular thrombosis, and hemorrhagic pneumonia. Pulmonary parenchyma exhibits diffuse alveolar damage accompanied by intra-alveolar haemorrhage and inflammatory exudate.}}",
+  "clinicalFeatures": "{{The initial prodrome presents with mild constitutional symptoms resembling influenza, followed after a brief improvement by the abrupt onset of severe respiratory distress, cyanosis, and shock. Chest radiographs characteristically show a widened mediastinum and pleural effusions without primary pulmonary infiltrates. Red flags include rapid hemodynamic collapse, stridor, and acute hypoxaemic respiratory failure.}}",
+  "diagnosis": "{{Diagnosis is established through blood cultures, polymerase chain reaction assays, and chest imaging demonstrating a widened mediastinum and pleural effusions. Gram staining of respiratory secretions or blood reveals large Gram-positive encapsulated bacilli arranged in chains. Pleural fluid analysis typically yields a hemorrhagic exudate with abundant organisms.}}",
+  "treatment": "{{Emergency management mandates immediate intravenous administration of broad-spectrum combination antibiotics including fluoroquinolones or protein synthesis inhibitors alongside antitoxin therapies where available. Aggressive supportive care requires mechanical ventilation, fluid resuscitation, and management of systemic shock in an intensive care setting. Drainage of large pleural effusions may be necessary to relieve respiratory compromise.}}",
+  "management": "{{Patients require strict isolation during the acute phase and intensive monitoring of vital signs, fluid balance, and blood gas parameters. Long-term follow-up focuses on respiratory rehabilitation and monitoring for delayed pulmonary fibrosis or neurological sequelae. Public health authorities must be notified immediately to investigate potential outbreaks or intentional dissemination.}}",
+  "prognosis": "{{The prognosis is extremely grave, with high mortality rates especially if treatment is delayed beyond the initial prodromal phase. Survivors of severe systemic disease may experience prolonged recovery periods with residual pulmonary impairment and psychological trauma. Early recognition and prompt deployment of targeted antimicrobial therapy remain the primary determinants of survival.}}",
+  "notes": "{{This condition represents a high-consequence biological threat requiring strict biosecurity protocols and rapid notification of public health agencies. Prophylactic post-exposure protocols involving extended oral antibiotics and vaccination are essential for exposed asymptomatic contacts. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Bacillus Anthracis",
+    "Aerosolised Spores",
+    "Bioterrorism Agent"
+   ],
+   "clinical": [
+    "Widened Mediastinum",
+    "Respiratory Distress",
+    "Haemorrhagic Shock"
+   ],
+   "diagnosis": [
+    "Blood Cultures",
+    "Chest Radiography",
+    "Polymerase Chain Reaction"
+   ],
+   "treatment": [
+    "Intravenous Antibiotics",
+    "Mechanical Ventilation",
+    "Antitoxin Therapy"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP8-inhalational-anthrax-PAEDS",
+  "name": "Inhalational anthrax",
+  "etiology": [
+   "{{Bacillus anthracis spores}}",
+   "{{Inhalation of aerosolised spores}}",
+   "{{Bioterrorism exposure}}"
+  ],
+  "pathogenesis": "{{Inhaled spores are phagocytosed by alveolar macrophages and transported to mediastinal lymph nodes where they germinate and replicate. The bacteria release potent exotoxins, namely lethal toxin and oedema toxin, causing extensive cellular necrosis, haemorrhage, and severe vascular collapse. The resulting mediastinitis and pleural effusion lead rapidly to respiratory failure and systemic shock.}}",
+  "morphology": "{{Gross inspection of the thorax reveals massive hemorrhagic mediastinitis with gelatinous oedema and extensive pleural effusions. Histological examination shows necrotic lymph nodes with massive bacterial bacilli aggregates, severe vascular thrombosis, and hemorrhagic pneumonia. Pulmonary parenchyma exhibits diffuse alveolar damage accompanied by intra-alveolar haemorrhage and inflammatory exudate.}}",
+  "clinicalFeatures": "{{The initial prodrome presents with mild constitutional symptoms resembling influenza, followed after a brief improvement by the abrupt onset of severe respiratory distress, cyanosis, and shock. Chest radiographs characteristically show a widened mediastinum and pleural effusions without primary pulmonary infiltrates. Red flags include rapid hemodynamic collapse, stridor, and acute hypoxaemic respiratory failure.}}",
+  "diagnosis": "{{Diagnosis is established through blood cultures, polymerase chain reaction assays, and chest imaging demonstrating a widened mediastinum and pleural effusions. Gram staining of respiratory secretions or blood reveals large Gram-positive encapsulated bacilli arranged in chains. Pleural fluid analysis typically yields a hemorrhagic exudate with abundant organisms.}}",
+  "treatment": "{{Emergency management mandates immediate intravenous administration of broad-spectrum combination antibiotics including fluoroquinolones or protein synthesis inhibitors alongside antitoxin therapies where available. Aggressive supportive care requires mechanical ventilation, fluid resuscitation, and management of systemic shock in an intensive care setting. Drainage of large pleural effusions may be necessary to relieve respiratory compromise.}}",
+  "management": "{{Patients require strict isolation during the acute phase and intensive monitoring of vital signs, fluid balance, and blood gas parameters. Long-term follow-up focuses on respiratory rehabilitation and monitoring for delayed pulmonary fibrosis or neurological sequelae. Public health authorities must be notified immediately to investigate potential outbreaks or intentional dissemination.}}",
+  "prognosis": "{{The prognosis is extremely grave, with high mortality rates especially if treatment is delayed beyond the initial prodromal phase. Survivors of severe systemic disease may experience prolonged recovery periods with residual pulmonary impairment and psychological trauma. Early recognition and prompt deployment of targeted antimicrobial therapy remain the primary determinants of survival.}}",
+  "notes": "{{This condition represents a high-consequence biological threat requiring strict biosecurity protocols and rapid notification of public health agencies. Prophylactic post-exposure protocols involving extended oral antibiotics and vaccination are essential for exposed asymptomatic contacts. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Bacillus Anthracis",
+    "Aerosolised Spores",
+    "Bioterrorism Agent"
+   ],
+   "clinical": [
+    "Widened Mediastinum",
+    "Respiratory Distress",
+    "Haemorrhagic Shock"
+   ],
+   "diagnosis": [
+    "Blood Cultures",
+    "Chest Radiography",
+    "Polymerase Chain Reaction"
+   ],
+   "treatment": [
+    "Intravenous Antibiotics",
+    "Mechanical Ventilation",
+    "Antitoxin Therapy"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP8-hepatitis-b-reactivation",
+  "name": "Hepatitis B reactivation",
+  "etiology": [
+   "{{Immunosuppressive therapy}}",
+   "{{Chemotherapy in resolved infection}}",
+   "{{Biologic agent administration}}"
+  ],
+  "pathogenesis": "{{In immunosuppressed hosts, control of viral replication by host immunity is lost, leading to massive viral transcription within hepatocytes and subsequent immune-mediated hepatic injury upon immune reconstitution. This sudden surge in viral load mirrors acute infection and can precipitate severe hepatic necrosis. Unchecked viral activity directly damages liver architecture and triggers an overwhelming inflammatory cascade.}}",
+  "morphology": "{{Liver biopsy demonstrates extensive ballooning degeneration of hepatocytes, spotty or bridging necrosis, and marked lobular inflammation with lymphocytic infiltration. In patients with concurrent fibrosis, architectural distortion becomes more pronounced alongside regenerative nodules. Immunohistochemical stains reveal abundant viral core and surface antigens within the cytoplasm and nuclei of surviving hepatocytes.}}",
+  "clinicalFeatures": "{{Patients frequently present with profound fatigue, jaundice, right upper quadrant abdominal pain, and nausea following the reduction or cessation of immunosuppression. Severe cases rapidly progress to fulminant hepatic failure characterized by coagulopathy, encephalopathy, and asterixis. Red flags include rapidly rising bilirubin levels, declining synthetic function, and altered mental status indicating impending liver collapse.}}",
+  "diagnosis": "{{Serological testing reveals reappearance of hepatitis B surface antigen or a significant rise in viral DNA levels in individuals with previously resolved markers. Liver function tests show a marked elevation in transaminases alongside rising bilirubin and prolonged prothrombin time. Exclusion of other hepatotropic viruses and hepatotoxic insults is essential to confirm the diagnosis.}}",
+  "treatment": "{{Immediate initiation of potent nucleoside or nucleotide analogues with a high genetic barrier to resistance is paramount. Supportive care focuses on managing coagulopathy, encephalopathy, and fluid balance in an intensive care setting. Corticosteroids are generally avoided due to the risk of exacerbating viral replication.}}",
+  "management": "{{Urgent referral to a hepatology or gastroenterology specialist is required for close monitoring of liver biochemistry and synthetic function. Serial measurements of viral load and liver enzymes guide the duration and efficacy of antiviral therapy. Evaluation for emergency liver transplantation must be considered if fulminant hepatic failure develops.}}",
+  "prognosis": "{{The outlook depends heavily on the timeliness of antiviral intervention and the extent of underlying liver disease before reactivation. Uncorrected fulminant hepatic failure carries a high mortality rate requiring transplantation, whereas early treatment typically results in biochemical and clinical recovery. Long-term antiviral suppression is often necessary to prevent subsequent relapse. Needs-review.}}",
+  "notes": "{{Hepatitis B reactivation occurs when viral replication surges in individuals with past or chronic infection, particularly during potent immunosuppressive or cytotoxic chemotherapy. Clinical presentation ranges from asymptomatic transaminase elevation to fulminant hepatic failure and jaundice. Prophylactic antiviral therapy with nucleoside analogues is recommended prior to initiating high-risk immunosuppressive treatments. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Immunosuppression",
+    "Chemotherapy",
+    "Biologics"
+   ],
+   "clinical": [
+    "Jaundice",
+    "Fulminant Hepatic Failure",
+    "Abdominal Pain"
+   ],
+   "diagnosis": [
+    "Viral Load",
+    "Liver Function Tests",
+    "Serology"
+   ],
+   "treatment": [
+    "Antivirals",
+    "Supportive Care",
+    "Liver Transplantation"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP8-hepatitis-b-reactivation-PAEDS",
+  "name": "Hepatitis B reactivation",
+  "etiology": [
+   "{{Immunosuppressive therapy}}",
+   "{{Chemotherapy in resolved infection}}",
+   "{{Biologic agent administration}}"
+  ],
+  "pathogenesis": "{{In immunosuppressed hosts, control of viral replication by host immunity is lost, leading to massive viral transcription within hepatocytes and subsequent immune-mediated hepatic injury upon immune reconstitution. This sudden surge in viral load mirrors acute infection and can precipitate severe hepatic necrosis. Unchecked viral activity directly damages liver architecture and triggers an overwhelming inflammatory cascade.}}",
+  "morphology": "{{Liver biopsy demonstrates extensive ballooning degeneration of hepatocytes, spotty or bridging necrosis, and marked lobular inflammation with lymphocytic infiltration. In patients with concurrent fibrosis, architectural distortion becomes more pronounced alongside regenerative nodules. Immunohistochemical stains reveal abundant viral core and surface antigens within the cytoplasm and nuclei of surviving hepatocytes.}}",
+  "clinicalFeatures": "{{Patients frequently present with profound fatigue, jaundice, right upper quadrant abdominal pain, and nausea following the reduction or cessation of immunosuppression. Severe cases rapidly progress to fulminant hepatic failure characterized by coagulopathy, encephalopathy, and asterixis. Red flags include rapidly rising bilirubin levels, declining synthetic function, and altered mental status indicating impending liver collapse.}}",
+  "diagnosis": "{{Serological testing reveals reappearance of hepatitis B surface antigen or a significant rise in viral DNA levels in individuals with previously resolved markers. Liver function tests show a marked elevation in transaminases alongside rising bilirubin and prolonged prothrombin time. Exclusion of other hepatotropic viruses and hepatotoxic insults is essential to confirm the diagnosis.}}",
+  "treatment": "{{Immediate initiation of potent nucleoside or nucleotide analogues with a high genetic barrier to resistance is paramount. Supportive care focuses on managing coagulopathy, encephalopathy, and fluid balance in an intensive care setting. Corticosteroids are generally avoided due to the risk of exacerbating viral replication.}}",
+  "management": "{{Urgent referral to a hepatology or gastroenterology specialist is required for close monitoring of liver biochemistry and synthetic function. Serial measurements of viral load and liver enzymes guide the duration and efficacy of antiviral therapy. Evaluation for emergency liver transplantation must be considered if fulminant hepatic failure develops.}}",
+  "prognosis": "{{The outlook depends heavily on the timeliness of antiviral intervention and the extent of underlying liver disease before reactivation. Uncorrected fulminant hepatic failure carries a high mortality rate requiring transplantation, whereas early treatment typically results in biochemical and clinical recovery. Long-term antiviral suppression is often necessary to prevent subsequent relapse. Needs-review.}}",
+  "notes": "{{Hepatitis B reactivation occurs when viral replication surges in individuals with past or chronic infection, particularly during potent immunosuppressive or cytotoxic chemotherapy. Clinical presentation ranges from asymptomatic transaminase elevation to fulminant hepatic failure and jaundice. Prophylactic antiviral therapy with nucleoside analogues is recommended prior to initiating high-risk immunosuppressive treatments. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Immunosuppression",
+    "Chemotherapy",
+    "Biologics"
+   ],
+   "clinical": [
+    "Jaundice",
+    "Fulminant Hepatic Failure",
+    "Abdominal Pain"
+   ],
+   "diagnosis": [
+    "Viral Load",
+    "Liver Function Tests",
+    "Serology"
+   ],
+   "treatment": [
+    "Antivirals",
+    "Supportive Care",
+    "Liver Transplantation"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP8-candida-auris-infection",
+  "name": "Candida auris infection",
+  "etiology": [
+   "{{Nosocomial transmission via surfaces}}",
+   "{{Indwelling medical devices}}",
+   "{{Severe underlying comorbidities}}"
+  ],
+  "pathogenesis": "{{Candida auris colonises human skin and mucosal surfaces easily, persisting on environmental surfaces for prolonged periods to facilitate nosocomial spread. The organism forms robust biofilms on medical devices, protecting it from host immune responses and standard antifungal agents. Invasion into the bloodstream leads to disseminated candidiasis and multiorgan dysfunction driven by fungal dissemination and systemic inflammation.}}",
+  "morphology": "{{Microscopic examination of tissue samples reveals budding yeast cells and occasionally short pseudohyphae that invade surrounding vascular structures and parenchyma. Fungal elements provoke an intense neutrophilic response accompanied by microabscess formation and focal tissue necrosis. Histopathological stains highlight the yeast within deep tissue lesions and thrombi.}}",
+  "clinicalFeatures": "{{Affected individuals typically present with persistent fever, chills, and hemodynamic instability unresponsive to standard antibacterial therapy. Localised site infections around catheter insertion sites or surgical wounds may also be evident alongside signs of systemic sepsis. Red flags include refractory hypotension, signs of endocarditis, and rapidly deteriorating organ perfusion.}}",
+  "diagnosis": "{{Definitive identification requires specialised laboratory methods such as matrix-assisted laser desorption ionisation time-of-flight mass spectrometry, as conventional biochemical systems frequently misidentify the species. Blood cultures and site-specific specimens yield the organism, which should prompt immediate contact precaution protocols. Antifungal susceptibility testing is mandatory to guide appropriate therapy due to widespread multidrug resistance.}}",
+  "treatment": "{{Initial management relies on systemic echinocandin therapy while awaiting susceptibility results, transitioning based on laboratory guidance. Removal or replacement of all indwelling vascular catheters and foreign bodies is a critical therapeutic step. Treatment must continue for a prolonged duration after blood cultures clear and clinical signs resolve.}}",
+  "management": "{{Strict infection prevention and control measures, including patient isolation and rigorous environmental disinfection with sporicidal agents, are essential to halt outbreaks. Multidisciplinary oversight involving infectious disease specialists ensures optimal antifungal selection and monitoring. Contact tracing and surveillance screening help contain spread within healthcare settings.}}",
+  "prognosis": "{{Prognosis remains guarded, particularly in critically ill hospitalised patients with multiple comorbidities, due to intrinsic antifungal resistance. Delayed treatment or failure to remove infected medical devices significantly increases morbidity and mortality rates. Persistent carriage can lead to recurrent episodes requiring long-term surveillance. Needs-review.}}",
+  "notes": "{{Candida auris is an emerging multidrug-resistant fungal pathogen responsible for invasive nosocomial infections and outbreaks in critical care settings. It poses significant diagnostic challenges due to misidentification by standard laboratory methods and frequent resistance to conventional antifungal agents. Strict infection control measures, single-patient isolation, and targeted echinocandin therapy are required to manage outbreaks and treat affected patients. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Nosocomial Spread",
+    "Medical Devices",
+    "Immunocompromise"
+   ],
+   "clinical": [
+    "Persistent Fever",
+    "Sepsis",
+    "Catheter Infection"
+   ],
+   "diagnosis": [
+    "Mass Spectrometry",
+    "Blood Culture",
+    "Susceptibility Testing"
+   ],
+   "treatment": [
+    "Echinocandins",
+    "Device Removal",
+    "Infection Control"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP8-candida-auris-infection-PAEDS",
+  "name": "Candida auris infection",
+  "etiology": [
+   "{{Nosocomial transmission via surfaces}}",
+   "{{Indwelling medical devices}}",
+   "{{Severe underlying comorbidities}}"
+  ],
+  "pathogenesis": "{{Candida auris colonises human skin and mucosal surfaces easily, persisting on environmental surfaces for prolonged periods to facilitate nosocomial spread. The organism forms robust biofilms on medical devices, protecting it from host immune responses and standard antifungal agents. Invasion into the bloodstream leads to disseminated candidiasis and multiorgan dysfunction driven by fungal dissemination and systemic inflammation.}}",
+  "morphology": "{{Microscopic examination of tissue samples reveals budding yeast cells and occasionally short pseudohyphae that invade surrounding vascular structures and parenchyma. Fungal elements provoke an intense neutrophilic response accompanied by microabscess formation and focal tissue necrosis. Histopathological stains highlight the yeast within deep tissue lesions and thrombi.}}",
+  "clinicalFeatures": "{{Affected individuals typically present with persistent fever, chills, and hemodynamic instability unresponsive to standard antibacterial therapy. Localised site infections around catheter insertion sites or surgical wounds may also be evident alongside signs of systemic sepsis. Red flags include refractory hypotension, signs of endocarditis, and rapidly deteriorating organ perfusion.}}",
+  "diagnosis": "{{Definitive identification requires specialised laboratory methods such as matrix-assisted laser desorption ionisation time-of-flight mass spectrometry, as conventional biochemical systems frequently misidentify the species. Blood cultures and site-specific specimens yield the organism, which should prompt immediate contact precaution protocols. Antifungal susceptibility testing is mandatory to guide appropriate therapy due to widespread multidrug resistance.}}",
+  "treatment": "{{Initial management relies on systemic echinocandin therapy while awaiting susceptibility results, transitioning based on laboratory guidance. Removal or replacement of all indwelling vascular catheters and foreign bodies is a critical therapeutic step. Treatment must continue for a prolonged duration after blood cultures clear and clinical signs resolve.}}",
+  "management": "{{Strict infection prevention and control measures, including patient isolation and rigorous environmental disinfection with sporicidal agents, are essential to halt outbreaks. Multidisciplinary oversight involving infectious disease specialists ensures optimal antifungal selection and monitoring. Contact tracing and surveillance screening help contain spread within healthcare settings.}}",
+  "prognosis": "{{Prognosis remains guarded, particularly in critically ill hospitalised patients with multiple comorbidities, due to intrinsic antifungal resistance. Delayed treatment or failure to remove infected medical devices significantly increases morbidity and mortality rates. Persistent carriage can lead to recurrent episodes requiring long-term surveillance. Needs-review.}}",
+  "notes": "{{Candida auris is an emerging multidrug-resistant fungal pathogen responsible for invasive nosocomial infections and outbreaks in critical care settings. It poses significant diagnostic challenges due to misidentification by standard laboratory methods and frequent resistance to conventional antifungal agents. Strict infection control measures, single-patient isolation, and targeted echinocandin therapy are required to manage outbreaks and treat affected patients. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Nosocomial Spread",
+    "Medical Devices",
+    "Immunocompromise"
+   ],
+   "clinical": [
+    "Persistent Fever",
+    "Sepsis",
+    "Catheter Infection"
+   ],
+   "diagnosis": [
+    "Mass Spectrometry",
+    "Blood Culture",
+    "Susceptibility Testing"
+   ],
+   "treatment": [
+    "Echinocandins",
+    "Device Removal",
+    "Infection Control"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP8-rhino-orbital-mucormycosis",
+  "name": "Rhino-orbital mucormycosis",
+  "etiology": [
+   "{{Mucorales fungal species}}",
+   "{{Rhizopus or Mucor or Lichtheimia genera}}",
+   "{{Opportunistic angioinvasive environmental spores}}"
+  ],
+  "pathogenesis": "{{Inhalation of fungal spores leads to germination in the nasal mucosa, particularly in immunocompromised hosts with elevated free iron or hyperglycaemia. Hyphae demonstrate marked angioinvasion, causing extensive thrombosis, ischaemia, and subsequent tissue necrosis of the palate, sinuses, orbit, and cranium. Rapid extension occurs via direct tissue planes and blood vessels without significant inflammatory containment.}}{{Needs-review.}}",
+  "morphology": "{{Biopsy specimens reveal broad, non-septate or sparsely septate hyphae branching at right angles with irregular contours. Affected tissue demonstrates extensive ischemic necrosis, suppurative inflammation, and prominent angioinvasion with fungal thrombi occluding vascular lumens.}}{{Needs-review.}}",
+  "clinicalFeatures": "{{Patients typically present with acute sinusitis, facial pain, nasal congestion, and a characteristic black necrotic eschar on the hard palate or nasal turbinates. Orbital involvement manifests as proptosis, ophthalmoplegia, chemosis, and vision loss due to retinal artery occlusion or optic neuropathy. Intracranial extension causes cavernous sinus thrombosis, cranial nerve palsies, altered mental status, and fatal cerebrovascular events.}}{{Needs-review.}}",
+  "diagnosis": "{{Diagnosis relies on urgent tissue biopsy from the nasal mucosa or orbit demonstrating characteristic hyphae on fungal stains alongside positive fungal cultures. Magnetic resonance imaging or computed tomography defines the extent of sinus, orbital, and intracranial bone destruction or soft tissue invasion. Serum inflammatory markers are elevated, but definitive identification requires histological confirmation of tissue invasion.}}{{Needs-review.}}",
+  "treatment": "{{Immediate management demands prompt reversal of underlying predisposing factors such as diabetic ketoacidosis or immunosuppression. Aggressive surgical debridement of all necrotic tissue must be combined with intravenous systemic antifungal therapy using lipid formulations of amphotericin B. Second-line azole therapies like posaconazole or isavuconazole are utilised for step-down therapy and prolonged maintenance regimens.}}{{Needs-review.}}",
+  "management": "{{Multidisciplinary care involving infectious disease specialists, otolaryngologists, ophthalmologists, and neurosurgeons is essential for repeated serial debridements and monitoring. Close serial clinical examinations and repeated imaging evaluate the response to therapy and detect residual or recurrent infection early. Nutritional support and careful glycaemic control remain paramount throughout the prolonged recovery phase.}}{{Needs-review.}}",
+  "prognosis": "{{Prognosis remains extremely guarded with high mortality rates, particularly once intracranial extension, cavernous sinus thrombosis, or internal carotid artery involvement occurs. Survivors frequently suffer severe permanent functional deficits including facial disfigurement, chronic sinus disease, ophthalmoplegia, and permanent monocular or binocular vision loss. Early diagnosis and aggressive multimodal intervention are the primary determinants of survival.}}{{Needs-review.}}",
+  "notes": "{{This aggressive infection requires a high index of suspicion in vulnerable populations, and treatment must not be delayed pending culture results. Delays in surgical intervention and antifungal administration dramatically increase mortality and morbidity. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Fungal Infection",
+    "Opportunistic Pathogen",
+    "Angioinvasive Molds"
+   ],
+   "clinical": [
+    "Facial Pain",
+    "Necrotic Eschar",
+    "Orbital Cellulitis"
+   ],
+   "diagnosis": [
+    "Tissue Biopsy",
+    "Fungal Stains",
+    "Neuroimaging"
+   ],
+   "treatment": [
+    "Surgical Debridement",
+    "Amphotericin B",
+    "Glycaemic Control"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP8-rhino-orbital-mucormycosis-PAEDS",
+  "name": "Rhino-orbital mucormycosis",
+  "etiology": [
+   "{{Mucorales fungal species}}",
+   "{{Rhizopus or Mucor or Lichtheimia genera}}",
+   "{{Opportunistic angioinvasive environmental spores}}"
+  ],
+  "pathogenesis": "{{Inhalation of fungal spores leads to germination in the nasal mucosa, particularly in immunocompromised hosts with elevated free iron or hyperglycaemia. Hyphae demonstrate marked angioinvasion, causing extensive thrombosis, ischaemia, and subsequent tissue necrosis of the palate, sinuses, orbit, and cranium. Rapid extension occurs via direct tissue planes and blood vessels without significant inflammatory containment.}}{{Needs-review.}}",
+  "morphology": "{{Biopsy specimens reveal broad, non-septate or sparsely septate hyphae branching at right angles with irregular contours. Affected tissue demonstrates extensive ischemic necrosis, suppurative inflammation, and prominent angioinvasion with fungal thrombi occluding vascular lumens.}}{{Needs-review.}}",
+  "clinicalFeatures": "{{Patients typically present with acute sinusitis, facial pain, nasal congestion, and a characteristic black necrotic eschar on the hard palate or nasal turbinates. Orbital involvement manifests as proptosis, ophthalmoplegia, chemosis, and vision loss due to retinal artery occlusion or optic neuropathy. Intracranial extension causes cavernous sinus thrombosis, cranial nerve palsies, altered mental status, and fatal cerebrovascular events.}}{{Needs-review.}}",
+  "diagnosis": "{{Diagnosis relies on urgent tissue biopsy from the nasal mucosa or orbit demonstrating characteristic hyphae on fungal stains alongside positive fungal cultures. Magnetic resonance imaging or computed tomography defines the extent of sinus, orbital, and intracranial bone destruction or soft tissue invasion. Serum inflammatory markers are elevated, but definitive identification requires histological confirmation of tissue invasion.}}{{Needs-review.}}",
+  "treatment": "{{Immediate management demands prompt reversal of underlying predisposing factors such as diabetic ketoacidosis or immunosuppression. Aggressive surgical debridement of all necrotic tissue must be combined with intravenous systemic antifungal therapy using lipid formulations of amphotericin B. Second-line azole therapies like posaconazole or isavuconazole are utilised for step-down therapy and prolonged maintenance regimens.}}{{Needs-review.}}",
+  "management": "{{Multidisciplinary care involving infectious disease specialists, otolaryngologists, ophthalmologists, and neurosurgeons is essential for repeated serial debridements and monitoring. Close serial clinical examinations and repeated imaging evaluate the response to therapy and detect residual or recurrent infection early. Nutritional support and careful glycaemic control remain paramount throughout the prolonged recovery phase.}}{{Needs-review.}}",
+  "prognosis": "{{Prognosis remains extremely guarded with high mortality rates, particularly once intracranial extension, cavernous sinus thrombosis, or internal carotid artery involvement occurs. Survivors frequently suffer severe permanent functional deficits including facial disfigurement, chronic sinus disease, ophthalmoplegia, and permanent monocular or binocular vision loss. Early diagnosis and aggressive multimodal intervention are the primary determinants of survival.}}{{Needs-review.}}",
+  "notes": "{{This aggressive infection requires a high index of suspicion in vulnerable populations, and treatment must not be delayed pending culture results. Delays in surgical intervention and antifungal administration dramatically increase mortality and morbidity. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Fungal Infection",
+    "Opportunistic Pathogen",
+    "Angioinvasive Molds"
+   ],
+   "clinical": [
+    "Facial Pain",
+    "Necrotic Eschar",
+    "Orbital Cellulitis"
+   ],
+   "diagnosis": [
+    "Tissue Biopsy",
+    "Fungal Stains",
+    "Neuroimaging"
+   ],
+   "treatment": [
+    "Surgical Debridement",
+    "Amphotericin B",
+    "Glycaemic Control"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP8-orf",
+  "name": "Orf contagious ecthyma",
+  "etiology": [
+   "{{Orf virus}}",
+   "{{Parapoxvirus genus}}",
+   "{{Epitheliotropic DNA virus}}"
+  ],
+  "pathogenesis": "{{Direct cutaneous inoculation of the virus into small abrasions or cuts on the skin leads to infection of keratinocytes. The virus induces marked proliferation of epidermal keratinocytes alongside a localized inflammatory response characterized by endothelial swelling and vascular congestion. The host immune response eventually clears the virus, leading to spontaneous regression and immunity.}}{{Needs-review.}}",
+  "morphology": "{{Histopathological examination reveals marked epidermal hyperplasia with ballooning degeneration of keratinocytes and cytoplasmic inclusion bodies. The dermis shows prominent capillary proliferation, marked oedema, and a dense infiltrate comprising lymphocytes, histiocytes, and eosinophils.}}{{Needs-review.}}",
+  "clinicalFeatures": "{{The infection typically presents on the hands or fingers as a solitary nodular lesion that evolves through specific sequential stages from a small papule to a targetoid weeping nodule. Lesions may be associated with regional lymphadenopathy, mild localized pain, and occasionally low-grade fever in immunocompetent individuals. Giant or persistent lesions can occasionally develop in immunocompromised patients or those with extensive occupational exposure.}}{{Needs-review.}}",
+  "diagnosis": "{{Diagnosis is primarily clinical, based on a characteristic lesion appearance and a clear history of occupational or recreational contact with sheep or goats. Confirmation can be achieved via electron microscopy revealing typical virion morphology or polymerase chain reaction testing of lesional exudate or tissue. Skin biopsy is rarely required unless atypical presentations necessitate histological exclusion of other skin neoplasms or infections.}}{{Needs-review.}}",
+  "treatment": "{{Management is predominantly supportive, as the condition is self-limiting and resolves spontaneously without specific antiviral therapy. Secondary bacterial infections are managed with appropriate topical or systemic antibacterials if clinical signs of cellulitis develop. Surgical excision or destructive therapies are strongly discouraged as they can worsen scarring and delay natural healing.}}{{Needs-review.}}",
+  "management": "{{Patients should be educated on proper hand hygiene and wound care to prevent secondary bacterial superinfection and autoinoculation. Occupational safety measures, including wearing protective gloves when handling potentially infected livestock, prevent future transmission. Monitoring ensures that the lesion follows its natural self-resolving course without undue complications.}}{{Needs-review.}}",
+  "prognosis": "{{The overall prognosis is excellent, with complete spontaneous resolution typically occurring over several weeks without long-term systemic sequelae. Local scarring may occasionally persist at the site of the primary inoculation nodule, but permanent functional impairment is extremely rare. Protective immunity is conferred after infection, though reinfection can occur with different viral strains.}}{{Needs-review.}}",
+  "notes": "{{This is a classic zoonotic infection primarily affecting veterinarians, farmers, and abattoir workers handling lambs or kids. Awareness of occupational risk factors prevents unnecessary surgical interventions. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Viral Infection",
+    "Zoonotic Pathogen",
+    "Parapoxvirus"
+   ],
+   "clinical": [
+    "Cutaneous Nodule",
+    "Occupational Exposure",
+    "Targetoid Lesion"
+   ],
+   "diagnosis": [
+    "Clinical Evaluation",
+    "Electron Microscopy",
+    "Polymerase Chain Reaction"
+   ],
+   "treatment": [
+    "Supportive Care",
+    "Wound Protection",
+    "Avoid Surgery"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP8-orf-PAEDS",
+  "name": "Orf contagious ecthyma",
+  "etiology": [
+   "{{Orf virus}}",
+   "{{Parapoxvirus genus}}",
+   "{{Epitheliotropic DNA virus}}"
+  ],
+  "pathogenesis": "{{Direct cutaneous inoculation of the virus into small abrasions or cuts on the skin leads to infection of keratinocytes. The virus induces marked proliferation of epidermal keratinocytes alongside a localized inflammatory response characterized by endothelial swelling and vascular congestion. The host immune response eventually clears the virus, leading to spontaneous regression and immunity.}}{{Needs-review.}}",
+  "morphology": "{{Histopathological examination reveals marked epidermal hyperplasia with ballooning degeneration of keratinocytes and cytoplasmic inclusion bodies. The dermis shows prominent capillary proliferation, marked oedema, and a dense infiltrate comprising lymphocytes, histiocytes, and eosinophils.}}{{Needs-review.}}",
+  "clinicalFeatures": "{{The infection typically presents on the hands or fingers as a solitary nodular lesion that evolves through specific sequential stages from a small papule to a targetoid weeping nodule. Lesions may be associated with regional lymphadenopathy, mild localized pain, and occasionally low-grade fever in immunocompetent individuals. Giant or persistent lesions can occasionally develop in immunocompromised patients or those with extensive occupational exposure.}}{{Needs-review.}}",
+  "diagnosis": "{{Diagnosis is primarily clinical, based on a characteristic lesion appearance and a clear history of occupational or recreational contact with sheep or goats. Confirmation can be achieved via electron microscopy revealing typical virion morphology or polymerase chain reaction testing of lesional exudate or tissue. Skin biopsy is rarely required unless atypical presentations necessitate histological exclusion of other skin neoplasms or infections.}}{{Needs-review.}}",
+  "treatment": "{{Management is predominantly supportive, as the condition is self-limiting and resolves spontaneously without specific antiviral therapy. Secondary bacterial infections are managed with appropriate topical or systemic antibacterials if clinical signs of cellulitis develop. Surgical excision or destructive therapies are strongly discouraged as they can worsen scarring and delay natural healing.}}{{Needs-review.}}",
+  "management": "{{Patients should be educated on proper hand hygiene and wound care to prevent secondary bacterial superinfection and autoinoculation. Occupational safety measures, including wearing protective gloves when handling potentially infected livestock, prevent future transmission. Monitoring ensures that the lesion follows its natural self-resolving course without undue complications.}}{{Needs-review.}}",
+  "prognosis": "{{The overall prognosis is excellent, with complete spontaneous resolution typically occurring over several weeks without long-term systemic sequelae. Local scarring may occasionally persist at the site of the primary inoculation nodule, but permanent functional impairment is extremely rare. Protective immunity is conferred after infection, though reinfection can occur with different viral strains.}}{{Needs-review.}}",
+  "notes": "{{This is a classic zoonotic infection primarily affecting veterinarians, farmers, and abattoir workers handling lambs or kids. Awareness of occupational risk factors prevents unnecessary surgical interventions. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Viral Infection",
+    "Zoonotic Pathogen",
+    "Parapoxvirus"
+   ],
+   "clinical": [
+    "Cutaneous Nodule",
+    "Occupational Exposure",
+    "Targetoid Lesion"
+   ],
+   "diagnosis": [
+    "Clinical Evaluation",
+    "Electron Microscopy",
+    "Polymerase Chain Reaction"
+   ],
+   "treatment": [
+    "Supportive Care",
+    "Wound Protection",
+    "Avoid Surgery"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP8-mansonellosis",
+  "name": "Mansonellosis",
+  "etiology": [
+   "{{Infection with Mansonella perstans}}",
+   "{{Infection with Mansonella streptocerca}}",
+   "{{Infection with Mansonella ozzardi}}"
+  ],
+  "pathogenesis": "{{Filarial nematodes are transmitted to humans through the bites of infected midges and blackflies. The adult worms reside in serous cavities, subcutaneous tissues, or mesenteric lymphatics where they release microfilariae into the bloodstream. Immune responses to the migrating microfilariae and metabolic products of adult worms drive localized inflammatory reactions and hypersensitivity phenomena.}}",
+  "morphology": "{{Adult filarial worms appear as slender, thread-like white nematodes residing within host tissues. Microfilariae circulate in the peripheral blood or inhabit the dermal layer depending on the specific species involved. Histological examination of affected tissues often reveals granulomatous inflammation, eosinophilic infiltration, and occasional encapsulated adult parasites.}}",
+  "clinicalFeatures": "{{Many infections remain asymptomatic, but symptomatic patients frequently present with pruritus, arthralgia, fatigue, and subcutaneous swellings. Serous effusions and localized lymphadenopathy can also occur during heavy parasite burdens. Red flags include severe allergic manifestations, systemic hypersensitivity, and secondary bacterial infections of skin lesions.}}",
+  "diagnosis": "{{Diagnosis is established by identifying microfilariae in blood smears or skin snips depending on the suspected species. Concentration techniques such as filtration or sedimentation enhance detection sensitivity when parasitaemia is low. Serological assays provide supportive evidence but cannot differentiate past exposure from current active infection.}}",
+  "treatment": "{{Antiparasitic therapy typically involves administration of filaricidal agents such as diethylcarbamazine or ivermectin to reduce microfilarial loads. Albendazole is sometimes utilized as an alternative or adjunctive therapy against adult worms. Symptomatic relief is achieved using antihistamines or topical corticosteroids to manage pruritic and allergic manifestations.}}",
+  "management": "{{Clinical management requires monitoring patients for potential adverse reactions following microfilaricidal therapy due to immune-mediated clearance of dying parasites. Routine follow-up clinical evaluations ensure resolution of symptoms and confirm clearance of microfilariae. Patient education regarding vector avoidance in endemic regions remains a key preventive strategy.}}",
+  "prognosis": "{{The prognosis is generally favorable, as mansonellosis is typically a chronic yet benign infection with low mortality. Most symptoms resolve completely with appropriate antiparasitic treatment and supportive management. Persistent mild pruritus or residual localized swellings can occasionally occur following successful parasite eradication.}}",
+  "notes": "{{Coinfection with other filarial species should be considered and ruled out prior to initiating targeted therapies in travelers returning from tropical regions. Follow-up diagnostic testing should be scheduled to verify treatment efficacy and monitor for potential recurrence of parasitaemia. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Filarial Nematode",
+    "Insect Vector",
+    "Parasitic Infection"
+   ],
+   "clinical": [
+    "Subcutaneous Swelling",
+    "Pruritus",
+    "Arthralgia"
+   ],
+   "diagnosis": [
+    "Blood Smear",
+    "Skin Snip",
+    "Microscopic Examination"
+   ],
+   "treatment": [
+    "Antiparasitic Agent",
+    "Corticosteroid",
+    "Antihistamine"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP8-mansonellosis-PAEDS",
+  "name": "Mansonellosis",
+  "etiology": [
+   "{{Infection with Mansonella perstans}}",
+   "{{Infection with Mansonella streptocerca}}",
+   "{{Infection with Mansonella ozzardi}}"
+  ],
+  "pathogenesis": "{{Filarial nematodes are transmitted to humans through the bites of infected midges and blackflies. The adult worms reside in serous cavities, subcutaneous tissues, or mesenteric lymphatics where they release microfilariae into the bloodstream. Immune responses to the migrating microfilariae and metabolic products of adult worms drive localized inflammatory reactions and hypersensitivity phenomena.}}",
+  "morphology": "{{Adult filarial worms appear as slender, thread-like white nematodes residing within host tissues. Microfilariae circulate in the peripheral blood or inhabit the dermal layer depending on the specific species involved. Histological examination of affected tissues often reveals granulomatous inflammation, eosinophilic infiltration, and occasional encapsulated adult parasites.}}",
+  "clinicalFeatures": "{{Many infections remain asymptomatic, but symptomatic patients frequently present with pruritus, arthralgia, fatigue, and subcutaneous swellings. Serous effusions and localized lymphadenopathy can also occur during heavy parasite burdens. Red flags include severe allergic manifestations, systemic hypersensitivity, and secondary bacterial infections of skin lesions.}}",
+  "diagnosis": "{{Diagnosis is established by identifying microfilariae in blood smears or skin snips depending on the suspected species. Concentration techniques such as filtration or sedimentation enhance detection sensitivity when parasitaemia is low. Serological assays provide supportive evidence but cannot differentiate past exposure from current active infection.}}",
+  "treatment": "{{Antiparasitic therapy typically involves administration of filaricidal agents such as diethylcarbamazine or ivermectin to reduce microfilarial loads. Albendazole is sometimes utilized as an alternative or adjunctive therapy against adult worms. Symptomatic relief is achieved using antihistamines or topical corticosteroids to manage pruritic and allergic manifestations.}}",
+  "management": "{{Clinical management requires monitoring patients for potential adverse reactions following microfilaricidal therapy due to immune-mediated clearance of dying parasites. Routine follow-up clinical evaluations ensure resolution of symptoms and confirm clearance of microfilariae. Patient education regarding vector avoidance in endemic regions remains a key preventive strategy.}}",
+  "prognosis": "{{The prognosis is generally favorable, as mansonellosis is typically a chronic yet benign infection with low mortality. Most symptoms resolve completely with appropriate antiparasitic treatment and supportive management. Persistent mild pruritus or residual localized swellings can occasionally occur following successful parasite eradication.}}",
+  "notes": "{{Coinfection with other filarial species should be considered and ruled out prior to initiating targeted therapies in travelers returning from tropical regions. Follow-up diagnostic testing should be scheduled to verify treatment efficacy and monitor for potential recurrence of parasitaemia. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Filarial Nematode",
+    "Insect Vector",
+    "Parasitic Infection"
+   ],
+   "clinical": [
+    "Subcutaneous Swelling",
+    "Pruritus",
+    "Arthralgia"
+   ],
+   "diagnosis": [
+    "Blood Smear",
+    "Skin Snip",
+    "Microscopic Examination"
+   ],
+   "treatment": [
+    "Antiparasitic Agent",
+    "Corticosteroid",
+    "Antihistamine"
+   ]
+  },
+  "population": "paediatric"
  }
 ]
