@@ -64,16 +64,26 @@ internal fun MainActivity.closeComparisonOverlay() {
     comparisonOverlay = null
 }
 
+/**
+ * Detail section card. Problem 3 (oversized containers / clipped text): the card wraps its
+ * content in both dimensions — no fixed or minimum height anywhere — with tighter padding so
+ * short sections do not sit in an oversized box, and the title may wrap onto a second line
+ * instead of clipping. The accent bar is the only MATCH_PARENT child and stretches to the
+ * wrapped content height; clipToOutline keeps it inside the rounded corners.
+ */
 internal fun MainActivity.detailCardContainer(title: String): DetailCard {
     val outer = DetailCard(this).apply {
         orientation = LinearLayout.HORIZONTAL
         background = rounded(cardBg(), lineColor(), 15)
         elevation = dp(1).toFloat()
+        clipToOutline = true
+        minimumHeight = 0
     }
     outer.addView(View(this).apply { setBackgroundColor(primary()) }, LinearLayout.LayoutParams(dp(4), -1))
     val body = LinearLayout(this).apply {
         orientation = LinearLayout.VERTICAL
-        setPadding(dp(17), dp(15), dp(17), dp(15))
+        minimumHeight = 0
+        setPadding(dp(14), dp(12), dp(14), dp(12))
     }
     body.addView(TextView(this).apply {
         text = title.uppercase(Locale.US)
@@ -81,11 +91,14 @@ internal fun MainActivity.detailCardContainer(title: String): DetailCard {
         setTypeface(typeface, Typeface.BOLD)
         letterSpacing = 0.12f
         setTextColor(primary())
-        setPadding(0, 0, 0, dp(8))
+        // Wrap, never clip: long headings take a second line. The small end padding keeps the
+        // letter-spaced final character from being cut off at the card edge.
+        maxLines = Int.MAX_VALUE
+        setPadding(0, 0, dp(4), dp(6))
     })
     outer.addView(body, LinearLayout.LayoutParams(0, -2, 1f))
     outer.content = body
-    outer.layoutParams = LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(14) }
+    outer.layoutParams = LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(10) }
     return outer
 }
 
