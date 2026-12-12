@@ -1294,5 +1294,165 @@
    ]
   },
   "population": "paediatric"
+ },
+ {
+  "id": "EXP4-medication-related-osteonecrosis-of-the-jaw",
+  "name": "Medication-related osteonecrosis of the jaw",
+  "etiology": [
+   "{{Antiresorptive bone therapeutic agents}}",
+   "{{Antiangiogenic targeted cancer therapies}}",
+   "{{Dentoalveolar surgical trauma and infection}}"
+  ],
+  "pathogenesis": "{{Potent antiresorptive agents such as bisphosphonates and denosumab suppress osteoclast differentiation and function, severely blunting physiologic bone turnover and remodelling. Concurrent antiangiogenic medications impair capillary angiogenesis, leading to progressive avascularity and focal ischaemia within the maxilla or mandible. When local microtrauma or dentoalveolar surgery exposes bone, oral microbes colonise the necrotic matrix, propagating intractable osteolysis.}}",
+  "morphology": "{{Histological examination reveals non-vital lamellar bone characterized by empty osteocyte lacunae, lack of osteoblastic rimming, and loss of viable osteocytes. The marrow spaces are filled with necrotic debris, avascular fibrous tissue, and inflammatory cells consisting of neutrophils, lymphocytes, and histiocytes. Surface microbial contamination typically exhibits large colonies of Actinomyces species forming sulfur granules amidst necrotic bone fragments.}}",
+  "clinicalFeatures": "{{The hallmark is exposed, non-vital necrotic bone in the maxillofacial region that can be probed through an intraoral or extraoral fistula and persists for more than eight weeks. Patients report localized jaw pain, soft tissue swelling, mucosal erythema, purulent discharge, and loosened teeth. Red flags include regional sensory loss causing chin numbness, pathologic jaw fracture, and extraoral fistulisation extending to the skin.}}",
+  "diagnosis": "{{Diagnosis is made based on the clinical finding of exposed necrotic bone in the maxillofacial area for over eight weeks without a history of jaw radiation therapy. Cone-beam computed tomography or panoramic radiography shows osteosclerosis, cortical bone erosion, thickened lamina dura, sequestrum formation, and non-healing extraction sockets. Magnetic resonance imaging assists in defining the soft tissue inflammatory extent and assessing bone marrow involvement.}}",
+  "treatment": "{{Conservative non-operative therapy involves topical antimicrobial oral rinses such as chlorhexidine gluconate combined with systemic antibiotics including amoxicillin or clindamycin during acute infectious flares. Conservative surgical interventions, such as superficial debridement and sequestrectomy, are indicated for symptomatic lesions failing conservative management. Extensive surgical resection with microvascular free tissue reconstruction is reserved for advanced stage disease, persistent fistulae, or pathological fractures.}}",
+  "management": "{{Prevention is critical, mandating comprehensive dental examinations and completion of invasive dental procedures prior to initiating antiresorptive or antiangiogenic therapy. Routine collaborative communication between oncologists, oral and maxillofacial surgeons, and restorative dentists ensures timely risk stratification. Patients undergoing antiresorptive therapy must maintain meticulous oral hygiene and undergo frequent preventive dental recalls to minimise surgical extractions.}}",
+  "prognosis": "{{Healing is slow and unpredictable, with many patients experiencing chronic persistent bone exposure requiring long-term symptomatic management. Denosumab-related lesions tend to resolve more readily following medication cessation than bisphosphonate-related cases due to distinct pharmacokinetic properties. Early diagnosis and conservative staged therapy generally succeed in controlling symptoms and preventing catastrophic pathological fractures.}}",
+  "notes": "{{A minimum duration of eight weeks of documented bone exposure is required to satisfy international diagnostic consensus criteria and distinguish MRONJ from transient post-extraction delayed healing. Elective dentoalveolar surgeries such as dental implant placement or tooth extractions should be avoided whenever possible in high-risk oncology patients receiving intravenous antiresorptive agents. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Antiresorptive Bone Drugs",
+    "Antiangiogenic Cancer Therapy",
+    "Dentoalveolar Surgical Trauma"
+   ],
+   "clinical": [
+    "Exposed Necrotic Jawbone",
+    "Intraoral Cutaneous Fistula",
+    "Persistent Facial Pain"
+   ],
+   "diagnosis": [
+    "Diagnostic Consensus Criteria",
+    "Cone Beam Computed Tomography",
+    "Magnetic Resonance Imaging"
+   ],
+   "treatment": [
+    "Antimicrobial Oral Rinses",
+    "Conservative Surgical Sequestrectomy",
+    "Microvascular Free Tissue Reconstruction"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP4-oral-lichen-planus",
+  "name": "Oral lichen planus",
+  "etiology": [
+   "{{T-cell mediated immune response}}",
+   "{{Idiopathic mucosal autoimmunity}}",
+   "{{Antigen specific basal keratinocyte destruction}}"
+  ],
+  "pathogenesis": "{{Cell mediated immune dysregulation targets and destroys basal keratinocytes via CD8 positive cytotoxic T lymphocytes. This process involves upregulation of pro inflammatory cytokines and local mucosal damage. Chronic immune activation maintains the persistent mucosal lesions.}}",
+  "morphology": "{{Characterised by bilateral symmetrical white reticular striae, papules, or plaques predominantly on the buccal mucosa. Erosive or ulcerative forms display erythematous areas surrounded by radiating white lines, representing epithelial atrophy and liquefactive degeneration of the basal cell layer.}}",
+  "clinicalFeatures": "{{Patients typically present with burning sensations, soreness, and pain exacerbated by spicy or acidic foods. Reticular forms are often asymptomatic, whereas erosive and bullous forms cause severe discomfort and functional impairment. Red flags include non healing ulcers requiring biopsy to exclude dysplasia or squamous cell carcinoma.}}",
+  "diagnosis": "{{Diagnosis is established through clinical recognition of characteristic reticular patterns and confirmed by incisional biopsy. Histopathology demonstrates band like lymphocytic infiltration at the epithelial lamina propria interface and basal layer liquefaction. Direct immunofluorescence may be used to rule out autoimmune vesiculobullous disorders.}}",
+  "treatment": "{{Asymptomatic reticular lesions require no intervention beyond regular clinical monitoring and reassurance. Symptomatic cases are managed with topical corticosteroids or topical calcineurin inhibitors to control inflammation. Systemic corticosteroids or immunosuppressants are reserved for severe, recalcitrant erosive disease.}}",
+  "management": "{{Regular clinical follow up is essential to assess treatment response and monitor for potential malignant transformation. Patients should maintain meticulous oral hygiene and avoid known mucosal irritants like tobacco and alcohol. Referral to a specialist oral medicine clinic is indicated for atypical presentations.}}",
+  "prognosis": "{{The condition follows a chronic, fluctuating course with spontaneous remissions and exacerbations over many years. Oral lichen planus is considered a potentially malignant disorder carrying a low risk of squamous cell carcinoma transformation. Long term surveillance remains crucial for timely detection of malignant changes.}}",
+  "notes": "{{Differential diagnosis must include contact hypersensitivity reactions and lupus erythematosus. Biopsy is mandatory for persistent or atypical erosive lesions to rule out dysplasia. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Autoimmune Response",
+    "T Cell Mediated",
+    "Idiopathic Inflammation"
+   ],
+   "clinical": [
+    "Reticular Striae",
+    "Mucosal Burning",
+    "Erosive Ulcers"
+   ],
+   "diagnosis": [
+    "Clinical Examination",
+    "Incisional Biopsy",
+    "Histopathology"
+   ],
+   "treatment": [
+    "Topical Corticosteroids",
+    "Calcineurin Inhibitors",
+    "Clinical Surveillance"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP4-ameloblastoma",
+  "name": "Ameloblastoma",
+  "etiology": [
+   "{{Odontogenic epithelium neoplastic transformation}}",
+   "{{MAPK pathway genetic mutations}}",
+   "{{SHH signaling pathway dysregulation}}"
+  ],
+  "pathogenesis": "{{Mutations in genes encoding components of the mitogen activated protein kinase pathway drive unregulated proliferation of odontogenic epithelium. The tumour arises from remnants of the dental lamina, enamel organ, or epithelial lining of odontogenic cysts. Locally aggressive growth destroys surrounding cancellous and cortical bone without inducing distant metastasis.}}",
+  "morphology": "{{Grossly presents as a solid or multicystic expansile mass with gelatinous grey white areas. Histologically characterised by islands of epithelial cells resembling the dental enamel organ, featuring peripheral palisading of columnar cells and central stellate reticulum.}}",
+  "clinicalFeatures": "{{Patients frequently present with painless, slowly progressive facial swelling and asymmetry of the jaw. Large tumours can cause cortical expansion, tooth mobility, root resorption, and malocclusion. Red flags include rapid growth, severe pain, and pathological fracture of the mandible or maxilla.}}",
+  "diagnosis": "{{Panornamic radiography and computed tomography reveal a multilocular radiolucent lesion with soap bubble or honeycombed appearance. Incisional biopsy provides definitive histological confirmation of the ameloblastomatous epithelial architecture. Magnetic resonance imaging helps assess soft tissue extension and involvement of adjacent structures.}}",
+  "treatment": "{{Surgical resection with wide bony margins is the definitive treatment to prevent local recurrence. Conservative enucleation and curettage are associated with high recurrence rates and generally avoided. Immediate or delayed bony reconstruction using free vascularised flaps restores facial form and function.}}",
+  "management": "{{Postoperative rehabilitation involves speech and swallowing therapy alongside prosthetic dental reconstruction. Long term clinical and radiographic follow up is mandatory to monitor for local recurrence. Specialist multidisciplinary team care involving head and neck surgeons is required.}}",
+  "prognosis": "{{The prognosis is generally favourable regarding survival, as distant metastasis is exceedingly rare. However, the tumour has a high propensity for local recurrence if surgical clearance is inadequate. Unicystic variants have a lower recurrence rate compared to solid or multicystic types following conservative treatment.}}",
+  "notes": "{{Histological subtypes include follicular, plexiform, acanthomatous, and granular cell variants. Adequate initial surgical margins significantly reduce the likelihood of repeated interventions. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Epithelial Neoplasia",
+    "Genetic Mutations",
+    "Odontogenic Rest Proliferation"
+   ],
+   "clinical": [
+    "Mandibular Swelling",
+    "Facial Asymmetry",
+    "Root Resorption"
+   ],
+   "diagnosis": [
+    "Panoramic Radiography",
+    "Computed Tomography",
+    "Incisional Biopsy"
+   ],
+   "treatment": [
+    "Wide Surgical Resection",
+    "Bony Reconstruction",
+    "Multidisciplinary Care"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP4-molar-incisor-hypomineralization",
+  "name": "Molar incisor hypomineralisation",
+  "etiology": [
+   "{{Systemic prenatal or postnatal insults}}",
+   "{{Ameloblast functional disruption}}",
+   "{{Genetic susceptibility polymorphisms}}y}}"
+  ],
+  "pathogenesis": "{{Systemic disturbances during the transitional and early maturation stages of enamel formation impair ameloblast function. This results in hypomineralised enamel with reduced mineral content and increased porosity. The structurally compromised enamel readily breaks down under normal masticatory forces after eruption.}}",
+  "morphology": "{{Affected teeth exhibit demarcated opacities varying in color from creamy white to yellow or brown. Post eruptive enamel breakdown leads to irregular cavity formation and exposure of underlying porous dentine. The lesions typically affect at least one first permanent molar with variable involvement of permanent incisors.}}",
+  "clinicalFeatures": "{{Children present with aesthetic concerns due to discolored anterior incisors and severe dental hypersensitivity to thermal and mechanical stimuli. Hypersensitivity makes routine oral hygiene difficult, leading to rapid plaque accumulation and secondary caries. Red flags include severe pain interfering with eating and acute dental abscess formation.}}",
+  "diagnosis": "{{Diagnosis is clinical, based on the presence of clearly demarcated enamel opacities on first permanent molars and incisors. Evaluation includes assessing the extent of enamel breakdown, hypersensitivity levels, and caries risk. Radiographs help assess root development and rule out other developmental dental anomalies.}}",
+  "treatment": "{{Management ranges from preventive strategies, such as topical fluoride application and fissure sealants, to restorative interventions. Restorations utilise glass ionomer cements, composite resins, or preformed metal crowns depending on defect severity. Extraction of severely affected molars may be considered during the mixed dentition stage to allow spontaneous space closure.}}",
+  "management": "{{Regular review appointments are necessary to monitor tooth eruption, enamel breakdown, and pulp vitality. Behaviour management strategies and local anaesthesia optimization are crucial due to high local anaesthesia failure rates in inflamed pulp tissue. Interdisciplinary paediatric dental referral is frequently required.}}",
+  "prognosis": "{{The condition is lifelong for the affected permanent dentition, requiring ongoing maintenance and restorative replacement. With early diagnosis and proactive management, long term tooth retention and aesthetic outcomes are very good. Unmanaged cases experience rapid breakdown, severe pain, and early tooth loss.}}",
+  "notes": "{{Differentiation from dental fluorosis and amelogenesis imperfecta is essential for correct management. Timely intervention prevents the cascade of sensitivity, caries, and complex endodontic treatments. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Systemic Insult",
+    "Ameloblast Dysfunction",
+    "Genetic Susceptibility"
+   ],
+   "clinical": [
+    "Demarcated Opacities",
+    "Thermal Sensitivity",
+    "Enamel Breakdown"
+   ],
+   "diagnosis": [
+    "Clinical Examination",
+    "Caries Risk Assessment",
+    "Dental Radiographs"
+   ],
+   "treatment": [
+    "Topical Fluoride",
+    "Preformed Metal Crowns",
+    "Preventive Sealants"
+   ]
+  },
+  "population": "paediatric"
  }
 ]

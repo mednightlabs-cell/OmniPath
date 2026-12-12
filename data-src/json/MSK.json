@@ -5074,5 +5074,685 @@
    ]
   },
   "population": "adult"
+ },
+ {
+  "id": "EXP4-supracondylar-humerus-fracture",
+  "name": "Supracondylar humerus fracture",
+  "etiology": [
+   "{{Fall on outstretched hand}}",
+   "{{Hyperextension elbow trauma}}",
+   "{{Direct paediatric impact trauma}}"
+  ],
+  "pathogenesis": "{{A fall onto an outstretched hand with the elbow locked in hyperextension causes the olecranon to act as a fulcrum against the distal humeral metaphysis. Because the cortical bone bridging the olecranon and coronoid fossae is extremely thin in children, tension failure occurs anteriorly with compression failure posteriorly. The displaced proximal bone spike and rotated distal fragment threaten the adjacent neurovascular structures traversing the antecubital fossa.}}",
+  "morphology": "{{Macroscopic imaging and surgical exploration reveal a transverse or oblique metaphyseal fracture traversing the distal humerus proximal to the condyles. Extension-type injuries, representing the vast majority, display posterior displacement of the distal fragment, whereas flexion-type injuries display anterior displacement with periosteal stripping.}}",
+  "clinicalFeatures": "{{Children present with acute, severe elbow pain, rapid swelling, focal ecchymosis, and obvious gross deformity of the distal upper extremity. Severe displacement can cause anterior spike penetration of the brachialis muscle, producing a cutaneous puckering or dimple sign across the antecubital skin. Critical neurovascular compromise involves the anterior interosseous nerve, radial nerve, median nerve, or the brachial artery.}}",
+  "diagnosis": "{{Anteroposterior and true lateral radiographs of the elbow confirm the fracture pattern and facilitate Gartland classification staging. Key diagnostic radiographic assessments include disruption of the anterior humeral line, abnormal Baumann angle, and visualization of anterior or posterior fat pad signs. Frequent, meticulously documented neurovascular assessments examining radial pulse presence and motor nerve function are mandatory.}}",
+  "treatment": "{{Non-displaced fractures are successfully managed with closed reduction and long-arm cast immobilization with the elbow positioned in moderate flexion. Displaced unstable fractures require prompt closed reduction and percutaneous Kirschner wire stabilization under fluoroscopic guidance. Open surgical reduction and emergency vascular exploration are indicated for open fractures, irreducibility, or a pulseless, pale, hypoperfused upper extremity.}}",
+  "management": "{{Postoperatively, the extremity is immobilized in a posterior splint, strictly avoiding extreme elbow flexion which can compromise venous outflow and elevate compartment pressures. Serial outpatient radiographs are obtained at one and two weeks post-fixation to assess maintenance of reduction and early callus formation. Kirschner wires and splints are safely removed in the clinic setting once solid radiographic union is established.}}",
+  "prognosis": "{{Anatomic reduction and stable pin fixation typically yield excellent functional recovery with full restoration of elbow range of motion. Volkmann ischaemic contracture secondary to unrecognized brachial artery entrapment or forearm compartment syndrome represents a devastating, limb-threatening complication. Malunion resulting in cubitus varus deformity can occur from loss of reduction, though it represents primarily an aesthetic rather than functional impairment.}}",
+  "notes": "{{A pulseless but well-perfused pink hand requires immediate closed reduction; if the pulse fails to return after reduction, emergent vascular surgical consultation is mandatory. Splinting the elbow beyond ninety degrees of flexion in the presence of acute swelling must be avoided to mitigate compartment syndrome risk. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Hyperextension Elbow Trauma",
+    "Fall On Outstretched Hand",
+    "Paediatric Skeletal Fragility"
+   ],
+   "clinical": [
+    "Elbow Deformity Swelling",
+    "Anterior Cutaneous Dimpling",
+    "Peripheral Pulse Loss"
+   ],
+   "diagnosis": [
+    "Plain Elbow Radiography",
+    "Anterior Humeral Line",
+    "Baumann Angle Assessment"
+   ],
+   "treatment": [
+    "Percutaneous Kirschner Wiring",
+    "Closed Anatomical Reduction",
+    "Long Arm Immobilisation"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP4-femoral-shaft-fracture",
+  "name": "Femoral shaft fracture",
+  "etiology": [
+   "{{High energy blunt trauma}}",
+   "{{Low energy osteoporotic fall}}",
+   "{{Atypical bisphosphonate stress fracture}}"
+  ],
+  "pathogenesis": "{{Substantial bending, torsional, or axial loading forces overwhelm the structural capacity of the dense diaphyseal cortical bone. Powerful surrounding thigh musculature, including the quadriceps, hamstrings, and hip adductors, immediately contracts to produce significant shortening, rotation, and angular displacement. Cortical failure and tearing of the periosteal blood supply precipitate massive internal haemorrhage into the deep fascial compartments of the thigh.}}",
+  "morphology": "{{Macroscopic appearance demonstrates transverse, oblique, spiral, or comminuted diaphyseal cortical disruption between the subtrochanteric and supracondylar regions. Histological assessment reveals acute endosteal and periosteal haemorrhage, microvascular shearing, osteocyte necrosis at the fracture margins, and acute inflammatory tissue infiltration.}}",
+  "clinicalFeatures": "{{Patients present with immediate agonizing thigh pain, complete inability to bear weight, visible limb deformity, tense thigh swelling, and limb shortening. Significant internal occult blood loss into the thigh often leads to hypovolaemic shock and hemodynamic compromise. Systemic red flag complications include acute compartment syndrome of the thigh and fat embolism syndrome, characterized by respiratory distress, confusion, and petechial rash.}}",
+  "diagnosis": "{{Full-length anteroposterior and lateral plain radiographs of the femur, incorporating dedicated orthogonal projections of the ipsilateral hip and knee, confirm fracture morphology. Polytrauma assessment includes computed tomography imaging to rule out occult ipsilateral femoral neck fractures and evaluate systemic trauma. Baseline laboratory investigations require urgent cross-matching, full blood count, coagulation studies, and serum lactate to monitor blood loss and resuscitation status.}}",
+  "treatment": "{{Initial emergency stabilization mandates fluid resuscitation and the urgent application of a Hare or Thomas traction splint to restore length and tamponade haemorrhage. Reamed intramedullary nailing represents the definitive gold-standard surgical treatment for the majority of diaphyseal fractures. External fixation is reserved for damage control orthopaedics in severely unstable polytrauma patients or for highly contaminated open injuries.}}",
+  "management": "{{Postoperative management requires close monitoring in a high-dependency setting for ongoing blood loss, compartment syndrome, and fat embolism syndrome. Early mobilization and progressive protected weight-bearing are commenced promptly once stable intramedullary fixation is confirmed. Routine deep vein thrombosis prophylaxis with low-molecular-weight heparin is administered alongside serial radiographic surveillance for bone union.}}",
+  "prognosis": "{{Intramedullary nailing achieves exceptional union rates, with low incidence of non-union, malunion, or deep implant infection. Long-term functional prognosis is largely determined by the extent of associated soft tissue injury, ipsilateral joint trauma, and systemic polytrauma complications. Dedicated post-surgical physical rehabilitation facilitates full restoration of quadriceps strength, knee motion, and independent ambulation.}}",
+  "notes": "{{An occult ipsilateral femoral neck fracture coexists in a meaningful subset of high-energy femoral shaft fractures and must be meticulously ruled out preoperatively. Traction splints must be applied with caution in the presence of associated pelvic or ankle trauma. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "High Energy Impact",
+    "Osteoporotic Fragility Fracture",
+    "Atypical Femoral Stress"
+   ],
+   "clinical": [
+    "Severe Thigh Deformity",
+    "Hypovolaemic Shock Signs",
+    "Limb Shortening Instability"
+   ],
+   "diagnosis": [
+    "Femur Radiographic Series",
+    "Pelvis Hip Radiographs",
+    "Cross Sectional Trauma Imaging"
+   ],
+   "treatment": [
+    "Reamed Intramedullary Nailing",
+    "Emergency Traction Splinting",
+    "Temporary External Fixation"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP4-femoral-shaft-fracture-PAEDS",
+  "name": "Femoral shaft fracture",
+  "etiology": [
+   "{{High energy blunt trauma}}",
+   "{{Low energy osteoporotic fall}}",
+   "{{Atypical bisphosphonate stress fracture}}"
+  ],
+  "pathogenesis": "{{Substantial bending, torsional, or axial loading forces overwhelm the structural capacity of the dense diaphyseal cortical bone. Powerful surrounding thigh musculature, including the quadriceps, hamstrings, and hip adductors, immediately contracts to produce significant shortening, rotation, and angular displacement. Cortical failure and tearing of the periosteal blood supply precipitate massive internal haemorrhage into the deep fascial compartments of the thigh.}}",
+  "morphology": "{{Macroscopic appearance demonstrates transverse, oblique, spiral, or comminuted diaphyseal cortical disruption between the subtrochanteric and supracondylar regions. Histological assessment reveals acute endosteal and periosteal haemorrhage, microvascular shearing, osteocyte necrosis at the fracture margins, and acute inflammatory tissue infiltration.}}",
+  "clinicalFeatures": "{{Patients present with immediate agonizing thigh pain, complete inability to bear weight, visible limb deformity, tense thigh swelling, and limb shortening. Significant internal occult blood loss into the thigh often leads to hypovolaemic shock and hemodynamic compromise. Systemic red flag complications include acute compartment syndrome of the thigh and fat embolism syndrome, characterized by respiratory distress, confusion, and petechial rash.}}",
+  "diagnosis": "{{Full-length anteroposterior and lateral plain radiographs of the femur, incorporating dedicated orthogonal projections of the ipsilateral hip and knee, confirm fracture morphology. Polytrauma assessment includes computed tomography imaging to rule out occult ipsilateral femoral neck fractures and evaluate systemic trauma. Baseline laboratory investigations require urgent cross-matching, full blood count, coagulation studies, and serum lactate to monitor blood loss and resuscitation status.}}",
+  "treatment": "{{Initial emergency stabilization mandates fluid resuscitation and the urgent application of a Hare or Thomas traction splint to restore length and tamponade haemorrhage. Reamed intramedullary nailing represents the definitive gold-standard surgical treatment for the majority of diaphyseal fractures. External fixation is reserved for damage control orthopaedics in severely unstable polytrauma patients or for highly contaminated open injuries.}}",
+  "management": "{{Postoperative management requires close monitoring in a high-dependency setting for ongoing blood loss, compartment syndrome, and fat embolism syndrome. Early mobilization and progressive protected weight-bearing are commenced promptly once stable intramedullary fixation is confirmed. Routine deep vein thrombosis prophylaxis with low-molecular-weight heparin is administered alongside serial radiographic surveillance for bone union.}}",
+  "prognosis": "{{Intramedullary nailing achieves exceptional union rates, with low incidence of non-union, malunion, or deep implant infection. Long-term functional prognosis is largely determined by the extent of associated soft tissue injury, ipsilateral joint trauma, and systemic polytrauma complications. Dedicated post-surgical physical rehabilitation facilitates full restoration of quadriceps strength, knee motion, and independent ambulation.}}",
+  "notes": "{{An occult ipsilateral femoral neck fracture coexists in a meaningful subset of high-energy femoral shaft fractures and must be meticulously ruled out preoperatively. Traction splints must be applied with caution in the presence of associated pelvic or ankle trauma. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "High Energy Impact",
+    "Osteoporotic Fragility Fracture",
+    "Atypical Femoral Stress"
+   ],
+   "clinical": [
+    "Severe Thigh Deformity",
+    "Hypovolaemic Shock Signs",
+    "Limb Shortening Instability"
+   ],
+   "diagnosis": [
+    "Femur Radiographic Series",
+    "Pelvis Hip Radiographs",
+    "Cross Sectional Trauma Imaging"
+   ],
+   "treatment": [
+    "Reamed Intramedullary Nailing",
+    "Emergency Traction Splinting",
+    "Temporary External Fixation"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP4-lisfranc-injury",
+  "name": "Lisfranc injury",
+  "etiology": [
+   "{{Direct crush trauma}}",
+   "{{High energy axial loading}}",
+   "{{Forced plantarflexion twisting}}"
+  ],
+  "pathogenesis": "{{Axial loading applied to a plantarflexed and rotated foot forces the metatarsal bases dorsally, placing intense tensile strain across the tarsometatarsal joint complex. The key Lisfranc ligament, which binds the medial cuneiform to the base of the second metatarsal, undergoes stretching, partial tearing, or complete rupture. Loss of this crucial structural keystone produces mechanical instability, flattening of the midfoot arch, and multi-planar tarsometatarsal diastasis.}}",
+  "morphology": "{{Gross pathology reveals ligamentous disruption or bony avulsion between the medial cuneiform and second metatarsal base, often with articular cartilage fragmentation. Radiographic and operative views demonstrate dorsal subluxation or lateral displacement of the metatarsals relative to the tarsal bones, with or without small avulsion fleck fragments.}}",
+  "clinicalFeatures": "{{Patients present with severe midfoot pain, substantial dorsal and plantar soft tissue oedema, and marked difficulty or total inability to bear weight. Plantar midfoot ecchymosis is a classic physical sign that strongly indicates structural compromise of the Lisfranc complex. Gentle manual stress testing, such as midfoot pronation-abduction or passive forefoot motion, reproduces exquisite focal pain and instability.}}",
+  "diagnosis": "{{Weight-bearing anteroposterior, lateral, and thirty-degree oblique radiographs of the foot are essential to identify subtle widening between the first and second metatarsal bases. The characteristic fleck sign in the first intermetatarsal space represents pathognomonic bony avulsion of the Lisfranc ligament. Computed tomography or magnetic resonance imaging is indicated when clinical suspicion remains high but weight-bearing plain radiographs appear normal.}}",
+  "treatment": "{{Strictly stable, non-displaced injuries without diastasis on weight-bearing views can be managed non-operatively with a non-weight-bearing cast for a prolonged duration. Displaced or mechanically unstable injuries mandate prompt anatomical open reduction and internal fixation utilizing solid cortical screws or dorsal bridge plating. Primary arthrodesis of the medial and middle columns is indicated for severe purely ligamentous injuries or highly comminuted articular crush fractures.}}",
+  "management": "{{Postoperative protocols mandate strict non-weight-bearing immobilization in a splint or protective cast, followed by gradual transition to a removable boot. Transarticular hardware removal is frequently scheduled prior to full unassisted weight-bearing to prevent screw fatigue and breakage. Long-term rehabilitation incorporates custom orthotic longitudinal arch supports, gait retraining, and calf muscle stretching.}}",
+  "prognosis": "{{Anatomic reduction is the single most critical determinant of successful long-term functional recovery and preservation of foot biomechanics. Post-traumatic midfoot osteoarthritis is common even after perfect anatomical restoration, resulting in persistent activity-related pain and joint stiffness. Missed or untreated injuries culminate in progressive midfoot arch collapse, chronic disability, intractable pain, and the ultimate need for salvage arthrodesis.}}",
+  "notes": "{{Plantar ecchymosis in any midfoot sprain must be considered diagnostic of a Lisfranc injury until conclusively disproven by stress or weight-bearing views. Non-weight-bearing radiographs miss purely ligamentous injuries in a substantial proportion of athletic presentations. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Hyperplantarflexion Foot Trauma",
+    "High Energy Axial Load",
+    "Direct Midfoot Crush"
+   ],
+   "clinical": [
+    "Plantar Midfoot Ecchymosis",
+    "Midfoot Mechanical Instability",
+    "Inability Bear Weight"
+   ],
+   "diagnosis": [
+    "Weight Bearing Radiography",
+    "Computed Tomography Foot",
+    "Pathognomonic Fleck Sign"
+   ],
+   "treatment": [
+    "Open Reduction Fixation",
+    "Primary Midfoot Arthrodesis",
+    "Non Weightbearing Cast"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP4-lisfranc-injury-PAEDS",
+  "name": "Lisfranc injury",
+  "etiology": [
+   "{{Direct crush trauma}}",
+   "{{High energy axial loading}}",
+   "{{Forced plantarflexion twisting}}"
+  ],
+  "pathogenesis": "{{Axial loading applied to a plantarflexed and rotated foot forces the metatarsal bases dorsally, placing intense tensile strain across the tarsometatarsal joint complex. The key Lisfranc ligament, which binds the medial cuneiform to the base of the second metatarsal, undergoes stretching, partial tearing, or complete rupture. Loss of this crucial structural keystone produces mechanical instability, flattening of the midfoot arch, and multi-planar tarsometatarsal diastasis.}}",
+  "morphology": "{{Gross pathology reveals ligamentous disruption or bony avulsion between the medial cuneiform and second metatarsal base, often with articular cartilage fragmentation. Radiographic and operative views demonstrate dorsal subluxation or lateral displacement of the metatarsals relative to the tarsal bones, with or without small avulsion fleck fragments.}}",
+  "clinicalFeatures": "{{Patients present with severe midfoot pain, substantial dorsal and plantar soft tissue oedema, and marked difficulty or total inability to bear weight. Plantar midfoot ecchymosis is a classic physical sign that strongly indicates structural compromise of the Lisfranc complex. Gentle manual stress testing, such as midfoot pronation-abduction or passive forefoot motion, reproduces exquisite focal pain and instability.}}",
+  "diagnosis": "{{Weight-bearing anteroposterior, lateral, and thirty-degree oblique radiographs of the foot are essential to identify subtle widening between the first and second metatarsal bases. The characteristic fleck sign in the first intermetatarsal space represents pathognomonic bony avulsion of the Lisfranc ligament. Computed tomography or magnetic resonance imaging is indicated when clinical suspicion remains high but weight-bearing plain radiographs appear normal.}}",
+  "treatment": "{{Strictly stable, non-displaced injuries without diastasis on weight-bearing views can be managed non-operatively with a non-weight-bearing cast for a prolonged duration. Displaced or mechanically unstable injuries mandate prompt anatomical open reduction and internal fixation utilizing solid cortical screws or dorsal bridge plating. Primary arthrodesis of the medial and middle columns is indicated for severe purely ligamentous injuries or highly comminuted articular crush fractures.}}",
+  "management": "{{Postoperative protocols mandate strict non-weight-bearing immobilization in a splint or protective cast, followed by gradual transition to a removable boot. Transarticular hardware removal is frequently scheduled prior to full unassisted weight-bearing to prevent screw fatigue and breakage. Long-term rehabilitation incorporates custom orthotic longitudinal arch supports, gait retraining, and calf muscle stretching.}}",
+  "prognosis": "{{Anatomic reduction is the single most critical determinant of successful long-term functional recovery and preservation of foot biomechanics. Post-traumatic midfoot osteoarthritis is common even after perfect anatomical restoration, resulting in persistent activity-related pain and joint stiffness. Missed or untreated injuries culminate in progressive midfoot arch collapse, chronic disability, intractable pain, and the ultimate need for salvage arthrodesis.}}",
+  "notes": "{{Plantar ecchymosis in any midfoot sprain must be considered diagnostic of a Lisfranc injury until conclusively disproven by stress or weight-bearing views. Non-weight-bearing radiographs miss purely ligamentous injuries in a substantial proportion of athletic presentations. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Hyperplantarflexion Foot Trauma",
+    "High Energy Axial Load",
+    "Direct Midfoot Crush"
+   ],
+   "clinical": [
+    "Plantar Midfoot Ecchymosis",
+    "Midfoot Mechanical Instability",
+    "Inability Bear Weight"
+   ],
+   "diagnosis": [
+    "Weight Bearing Radiography",
+    "Computed Tomography Foot",
+    "Pathognomonic Fleck Sign"
+   ],
+   "treatment": [
+    "Open Reduction Fixation",
+    "Primary Midfoot Arthrodesis",
+    "Non Weightbearing Cast"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP4-knee-dislocation",
+  "name": "Knee dislocation",
+  "etiology": [
+   "{{High velocity vehicular collision}}",
+   "{{Ultra low velocity morbid obesity fall}}",
+   "{{Severe athletic hyperextension trauma}}"
+  ],
+  "pathogenesis": "{{Violent hyperextension, anterior shear, or rotational forces completely disrupt at least two of the four primary stabilizing knee ligament complexes. As the tibiofemoral joint displaces, the popliteal artery, which is firmly tethered at the adductor hiatus and the soleus arch, experiences severe traction, contusion, or transection. Concurrently, the common peroneal nerve is susceptible to severe stretch neuropraxia or laceration as it winds closely around the fibular neck.}}",
+  "morphology": "{{Gross morphological examination demonstrates complete ruptures of both cruciate ligaments and either the medial or lateral collateral ligament complexes, alongside extensive capsular tearing. Arterial pathology ranges from intimal flap tears with secondary thrombosis to complete through-and-through vascular transection with associated popliteal haematoma.}}",
+  "clinicalFeatures": "{{Patients present with striking joint deformity, severe acute pain, extensive multi-planar mechanical instability, and tense haemarthrosis. A normal-appearing joint does not exclude the injury, as spontaneous relocation occurs in a large proportion of cases prior to initial clinical evaluation. Red flag neurovascular findings include absent or diminished distal pedal pulses, cold foot, asymmetric limb perfusion, and complete foot drop.}}",
+  "diagnosis": "{{Initial plain radiographs confirm tibiofemoral displacement or reveal signs of spontaneous reduction, such as asymmetrical joint space widening or avulsion fractures. Routine vascular screening requires bilateral measurement of the ankle-brachial index, where an abnormal value necessitates immediate computed tomography angiography. Magnetic resonance imaging is subsequently performed to assess the full spectrum of multiligamentous tearing, meniscal detachment, and cartilage injury.}}",
+  "treatment": "{{Immediate management demands urgent closed reduction under conscious sedation, followed by prompt joint immobilization in a rigid splint positioned in slight flexion. Confirmed popliteal artery disruption mandates immediate emergency vascular surgical intervention, utilizing temporary shunting and reversed saphenous vein grafting. Staged multi-ligament reconstruction or primary ligamentous repair is undertaken once vascular patency is assured and local soft tissue swelling has subsided.}}",
+  "management": "{{Inpatient monitoring entails serial neurovascular evaluations and continuous Doppler checks to detect delayed popliteal thrombosis from occult intimal tears. Prophylactic four-compartment fasciotomy of the leg is performed liberally whenever warm ischaemia times are prolonged or reperfusion swelling develops. Comprehensive rehabilitation requires long-term hinged knee bracing, early controlled motion, and progressive neuromuscular retraining.}}",
+  "prognosis": "{{Limb salvage depends entirely upon rapid surgical revascularization, as prolonged warm ischaemic time dramatically increases the likelihood of secondary limb amputation. Persistent joint laxity, chronic pain, and early-onset secondary osteoarthritis are exceptionally common long-term outcomes despite anatomical reconstruction. Peroneal nerve traction injuries carry a guarded prognosis, with many individuals experiencing incomplete motor recovery and requiring permanent ankle-foot orthoses.}}",
+  "notes": "{{Spontaneously reduced knee dislocations frequently masquerade as simple ligament sprains, demanding a high index of suspicion and objective vascular assessment in all multi-ligament knee injuries. Ankle-brachial index testing should be performed universally, as palpable pedal pulses can paradoxically persist despite underlying flow-limiting popliteal intimal tears. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "High Velocity Collision",
+    "Morbid Obesity Fall",
+    "Hyperextension Athletic Trauma"
+   ],
+   "clinical": [
+    "Tibiofemoral Joint Deformity",
+    "Diminished Pedal Pulses",
+    "Peroneal Nerve Palsy"
+   ],
+   "diagnosis": [
+    "Computed Tomography Angiography",
+    "Ankle Brachial Index",
+    "Multi Ligament Radiography"
+   ],
+   "treatment": [
+    "Immediate Closed Reduction",
+    "Emergent Vascular Reconstruction",
+    "Staged Ligament Repair"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP4-knee-dislocation-PAEDS",
+  "name": "Knee dislocation",
+  "etiology": [
+   "{{High velocity vehicular collision}}",
+   "{{Ultra low velocity morbid obesity fall}}",
+   "{{Severe athletic hyperextension trauma}}"
+  ],
+  "pathogenesis": "{{Violent hyperextension, anterior shear, or rotational forces completely disrupt at least two of the four primary stabilizing knee ligament complexes. As the tibiofemoral joint displaces, the popliteal artery, which is firmly tethered at the adductor hiatus and the soleus arch, experiences severe traction, contusion, or transection. Concurrently, the common peroneal nerve is susceptible to severe stretch neuropraxia or laceration as it winds closely around the fibular neck.}}",
+  "morphology": "{{Gross morphological examination demonstrates complete ruptures of both cruciate ligaments and either the medial or lateral collateral ligament complexes, alongside extensive capsular tearing. Arterial pathology ranges from intimal flap tears with secondary thrombosis to complete through-and-through vascular transection with associated popliteal haematoma.}}",
+  "clinicalFeatures": "{{Patients present with striking joint deformity, severe acute pain, extensive multi-planar mechanical instability, and tense haemarthrosis. A normal-appearing joint does not exclude the injury, as spontaneous relocation occurs in a large proportion of cases prior to initial clinical evaluation. Red flag neurovascular findings include absent or diminished distal pedal pulses, cold foot, asymmetric limb perfusion, and complete foot drop.}}",
+  "diagnosis": "{{Initial plain radiographs confirm tibiofemoral displacement or reveal signs of spontaneous reduction, such as asymmetrical joint space widening or avulsion fractures. Routine vascular screening requires bilateral measurement of the ankle-brachial index, where an abnormal value necessitates immediate computed tomography angiography. Magnetic resonance imaging is subsequently performed to assess the full spectrum of multiligamentous tearing, meniscal detachment, and cartilage injury.}}",
+  "treatment": "{{Immediate management demands urgent closed reduction under conscious sedation, followed by prompt joint immobilization in a rigid splint positioned in slight flexion. Confirmed popliteal artery disruption mandates immediate emergency vascular surgical intervention, utilizing temporary shunting and reversed saphenous vein grafting. Staged multi-ligament reconstruction or primary ligamentous repair is undertaken once vascular patency is assured and local soft tissue swelling has subsided.}}",
+  "management": "{{Inpatient monitoring entails serial neurovascular evaluations and continuous Doppler checks to detect delayed popliteal thrombosis from occult intimal tears. Prophylactic four-compartment fasciotomy of the leg is performed liberally whenever warm ischaemia times are prolonged or reperfusion swelling develops. Comprehensive rehabilitation requires long-term hinged knee bracing, early controlled motion, and progressive neuromuscular retraining.}}",
+  "prognosis": "{{Limb salvage depends entirely upon rapid surgical revascularization, as prolonged warm ischaemic time dramatically increases the likelihood of secondary limb amputation. Persistent joint laxity, chronic pain, and early-onset secondary osteoarthritis are exceptionally common long-term outcomes despite anatomical reconstruction. Peroneal nerve traction injuries carry a guarded prognosis, with many individuals experiencing incomplete motor recovery and requiring permanent ankle-foot orthoses.}}",
+  "notes": "{{Spontaneously reduced knee dislocations frequently masquerade as simple ligament sprains, demanding a high index of suspicion and objective vascular assessment in all multi-ligament knee injuries. Ankle-brachial index testing should be performed universally, as palpable pedal pulses can paradoxically persist despite underlying flow-limiting popliteal intimal tears. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "High Velocity Collision",
+    "Morbid Obesity Fall",
+    "Hyperextension Athletic Trauma"
+   ],
+   "clinical": [
+    "Tibiofemoral Joint Deformity",
+    "Diminished Pedal Pulses",
+    "Peroneal Nerve Palsy"
+   ],
+   "diagnosis": [
+    "Computed Tomography Angiography",
+    "Ankle Brachial Index",
+    "Multi Ligament Radiography"
+   ],
+   "treatment": [
+    "Immediate Closed Reduction",
+    "Emergent Vascular Reconstruction",
+    "Staged Ligament Repair"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP4-radial-head-subluxation",
+  "name": "Radial head subluxation",
+  "etiology": [
+   "{{Axial traction on an extended and pronated forearm}}",
+   "{{Sudden pulling or swinging of a child by the hand or wrist}}",
+   "{{Developmental laxity of the annular ligament in early childhood}}"
+  ],
+  "pathogenesis": "{{Sudden longitudinal traction applied to an extended and pronated forearm causes the radial head to slip partially beneath the annular ligament. The annular ligament becomes entrapped between the capitellum and the radial head, preventing normal rotation and extension. Immature cartilaginous development of the radial head predisposes young children to ligamentous interposition following minimal force.}}",
+  "morphology": "{{Grossly, the annular ligament is displaced into the radiocapitellar joint space without disruption of bony cortex. Histological evaluation is rarely indicated but reveals stretching or microtrauma of ligamentous collagen fibres with minimal associated haemorrhage. Soft tissue oedema is characteristically absent or negligible around the radiocapitellar articulation.}}",
+  "clinicalFeatures": "{{The child typically presents holding the affected upper limb in a slightly flexed and pronated posture, refusing to use the arm. Pain is elicited on attempted supination or flexion, though overt distress may be absent while the limb remains at rest. Focal swelling, bruising, erythema, and deformity are absent, and their presence should prompt urgent evaluation for fractures.}}",
+  "diagnosis": "{{The diagnosis is predominantly clinical, established by a characteristic history of axial traction coupled with protective limb posturing. Radiographs of the elbow are typically normal and are reserved for presentations marked by focal bony tenderness, swelling, or suspected physical abuse. Ultrasound can confirm displacement of the annular ligament into the radiohumeral joint space but is rarely required.}}",
+  "treatment": "{{Immediate closed reduction is achieved using either the supination-flexion manoeuvre or the hyperpronation technique. A palpable or audible click during manipulation often heralds successful reduction and joint repositioning. Analgesia such as paracetamol or ibuprofen may be administered if significant distress persists prior to or following manipulation.}}",
+  "management": "{{The child is observed for return of spontaneous purposeful limb usage, such as reaching for an offered toy, which typically occurs within minutes. Caregivers require education regarding the mechanism to avoid future pulling or lifting episodes by the wrists or forearms. Immobilisation in a sling is usually unnecessary unless deliberate reduction attempts fail or discomfort persists.}}",
+  "prognosis": "{{Prognosis is excellent, with full functional recovery typically observed almost immediately following successful reduction. Recurrence may occur until the radial tuberosity and annular ligament mature later in childhood. Long-term functional impairment or developmental bony deformity does not occur following uncomplicated episodes.}}",
+  "notes": "{{Caregiver reassurance regarding the benign nature of the condition is essential to alleviate anxiety. Persistent refusal to use the limb after repeated reduction attempts mandates plain radiography to exclude occult fractures. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Axial Arm Traction",
+    "Swinging Child Mechanism",
+    "Annular Ligament Laxity"
+   ],
+   "clinical": [
+    "Pronated Arm Holding",
+    "Sudden Upper Limb Disuse",
+    "Absence Of Swelling"
+   ],
+   "diagnosis": [
+    "Clinical Diagnosis",
+    "Elbow Plain Radiography",
+    "Point Of Care Ultrasound"
+   ],
+   "treatment": [
+    "Supination Flexion Manoeuvre",
+    "Hyperpronation Technique",
+    "Oral Simple Analgesia"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP4-posterior-cruciate-ligament-tear",
+  "name": "Posterior cruciate ligament tear",
+  "etiology": [
+   "{{Direct high-energy anterior tibial impact as in motor vehicle dashboard trauma}}",
+   "{{Severe hyperflexion of the knee with the foot in plantarflexion}}",
+   "{{Violent hyperextension mechanisms disrupting posterior capsuloligamentous structures}}"
+  ],
+  "pathogenesis": "{{A posteriorly directed force applied to the proximal tibia forces the tibial plateau posteriorly relative to the femoral condyles, exceeding the tensile limit of the posterior cruciate ligament. Rupture typically occurs in the midsubstance or avulses from the posterior tibial insertion site, causing loss of primary restraint against posterior tibial translation. Secondary restraints including the posterolateral corner and collateral ligaments may fail when force vectors involve rotation or varus loading.}}",
+  "morphology": "{{Gross examination reveals disruption and interstitial haemorrhage within the robust anterolateral and posteromedial bundles of the ligament. Avulsion injuries demonstrate detached cortical osseous fragments at the tibial fovea, often with intact fibrous insertions. Chronic lesions display fibrous scarring, structural elongation, and progressive wear of medial compartment and patellofemoral articular cartilage.}}",
+  "clinicalFeatures": "{{Patients describe posterior knee pain, vague instability, and mild to moderate joint effusion developing within hours of the inciting injury. Clinical examination demonstrates posterior tibial sag in flexion, a positive posterior drawer sign, and a positive quadriceps active test. Concomitant injury to the posterolateral corner manifests with excessive external rotational laxity at varying degrees of knee flexion.}}",
+  "diagnosis": "{{Magnetic resonance imaging represents the reference standard, accurately demonstrating ligament discontinuity, bone contusions, and associated soft tissue injuries. Posterior stress radiography quantifies posterior tibial translation compared against the contralateral uninjured knee to assess ligamentous laxity grade. Standard plain radiographs are essential to exclude tibial avulsion fractures, arcuate complex avulsions, and associated bony fractures.}}",
+  "treatment": "{{Isolated non-displaced partial or complete tears are initially managed non-operatively with a dynamic anterior drawer brace locked in extension. Surgical reconstruction utilizing autografts or allografts is indicated for multiligamentous injuries, symptomatic chronic instability, or bony avulsion displaced fragments. Postoperative pharmacotherapy includes low-molecular-weight heparin for thromboprophylaxis and oral multimodal analgesia including nonsteroidal anti-inflammatory drugs.}}",
+  "management": "{{Structured rehabilitation focuses on progressive range of motion while strictly avoiding isolated hamstring contractions that increase posterior tibial shear. Quadriceps strengthening exercises are emphasized to provide dynamic anterior stabilization of the tibia across the rehabilitation phases. Regular clinical follow-up monitors for the development of accelerated patellofemoral and medial compartment osteoarthritis.}}",
+  "prognosis": "{{Most isolated tears managed conservatively demonstrate acceptable functional outcomes and return to light activity. Higher-grade injuries combined with posterolateral corner instability carry an increased risk of chronic instability and premature secondary osteoarthritis. Surgical reconstruction restores gross biomechanical stability, though normal baseline knee kinematics are not always fully reclaimed.}}",
+  "notes": "{{Neurovascular assessment, particularly of the popliteal artery and common peroneal nerve, is paramount in multi-ligament knee injuries involving the posterior cruciate ligament. Chronic posterior tibial subluxation dramatically increases contact stresses on the patellofemoral and medial tibiofemoral compartments. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Dashboard Knee Impact",
+    "Severe Knee Hyperflexion",
+    "Violent Hyperextension Mechanism"
+   ],
+   "clinical": [
+    "Posterior Tibial Sag",
+    "Positive Posterior Drawer",
+    "Knee Effusion"
+   ],
+   "diagnosis": [
+    "Knee Magnetic Resonance",
+    "Posterior Stress Radiographs",
+    "Plain Knee Radiography"
+   ],
+   "treatment": [
+    "Dynamic Posterior Cruciate Brace",
+    "Ligament Reconstruction Surgery",
+    "Quadriceps Strengthening Rehabilitation"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP4-posterior-cruciate-ligament-tear-PAEDS",
+  "name": "Posterior cruciate ligament tear",
+  "etiology": [
+   "{{Direct high-energy anterior tibial impact as in motor vehicle dashboard trauma}}",
+   "{{Severe hyperflexion of the knee with the foot in plantarflexion}}",
+   "{{Violent hyperextension mechanisms disrupting posterior capsuloligamentous structures}}"
+  ],
+  "pathogenesis": "{{A posteriorly directed force applied to the proximal tibia forces the tibial plateau posteriorly relative to the femoral condyles, exceeding the tensile limit of the posterior cruciate ligament. Rupture typically occurs in the midsubstance or avulses from the posterior tibial insertion site, causing loss of primary restraint against posterior tibial translation. Secondary restraints including the posterolateral corner and collateral ligaments may fail when force vectors involve rotation or varus loading.}}",
+  "morphology": "{{Gross examination reveals disruption and interstitial haemorrhage within the robust anterolateral and posteromedial bundles of the ligament. Avulsion injuries demonstrate detached cortical osseous fragments at the tibial fovea, often with intact fibrous insertions. Chronic lesions display fibrous scarring, structural elongation, and progressive wear of medial compartment and patellofemoral articular cartilage.}}",
+  "clinicalFeatures": "{{Patients describe posterior knee pain, vague instability, and mild to moderate joint effusion developing within hours of the inciting injury. Clinical examination demonstrates posterior tibial sag in flexion, a positive posterior drawer sign, and a positive quadriceps active test. Concomitant injury to the posterolateral corner manifests with excessive external rotational laxity at varying degrees of knee flexion.}}",
+  "diagnosis": "{{Magnetic resonance imaging represents the reference standard, accurately demonstrating ligament discontinuity, bone contusions, and associated soft tissue injuries. Posterior stress radiography quantifies posterior tibial translation compared against the contralateral uninjured knee to assess ligamentous laxity grade. Standard plain radiographs are essential to exclude tibial avulsion fractures, arcuate complex avulsions, and associated bony fractures.}}",
+  "treatment": "{{Isolated non-displaced partial or complete tears are initially managed non-operatively with a dynamic anterior drawer brace locked in extension. Surgical reconstruction utilizing autografts or allografts is indicated for multiligamentous injuries, symptomatic chronic instability, or bony avulsion displaced fragments. Postoperative pharmacotherapy includes low-molecular-weight heparin for thromboprophylaxis and oral multimodal analgesia including nonsteroidal anti-inflammatory drugs.}}",
+  "management": "{{Structured rehabilitation focuses on progressive range of motion while strictly avoiding isolated hamstring contractions that increase posterior tibial shear. Quadriceps strengthening exercises are emphasized to provide dynamic anterior stabilization of the tibia across the rehabilitation phases. Regular clinical follow-up monitors for the development of accelerated patellofemoral and medial compartment osteoarthritis.}}",
+  "prognosis": "{{Most isolated tears managed conservatively demonstrate acceptable functional outcomes and return to light activity. Higher-grade injuries combined with posterolateral corner instability carry an increased risk of chronic instability and premature secondary osteoarthritis. Surgical reconstruction restores gross biomechanical stability, though normal baseline knee kinematics are not always fully reclaimed.}}",
+  "notes": "{{Neurovascular assessment, particularly of the popliteal artery and common peroneal nerve, is paramount in multi-ligament knee injuries involving the posterior cruciate ligament. Chronic posterior tibial subluxation dramatically increases contact stresses on the patellofemoral and medial tibiofemoral compartments. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Dashboard Knee Impact",
+    "Severe Knee Hyperflexion",
+    "Violent Hyperextension Mechanism"
+   ],
+   "clinical": [
+    "Posterior Tibial Sag",
+    "Positive Posterior Drawer",
+    "Knee Effusion"
+   ],
+   "diagnosis": [
+    "Knee Magnetic Resonance",
+    "Posterior Stress Radiographs",
+    "Plain Knee Radiography"
+   ],
+   "treatment": [
+    "Dynamic Posterior Cruciate Brace",
+    "Ligament Reconstruction Surgery",
+    "Quadriceps Strengthening Rehabilitation"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP4-mallet-finger",
+  "name": "Mallet finger",
+  "etiology": [
+   "{{Direct axial blow to the tip of an extended finger}}",
+   "{{Sudden forced hyperflexion of an actively extended distal interphalangeal joint}}",
+   "{{Minor trivial low-velocity trauma in degenerate extensor tendons}}"
+  ],
+  "pathogenesis": "{{A sudden flexion load applied to the extended terminal phalanx exceeds the tensile strength of the extensor digitorum terminal tendon insertion. This trauma results in either a rupture of the fibrous tendon substance or an avulsion fracture of the dorsal articular base of the distal phalanx. Loss of extensor continuity permits unopposed pull of the flexor digitorum profundus, causing characteristic flexion deformity at the distal joint.}}",
+  "morphology": "{{Macroscopically, there is discontinuity of the terminal extensor tendon fibers dorsal to the distal interphalangeal joint, with or without an osseous fragment. Histopathology of non-acute presentations displays fibrous scar tissue interposition, mucoid degeneration, and tendon elongation without active inflammation. Chronic untreated cases may demonstrate volar migration of lateral bands with secondary proximal interphalangeal joint hyperextension, representing swan neck deformity.}}",
+  "clinicalFeatures": "{{Patients present with an involuntary flexion posture of the distal interphalangeal joint accompanied by inability to actively extend the terminal phalanx. Tenderness, mild swelling, and localized ecchymosis are typically present over the dorsal aspect of the joint. Passive extension of the distal joint remains completely preserved unless prolonged splinting in flexion or capsular contracture has occurred.}}",
+  "diagnosis": "{{Diagnosis is predominantly clinical based on the characteristic extensor lag and mechanism of injury. True lateral and anteroposterior radiographs of the affected digit are mandatory to identify an associated bony avulsion fracture and evaluate joint subluxation. Ultrasonography may be utilized to differentiate complete tendon ruptures from partial attenuations or determine fragment retraction.}}",
+  "treatment": "{{Uncomplicated tendinous and small non-subluxated bony injuries require continuous distal interphalangeal joint extension splinting using a Stack or thermoplastic splint. Operative intervention with closed reduction and percutaneous Kirschner wire pinning or open reduction is indicated for joint subluxation or large articular fragments. Simple analgesics such as paracetamol or topical nonsteroidal anti-inflammatory agents provide adequate symptomatic pain control.}}",
+  "management": "{{The splint must be maintained continuously without allowing any flexion of the distal joint, even during skin hygiene maintenance. Hand therapy follow-up is scheduled to monitor splint fitting, assess compliance, and prevent dorsal skin pressure necrosis. Gradual weaning from full-time splinting to nighttime splinting occurs alongside progressive active flexion exercises.}}",
+  "prognosis": "{{Most patients achieve satisfactory functional outcomes with conservative splinting, although a minor extensor lag often persists permanently. Surgical management carries risks of pin-site infection, nail bed deformity, and joint stiffness. Delayed initiation of treatment is associated with poorer extensor recovery and higher rates of chronic swan neck deformity.}}",
+  "notes": "{{Careful patient education is vital because a single flexion incident during splint changes resets the immobilization timeline entirely. Dorsal skin breakdown over the distal interphalangeal joint requires prompt splint modification to avoid soft tissue ulceration and osteomyelitis. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Axial Fingertip Impact",
+    "Forced Distal Hyperflexion",
+    "Degenerate Tendon Strain"
+   ],
+   "clinical": [
+    "Distal Extensor Lag",
+    "Flexion Finger Deformity",
+    "Dorsal Distal Tenderness"
+   ],
+   "diagnosis": [
+    "Digit Plain Radiographs",
+    "Clinical Extensor Assessment",
+    "High Resolution Ultrasound"
+   ],
+   "treatment": [
+    "Continuous Extension Splinting",
+    "Percutaneous Wire Fixation",
+    "Oral Simple Analgesia"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP4-mallet-finger-PAEDS",
+  "name": "Mallet finger",
+  "etiology": [
+   "{{Direct axial blow to the tip of an extended finger}}",
+   "{{Sudden forced hyperflexion of an actively extended distal interphalangeal joint}}",
+   "{{Minor trivial low-velocity trauma in degenerate extensor tendons}}"
+  ],
+  "pathogenesis": "{{A sudden flexion load applied to the extended terminal phalanx exceeds the tensile strength of the extensor digitorum terminal tendon insertion. This trauma results in either a rupture of the fibrous tendon substance or an avulsion fracture of the dorsal articular base of the distal phalanx. Loss of extensor continuity permits unopposed pull of the flexor digitorum profundus, causing characteristic flexion deformity at the distal joint.}}",
+  "morphology": "{{Macroscopically, there is discontinuity of the terminal extensor tendon fibers dorsal to the distal interphalangeal joint, with or without an osseous fragment. Histopathology of non-acute presentations displays fibrous scar tissue interposition, mucoid degeneration, and tendon elongation without active inflammation. Chronic untreated cases may demonstrate volar migration of lateral bands with secondary proximal interphalangeal joint hyperextension, representing swan neck deformity.}}",
+  "clinicalFeatures": "{{Patients present with an involuntary flexion posture of the distal interphalangeal joint accompanied by inability to actively extend the terminal phalanx. Tenderness, mild swelling, and localized ecchymosis are typically present over the dorsal aspect of the joint. Passive extension of the distal joint remains completely preserved unless prolonged splinting in flexion or capsular contracture has occurred.}}",
+  "diagnosis": "{{Diagnosis is predominantly clinical based on the characteristic extensor lag and mechanism of injury. True lateral and anteroposterior radiographs of the affected digit are mandatory to identify an associated bony avulsion fracture and evaluate joint subluxation. Ultrasonography may be utilized to differentiate complete tendon ruptures from partial attenuations or determine fragment retraction.}}",
+  "treatment": "{{Uncomplicated tendinous and small non-subluxated bony injuries require continuous distal interphalangeal joint extension splinting using a Stack or thermoplastic splint. Operative intervention with closed reduction and percutaneous Kirschner wire pinning or open reduction is indicated for joint subluxation or large articular fragments. Simple analgesics such as paracetamol or topical nonsteroidal anti-inflammatory agents provide adequate symptomatic pain control.}}",
+  "management": "{{The splint must be maintained continuously without allowing any flexion of the distal joint, even during skin hygiene maintenance. Hand therapy follow-up is scheduled to monitor splint fitting, assess compliance, and prevent dorsal skin pressure necrosis. Gradual weaning from full-time splinting to nighttime splinting occurs alongside progressive active flexion exercises.}}",
+  "prognosis": "{{Most patients achieve satisfactory functional outcomes with conservative splinting, although a minor extensor lag often persists permanently. Surgical management carries risks of pin-site infection, nail bed deformity, and joint stiffness. Delayed initiation of treatment is associated with poorer extensor recovery and higher rates of chronic swan neck deformity.}}",
+  "notes": "{{Careful patient education is vital because a single flexion incident during splint changes resets the immobilization timeline entirely. Dorsal skin breakdown over the distal interphalangeal joint requires prompt splint modification to avoid soft tissue ulceration and osteomyelitis. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Axial Fingertip Impact",
+    "Forced Distal Hyperflexion",
+    "Degenerate Tendon Strain"
+   ],
+   "clinical": [
+    "Distal Extensor Lag",
+    "Flexion Finger Deformity",
+    "Dorsal Distal Tenderness"
+   ],
+   "diagnosis": [
+    "Digit Plain Radiographs",
+    "Clinical Extensor Assessment",
+    "High Resolution Ultrasound"
+   ],
+   "treatment": [
+    "Continuous Extension Splinting",
+    "Percutaneous Wire Fixation",
+    "Oral Simple Analgesia"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP4-costochondritis",
+  "name": "Costochondritis",
+  "etiology": [
+   "{{Repetitive physical strain or microtrauma to the anterior chest wall}}",
+   "{{Severe bouts of coughing or upper respiratory tract infections}}",
+   "{{Unaccustomed intense upper body physical exercise}}"
+  ],
+  "pathogenesis": "{{Repetitive mechanical stress or stretching forces across the anterior costochondral or chondrosternal junctions induce microtrauma to cartilaginous articulations. This mechanical insult leads to localized neurogenic inflammation, tissue irritation, and sensitization of local nociceptive pathways. The inflammatory process typically involves multiple cartilaginous junctions without gross structural destruction or systemic tissue invasion.}}",
+  "morphology": "{{Biopsies are not performed in routine clinical practice but show non-specific mild chronic perichondral inflammation or normal cartilage architecture. Unlike Tietze syndrome, there is a total absence of macroscopic swelling, inflammatory erythema, warmth, or suppurative cartilaginous disruption. Synovial junctions display no prominent neovascularisation, pannus formation, or calcification.}}",
+  "clinicalFeatures": "{{Patients present with sharp, aching, or pressure-like anterior chest pain that is exacerbated by coughing, deep inspiration, or physical movement. Pain is strictly reproduced by palpation over one or more costochondral or chondrosternal junctions, most commonly the second to fifth ribs. Systemic features such as fever, breathlessness, radiation down the arm, and diaphoresis are notably absent.}}",
+  "diagnosis": "{{Costochondritis is a clinical diagnosis of exclusion confirmed by precise palpation reproducing the patient's familiar chest pain. Electrocardiography and chest radiography are essential initial investigations to rule out acute coronary syndromes, pulmonary embolism, and pneumothorax. Inflammatory markers including erythrocyte sedimentation rate and C-reactive protein are typically normal and help exclude systemic rheumatological disease.}}",
+  "treatment": "{{First-line pharmacotherapy includes oral nonsteroidal anti-inflammatory drugs such as ibuprofen or naproxen to reduce pain and local tissue irritation. Paracetamol may be used as an alternative or adjunct for patients with contraindications to nonsteroidal agents. Local application of heat or ice packs provides supplementary symptomatic pain relief.}}",
+  "management": "{{Patients require clear reassurance that the chest pain is musculoskeletal and non-cardiac after appropriate life-threatening causes are ruled out. Temporary avoidance of aggravating strenuous upper body activities, heavy lifting, and competitive sports is advised. Gentle chest wall stretching exercises and physical therapy can assist in resolving persistent or recurrent symptoms.}}",
+  "prognosis": "{{The overall prognosis is benign, with most episodes resolving spontaneously within weeks to several months without permanent sequelae. A small subset of patients may experience waxing and waning chronic chest wall tenderness requiring ongoing reassurance and conservative therapy. There is no associated mortality or increased risk of long-term cardiovascular disease.}}",
+  "notes": "{{Red flag symptoms including unexplained breathlessness, exertional onset, diaphoresis, and syncope necessitate urgent exclusion of cardiopulmonary pathologies before attributing pain to costochondritis. True costochondritis is characterized by the absence of visible swelling, distinguishing it from Tietze syndrome. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Chest Wall Strain",
+    "Persistent Severe Coughing",
+    "Upper Body Overexertion"
+   ],
+   "clinical": [
+    "Reproducible Cartilage Tenderness",
+    "Sharp Chest Pain",
+    "Absence Of Swelling"
+   ],
+   "diagnosis": [
+    "Costochondral Palpation Test",
+    "Electrocardiogram Exclusion",
+    "Normal Inflammatory Markers"
+   ],
+   "treatment": [
+    "Nonsteroidal Anti Inflammatories",
+    "Paracetamol Analgesia",
+    "Local Temperature Packs"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP4-costochondritis-PAEDS",
+  "name": "Costochondritis",
+  "etiology": [
+   "{{Repetitive physical strain or microtrauma to the anterior chest wall}}",
+   "{{Severe bouts of coughing or upper respiratory tract infections}}",
+   "{{Unaccustomed intense upper body physical exercise}}"
+  ],
+  "pathogenesis": "{{Repetitive mechanical stress or stretching forces across the anterior costochondral or chondrosternal junctions induce microtrauma to cartilaginous articulations. This mechanical insult leads to localized neurogenic inflammation, tissue irritation, and sensitization of local nociceptive pathways. The inflammatory process typically involves multiple cartilaginous junctions without gross structural destruction or systemic tissue invasion.}}",
+  "morphology": "{{Biopsies are not performed in routine clinical practice but show non-specific mild chronic perichondral inflammation or normal cartilage architecture. Unlike Tietze syndrome, there is a total absence of macroscopic swelling, inflammatory erythema, warmth, or suppurative cartilaginous disruption. Synovial junctions display no prominent neovascularisation, pannus formation, or calcification.}}",
+  "clinicalFeatures": "{{Patients present with sharp, aching, or pressure-like anterior chest pain that is exacerbated by coughing, deep inspiration, or physical movement. Pain is strictly reproduced by palpation over one or more costochondral or chondrosternal junctions, most commonly the second to fifth ribs. Systemic features such as fever, breathlessness, radiation down the arm, and diaphoresis are notably absent.}}",
+  "diagnosis": "{{Costochondritis is a clinical diagnosis of exclusion confirmed by precise palpation reproducing the patient's familiar chest pain. Electrocardiography and chest radiography are essential initial investigations to rule out acute coronary syndromes, pulmonary embolism, and pneumothorax. Inflammatory markers including erythrocyte sedimentation rate and C-reactive protein are typically normal and help exclude systemic rheumatological disease.}}",
+  "treatment": "{{First-line pharmacotherapy includes oral nonsteroidal anti-inflammatory drugs such as ibuprofen or naproxen to reduce pain and local tissue irritation. Paracetamol may be used as an alternative or adjunct for patients with contraindications to nonsteroidal agents. Local application of heat or ice packs provides supplementary symptomatic pain relief.}}",
+  "management": "{{Patients require clear reassurance that the chest pain is musculoskeletal and non-cardiac after appropriate life-threatening causes are ruled out. Temporary avoidance of aggravating strenuous upper body activities, heavy lifting, and competitive sports is advised. Gentle chest wall stretching exercises and physical therapy can assist in resolving persistent or recurrent symptoms.}}",
+  "prognosis": "{{The overall prognosis is benign, with most episodes resolving spontaneously within weeks to several months without permanent sequelae. A small subset of patients may experience waxing and waning chronic chest wall tenderness requiring ongoing reassurance and conservative therapy. There is no associated mortality or increased risk of long-term cardiovascular disease.}}",
+  "notes": "{{Red flag symptoms including unexplained breathlessness, exertional onset, diaphoresis, and syncope necessitate urgent exclusion of cardiopulmonary pathologies before attributing pain to costochondritis. True costochondritis is characterized by the absence of visible swelling, distinguishing it from Tietze syndrome. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Chest Wall Strain",
+    "Persistent Severe Coughing",
+    "Upper Body Overexertion"
+   ],
+   "clinical": [
+    "Reproducible Cartilage Tenderness",
+    "Sharp Chest Pain",
+    "Absence Of Swelling"
+   ],
+   "diagnosis": [
+    "Costochondral Palpation Test",
+    "Electrocardiogram Exclusion",
+    "Normal Inflammatory Markers"
+   ],
+   "treatment": [
+    "Nonsteroidal Anti Inflammatories",
+    "Paracetamol Analgesia",
+    "Local Temperature Packs"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP4-meralgia-paresthetica",
+  "name": "Meralgia paraesthetica",
+  "etiology": [
+   "{{Mechanical compression of the lateral femoral cutaneous nerve beneath the inguinal ligament}}",
+   "{{Increased intra-abdominal pressure from central obesity, ascites, or pregnancy}}",
+   "{{External pressure from tight clothing, heavy tool belts, or pelvic surgical retractors}}"
+  ],
+  "pathogenesis": "{{The lateral femoral cutaneous nerve passes beneath or through the lateral attachment of the inguinal ligament near the anterior superior iliac spine, an anatomically constrained space. Sustained mechanical compression or repetitive friction leads to focal perineural ischaemia, epineural oedema, and subsequent localized myelin breakdown. Chronic entrapment produces axonotmesis or axonal degeneration within sensory fibers, producing neuropathic paresthesia and numbness over the anterolateral thigh.}}",
+  "morphology": "{{Histopathological evaluation of the nerve reveals pseudoneuroma formation, focal thinning of the myelin sheath, and subperineurial fibrosis. Teased-fiber preparations demonstrate segmental demyelination and remyelination patterns characteristic of chronic mechanical entrapment neuropathy. Structural motor components are absent because the lateral femoral cutaneous nerve carries purely sensory afferent fibers.}}",
+  "clinicalFeatures": "{{Patients describe burning pain, numbness, tingling, and unpleasant hypersensitivity across the anterolateral aspect of the thigh. Symptoms typically worsen with prolonged standing, hip extension, or walking and are relieved by sitting or flexing the ipsilateral hip. Physical examination demonstrates an area of hypoaesthesia to pinprick and light touch without any motor weakness or altered deep tendon reflexes.}}",
+  "diagnosis": "{{The diagnosis is predominantly clinical, supported by reproduction of symptoms with the pelvic compression test or Tinel sign over the inguinal ligament. Nerve conduction studies of the lateral femoral cutaneous nerve may confirm delayed conduction velocities or reduced sensory nerve action potential amplitudes. Diagnostic local anaesthetic infiltration medial to the anterior superior iliac spine produces immediate temporary pain relief, strongly corroborating the diagnosis.}}",
+  "treatment": "{{Conservative management involves removing compressive factors, weight reduction, and avoiding constrictive belts or tight apparel. Neuropathic medications including gabapentin, pregabalin, or duloxetine are prescribed for moderate to severe persistent pain. Perineural ultrasound-guided injection of a local anaesthetic and a corticosteroid provides substantial symptomatic relief in resistant cases.}}",
+  "management": "{{Patients receive counseling on lifestyle modifications, weight loss strategies, and avoidance of prolonged standing or hip extension posturing. Physical therapy concentrating on pelvic alignment, abdominal muscle stretching, and posture correction can reduce nerve tension. Surgical decompression via neurolysis or nerve transection is reserved strictly for recalcitrant cases failing extensive conservative management.}}",
+  "prognosis": "{{Most cases resolve spontaneously or respond well to conservative measures once the underlying compressive source is identified and removed. Recurrence can occur if precipitating mechanical factors, such as weight regain or constrictive clothing, are reintroduced. Permanent sensory deficits may persist in long-standing untreated cases, but significant disability is rare due to the absence of motor involvement.}}",
+  "notes": "{{The preservation of quadriceps strength and normal patellar reflexes is critical to distinguish meralgia paraesthetica from high lumbar radiculopathy or femoral neuropathy. Sensory symptoms never extend below the knee, as the lateral femoral cutaneous nerve terminates above the patella. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Inguinal Nerve Compression",
+    "Increased Abdominal Pressure",
+    "Tight Clothing Constriction"
+   ],
+   "clinical": [
+    "Anterolateral Thigh Numbness",
+    "Burning Neuropathic Pain",
+    "Preserved Motor Function"
+   ],
+   "diagnosis": [
+    "Diagnostic Nerve Block",
+    "Pelvic Compression Test",
+    "Sensory Conduction Study"
+   ],
+   "treatment": [
+    "Neuropathic Pain Medication",
+    "Local Corticosteroid Infiltration",
+    "Surgical Nerve Decompression"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP4-infective-flexor-tenosynovitis",
+  "name": "Infective flexor tenosynovitis",
+  "etiology": [
+   "{{Penetrating trauma such as animal bites, thorn pricks, or puncture wounds to the flexor crease}}",
+   "{{Direct contiguous spread of infection from an untreated felon or deep space infection}}",
+   "{{Haematogenous dissemination of pathogens such as Neisseria gonorrhoeae in high-risk populations}}"
+  ],
+  "pathogenesis": "{{Inoculation of bacteria into the closed, poorly vascularized synovial flexor sheath allows rapid bacterial proliferation and purulent exudate formation. Rising pressure within the rigid osteofibrous canal impairs synovial microcirculation and compromises blood supply from the vincula to the flexor tendons. Continued uninhibited elevated compartment pressure induces irreversible tendon ischaemia, necrosis, and eventual tendon rupture.}}",
+  "morphology": "{{Macroscopically, the flexor sheath is engorged with turbid, purulent fluid, displaying marked synovial erythema, hypertrophy, and fraying of tendon surfaces. Histopathology exhibits dense polymorphonuclear neutrophilic infiltration of the synovial lining, fibrinous exudates, and focal vascular thrombosis. In advanced stages, structural necrosis and fragmentation of tenocytes within the collagenous tendon core are prominent.}}",
+  "clinicalFeatures": "{{Patients present with an intensely painful, swollen digit characteristically held in a slight resting flexion posture. Physical examination reveals the classical Kanavel cardinal signs: uniform symmetrical digital swelling, flexion posture, exquisite tenderness along the entire flexor sheath, and severe pain on passive extension. Systemic signs such as fever, tachycardia, ascending lymphangitic streaking, and regional lymphadenopathy may accompany advanced infection.}}",
+  "diagnosis": "{{The diagnosis is predominantly clinical based on the presence of the classical Kanavel signs, demanding urgent surgical evaluation. Laboratory testing shows elevated white cell counts, erythrocyte sedimentation rate, and C-reactive protein. Plain radiographs must be performed to evaluate for radio-opaque foreign bodies, subcutaneous gas, and underlying osteomyelitis.}}",
+  "treatment": "{{Immediate empirical broad-spectrum intravenous antibiotic therapy targeting Staphylococcus aureus and streptococcal species is initiated without delay. Emergent surgical drainage and closed catheter irrigation or open debridement of the flexor sheath are required in all advanced or non-improving cases. Tetanus prophylaxis is administered according to immunization status alongside appropriate parenteral analgesia.}}",
+  "management": "{{The affected hand is elevated and immobilized in a volar splint in the position of function to minimize oedema. Intraoperative wound cultures guide definitive antibiotic adjustments once microbial species and sensitivities are reported. Early passive and active motion therapy under specialist hand physiotherapy supervision begins as soon as acute inflammation subsides to prevent disabling adhesions.}}",
+  "prognosis": "{{Early presentation and prompt surgical decompression within the initial stages yield good outcomes with preservation of full digital range of motion. Delayed diagnosis leads to sheath necrosis, tendon rupture, spread to deep palmar spaces, and persistent joint contractures. In severe refractory cases, digital amputation or lifelong significant functional loss of the hand may result.}}",
+  "notes": "{{Infective flexor tenosynovitis is a true surgical emergency of the hand where delayed treatment rapidly causes irreversible tendon necrosis. The thumb and little finger flexor sheaths communicate with the radial and ulnar bursae, respectively, creating pathways for dangerous horseshoe abscess formation. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Penetrating Digital Trauma",
+    "Contiguous Soft Tissue Infection",
+    "Haematogenous Pathogen Spread"
+   ],
+   "clinical": [
+    "Kanavel Cardinal Signs",
+    "Symmetrical Digital Sausage Swelling",
+    "Pain On Passive Extension"
+   ],
+   "diagnosis": [
+    "Kanavel Sign Assessment",
+    "Elevated Inflammatory Markers",
+    "Plain Hand Radiographs"
+   ],
+   "treatment": [
+    "Intravenous Antibacterial Therapy",
+    "Emergency Sheath Irrigation",
+    "Splinting And Elevation"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP4-infective-flexor-tenosynovitis-PAEDS",
+  "name": "Infective flexor tenosynovitis",
+  "etiology": [
+   "{{Penetrating trauma such as animal bites, thorn pricks, or puncture wounds to the flexor crease}}",
+   "{{Direct contiguous spread of infection from an untreated felon or deep space infection}}",
+   "{{Haematogenous dissemination of pathogens such as Neisseria gonorrhoeae in high-risk populations}}"
+  ],
+  "pathogenesis": "{{Inoculation of bacteria into the closed, poorly vascularized synovial flexor sheath allows rapid bacterial proliferation and purulent exudate formation. Rising pressure within the rigid osteofibrous canal impairs synovial microcirculation and compromises blood supply from the vincula to the flexor tendons. Continued uninhibited elevated compartment pressure induces irreversible tendon ischaemia, necrosis, and eventual tendon rupture.}}",
+  "morphology": "{{Macroscopically, the flexor sheath is engorged with turbid, purulent fluid, displaying marked synovial erythema, hypertrophy, and fraying of tendon surfaces. Histopathology exhibits dense polymorphonuclear neutrophilic infiltration of the synovial lining, fibrinous exudates, and focal vascular thrombosis. In advanced stages, structural necrosis and fragmentation of tenocytes within the collagenous tendon core are prominent.}}",
+  "clinicalFeatures": "{{Patients present with an intensely painful, swollen digit characteristically held in a slight resting flexion posture. Physical examination reveals the classical Kanavel cardinal signs: uniform symmetrical digital swelling, flexion posture, exquisite tenderness along the entire flexor sheath, and severe pain on passive extension. Systemic signs such as fever, tachycardia, ascending lymphangitic streaking, and regional lymphadenopathy may accompany advanced infection.}}",
+  "diagnosis": "{{The diagnosis is predominantly clinical based on the presence of the classical Kanavel signs, demanding urgent surgical evaluation. Laboratory testing shows elevated white cell counts, erythrocyte sedimentation rate, and C-reactive protein. Plain radiographs must be performed to evaluate for radio-opaque foreign bodies, subcutaneous gas, and underlying osteomyelitis.}}",
+  "treatment": "{{Immediate empirical broad-spectrum intravenous antibiotic therapy targeting Staphylococcus aureus and streptococcal species is initiated without delay. Emergent surgical drainage and closed catheter irrigation or open debridement of the flexor sheath are required in all advanced or non-improving cases. Tetanus prophylaxis is administered according to immunization status alongside appropriate parenteral analgesia.}}",
+  "management": "{{The affected hand is elevated and immobilized in a volar splint in the position of function to minimize oedema. Intraoperative wound cultures guide definitive antibiotic adjustments once microbial species and sensitivities are reported. Early passive and active motion therapy under specialist hand physiotherapy supervision begins as soon as acute inflammation subsides to prevent disabling adhesions.}}",
+  "prognosis": "{{Early presentation and prompt surgical decompression within the initial stages yield good outcomes with preservation of full digital range of motion. Delayed diagnosis leads to sheath necrosis, tendon rupture, spread to deep palmar spaces, and persistent joint contractures. In severe refractory cases, digital amputation or lifelong significant functional loss of the hand may result.}}",
+  "notes": "{{Infective flexor tenosynovitis is a true surgical emergency of the hand where delayed treatment rapidly causes irreversible tendon necrosis. The thumb and little finger flexor sheaths communicate with the radial and ulnar bursae, respectively, creating pathways for dangerous horseshoe abscess formation. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Penetrating Digital Trauma",
+    "Contiguous Soft Tissue Infection",
+    "Haematogenous Pathogen Spread"
+   ],
+   "clinical": [
+    "Kanavel Cardinal Signs",
+    "Symmetrical Digital Sausage Swelling",
+    "Pain On Passive Extension"
+   ],
+   "diagnosis": [
+    "Kanavel Sign Assessment",
+    "Elevated Inflammatory Markers",
+    "Plain Hand Radiographs"
+   ],
+   "treatment": [
+    "Intravenous Antibacterial Therapy",
+    "Emergency Sheath Irrigation",
+    "Splinting And Elevation"
+   ]
+  },
+  "population": "paediatric"
  }
 ]

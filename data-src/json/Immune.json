@@ -2860,5 +2860,205 @@
    ]
   },
   "population": "adult"
+ },
+ {
+  "id": "EXP4-chronic-mucocutaneous-candidiasis",
+  "name": "Chronic mucocutaneous candidiasis",
+  "etiology": [
+   "{{Autosomal dominant STAT1 gain-of-function mutations}}",
+   "{{Autosomal recessive AIRE gene mutations}}",
+   "{{Mutations disrupting interleukin seventeen pathway signalling}}"
+  ],
+  "pathogenesis": "{{Chronic mucocutaneous candidiasis results from inborn errors of immunity that impair interleukin-seventeen-mediated mucosal defense. Genetic defects such as STAT1 gain-of-function enhance interferon-alpha and beta signalling, which represses the differentiation of naive T cells into T-helper seventeen cells. Inadequate production of interleukin-seventeen-A, interleukin-seventeen-F, and interleukin-twenty-two impairs epithelial antimicrobial peptide secretion and prevents neutrophil recruitment to mucosal surfaces, permitting persistent superficial Candida albicans colonization.}}",
+  "morphology": "{{Biopsies of affected skin and mucous membranes show prominent hyperkeratosis, parakeratosis, pseudoepitheliomatous hyperplasia, and dense mixed dermal infiltrates composed of lymphocytes, histiocytes, and neutrophils. Periodic acid-Schiff and Gomori methenamine silver stains demonstrate abundant fungal pseudohyphae and budding yeast forms restricted to the stratum corneum, with complete absence of vascular or deep tissue invasion.}}",
+  "clinicalFeatures": "{{Patients manifest recurrent, persistent, treatment-refractory Candida infections of the oral mucosa, tongue, pharynx, fingernails, toenails, and intertriginous skin starting in early childhood. Oral lesions present as thick, painful thrush or hyperkeratotic leukoplakia, while nail involvement leads to severe onychodystrophy, subungual hyperkeratosis, and periungual inflammation. Extracutaneous features depend on the underlying genetic syndrome and frequently include autoimmune polyendocrinopathy, bronchiectasis, cerebral aneurysms, or dermatophytosis.}}",
+  "diagnosis": "{{Fungal microscopy and culture confirm Candida albicans as the causative pathogen across multiple mucosal and cutaneous sites. Comprehensive immunological evaluation reveals preserved total lymphocyte counts but profound deficiency of circulating T-helper seventeen cells and impaired interleukin-seventeen production upon stimulation. Targeted next-generation genetic sequencing panels confirm specific causative mutations in STAT1, AIRE, IL17RA, or IL17F.}}",
+  "treatment": "{{Systemic antifungal therapy using oral triazoles such as fluconazole, itraconazole, or posaconazole forms the primary foundation for suppressing chronic fungal carriage. Intravenous echinocandins or liposomal amphotericin B are utilized when triazole resistance develops or for severe refractory mucosal disease. Targeted immunomodulatory treatment with Janus kinase inhibitors, such as ruxolitinib, provides clinical benefit in patients with STAT1 gain-of-function variants by restoring T-helper balance.}}",
+  "management": "{{Patients require systematic longitudinal surveillance by clinical immunologists and endocrinologists to monitor for evolving endocrine failure, including hypoparathyroidism and primary adrenal insufficiency. Regular mycological surveillance with antifungal susceptibility testing is essential to detect emergent azole-resistant Candida strains early. Routine vascular imaging, such as magnetic resonance angiography, is recommended in patients with STAT1 mutations to screen for intracranial aneurysms.}}",
+  "prognosis": "{{While rarely causing invasive candidiasis, the disease is chronic and leads to substantial physical disfigurement, chronic discomfort, and structural mucosal damage. Long-term prognosis is heavily dictated by associated non-infectious complications, including autoimmune polyendocrinopathy, systemic autoimmunity, vascular aneurysms, and chronic lung disease. Untreated severe cases face an increased risk of developing secondary oral or oesophageal squamous cell carcinoma due to persistent epithelial inflammation.}}",
+  "notes": "{{Chronic mucocutaneous candidiasis can present as an isolated disorder or as a prominent component of autoimmune polyendocrinopathy-candidiasis-ectodermal dystrophy syndrome. Systemic dissemination of Candida into deep parenchymal organs is remarkably rare because systemic clearance relies primarily on circulating neutrophils rather than the interleukin-seventeen pathway. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "STAT1 Mutation",
+    "Interleukin Signalling Defect",
+    "AIRE Gene Mutation"
+   ],
+   "clinical": [
+    "Refractory Oral Thrush",
+    "Severe Onychodystrophy",
+    "Hyperkeratotic Skin Plaques"
+   ],
+   "diagnosis": [
+    "Fungal Microscopy Culture",
+    "THelper Seventeen Enumeration",
+    "Next Generation Sequencing"
+   ],
+   "treatment": [
+    "Systemic Triazole Antifungals",
+    "Janus Kinase Inhibitors",
+    "Liposomal Amphotericin B"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP4-chronic-mucocutaneous-candidiasis-PAEDS",
+  "name": "Chronic mucocutaneous candidiasis",
+  "etiology": [
+   "{{Autosomal dominant STAT1 gain-of-function mutations}}",
+   "{{Autosomal recessive AIRE gene mutations}}",
+   "{{Mutations disrupting interleukin seventeen pathway signalling}}"
+  ],
+  "pathogenesis": "{{Chronic mucocutaneous candidiasis results from inborn errors of immunity that impair interleukin-seventeen-mediated mucosal defense. Genetic defects such as STAT1 gain-of-function enhance interferon-alpha and beta signalling, which represses the differentiation of naive T cells into T-helper seventeen cells. Inadequate production of interleukin-seventeen-A, interleukin-seventeen-F, and interleukin-twenty-two impairs epithelial antimicrobial peptide secretion and prevents neutrophil recruitment to mucosal surfaces, permitting persistent superficial Candida albicans colonization.}}",
+  "morphology": "{{Biopsies of affected skin and mucous membranes show prominent hyperkeratosis, parakeratosis, pseudoepitheliomatous hyperplasia, and dense mixed dermal infiltrates composed of lymphocytes, histiocytes, and neutrophils. Periodic acid-Schiff and Gomori methenamine silver stains demonstrate abundant fungal pseudohyphae and budding yeast forms restricted to the stratum corneum, with complete absence of vascular or deep tissue invasion.}}",
+  "clinicalFeatures": "{{Patients manifest recurrent, persistent, treatment-refractory Candida infections of the oral mucosa, tongue, pharynx, fingernails, toenails, and intertriginous skin starting in early childhood. Oral lesions present as thick, painful thrush or hyperkeratotic leukoplakia, while nail involvement leads to severe onychodystrophy, subungual hyperkeratosis, and periungual inflammation. Extracutaneous features depend on the underlying genetic syndrome and frequently include autoimmune polyendocrinopathy, bronchiectasis, cerebral aneurysms, or dermatophytosis.}}",
+  "diagnosis": "{{Fungal microscopy and culture confirm Candida albicans as the causative pathogen across multiple mucosal and cutaneous sites. Comprehensive immunological evaluation reveals preserved total lymphocyte counts but profound deficiency of circulating T-helper seventeen cells and impaired interleukin-seventeen production upon stimulation. Targeted next-generation genetic sequencing panels confirm specific causative mutations in STAT1, AIRE, IL17RA, or IL17F.}}",
+  "treatment": "{{Systemic antifungal therapy using oral triazoles such as fluconazole, itraconazole, or posaconazole forms the primary foundation for suppressing chronic fungal carriage. Intravenous echinocandins or liposomal amphotericin B are utilized when triazole resistance develops or for severe refractory mucosal disease. Targeted immunomodulatory treatment with Janus kinase inhibitors, such as ruxolitinib, provides clinical benefit in patients with STAT1 gain-of-function variants by restoring T-helper balance.}}",
+  "management": "{{Patients require systematic longitudinal surveillance by clinical immunologists and endocrinologists to monitor for evolving endocrine failure, including hypoparathyroidism and primary adrenal insufficiency. Regular mycological surveillance with antifungal susceptibility testing is essential to detect emergent azole-resistant Candida strains early. Routine vascular imaging, such as magnetic resonance angiography, is recommended in patients with STAT1 mutations to screen for intracranial aneurysms.}}",
+  "prognosis": "{{While rarely causing invasive candidiasis, the disease is chronic and leads to substantial physical disfigurement, chronic discomfort, and structural mucosal damage. Long-term prognosis is heavily dictated by associated non-infectious complications, including autoimmune polyendocrinopathy, systemic autoimmunity, vascular aneurysms, and chronic lung disease. Untreated severe cases face an increased risk of developing secondary oral or oesophageal squamous cell carcinoma due to persistent epithelial inflammation.}}",
+  "notes": "{{Chronic mucocutaneous candidiasis can present as an isolated disorder or as a prominent component of autoimmune polyendocrinopathy-candidiasis-ectodermal dystrophy syndrome. Systemic dissemination of Candida into deep parenchymal organs is remarkably rare because systemic clearance relies primarily on circulating neutrophils rather than the interleukin-seventeen pathway. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "STAT1 Mutation",
+    "Interleukin Signalling Defect",
+    "AIRE Gene Mutation"
+   ],
+   "clinical": [
+    "Refractory Oral Thrush",
+    "Severe Onychodystrophy",
+    "Hyperkeratotic Skin Plaques"
+   ],
+   "diagnosis": [
+    "Fungal Microscopy Culture",
+    "THelper Seventeen Enumeration",
+    "Next Generation Sequencing"
+   ],
+   "treatment": [
+    "Systemic Triazole Antifungals",
+    "Janus Kinase Inhibitors",
+    "Liposomal Amphotericin B"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP4-ipex-syndrome",
+  "name": "IPEX syndrome",
+  "etiology": [
+   "{{Hemizygous loss-of-function mutations in FOXP3}}",
+   "{{X-linked genetic transmission}}",
+   "{{Defective generation of regulatory T cells}}"
+  ],
+  "pathogenesis": "{{IPEX syndrome is an X-linked primary immunodeficiency caused by mutations in the FOXP3 gene, which encodes the master transcription factor for regulatory T cells. Absence or functional impairment of CD4-positive CD25-positive FOXP3-positive regulatory T cells abolishes peripheral immune tolerance. Uncontrolled activation and clonal expansion of autoreactive CD4-positive helper T cells results in massive, multi-organ autoimmune damage driven by excessive production of pro-inflammatory cytokines, tissue destruction, and autoantibody production against enterocytes, pancreatic islets, and thyroid cells.}}",
+  "morphology": "{{Small bowel biopsy demonstrates subtotal or complete villous atrophy, crypt hyperplasia, and severe intraepithelial lymphocytosis mimicking severe refractory coeliac disease or autoimmune enteropathy. Skin biopsies reveal prominent spongiotic, psoriasiform, or lichenoid dermatitis with heavy lymphocytic infiltrates in the upper dermis and apoptotic keratinocytes within the basal layer.}}",
+  "clinicalFeatures": "{{Affected male infants present in the first months of life with a classical triad of intractable secretory enteropathy, severe autoimmune endocrinopathy, and extensive dermatitis. Enteropathy manifests as copious watery diarrhoea unresponsive to bowel rest, causing severe dehydration, failure to thrive, and metabolic disturbances. Autoimmune type one diabetes mellitus often presents neonatally with ketoacidosis, accompanied by generalized exfoliative or eczematous erythroderma, autoimmune thyroiditis, and severe recurrent systemic infections.}}",
+  "diagnosis": "{{Flow cytometric analysis reveals normal or reduced numbers of CD4-positive CD25-positive regulatory T cells with marked absence or profound downregulation of intracellular FOXP3 expression. Definitive confirmation is provided by targeted Sanger or next-generation sequencing demonstrating a pathogenic hemizygous mutation in the FOXP3 gene. Autoantibody profiling typically identifies circulating anti-enterocyte antibodies, anti-harmonin antibodies, anti-villin antibodies, and anti-islet cell antibodies.}}",
+  "treatment": "{{Allogeneic haematopoietic stem cell transplantation represents the only definitive, curative treatment for correcting the underlying regulatory T cell defect. Prior to transplantation, aggressive systemic immunosuppression is initiated with high-dose intravenous methylprednisolone combined with calcineurin inhibitors such as tacrolimus or cyclosporine. Targeted biological therapies, including the mammalian target of rapamycin inhibitor sirolimus, are highly effective in stabilizing refractory enteropathy and systemic autoimmunity.}}",
+  "management": "{{Infants require intensive nutritional rehabilitation, frequently necessitating total parenteral nutrition via a dedicated central venous line to maintain hydration and caloric intake. Multidisciplinary care coordinated between paediatric immunologists, gastroenterologists, endocrinologists, and bone marrow transplant specialists is critical. Prophylactic antimicrobial regimens including co-trimoxazole and antifungal prophylaxis are necessary during intense immunosuppressive therapy to prevent opportunistic infections.}}",
+  "prognosis": "{{Without timely diagnosis and aggressive medical intervention, IPEX syndrome is almost uniformly fatal in infancy or early childhood due to severe malnutrition, intractable metabolic acidosis, or sepsis. Allogeneic haematopoietic stem cell transplantation carried out before the accumulation of severe end-organ damage offers excellent long-term survival and can reverse enteropathy and dermatitis. Established endocrine deficiencies, particularly type one diabetes mellitus, generally remain irreversible and require permanent hormone replacement.}}",
+  "notes": "{{The acronym IPEX stands for Immune dysregulation, Polyendocrinopathy, Enteropathy, X-linked syndrome. Female carriers are usually asymptomatic owing to non-random X-chromosome inactivation, although rare cases of clinical manifestations have been documented in females with extreme skewed inactivation. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "FOXP3 Gene Mutation",
+    "X Linked Immunodeficiency",
+    "Regulatory T Cell Deficiency"
+   ],
+   "clinical": [
+    "Intractable Infantile Diarrhoea",
+    "Neonatal Diabetes Mellitus",
+    "Exfoliative Eczematous Dermatitis"
+   ],
+   "diagnosis": [
+    "Intracellular FOXP3 Flow Cytometry",
+    "FOXP3 Gene Sequencing",
+    "Anti Enterocyte Autoantibodies"
+   ],
+   "treatment": [
+    "Haematopoietic Stem Cell Transplantation",
+    "Systemic Tacrolimus Therapy",
+    "Sirolimus Immunosuppression"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP4-dock8-deficiency",
+  "name": "DOCK8 deficiency",
+  "etiology": [
+   "{{Autosomal recessive null mutations in DOCK8}}",
+   "{{Large homozygous genomic deletions in DOCK8}}",
+   "{{Compound heterozygous loss-of-function variants in DOCK8}}"
+  ],
+  "pathogenesis": "{{DOCK8 deficiency is an autosomal recessive combined immunodeficiency caused by loss of the dedicator of cytokinesis eight protein, an essential guanine nucleotide exchange factor for the small GTPase Cdc42. DOCK8 coordinates actin cytoskeletal rearrangement, which is vital for leukocyte shape change, cell migration through dense collagen matrices, and immunological synapse stability. Absence of DOCK8 leads to cytothripsis, an abnormal form of cellular rupture during leukocyte migration, progressive lymphopenia of CD4-positive and CD8-positive T cells, impaired memory B cell persistence, and defective cytotoxic lymphocyte function.}}",
+  "morphology": "{{Skin biopsies demonstrate severe spongiotic dermatitis with intense dermal eosinophilia, marked mast cell infiltration, and extensive hyperkeratosis. Histology of virally induced skin lesions reveals dense epidermal hyperplasia, prominent keratinocyte ballooning, and typical viral inclusion bodies characteristic of severe herpesvirus, molluscum contagiosum, or human papillomavirus infections.}}",
+  "clinicalFeatures": "{{Patients typically present in infancy or early childhood with severe, recalcitrant eczematous dermatitis, highly elevated serum immunoglobulin E, and recurrent severe sino-pulmonary infections leading to bronchiectasis. A hallmark feature is profound susceptibility to extensive, destructive cutaneous viral infections, including widespread molluscum contagiosum, recalcitrant herpes simplex, and recalcitrant human papillomavirus warts. Affected individuals face an extraordinarily high risk of developing aggressive malignancies at an early age, notably squamous cell carcinoma and lymphoma.}}",
+  "diagnosis": "{{Flow cytometric analysis demonstrating the absence or profound reduction of intracellular DOCK8 protein expression within peripheral blood mononuclear cells provides a rapid diagnostic screen. Definitive confirmation is established by multiplex ligation-dependent probe amplification or genomic sequencing showing biallelic loss-of-function deletions or mutations in the DOCK8 gene. Laboratory testing reveals marked peripheral blood eosinophilia, exceptionally elevated serum immunoglobulin E levels, and progressive T cell and memory B cell lymphopenia.}}",
+  "treatment": "{{Allogeneic haematopoietic stem cell transplantation constitutes the only definitive curative therapy and should be performed as early in life as possible. Supportive medical therapy includes regular intravenous or subcutaneous immunoglobulin replacement to prevent recurrent bacterial sinopulmonary infections. Chronic prophylactic antimicrobial, antiviral with acyclovir or valacyclovir, and antifungal agents are administered to control recurrent opportunistic infections alongside aggressive topical skincare.}}",
+  "management": "{{Comprehensive surveillance requires regular pulmonary function testing and chest computed tomography to monitor and mitigate progressive bronchiectasis. Routine dermatological evaluations are imperative for the early detection and aggressive excision of pre-malignant cutaneous lesions and invasive squamous cell carcinoma. Multidisciplinary care involves close collaboration between clinical immunologists, dermatologists, respiratory physicians, and stem cell transplant teams.}}",
+  "prognosis": "{{Without haematopoietic stem cell transplantation, the prognosis is exceptionally poor, with high mortality in young adulthood from severe sepsis, bronchiectasis, or aggressive malignancies. Successful allogeneic haematopoietic stem cell transplantation reverses immune dysfunction, clears recalcitrant viral infections, resolves severe eczema, and dramatically reduces long-term cancer risk. Pre-existing end-organ damage such as established bronchiectasis or arterial aneurysms may persist and require ongoing supportive management.}}",
+  "notes": "{{DOCK8 deficiency was previously categorised under the umbrella of autosomal recessive hyper-immunoglobulin E syndrome, distinguished from autosomal dominant STAT3 deficiency by its prominent susceptibility to severe cutaneous viral infections and early malignancy. Leukocyte cytothripsis, where migrating immune cells literally tear themselves apart, is a unique pathophysiological hallmark of this actin-cytoskeletal defect. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "DOCK8 Gene Mutation",
+    "Autosomal Recessive Immunodeficiency",
+    "Actin Cytoskeletal Defect"
+   ],
+   "clinical": [
+    "Severe Eczematous Dermatitis",
+    "Recalcitrant Cutaneous Warts",
+    "Recurrent Sinopulmonary Infections"
+   ],
+   "diagnosis": [
+    "DOCK8 Flow Cytometry",
+    "Immunoglobulin E Elevation",
+    "DOCK8 Gene Sequencing"
+   ],
+   "treatment": [
+    "Haematopoietic Stem Cell Transplantation",
+    "Immunoglobulin Replacement Therapy",
+    "Prophylactic Antiviral Therapy"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP4-dock8-deficiency-PAEDS",
+  "name": "DOCK8 deficiency",
+  "etiology": [
+   "{{Autosomal recessive null mutations in DOCK8}}",
+   "{{Large homozygous genomic deletions in DOCK8}}",
+   "{{Compound heterozygous loss-of-function variants in DOCK8}}"
+  ],
+  "pathogenesis": "{{DOCK8 deficiency is an autosomal recessive combined immunodeficiency caused by loss of the dedicator of cytokinesis eight protein, an essential guanine nucleotide exchange factor for the small GTPase Cdc42. DOCK8 coordinates actin cytoskeletal rearrangement, which is vital for leukocyte shape change, cell migration through dense collagen matrices, and immunological synapse stability. Absence of DOCK8 leads to cytothripsis, an abnormal form of cellular rupture during leukocyte migration, progressive lymphopenia of CD4-positive and CD8-positive T cells, impaired memory B cell persistence, and defective cytotoxic lymphocyte function.}}",
+  "morphology": "{{Skin biopsies demonstrate severe spongiotic dermatitis with intense dermal eosinophilia, marked mast cell infiltration, and extensive hyperkeratosis. Histology of virally induced skin lesions reveals dense epidermal hyperplasia, prominent keratinocyte ballooning, and typical viral inclusion bodies characteristic of severe herpesvirus, molluscum contagiosum, or human papillomavirus infections.}}",
+  "clinicalFeatures": "{{Patients typically present in infancy or early childhood with severe, recalcitrant eczematous dermatitis, highly elevated serum immunoglobulin E, and recurrent severe sino-pulmonary infections leading to bronchiectasis. A hallmark feature is profound susceptibility to extensive, destructive cutaneous viral infections, including widespread molluscum contagiosum, recalcitrant herpes simplex, and recalcitrant human papillomavirus warts. Affected individuals face an extraordinarily high risk of developing aggressive malignancies at an early age, notably squamous cell carcinoma and lymphoma.}}",
+  "diagnosis": "{{Flow cytometric analysis demonstrating the absence or profound reduction of intracellular DOCK8 protein expression within peripheral blood mononuclear cells provides a rapid diagnostic screen. Definitive confirmation is established by multiplex ligation-dependent probe amplification or genomic sequencing showing biallelic loss-of-function deletions or mutations in the DOCK8 gene. Laboratory testing reveals marked peripheral blood eosinophilia, exceptionally elevated serum immunoglobulin E levels, and progressive T cell and memory B cell lymphopenia.}}",
+  "treatment": "{{Allogeneic haematopoietic stem cell transplantation constitutes the only definitive curative therapy and should be performed as early in life as possible. Supportive medical therapy includes regular intravenous or subcutaneous immunoglobulin replacement to prevent recurrent bacterial sinopulmonary infections. Chronic prophylactic antimicrobial, antiviral with acyclovir or valacyclovir, and antifungal agents are administered to control recurrent opportunistic infections alongside aggressive topical skincare.}}",
+  "management": "{{Comprehensive surveillance requires regular pulmonary function testing and chest computed tomography to monitor and mitigate progressive bronchiectasis. Routine dermatological evaluations are imperative for the early detection and aggressive excision of pre-malignant cutaneous lesions and invasive squamous cell carcinoma. Multidisciplinary care involves close collaboration between clinical immunologists, dermatologists, respiratory physicians, and stem cell transplant teams.}}",
+  "prognosis": "{{Without haematopoietic stem cell transplantation, the prognosis is exceptionally poor, with high mortality in young adulthood from severe sepsis, bronchiectasis, or aggressive malignancies. Successful allogeneic haematopoietic stem cell transplantation reverses immune dysfunction, clears recalcitrant viral infections, resolves severe eczema, and dramatically reduces long-term cancer risk. Pre-existing end-organ damage such as established bronchiectasis or arterial aneurysms may persist and require ongoing supportive management.}}",
+  "notes": "{{DOCK8 deficiency was previously categorised under the umbrella of autosomal recessive hyper-immunoglobulin E syndrome, distinguished from autosomal dominant STAT3 deficiency by its prominent susceptibility to severe cutaneous viral infections and early malignancy. Leukocyte cytothripsis, where migrating immune cells literally tear themselves apart, is a unique pathophysiological hallmark of this actin-cytoskeletal defect. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "DOCK8 Gene Mutation",
+    "Autosomal Recessive Immunodeficiency",
+    "Actin Cytoskeletal Defect"
+   ],
+   "clinical": [
+    "Severe Eczematous Dermatitis",
+    "Recalcitrant Cutaneous Warts",
+    "Recurrent Sinopulmonary Infections"
+   ],
+   "diagnosis": [
+    "DOCK8 Flow Cytometry",
+    "Immunoglobulin E Elevation",
+    "DOCK8 Gene Sequencing"
+   ],
+   "treatment": [
+    "Haematopoietic Stem Cell Transplantation",
+    "Immunoglobulin Replacement Therapy",
+    "Prophylactic Antiviral Therapy"
+   ]
+  },
+  "population": "paediatric"
  }
 ]
