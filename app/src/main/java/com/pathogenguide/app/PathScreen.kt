@@ -894,6 +894,10 @@ internal fun MainActivity.showPathMenu(anchor: View, model: PathModel) {
     popup.menu.add(0, 1, 0, "Print / save as PDF")
     popup.menu.add(0, 2, 1, "Save as TXT")
     popup.menu.add(0, 4, 2, "Share text")
+    // Mind-map formats (problem 9); the image format lives on the map toolbar,
+    // where the canvas view it renders is available.
+    popup.menu.add(0, 5, 3, "Share map (interactive HTML)")
+    popup.menu.add(0, 6, 4, "Share map outline")
     popup.setOnMenuItemClickListener { item ->
         exportCarePath(model, item.itemId)
         true
@@ -902,6 +906,16 @@ internal fun MainActivity.showPathMenu(anchor: View, model: PathModel) {
 }
 
 internal fun MainActivity.exportCarePath(model: PathModel, action: Int) {
+    if (action == 5 || action == 6) {
+        val stages = buildMindStagesCached(model)
+        if (stages.isEmpty()) {
+            toast("No mind map yet for this condition")
+            return
+        }
+        if (action == 5) shareMindMapHtml(model.e.name, stages)
+        else shareMindMapOutline(model.e.name, stages)
+        return
+    }
     lifecycleScope.launch {
         val text = withContext(Dispatchers.IO) { pathPlainText(model) }
         val safe = model.e.name.replace(Regex("[^A-Za-z0-9 _-]"), "").trim().ifBlank { "care-path" }

@@ -982,6 +982,23 @@ internal fun MainActivity.renderMindTree(
     bar.addView(detailAction("\u2212 Zoom") { applyZoom((if (mtZoom <= 0f) 1f else mtZoom) / 1.25f) })
     bar.addView(detailAction("+ Zoom") { applyZoom((if (mtZoom <= 0f) 1f else mtZoom) * 1.25f) })
     bar.addView(detailAction("Fit") { fit() })
+    lateinit var shareBtn: View
+    shareBtn = detailAction("Share map") {
+        val popup = PopupMenu(this, shareBtn)
+        popup.menu.add(0, 1, 0, "Interactive HTML")
+        popup.menu.add(0, 2, 1, "Image (PNG)")
+        popup.menu.add(0, 3, 2, "Text outline")
+        popup.setOnMenuItemClickListener { item ->
+            when (item.itemId) {
+                1 -> shareMindMapHtml(model.e.name, stages)
+                2 -> shareMindMapImage(model.e.name, canvas, bg())
+                3 -> shareMindMapOutline(model.e.name, stages)
+            }
+            true
+        }
+        popup.show()
+    }
+    bar.addView(shareBtn)
     bar.addView(detailAction("Expand all") { mtExpandAll(mtOpen, rootRef); rebuild() })
     bar.addView(detailAction("Collapse all") { mtResetToDefault(mtOpen, rootRef); rebuild() })
     bar.addView(detailAction("Blocks only") { mtBlocksOnly(mtOpen, rootRef); rebuild() })

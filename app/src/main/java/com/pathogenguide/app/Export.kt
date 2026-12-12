@@ -2,14 +2,21 @@ package com.pathogenguide.app
 
 import android.app.Dialog
 import android.content.ActivityNotFoundException
+import android.content.ClipData
+import android.content.ContentValues
 import android.content.Intent
+import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.Typeface
 import android.graphics.pdf.PdfDocument
+import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import android.os.CancellationSignal
+import android.os.Environment
+import android.provider.MediaStore
 import android.os.ParcelFileDescriptor
 import android.print.PrintAttributes
 import android.print.PrintDocumentAdapter
@@ -167,6 +174,144 @@ internal fun MainActivity.share(title: String, text: String) {
             type = "text/plain"
             putExtra(Intent.EXTRA_SUBJECT, title)
             putExtra(Intent.EXTRA_TEXT, text)
+        }, "Share"))
+    } catch (e: ActivityNotFoundException) {
+        toast("Sharing is not available on this device")
+    }
+}
+
+// ───────────── mind-map sharing (problem 9) ─────────────
+//
+// Formats: interactive HTML (self-contained expandable tree), PNG image of the map
+// canvas, and a text outline. There is no FileProvider in the manifest, so file
+// formats are written through MediaStore (API 29+, no permission needed) and the
+// resulting content URI is shared; on older devices or if the insert fails they fall
+// back to the existing save-as picker (createFile/createBinaryFile).
+
+/** Shares the map as a plain-text outline through the existing text share intent. */
+internal fun MainActivity.shareMindMapOutline(title: String, stages: List<MtStage>) {
+    share("Omni Path — $title mind map", mtOutlineText(title, stages))
+}
+
+/** Shares the map as a self-contained interactive HTML file. */
+internal fun MainActivity.shareMindMapHtml(title: String, stages: List<MtStage>) {
+    val html = mtInteractiveHtml(title, stages)
+    val name = mtShareFileName(title, "html")
+    if (Build.VERSION.SDK_INT < 29) {
+        createFile("text/html", name, html)
+        return
+    }
+    lifecycleScope.launch {
+        val uri = withContext(Dispatchers.IO) {
+            mediaStoreWrite(
+                MediaStore.Downloads.EXTERNAL_CONTENT_URI, name, "text/html",
+                Environment.DIRECTORY_DOWNLOADS + "/OmniPath", html.toByteArray(Charsets.UTF_8)
+            )
+        }
+        if (uri != null) shareUri("Omni Path — $title mind map", uri, "text/html")
+        else createFile("text/html", name, html)
+    }
+}
+
+/** Shares a PNG rendering of the map [view] (the whole canvas, not just the viewport). */
+internal fun MainActivity.shareMindMapImage(title: String, view: View, background: Int) {
+    if (view.width <= 0 || view.height <= 0) {
+        toast("The map is not ready to share yet")
+        return
+    }
+    val bitmap = renderViewBitmap(view, background)
+    val name = mtShareFileName(title, "png")
+    lifecycleScope.launch {
+        val bytes = withContext(Dispatchers.IO) {
+            ByteArrayOutputStream().use { out ->
+                bitmap.compress(Bitmap.CompressFormat.PNG, 100, out)
+                out.toByteArray()
+            }
+        }
+        bitmap.recycle()
+        val uri = if (Build.VERSION.SDK_INT >= 29) {
+            withContext(Dispatchers.IO) {
+                mediaStoreWrite(
+                    MediaStore.Images.Media.EXTERNAL_CONTENT_URI, name, "image/png",
+                    Environment.DIRECTORY_PICTURES + "/OmniPath", bytes
+                )
+            }
+        } else null
+        if (uri != null) shareUri("Omni Path — $title mind map", uri, "image/png")
+        else createBinaryFile("image/png", name, bytes)
+    }
+}
+
+/**
+ * Renders [view] at design size into a bitmap, scaled down by [mtBitmapScale] so a
+ * fully expanded canvas cannot allocate an unbounded bitmap. The view's zoom
+ * transform is neutralised for the draw and restored after.
+ */
+private fun renderViewBitmap(view: View, background: Int): Bitmap {
+    val scale = mtBitmapScale(view.width, view.height, maxEdge = 4096, maxPixels = 12_000_000L)
+    val w = max(1, (view.width * scale).toInt())
+    val h = max(1, (view.height * scale).toInt())
+    val bitmap = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+    val canvas = Canvas(bitmap)
+    canvas.drawColor(background)
+    canvas.scale(scale, scale)
+    val sx = view.scaleX
+    val sy = view.scaleY
+    val tx = view.translationX
+    val ty = view.translationY
+    view.scaleX = 1f
+    view.scaleY = 1f
+    view.translationX = 0f
+    view.translationY = 0f
+    try {
+        view.draw(canvas)
+    } finally {
+        view.scaleX = sx
+        view.scaleY = sy
+        view.translationX = tx
+        view.translationY = ty
+    }
+    return bitmap
+}
+
+/** Writes [bytes] to a MediaStore collection (API 29+ scoped storage); null on failure. */
+@android.annotation.RequiresApi(29)
+private fun MainActivity.mediaStoreWrite(
+    collection: Uri, name: String, mime: String, relativePath: String, bytes: ByteArray
+): Uri? {
+    val values = ContentValues().apply {
+        put(MediaStore.MediaColumns.DISPLAY_NAME, name)
+        put(MediaStore.MediaColumns.MIME_TYPE, mime)
+        put(MediaStore.MediaColumns.RELATIVE_PATH, relativePath)
+        put(MediaStore.MediaColumns.IS_PENDING, 1)
+    }
+    val uri = try {
+        contentResolver.insert(collection, values)
+    } catch (e: Exception) {
+        null
+    } ?: return null
+    return try {
+        contentResolver.openOutputStream(uri)?.use { it.write(bytes) }
+            ?: throw IllegalStateException("No output stream")
+        values.clear()
+        values.put(MediaStore.MediaColumns.IS_PENDING, 0)
+        contentResolver.update(uri, values, null, null)
+        uri
+    } catch (e: Exception) {
+        try { contentResolver.delete(uri, null, null) } catch (_: Exception) { }
+        null
+    }
+}
+
+/** Shares a content [uri] of [mime] type with read permission granted to the receiver. */
+private fun MainActivity.shareUri(title: String, uri: Uri, mime: String) {
+    try {
+        startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).apply {
+            type = mime
+            putExtra(Intent.EXTRA_SUBJECT, title)
+            putExtra(Intent.EXTRA_STREAM, uri)
+            clipData = ClipData.newRawUri(title, uri)
+            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         }, "Share"))
     } catch (e: ActivityNotFoundException) {
         toast("Sharing is not available on this device")

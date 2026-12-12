@@ -264,4 +264,59 @@ class MindTreeInteractionTest {
         // Long segment crossing the clip is kept even with both ends outside.
         assertTrue(mtSegmentVisible(0f, 500f, 9000f, 500f, 1000f, 0f, 2000f, 1000f, 0f))
     }
+
+    // ───────────── share formats (problem 9) ─────────────
+
+    private val shareStages = listOf(
+        MtStage(
+            "def", "Definition", "Definition", "Day 1",
+            listOf(
+                MtBranch(
+                    "Fever <b>high</b>", "Temp {{above 38.5}} see ⟦CON:x|Malaria⟧.", "Needs review",
+                    listOf(MtBranch("Rigors", "Shaking chills.", ""))
+                ),
+                MtBranch("Shock", "", "", warn = true)
+            )
+        )
+    )
+
+    @Test fun `interactive html is self contained expandable and escaped`() {
+        val html = mtInteractiveHtml("Acute <Fever>", shareStages)
+        assertTrue(html.contains("<details"))
+        assertTrue(html.contains("Expand all"))
+        assertFalse(html.contains("http://"))
+        assertFalse(html.contains("https://"))
+        assertFalse(html.contains("<b>high</b>"))            // card markup not injected raw
+        assertTrue(html.contains("Acute &lt;Fever&gt;"))     // title escaped
+        assertTrue(html.contains("class=\"added\""))         // needs-review dotted marker kept
+        assertTrue(html.contains("above 38.5"))
+        assertTrue(html.contains("Temp <span"))              // spaces around the span kept
+        assertTrue(html.contains("</span> see"))
+        assertTrue(html.contains("Malaria"))                 // link rendered as label
+        assertFalse(html.contains("⟦"))
+        assertFalse(html.contains("{{"))
+    }
+
+    @Test fun `outline nests branches and marks needs review`() {
+        val outline = mtOutlineText("Fever", shareStages)
+        assertTrue(outline.contains("1. Definition [Day 1]"))
+        assertTrue(outline.contains("  - Fever high"))
+        assertTrue(outline.contains("    - Rigors"))
+        assertTrue(outline.contains("[needs review]"))
+        assertTrue(outline.contains("[warning]"))
+        assertFalse(outline.contains("{{"))
+        assertFalse(outline.contains("⟦"))
+    }
+
+    @Test fun `share file name and bitmap scale are capped`() {
+        assertEquals("Acute-Fever-mind-map.html", mtShareFileName("Acute Fever!", "html"))
+        assertEquals("care-path-mind-map.png", mtShareFileName("!!!", "png"))
+        // Small canvas: no upscale, no shrink.
+        assertEquals(1f, mtBitmapScale(800, 600, 4096, 12_000_000L), 0.001f)
+        // Expand-all canvas: long edge and pixel caps both honoured.
+        val s = mtBitmapScale(12_000, 29_000, 4096, 12_000_000L)
+        assertTrue(29_000 * s <= 4096f)
+        assertTrue(12_000.0 * s * 29_000.0 * s <= 12_000_001.0)
+        assertEquals(1f, mtBitmapScale(0, 0, 4096, 12_000_000L), 0.001f)
+    }
 }
