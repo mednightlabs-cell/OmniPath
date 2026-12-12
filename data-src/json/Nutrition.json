@@ -3169,5 +3169,245 @@
    ]
   },
   "population": "paediatric"
+ },
+ {
+  "id": "EXP6-undernutrition",
+  "name": "Undernutrition",
+  "etiology": [
+   "{{Inadequate dietary intake}}",
+   "{{Malabsorption syndromes}}",
+   "{{Hypermetabolic chronic disease}}"
+  ],
+  "pathogenesis": "{{Insufficient caloric and micronutrient intake leads to depletion of hepatic glycogen stores followed by progressive mobilisation of adipose triglycerides and skeletal muscle protein. Endocrine adaptations include suppressed insulin secretion, elevated cortisol and glucagon levels, and diminished thyroid hormone activity to lower basal metabolic rate. Prolonged substrate deficiency impairs cellular regeneration, immune competence, and visceral protein synthesis, ultimately leading to multi-organ atrophy.}}",
+  "morphology": "{{Pathological examination reveals profound depletion of subcutaneous adipose tissue, generalised skeletal muscle atrophy, and secondary lymphoid tissue involution. Visceral organs, including the liver, spleen, and myocardium, exhibit reduced mass with myofibrillar thinning, often accompanied by hepatic steatosis in protein-deprived states. The intestinal mucosa demonstrates blunting and flattening of small bowel villi with microvillous atrophy, impairing absorptive surface area.}}",
+  "clinicalFeatures": "{{Presenting manifestations include profound involuntary weight loss, temporal and interosseous muscle wasting, lethargy, hypothermia, and widespread skin xerosis or brittle hair. In paediatric populations, growth faltering, delayed developmental milestones, and peripheral oedema indicative of kwashiorkor may develop. Red-flag features encompass profound bradycardia, hypotension, syncope, and signs of secondary systemic infection arising from severe immunodeficiency.}}",
+  "diagnosis": "{{Diagnosis is established via anthropometric measurements demonstrating marked deficits in weight-for-height, body mass index, or mid-upper arm circumference. Laboratory investigations show reduced serum albumin, prealbumin, transferrin, and cytopenias on full blood count, alongside electrolyte abnormalities. Further evaluation requires screening for micronutrient deficiencies, faecal elastase or malabsorption markers, and underlying inflammatory or malignant conditions.}}",
+  "treatment": "{{Nutritional rehabilitation involves cautious re-feeding, initiated gradually via oral or enteral routes using energy-dense, micronutrient-enriched therapeutic feeds. Electrolyte supplementation, particularly with phosphate, potassium, and magnesium, alongside thiamine administration, is essential prior to feeding to prevent re-feeding syndrome. Parenteral nutrition is reserved for patients with severe intestinal failure or intractable malabsorption who cannot tolerate enteral support.}}",
+  "management": "{{Close biochemical monitoring of serum electrolytes, phosphorus, magnesium, and glucose is mandatory during the initial re-feeding phase to prevent fatal fluid shifts. Multidisciplinary input from dietitians, speech and language therapists, and social services ensures sustained access to appropriate caloric intake and addresses underlying psychosocial drivers. Regular assessments track weight gain, functional independence, wound healing, and paediatric growth velocity.}}",
+  "prognosis": "{{Early identification and structured nutritional support yield substantial physical recovery and reversal of metabolic adaptations. Mortality remains elevated among severely depleted individuals who develop re-feeding syndrome, severe sepsis, or heart failure. Paediatric undernutrition may result in irreversible linear stunting and neurodevelopmental deficits if severe deprivation occurs during critical developmental windows.}}",
+  "notes": "{{Re-feeding syndrome represents a life-threatening complication characterised by severe hypophosphataemia, cardiac arrhythmias, and acute pulmonary oedema triggered by rapid carbohydrate reintroduction. Clinicians must distinguish primary starvation from disease-associated cachexia, in which chronic systemic inflammation drives refractory catabolism. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Inadequate Caloric Intake",
+    "Intestinal Malabsorption",
+    "Hypermetabolic States"
+   ],
+   "clinical": [
+    "Severe Muscle Wasting",
+    "Growth Faltering",
+    "Nutritional Oedema"
+   ],
+   "diagnosis": [
+    "Anthropometric Assessment",
+    "Serum Prealbumin Measurement",
+    "Electrolyte Panel Monitoring"
+   ],
+   "treatment": [
+    "Enteral Nutritional Rehabilitation",
+    "Thiamine Supplementation",
+    "Electrolyte Correction"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP6-undernutrition-PAEDS",
+  "name": "Undernutrition",
+  "etiology": [
+   "{{Inadequate dietary intake}}",
+   "{{Malabsorption syndromes}}",
+   "{{Hypermetabolic chronic disease}}"
+  ],
+  "pathogenesis": "{{Insufficient caloric and micronutrient intake leads to depletion of hepatic glycogen stores followed by progressive mobilisation of adipose triglycerides and skeletal muscle protein. Endocrine adaptations include suppressed insulin secretion, elevated cortisol and glucagon levels, and diminished thyroid hormone activity to lower basal metabolic rate. Prolonged substrate deficiency impairs cellular regeneration, immune competence, and visceral protein synthesis, ultimately leading to multi-organ atrophy.}}",
+  "morphology": "{{Pathological examination reveals profound depletion of subcutaneous adipose tissue, generalised skeletal muscle atrophy, and secondary lymphoid tissue involution. Visceral organs, including the liver, spleen, and myocardium, exhibit reduced mass with myofibrillar thinning, often accompanied by hepatic steatosis in protein-deprived states. The intestinal mucosa demonstrates blunting and flattening of small bowel villi with microvillous atrophy, impairing absorptive surface area.}}",
+  "clinicalFeatures": "{{Presenting manifestations include profound involuntary weight loss, temporal and interosseous muscle wasting, lethargy, hypothermia, and widespread skin xerosis or brittle hair. In paediatric populations, growth faltering, delayed developmental milestones, and peripheral oedema indicative of kwashiorkor may develop. Red-flag features encompass profound bradycardia, hypotension, syncope, and signs of secondary systemic infection arising from severe immunodeficiency.}}",
+  "diagnosis": "{{Diagnosis is established via anthropometric measurements demonstrating marked deficits in weight-for-height, body mass index, or mid-upper arm circumference. Laboratory investigations show reduced serum albumin, prealbumin, transferrin, and cytopenias on full blood count, alongside electrolyte abnormalities. Further evaluation requires screening for micronutrient deficiencies, faecal elastase or malabsorption markers, and underlying inflammatory or malignant conditions.}}",
+  "treatment": "{{Nutritional rehabilitation involves cautious re-feeding, initiated gradually via oral or enteral routes using energy-dense, micronutrient-enriched therapeutic feeds. Electrolyte supplementation, particularly with phosphate, potassium, and magnesium, alongside thiamine administration, is essential prior to feeding to prevent re-feeding syndrome. Parenteral nutrition is reserved for patients with severe intestinal failure or intractable malabsorption who cannot tolerate enteral support.}}",
+  "management": "{{Close biochemical monitoring of serum electrolytes, phosphorus, magnesium, and glucose is mandatory during the initial re-feeding phase to prevent fatal fluid shifts. Multidisciplinary input from dietitians, speech and language therapists, and social services ensures sustained access to appropriate caloric intake and addresses underlying psychosocial drivers. Regular assessments track weight gain, functional independence, wound healing, and paediatric growth velocity.}}",
+  "prognosis": "{{Early identification and structured nutritional support yield substantial physical recovery and reversal of metabolic adaptations. Mortality remains elevated among severely depleted individuals who develop re-feeding syndrome, severe sepsis, or heart failure. Paediatric undernutrition may result in irreversible linear stunting and neurodevelopmental deficits if severe deprivation occurs during critical developmental windows.}}",
+  "notes": "{{Re-feeding syndrome represents a life-threatening complication characterised by severe hypophosphataemia, cardiac arrhythmias, and acute pulmonary oedema triggered by rapid carbohydrate reintroduction. Clinicians must distinguish primary starvation from disease-associated cachexia, in which chronic systemic inflammation drives refractory catabolism. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Inadequate Caloric Intake",
+    "Intestinal Malabsorption",
+    "Hypermetabolic States"
+   ],
+   "clinical": [
+    "Severe Muscle Wasting",
+    "Growth Faltering",
+    "Nutritional Oedema"
+   ],
+   "diagnosis": [
+    "Anthropometric Assessment",
+    "Serum Prealbumin Measurement",
+    "Electrolyte Panel Monitoring"
+   ],
+   "treatment": [
+    "Enteral Nutritional Rehabilitation",
+    "Thiamine Supplementation",
+    "Electrolyte Correction"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP6-xerophthalmia",
+  "name": "Xerophthalmia",
+  "etiology": [
+   "{{Vitamin A deficiency}}",
+   "{{Malnutrition syndromes}}",
+   "{{Fat malabsorption states}}"
+  ],
+  "pathogenesis": "{{Vitamin A is essential for maintaining the differentiation of ocular mucosal epithelium and the production of rhodopsin within the retina. Depletion leads to squamous metaplasia and keratinisation of the conjunctiva and cornea, impairing lacrimal gland function and predisposing to severe ulceration. Progressive retinal rod and cone dysfunction simultaneously compromises dark adaptation, culminating in irreversible night blindness if uncorrected.}}",
+  "morphology": "{{Ocular surface examination reveals dry, lustreless bulbar conjunctiva accompanied by characteristic foamy triangular patches known as Bitot spots. Corneal involvement ranges from superficial punctate keratopathy to extensive stromal necrosis, stromal thinning, and eventual corneal perforation or scarring known as keratomalacia. Histopathological evaluation demonstrates loss of mucus-secreting goblet cells and abnormal keratin deposition within the corneal and conjunctival epithelial layers.}}",
+  "clinicalFeatures": "{{Patients typically present with complaints of poor night adaptation and an overwhelming sensation of dryness and irritation within both eyes. Examination reveals characteristic conjunctival xerosis progressing rapidly to corneal clouding and ulceration if the underlying nutritional deficit remains unaddressed. Red flags include severe photophobia, intense eye pain, and imminent or overt corneal perforation that threatens permanent vision loss.}}",
+  "diagnosis": "{{Diagnosis is primarily established through careful clinical evaluation of ocular signs combined with a detailed dietary history and systemic nutritional assessment. Serum retinol assays can confirm biochemical deficiency status when laboratory resources are available and clinically indicated. Ophthalmological assessment using biomicroscopy and fluorescein staining delineates the precise depth of epithelial damage and corneal compromise.}}",
+  "treatment": "{{Immediate therapeutic intervention involves high-dose oral or intramuscular vitamin A supplementation administered according to established WHO protocols. Topical antibiotic eye drops or ointments are prescribed concurrently to prevent secondary bacterial superinfection in damaged corneal tissues. Severe cases require urgent ophthalmological referral for surgical stabilisation or protective therapeutic bandage contact lenses.}}",
+  "management": "{{Comprehensive nutritional rehabilitation programmes must be implemented alongside dietary counselling to introduce vitamin A-rich foods into the daily diet. Regular follow-up ophthalmological evaluations are scheduled to monitor corneal healing and assess the overall efficacy of the restorative supplementation regimen. Public health measures, such as food fortification and targeted supplementation campaigns, are coordinated to prevent recurrence within vulnerable populations.}}",
+  "prognosis": "{{Early disease stages involving mild conjunctival xerosis and night blindness respond rapidly to prompt vitamin A supplementation with complete reversal of symptoms. Conversely, advanced cases characterised by severe corneal ulceration or keratomalacia frequently leave permanent corneal opacities and visual impairment. Delayed intervention significantly increases the risk of total blindness and associated systemic mortality from concurrent malnutrition.}}",
+  "notes": "{{Careful monitoring for signs of raised intracranial pressure is essential during initial high-dose vitamin A administration, particularly in young children. Concomitant protein-energy malnutrition and systemic infections must be identified and managed aggressively to support overall ocular tissue recovery. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Vitamin A Deficiency",
+    "Malnutrition Syndromes",
+    "Fat Malabsorption"
+   ],
+   "clinical": [
+    "Night Blindness",
+    "Conjunctival Xerosis",
+    "Corneal Ulceration"
+   ],
+   "diagnosis": [
+    "Clinical Examination",
+    "Serum Retinol Assay",
+    "Ophthalmological Assessment"
+   ],
+   "treatment": [
+    "Vitamin A Supplementation",
+    "Topical Antibiotics",
+    "Nutritional Rehabilitation"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP6-xerophthalmia-PAEDS",
+  "name": "Xerophthalmia",
+  "etiology": [
+   "{{Vitamin A deficiency}}",
+   "{{Malnutrition syndromes}}",
+   "{{Fat malabsorption states}}"
+  ],
+  "pathogenesis": "{{Vitamin A is essential for maintaining the differentiation of ocular mucosal epithelium and the production of rhodopsin within the retina. Depletion leads to squamous metaplasia and keratinisation of the conjunctiva and cornea, impairing lacrimal gland function and predisposing to severe ulceration. Progressive retinal rod and cone dysfunction simultaneously compromises dark adaptation, culminating in irreversible night blindness if uncorrected.}}",
+  "morphology": "{{Ocular surface examination reveals dry, lustreless bulbar conjunctiva accompanied by characteristic foamy triangular patches known as Bitot spots. Corneal involvement ranges from superficial punctate keratopathy to extensive stromal necrosis, stromal thinning, and eventual corneal perforation or scarring known as keratomalacia. Histopathological evaluation demonstrates loss of mucus-secreting goblet cells and abnormal keratin deposition within the corneal and conjunctival epithelial layers.}}",
+  "clinicalFeatures": "{{Patients typically present with complaints of poor night adaptation and an overwhelming sensation of dryness and irritation within both eyes. Examination reveals characteristic conjunctival xerosis progressing rapidly to corneal clouding and ulceration if the underlying nutritional deficit remains unaddressed. Red flags include severe photophobia, intense eye pain, and imminent or overt corneal perforation that threatens permanent vision loss.}}",
+  "diagnosis": "{{Diagnosis is primarily established through careful clinical evaluation of ocular signs combined with a detailed dietary history and systemic nutritional assessment. Serum retinol assays can confirm biochemical deficiency status when laboratory resources are available and clinically indicated. Ophthalmological assessment using biomicroscopy and fluorescein staining delineates the precise depth of epithelial damage and corneal compromise.}}",
+  "treatment": "{{Immediate therapeutic intervention involves high-dose oral or intramuscular vitamin A supplementation administered according to established WHO protocols. Topical antibiotic eye drops or ointments are prescribed concurrently to prevent secondary bacterial superinfection in damaged corneal tissues. Severe cases require urgent ophthalmological referral for surgical stabilisation or protective therapeutic bandage contact lenses.}}",
+  "management": "{{Comprehensive nutritional rehabilitation programmes must be implemented alongside dietary counselling to introduce vitamin A-rich foods into the daily diet. Regular follow-up ophthalmological evaluations are scheduled to monitor corneal healing and assess the overall efficacy of the restorative supplementation regimen. Public health measures, such as food fortification and targeted supplementation campaigns, are coordinated to prevent recurrence within vulnerable populations.}}",
+  "prognosis": "{{Early disease stages involving mild conjunctival xerosis and night blindness respond rapidly to prompt vitamin A supplementation with complete reversal of symptoms. Conversely, advanced cases characterised by severe corneal ulceration or keratomalacia frequently leave permanent corneal opacities and visual impairment. Delayed intervention significantly increases the risk of total blindness and associated systemic mortality from concurrent malnutrition.}}",
+  "notes": "{{Careful monitoring for signs of raised intracranial pressure is essential during initial high-dose vitamin A administration, particularly in young children. Concomitant protein-energy malnutrition and systemic infections must be identified and managed aggressively to support overall ocular tissue recovery. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Vitamin A Deficiency",
+    "Malnutrition Syndromes",
+    "Fat Malabsorption"
+   ],
+   "clinical": [
+    "Night Blindness",
+    "Conjunctival Xerosis",
+    "Corneal Ulceration"
+   ],
+   "diagnosis": [
+    "Clinical Examination",
+    "Serum Retinol Assay",
+    "Ophthalmological Assessment"
+   ],
+   "treatment": [
+    "Vitamin A Supplementation",
+    "Topical Antibiotics",
+    "Nutritional Rehabilitation"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP6-starvation",
+  "name": "Starvation",
+  "etiology": [
+   "{{Inadequate food intake}}",
+   "{{Poverty and famine}}",
+   "{{Severe anorexia nervosa}}"
+  ],
+  "pathogenesis": "{{Prolonged nutritional deprivation forces the human body to exhaust available glycogen stores and shift towards lipid oxidation for primary energy production. As adipose tissue reserves become completely depleted, the body catabolises visceral and skeletal muscle proteins to sustain vital organ function. This profound protein catabolism results in widespread cellular dysfunction, electrolyte imbalances, and progressive multi-organ failure.}}",
+  "morphology": "{{Gross inspection reveals extreme cachexia with profound loss of subcutaneous fat and severe skeletal muscle wasting throughout the body. Internal organs exhibit marked atrophy, particularly the heart, liver, and gastrointestinal tract, which demonstrates mucosal flattening and villous blunting. Histological analysis of muscle tissue reveals myofibre shrinkage and interstitial edema without significant inflammatory infiltrate.}}",
+  "clinicalFeatures": "{{Affected individuals present with severe lethargy, profound weakness, prominent skeletal prominence, dry scaly skin, and sparse brittle hair. Peripheral edema frequently develops due to hypoalbuminemia and impaired renal sodium handling, masking the true extent of tissue wasting. Red flags include severe bradycardia, hypothermia, hypotension, and cardiovascular collapse indicating imminent mortality.}}",
+  "diagnosis": "{{Diagnosis relies upon comprehensive clinical evaluation revealing profound weight loss, reduced body mass index, and characteristic physical signs of nutrient deprivation. Laboratory investigations typically demonstrate hypoalbuminemia, electrolyte disturbances, ketosis, and baseline markers of multi-organ dysfunction. Functional assessments of muscle strength and immune competence further quantify the severity of the systemic catabolic state.}}",
+  "treatment": "{{Medical therapy focuses on the slow introduction of specialised oral or enteral nutritional formulations containing balanced micronutrients and macronutrients. Specific deficiencies are treated with targeted replacement therapies, such as potassium, phosphate, and essential vitamin supplements. Management of concurrent systemic infections requires appropriate antimicrobial therapy chosen with careful consideration of compromised organ reserve.}}",
+  "management": "{{Nutritional rehabilitation must be initiated cautiously using specialized refeeding protocols to prevent catastrophic electrolyte shifts known as refeeding syndrome. Continuous monitoring of serum electrolytes, fluid balance, and cardiac rhythm is mandatory during the initial phases of dietary recovery. Multidisciplinary supportive care involving dietitians, psychologists, and medical specialists is essential for long-term recovery and relapse prevention.}}",
+  "prognosis": "{{The prognosis is critically dependent on the duration and severity of the nutritional deprivation and the presence of underlying systemic illness. Early recognition and careful refeeding protocols can reverse many metabolic abnormalities and restore physical health over an extended recovery period. Advanced, irreversible multi-organ failure carries an extremely high mortality rate despite aggressive medical and nutritional support.}}",
+  "notes": "{{Strict vigilance for refeeding syndrome is paramount during the first days of nutritional reintroduction to avoid fatal cardiac arrhythmias and neurological complications. Psychological support must be integrated into the care plan, especially when starvation stems from underlying psychiatric disorders. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Inadequate Food Intake",
+    "Severe Malnutrition",
+    "Chronic Wasting Illness"
+   ],
+   "clinical": [
+    "Profound Cachexia",
+    "Muscle Wasting",
+    "Hypothermia and Bradycardia"
+   ],
+   "diagnosis": [
+    "Clinical Examination",
+    "Biochemical Profiling",
+    "Nutritional Assessment"
+   ],
+   "treatment": [
+    "Cautious Refeeding Protocols",
+    "Electrolyte Replacement",
+    "Multidisciplinary Support"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP6-starvation-PAEDS",
+  "name": "Starvation",
+  "etiology": [
+   "{{Inadequate food intake}}",
+   "{{Poverty and famine}}",
+   "{{Severe anorexia nervosa}}"
+  ],
+  "pathogenesis": "{{Prolonged nutritional deprivation forces the human body to exhaust available glycogen stores and shift towards lipid oxidation for primary energy production. As adipose tissue reserves become completely depleted, the body catabolises visceral and skeletal muscle proteins to sustain vital organ function. This profound protein catabolism results in widespread cellular dysfunction, electrolyte imbalances, and progressive multi-organ failure.}}",
+  "morphology": "{{Gross inspection reveals extreme cachexia with profound loss of subcutaneous fat and severe skeletal muscle wasting throughout the body. Internal organs exhibit marked atrophy, particularly the heart, liver, and gastrointestinal tract, which demonstrates mucosal flattening and villous blunting. Histological analysis of muscle tissue reveals myofibre shrinkage and interstitial edema without significant inflammatory infiltrate.}}",
+  "clinicalFeatures": "{{Affected individuals present with severe lethargy, profound weakness, prominent skeletal prominence, dry scaly skin, and sparse brittle hair. Peripheral edema frequently develops due to hypoalbuminemia and impaired renal sodium handling, masking the true extent of tissue wasting. Red flags include severe bradycardia, hypothermia, hypotension, and cardiovascular collapse indicating imminent mortality.}}",
+  "diagnosis": "{{Diagnosis relies upon comprehensive clinical evaluation revealing profound weight loss, reduced body mass index, and characteristic physical signs of nutrient deprivation. Laboratory investigations typically demonstrate hypoalbuminemia, electrolyte disturbances, ketosis, and baseline markers of multi-organ dysfunction. Functional assessments of muscle strength and immune competence further quantify the severity of the systemic catabolic state.}}",
+  "treatment": "{{Medical therapy focuses on the slow introduction of specialised oral or enteral nutritional formulations containing balanced micronutrients and macronutrients. Specific deficiencies are treated with targeted replacement therapies, such as potassium, phosphate, and essential vitamin supplements. Management of concurrent systemic infections requires appropriate antimicrobial therapy chosen with careful consideration of compromised organ reserve.}}",
+  "management": "{{Nutritional rehabilitation must be initiated cautiously using specialized refeeding protocols to prevent catastrophic electrolyte shifts known as refeeding syndrome. Continuous monitoring of serum electrolytes, fluid balance, and cardiac rhythm is mandatory during the initial phases of dietary recovery. Multidisciplinary supportive care involving dietitians, psychologists, and medical specialists is essential for long-term recovery and relapse prevention.}}",
+  "prognosis": "{{The prognosis is critically dependent on the duration and severity of the nutritional deprivation and the presence of underlying systemic illness. Early recognition and careful refeeding protocols can reverse many metabolic abnormalities and restore physical health over an extended recovery period. Advanced, irreversible multi-organ failure carries an extremely high mortality rate despite aggressive medical and nutritional support.}}",
+  "notes": "{{Strict vigilance for refeeding syndrome is paramount during the first days of nutritional reintroduction to avoid fatal cardiac arrhythmias and neurological complications. Psychological support must be integrated into the care plan, especially when starvation stems from underlying psychiatric disorders. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Inadequate Food Intake",
+    "Severe Malnutrition",
+    "Chronic Wasting Illness"
+   ],
+   "clinical": [
+    "Profound Cachexia",
+    "Muscle Wasting",
+    "Hypothermia and Bradycardia"
+   ],
+   "diagnosis": [
+    "Clinical Examination",
+    "Biochemical Profiling",
+    "Nutritional Assessment"
+   ],
+   "treatment": [
+    "Cautious Refeeding Protocols",
+    "Electrolyte Replacement",
+    "Multidisciplinary Support"
+   ]
+  },
+  "population": "paediatric"
  }
 ]

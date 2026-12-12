@@ -1614,5 +1614,245 @@
    ]
   },
   "population": "adult"
+ },
+ {
+  "id": "EXP6-early-childhood-caries",
+  "name": "Early childhood caries",
+  "etiology": [
+   "{{Prolonged nocturnal bottle feeding}}",
+   "{{Colonisation by cariogenic bacteria}}",
+   "{{High frequency of dietary sugar intake}}"
+  ],
+  "pathogenesis": "{{Fermentable carbohydrates are metabolised by oral bacteria into organic acids that lower plaque pH below critical levels. This acidic environment drives continuous demineralisation of tooth enamel faster than remineralisation can occur. Over time, the organic matrix of the dentine breaks down, leading to structural cavitation and pulp involvement.}}",
+  "morphology": "{{Initial lesions present as dull, chalky white spot lesions near the gingival margin that eventually progress to yellow-brown cavitations. The maxillary anterior teeth are typically affected first, followed by the primary molars as they erupt. Advanced cases show extensive coronal destruction with retained root fragments and local gingival inflammation.}}",
+  "clinicalFeatures": "{{Affected infants and toddlers present with visible tooth discolouration, surface breakdown, and sensitivity to hot, cold, or sweet foods. Severe cases involve throbbing dental pain, irritability, and refusal to feed, which can impair normal nutritional intake and weight gain. Red flags include spreading facial cellulitis, submandibular lymphadenopathy, and high fever indicating deep space infection.}}",
+  "diagnosis": "{{Clinical examination under adequate illumination reveals characteristic patterns of demineralisation and cavitation across multiple primary teeth. Dental probe examination assesses texture and integrity without exerting excessive force on fragile enamel. Intraoral radiographs may be utilised in cooperative older children to evaluate interproximal decay and periapical status.}}",
+  "treatment": "{{Intervention focuses on arresting active demineralisation through the application of topical fluoride varnish and silver diamine fluoride solutions. Restorative therapy utilises glass ionomer cements or resin composites to repair structural defects and restore tooth morphology. Pulp therapy or extractions are performed under local or general anaesthesia when irreversible pulpitis or severe destruction is present.}}",
+  "management": "{{Clinical follow-up involves regular dietary counselling for parents to reduce sugar frequency and eliminate nocturnal bottle habits. Oral hygiene reinforcement includes parental brushing with age-appropriate fluoride toothpaste twice daily. Periodic review appointments monitor the eruption of remaining primary and permanent teeth.}}",
+  "prognosis": "{{Prognosis is generally favourable when preventive measures are instituted early and active lesions are arrested or restored. Untreated disease leads to chronic pain, premature tooth loss, and potential malocclusion or ectopic eruption of permanent successors. Long-term outlook depends heavily on parental compliance and sustained dietary modification.}}",
+  "notes": "{{Early diagnosis prevents extensive destruction and reduces the need for comprehensive dental rehabilitation under general anaesthesia in young children. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Infection",
+    "Dietary Factors",
+    "Poor Hygiene"
+   ],
+   "clinical": [
+    "Dental Cavitation",
+    "Tooth Pain",
+    "Enamel Breakdown"
+   ],
+   "diagnosis": [
+    "Visual Inspection",
+    "Dental Probe",
+    "Radiography"
+   ],
+   "treatment": [
+    "Fluoride Varnish",
+    "Dental Restoration",
+    "Tooth Extraction"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP6-mandibular-fracture",
+  "name": "Mandibular fracture",
+  "etiology": [
+   "{{Blunt force facial trauma}}",
+   "{{Interpersonal violence and assaults}}",
+   "{{Motor vehicle and bicycle collisions}}"
+  ],
+  "pathogenesis": "{{High-energy mechanical impacts exceed the tensile and compressive strength of the mandibular bone tissue, causing structural failure. Because the mandible forms a closed morphological arch, a direct blow to one region frequently results in a secondary remote fracture elsewhere in the arch. Displacement of bone fragments is dictated by the directional vectors of impact and the continuous pull of attached masticatory muscles.}}",
+  "morphology": "{{Macroscopic examination reveals structural discontinuity of the cortical and cancellous bone along anatomical sites such as the symphysis, body, angle, ramus, or condyle. Associated findings often include overlying mucosal lacerations, sublingual haematomas, and step deformities along the inferior border. Soft tissue swelling and compound exposure into the oral cavity are frequently observed in fractured areas.}}",
+  "clinicalFeatures": "{{Patients typically present with severe localized pain, malocclusion of the dental arches, trismus, and inability to close the mouth properly. Sensory disturbances in the lower lip and chin indicate injury to the inferior alveolar nerve within the mandibular canal. Red flags include compromised upper airway patency due to posterior displacement of the tongue in bilateral symphyseal fractures.}}",
+  "diagnosis": "{{Panoramic radiography and computed tomography scans of the facial bones are essential to define fracture locations, displacement, and comminution. Clinical palpation reveals abnormal mobility, crepitus, and tenderness along the entire length of the mandible. Assessment of occlusion and cranial nerve function completes the diagnostic workup.}}",
+  "treatment": "{{Initial emergency stabilisation secures the airway and controls haemorrhage, followed by definitive surgical intervention using open reduction and internal fixation with titanium plates and screws. Maxillomandibular fixation utilising wires or elastic bands may be employed to restore correct dental occlusion. Prophylactic broad-spectrum antibiotics are administered when fractures communicate with the oral cavity or skin.}}",
+  "management": "{{Postoperative monitoring involves serial clinical examinations to verify stable occlusion and assess hardware integrity and nerve recovery. Soft or liquid dietary progression is maintained during initial bony healing before advancing to normal chewing. Regular outpatient reviews ensure timely removal of any intermaxillary fixation devices and monitor for signs of malunion or infection.}}",
+  "prognosis": "{{Most patients achieve complete bony union and restoration of normal masticatory function and facial symmetry following appropriate fixation. Potential complications include malocclusion, temporomandibular joint dysfunction, osteomyelitis, and permanent sensory deficit in the mental nerve distribution. Long-term functional outcome relies on anatomical reduction and strict compliance with dietary restrictions.}}",
+  "notes": "{{Evaluation must always include screening for concomitant cervical spine injuries and other facial bone fractures. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Blunt Trauma",
+    "Assault",
+    "Motor Collision"
+   ],
+   "clinical": [
+    "Malocclusion",
+    "Mandibular Pain",
+    "Trismus"
+   ],
+   "diagnosis": [
+    "Computed Tomography",
+    "Panoramic Radiograph",
+    "Clinical Palpation"
+   ],
+   "treatment": [
+    "Internal Fixation",
+    "Maxillomandibular Fixation",
+    "Antibiotic Therapy"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP6-mandibular-fracture-PAEDS",
+  "name": "Mandibular fracture",
+  "etiology": [
+   "{{Blunt force facial trauma}}",
+   "{{Interpersonal violence and assaults}}",
+   "{{Motor vehicle and bicycle collisions}}"
+  ],
+  "pathogenesis": "{{High-energy mechanical impacts exceed the tensile and compressive strength of the mandibular bone tissue, causing structural failure. Because the mandible forms a closed morphological arch, a direct blow to one region frequently results in a secondary remote fracture elsewhere in the arch. Displacement of bone fragments is dictated by the directional vectors of impact and the continuous pull of attached masticatory muscles.}}",
+  "morphology": "{{Macroscopic examination reveals structural discontinuity of the cortical and cancellous bone along anatomical sites such as the symphysis, body, angle, ramus, or condyle. Associated findings often include overlying mucosal lacerations, sublingual haematomas, and step deformities along the inferior border. Soft tissue swelling and compound exposure into the oral cavity are frequently observed in fractured areas.}}",
+  "clinicalFeatures": "{{Patients typically present with severe localized pain, malocclusion of the dental arches, trismus, and inability to close the mouth properly. Sensory disturbances in the lower lip and chin indicate injury to the inferior alveolar nerve within the mandibular canal. Red flags include compromised upper airway patency due to posterior displacement of the tongue in bilateral symphyseal fractures.}}",
+  "diagnosis": "{{Panoramic radiography and computed tomography scans of the facial bones are essential to define fracture locations, displacement, and comminution. Clinical palpation reveals abnormal mobility, crepitus, and tenderness along the entire length of the mandible. Assessment of occlusion and cranial nerve function completes the diagnostic workup.}}",
+  "treatment": "{{Initial emergency stabilisation secures the airway and controls haemorrhage, followed by definitive surgical intervention using open reduction and internal fixation with titanium plates and screws. Maxillomandibular fixation utilising wires or elastic bands may be employed to restore correct dental occlusion. Prophylactic broad-spectrum antibiotics are administered when fractures communicate with the oral cavity or skin.}}",
+  "management": "{{Postoperative monitoring involves serial clinical examinations to verify stable occlusion and assess hardware integrity and nerve recovery. Soft or liquid dietary progression is maintained during initial bony healing before advancing to normal chewing. Regular outpatient reviews ensure timely removal of any intermaxillary fixation devices and monitor for signs of malunion or infection.}}",
+  "prognosis": "{{Most patients achieve complete bony union and restoration of normal masticatory function and facial symmetry following appropriate fixation. Potential complications include malocclusion, temporomandibular joint dysfunction, osteomyelitis, and permanent sensory deficit in the mental nerve distribution. Long-term functional outcome relies on anatomical reduction and strict compliance with dietary restrictions.}}",
+  "notes": "{{Evaluation must always include screening for concomitant cervical spine injuries and other facial bone fractures. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Blunt Trauma",
+    "Assault",
+    "Motor Collision"
+   ],
+   "clinical": [
+    "Malocclusion",
+    "Mandibular Pain",
+    "Trismus"
+   ],
+   "diagnosis": [
+    "Computed Tomography",
+    "Panoramic Radiograph",
+    "Clinical Palpation"
+   ],
+   "treatment": [
+    "Internal Fixation",
+    "Maxillomandibular Fixation",
+    "Antibiotic Therapy"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP6-le-fort-fracture",
+  "name": "Le Fort fracture",
+  "etiology": [
+   "{{High-velocity motor vehicle accidents}}",
+   "{{Severe direct facial impacts}}",
+   "{{Industrial crushing injuries}}"
+  ],
+  "pathogenesis": "{{Massive kinetic energy is transmitted to the midface, overwhelming the structural buttresses formed by the maxilla, zygoma, and nasal bones. Fracture lines propagate along predetermined anatomical zones of structural weakness depending on the height and angle of the applied force vector. This results in complete or partial separation of the midfacial skeleton from the cranial base, compromising structural integrity and upper airway stability.}}",
+  "morphology": "{{Gross pathology demonstrates horizontal or pyramidal separation of the midface, involving the nasal septum, pterygoid plates, and maxillary sinus walls. Fractures are classified into three types, ranging from a floating palate in Le Fort one to craniofacial disjunction involving the zygomatic arches and frontonasal suture in Le Fort three. Substantial soft tissue oedema, ecchymosis, and submucosal haemorrhage accompany the skeletal disruption.}}",
+  "clinicalFeatures": "{{Patients present with profound midface swelling, facial asymmetry, epistaxis, and characteristic mobility of the maxilla upon gentle manipulation. Malocclusion is universal, and elongation of the face or dish-face deformity may be readily apparent. Red flags include massive haemorrhage, cerebrospinal fluid rhinorrhoea indicating cribriform plate disruption, and acute upper airway obstruction.}}",
+  "diagnosis": "{{Multidetector computed tomography with three-dimensional reconstruction provides definitive visualisation of complex midface fracture lines and displacement. Clinical assessment involves testing the mobility of the hard palate while stabilising the forehead. Comprehensive neurological and ophthalmological examinations are mandatory to rule out skull base and orbital injuries.}}",
+  "treatment": "{{Emergency management prioritises airway security, often requiring early surgical airway creation, alongside aggressive fluid resuscitation and haemorrhage control. Definitive treatment involves surgical exposure via bicoronal or transoral incisions followed by open reduction and rigid internal fixation of the midfacial buttresses. Associated dural tears or cerebrospinal fluid leaks are repaired concurrently when identified.}}",
+  "management": "{{Intensive care monitoring is frequently required in the immediate postoperative phase for airway surveillance and neurological status checks. Nutritional support is established via enteral routes until jaw function and swallowing improve sufficiently. Serial imaging evaluates the maintenance of reduction and assesses bone healing over several months.}}",
+  "prognosis": "{{Prognosis varies with the severity of associated intracranial and soft tissue injuries, though modern rigid fixation yields high rates of anatomical restoration. Potential long-term sequelae include chronic sinusitis, malocclusion, enophthalmos, and persistent trigeminal nerve paraesthesia. Multidisciplinary follow-up involving maxillofacial and ophthalmologic specialists is essential for optimal recovery.}}",
+  "notes": "{{These injuries frequently indicate severe systemic trauma requiring comprehensive trauma team activation and advanced life support protocols. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "High Energy Impact",
+    "Motor Collision",
+    "Crushing Injury"
+   ],
+   "clinical": [
+    "Midface Mobility",
+    "Epistaxis",
+    "Cranial Leak"
+   ],
+   "diagnosis": [
+    "Facial CT Scan",
+    "Clinical Examination",
+    "Reconstruction Imaging"
+   ],
+   "treatment": [
+    "Surgical Airway",
+    "Rigid Fixation",
+    "Cerebrospinal Repair"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP6-le-fort-fracture-PAEDS",
+  "name": "Le Fort fracture",
+  "etiology": [
+   "{{High-velocity motor vehicle accidents}}",
+   "{{Severe direct facial impacts}}",
+   "{{Industrial crushing injuries}}"
+  ],
+  "pathogenesis": "{{Massive kinetic energy is transmitted to the midface, overwhelming the structural buttresses formed by the maxilla, zygoma, and nasal bones. Fracture lines propagate along predetermined anatomical zones of structural weakness depending on the height and angle of the applied force vector. This results in complete or partial separation of the midfacial skeleton from the cranial base, compromising structural integrity and upper airway stability.}}",
+  "morphology": "{{Gross pathology demonstrates horizontal or pyramidal separation of the midface, involving the nasal septum, pterygoid plates, and maxillary sinus walls. Fractures are classified into three types, ranging from a floating palate in Le Fort one to craniofacial disjunction involving the zygomatic arches and frontonasal suture in Le Fort three. Substantial soft tissue oedema, ecchymosis, and submucosal haemorrhage accompany the skeletal disruption.}}",
+  "clinicalFeatures": "{{Patients present with profound midface swelling, facial asymmetry, epistaxis, and characteristic mobility of the maxilla upon gentle manipulation. Malocclusion is universal, and elongation of the face or dish-face deformity may be readily apparent. Red flags include massive haemorrhage, cerebrospinal fluid rhinorrhoea indicating cribriform plate disruption, and acute upper airway obstruction.}}",
+  "diagnosis": "{{Multidetector computed tomography with three-dimensional reconstruction provides definitive visualisation of complex midface fracture lines and displacement. Clinical assessment involves testing the mobility of the hard palate while stabilising the forehead. Comprehensive neurological and ophthalmological examinations are mandatory to rule out skull base and orbital injuries.}}",
+  "treatment": "{{Emergency management prioritises airway security, often requiring early surgical airway creation, alongside aggressive fluid resuscitation and haemorrhage control. Definitive treatment involves surgical exposure via bicoronal or transoral incisions followed by open reduction and rigid internal fixation of the midfacial buttresses. Associated dural tears or cerebrospinal fluid leaks are repaired concurrently when identified.}}",
+  "management": "{{Intensive care monitoring is frequently required in the immediate postoperative phase for airway surveillance and neurological status checks. Nutritional support is established via enteral routes until jaw function and swallowing improve sufficiently. Serial imaging evaluates the maintenance of reduction and assesses bone healing over several months.}}",
+  "prognosis": "{{Prognosis varies with the severity of associated intracranial and soft tissue injuries, though modern rigid fixation yields high rates of anatomical restoration. Potential long-term sequelae include chronic sinusitis, malocclusion, enophthalmos, and persistent trigeminal nerve paraesthesia. Multidisciplinary follow-up involving maxillofacial and ophthalmologic specialists is essential for optimal recovery.}}",
+  "notes": "{{These injuries frequently indicate severe systemic trauma requiring comprehensive trauma team activation and advanced life support protocols. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "High Energy Impact",
+    "Motor Collision",
+    "Crushing Injury"
+   ],
+   "clinical": [
+    "Midface Mobility",
+    "Epistaxis",
+    "Cranial Leak"
+   ],
+   "diagnosis": [
+    "Facial CT Scan",
+    "Clinical Examination",
+    "Reconstruction Imaging"
+   ],
+   "treatment": [
+    "Surgical Airway",
+    "Rigid Fixation",
+    "Cerebrospinal Repair"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP6-submandibular-space-infection",
+  "name": "Submandibular space infection",
+  "etiology": [
+   "{{Odontogenic infection from lower molar teeth}}",
+   "{{Submandibular sialadenitis or duct obstruction}}",
+   "{{Local penetrating trauma or infected cysts}}"
+  ],
+  "pathogenesis": "{{Pathogenic bacteria from a dental focus erode through cortical bone and enter the submandibular fascial space bounded by the mylohyoid muscle. The infection spreads rapidly through contiguous loose connective tissue planes, potentially crossing into neighbouring deep fascial spaces of the neck. This inflammatory cascade leads to microvascular thrombosis, tissue ischaemia, necrosis, and purulent abscess formation.}}",
+  "morphology": "{{Gross inspection shows tense, erythematous, and warm swelling in the submandibular triangle with effacement of normal neck contours. Incision or aspiration reveals extensive suppurative necrosis, purulent exudate, and gelatinous oedema infiltrating the platysma and deep muscular layers. Histopathology demonstrates acute inflammatory cell infiltration, extensive fibrin deposition, and bacterial colonies within necrotic tissue foci.}}",
+  "clinicalFeatures": "{{Patients present with rapidly progressive submandibular swelling, severe localized pain, dysphagia, odynophagia, and trismus due to pterygoid muscle irritation. Fever, tachycardia, and systemic toxicity are frequently observed as the infection advances. Red flags include drooling, muffled voice, tongue elevation, and inspiratory stridor indicating impending airway compromise.}}",
+  "diagnosis": "{{Contrast-enhanced computed tomography of the neck delineates the exact anatomical extent of fluid collections and gas-forming phlegmon. Clinical examination assesses airway patency, floor of mouth elevation, and cranial nerve integrity. Laboratory investigations reveal marked leucocytosis with a left shift and elevated inflammatory markers such as C-reactive protein.}}",
+  "treatment": "{{Immediate intravenous broad-spectrum antibiotic therapy targeting oral flora is initiated alongside urgent surgical consultation for airway evaluation. Surgical drainage via extraoral incisions is performed to decompress fascial spaces and evacuate purulent collections. Dental extractions or treatment of the primary odontogenic source must be executed once the patient is stabilised.}}",
+  "management": "{{Close monitoring in a high-dependency or intensive care unit is mandatory until airway stability is definitively assured. Serial wound inspections, dressing changes, and management of surgical drains are conducted daily. Nutritional support is maintained via enteral tubes until swallowing function recovers fully.}}",
+  "prognosis": "{{Prompt surgical drainage and targeted antimicrobial therapy generally result in complete recovery without permanent sequelae. Delayed intervention can precipitate catastrophic complications such as mediastinitis, Ludwig angina, septic shock, and airway asphyxiation. Long-term outcomes depend upon early recognition and eradication of the underlying dental source.}}",
+  "notes": "{{Airway management can be exceptionally challenging due to anatomical distortion and should be handled by experienced personnel. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Dental Abscess",
+    "Salivary Infection",
+    "Penetrating Trauma"
+   ],
+   "clinical": [
+    "Neck Swelling",
+    "Dysphagia",
+    "Trismus"
+   ],
+   "diagnosis": [
+    "Neck CT Scan",
+    "Blood Test",
+    "Clinical Assessment"
+   ],
+   "treatment": [
+    "Surgical Drainage",
+    "Intravenous Antibiotics",
+    "Dental Extraction"
+   ]
+  },
+  "population": "adult"
  }
 ]

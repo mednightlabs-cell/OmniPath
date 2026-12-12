@@ -2051,5 +2051,165 @@
    ]
   },
   "population": "adult"
+ },
+ {
+  "id": "EXP6-penile-gangrene",
+  "name": "Penile gangrene",
+  "etiology": [
+   "{{Fournier gangrene infection}}",
+   "{{Vascular occlusion thrombosis}}",
+   "{{Severe local trauma}}"
+  ],
+  "pathogenesis": "{{Rapidly progressive necrotizing fasciitis or acute arterial thrombosis leads to severe ischemia, microvascular thrombosis, and tissue necrosis of the penile structures. Synergistic polymicrobial flora produce enzymes and toxins that rapidly dissect along fascial planes, causing widespread tissue destruction and systemic toxicity. Uncontrolled diabetes mellitus and immunocompromised states significantly impair microvascular perfusion and leukocyte response, accelerating tissue demise.}}",
+  "morphology": "{{Grossly, the affected penile tissue exhibits dark purple to black discolouration, extensive tissue sloughing, and foul-smelling purulent exudate with crepitus indicating subcutaneous gas. Histopathology reveals widespread coagulative necrosis, acute inflammatory cell infiltration of the dermis and subcutaneous fat, and thrombosed microvessels containing bacterial colonies. Surrounding viable margins show intense oedema, haemorrhage, and thrombosis of larger dermal vessels.}}",
+  "clinicalFeatures": "{{Patients present with excruciating penile pain followed by rapid swelling, erythema, and progressive blackening of the skin and underlying tissues. Systemic signs include high fever, tachycardia, hypotension, and septic shock, representing critical red flags requiring immediate intervention. Urinary retention and urethral necrosis may also develop, necessitating urgent urinary diversion.}}",
+  "diagnosis": "{{Diagnosis is primarily clinical, supported by rapid assessment of systemic toxicity, characteristic cutaneous findings, and crepitus on palpation. Urgent laboratory investigations reveal leukocytosis, severe electrolyte abnormalities, and elevated inflammatory markers indicative of severe sepsis. Imaging such as ultrasound or computed tomography helps identify deep fascial gas and extent of necrosis without delaying surgical exploration.}}",
+  "treatment": "{{Management requires emergent and aggressive surgical debridement of all necrotic tissue, repeated serial explorations, and broad-spectrum intravenous antimicrobial therapy covering polymicrobial pathogens. Hemodynamic resuscitation with intravenous fluids and vasopressors is essential to manage septic shock. Hyperbaric oxygen therapy is occasionally employed as an adjunct to inhibit anaerobic bacterial proliferation and promote wound healing.}}",
+  "management": "{{Intensive care unit monitoring is mandatory for patients presenting with sepsis and multiorgan dysfunction syndrome. Wound management requires specialized dressing changes, negative pressure wound therapy, and eventual reconstructive urological surgery once infection is controlled. Psychological support and counselling are critical components of long-term post-recovery management due to significant body image alteration. Needs-review.}}",
+  "prognosis": "{{Penile gangrene carries a grave prognosis with high morbidity and mortality if not managed as a surgical emergency. Immediate broad-spectrum intravenous antibiotics, aggressive resuscitation, and urgent surgical debridement or partial penectomy are required to halt rapidly spreading tissue necrosis and systemic sepsis. Long-term outcomes frequently include significant anatomical loss, chronic pain, and profound psychological distress requiring psychiatric support and penile reconstructive surgery. Underlying comorbidities such as diabetes mellitus heavily influence overall survival and recovery trajectories.}}",
+  "notes": "{{Penile gangrene is a surgical emergency involving tissue necrosis that is frequently associated with Fournier gangrene or severe vascular compromise. Urgent broad-spectrum antimicrobial therapy and extensive surgical debridement are vital to control infection and limit tissue loss. Prompt urological consultation is mandatory upon clinical recognition. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Necrotizing Fasciitis",
+    "Vascular Thrombosis",
+    "Severe Trauma"
+   ],
+   "clinical": [
+    "Extreme Pain",
+    "Tissue Blackening",
+    "Septic Shock"
+   ],
+   "diagnosis": [
+    "Clinical Examination",
+    "Sepsis Lab Panel",
+    "Fascial Imaging"
+   ],
+   "treatment": [
+    "Surgical Debridement",
+    "Broad Antimicrobials",
+    "Wound Reconstruction"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP6-testicular-infarction",
+  "name": "Testicular infarction",
+  "etiology": [
+   "{{Testicular torsion}}",
+   "{{Epididymo-orchitis complications}}",
+   "{{Trauma to the scrotum}}"
+  ],
+  "pathogenesis": "{{Ischaemic necrosis of the testicular parenchyma occurs due to sudden interruption of arterial blood supply, most commonly via spermatic cord twisting. Prolonged venous stasis leads to severe capillary congestion, interstitial oedema, and eventual microvascular thrombosis. Without prompt restoration of perfusion, irreversible parenchymal cell death ensues.}}",
+  "morphology": "{{Gross examination reveals a dark blue to black, swollen, and haemorrhagic necrotic testis. Histopathology demonstrates widespread coagulative necrosis of seminiferous tubules alongside interstitial haemorrhage, neutrophil infiltration, and complete absence of viable spermatogenic cells.}}",
+  "clinicalFeatures": "{{Patients typically present with sudden, severe unilateral scrotal pain accompanied by nausea and vomiting. Physical examination reveals a high-riding, horizontally disposed testis with exquisite tenderness and absent cremasteric reflex. Advanced cases feature a firm, cold scrotum with overlying erythema and skin discolouration.}}",
+  "diagnosis": "{{Diagnosis is primarily clinical but confirmed using colour Doppler ultrasound demonstrating absent or severely diminished intratesticular blood flow. Emergency surgical exploration serves as the definitive diagnostic and therapeutic modality when torsion cannot be definitively excluded.}}",
+  "treatment": "{{Immediate surgical detorsion and orchidopexy are performed if viability is confirmed, or radical orchiectomy if necrosis is established. Analgesics and broad-spectrum antibiotics are administered alongside surgical intervention when infection is suspected.}}",
+  "management": "{{Postoperative monitoring focuses on wound healing, pain control, and psychological support regarding body image and potential fertility impacts. Regular outpatient follow-up ensures the contralateral testis remains healthy and adequately fixed.}}",
+  "prognosis": "{{Prognosis depends heavily on the duration of ischaemia prior to surgical intervention. Delayed presentation almost universally results in complete loss of endocrine and exocrine function of the affected testis.}}",
+  "notes": "{{Early recognition is critical to salvage threatened testicular tissue and preserve future reproductive potential. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Vascular Occlusion",
+    "Infectious Complication",
+    "Physical Trauma"
+   ],
+   "clinical": [
+    "Acute Scrotal Pain",
+    "Absent Reflex",
+    "Gastrointestinal Upset"
+   ],
+   "diagnosis": [
+    "Doppler Ultrasound",
+    "Clinical Evaluation",
+    "Surgical Exploration"
+   ],
+   "treatment": [
+    "Emergency Surgery",
+    "Orchidectomy Procedure",
+    "Analgesic Therapy"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP6-testicular-infarction-PAEDS",
+  "name": "Testicular infarction",
+  "etiology": [
+   "{{Testicular torsion}}",
+   "{{Epididymo-orchitis complications}}",
+   "{{Trauma to the scrotum}}"
+  ],
+  "pathogenesis": "{{Ischaemic necrosis of the testicular parenchyma occurs due to sudden interruption of arterial blood supply, most commonly via spermatic cord twisting. Prolonged venous stasis leads to severe capillary congestion, interstitial oedema, and eventual microvascular thrombosis. Without prompt restoration of perfusion, irreversible parenchymal cell death ensues.}}",
+  "morphology": "{{Gross examination reveals a dark blue to black, swollen, and haemorrhagic necrotic testis. Histopathology demonstrates widespread coagulative necrosis of seminiferous tubules alongside interstitial haemorrhage, neutrophil infiltration, and complete absence of viable spermatogenic cells.}}",
+  "clinicalFeatures": "{{Patients typically present with sudden, severe unilateral scrotal pain accompanied by nausea and vomiting. Physical examination reveals a high-riding, horizontally disposed testis with exquisite tenderness and absent cremasteric reflex. Advanced cases feature a firm, cold scrotum with overlying erythema and skin discolouration.}}",
+  "diagnosis": "{{Diagnosis is primarily clinical but confirmed using colour Doppler ultrasound demonstrating absent or severely diminished intratesticular blood flow. Emergency surgical exploration serves as the definitive diagnostic and therapeutic modality when torsion cannot be definitively excluded.}}",
+  "treatment": "{{Immediate surgical detorsion and orchidopexy are performed if viability is confirmed, or radical orchiectomy if necrosis is established. Analgesics and broad-spectrum antibiotics are administered alongside surgical intervention when infection is suspected.}}",
+  "management": "{{Postoperative monitoring focuses on wound healing, pain control, and psychological support regarding body image and potential fertility impacts. Regular outpatient follow-up ensures the contralateral testis remains healthy and adequately fixed.}}",
+  "prognosis": "{{Prognosis depends heavily on the duration of ischaemia prior to surgical intervention. Delayed presentation almost universally results in complete loss of endocrine and exocrine function of the affected testis.}}",
+  "notes": "{{Early recognition is critical to salvage threatened testicular tissue and preserve future reproductive potential. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Vascular Occlusion",
+    "Infectious Complication",
+    "Physical Trauma"
+   ],
+   "clinical": [
+    "Acute Scrotal Pain",
+    "Absent Reflex",
+    "Gastrointestinal Upset"
+   ],
+   "diagnosis": [
+    "Doppler Ultrasound",
+    "Clinical Evaluation",
+    "Surgical Exploration"
+   ],
+   "treatment": [
+    "Emergency Surgery",
+    "Orchidectomy Procedure",
+    "Analgesic Therapy"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP6-penile-strangulation",
+  "name": "Penile strangulation",
+  "etiology": [
+   "{{Application of constricting rings for sexual enhancement}}",
+   "{{Psychiatric or cognitive impairment}}",
+   "{{Accidental entrapment by domestic objects}}"
+  ],
+  "pathogenesis": "{{A foreign constricting object placed around the shaft obstructs venous and lymphatic return while initially preserving arterial inflow. This leads to profound distal congestion, severe oedema, and progressive compartment syndrome of the corpora cavernosa. Subsequent arterial occlusion culminates in profound tissue ischaemia and necrosis.}}",
+  "morphology": "{{Examination shows marked distal oedema, purplish cyanosis, and superficial ulceration or deep lacerations at the site of the constricting device. Histopathology reveals intense vascular congestion, interstitial haemorrhage, and severe ischaemic necrosis of the skin and underlying erectile tissue.}}",
+  "clinicalFeatures": "{{Affected individuals present with penile pain, significant swelling, and inability to achieve detumescence or urinate. Patients frequently report a history of placing a metal, plastic, or glass ring around the shaft for prolonged periods. Red flags include skin ulceration, purulence, and frank gangrene indicating impending tissue loss.}}",
+  "diagnosis": "{{Diagnosis relies upon direct physical examination revealing the presence of a foreign object and associated distal complications. Imaging such as plain radiography or computed tomography may be utilised to identify and locate radiopaque or non-radiopaque rings.}}",
+  "treatment": "{{Immediate removal of the constricting device using specialised cutting tools or orthopaedic saws is mandatory. Broad-spectrum antibiotics, tetanus prophylaxis, and urinary catheterisation are initiated to prevent infection and manage retention.}}",
+  "management": "{{Post-removal care requires close inpatient observation of skin viability, aggressive wound care, and urological follow-up for potential stricture formation. Psychiatric evaluation and counselling are essential when self-harm or psychiatric illness contributed to the presentation.}}",
+  "prognosis": "{{Long-term outlook depends on the duration of strangulation and the degree of underlying tissue ischaemia. While many recover fully after prompt removal, severe cases can result in permanent erectile dysfunction or partial amputation.}}",
+  "notes": "{{Multidisciplinary involvement is often required to address both the acute surgical emergency and underlying behavioural factors. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Foreign Object",
+    "Psychiatric Condition",
+    "Sexual Enhancement"
+   ],
+   "clinical": [
+    "Penile Oedema",
+    "Urinary Retention",
+    "Severe Pain"
+   ],
+   "diagnosis": [
+    "Physical Examination",
+    "Radiological Imaging",
+    "Urological Assessment"
+   ],
+   "treatment": [
+    "Device Removal",
+    "Antibiotic Therapy",
+    "Urinary Catheterisation"
+   ]
+  },
+  "population": "adult"
  }
 ]

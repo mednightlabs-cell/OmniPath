@@ -2347,5 +2347,365 @@
    ]
   },
   "population": "paediatric"
+ },
+ {
+  "id": "EXP6-tuberculous-otitis-media",
+  "name": "Tuberculous otitis media",
+  "etiology": [
+   "{{Mycobacterium tuberculosis infection via Eustachian tube reflux}}",
+   "{{Haematogenous dissemination from active pulmonary or extrapulmonary tuberculosis}}",
+   "{{Exogenous tympanic membrane inoculation via contaminated water or instruments}}"
+  ],
+  "pathogenesis": "{{Mycobacterium tuberculosis enters the middle ear cleft primarily through the Eustachian tube via aspiration of infected sputum or retrograde spread, or less commonly through haematogenous seeding or direct tympanic perforation. The bacilli settle in the middle ear mucosa, provoking a chronic granulomatous inflammatory cascade characterized by caseating granulomas, macrophage recruitment, and Langhans giant cells. The indolent granulomatous process causes mucosal oedema, avascular caseation necrosis, and painless erosion of the tympanic membrane, often producing multiple perforations that coalesce into a total defect. Progressive disease leads to widespread bone destruction, erosive ossicular necroses, labyrinthitis, and facial nerve canal dehiscence.}}",
+  "morphology": "{{Histological examination of middle ear granulation tissue demonstrates classic caseating necrotising granulomas composed of epithelioid histiocytes, Langhans multinucleated giant cells, and a surrounding cuff of lymphocytes. Acid fast bacilli may be demonstrated on Ziehl Neelsen or auramine rhodamine staining, though bacterial density is often low. Otoscopy characteristically reveals pale, exuberant, watery granulation tissue filling the middle ear cleft, multiple classical tympanic membrane perforations that frequently coalesce, and extensive necrosis of the malleus and incus bones.}}",
+  "clinicalFeatures": "{{The classical clinical presentation is characterised by the triad of painless, persistent, foul smelling otorrhoea refractory to conventional topical and systemic broad spectrum antibacterial therapies. Severe, disproportionately early mixed or sensorineural hearing loss occurs due to labyrinthine invasion or profound middle ear destruction. Peripheral lower motor neuron facial nerve palsy is a hallmark complication that can arise early in the disease course. Red flags include sudden severe vertigo, complete profound deafness, facial muscle weakness, and features of intracranial extension such as headache, vomiting, and meningism.}}",
+  "diagnosis": "{{Diagnosis requires high clinical suspicion in cases of chronic non healing suppurative otitis media unresponsive to standard antibiotics. Middle ear discharge or granulation tissue biopsies should be subjected to acid fast bacillus smear microscopy, mycobacterial culture, and nucleic acid amplification testing such as polymerase chain reaction assays. High resolution computed tomography of the temporal bones reveals soft tissue attenuation filling the middle ear and mastoid air cells, extensive bony erosion of the ossicles and otic capsule, and lack of mastoid sclerosis. Chest radiography and sputum examination are mandatory to identify concomitant active pulmonary tuberculosis.}}",
+  "treatment": "{{Standard multi agent antituberculous chemotherapy forms the cornerstone of management, typically comprising an initial four drug regimen of rifampicin, isoniazid, pyrazinamide, and ethambutol, followed by a continuation phase of rifampicin and isoniazid. Topical and systemic corticosteroids may be considered adjunctively when acute facial neuropathy or marked labyrinthitis threatens permanent neural injury. Surgical intervention is primarily diagnostic via examination under anaesthesia and tissue biopsy. Therapeutic surgical debridement, mastoidectomy, or facial nerve decompression is reserved for cases with bony sequestration, abscess formation, failed medical therapy, or progressive neurological compromise.}}",
+  "management": "{{Care necessitates close collaboration between otolaryngologists, infectious disease specialists, and public health tuberculosis services. Serial audiometry and vestibular testing assess functional auditory recovery and detect potential drug related ototoxicity, particularly if aminoglycosides are employed in drug resistant scenarios. Directly observed therapy is implemented to ensure complete treatment compliance. Longitudinal otoscopic surveillance monitors resolution of middle ear granulation and confirms eradication of active infection before considering elective reconstructive tympanoplasty.}}",
+  "prognosis": "{{Early diagnosis and timely administration of antituberculous chemotherapy usually arrest mucosal disease and prevent fatal intracranial complications. However, permanent auditory sequelae are very common, with residual profound sensorineural or conductive hearing loss affecting most patients. Facial nerve paralysis often improves if multi agent chemotherapy is commenced promptly, but long standing pre treatment denervation carries a poor functional recovery rate. Elective tympanoplasty can be successful for restoring structural integrity once the infection is thoroughly eradicated.}}",
+  "notes": "{{Painless otorrhoea with pale granulations, multiple perforations, and early facial nerve palsy strongly suggests this entity. Nucleic acid amplification of biopsy tissue is crucial given low smear sensitivity. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Mycobacterium Tuberculosis Infection",
+    "Eustachian Tubal Reflux",
+    "Haematogenous Dissemination"
+   ],
+   "clinical": [
+    "Painless Otorrhoea",
+    "Facial Nerve Palsy",
+    "Severe Hearing Loss"
+   ],
+   "diagnosis": [
+    "Mycobacterial Polymerase Chain Reaction",
+    "Granulation Tissue Biopsy",
+    "Temporal Bone Tomography"
+   ],
+   "treatment": [
+    "Antituberculous Chemotherapy",
+    "Surgical Mastoid Debridement",
+    "Adjunctive Systemic Corticosteroids"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP6-tuberculous-otitis-media-PAEDS",
+  "name": "Tuberculous otitis media",
+  "etiology": [
+   "{{Mycobacterium tuberculosis infection via Eustachian tube reflux}}",
+   "{{Haematogenous dissemination from active pulmonary or extrapulmonary tuberculosis}}",
+   "{{Exogenous tympanic membrane inoculation via contaminated water or instruments}}"
+  ],
+  "pathogenesis": "{{Mycobacterium tuberculosis enters the middle ear cleft primarily through the Eustachian tube via aspiration of infected sputum or retrograde spread, or less commonly through haematogenous seeding or direct tympanic perforation. The bacilli settle in the middle ear mucosa, provoking a chronic granulomatous inflammatory cascade characterized by caseating granulomas, macrophage recruitment, and Langhans giant cells. The indolent granulomatous process causes mucosal oedema, avascular caseation necrosis, and painless erosion of the tympanic membrane, often producing multiple perforations that coalesce into a total defect. Progressive disease leads to widespread bone destruction, erosive ossicular necroses, labyrinthitis, and facial nerve canal dehiscence.}}",
+  "morphology": "{{Histological examination of middle ear granulation tissue demonstrates classic caseating necrotising granulomas composed of epithelioid histiocytes, Langhans multinucleated giant cells, and a surrounding cuff of lymphocytes. Acid fast bacilli may be demonstrated on Ziehl Neelsen or auramine rhodamine staining, though bacterial density is often low. Otoscopy characteristically reveals pale, exuberant, watery granulation tissue filling the middle ear cleft, multiple classical tympanic membrane perforations that frequently coalesce, and extensive necrosis of the malleus and incus bones.}}",
+  "clinicalFeatures": "{{The classical clinical presentation is characterised by the triad of painless, persistent, foul smelling otorrhoea refractory to conventional topical and systemic broad spectrum antibacterial therapies. Severe, disproportionately early mixed or sensorineural hearing loss occurs due to labyrinthine invasion or profound middle ear destruction. Peripheral lower motor neuron facial nerve palsy is a hallmark complication that can arise early in the disease course. Red flags include sudden severe vertigo, complete profound deafness, facial muscle weakness, and features of intracranial extension such as headache, vomiting, and meningism.}}",
+  "diagnosis": "{{Diagnosis requires high clinical suspicion in cases of chronic non healing suppurative otitis media unresponsive to standard antibiotics. Middle ear discharge or granulation tissue biopsies should be subjected to acid fast bacillus smear microscopy, mycobacterial culture, and nucleic acid amplification testing such as polymerase chain reaction assays. High resolution computed tomography of the temporal bones reveals soft tissue attenuation filling the middle ear and mastoid air cells, extensive bony erosion of the ossicles and otic capsule, and lack of mastoid sclerosis. Chest radiography and sputum examination are mandatory to identify concomitant active pulmonary tuberculosis.}}",
+  "treatment": "{{Standard multi agent antituberculous chemotherapy forms the cornerstone of management, typically comprising an initial four drug regimen of rifampicin, isoniazid, pyrazinamide, and ethambutol, followed by a continuation phase of rifampicin and isoniazid. Topical and systemic corticosteroids may be considered adjunctively when acute facial neuropathy or marked labyrinthitis threatens permanent neural injury. Surgical intervention is primarily diagnostic via examination under anaesthesia and tissue biopsy. Therapeutic surgical debridement, mastoidectomy, or facial nerve decompression is reserved for cases with bony sequestration, abscess formation, failed medical therapy, or progressive neurological compromise.}}",
+  "management": "{{Care necessitates close collaboration between otolaryngologists, infectious disease specialists, and public health tuberculosis services. Serial audiometry and vestibular testing assess functional auditory recovery and detect potential drug related ototoxicity, particularly if aminoglycosides are employed in drug resistant scenarios. Directly observed therapy is implemented to ensure complete treatment compliance. Longitudinal otoscopic surveillance monitors resolution of middle ear granulation and confirms eradication of active infection before considering elective reconstructive tympanoplasty.}}",
+  "prognosis": "{{Early diagnosis and timely administration of antituberculous chemotherapy usually arrest mucosal disease and prevent fatal intracranial complications. However, permanent auditory sequelae are very common, with residual profound sensorineural or conductive hearing loss affecting most patients. Facial nerve paralysis often improves if multi agent chemotherapy is commenced promptly, but long standing pre treatment denervation carries a poor functional recovery rate. Elective tympanoplasty can be successful for restoring structural integrity once the infection is thoroughly eradicated.}}",
+  "notes": "{{Painless otorrhoea with pale granulations, multiple perforations, and early facial nerve palsy strongly suggests this entity. Nucleic acid amplification of biopsy tissue is crucial given low smear sensitivity. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Mycobacterium Tuberculosis Infection",
+    "Eustachian Tubal Reflux",
+    "Haematogenous Dissemination"
+   ],
+   "clinical": [
+    "Painless Otorrhoea",
+    "Facial Nerve Palsy",
+    "Severe Hearing Loss"
+   ],
+   "diagnosis": [
+    "Mycobacterial Polymerase Chain Reaction",
+    "Granulation Tissue Biopsy",
+    "Temporal Bone Tomography"
+   ],
+   "treatment": [
+    "Antituberculous Chemotherapy",
+    "Surgical Mastoid Debridement",
+    "Adjunctive Systemic Corticosteroids"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP6-necrotising-otitis-externa",
+  "name": "Necrotising otitis externa",
+  "etiology": [
+   "{{Pseudomonas aeruginosa infection of the external auditory canal}}",
+   "{{Underlying poorly controlled diabetes mellitus}}",
+   "{{Systemic immunocompromised status including human immunodeficiency virus infection}}"
+  ],
+  "pathogenesis": "{{Necrotising or malignant otitis externa begins as a simple external canal infection that breaches the cartilaginous bony junction of the canal floor via the fissures of Santorini. Pseudomonas aeruginosa produces virulent exotoxins, elastases, and collagenases that degrade tissue barriers, inducing a severe necrotising vasculitis and microvascular thrombosis. The infection spreads relentlessly into the subtemporal soft tissues, mastoid bone, and petrous apex, establishing progressive skull base osteomyelitis. Extension into the stylomastoid foramen and jugular foramen leads to progressive cranial neuropathies, particularly involving the facial, glossopharyngeal, vagus, and accessory nerves.}}",
+  "morphology": "{{Gross otoscopy reveals extensive ulceration and deep necrosis of the external auditory canal epithelium with hallmark red, polypoid granulation tissue situated at the bony cartilaginous junction. Histopathological examination shows marked acute and chronic inflammatory infiltration, necrotic debris, granulation tissue, and bacterial colonies invading surrounding fibrocartilage. Temporal bone specimens demonstrate suppurative bone resorption, osteonecrosis, marrow space microabscesses, and obliterative endarteritis of local feeding arterioles.}}",
+  "clinicalFeatures": "{{The cardinal symptom is deep, excruciating, nocturnal temporal or periauricular otalgia that is characteristically disproportionate to visual physical findings and unresponsive to simple analgesia. Patients report persistent, purulent, foul smelling otorrhoea, severe canal oedema, and progressive conductive or mixed hearing loss. The appearance of lower motor neuron facial nerve palsy heralds skull base osteomyelitis and involvement of the stylomastoid foramen. Red flags include lower cranial nerve palsies manifesting as dysphagia, hoarseness, shoulder droop, trismus, and features of intracranial extension such as sigmoid sinus thrombosis or meningitis.}}",
+  "diagnosis": "{{Direct visualization of granulation tissue at the floor of the external auditory canal in an elderly diabetic or immunocompromised patient strongly supports the diagnosis. Swab cultures and tissue biopsies of the granulation tissue must be obtained to isolate Pseudomonas aeruginosa, determine antimicrobial sensitivities, and exclude squamous cell carcinoma of the ear canal. High resolution computed tomography of the temporal bone demonstrates bony erosion and cortical disruption of the canal and skull base. Gallium or technetium bone scintigraphy or magnetic resonance imaging evaluates the extent of osteomyelitis, deep soft tissue inflammation, and response to prolonged therapy. Elevated inflammatory markers, such as erythrocyte sedimentation rate and C reactive protein, serve as vital baseline metrics.}}",
+  "treatment": "{{Long term targeted intravenous and high dose oral antipseudomonal antibacterial therapy forms the mainstay of medical treatment, typically utilizing ciprofloxacin, ceftazidime, cefepime, piperacillin tazobactam, or meropenem based on microbiological susceptibility. Strict glycaemic control is concurrently established through optimized insulin therapy. Hyperbaric oxygen therapy is frequently utilized as an adjunctive treatment to improve tissue oxygenation, enhance leukocyte bactericidal function, and stimulate neovascularisation in ischaemic bone. Formal radical surgical debridement is generally avoided, though local canal microtoilette and excision of necrotic granulation tissue are performed to facilitate topical drainage.}}",
+  "management": "{{Therapy requires prolonged administration spanning many weeks to several months, with treatment duration guided by clinical symptom resolution and normalization of inflammatory markers such as erythrocyte sedimentation rate. Serial magnetic resonance imaging or gallium scanning is conducted to verify resolution of skull base osteomyelitis prior to antibiotic cessation. Intensive diabetes education and diabetic diet optimization prevent recurrent microvascular vulnerability. Multidisciplinary oversight incorporates otolaryngology, infectious diseases, endocrinology, and speech therapy for cranial nerve related swallowing disorders.}}",
+  "prognosis": "{{Prognosis has improved markedly with the introduction of antipseudomonal fluoroquinolones and advanced cross sectional imaging, yet the condition remains potentially lethal in frail individuals. Mortality increases substantially once multiple cranial nerve palsies, jugular foramen syndrome, or intracranial complications such as dural sinus thrombosis develop. Facial nerve paralysis carries a variable recovery outlook, with incomplete return of function in approximately half of affected patients. Relapse is not uncommon if antibiotic courses are prematurely terminated before complete radiological and inflammatory marker resolution.}}",
+  "notes": "{{Granulation tissue at the bony cartilaginous junction in an elderly diabetic patient with nocturnal otalgia is pathognomonic. The term malignant otitis externa is an older clinical synonym denoting its aggressive infectious behaviour. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Pseudomonas Aeruginosa",
+    "Diabetes Mellitus",
+    "Immunocompromised State"
+   ],
+   "clinical": [
+    "Severe Nocturnal Otalgia",
+    "Canal Granulation Tissue",
+    "Facial Nerve Palsy"
+   ],
+   "diagnosis": [
+    "High Resolution Tomography",
+    "Bacterial Culture",
+    "Elevated Erythrocyte Sedimentation"
+   ],
+   "treatment": [
+    "Systemic Antipseudomonal Antibiotics",
+    "Strict Glycaemic Control",
+    "Hyperbaric Oxygen Therapy"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP6-auricular-haematoma",
+  "name": "Auricular haematoma",
+  "etiology": [
+   "{{Blunt trauma to the auricle}}",
+   "{{Contact sports participation}}",
+   "{{Physical altercations or assaults}}"
+  ],
+  "pathogenesis": "{{Shearing forces separate the perichondrium from the underlying auricular cartilage, disrupting the direct blood supply. This vascular disruption leads to an accumulation of blood within the potential space. If evacuation is delayed, the deprived cartilage undergoes necrosis and subsequent disorganized fibrosis, causing permanent structural deformity known as cauliflower ear.}}",
+  "morphology": "{{Examination reveals a tense, fluctuant, tender swelling of the anterior auricle that typically obscures the normal anatomical landmarks such as the scafa and concha. The overlying skin may appear erythematous or ecchymotic depending on the age of the injury. Chronic untreated lesions demonstrate firm, thickened fibrous tissue replacing normal cartilage contours.}}",
+  "clinicalFeatures": "{{Patients present with localized pain, swelling, and a feeling of fullness in the ear following direct trauma. Red flags include signs of overlying skin necrosis, severe throbbing pain suggesting infection, or associated head injury symptoms. Secondary involvement of the external auditory canal may occasionally lead to mild conductive hearing loss.}}",
+  "diagnosis": "{{Diagnosis is primarily clinical, established through a thorough history of recent trauma and physical examination revealing the characteristic fluctuant auricular swelling. Aspiration with a fine needle can be performed to confirm the presence of blood when the presentation is ambiguous. Computed tomography imaging of the facial skeleton may be considered if concomitant structural facial fractures are suspected.}}",
+  "treatment": "{{Immediate management requires prompt evacuation of the haematoma via incision and drainage or needle aspiration under local anaesthesia. Following evacuation, continuous pressure must be applied to the anterior and posterior surfaces of the auricle using a conforming bolster suture dressing to prevent reaccumulation. Systemic antibiotics should be administered to prevent suppurative perichondritis given the risk of cartilage infection.}}",
+  "management": "{{Patients must be closely monitored for recurrence of the haematoma and signs of local infection during the initial post-procedural days. The pressure dressing and any sutures are typically removed after several days with subsequent inspection of the cartilage. Contact sports and strenuous physical activities should be strictly prohibited until complete healing is confirmed.}}",
+  "prognosis": "{{Prognosis is generally excellent when prompt and meticulous evacuation combined with pressure dressings is executed. Delays in treatment significantly increase the likelihood of permanent cartilage necrosis and cauliflower ear deformity. Long-term aesthetic and functional outcomes depend heavily on preventing reaccumulation and avoiding secondary infection.}}",
+  "notes": "{{Careful follow-up is essential to ensure the bolster dressing maintains adequate uniform pressure without causing skin pressure necrosis. Any signs of spreading erythema or increasing pain warrant urgent reassessment for perichondritis. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Blunt Trauma",
+    "Contact Sports",
+    "Physical Assault"
+   ],
+   "clinical": [
+    "Auricular Swelling",
+    "Fluctuant Mass",
+    "Ear Pain"
+   ],
+   "diagnosis": [
+    "Clinical Examination",
+    "Fine Needle Aspiration",
+    "Trauma History"
+   ],
+   "treatment": [
+    "Incision And Drainage",
+    "Bolster Sutures",
+    "Antibiotic Therapy"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP6-auricular-haematoma-PAEDS",
+  "name": "Auricular haematoma",
+  "etiology": [
+   "{{Blunt trauma to the auricle}}",
+   "{{Contact sports participation}}",
+   "{{Physical altercations or assaults}}"
+  ],
+  "pathogenesis": "{{Shearing forces separate the perichondrium from the underlying auricular cartilage, disrupting the direct blood supply. This vascular disruption leads to an accumulation of blood within the potential space. If evacuation is delayed, the deprived cartilage undergoes necrosis and subsequent disorganized fibrosis, causing permanent structural deformity known as cauliflower ear.}}",
+  "morphology": "{{Examination reveals a tense, fluctuant, tender swelling of the anterior auricle that typically obscures the normal anatomical landmarks such as the scafa and concha. The overlying skin may appear erythematous or ecchymotic depending on the age of the injury. Chronic untreated lesions demonstrate firm, thickened fibrous tissue replacing normal cartilage contours.}}",
+  "clinicalFeatures": "{{Patients present with localized pain, swelling, and a feeling of fullness in the ear following direct trauma. Red flags include signs of overlying skin necrosis, severe throbbing pain suggesting infection, or associated head injury symptoms. Secondary involvement of the external auditory canal may occasionally lead to mild conductive hearing loss.}}",
+  "diagnosis": "{{Diagnosis is primarily clinical, established through a thorough history of recent trauma and physical examination revealing the characteristic fluctuant auricular swelling. Aspiration with a fine needle can be performed to confirm the presence of blood when the presentation is ambiguous. Computed tomography imaging of the facial skeleton may be considered if concomitant structural facial fractures are suspected.}}",
+  "treatment": "{{Immediate management requires prompt evacuation of the haematoma via incision and drainage or needle aspiration under local anaesthesia. Following evacuation, continuous pressure must be applied to the anterior and posterior surfaces of the auricle using a conforming bolster suture dressing to prevent reaccumulation. Systemic antibiotics should be administered to prevent suppurative perichondritis given the risk of cartilage infection.}}",
+  "management": "{{Patients must be closely monitored for recurrence of the haematoma and signs of local infection during the initial post-procedural days. The pressure dressing and any sutures are typically removed after several days with subsequent inspection of the cartilage. Contact sports and strenuous physical activities should be strictly prohibited until complete healing is confirmed.}}",
+  "prognosis": "{{Prognosis is generally excellent when prompt and meticulous evacuation combined with pressure dressings is executed. Delays in treatment significantly increase the likelihood of permanent cartilage necrosis and cauliflower ear deformity. Long-term aesthetic and functional outcomes depend heavily on preventing reaccumulation and avoiding secondary infection.}}",
+  "notes": "{{Careful follow-up is essential to ensure the bolster dressing maintains adequate uniform pressure without causing skin pressure necrosis. Any signs of spreading erythema or increasing pain warrant urgent reassessment for perichondritis. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Blunt Trauma",
+    "Contact Sports",
+    "Physical Assault"
+   ],
+   "clinical": [
+    "Auricular Swelling",
+    "Fluctuant Mass",
+    "Ear Pain"
+   ],
+   "diagnosis": [
+    "Clinical Examination",
+    "Fine Needle Aspiration",
+    "Trauma History"
+   ],
+   "treatment": [
+    "Incision And Drainage",
+    "Bolster Sutures",
+    "Antibiotic Therapy"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP6-laryngeal-trauma",
+  "name": "Laryngeal trauma",
+  "etiology": [
+   "{{Motor vehicle collisions}}",
+   "{{Direct blunt impacts or blows}}",
+   "{{Penetrating neck injuries}}"
+  ],
+  "pathogenesis": "{{High-energy blunt or penetrating forces compress the laryngeal skeleton against the rigid cervical spine, causing cartilage fractures and mucosal disruption. This structural damage results in immediate endolaryngeal oedema, submucosal haemorrhage, and potential airway compromise. Severe disruption of the laryngeal framework can lead to vocal cord immobility and permanent phonatory or respiratory dysfunction.}}",
+  "morphology": "{{Examination reveals structural asymmetry, palpable crepitus, and loss of the normal laryngeal cartilaginous landmarks over the anterior neck. Endoscopic visualization demonstrates severe mucosal oedema, ecchymosis, exposed cartilage, or frank lacerations within the airway lumen. Disruption of the vocal cords and arytenoid cartilages may be visible in high-grade injuries.}}",
+  "clinicalFeatures": "{{Patients frequently present with hoarseness, stridor, dyspnoea, subcutaneous emphysema, and anterior neck pain. Red flags include rapid airway obstruction, cyanosis, bubbling wounds of the neck, and severe respiratory distress requiring emergency intervention. Haemoptysis and odynophagia are also common secondary complaints indicative of mucosal tearing.}}",
+  "diagnosis": "{{Initial evaluation prioritizes securing a safe airway before performing diagnostic imaging and direct laryngoscopy. Computed tomography angiography of the neck is the imaging modality of choice to delineate fractures of the thyroid and cricoid cartilages and vascular integrity. Flexible or rigid laryngoscopy provides definitive assessment of vocal cord mobility and endolaryngeal mucosal integrity.}}",
+  "treatment": "{{Immediate priorities focus on securing a patent airway via awake tracheostomy when endoscopic intubation is unsafe due to distorted anatomy. Definitive surgical management involves open exploration, internal fixation of displaced cartilage fractures, and primary repair of mucosal lacerations. Corticosteroids and broad-spectrum antibiotics are administered to reduce severe airway oedema and prevent deep neck space infection.}}",
+  "management": "{{Postoperative care requires close monitoring in an intensive care setting with humidified oxygen and frequent airway toilet. Speech and language therapy evaluation is essential during recovery to address chronic dysphonia and swallowing difficulties. Long-term follow-up involves serial laryngoscopy to monitor for late complications such as subglottic stenosis or vocal cord paralysis.}}",
+  "prognosis": "{{Prognosis varies widely depending on the initial severity of the laryngeal framework injury and promptness of airway stabilization. Mild injuries typically resolve with good voice and respiratory function, whereas severe fractures often result in permanent dysphonia or airway stenosis. Early recognition and specialized surgical repair are the most critical determinants of a favorable functional outcome.}}",
+  "notes": "{{Endotracheal intubation should be avoided whenever possible in significant laryngeal trauma because it can convert an incomplete cartilage fracture into a complete airway disruption. Multidisciplinary involvement including otolaryngology and trauma surgery is vital throughout the acute and rehabilitative phases. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Motor Vehicle Crash",
+    "Blunt Neck Injury",
+    "Penetrating Trauma"
+   ],
+   "clinical": [
+    "Stridor And Dyspnoea",
+    "Subcutaneous Emphysema",
+    "Hoarseness"
+   ],
+   "diagnosis": [
+    "Computed Tomography",
+    "Flexible Laryngoscopy",
+    "Clinical Examination"
+   ],
+   "treatment": [
+    "Awake Tracheostomy",
+    "Surgical Repair",
+    "Corticosteroid Therapy"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP6-laryngeal-trauma-PAEDS",
+  "name": "Laryngeal trauma",
+  "etiology": [
+   "{{Motor vehicle collisions}}",
+   "{{Direct blunt impacts or blows}}",
+   "{{Penetrating neck injuries}}"
+  ],
+  "pathogenesis": "{{High-energy blunt or penetrating forces compress the laryngeal skeleton against the rigid cervical spine, causing cartilage fractures and mucosal disruption. This structural damage results in immediate endolaryngeal oedema, submucosal haemorrhage, and potential airway compromise. Severe disruption of the laryngeal framework can lead to vocal cord immobility and permanent phonatory or respiratory dysfunction.}}",
+  "morphology": "{{Examination reveals structural asymmetry, palpable crepitus, and loss of the normal laryngeal cartilaginous landmarks over the anterior neck. Endoscopic visualization demonstrates severe mucosal oedema, ecchymosis, exposed cartilage, or frank lacerations within the airway lumen. Disruption of the vocal cords and arytenoid cartilages may be visible in high-grade injuries.}}",
+  "clinicalFeatures": "{{Patients frequently present with hoarseness, stridor, dyspnoea, subcutaneous emphysema, and anterior neck pain. Red flags include rapid airway obstruction, cyanosis, bubbling wounds of the neck, and severe respiratory distress requiring emergency intervention. Haemoptysis and odynophagia are also common secondary complaints indicative of mucosal tearing.}}",
+  "diagnosis": "{{Initial evaluation prioritizes securing a safe airway before performing diagnostic imaging and direct laryngoscopy. Computed tomography angiography of the neck is the imaging modality of choice to delineate fractures of the thyroid and cricoid cartilages and vascular integrity. Flexible or rigid laryngoscopy provides definitive assessment of vocal cord mobility and endolaryngeal mucosal integrity.}}",
+  "treatment": "{{Immediate priorities focus on securing a patent airway via awake tracheostomy when endoscopic intubation is unsafe due to distorted anatomy. Definitive surgical management involves open exploration, internal fixation of displaced cartilage fractures, and primary repair of mucosal lacerations. Corticosteroids and broad-spectrum antibiotics are administered to reduce severe airway oedema and prevent deep neck space infection.}}",
+  "management": "{{Postoperative care requires close monitoring in an intensive care setting with humidified oxygen and frequent airway toilet. Speech and language therapy evaluation is essential during recovery to address chronic dysphonia and swallowing difficulties. Long-term follow-up involves serial laryngoscopy to monitor for late complications such as subglottic stenosis or vocal cord paralysis.}}",
+  "prognosis": "{{Prognosis varies widely depending on the initial severity of the laryngeal framework injury and promptness of airway stabilization. Mild injuries typically resolve with good voice and respiratory function, whereas severe fractures often result in permanent dysphonia or airway stenosis. Early recognition and specialized surgical repair are the most critical determinants of a favorable functional outcome.}}",
+  "notes": "{{Endotracheal intubation should be avoided whenever possible in significant laryngeal trauma because it can convert an incomplete cartilage fracture into a complete airway disruption. Multidisciplinary involvement including otolaryngology and trauma surgery is vital throughout the acute and rehabilitative phases. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Motor Vehicle Crash",
+    "Blunt Neck Injury",
+    "Penetrating Trauma"
+   ],
+   "clinical": [
+    "Stridor And Dyspnoea",
+    "Subcutaneous Emphysema",
+    "Hoarseness"
+   ],
+   "diagnosis": [
+    "Computed Tomography",
+    "Flexible Laryngoscopy",
+    "Clinical Examination"
+   ],
+   "treatment": [
+    "Awake Tracheostomy",
+    "Surgical Repair",
+    "Corticosteroid Therapy"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP6-septal-abscess",
+  "name": "Septal abscess",
+  "etiology": [
+   "{{Nasal trauma resulting in secondary infection of a septal haematoma}}",
+   "{{Staphylococcus aureus and Streptococcus species colonization}}",
+   "{{Iatrogenic complication following septoplasty or nasal surgery}}"
+  ],
+  "pathogenesis": "{{Blunt midfacial trauma or surgical intervention disrupts submucosal vessels, generating a subperichondrial haematoma between the quadrangular cartilage and overlying mucoperichondrium. The avascular hyaline cartilage of the nasal septum relies entirely on nutrient diffusion from this adherent perichondrial layer. Colonisation and bacterial proliferation within the stagnant blood collection induce intense suppurative inflammation, expanding hydrostatic pressure that detaches perichondrium and triggers rapid ischaemic chondronecrosis.}}",
+  "morphology": "{{Macroscopic inspection shows bilateral or unilateral boggy, fluctuant, erythematous distension of the anterior nasal septum obstructing the nasal vestibule. Histopathological analysis displays extensive liquefactive tissue necrosis with dense infiltration of viable and degenerate polymorphonuclear neutrophils. Fragments of necrotic hyaline cartilage and fibrinopurulent exudate are seen dispersed within the evacuated subperichondrial space.}}",
+  "clinicalFeatures": "{{Patients typically present with severe progressive nasal airway obstruction, throbbing central facial pain, malaise, and pyrexia. Anterior rhinoscopic examination confirms soft, tender, fluctuant septal swelling that fails to decongest following topical vasoconstrictor application. Concerning red flag manifestations include periorbital oedema, visual disturbances, cranial neuropathies, or altered conscious state indicating septic cavernous sinus thrombosis or intracranial suppuration.}}",
+  "diagnosis": "{{Diagnosis is confirmed on anterior rhinoscopy and direct visualisation of a fluctuant septal expansion, reinforced by diagnostic needle aspiration yielding frank pus. Purulent aspirates must be submitted immediately for urgent Gram stain alongside aerobic and anaerobic microbiological cultures. Contrast-enhanced computed tomography of the paranasal sinuses and brain is performed whenever extensive spread, skull base erosion, or intracranial propagation is suspected.}}",
+  "treatment": "{{Urgent surgical incision and drainage under appropriate anaesthesia is mandatory, accompanied by debridement of devitalised cartilage and bilateral anterior nasal packing to close potential dead space. Empirical intravenous antimicrobial therapy is initiated promptly using broad-spectrum regimens such as amoxicillin-clavulanic acid, cefuroxime, or vancomycin to eradicate staphylococcal and streptococcal pathogens. Systemic analgesia and topical saline rinses are added to maintain local hygiene once anterior packing is removed.}}",
+  "management": "{{Inpatient observation is maintained to monitor for orbital cellulitis, intracranial extension, or recurrent fluid accumulation. Nasal packs are removed after a few days, followed by conversion to culture-directed oral antibiotics to complete a full therapeutic course. Long-term outpatient follow-up evaluates structural integrity to detect early saddle nose deformity or septal perforation that may eventually require formal rhinoplastic reconstruction.}}",
+  "prognosis": "{{Prompt evacuation and targeted antimicrobial therapy lead to complete resolution with preservation of structural nasal support in most individuals. Delays in surgical drainage markedly increase the incidence of extensive cartilaginous absorption, culminating in permanent cosmetic saddle nose deformity and persistent nasal obstruction. Intracranial extension such as meningitis, epidural abscess, or cavernous sinus thrombosis carries substantial morbidity and potential mortality if decompression is postponed.}}",
+  "notes": "{{Paediatric patients often present insidiously following minor, unrecognised nasal trauma with non-specific irritability or low-grade pyrexia. Maintaining the structural integrity of the dorsal and caudal cartilaginous struts during debridement is essential to reduce subsequent midfacial developmental defects. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Nasal Trauma",
+    "Bacterial Pathogens",
+    "Postoperative Complication"
+   ],
+   "clinical": [
+    "Nasal Obstruction",
+    "Fluctuant Septal Swelling",
+    "Midfacial Pain"
+   ],
+   "diagnosis": [
+    "Anterior Rhinoscopy",
+    "Diagnostic Needle Aspiration",
+    "Contrast Sinus Tomography"
+   ],
+   "treatment": [
+    "Incision And Drainage",
+    "Intravenous Antimicrobials",
+    "Anterior Nasal Packing"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP6-septal-abscess-PAEDS",
+  "name": "Septal abscess",
+  "etiology": [
+   "{{Nasal trauma resulting in secondary infection of a septal haematoma}}",
+   "{{Staphylococcus aureus and Streptococcus species colonization}}",
+   "{{Iatrogenic complication following septoplasty or nasal surgery}}"
+  ],
+  "pathogenesis": "{{Blunt midfacial trauma or surgical intervention disrupts submucosal vessels, generating a subperichondrial haematoma between the quadrangular cartilage and overlying mucoperichondrium. The avascular hyaline cartilage of the nasal septum relies entirely on nutrient diffusion from this adherent perichondrial layer. Colonisation and bacterial proliferation within the stagnant blood collection induce intense suppurative inflammation, expanding hydrostatic pressure that detaches perichondrium and triggers rapid ischaemic chondronecrosis.}}",
+  "morphology": "{{Macroscopic inspection shows bilateral or unilateral boggy, fluctuant, erythematous distension of the anterior nasal septum obstructing the nasal vestibule. Histopathological analysis displays extensive liquefactive tissue necrosis with dense infiltration of viable and degenerate polymorphonuclear neutrophils. Fragments of necrotic hyaline cartilage and fibrinopurulent exudate are seen dispersed within the evacuated subperichondrial space.}}",
+  "clinicalFeatures": "{{Patients typically present with severe progressive nasal airway obstruction, throbbing central facial pain, malaise, and pyrexia. Anterior rhinoscopic examination confirms soft, tender, fluctuant septal swelling that fails to decongest following topical vasoconstrictor application. Concerning red flag manifestations include periorbital oedema, visual disturbances, cranial neuropathies, or altered conscious state indicating septic cavernous sinus thrombosis or intracranial suppuration.}}",
+  "diagnosis": "{{Diagnosis is confirmed on anterior rhinoscopy and direct visualisation of a fluctuant septal expansion, reinforced by diagnostic needle aspiration yielding frank pus. Purulent aspirates must be submitted immediately for urgent Gram stain alongside aerobic and anaerobic microbiological cultures. Contrast-enhanced computed tomography of the paranasal sinuses and brain is performed whenever extensive spread, skull base erosion, or intracranial propagation is suspected.}}",
+  "treatment": "{{Urgent surgical incision and drainage under appropriate anaesthesia is mandatory, accompanied by debridement of devitalised cartilage and bilateral anterior nasal packing to close potential dead space. Empirical intravenous antimicrobial therapy is initiated promptly using broad-spectrum regimens such as amoxicillin-clavulanic acid, cefuroxime, or vancomycin to eradicate staphylococcal and streptococcal pathogens. Systemic analgesia and topical saline rinses are added to maintain local hygiene once anterior packing is removed.}}",
+  "management": "{{Inpatient observation is maintained to monitor for orbital cellulitis, intracranial extension, or recurrent fluid accumulation. Nasal packs are removed after a few days, followed by conversion to culture-directed oral antibiotics to complete a full therapeutic course. Long-term outpatient follow-up evaluates structural integrity to detect early saddle nose deformity or septal perforation that may eventually require formal rhinoplastic reconstruction.}}",
+  "prognosis": "{{Prompt evacuation and targeted antimicrobial therapy lead to complete resolution with preservation of structural nasal support in most individuals. Delays in surgical drainage markedly increase the incidence of extensive cartilaginous absorption, culminating in permanent cosmetic saddle nose deformity and persistent nasal obstruction. Intracranial extension such as meningitis, epidural abscess, or cavernous sinus thrombosis carries substantial morbidity and potential mortality if decompression is postponed.}}",
+  "notes": "{{Paediatric patients often present insidiously following minor, unrecognised nasal trauma with non-specific irritability or low-grade pyrexia. Maintaining the structural integrity of the dorsal and caudal cartilaginous struts during debridement is essential to reduce subsequent midfacial developmental defects. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Nasal Trauma",
+    "Bacterial Pathogens",
+    "Postoperative Complication"
+   ],
+   "clinical": [
+    "Nasal Obstruction",
+    "Fluctuant Septal Swelling",
+    "Midfacial Pain"
+   ],
+   "diagnosis": [
+    "Anterior Rhinoscopy",
+    "Diagnostic Needle Aspiration",
+    "Contrast Sinus Tomography"
+   ],
+   "treatment": [
+    "Incision And Drainage",
+    "Intravenous Antimicrobials",
+    "Anterior Nasal Packing"
+   ]
+  },
+  "population": "paediatric"
  }
 ]
