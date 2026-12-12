@@ -1,0 +1,1326 @@
+{
+ "step": 9,
+ "target_total_conditions": 3000,
+ "conditions": [
+  {
+   "catalogue_name": "Khat-associated myocardial infarction",
+   "entity_id": "CON:khat-associated-myocardial-infarction",
+   "name": "Khat-associated myocardial infarction",
+   "system": "cardio",
+   "population": "adult",
+   "profile": "4|h|I|T|"
+  },
+  {
+   "catalogue_name": "Mitral stenosis in pregnancy",
+   "entity_id": "CON:mitral-stenosis-in-pregnancy",
+   "name": "Mitral stenosis in pregnancy",
+   "system": "cardio",
+   "population": "adult",
+   "profile": "3|c|U|T|"
+  },
+  {
+   "catalogue_name": "Hypertrophic cardiomyopathy in pregnancy",
+   "entity_id": "CON:hypertrophic-cardiomyopathy-in-pregnancy",
+   "name": "Hypertrophic cardiomyopathy in pregnancy",
+   "system": "cardio",
+   "population": "adult",
+   "profile": "3|c|S|T|"
+  },
+  {
+   "catalogue_name": "Cardiac arrest in pregnancy",
+   "entity_id": "CON:cardiac-arrest-in-pregnancy",
+   "name": "Cardiac arrest in pregnancy",
+   "system": "cardio",
+   "population": "adult",
+   "profile": "4|h|I|T|"
+  },
+  {
+   "catalogue_name": "Congenital complete heart block",
+   "entity_id": "CON:congenital-complete-heart-block",
+   "name": "Congenital complete heart block",
+   "system": "cardio",
+   "population": "paediatric",
+   "profile": "3|g|S|K|"
+  },
+  {
+   "catalogue_name": "Pacemaker pocket infection",
+   "entity_id": "CON:pacemaker-pocket-infection",
+   "name": "Pacemaker pocket infection",
+   "system": "cardio",
+   "population": "adult",
+   "profile": "2|s|S|T|"
+  },
+  {
+   "catalogue_name": "Tuberculous myocarditis",
+   "entity_id": "CON:tuberculous-myocarditis",
+   "name": "Tuberculous myocarditis",
+   "system": "cardio",
+   "population": "both",
+   "profile": "3|s|U|T|"
+  },
+  {
+   "catalogue_name": "HIV-associated cardiomyopathy",
+   "entity_id": "CON:hiv-associated-cardiomyopathy",
+   "name": "HIV-associated cardiomyopathy",
+   "system": "cardio",
+   "population": "adult",
+   "profile": "3|c|S|P|"
+  },
+  {
+   "catalogue_name": "Thyrotoxic cardiomyopathy",
+   "entity_id": "CON:thyrotoxic-cardiomyopathy",
+   "name": "Thyrotoxic cardiomyopathy",
+   "system": "cardio",
+   "population": "adult",
+   "profile": "3|c|S|T|"
+  },
+  {
+   "catalogue_name": "Commotio cordis",
+   "entity_id": "CON:commotio-cordis",
+   "name": "Commotio cordis",
+   "system": "cardio",
+   "population": "both",
+   "profile": "4|h|I|T|"
+  },
+  {
+   "catalogue_name": "Coronary artery dissection in pregnancy",
+   "entity_id": "CON:coronary-artery-dissection-in-pregnancy",
+   "name": "Coronary artery dissection in pregnancy",
+   "system": "cardio",
+   "population": "adult",
+   "profile": "4|h|I|T|"
+  },
+  {
+   "catalogue_name": "Hyposalivation",
+   "entity_id": "CON:hyposalivation",
+   "name": "Hyposalivation",
+   "system": "dental",
+   "population": "both",
+   "profile": "1|c|R|K|"
+  },
+  {
+   "catalogue_name": "Supernumerary teeth",
+   "entity_id": "CON:supernumerary-teeth",
+   "name": "Supernumerary teeth",
+   "system": "dental",
+   "population": "paediatric",
+   "profile": "1|g|R|T|"
+  },
+  {
+   "catalogue_name": "Dentigerous cyst",
+   "entity_id": "CON:dentigerous-cyst",
+   "name": "Dentigerous cyst",
+   "system": "dental",
+   "population": "both",
+   "profile": "1|c|R|T|"
+  },
+  {
+   "catalogue_name": "Parapharyngeal space infection",
+   "entity_id": "CON:parapharyngeal-space-infection",
+   "name": "Parapharyngeal space infection",
+   "system": "dental",
+   "population": "adult",
+   "profile": "3|a|U|T|"
+  },
+  {
+   "catalogue_name": "Paraphenylenediamine poisoning",
+   "entity_id": "CON:paraphenylenediamine-poisoning",
+   "name": "Paraphenylenediamine poisoning",
+   "system": "emergency",
+   "population": "both",
+   "profile": "4|h|I|T|"
+  },
+  {
+   "catalogue_name": "Naphthalene poisoning",
+   "entity_id": "CON:naphthalene-poisoning",
+   "name": "Naphthalene poisoning",
+   "system": "emergency",
+   "population": "both",
+   "profile": "3|a|U|T|"
+  },
+  {
+   "catalogue_name": "Thevetia poisoning",
+   "entity_id": "CON:thevetia-poisoning",
+   "name": "Thevetia poisoning",
+   "system": "emergency",
+   "population": "both",
+   "profile": "4|h|I|T|"
+  },
+  {
+   "catalogue_name": "Calotropis poisoning",
+   "entity_id": "CON:calotropis-poisoning",
+   "name": "Calotropis poisoning",
+   "system": "emergency",
+   "population": "both",
+   "profile": "3|a|U|T|"
+  },
+  {
+   "catalogue_name": "Datura poisoning",
+   "entity_id": "CON:datura-poisoning",
+   "name": "Datura poisoning",
+   "system": "emergency",
+   "population": "both",
+   "profile": "3|h|U|T|"
+  },
+  {
+   "catalogue_name": "Hydrogen sulfide poisoning",
+   "entity_id": "CON:hydrogen-sulfide-poisoning",
+   "name": "Hydrogen sulfide poisoning",
+   "system": "emergency",
+   "population": "both",
+   "profile": "4|h|I|T|"
+  },
+  {
+   "catalogue_name": "Chlorine gas inhalation injury",
+   "entity_id": "CON:chlorine-gas-inhalation-injury",
+   "name": "Chlorine gas inhalation injury",
+   "system": "emergency",
+   "population": "both",
+   "profile": "3|h|U|T|"
+  },
+  {
+   "catalogue_name": "Hydrofluoric acid burn",
+   "entity_id": "CON:hydrofluoric-acid-burn",
+   "name": "Hydrofluoric acid burn",
+   "system": "emergency",
+   "population": "both",
+   "profile": "3|h|U|T|"
+  },
+  {
+   "catalogue_name": "Cement burn",
+   "entity_id": "CON:cement-burn",
+   "name": "Cement burn",
+   "system": "emergency",
+   "population": "both",
+   "profile": "2|a|S|T|"
+  },
+  {
+   "catalogue_name": "Opioid toxidrome",
+   "entity_id": "CON:opioid-toxidrome",
+   "name": "Opioid toxidrome",
+   "system": "emergency",
+   "population": "both",
+   "profile": "4|h|I|T|"
+  },
+  {
+   "catalogue_name": "Biphasic anaphylaxis",
+   "entity_id": "CON:biphasic-anaphylaxis",
+   "name": "Biphasic anaphylaxis",
+   "system": "emergency",
+   "population": "both",
+   "profile": "4|h|I|R|"
+  },
+  {
+   "catalogue_name": "Hippopotamus bite injury",
+   "entity_id": "CON:hippopotamus-bite-injury",
+   "name": "Hippopotamus bite injury",
+   "system": "emergency",
+   "population": "both",
+   "profile": "4|h|I|T|"
+  },
+  {
+   "catalogue_name": "Camel bite injury",
+   "entity_id": "CON:camel-bite-injury",
+   "name": "Camel bite injury",
+   "system": "emergency",
+   "population": "both",
+   "profile": "2|h|S|T|"
+  },
+  {
+   "catalogue_name": "Bull gore injury",
+   "entity_id": "CON:bull-gore-injury",
+   "name": "Bull gore injury",
+   "system": "emergency",
+   "population": "both",
+   "profile": "3|h|U|T|"
+  },
+  {
+   "catalogue_name": "Camphor poisoning",
+   "entity_id": "CON:camphor-poisoning",
+   "name": "Camphor poisoning",
+   "system": "emergency",
+   "population": "paediatric",
+   "profile": "3|h|U|T|"
+  },
+  {
+   "catalogue_name": "Diabetes during Ramadan fasting",
+   "entity_id": "CON:diabetes-during-ramadan-fasting",
+   "name": "Diabetes during Ramadan fasting",
+   "system": "endocrine",
+   "population": "adult",
+   "profile": "2|c|S|R|"
+  },
+  {
+   "catalogue_name": "Impaired awareness of hypoglycaemia",
+   "entity_id": "CON:impaired-awareness-of-hypoglycaemia",
+   "name": "Impaired awareness of hypoglycaemia",
+   "system": "endocrine",
+   "population": "both",
+   "profile": "3|c|S|K|"
+  },
+  {
+   "catalogue_name": "Diabetic ketoacidosis in pregnancy",
+   "entity_id": "CON:diabetic-ketoacidosis-in-pregnancy",
+   "name": "Diabetic ketoacidosis in pregnancy",
+   "system": "endocrine",
+   "population": "adult",
+   "profile": "4|a|I|T|"
+  },
+  {
+   "catalogue_name": "Steroid-induced diabetes mellitus",
+   "entity_id": "CON:steroid-induced-diabetes-mellitus",
+   "name": "Steroid-induced diabetes mellitus",
+   "system": "endocrine",
+   "population": "both",
+   "profile": "2|c|S|T|"
+  },
+  {
+   "catalogue_name": "Adult growth hormone deficiency",
+   "entity_id": "CON:adult-growth-hormone-deficiency",
+   "name": "Adult growth hormone deficiency",
+   "system": "endocrine",
+   "population": "adult",
+   "profile": "1|c|R|K|"
+  },
+  {
+   "catalogue_name": "Amiodarone-induced hypothyroidism",
+   "entity_id": "CON:amiodarone-induced-hypothyroidism",
+   "name": "Amiodarone-induced hypothyroidism",
+   "system": "endocrine",
+   "population": "adult",
+   "profile": "1|s|R|T|"
+  },
+  {
+   "catalogue_name": "Hashitoxicosis",
+   "entity_id": "CON:hashitoxicosis",
+   "name": "Hashitoxicosis",
+   "system": "endocrine",
+   "population": "both",
+   "profile": "2|s|S|T|"
+  },
+  {
+   "catalogue_name": "Glucocorticoid withdrawal syndrome",
+   "entity_id": "CON:glucocorticoid-withdrawal-syndrome",
+   "name": "Glucocorticoid withdrawal syndrome",
+   "system": "endocrine",
+   "population": "both",
+   "profile": "2|s|S|T|"
+  },
+  {
+   "catalogue_name": "Elevated lipoprotein(a)",
+   "entity_id": "CON:elevated-lipoprotein",
+   "name": "Elevated lipoprotein(a)",
+   "system": "endocrine",
+   "population": "adult",
+   "profile": "1|c|R|K|"
+  },
+  {
+   "catalogue_name": "Familial chylomicronaemia syndrome",
+   "entity_id": "CON:familial-chylomicronaemia-syndrome",
+   "name": "Familial chylomicronaemia syndrome",
+   "system": "endocrine",
+   "population": "both",
+   "profile": "2|g|S|R|"
+  },
+  {
+   "catalogue_name": "Nasal leishmaniasis",
+   "entity_id": "CON:nasal-leishmaniasis",
+   "name": "Nasal leishmaniasis",
+   "system": "ent",
+   "population": "both",
+   "profile": "2|c|S|T|"
+  },
+  {
+   "catalogue_name": "Pyriform sinus fistula",
+   "entity_id": "CON:pyriform-sinus-fistula",
+   "name": "Pyriform sinus fistula",
+   "system": "ent",
+   "population": "paediatric",
+   "profile": "2|c|S|R|"
+  },
+  {
+   "catalogue_name": "Nasal button battery injury",
+   "entity_id": "CON:nasal-button-battery-injury",
+   "name": "Nasal button battery injury",
+   "system": "ent",
+   "population": "paediatric",
+   "profile": "3|h|U|T|"
+  },
+  {
+   "catalogue_name": "Oropharyngeal carcinoma",
+   "entity_id": "CON:oropharyngeal-carcinoma",
+   "name": "Oropharyngeal carcinoma",
+   "system": "ent",
+   "population": "adult",
+   "profile": "3|c|S|P|"
+  },
+  {
+   "catalogue_name": "Pierre Robin sequence",
+   "entity_id": "CON:pierre-robin-sequence",
+   "name": "Pierre Robin sequence",
+   "system": "ent",
+   "population": "paediatric",
+   "profile": "2|g|S|T|"
+  },
+  {
+   "catalogue_name": "Trachomatous entropion",
+   "entity_id": "CON:trachomatous-entropion",
+   "name": "Trachomatous entropion",
+   "system": "eye",
+   "population": "adult",
+   "profile": "2|c|S|P|"
+  },
+  {
+   "catalogue_name": "Epidemic keratoconjunctivitis",
+   "entity_id": "CON:epidemic-keratoconjunctivitis",
+   "name": "Epidemic keratoconjunctivitis",
+   "system": "eye",
+   "population": "both",
+   "profile": "1|a|R|T|"
+  },
+  {
+   "catalogue_name": "Meibomian gland dysfunction",
+   "entity_id": "CON:meibomian-gland-dysfunction",
+   "name": "Meibomian gland dysfunction",
+   "system": "eye",
+   "population": "adult",
+   "profile": "1|c|R|K|"
+  },
+  {
+   "catalogue_name": "Primary congenital glaucoma",
+   "entity_id": "CON:primary-congenital-glaucoma",
+   "name": "Primary congenital glaucoma",
+   "system": "eye",
+   "population": "paediatric",
+   "profile": "3|g|S|P|"
+  },
+  {
+   "catalogue_name": "Sympathetic ophthalmia",
+   "entity_id": "CON:sympathetic-ophthalmia",
+   "name": "Sympathetic ophthalmia",
+   "system": "eye",
+   "population": "both",
+   "profile": "3|s|S|P|"
+  },
+  {
+   "catalogue_name": "Caesarean scar pregnancy",
+   "entity_id": "CON:caesarean-scar-pregnancy",
+   "name": "Caesarean scar pregnancy",
+   "system": "female",
+   "population": "adult",
+   "profile": "4|a|U|T|"
+  },
+  {
+   "catalogue_name": "Deep infiltrating endometriosis",
+   "entity_id": "CON:deep-infiltrating-endometriosis",
+   "name": "Deep infiltrating endometriosis",
+   "system": "female",
+   "population": "adult",
+   "profile": "2|c|S|K|"
+  },
+  {
+   "catalogue_name": "Face presentation",
+   "entity_id": "CON:face-presentation",
+   "name": "Face presentation",
+   "system": "female",
+   "population": "adult",
+   "profile": "3|h|U|T|"
+  },
+  {
+   "catalogue_name": "Ureterovaginal fistula",
+   "entity_id": "CON:ureterovaginal-fistula",
+   "name": "Ureterovaginal fistula",
+   "system": "female",
+   "population": "adult",
+   "profile": "2|c|S|T|"
+  },
+  {
+   "catalogue_name": "Non-cirrhotic portal hypertension",
+   "entity_id": "CON:non-cirrhotic-portal-hypertension",
+   "name": "Non-cirrhotic portal hypertension",
+   "system": "gi",
+   "population": "both",
+   "profile": "2|c|S|K|"
+  },
+  {
+   "catalogue_name": "Cavernous transformation of the portal vein",
+   "entity_id": "CON:cavernous-transformation-of-the-portal-vein",
+   "name": "Cavernous transformation of the portal vein",
+   "system": "gi",
+   "population": "both",
+   "profile": "2|c|S|K|"
+  },
+  {
+   "catalogue_name": "Antituberculosis drug-induced liver injury",
+   "entity_id": "CON:antituberculosis-drug-induced-liver-injury",
+   "name": "Antituberculosis drug-induced liver injury",
+   "system": "gi",
+   "population": "both",
+   "profile": "3|s|U|T|"
+  },
+  {
+   "catalogue_name": "Benign recurrent intrahepatic cholestasis",
+   "entity_id": "CON:benign-recurrent-intrahepatic-cholestasis",
+   "name": "Benign recurrent intrahepatic cholestasis",
+   "system": "gi",
+   "population": "both",
+   "profile": "1|c|R|R|"
+  },
+  {
+   "catalogue_name": "Progressive familial intrahepatic cholestasis",
+   "entity_id": "CON:progressive-familial-intrahepatic-cholestasis",
+   "name": "Progressive familial intrahepatic cholestasis",
+   "system": "gi",
+   "population": "paediatric",
+   "profile": "3|g|S|P|"
+  },
+  {
+   "catalogue_name": "Sinistral portal hypertension",
+   "entity_id": "CON:sinistral-portal-hypertension",
+   "name": "Sinistral portal hypertension",
+   "system": "gi",
+   "population": "adult",
+   "profile": "2|c|S|K|"
+  },
+  {
+   "catalogue_name": "Portal hypertensive colopathy",
+   "entity_id": "CON:portal-hypertensive-colopathy",
+   "name": "Portal hypertensive colopathy",
+   "system": "gi",
+   "population": "adult",
+   "profile": "2|c|S|K|"
+  },
+  {
+   "catalogue_name": "Checkpoint inhibitor colitis",
+   "entity_id": "CON:checkpoint-inhibitor-colitis",
+   "name": "Checkpoint inhibitor colitis",
+   "system": "gi",
+   "population": "adult",
+   "profile": "3|s|U|T|"
+  },
+  {
+   "catalogue_name": "Hereditary diffuse gastric cancer",
+   "entity_id": "CON:hereditary-diffuse-gastric-cancer",
+   "name": "Hereditary diffuse gastric cancer",
+   "system": "gi",
+   "population": "adult",
+   "profile": "3|g|S|P|"
+  },
+  {
+   "catalogue_name": "Hirschsprung-associated enterocolitis",
+   "entity_id": "CON:hirschsprung-associated-enterocolitis",
+   "name": "Hirschsprung-associated enterocolitis",
+   "system": "gi",
+   "population": "paediatric",
+   "profile": "3|a|U|T|"
+  },
+  {
+   "catalogue_name": "Silent cerebral infarct in sickle cell disease",
+   "entity_id": "CON:silent-cerebral-infarct-in-sickle-cell-disease",
+   "name": "Silent cerebral infarct in sickle cell disease",
+   "system": "haem",
+   "population": "paediatric",
+   "profile": "2|c|S|P|"
+  },
+  {
+   "catalogue_name": "Hyperhomocysteinaemia",
+   "entity_id": "CON:hyperhomocysteinaemia",
+   "name": "Hyperhomocysteinaemia",
+   "system": "haem",
+   "population": "adult",
+   "profile": "1|c|R|K|"
+  },
+  {
+   "catalogue_name": "Red cell alloimmunisation",
+   "entity_id": "CON:red-cell-alloimmunisation",
+   "name": "Red cell alloimmunisation",
+   "system": "haem",
+   "population": "both",
+   "profile": "2|c|S|K|"
+  },
+  {
+   "catalogue_name": "Acute haemolytic transfusion reaction",
+   "entity_id": "CON:acute-haemolytic-transfusion-reaction",
+   "name": "Acute haemolytic transfusion reaction",
+   "system": "haem",
+   "population": "both",
+   "profile": "4|h|I|T|"
+  },
+  {
+   "catalogue_name": "Transfusion-transmitted malaria",
+   "entity_id": "CON:transfusion-transmitted-malaria",
+   "name": "Transfusion-transmitted malaria",
+   "system": "haem",
+   "population": "both",
+   "profile": "3|s|U|T|"
+  },
+  {
+   "catalogue_name": "GATA2 deficiency",
+   "entity_id": "CON:gata2-deficiency",
+   "name": "GATA2 deficiency",
+   "system": "haem",
+   "population": "both",
+   "profile": "3|g|S|P|"
+  },
+  {
+   "catalogue_name": "Solitary plasmacytoma",
+   "entity_id": "CON:solitary-plasmacytoma",
+   "name": "Solitary plasmacytoma",
+   "system": "haem",
+   "population": "adult",
+   "profile": "2|c|S|T|"
+  },
+  {
+   "catalogue_name": "Clonal haematopoiesis of indeterminate potential",
+   "entity_id": "CON:clonal-haematopoiesis-of-indeterminate-potential",
+   "name": "Clonal haematopoiesis of indeterminate potential",
+   "system": "haem",
+   "population": "adult",
+   "profile": "1|c|R|K|"
+  },
+  {
+   "catalogue_name": "Combined factor five and eight deficiency",
+   "entity_id": "CON:combined-factor-five-and-eight-deficiency",
+   "name": "Combined factor five and eight deficiency",
+   "system": "haem",
+   "population": "both",
+   "profile": "2|g|S|K|"
+  },
+  {
+   "catalogue_name": "Sulphaemoglobinaemia",
+   "entity_id": "CON:sulphaemoglobinaemia",
+   "name": "Sulphaemoglobinaemia",
+   "system": "haem",
+   "population": "both",
+   "profile": "2|a|S|T|"
+  },
+  {
+   "catalogue_name": "C3 deficiency",
+   "entity_id": "CON:c3-deficiency",
+   "name": "C3 deficiency",
+   "system": "immune",
+   "population": "both",
+   "profile": "2|g|S|P|"
+  },
+  {
+   "catalogue_name": "Overwhelming post-splenectomy infection",
+   "entity_id": "CON:overwhelming-post-splenectomy-infection",
+   "name": "Overwhelming post-splenectomy infection",
+   "system": "immune",
+   "population": "both",
+   "profile": "4|a|I|T|"
+  },
+  {
+   "catalogue_name": "Peanut allergy",
+   "entity_id": "CON:peanut-allergy",
+   "name": "Peanut allergy",
+   "system": "immune",
+   "population": "both",
+   "profile": "3|a|U|R|"
+  },
+  {
+   "catalogue_name": "Measles in pregnancy",
+   "entity_id": "CON:measles-in-pregnancy",
+   "name": "Measles in pregnancy",
+   "system": "infectious",
+   "population": "adult",
+   "profile": "3|a|U|T|"
+  },
+  {
+   "catalogue_name": "Varicella in pregnancy",
+   "entity_id": "CON:varicella-in-pregnancy",
+   "name": "Varicella in pregnancy",
+   "system": "infectious",
+   "population": "adult",
+   "profile": "3|a|U|T|"
+  },
+  {
+   "catalogue_name": "Influenza in pregnancy",
+   "entity_id": "CON:influenza-in-pregnancy",
+   "name": "Influenza in pregnancy",
+   "system": "infectious",
+   "population": "adult",
+   "profile": "3|a|U|T|"
+  },
+  {
+   "catalogue_name": "Tuberculosis in pregnancy",
+   "entity_id": "CON:tuberculosis-in-pregnancy",
+   "name": "Tuberculosis in pregnancy",
+   "system": "infectious",
+   "population": "adult",
+   "profile": "3|c|S|T|"
+  },
+  {
+   "catalogue_name": "Schistosomiasis in pregnancy",
+   "entity_id": "CON:schistosomiasis-in-pregnancy",
+   "name": "Schistosomiasis in pregnancy",
+   "system": "infectious",
+   "population": "adult",
+   "profile": "2|c|S|T|"
+  },
+  {
+   "catalogue_name": "Hookworm infection in pregnancy",
+   "entity_id": "CON:hookworm-infection-in-pregnancy",
+   "name": "Hookworm infection in pregnancy",
+   "system": "infectious",
+   "population": "adult",
+   "profile": "2|c|S|T|"
+  },
+  {
+   "catalogue_name": "Pre-extensively drug-resistant tuberculosis",
+   "entity_id": "CON:pre-extensively-drug-resistant-tuberculosis",
+   "name": "Pre-extensively drug-resistant tuberculosis",
+   "system": "infectious",
+   "population": "both",
+   "profile": "3|c|S|P|"
+  },
+  {
+   "catalogue_name": "Isoniazid-resistant tuberculosis",
+   "entity_id": "CON:isoniazid-resistant-tuberculosis",
+   "name": "Isoniazid-resistant tuberculosis",
+   "system": "infectious",
+   "population": "both",
+   "profile": "3|c|S|T|"
+  },
+  {
+   "catalogue_name": "Pontiac fever",
+   "entity_id": "CON:pontiac-fever",
+   "name": "Pontiac fever",
+   "system": "infectious",
+   "population": "both",
+   "profile": "1|a|R|T|"
+  },
+  {
+   "catalogue_name": "Tick-borne encephalitis",
+   "entity_id": "CON:tick-borne-encephalitis",
+   "name": "Tick-borne encephalitis",
+   "system": "infectious",
+   "population": "both",
+   "profile": "3|a|S|T|"
+  },
+  {
+   "catalogue_name": "Granulomatous amoebic encephalitis",
+   "entity_id": "CON:granulomatous-amoebic-encephalitis",
+   "name": "Granulomatous amoebic encephalitis",
+   "system": "infectious",
+   "population": "both",
+   "profile": "4|s|U|T|"
+  },
+  {
+   "catalogue_name": "Avian influenza",
+   "entity_id": "CON:avian-influenza",
+   "name": "Avian influenza",
+   "system": "infectious",
+   "population": "both",
+   "profile": "4|a|I|T|"
+  },
+  {
+   "catalogue_name": "Alkhurma haemorrhagic fever",
+   "entity_id": "CON:alkhurma-haemorrhagic-fever",
+   "name": "Alkhurma haemorrhagic fever",
+   "system": "infectious",
+   "population": "adult",
+   "profile": "4|a|I|T|"
+  },
+  {
+   "catalogue_name": "Urethrocutaneous fistula after circumcision",
+   "entity_id": "CON:urethrocutaneous-fistula-after-circumcision",
+   "name": "Urethrocutaneous fistula after circumcision",
+   "system": "male",
+   "population": "paediatric",
+   "profile": "1|c|S|T|"
+  },
+  {
+   "catalogue_name": "Tuberculous epididymitis",
+   "entity_id": "CON:tuberculous-epididymitis",
+   "name": "Tuberculous epididymitis",
+   "system": "male",
+   "population": "adult",
+   "profile": "2|c|S|T|"
+  },
+  {
+   "catalogue_name": "Non-ischaemic priapism",
+   "entity_id": "CON:non-ischaemic-priapism",
+   "name": "Non-ischaemic priapism",
+   "system": "male",
+   "population": "both",
+   "profile": "2|a|S|T|"
+  },
+  {
+   "catalogue_name": "Madelung deformity",
+   "entity_id": "CON:madelung-deformity",
+   "name": "Madelung deformity",
+   "system": "msk",
+   "population": "paediatric",
+   "profile": "1|g|R|K|"
+  },
+  {
+   "catalogue_name": "Pregnancy and lactation-associated osteoporosis",
+   "entity_id": "CON:pregnancy-and-lactation-associated-osteoporosis",
+   "name": "Pregnancy and lactation-associated osteoporosis",
+   "system": "msk",
+   "population": "adult",
+   "profile": "2|s|S|T|"
+  },
+  {
+   "catalogue_name": "Insufficiency fracture",
+   "entity_id": "CON:insufficiency-fracture",
+   "name": "Insufficiency fracture",
+   "system": "msk",
+   "population": "adult",
+   "profile": "2|h|S|T|"
+  },
+  {
+   "catalogue_name": "Chopart injury",
+   "entity_id": "CON:chopart-injury",
+   "name": "Chopart injury",
+   "system": "msk",
+   "population": "both",
+   "profile": "2|h|U|T|"
+  },
+  {
+   "catalogue_name": "Talus fracture",
+   "entity_id": "CON:talus-fracture",
+   "name": "Talus fracture",
+   "system": "msk",
+   "population": "both",
+   "profile": "2|h|S|T|"
+  },
+  {
+   "catalogue_name": "Guyon canal syndrome",
+   "entity_id": "CON:guyon-canal-syndrome",
+   "name": "Guyon canal syndrome",
+   "system": "msk",
+   "population": "adult",
+   "profile": "1|c|R|K|"
+  },
+  {
+   "catalogue_name": "Plantar fibromatosis",
+   "entity_id": "CON:plantar-fibromatosis",
+   "name": "Plantar fibromatosis",
+   "system": "msk",
+   "population": "adult",
+   "profile": "1|c|R|K|"
+  },
+  {
+   "catalogue_name": "Kohler disease",
+   "entity_id": "CON:kohler-disease",
+   "name": "Kohler disease",
+   "system": "msk",
+   "population": "paediatric",
+   "profile": "1|c|R|T|"
+  },
+  {
+   "catalogue_name": "Herpetic whitlow",
+   "entity_id": "CON:herpetic-whitlow",
+   "name": "Herpetic whitlow",
+   "system": "msk",
+   "population": "both",
+   "profile": "1|a|R|T|"
+  },
+  {
+   "catalogue_name": "Spondylolysis",
+   "entity_id": "CON:spondylolysis",
+   "name": "Spondylolysis",
+   "system": "msk",
+   "population": "both",
+   "profile": "1|c|R|K|"
+  },
+  {
+   "catalogue_name": "Ethambutol optic neuropathy",
+   "entity_id": "CON:ethambutol-optic-neuropathy",
+   "name": "Ethambutol optic neuropathy",
+   "system": "nervous",
+   "population": "both",
+   "profile": "2|s|S|P|"
+  },
+  {
+   "catalogue_name": "Metronidazole-induced encephalopathy",
+   "entity_id": "CON:metronidazole-induced-encephalopathy",
+   "name": "Metronidazole-induced encephalopathy",
+   "system": "nervous",
+   "population": "both",
+   "profile": "3|s|U|T|"
+  },
+  {
+   "catalogue_name": "Vacuolar myelopathy",
+   "entity_id": "CON:vacuolar-myelopathy",
+   "name": "Vacuolar myelopathy",
+   "system": "nervous",
+   "population": "adult",
+   "profile": "3|c|S|P|"
+  },
+  {
+   "catalogue_name": "Vein of Galen malformation",
+   "entity_id": "CON:vein-of-galen-malformation",
+   "name": "Vein of Galen malformation",
+   "system": "nervous",
+   "population": "paediatric",
+   "profile": "3|g|S|T|"
+  },
+  {
+   "catalogue_name": "Carotid-cavernous fistula",
+   "entity_id": "CON:carotid-cavernous-fistula",
+   "name": "Carotid-cavernous fistula",
+   "system": "nervous",
+   "population": "both",
+   "profile": "2|a|S|T|"
+  },
+  {
+   "catalogue_name": "Febrile infection-related epilepsy syndrome",
+   "entity_id": "CON:febrile-infection-related-epilepsy-syndrome",
+   "name": "Febrile infection-related epilepsy syndrome",
+   "system": "nervous",
+   "population": "paediatric",
+   "profile": "4|a|I|P|"
+  },
+  {
+   "catalogue_name": "LGI1 encephalitis",
+   "entity_id": "CON:lgi1-encephalitis",
+   "name": "LGI1 encephalitis",
+   "system": "nervous",
+   "population": "adult",
+   "profile": "3|s|U|T|"
+  },
+  {
+   "catalogue_name": "Morvan syndrome",
+   "entity_id": "CON:morvan-syndrome",
+   "name": "Morvan syndrome",
+   "system": "nervous",
+   "population": "adult",
+   "profile": "3|s|U|T|"
+  },
+  {
+   "catalogue_name": "Critical illness polyneuropathy",
+   "entity_id": "CON:critical-illness-polyneuropathy",
+   "name": "Critical illness polyneuropathy",
+   "system": "nervous",
+   "population": "adult",
+   "profile": "3|a|S|T|"
+  },
+  {
+   "catalogue_name": "Tropical ataxic neuropathy",
+   "entity_id": "CON:tropical-ataxic-neuropathy",
+   "name": "Tropical ataxic neuropathy",
+   "system": "nutrition",
+   "population": "adult",
+   "profile": "2|c|S|P|"
+  },
+  {
+   "catalogue_name": "Famine oedema",
+   "entity_id": "CON:famine-oedema",
+   "name": "Famine oedema",
+   "system": "nutrition",
+   "population": "both",
+   "profile": "3|c|S|T|"
+  },
+  {
+   "catalogue_name": "Hidden hunger",
+   "entity_id": "CON:hidden-hunger",
+   "name": "Hidden hunger",
+   "system": "nutrition",
+   "population": "both",
+   "profile": "1|c|R|K|"
+  },
+  {
+   "catalogue_name": "Umbilical granuloma",
+   "entity_id": "CON:umbilical-granuloma",
+   "name": "Umbilical granuloma",
+   "system": "paed-general",
+   "population": "paediatric",
+   "profile": "1|c|R|T|"
+  },
+  {
+   "catalogue_name": "Patent urachus",
+   "entity_id": "CON:patent-urachus",
+   "name": "Patent urachus",
+   "system": "paed-general",
+   "population": "paediatric",
+   "profile": "2|g|S|T|"
+  },
+  {
+   "catalogue_name": "Labial adhesions",
+   "entity_id": "CON:labial-adhesions",
+   "name": "Labial adhesions",
+   "system": "paed-general",
+   "population": "paediatric",
+   "profile": "1|c|R|T|"
+  },
+  {
+   "catalogue_name": "Erythema toxicum neonatorum",
+   "entity_id": "CON:erythema-toxicum-neonatorum",
+   "name": "Erythema toxicum neonatorum",
+   "system": "paed-general",
+   "population": "paediatric",
+   "profile": "1|a|R|T|"
+  },
+  {
+   "catalogue_name": "Khat withdrawal",
+   "entity_id": "CON:khat-withdrawal",
+   "name": "Khat withdrawal",
+   "system": "psychiatry",
+   "population": "adult",
+   "profile": "1|s|R|T|"
+  },
+  {
+   "catalogue_name": "Pregabalin misuse",
+   "entity_id": "CON:pregabalin-misuse",
+   "name": "Pregabalin misuse",
+   "system": "psychiatry",
+   "population": "both",
+   "profile": "2|c|S|K|"
+  },
+  {
+   "catalogue_name": "Glue sniffing dependence",
+   "entity_id": "CON:glue-sniffing-dependence",
+   "name": "Glue sniffing dependence",
+   "system": "psychiatry",
+   "population": "paediatric",
+   "profile": "2|c|S|K|"
+  },
+  {
+   "catalogue_name": "Cannabis-induced psychosis",
+   "entity_id": "CON:cannabis-induced-psychosis",
+   "name": "Cannabis-induced psychosis",
+   "system": "psychiatry",
+   "population": "both",
+   "profile": "3|a|U|T|"
+  },
+  {
+   "catalogue_name": "Isoniazid-induced psychosis",
+   "entity_id": "CON:isoniazid-induced-psychosis",
+   "name": "Isoniazid-induced psychosis",
+   "system": "psychiatry",
+   "population": "both",
+   "profile": "3|a|U|T|"
+  },
+  {
+   "catalogue_name": "Efavirenz neuropsychiatric effects",
+   "entity_id": "CON:efavirenz-neuropsychiatric-effects",
+   "name": "Efavirenz neuropsychiatric effects",
+   "system": "psychiatry",
+   "population": "adult",
+   "profile": "2|s|S|T|"
+  },
+  {
+   "catalogue_name": "Burnout syndrome",
+   "entity_id": "CON:burnout-syndrome",
+   "name": "Burnout syndrome",
+   "system": "psychiatry",
+   "population": "adult",
+   "profile": "1|c|R|K|"
+  },
+  {
+   "catalogue_name": "Post-stroke depression",
+   "entity_id": "CON:post-stroke-depression",
+   "name": "Post-stroke depression",
+   "system": "psychiatry",
+   "population": "adult",
+   "profile": "2|s|S|T|"
+  },
+  {
+   "catalogue_name": "Sedative use disorder",
+   "entity_id": "CON:sedative-use-disorder",
+   "name": "Sedative use disorder",
+   "system": "psychiatry",
+   "population": "adult",
+   "profile": "2|c|S|K|"
+  },
+  {
+   "catalogue_name": "Capgras syndrome",
+   "entity_id": "CON:capgras-syndrome",
+   "name": "Capgras syndrome",
+   "system": "psychiatry",
+   "population": "adult",
+   "profile": "2|c|S|K|"
+  },
+  {
+   "catalogue_name": "Sepsis-associated acute kidney injury",
+   "entity_id": "CON:sepsis-associated-acute-kidney-injury",
+   "name": "Sepsis-associated acute kidney injury",
+   "system": "renal",
+   "population": "both",
+   "profile": "4|a|U|T|"
+  },
+  {
+   "catalogue_name": "Dengue-associated acute kidney injury",
+   "entity_id": "CON:dengue-associated-acute-kidney-injury",
+   "name": "Dengue-associated acute kidney injury",
+   "system": "renal",
+   "population": "both",
+   "profile": "3|a|U|T|"
+  },
+  {
+   "catalogue_name": "Cisplatin nephrotoxicity",
+   "entity_id": "CON:cisplatin-nephrotoxicity",
+   "name": "Cisplatin nephrotoxicity",
+   "system": "renal",
+   "population": "both",
+   "profile": "2|s|S|T|"
+  },
+  {
+   "catalogue_name": "Ifosfamide nephrotoxicity",
+   "entity_id": "CON:ifosfamide-nephrotoxicity",
+   "name": "Ifosfamide nephrotoxicity",
+   "system": "renal",
+   "population": "both",
+   "profile": "2|s|S|T|"
+  },
+  {
+   "catalogue_name": "Methotrexate crystal nephropathy",
+   "entity_id": "CON:methotrexate-crystal-nephropathy",
+   "name": "Methotrexate crystal nephropathy",
+   "system": "renal",
+   "population": "both",
+   "profile": "3|a|U|T|"
+  },
+  {
+   "catalogue_name": "Wunderlich syndrome",
+   "entity_id": "CON:wunderlich-syndrome",
+   "name": "Wunderlich syndrome",
+   "system": "renal",
+   "population": "both",
+   "profile": "4|h|I|T|"
+  },
+  {
+   "catalogue_name": "Liquorice-induced pseudohyperaldosteronism",
+   "entity_id": "CON:liquorice-induced-pseudohyperaldosteronism",
+   "name": "Liquorice-induced pseudohyperaldosteronism",
+   "system": "renal",
+   "population": "adult",
+   "profile": "2|s|S|T|"
+  },
+  {
+   "catalogue_name": "Chronic kidney disease in pregnancy",
+   "entity_id": "CON:chronic-kidney-disease-in-pregnancy",
+   "name": "Chronic kidney disease in pregnancy",
+   "system": "renal",
+   "population": "adult",
+   "profile": "3|c|S|T|"
+  },
+  {
+   "catalogue_name": "Calcineurin inhibitor nephrotoxicity",
+   "entity_id": "CON:calcineurin-inhibitor-nephrotoxicity",
+   "name": "Calcineurin inhibitor nephrotoxicity",
+   "system": "renal",
+   "population": "adult",
+   "profile": "2|c|S|K|"
+  },
+  {
+   "catalogue_name": "Cystinosis",
+   "entity_id": "CON:cystinosis",
+   "name": "Cystinosis",
+   "system": "renal",
+   "population": "paediatric",
+   "profile": "3|g|S|P|"
+  },
+  {
+   "catalogue_name": "Biomass smoke-related chronic obstructive pulmonary disease",
+   "entity_id": "CON:biomass-smoke-related-chronic-obstructive-pulmonary-disease",
+   "name": "Biomass smoke-related chronic obstructive pulmonary disease",
+   "system": "resp",
+   "population": "adult",
+   "profile": "2|c|S|P|"
+  },
+  {
+   "catalogue_name": "Silicosis in artisanal gold miners",
+   "entity_id": "CON:silicosis-in-artisanal-gold-miners",
+   "name": "Silicosis in artisanal gold miners",
+   "system": "resp",
+   "population": "adult",
+   "profile": "3|c|S|P|"
+  },
+  {
+   "catalogue_name": "Post-tuberculosis bronchiectasis",
+   "entity_id": "CON:post-tuberculosis-bronchiectasis",
+   "name": "Post-tuberculosis bronchiectasis",
+   "system": "resp",
+   "population": "both",
+   "profile": "2|c|S|K|"
+  },
+  {
+   "catalogue_name": "Thunderstorm asthma",
+   "entity_id": "CON:thunderstorm-asthma",
+   "name": "Thunderstorm asthma",
+   "system": "resp",
+   "population": "both",
+   "profile": "3|h|U|R|"
+  },
+  {
+   "catalogue_name": "Pulmonary hypoplasia",
+   "entity_id": "CON:pulmonary-hypoplasia",
+   "name": "Pulmonary hypoplasia",
+   "system": "resp",
+   "population": "paediatric",
+   "profile": "3|g|S|P|"
+  },
+  {
+   "catalogue_name": "Hot tub lung",
+   "entity_id": "CON:hot-tub-lung",
+   "name": "Hot tub lung",
+   "system": "resp",
+   "population": "adult",
+   "profile": "2|s|S|T|"
+  },
+  {
+   "catalogue_name": "Progressive pulmonary fibrosis",
+   "entity_id": "CON:progressive-pulmonary-fibrosis",
+   "name": "Progressive pulmonary fibrosis",
+   "system": "resp",
+   "population": "adult",
+   "profile": "3|c|S|P|"
+  },
+  {
+   "catalogue_name": "Neurogenic pulmonary oedema",
+   "entity_id": "CON:neurogenic-pulmonary-oedema",
+   "name": "Neurogenic pulmonary oedema",
+   "system": "resp",
+   "population": "both",
+   "profile": "4|h|I|T|"
+  },
+  {
+   "catalogue_name": "Re-expansion pulmonary oedema",
+   "entity_id": "CON:re-expansion-pulmonary-oedema",
+   "name": "Re-expansion pulmonary oedema",
+   "system": "resp",
+   "population": "adult",
+   "profile": "3|h|U|T|"
+  },
+  {
+   "catalogue_name": "Superior sulcus tumour",
+   "entity_id": "CON:superior-sulcus-tumour",
+   "name": "Superior sulcus tumour",
+   "system": "resp",
+   "population": "adult",
+   "profile": "3|c|S|P|"
+  },
+  {
+   "catalogue_name": "Congenital central hypoventilation syndrome",
+   "entity_id": "CON:congenital-central-hypoventilation-syndrome",
+   "name": "Congenital central hypoventilation syndrome",
+   "system": "resp",
+   "population": "paediatric",
+   "profile": "3|g|S|K|"
+  },
+  {
+   "catalogue_name": "Acute sarcoid arthritis",
+   "entity_id": "CON:acute-sarcoid-arthritis",
+   "name": "Acute sarcoid arthritis",
+   "system": "rheum",
+   "population": "adult",
+   "profile": "1|a|R|T|"
+  },
+  {
+   "catalogue_name": "Lupus profundus",
+   "entity_id": "CON:lupus-profundus",
+   "name": "Lupus profundus",
+   "system": "rheum",
+   "population": "adult",
+   "profile": "1|c|R|K|"
+  },
+  {
+   "catalogue_name": "Bullous lupus erythematosus",
+   "entity_id": "CON:bullous-lupus-erythematosus",
+   "name": "Bullous lupus erythematosus",
+   "system": "rheum",
+   "population": "both",
+   "profile": "2|a|S|T|"
+  },
+  {
+   "catalogue_name": "Hypomyopathic dermatomyositis",
+   "entity_id": "CON:hypomyopathic-dermatomyositis",
+   "name": "Hypomyopathic dermatomyositis",
+   "system": "rheum",
+   "population": "adult",
+   "profile": "2|c|S|K|"
+  },
+  {
+   "catalogue_name": "Anti-HMGCR myopathy",
+   "entity_id": "CON:anti-hmgcr-myopathy",
+   "name": "Anti-HMGCR myopathy",
+   "system": "rheum",
+   "population": "adult",
+   "profile": "3|s|S|T|"
+  },
+  {
+   "catalogue_name": "Diabetic muscle infarction",
+   "entity_id": "CON:diabetic-muscle-infarction",
+   "name": "Diabetic muscle infarction",
+   "system": "rheum",
+   "population": "adult",
+   "profile": "2|a|S|T|"
+  },
+  {
+   "catalogue_name": "Pyrin-associated autoinflammation with neutrophilic dermatosis",
+   "entity_id": "CON:pyrin-associated-autoinflammation-with-neutrophilic-dermatosis",
+   "name": "Pyrin-associated autoinflammation with neutrophilic dermatosis",
+   "system": "rheum",
+   "population": "both",
+   "profile": "2|g|S|R|"
+  },
+  {
+   "catalogue_name": "Synovial chondromatosis",
+   "entity_id": "CON:synovial-chondromatosis",
+   "name": "Synovial chondromatosis",
+   "system": "rheum",
+   "population": "adult",
+   "profile": "1|c|R|T|"
+  },
+  {
+   "catalogue_name": "Inflammatory abdominal aortic aneurysm",
+   "entity_id": "CON:inflammatory-abdominal-aortic-aneurysm",
+   "name": "Inflammatory abdominal aortic aneurysm",
+   "system": "rheum",
+   "population": "adult",
+   "profile": "2|c|S|T|"
+  },
+  {
+   "catalogue_name": "Orbital pseudotumour",
+   "entity_id": "CON:orbital-pseudotumour",
+   "name": "Orbital pseudotumour",
+   "system": "rheum",
+   "population": "adult",
+   "profile": "2|s|S|T|"
+  },
+  {
+   "catalogue_name": "Bullous impetigo",
+   "entity_id": "CON:bullous-impetigo",
+   "name": "Bullous impetigo",
+   "system": "skin",
+   "population": "paediatric",
+   "profile": "1|a|R|T|"
+  },
+  {
+   "catalogue_name": "Ecthyma gangrenosum",
+   "entity_id": "CON:ecthyma-gangrenosum",
+   "name": "Ecthyma gangrenosum",
+   "system": "skin",
+   "population": "both",
+   "profile": "3|a|U|T|"
+  },
+  {
+   "catalogue_name": "Mycoplasma-induced rash and mucositis",
+   "entity_id": "CON:mycoplasma-induced-rash-and-mucositis",
+   "name": "Mycoplasma-induced rash and mucositis",
+   "system": "skin",
+   "population": "paediatric",
+   "profile": "3|a|U|T|"
+  },
+  {
+   "catalogue_name": "Fixed drug eruption",
+   "entity_id": "CON:fixed-drug-eruption",
+   "name": "Fixed drug eruption",
+   "system": "skin",
+   "population": "both",
+   "profile": "1|a|R|T|"
+  },
+  {
+   "catalogue_name": "Erythromelalgia",
+   "entity_id": "CON:erythromelalgia",
+   "name": "Erythromelalgia",
+   "system": "cardio",
+   "population": "adult",
+   "profile": "2|c|R|K|"
+  }
+ ]
+}

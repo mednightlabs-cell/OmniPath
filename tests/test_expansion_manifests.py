@@ -10,7 +10,7 @@ class ExpansionManifestTests(unittest.TestCase):
         seen = set()
         for path in sorted(glob.glob(os.path.join(ROOT, 'data-src/expansion_step*_manifest.json'))):
             m = json.load(open(path, encoding='utf-8'))
-            self.assertEqual(len(m['conditions']), 160, path)
+            self.assertEqual(len(m['conditions']), 165 if 'step9' in path else 160, path)
             for c in m['conditions']:
                 self.assertNotIn(c['entity_id'], seen)
                 seen.add(c['entity_id'])
