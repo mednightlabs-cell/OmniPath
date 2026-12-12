@@ -3899,5 +3899,965 @@
    ]
   },
   "population": "paediatric"
+ },
+ {
+  "id": "EXP3-caustic-ingestion-injury",
+  "name": "Caustic ingestion injury",
+  "etiology": [
+   "{{Accidental swallowing of alkaline cleaning agents}}",
+   "{{Deliberate ingestion of concentrated acidic descalers}}",
+   "{{Industrial chemical splash and swallowing}}"
+  ],
+  "pathogenesis": "{{Alkaline substances produce liquefactive necrosis through saponification of fats and protein solubilisation, facilitating deep transmural tissue penetration. Acidic agents cause coagulative necrosis with protective eschar formation that tends to limit deep extension but causes severe superficial and gastric injury. Progressive vascular thrombosis, bacterial invasion, and collagen breakdown predispose to oesophageal or gastric perforation.}}",
+  "morphology": "{{Endoscopy demonstrates mucosal hyperaemia, friability, ulceration, and sloughing of necrotic debris. Full-thickness injury shows transmural necrosis, muscularis propria destruction, and potential mediastinal or peritoneal inflammation. Chronic lesions exhibit extensive collagen deposition, dense fibrosis, and cicatricial stricture formation in the oesophagus or pylorus.}}",
+  "clinicalFeatures": "{{Patients present with severe oral pain, drooling, dysphagia, odynophagia, and hoarseness. Epigastric tenderness, haematemesis, and stridor signal extensive upper gastrointestinal and laryngeal injury. Transmural necrosis manifests with retrosternal or abdominal rigidity, subcutaneous emphysema, tachycardia, and shock indicating perforation.}}",
+  "diagnosis": "{{Early flexible endoscopy is the diagnostic modality of choice to grade mucosal injury and assess perforation risk. Erect chest and plain abdominal radiography evaluate for pneumomediastinum, pneumoperitoneum, or pleural effusions. Computed tomography of the chest and abdomen provides superior evaluation of transmural necrosis and occult perforation.}}",
+  "treatment": "{{Immediate treatment focuses on airway assessment and secured endotracheal intubation, avoiding blind insertion or blind nasogastric tubes. Intravenous fluid resuscitation, broad-spectrum parenteral antibiotics, and proton pump inhibitors are administered. Urgent surgical exploration with oesophagectomy or gastrectomy is indicated for suspected or confirmed transmural perforation.}}",
+  "management": "{{Serial physical examinations and monitoring for progressive mediastinitis or peritonitis are maintained in an intensive care setting. Patients are kept nil by mouth initially with enteral or parenteral nutrition instituted after surgical or endoscopic evaluation. Serial endoscopic evaluation or barium swallow studies are scheduled in follow-up to detect and dilate cicatricial strictures.}}",
+  "prognosis": "{{Superficial mucosal injuries resolve completely without long-term luminal compromise. Deep circumferential burns carry a high risk of stricture formation, severe malnutrition, and chronic dysphagia requiring repetitive dilatations. Transmural necrosis with perforation confers significant mortality and escalates long-term oesophageal carcinoma risk.}}",
+  "notes": "{{Induced emesis, gastric lavage, and chemical neutralisation agents are strictly contraindicated due to thermal and mechanical injury risks. Endoscopic grading correlates directly with stricture risk and systemic complications. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Alkaline Corrosive Ingestion",
+    "Acidic Descaler Ingestion",
+    "Industrial Chemical Splash"
+   ],
+   "clinical": [
+    "Oral Cavity Pain",
+    "Dysphagia And Odynophagia",
+    "Subcutaneous Cervical Emphysema"
+   ],
+   "diagnosis": [
+    "Early Flexible Endoscopy",
+    "Thoracoabdominal Computed Tomography",
+    "Erect Chest Radiography"
+   ],
+   "treatment": [
+    "Airway Protection",
+    "Proton Pump Inhibitors",
+    "Urgent Surgical Resection"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP3-caustic-ingestion-injury-PAEDS",
+  "name": "Caustic ingestion injury",
+  "etiology": [
+   "{{Accidental swallowing of alkaline cleaning agents}}",
+   "{{Deliberate ingestion of concentrated acidic descalers}}",
+   "{{Industrial chemical splash and swallowing}}"
+  ],
+  "pathogenesis": "{{Alkaline substances produce liquefactive necrosis through saponification of fats and protein solubilisation, facilitating deep transmural tissue penetration. Acidic agents cause coagulative necrosis with protective eschar formation that tends to limit deep extension but causes severe superficial and gastric injury. Progressive vascular thrombosis, bacterial invasion, and collagen breakdown predispose to oesophageal or gastric perforation.}}",
+  "morphology": "{{Endoscopy demonstrates mucosal hyperaemia, friability, ulceration, and sloughing of necrotic debris. Full-thickness injury shows transmural necrosis, muscularis propria destruction, and potential mediastinal or peritoneal inflammation. Chronic lesions exhibit extensive collagen deposition, dense fibrosis, and cicatricial stricture formation in the oesophagus or pylorus.}}",
+  "clinicalFeatures": "{{Patients present with severe oral pain, drooling, dysphagia, odynophagia, and hoarseness. Epigastric tenderness, haematemesis, and stridor signal extensive upper gastrointestinal and laryngeal injury. Transmural necrosis manifests with retrosternal or abdominal rigidity, subcutaneous emphysema, tachycardia, and shock indicating perforation.}}",
+  "diagnosis": "{{Early flexible endoscopy is the diagnostic modality of choice to grade mucosal injury and assess perforation risk. Erect chest and plain abdominal radiography evaluate for pneumomediastinum, pneumoperitoneum, or pleural effusions. Computed tomography of the chest and abdomen provides superior evaluation of transmural necrosis and occult perforation.}}",
+  "treatment": "{{Immediate treatment focuses on airway assessment and secured endotracheal intubation, avoiding blind insertion or blind nasogastric tubes. Intravenous fluid resuscitation, broad-spectrum parenteral antibiotics, and proton pump inhibitors are administered. Urgent surgical exploration with oesophagectomy or gastrectomy is indicated for suspected or confirmed transmural perforation.}}",
+  "management": "{{Serial physical examinations and monitoring for progressive mediastinitis or peritonitis are maintained in an intensive care setting. Patients are kept nil by mouth initially with enteral or parenteral nutrition instituted after surgical or endoscopic evaluation. Serial endoscopic evaluation or barium swallow studies are scheduled in follow-up to detect and dilate cicatricial strictures.}}",
+  "prognosis": "{{Superficial mucosal injuries resolve completely without long-term luminal compromise. Deep circumferential burns carry a high risk of stricture formation, severe malnutrition, and chronic dysphagia requiring repetitive dilatations. Transmural necrosis with perforation confers significant mortality and escalates long-term oesophageal carcinoma risk.}}",
+  "notes": "{{Induced emesis, gastric lavage, and chemical neutralisation agents are strictly contraindicated due to thermal and mechanical injury risks. Endoscopic grading correlates directly with stricture risk and systemic complications. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Alkaline Corrosive Ingestion",
+    "Acidic Descaler Ingestion",
+    "Industrial Chemical Splash"
+   ],
+   "clinical": [
+    "Oral Cavity Pain",
+    "Dysphagia And Odynophagia",
+    "Subcutaneous Cervical Emphysema"
+   ],
+   "diagnosis": [
+    "Early Flexible Endoscopy",
+    "Thoracoabdominal Computed Tomography",
+    "Erect Chest Radiography"
+   ],
+   "treatment": [
+    "Airway Protection",
+    "Proton Pump Inhibitors",
+    "Urgent Surgical Resection"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP3-air-embolism",
+  "name": "Air embolism",
+  "etiology": [
+   "{{Central venous catheter manipulation or disconnection}}",
+   "{{Barotrauma during underwater diving or decompression}}",
+   "{{Surgical interventions within the cranium or pelvis}}"
+  ],
+  "pathogenesis": "{{Gas enters the venous or arterial circulation when a pressure gradient favours entrainment through an unsealed vascular defect. Venous gas bubbles lodge in the pulmonary arterial tree, causing mechanical obstruction, intense pulmonary vasoconstriction, ventilation-perfusion mismatch, and acute right ventricular strain. Arterial gas emboli occlude cerebral or coronary microvessels, producing ischaemia, endothelial activation, and local tissue infarction.}}",
+  "morphology": "{{Histopathological examination shows intravascular gas bubble voids with surrounding platelet and fibrin microthrombi in small vessels. Pulmonary parenchyma displays alveolar haemorrhage, microvascular congestion, and diffuse alveolar oedema. Ischaemic changes in the brain or myocardium include acute neuronal shrinkage, microvacuolation, and coagulative myocyte necrosis.}}",
+  "clinicalFeatures": "{{Presentation depends on the route of entry and gas volume, often presenting abruptly during or immediately following an invasive procedure. Venous embolism causes sudden dyspnoea, tachypnoea, chest pain, hypoxaemia, and a classic mill-wheel cardiac murmur. Arterial or paradoxical cerebral embolism manifests with acute stroke syndromes, focal neurological deficits, seizures, and sudden circulatory collapse.}}",
+  "diagnosis": "{{Diagnosis is clinical and confirmed by bedside transthoracic or transoesophageal echocardiography demonstrating gas bubbles in the cardiac chambers. Precordial Doppler ultrasound offers extreme sensitivity for entrained intracardiac gas during high-risk surgery. Chest computed tomography can show gas within the pulmonary trunk, right ventricle, or cerebral vasculature.}}",
+  "treatment": "{{Immediate management entails occluding the entrainment source and administering high-flow oxygen to accelerate nitrogen washout. The patient is placed in the Trendelenburg and left lateral decubitus position to trap venous air in the right atrium. Hyperbaric oxygen therapy is the definitive treatment for severe neurological or cardiovascular compromise.}}",
+  "management": "{{Intensive hemodynamic support with inotropes and fluid administration is provided for right ventricular failure. Aspiration of gas via a centrally placed catheter may be attempted if already in position. Continuous neurological, respiratory, and cardiac telemetry is maintained until gas absorption is complete.}}",
+  "prognosis": "{{Rapid identification and immediate positioning yield excellent outcomes for small volumes of entrained air. Large volumes or delay in initiating hyperbaric therapy lead to irreversible ischaemic brain injury or fatal circulatory failure. Paradoxical embolism carries a poorer prognosis due to cerebral and myocardial infarction.}}",
+  "notes": "{{Venous entrainment is exacerbated by hypovolaemia and spontaneous negative intrathoracic inspiratory pressure. Meticulous care during central catheter insertion and removal is paramount for prevention. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Central Venous Catheterisation",
+    "Decompression Barotrauma",
+    "Craniotomy In Sitting Position"
+   ],
+   "clinical": [
+    "Mill Wheel Murmur",
+    "Acute Sudden Dyspnoea",
+    "Focal Neurological Deficit"
+   ],
+   "diagnosis": [
+    "Transthoracic Echocardiography",
+    "Precordial Doppler Ultrasound",
+    "Contrast Enhanced Tomography"
+   ],
+   "treatment": [
+    "Left Lateral Trendelenburg",
+    "Normobaric Hyperoxia",
+    "Hyperbaric Oxygen Therapy"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP3-air-embolism-PAEDS",
+  "name": "Air embolism",
+  "etiology": [
+   "{{Central venous catheter manipulation or disconnection}}",
+   "{{Barotrauma during underwater diving or decompression}}",
+   "{{Surgical interventions within the cranium or pelvis}}"
+  ],
+  "pathogenesis": "{{Gas enters the venous or arterial circulation when a pressure gradient favours entrainment through an unsealed vascular defect. Venous gas bubbles lodge in the pulmonary arterial tree, causing mechanical obstruction, intense pulmonary vasoconstriction, ventilation-perfusion mismatch, and acute right ventricular strain. Arterial gas emboli occlude cerebral or coronary microvessels, producing ischaemia, endothelial activation, and local tissue infarction.}}",
+  "morphology": "{{Histopathological examination shows intravascular gas bubble voids with surrounding platelet and fibrin microthrombi in small vessels. Pulmonary parenchyma displays alveolar haemorrhage, microvascular congestion, and diffuse alveolar oedema. Ischaemic changes in the brain or myocardium include acute neuronal shrinkage, microvacuolation, and coagulative myocyte necrosis.}}",
+  "clinicalFeatures": "{{Presentation depends on the route of entry and gas volume, often presenting abruptly during or immediately following an invasive procedure. Venous embolism causes sudden dyspnoea, tachypnoea, chest pain, hypoxaemia, and a classic mill-wheel cardiac murmur. Arterial or paradoxical cerebral embolism manifests with acute stroke syndromes, focal neurological deficits, seizures, and sudden circulatory collapse.}}",
+  "diagnosis": "{{Diagnosis is clinical and confirmed by bedside transthoracic or transoesophageal echocardiography demonstrating gas bubbles in the cardiac chambers. Precordial Doppler ultrasound offers extreme sensitivity for entrained intracardiac gas during high-risk surgery. Chest computed tomography can show gas within the pulmonary trunk, right ventricle, or cerebral vasculature.}}",
+  "treatment": "{{Immediate management entails occluding the entrainment source and administering high-flow oxygen to accelerate nitrogen washout. The patient is placed in the Trendelenburg and left lateral decubitus position to trap venous air in the right atrium. Hyperbaric oxygen therapy is the definitive treatment for severe neurological or cardiovascular compromise.}}",
+  "management": "{{Intensive hemodynamic support with inotropes and fluid administration is provided for right ventricular failure. Aspiration of gas via a centrally placed catheter may be attempted if already in position. Continuous neurological, respiratory, and cardiac telemetry is maintained until gas absorption is complete.}}",
+  "prognosis": "{{Rapid identification and immediate positioning yield excellent outcomes for small volumes of entrained air. Large volumes or delay in initiating hyperbaric therapy lead to irreversible ischaemic brain injury or fatal circulatory failure. Paradoxical embolism carries a poorer prognosis due to cerebral and myocardial infarction.}}",
+  "notes": "{{Venous entrainment is exacerbated by hypovolaemia and spontaneous negative intrathoracic inspiratory pressure. Meticulous care during central catheter insertion and removal is paramount for prevention. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Central Venous Catheterisation",
+    "Decompression Barotrauma",
+    "Craniotomy In Sitting Position"
+   ],
+   "clinical": [
+    "Mill Wheel Murmur",
+    "Acute Sudden Dyspnoea",
+    "Focal Neurological Deficit"
+   ],
+   "diagnosis": [
+    "Transthoracic Echocardiography",
+    "Precordial Doppler Ultrasound",
+    "Contrast Enhanced Tomography"
+   ],
+   "treatment": [
+    "Left Lateral Trendelenburg",
+    "Normobaric Hyperoxia",
+    "Hyperbaric Oxygen Therapy"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP3-high-altitude-cerebral-oedema",
+  "name": "High altitude cerebral oedema",
+  "etiology": [
+   "{{Rapid ascent to extreme terrestrial altitude}}",
+   "{{Inadequate physiological acclimatisation}}",
+   "{{Overexertion during high altitude climbing}}"
+  ],
+  "pathogenesis": "{{Hypobaric hypoxaemia triggers profound cerebral vasodilatation and increased cerebral blood flow, overwhelming autoregulatory capacity. Hypoxia-inducible factors and vascular endothelial growth factor increase microvascular permeability, driving vasogenic brain oedema. Elevated capillary hydrostatic pressures and tight junction disruption culminate in raised intracranial pressure and progressive cerebral herniation.}}",
+  "morphology": "{{Gross examination of fatal cases reveals flattened gyri, compressed sulci, and uncal or tonsillar herniation. Microscopically, marked astrocytic foot process swelling and perivascular clear halos reflect widespread vasogenic oedema. Focal petechial haemorrhages and microvascular thromboses are frequently observed in the corpus callosum and white matter.}}",
+  "clinicalFeatures": "{{Early manifestations include worsening throbbing headache, anorexia, nausea, and persistent fatigue following high-altitude ascent. The hallmark physical sign is progressive truncal and gait ataxia, frequently accompanied by confusion, apathy, and altered mentation. Advanced stages exhibit stupor, cranial nerve palsies, papilloedema, and coma leading to death from brainstem herniation.}}",
+  "diagnosis": "{{Diagnosis is predominantly clinical based on ataxia and altered mental status in the context of recent high-altitude ascent. Bedside testing reveals tandem gait instability and marked postural sway. Magnetic resonance imaging confirms extensive brain swelling with high signal intensity on fluid-attenuated inversion recovery sequences predominantly in the splenium of the corpus callosum.}}",
+  "treatment": "{{Immediate descent to lower altitude is the essential life-saving intervention and must not be delayed. Supplemental oxygen is administered urgently, alongside a portable hyperbaric chamber if immediate descent is infeasible. Pharmacological management relies on high-dose dexamethasone, supplemented by acetazolamide to aid acclimatisation.}}",
+  "management": "{{Continuous monitoring of conscious state and respiratory status is essential until complete neurological recovery occurs. Vital signs and oxygen saturation are tracked closely during evacuation to medical facilities. Further ascent is strictly prohibited until full clinical recovery and a structured re-acclimatisation protocol is completed.}}",
+  "prognosis": "{{Neurological symptoms typically reverse completely if descent and dexamethasone therapy are initiated promptly. Coma prior to descent confers a guarded prognosis with potential residual cognitive impairment or motor deficits. Untreated high-altitude cerebral oedema is uniformly fatal within hours to days.}}",
+  "notes": "{{High-altitude cerebral oedema represents the end-stage spectrum of acute mountain sickness and can coexist with high-altitude pulmonary oedema. Prevention hinges on gradual ascent rates and rest days at intermediate elevations. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Rapid Mountain Ascent",
+    "Inadequate Acclimatisation",
+    "Extreme Altitude Exertion"
+   ],
+   "clinical": [
+    "Severe Truncal Ataxia",
+    "Altered Mental Status",
+    "Intractable Severe Headache"
+   ],
+   "diagnosis": [
+    "Clinical Altitude History",
+    "Tandem Gait Assessment",
+    "Magnetic Resonance Imaging"
+   ],
+   "treatment": [
+    "Immediate Altitudinal Descent",
+    "Systemic Dexamethasone",
+    "Portable Hyperbaric Chamber"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP3-foreign-body-airway-obstruction",
+  "name": "Foreign body airway obstruction",
+  "etiology": [
+   "{{Aspiration of food boluses during eating}}",
+   "{{Inadvertent inhalation of small toys or objects}}",
+   "{{Impaired swallowing or protective cough reflexes}}"
+  ],
+  "pathogenesis": "{{Inhaled foreign objects mechanically occlude the larynx, trachea, or bronchial tree. Complete obstruction prevents ventilation, leading to rapid alveolar hypoventilation, hypercapnia, severe hypoxaemia, and cardiac arrest. Partial obstruction creates a ball-valve phenomenon with distal air trapping, atelectasis, secondary bacterial infection, and bronchiectasis.}}",
+  "morphology": "{{Direct visualisation reveals foreign material surrounded by hyperaemic, edematous, and friable tracheobronchial mucosa. Retained objects induce chronic granulomatous inflammation, inflammatory pseudotumours, and epithelial ulceration. Distal lung fields exhibit obstructive atelectasis, acute purulent pneumonia, or bronchiectatic changes.}}",
+  "clinicalFeatures": "{{Acute obstruction manifests with sudden choking, coughing, gagging, and inability to vocalise or breathe effectively. Patients frequently clutch the neck, demonstrating the universal distress signal, alongside stridor and intercostal retractions. Incomplete or distal obstruction presents with monophonic wheeze, diminished breath sounds, and recurrent unresolving pneumonia.}}",
+  "diagnosis": "{{Sudden choking in an individual provides direct clinical diagnosis requiring immediate intervention. Chest radiography in partial obstruction shows obstructive emphysema, mediastinal shift during expiration, or lobar atelectasis. Rigid or flexible bronchoscopy serves as the gold standard for definitive diagnosis and therapeutic removal.}}",
+  "treatment": "{{Responsive conscious patients with severe obstruction receive alternating back blows and abdominal or chest thrusts. For an unresponsive patient, basic life support with chest compressions is commenced immediately, checking the airway before ventilation. Defective airway clearance mandates urgent direct laryngoscopy with Magill forceps or rigid bronchoscopy under general anaesthesia.}}",
+  "management": "{{Post-extraction care involves intensive monitoring for laryngeal oedema, secondary pneumonia, and post-obstructive pulmonary oedema. Systemic corticosteroids and nebulised adrenaline are considered for post-procedural airway swelling. Antibiotic therapy is reserved for patients presenting with established secondary pneumonia or prolonged impaction.}}",
+  "prognosis": "{{Immediate extraction of the obstructing object leads to rapid and full recovery without long-term pulmonary sequelae. Prolonged anoxia prior to airway clearance leads to severe hypoxic-ischaemic brain injury or fatal arrest. Delayed diagnosis of bronchial foreign bodies risks chronic bronchiectasis and recurrent infections.}}",
+  "notes": "{{Blind finger sweeps in the oropharynx are contraindicated as they may push the foreign body deeper into the laryngeal inlet. Peanuts and organic materials cause severe lipid chemical bronchitis if retained. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Food Bolus Inhalation",
+    "Small Toy Aspiration",
+    "Impaired Laryngeal Reflexes"
+   ],
+   "clinical": [
+    "Sudden Choking Episodes",
+    "Inability To Speak",
+    "Monophonic Unilateral Wheeze"
+   ],
+   "diagnosis": [
+    "Direct Visual Inspection",
+    "Inspiratory Expiratory Radiography",
+    "Therapeutic Rigid Bronchoscopy"
+   ],
+   "treatment": [
+    "Abdominal Thrust Manoeuvres",
+    "Back Blow Interventions",
+    "Direct Bronchoscopic Removal"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP3-foreign-body-airway-obstruction-PAEDS",
+  "name": "Foreign body airway obstruction",
+  "etiology": [
+   "{{Aspiration of food boluses during eating}}",
+   "{{Inadvertent inhalation of small toys or objects}}",
+   "{{Impaired swallowing or protective cough reflexes}}"
+  ],
+  "pathogenesis": "{{Inhaled foreign objects mechanically occlude the larynx, trachea, or bronchial tree. Complete obstruction prevents ventilation, leading to rapid alveolar hypoventilation, hypercapnia, severe hypoxaemia, and cardiac arrest. Partial obstruction creates a ball-valve phenomenon with distal air trapping, atelectasis, secondary bacterial infection, and bronchiectasis.}}",
+  "morphology": "{{Direct visualisation reveals foreign material surrounded by hyperaemic, edematous, and friable tracheobronchial mucosa. Retained objects induce chronic granulomatous inflammation, inflammatory pseudotumours, and epithelial ulceration. Distal lung fields exhibit obstructive atelectasis, acute purulent pneumonia, or bronchiectatic changes.}}",
+  "clinicalFeatures": "{{Acute obstruction manifests with sudden choking, coughing, gagging, and inability to vocalise or breathe effectively. Patients frequently clutch the neck, demonstrating the universal distress signal, alongside stridor and intercostal retractions. Incomplete or distal obstruction presents with monophonic wheeze, diminished breath sounds, and recurrent unresolving pneumonia.}}",
+  "diagnosis": "{{Sudden choking in an individual provides direct clinical diagnosis requiring immediate intervention. Chest radiography in partial obstruction shows obstructive emphysema, mediastinal shift during expiration, or lobar atelectasis. Rigid or flexible bronchoscopy serves as the gold standard for definitive diagnosis and therapeutic removal.}}",
+  "treatment": "{{Responsive conscious patients with severe obstruction receive alternating back blows and abdominal or chest thrusts. For an unresponsive patient, basic life support with chest compressions is commenced immediately, checking the airway before ventilation. Defective airway clearance mandates urgent direct laryngoscopy with Magill forceps or rigid bronchoscopy under general anaesthesia.}}",
+  "management": "{{Post-extraction care involves intensive monitoring for laryngeal oedema, secondary pneumonia, and post-obstructive pulmonary oedema. Systemic corticosteroids and nebulised adrenaline are considered for post-procedural airway swelling. Antibiotic therapy is reserved for patients presenting with established secondary pneumonia or prolonged impaction.}}",
+  "prognosis": "{{Immediate extraction of the obstructing object leads to rapid and full recovery without long-term pulmonary sequelae. Prolonged anoxia prior to airway clearance leads to severe hypoxic-ischaemic brain injury or fatal arrest. Delayed diagnosis of bronchial foreign bodies risks chronic bronchiectasis and recurrent infections.}}",
+  "notes": "{{Blind finger sweeps in the oropharynx are contraindicated as they may push the foreign body deeper into the laryngeal inlet. Peanuts and organic materials cause severe lipid chemical bronchitis if retained. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Food Bolus Inhalation",
+    "Small Toy Aspiration",
+    "Impaired Laryngeal Reflexes"
+   ],
+   "clinical": [
+    "Sudden Choking Episodes",
+    "Inability To Speak",
+    "Monophonic Unilateral Wheeze"
+   ],
+   "diagnosis": [
+    "Direct Visual Inspection",
+    "Inspiratory Expiratory Radiography",
+    "Therapeutic Rigid Bronchoscopy"
+   ],
+   "treatment": [
+    "Abdominal Thrust Manoeuvres",
+    "Back Blow Interventions",
+    "Direct Bronchoscopic Removal"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP3-aluminium-phosphide-poisoning",
+  "name": "Aluminium phosphide poisoning",
+  "etiology": [
+   "{{Deliberate ingestion of agricultural grain fumigant pellets}}",
+   "{{Accidental domestic rodenticide ingestion}}",
+   "{{Occupational inhalation of phosphine gas}}"
+  ],
+  "pathogenesis": "{{Aluminium phosphide reacts rapidly with gastric hydrochloric acid and moisture to release highly toxic phosphine gas. Phosphine enters cells and non-competitively inhibits cytochrome c oxidase within the mitochondrial electron transport chain. Severe oxidative stress, lipid peroxidation, and profound cellular adenosine triphosphate depletion trigger widespread cell death, metabolic acidosis, and myocardial toxicity.}}",
+  "morphology": "{{Post-mortem examination demonstrates severe pulmonary oedema, extensive microvascular congestion, and alveolar haemorrhage. The myocardium shows myofibrillar necrosis, myocytolysis, and acute inflammatory infiltration. Hepatic and renal tissues show central lobular necrosis, hydropic degeneration of hepatocytes, and acute tubular necrosis.}}",
+  "clinicalFeatures": "{{Ingestion produces a characteristic garlic-like or decaying fish breath odour alongside severe epigastric burning, vomiting, and nausea. Cardiovascular collapse rapidly ensues, characterised by profound hypotension, refractory shock, and life-threatening ventricular arrhythmias. Severe metabolic acidosis, toxic myocarditis, acute respiratory distress, and sudden cardiovascular arrest occur early.}}",
+  "diagnosis": "{{Diagnosis is clinical and aided by the silver nitrate test, where gastric aspirate turns silver nitrate paper black. Arterial blood gas reveals severe high anion gap metabolic acidosis and profound lactic acidaemia. Electrocardiography demonstrates profound changes including ST segment alterations, bundle branch blocks, and ventricular dysrhythmias.}}",
+  "treatment": "{{Management is supportive as no specific antidote exists, beginning with immediate airway control and gastric lavage using mineral or coconut oil to retard phosphine release. Aggressive hemodynamic resuscitation requires vasopressors, inotropes, and intravenous magnesium sulphate to stabilise myocardial membranes. Intravenous sodium bicarbonate is infused to combat life-threatening metabolic acidosis.}}",
+  "management": "{{Intensive care admission with invasive arterial and central venous monitoring is required for hemodynamically unstable patients. Extracorporeal membrane oxygenation may provide circulatory support in refractory cardiogenic shock. Fluid management must be cautious to prevent exacerbating acute pulmonary oedema and myocardial dysfunction.}}",
+  "prognosis": "{{Mortality is extraordinarily high, frequently exceeding half of all ingested cases due to irreversible cardiogenic shock. Survival beyond the initial forty-eight hours improves overall outlook significantly. Long-term survivors generally recover myocardial function fully without residual cardiomyopathy.}}",
+  "notes": "{{Lavage with potassium permanganate has been used historically for oxidation, while water-based lavage is avoided to prevent acceleration of phosphine gas release. Staff safety requires adequate room ventilation to prevent secondary intoxication. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Pesticide Pellet Ingestion",
+    "Rodenticide Accidental Exposure",
+    "Phosphine Gas Inhalation"
+   ],
+   "clinical": [
+    "Garlic Breath Odour",
+    "Refractory Hypotensive Shock",
+    "Malignant Ventricular Arrhythmias"
+   ],
+   "diagnosis": [
+    "Silver Nitrate Paper",
+    "Arterial Blood Gas",
+    "Serial Electrocardiographic Monitoring"
+   ],
+   "treatment": [
+    "Magnesium Sulphate Infusion",
+    "Intravenous Vasopressor Support",
+    "Vasoactive Inotropic Therapy"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP3-aluminium-phosphide-poisoning-PAEDS",
+  "name": "Aluminium phosphide poisoning",
+  "etiology": [
+   "{{Deliberate ingestion of agricultural grain fumigant pellets}}",
+   "{{Accidental domestic rodenticide ingestion}}",
+   "{{Occupational inhalation of phosphine gas}}"
+  ],
+  "pathogenesis": "{{Aluminium phosphide reacts rapidly with gastric hydrochloric acid and moisture to release highly toxic phosphine gas. Phosphine enters cells and non-competitively inhibits cytochrome c oxidase within the mitochondrial electron transport chain. Severe oxidative stress, lipid peroxidation, and profound cellular adenosine triphosphate depletion trigger widespread cell death, metabolic acidosis, and myocardial toxicity.}}",
+  "morphology": "{{Post-mortem examination demonstrates severe pulmonary oedema, extensive microvascular congestion, and alveolar haemorrhage. The myocardium shows myofibrillar necrosis, myocytolysis, and acute inflammatory infiltration. Hepatic and renal tissues show central lobular necrosis, hydropic degeneration of hepatocytes, and acute tubular necrosis.}}",
+  "clinicalFeatures": "{{Ingestion produces a characteristic garlic-like or decaying fish breath odour alongside severe epigastric burning, vomiting, and nausea. Cardiovascular collapse rapidly ensues, characterised by profound hypotension, refractory shock, and life-threatening ventricular arrhythmias. Severe metabolic acidosis, toxic myocarditis, acute respiratory distress, and sudden cardiovascular arrest occur early.}}",
+  "diagnosis": "{{Diagnosis is clinical and aided by the silver nitrate test, where gastric aspirate turns silver nitrate paper black. Arterial blood gas reveals severe high anion gap metabolic acidosis and profound lactic acidaemia. Electrocardiography demonstrates profound changes including ST segment alterations, bundle branch blocks, and ventricular dysrhythmias.}}",
+  "treatment": "{{Management is supportive as no specific antidote exists, beginning with immediate airway control and gastric lavage using mineral or coconut oil to retard phosphine release. Aggressive hemodynamic resuscitation requires vasopressors, inotropes, and intravenous magnesium sulphate to stabilise myocardial membranes. Intravenous sodium bicarbonate is infused to combat life-threatening metabolic acidosis.}}",
+  "management": "{{Intensive care admission with invasive arterial and central venous monitoring is required for hemodynamically unstable patients. Extracorporeal membrane oxygenation may provide circulatory support in refractory cardiogenic shock. Fluid management must be cautious to prevent exacerbating acute pulmonary oedema and myocardial dysfunction.}}",
+  "prognosis": "{{Mortality is extraordinarily high, frequently exceeding half of all ingested cases due to irreversible cardiogenic shock. Survival beyond the initial forty-eight hours improves overall outlook significantly. Long-term survivors generally recover myocardial function fully without residual cardiomyopathy.}}",
+  "notes": "{{Lavage with potassium permanganate has been used historically for oxidation, while water-based lavage is avoided to prevent acceleration of phosphine gas release. Staff safety requires adequate room ventilation to prevent secondary intoxication. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Pesticide Pellet Ingestion",
+    "Rodenticide Accidental Exposure",
+    "Phosphine Gas Inhalation"
+   ],
+   "clinical": [
+    "Garlic Breath Odour",
+    "Refractory Hypotensive Shock",
+    "Malignant Ventricular Arrhythmias"
+   ],
+   "diagnosis": [
+    "Silver Nitrate Paper",
+    "Arterial Blood Gas",
+    "Serial Electrocardiographic Monitoring"
+   ],
+   "treatment": [
+    "Magnesium Sulphate Infusion",
+    "Intravenous Vasopressor Support",
+    "Vasoactive Inotropic Therapy"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP3-kerosene-aspiration",
+  "name": "Kerosene aspiration",
+  "etiology": [
+   "{{Accidental swallowing of poorly stored fuel}}",
+   "{{Siphoning petroleum products into unmarked containers}}",
+   "{{Induced vomiting following accidental hydrocarbon ingestion}}"
+  ],
+  "pathogenesis": "{{Low viscosity, high volatility, and low surface tension allow kerosene to spread rapidly over alveolar surfaces upon aspiration. Direct contact dissolves lipid surfactant layers, promotes alveolar collapse, and triggers necrotising chemical pneumonitis. Bronchospasm, haemorrhagic pulmonary oedema, microvascular thrombosis, and ventilation-perfusion mismatch result in progressive hypoxaemia.}}",
+  "morphology": "{{Gross pathology reveals hyperaemic, consolidated lung parenchyma with extensive areas of atelectasis and haemorrhagic consolidation. Histopathology demonstrates loss of alveolar surfactant, intra-alveolar fibrin deposition, hyaline membrane formation, and polymorphonuclear infiltration. Severe cases show microabscesses, pneumatocele formation, and necrosis of bronchiolar epithelium.}}",
+  "clinicalFeatures": "{{Initial presentation includes immediate coughing, choking, sputtering, and tachypnoea following accidental ingestion. A characteristic hydrocarbon odour on the breath or clothing is readily discernible. Evolution to severe chemical pneumonitis presents with grunting, intercostal and subcostal retractions, cyanosis, and crepitations on auscultation.}}",
+  "diagnosis": "{{Diagnosis is predominantly clinical based on history of hydrocarbon exposure followed immediately by coughing or respiratory distress. Initial chest radiography may be normal, but signs of basilar infiltrates and pneumatocele typically emerge over subsequent hours. Pulse oximetry and arterial or capillary blood gases identify early hypoxaemia and respiratory failure.}}",
+  "treatment": "{{Management is supportive, prioritising humidified supplemental oxygen, bronchodilators for associated bronchospasm, and respiratory monitoring. Gastric lavage and induced emesis are absolutely contraindicated due to the severe risk of secondary aspiration. Prophylactic antibiotics and systemic corticosteroids are not recommended unless secondary bacterial infection is proven.}}",
+  "management": "{{Asymptomatic children require continuous hospital observation with pulse oximetry for several hours prior to safe discharge. Patients developing tachypnoea, hypoxia, or radiological abnormalities require intensive paediatric care and high-flow nasal cannula or mechanical ventilation. Monitoring for delayed complications such as pneumatoceles or bacterial superinfection is maintained during the admission.}}",
+  "prognosis": "{{Most children with mild aspiration recover completely with supportive pulmonary hygiene within several days. Severe chemical pneumonitis carries a risk of acute respiratory distress syndrome, requiring prolonged invasive mechanical ventilation. Long-term pulmonary function tests usually normalise completely without residual chronic obstructive disease.}}",
+  "notes": "{{Activated charcoal is ineffective due to poor binding of aliphatic hydrocarbons and increases the likelihood of vomiting and subsequent aspiration. Storage of kerosene in beverage bottles remains the primary preventable risk factor. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Improper Liquid Storage",
+    "Accidental Toddler Ingestion",
+    "Induced Chemical Emesis"
+   ],
+   "clinical": [
+    "Hydrocarbon Breath Odour",
+    "Persistent Sputtering Cough",
+    "Intercostal Sternal Retractions"
+   ],
+   "diagnosis": [
+    "Serial Chest Radiographs",
+    "Continuous Pulse Oximetry",
+    "Blood Gas Analysis"
+   ],
+   "treatment": [
+    "Humidified Oxygen Support",
+    "Inhaled Bronchodilator Therapy",
+    "Positive Pressure Ventilation"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP3-paraquat-poisoning",
+  "name": "Paraquat poisoning",
+  "etiology": [
+   "{{Deliberate ingestion of concentrated herbicide formulation}}",
+   "{{Accidental exposure through dermal contact with broken skin}}",
+   "{{Inhalation of fine agricultural spray droplets}}"
+  ],
+  "pathogenesis": "{{Paraquat is actively accumulated by polyamine transport systems into alveolar type one and type two epithelial cells. Intracellularly, it undergoes cyclic reduction and oxidation, generating immense quantities of superoxide free radicals and depletion of cellular nicotinamide adenine dinucleotide phosphate. Massive lipid peroxidation disrupts cellular membranes, driving acute alveolar destruction followed by relentless, irreversible pulmonary fibrosis.}}",
+  "morphology": "{{Initial pulmonary changes show severe alveolar oedema, haemorrhage, loss of type one pneumocytes, and intense inflammatory cell influx. Within days to weeks, exuberant intra-alveolar and interstitial fibroblastic proliferation obliterates the normal pulmonary architecture. The liver and kidneys show extensive centrilobular hepatic necrosis and acute tubular necrosis.}}",
+  "clinicalFeatures": "{{Ingestion causes immediate burning, ulceration, and pseudomembrane formation across the tongue, oropharynx, and oesophagus. Gastrointestinal distress with persistent vomiting, epigastric pain, and mucosal sloughing rapidly follows. Progressive dyspnoea, cough, and hypoxaemia emerge over several days, accompanied by oliguric acute kidney injury and jaundice.}}",
+  "diagnosis": "{{A bedside sodium dithionite test confirms the diagnosis, turning urine or gastric aspirate a vivid blue or navy colour. High-performance liquid chromatography provides quantitative plasma paraquat levels to evaluate severity. High-resolution computed tomography of the thorax shows initial consolidation followed by ground-glass opacities and dense progressive fibrosis.}}",
+  "treatment": "{{Immediate gastrointestinal decontamination using Fuller's earth or activated charcoal is administered to prevent further systemic absorption. Supplemental oxygen is strictly avoided or kept at the lowest tolerable level, as oxygen accelerates free radical production and pulmonary damage. High-dose immunosuppression incorporating pulse methylprednisolone and cyclophosphamide is administered in selected early presentations.}}",
+  "management": "{{Haemoperfusion using charcoal columns is instituted rapidly within hours of ingestion to clear circulating herbicide before tissue uptake. Pain control, intravenous fluid support, and antiemetic regimens are maintained in an intensive therapy environment. Continuous monitoring of renal, hepatic, and respiratory parameters is performed alongside strict palliative care when lethal thresholds are exceeded.}}",
+  "prognosis": "{{Ingestion of concentrated paraquat carries a dismal prognosis, with mortality approaching near-total fatality in large exposures. Fulminant cases succumb to multiorgan failure within days, whereas subacute cases experience fatal pulmonary fibrosis within weeks. Survival is rare and generally limited to low-volume exposures managed with prompt early decontamination.}}",
+  "notes": "{{Oxygen supplementation is deliberately withheld unless extreme hypoxia occurs, as hyperoxia exacerbates oxidative lung injury. Fuller's earth is historically favoured over charcoal due to superior binding affinity for bipyridyl compounds. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Bipyridyl Herbicide Ingestion",
+    "Percutaneous Concentrated Absorption",
+    "Agricultural Spray Inhalation"
+   ],
+   "clinical": [
+    "Corrosive Oropharyngeal Ulcers",
+    "Progressive Restrictive Dyspnoea",
+    "Oliguric Renal Failure"
+   ],
+   "diagnosis": [
+    "Sodium Dithionite Reaction",
+    "High Resolution Tomography",
+    "Liquid Chromatography Quantification"
+   ],
+   "treatment": [
+    "Charcoal Haemoperfusion Therapy",
+    "Pulse Methylprednisolone Regimen",
+    "Oral Fullers Earth"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP3-paraquat-poisoning-PAEDS",
+  "name": "Paraquat poisoning",
+  "etiology": [
+   "{{Deliberate ingestion of concentrated herbicide formulation}}",
+   "{{Accidental exposure through dermal contact with broken skin}}",
+   "{{Inhalation of fine agricultural spray droplets}}"
+  ],
+  "pathogenesis": "{{Paraquat is actively accumulated by polyamine transport systems into alveolar type one and type two epithelial cells. Intracellularly, it undergoes cyclic reduction and oxidation, generating immense quantities of superoxide free radicals and depletion of cellular nicotinamide adenine dinucleotide phosphate. Massive lipid peroxidation disrupts cellular membranes, driving acute alveolar destruction followed by relentless, irreversible pulmonary fibrosis.}}",
+  "morphology": "{{Initial pulmonary changes show severe alveolar oedema, haemorrhage, loss of type one pneumocytes, and intense inflammatory cell influx. Within days to weeks, exuberant intra-alveolar and interstitial fibroblastic proliferation obliterates the normal pulmonary architecture. The liver and kidneys show extensive centrilobular hepatic necrosis and acute tubular necrosis.}}",
+  "clinicalFeatures": "{{Ingestion causes immediate burning, ulceration, and pseudomembrane formation across the tongue, oropharynx, and oesophagus. Gastrointestinal distress with persistent vomiting, epigastric pain, and mucosal sloughing rapidly follows. Progressive dyspnoea, cough, and hypoxaemia emerge over several days, accompanied by oliguric acute kidney injury and jaundice.}}",
+  "diagnosis": "{{A bedside sodium dithionite test confirms the diagnosis, turning urine or gastric aspirate a vivid blue or navy colour. High-performance liquid chromatography provides quantitative plasma paraquat levels to evaluate severity. High-resolution computed tomography of the thorax shows initial consolidation followed by ground-glass opacities and dense progressive fibrosis.}}",
+  "treatment": "{{Immediate gastrointestinal decontamination using Fuller's earth or activated charcoal is administered to prevent further systemic absorption. Supplemental oxygen is strictly avoided or kept at the lowest tolerable level, as oxygen accelerates free radical production and pulmonary damage. High-dose immunosuppression incorporating pulse methylprednisolone and cyclophosphamide is administered in selected early presentations.}}",
+  "management": "{{Haemoperfusion using charcoal columns is instituted rapidly within hours of ingestion to clear circulating herbicide before tissue uptake. Pain control, intravenous fluid support, and antiemetic regimens are maintained in an intensive therapy environment. Continuous monitoring of renal, hepatic, and respiratory parameters is performed alongside strict palliative care when lethal thresholds are exceeded.}}",
+  "prognosis": "{{Ingestion of concentrated paraquat carries a dismal prognosis, with mortality approaching near-total fatality in large exposures. Fulminant cases succumb to multiorgan failure within days, whereas subacute cases experience fatal pulmonary fibrosis within weeks. Survival is rare and generally limited to low-volume exposures managed with prompt early decontamination.}}",
+  "notes": "{{Oxygen supplementation is deliberately withheld unless extreme hypoxia occurs, as hyperoxia exacerbates oxidative lung injury. Fuller's earth is historically favoured over charcoal due to superior binding affinity for bipyridyl compounds. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Bipyridyl Herbicide Ingestion",
+    "Percutaneous Concentrated Absorption",
+    "Agricultural Spray Inhalation"
+   ],
+   "clinical": [
+    "Corrosive Oropharyngeal Ulcers",
+    "Progressive Restrictive Dyspnoea",
+    "Oliguric Renal Failure"
+   ],
+   "diagnosis": [
+    "Sodium Dithionite Reaction",
+    "High Resolution Tomography",
+    "Liquid Chromatography Quantification"
+   ],
+   "treatment": [
+    "Charcoal Haemoperfusion Therapy",
+    "Pulse Methylprednisolone Regimen",
+    "Oral Fullers Earth"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP3-superwarfarin-rodenticide-poisoning",
+  "name": "Superwarfarin rodenticide poisoning",
+  "etiology": [
+   "{{Ingestion of long-acting anticoagulant rodenticides}}",
+   "{{Deliberate self-harm with brodifacoum or bromadiolone}}",
+   "{{Contamination of illicit synthetic cannabinoids}}"
+  ],
+  "pathogenesis": "{{Superwarfarins bind tightly to vitamin K epoxide reductase, inhibiting the regeneration of active reduced vitamin K. This prevents the gamma-carboxylation of glutamic acid residues on clotting factors two, seven, nine, and ten, as well as proteins C and S. Due to high lipophilicity, immense volume of distribution, and prolonged biological half-lives, coagulopathy persists for weeks to months.}}",
+  "morphology": "{{Gross post-mortem or surgical findings show extensive haemorrhage into cutaneous tissues, viscera, and body cavities. Histopathology reveals prominent microvascular erythrocyte extravasation without primary vascular wall necrosis. Microscopic haematuria reflects mucosal bleeding throughout the renal collecting system and bladder wall.}}",
+  "clinicalFeatures": "{{Patients typically develop spontaneous bleeding manifestations several days following ingestion, including epistaxis, gingival haemorrhage, and extensive ecchymoses. Serious internal bleeding manifests with gross haematuria, haematochezia, haematemesis, or retroperitoneal haemorrhage. Life-threatening presentations include acute severe intracranial haemorrhage and hypovolaemic shock.}}",
+  "diagnosis": "{{Coagulation profiles demonstrate marked prolongation of the prothrombin time and international normalised ratio, alongside elevated activated partial thromboplastin time. Specific liquid chromatography-mass spectrometry assays confirm and quantify circulating superwarfarin compounds in serum. Normal platelet counts and fibrinogen levels help distinguish the condition from disseminated intravascular coagulation.}}",
+  "treatment": "{{Acute severe bleeding is managed immediately with prothrombin complex concentrate or fresh frozen plasma to replenish clotting factors. High-dose oral or intravenous phytomenadione is initiated and must be maintained for prolonged courses. Packed red blood cells are transfused as needed to correct severe haemorrhagic anaemia.}}",
+  "management": "{{Outpatient monitoring involves serial measurements of the international normalised ratio to adjust phytomenadione dosages. Pharmacotherapy often requires continuation for several months until superwarfarin concentrations fall below toxic thresholds. Patients must avoid trauma, invasive procedures, and concurrent antiplatelet or anticoagulant medications throughout recovery.}}",
+  "prognosis": "{{The clinical prognosis is favourable if high-dose vitamin K is maintained continuously until the toxin is eliminated. Premature cessation of therapy frequently triggers rebound severe coagulopathy and life-threatening haemorrhage. Fatalities occur predominantly from unrecognised intracranial or massive retroperitoneal bleeding.}}",
+  "notes": "{{Because superwarfarins have extreme lipophilicity, treatment courses can span many months. Rebound coagulopathy can occur after stopping phytomenadione, necessitating a supervised tapering period. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Long Acting Anticoagulant",
+    "Brodifacoum Pellet Ingestion",
+    "Synthetic Cannabinoid Contamination"
+   ],
+   "clinical": [
+    "Extensive Spontaneous Ecchymoses",
+    "Painless Gross Haematuria",
+    "Recurrent Profuse Epistaxis"
+   ],
+   "diagnosis": [
+    "Marked Prothrombin Prolongation",
+    "Normal Platelet Count",
+    "Chromatography Mass Spectrometry"
+   ],
+   "treatment": [
+    "Prothrombin Complex Concentrate",
+    "High Dose Phytomenadione",
+    "Fresh Frozen Plasma"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP3-superwarfarin-rodenticide-poisoning-PAEDS",
+  "name": "Superwarfarin rodenticide poisoning",
+  "etiology": [
+   "{{Ingestion of long-acting anticoagulant rodenticides}}",
+   "{{Deliberate self-harm with brodifacoum or bromadiolone}}",
+   "{{Contamination of illicit synthetic cannabinoids}}"
+  ],
+  "pathogenesis": "{{Superwarfarins bind tightly to vitamin K epoxide reductase, inhibiting the regeneration of active reduced vitamin K. This prevents the gamma-carboxylation of glutamic acid residues on clotting factors two, seven, nine, and ten, as well as proteins C and S. Due to high lipophilicity, immense volume of distribution, and prolonged biological half-lives, coagulopathy persists for weeks to months.}}",
+  "morphology": "{{Gross post-mortem or surgical findings show extensive haemorrhage into cutaneous tissues, viscera, and body cavities. Histopathology reveals prominent microvascular erythrocyte extravasation without primary vascular wall necrosis. Microscopic haematuria reflects mucosal bleeding throughout the renal collecting system and bladder wall.}}",
+  "clinicalFeatures": "{{Patients typically develop spontaneous bleeding manifestations several days following ingestion, including epistaxis, gingival haemorrhage, and extensive ecchymoses. Serious internal bleeding manifests with gross haematuria, haematochezia, haematemesis, or retroperitoneal haemorrhage. Life-threatening presentations include acute severe intracranial haemorrhage and hypovolaemic shock.}}",
+  "diagnosis": "{{Coagulation profiles demonstrate marked prolongation of the prothrombin time and international normalised ratio, alongside elevated activated partial thromboplastin time. Specific liquid chromatography-mass spectrometry assays confirm and quantify circulating superwarfarin compounds in serum. Normal platelet counts and fibrinogen levels help distinguish the condition from disseminated intravascular coagulation.}}",
+  "treatment": "{{Acute severe bleeding is managed immediately with prothrombin complex concentrate or fresh frozen plasma to replenish clotting factors. High-dose oral or intravenous phytomenadione is initiated and must be maintained for prolonged courses. Packed red blood cells are transfused as needed to correct severe haemorrhagic anaemia.}}",
+  "management": "{{Outpatient monitoring involves serial measurements of the international normalised ratio to adjust phytomenadione dosages. Pharmacotherapy often requires continuation for several months until superwarfarin concentrations fall below toxic thresholds. Patients must avoid trauma, invasive procedures, and concurrent antiplatelet or anticoagulant medications throughout recovery.}}",
+  "prognosis": "{{The clinical prognosis is favourable if high-dose vitamin K is maintained continuously until the toxin is eliminated. Premature cessation of therapy frequently triggers rebound severe coagulopathy and life-threatening haemorrhage. Fatalities occur predominantly from unrecognised intracranial or massive retroperitoneal bleeding.}}",
+  "notes": "{{Because superwarfarins have extreme lipophilicity, treatment courses can span many months. Rebound coagulopathy can occur after stopping phytomenadione, necessitating a supervised tapering period. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Long Acting Anticoagulant",
+    "Brodifacoum Pellet Ingestion",
+    "Synthetic Cannabinoid Contamination"
+   ],
+   "clinical": [
+    "Extensive Spontaneous Ecchymoses",
+    "Painless Gross Haematuria",
+    "Recurrent Profuse Epistaxis"
+   ],
+   "diagnosis": [
+    "Marked Prothrombin Prolongation",
+    "Normal Platelet Count",
+    "Chromatography Mass Spectrometry"
+   ],
+   "treatment": [
+    "Prothrombin Complex Concentrate",
+    "High Dose Phytomenadione",
+    "Fresh Frozen Plasma"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP3-arsenic-poisoning",
+  "name": "Arsenic poisoning",
+  "etiology": [
+   "{{Consumption of contaminated groundwater from deep wells}}",
+   "{{Deliberate ingestion of arsenic trioxide powder}}",
+   "{{Occupational exposure in smelting or pesticide manufacturing}}"
+  ],
+  "pathogenesis": "{{Trivalent arsenite binds avidly to sulfhydryl groups of cellular proteins, directly inactivating the pyruvate dehydrogenase complex and citric acid cycle enzymes. Pentavalent arsenate mimics inorganic phosphate, uncoupling oxidative phosphorylation and interrupting mitochondrial adenosine triphosphate synthesis. The resulting cellular energy failure, endothelial injury, and profound oxidative stress trigger systemic apoptosis and multi-organ damage.}}",
+  "morphology": "{{Acute toxicity exhibits hyperaemic, sloughing gastrointestinal mucosa with diffuse subendocardial haemorrhage and renal tubular necrosis. Chronic skin biopsy demonstrates hyperkeratosis, parakeratosis, and focal intraepidermal dysplasia. Peripheral nerve biopsy in chronic neuropathy demonstrates axonal degeneration with prominent loss of large myelinated nerve fibres.}}",
+  "clinicalFeatures": "{{Acute ingestion triggers immediate severe gastrointestinal distress, presenting with rice-water diarrhoea, haematemesis, and a garlic-like breath odour. Cardiovascular toxicity includes profound QT prolongation, torsades de pointes, and refractory vasoplegic shock. Chronic toxicity manifests with raindrop hypopigmentation, palmoplantar hyperkeratosis, peripheral sensorimotor neuropathy, and Mees lines on nails.}}",
+  "diagnosis": "{{Diagnosis is established by elevated total urinary arsenic excretion measured in a spot or timed collection, excluding non-toxic dietary organic sources. Electrocardiography is critical to monitor for progressive QT prolongation and malignant ventricular dysrhythmias. Whole-blood arsenic testing is useful for acute presentations, whereas hair and nail analysis confirm remote or chronic exposure.}}",
+  "treatment": "{{Immediate chelation therapy is paramount in acute toxicity, employing dimercaprol administered intramuscularly or oral succimer. Aggressive intravenous crystalloid fluid replacement and electrolyte repletion are maintained to manage profound volume loss. Torsades de pointes and ventricular dysrhythmias require intravenous magnesium sulphate and cardiac pacing.}}",
+  "management": "{{Patients require intensive care monitoring with continuous telemetry and close tracking of renal and hepatic function. The source of contaminated water or occupational exposure must be identified and eliminated immediately. Serial urinary arsenic levels are monitored until baseline levels are restored and chelation cycles are completed.}}",
+  "prognosis": "{{Prompt chelation and supportive intensive care during acute intoxication yield favourable survival, though sensory neuropathy may persist. Prolonged or chronic exposure increases lifetime risks of angiosarcoma, hepatocellular carcinoma, and bladder and skin cancers. Severe untreated acute ingestion carries a high mortality from circulatory failure and malignant dysrhythmias.}}",
+  "notes": "{{Dietary sources such as seafood contain harmless arsenobetaine; speciation testing distinguishes toxic inorganic arsenic from non-toxic organic forms. Dimercaprol must be formulated in peanut oil and carries significant adverse effect profiles. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Groundwater Tubewell Contamination",
+    "Arsenic Trioxide Ingestion",
+    "Industrial Smelting Exposure"
+   ],
+   "clinical": [
+    "Rice Water Diarrhoea",
+    "Raindrop Skin Pigmentation",
+    "Painful Sensorimotor Neuropathy"
+   ],
+   "diagnosis": [
+    "Timed Urinary Arsenic",
+    "Serum Arsenic Speciation",
+    "Electrocardiographic QT Interval"
+   ],
+   "treatment": [
+    "Dimercaprol Chelation Therapy",
+    "Oral Succimer Administration",
+    "Intravenous Fluid Resuscitation"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP3-arsenic-poisoning-PAEDS",
+  "name": "Arsenic poisoning",
+  "etiology": [
+   "{{Consumption of contaminated groundwater from deep wells}}",
+   "{{Deliberate ingestion of arsenic trioxide powder}}",
+   "{{Occupational exposure in smelting or pesticide manufacturing}}"
+  ],
+  "pathogenesis": "{{Trivalent arsenite binds avidly to sulfhydryl groups of cellular proteins, directly inactivating the pyruvate dehydrogenase complex and citric acid cycle enzymes. Pentavalent arsenate mimics inorganic phosphate, uncoupling oxidative phosphorylation and interrupting mitochondrial adenosine triphosphate synthesis. The resulting cellular energy failure, endothelial injury, and profound oxidative stress trigger systemic apoptosis and multi-organ damage.}}",
+  "morphology": "{{Acute toxicity exhibits hyperaemic, sloughing gastrointestinal mucosa with diffuse subendocardial haemorrhage and renal tubular necrosis. Chronic skin biopsy demonstrates hyperkeratosis, parakeratosis, and focal intraepidermal dysplasia. Peripheral nerve biopsy in chronic neuropathy demonstrates axonal degeneration with prominent loss of large myelinated nerve fibres.}}",
+  "clinicalFeatures": "{{Acute ingestion triggers immediate severe gastrointestinal distress, presenting with rice-water diarrhoea, haematemesis, and a garlic-like breath odour. Cardiovascular toxicity includes profound QT prolongation, torsades de pointes, and refractory vasoplegic shock. Chronic toxicity manifests with raindrop hypopigmentation, palmoplantar hyperkeratosis, peripheral sensorimotor neuropathy, and Mees lines on nails.}}",
+  "diagnosis": "{{Diagnosis is established by elevated total urinary arsenic excretion measured in a spot or timed collection, excluding non-toxic dietary organic sources. Electrocardiography is critical to monitor for progressive QT prolongation and malignant ventricular dysrhythmias. Whole-blood arsenic testing is useful for acute presentations, whereas hair and nail analysis confirm remote or chronic exposure.}}",
+  "treatment": "{{Immediate chelation therapy is paramount in acute toxicity, employing dimercaprol administered intramuscularly or oral succimer. Aggressive intravenous crystalloid fluid replacement and electrolyte repletion are maintained to manage profound volume loss. Torsades de pointes and ventricular dysrhythmias require intravenous magnesium sulphate and cardiac pacing.}}",
+  "management": "{{Patients require intensive care monitoring with continuous telemetry and close tracking of renal and hepatic function. The source of contaminated water or occupational exposure must be identified and eliminated immediately. Serial urinary arsenic levels are monitored until baseline levels are restored and chelation cycles are completed.}}",
+  "prognosis": "{{Prompt chelation and supportive intensive care during acute intoxication yield favourable survival, though sensory neuropathy may persist. Prolonged or chronic exposure increases lifetime risks of angiosarcoma, hepatocellular carcinoma, and bladder and skin cancers. Severe untreated acute ingestion carries a high mortality from circulatory failure and malignant dysrhythmias.}}",
+  "notes": "{{Dietary sources such as seafood contain harmless arsenobetaine; speciation testing distinguishes toxic inorganic arsenic from non-toxic organic forms. Dimercaprol must be formulated in peanut oil and carries significant adverse effect profiles. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Groundwater Tubewell Contamination",
+    "Arsenic Trioxide Ingestion",
+    "Industrial Smelting Exposure"
+   ],
+   "clinical": [
+    "Rice Water Diarrhoea",
+    "Raindrop Skin Pigmentation",
+    "Painful Sensorimotor Neuropathy"
+   ],
+   "diagnosis": [
+    "Timed Urinary Arsenic",
+    "Serum Arsenic Speciation",
+    "Electrocardiographic QT Interval"
+   ],
+   "treatment": [
+    "Dimercaprol Chelation Therapy",
+    "Oral Succimer Administration",
+    "Intravenous Fluid Resuscitation"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP3-mercury-poisoning",
+  "name": "Mercury poisoning",
+  "etiology": [
+   "{{Inhalation of metallic mercury vapour from broken devices}}",
+   "{{Consumption of apex predatory fish containing methylmercury}}",
+   "{{Accidental or intentional ingestion of inorganic mercuric salts}}"
+  ],
+  "pathogenesis": "{{Elemental mercury vapour rapidly crosses the alveolar-capillary and blood-brain barriers, undergoing intracellular oxidation to mercuric ions that bind tissue sulfhydryl enzymes. Inorganic mercuric salts exert potent corrosive effects and accumulate within the renal cortex, directly destroying proximal tubular epithelial cells. Organic methylmercury crosses cell membranes via amino acid transporters, accumulating within the central nervous system to induce widespread neuronal apoptosis and oxidative injury.}}",
+  "morphology": "{{Gross neuropathology in chronic toxicity demonstrates atrophy of the calcarine cortex and cerebellar folia. Histological sections reveal extensive loss of cerebellar granule cells and visual cortex pyramidal neurons with astrocytic gliosis. Kidneys demonstrate acute tubular necrosis, epithelial sloughing, and disruption of the tubular basement membrane.}}",
+  "clinicalFeatures": "{{Acute inhalation of mercury vapour produces fever, chills, dyspnoea, and acute non-cardiogenic pulmonary oedema. Ingestion of mercuric salts causes severe corrosive gastroenteritis, stomatitis, metallic taste, and subsequent oliguric renal failure. Chronic organic exposure produces the classic triad of erethism, intention tremor, and sensory ataxia, alongside visual field constriction.}}",
+  "diagnosis": "{{Whole blood mercury measurement is the primary diagnostic test for organic methylmercury and acute elemental vapour toxicity. Timed or spot urine mercury collection is the optimal biomarker for assessing elemental and inorganic mercuric salt exposures. Neurophysiological nerve conduction studies and visual field testing detect peripheral neuropathy and cortical visual loss.}}",
+  "treatment": "{{Chelation therapy with oral succimer or unithiol is indicated for symptomatic inorganic and elemental mercury toxicities. Dimercaprol is contraindicated in elemental and organic exposures because it redistributes mercury into central nervous system tissues. Respiratory failure from vapour inhalation requires lung-protective mechanical ventilation and supplemental oxygen.}}",
+  "management": "{{Renal replacement therapy via haemodialysis is indicated for acute tubular necrosis and may facilitate elimination of chelated complexes in anuric patients. Nutritional support and avoidance of further dietary or environmental exposure are mandatory. Physical and occupational therapy are essential for rehabilitating patients with ataxia and fine motor deficits.}}",
+  "prognosis": "{{Acute vapour toxicity and tubular injury typically recover well with early chelation and modern intensive care. Chronic neurotoxicity from organic methylmercury causes irreversible cortical and cerebellar loss with permanent deficits. Severe inorganic salt ingestion carries significant mortality from irreversible corrosive shock and renal destruction.}}",
+  "notes": "{{Acrodynia or pink disease is a hypersensitivity reaction to mercury in children characterised by painful pink erythema of palms and soles. Dimercaprol should never be used for methylmercury toxicity. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Elemental Vapour Inhalation",
+    "Apex Fish Consumption",
+    "Mercuric Salt Ingestion"
+   ],
+   "clinical": [
+    "Erethism Mercurialis Syndrome",
+    "Intention Tremor Manifestation",
+    "Concentric Visual Constriction"
+   ],
+   "diagnosis": [
+    "Whole Blood Mercury",
+    "Timed Urine Quantification",
+    "Automated Visual Perimetry"
+   ],
+   "treatment": [
+    "Oral Succimer Chelation",
+    "Intravenous Unithiol Therapy",
+    "Acute Renal Dialysis"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP3-mercury-poisoning-PAEDS",
+  "name": "Mercury poisoning",
+  "etiology": [
+   "{{Inhalation of metallic mercury vapour from broken devices}}",
+   "{{Consumption of apex predatory fish containing methylmercury}}",
+   "{{Accidental or intentional ingestion of inorganic mercuric salts}}"
+  ],
+  "pathogenesis": "{{Elemental mercury vapour rapidly crosses the alveolar-capillary and blood-brain barriers, undergoing intracellular oxidation to mercuric ions that bind tissue sulfhydryl enzymes. Inorganic mercuric salts exert potent corrosive effects and accumulate within the renal cortex, directly destroying proximal tubular epithelial cells. Organic methylmercury crosses cell membranes via amino acid transporters, accumulating within the central nervous system to induce widespread neuronal apoptosis and oxidative injury.}}",
+  "morphology": "{{Gross neuropathology in chronic toxicity demonstrates atrophy of the calcarine cortex and cerebellar folia. Histological sections reveal extensive loss of cerebellar granule cells and visual cortex pyramidal neurons with astrocytic gliosis. Kidneys demonstrate acute tubular necrosis, epithelial sloughing, and disruption of the tubular basement membrane.}}",
+  "clinicalFeatures": "{{Acute inhalation of mercury vapour produces fever, chills, dyspnoea, and acute non-cardiogenic pulmonary oedema. Ingestion of mercuric salts causes severe corrosive gastroenteritis, stomatitis, metallic taste, and subsequent oliguric renal failure. Chronic organic exposure produces the classic triad of erethism, intention tremor, and sensory ataxia, alongside visual field constriction.}}",
+  "diagnosis": "{{Whole blood mercury measurement is the primary diagnostic test for organic methylmercury and acute elemental vapour toxicity. Timed or spot urine mercury collection is the optimal biomarker for assessing elemental and inorganic mercuric salt exposures. Neurophysiological nerve conduction studies and visual field testing detect peripheral neuropathy and cortical visual loss.}}",
+  "treatment": "{{Chelation therapy with oral succimer or unithiol is indicated for symptomatic inorganic and elemental mercury toxicities. Dimercaprol is contraindicated in elemental and organic exposures because it redistributes mercury into central nervous system tissues. Respiratory failure from vapour inhalation requires lung-protective mechanical ventilation and supplemental oxygen.}}",
+  "management": "{{Renal replacement therapy via haemodialysis is indicated for acute tubular necrosis and may facilitate elimination of chelated complexes in anuric patients. Nutritional support and avoidance of further dietary or environmental exposure are mandatory. Physical and occupational therapy are essential for rehabilitating patients with ataxia and fine motor deficits.}}",
+  "prognosis": "{{Acute vapour toxicity and tubular injury typically recover well with early chelation and modern intensive care. Chronic neurotoxicity from organic methylmercury causes irreversible cortical and cerebellar loss with permanent deficits. Severe inorganic salt ingestion carries significant mortality from irreversible corrosive shock and renal destruction.}}",
+  "notes": "{{Acrodynia or pink disease is a hypersensitivity reaction to mercury in children characterised by painful pink erythema of palms and soles. Dimercaprol should never be used for methylmercury toxicity. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Elemental Vapour Inhalation",
+    "Apex Fish Consumption",
+    "Mercuric Salt Ingestion"
+   ],
+   "clinical": [
+    "Erethism Mercurialis Syndrome",
+    "Intention Tremor Manifestation",
+    "Concentric Visual Constriction"
+   ],
+   "diagnosis": [
+    "Whole Blood Mercury",
+    "Timed Urine Quantification",
+    "Automated Visual Perimetry"
+   ],
+   "treatment": [
+    "Oral Succimer Chelation",
+    "Intravenous Unithiol Therapy",
+    "Acute Renal Dialysis"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP3-anticholinergic-toxidrome",
+  "name": "Anticholinergic toxidrome",
+  "etiology": [
+   "{{Antihistaminic agents}}",
+   "{{Tricyclic antidepressants}}",
+   "{{Atropine derivatives}}"
+  ],
+  "pathogenesis": "{{Competitive antagonism of muscarinic acetylcholine receptors disrupts parasympathetic neurotransmission across central and peripheral nervous systems. This blockade leads to unopposed sympathetic outflow and accumulation of systemic acetylcholine effects. Resulting autonomic dysfunction manifests as characteristic glandular failure and smooth muscle relaxation.}}",
+  "morphology": "{{There are no distinctive macroscopic or microscopic tissue abnormalities associated with acute functional receptor blockade. Post-mortem examinations typically reveal visceral stasis and urinary bladder distension without structural lesions. Brain tissue shows no primary neuropathological changes unless severe global hypoxia occurred.}}",
+  "clinicalFeatures": "{{Patients classically present with dry skin, cutaneous flushing, mydriasis with blurred vision, hyperthermia, and delirium. Tachycardia and absent bowel sounds are consistently observed alongside acute urinary retention. Severe toxicity may precipitate refractory seizures, cardiac dysrhythmias, and cardiovascular collapse.}}",
+  "diagnosis": "{{Diagnosis is primarily established through careful clinical recognition of toxidrome toxidrome constellations combined with a suspected exposure history. Serum toxicological screening and electrocardiography are performed to evaluate cardiac conduction intervals and exclude alternative ingestions. Comprehensive laboratory panels assess electrolyte balance and renal function status.}}",
+  "treatment": "{{Supportive care remains foundational, focusing on aggressive external cooling measures and continuous cardiac rhythm monitoring. Activated charcoal is administered early if gastrointestinal decontamination is deemed appropriate following ingestion. Benzodiazepines are utilised to control agitation and terminate seizure activity, while physostigmine serves as a specific antidote in refractory cases.}}",
+  "management": "{{Continuous hemodynamic monitoring and serial neurological assessments are essential throughout the acute phase of recovery. Patients require careful fluid balance monitoring and protection from self-harm during periods of prolonged delirium. Close coordination with regional poison control centres ensures optimal therapeutic guidance.}}",
+  "prognosis": "{{Recovery is generally favourable with prompt supportive intervention and elimination of the offending agent. Most peripheral autonomic signs resolve within hours, though central nervous system manifestations can persist longer. Persistent cardiac conduction abnormalities carry a guarded prognosis requiring extended monitoring. Needs-review.}}",
+  "notes": "{{Anticholinergic toxidrome presents with characteristic autonomic signs including mydriasis, cutaneous flushing, hyperthermia, and anhidrosis. Central nervous system manifestations frequently involve delirium, hallucinations, and agitation, often described as mad as a hatter. Supportive care remains the cornerstone of management, focusing on adequate cooling and sedation for agitation. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Anticholinergic Drugs",
+    "Overdose",
+    "Receptor Antagonism"
+   ],
+   "clinical": [
+    "Autonomic Dysfunction",
+    "Delirium",
+    "Hyperthermia"
+   ],
+   "diagnosis": [
+    "Clinical Recognition",
+    "Toxicology Screen",
+    "Electrocardiography"
+   ],
+   "treatment": [
+    "Supportive Care",
+    "Benzodiazepines",
+    "Physostigmine Antidote"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP3-anticholinergic-toxidrome-PAEDS",
+  "name": "Anticholinergic toxidrome",
+  "etiology": [
+   "{{Antihistaminic agents}}",
+   "{{Tricyclic antidepressants}}",
+   "{{Atropine derivatives}}"
+  ],
+  "pathogenesis": "{{Competitive antagonism of muscarinic acetylcholine receptors disrupts parasympathetic neurotransmission across central and peripheral nervous systems. This blockade leads to unopposed sympathetic outflow and accumulation of systemic acetylcholine effects. Resulting autonomic dysfunction manifests as characteristic glandular failure and smooth muscle relaxation.}}",
+  "morphology": "{{There are no distinctive macroscopic or microscopic tissue abnormalities associated with acute functional receptor blockade. Post-mortem examinations typically reveal visceral stasis and urinary bladder distension without structural lesions. Brain tissue shows no primary neuropathological changes unless severe global hypoxia occurred.}}",
+  "clinicalFeatures": "{{Patients classically present with dry skin, cutaneous flushing, mydriasis with blurred vision, hyperthermia, and delirium. Tachycardia and absent bowel sounds are consistently observed alongside acute urinary retention. Severe toxicity may precipitate refractory seizures, cardiac dysrhythmias, and cardiovascular collapse.}}",
+  "diagnosis": "{{Diagnosis is primarily established through careful clinical recognition of toxidrome toxidrome constellations combined with a suspected exposure history. Serum toxicological screening and electrocardiography are performed to evaluate cardiac conduction intervals and exclude alternative ingestions. Comprehensive laboratory panels assess electrolyte balance and renal function status.}}",
+  "treatment": "{{Supportive care remains foundational, focusing on aggressive external cooling measures and continuous cardiac rhythm monitoring. Activated charcoal is administered early if gastrointestinal decontamination is deemed appropriate following ingestion. Benzodiazepines are utilised to control agitation and terminate seizure activity, while physostigmine serves as a specific antidote in refractory cases.}}",
+  "management": "{{Continuous hemodynamic monitoring and serial neurological assessments are essential throughout the acute phase of recovery. Patients require careful fluid balance monitoring and protection from self-harm during periods of prolonged delirium. Close coordination with regional poison control centres ensures optimal therapeutic guidance.}}",
+  "prognosis": "{{Recovery is generally favourable with prompt supportive intervention and elimination of the offending agent. Most peripheral autonomic signs resolve within hours, though central nervous system manifestations can persist longer. Persistent cardiac conduction abnormalities carry a guarded prognosis requiring extended monitoring. Needs-review.}}",
+  "notes": "{{Anticholinergic toxidrome presents with characteristic autonomic signs including mydriasis, cutaneous flushing, hyperthermia, and anhidrosis. Central nervous system manifestations frequently involve delirium, hallucinations, and agitation, often described as mad as a hatter. Supportive care remains the cornerstone of management, focusing on adequate cooling and sedation for agitation. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Anticholinergic Drugs",
+    "Overdose",
+    "Receptor Antagonism"
+   ],
+   "clinical": [
+    "Autonomic Dysfunction",
+    "Delirium",
+    "Hyperthermia"
+   ],
+   "diagnosis": [
+    "Clinical Recognition",
+    "Toxicology Screen",
+    "Electrocardiography"
+   ],
+   "treatment": [
+    "Supportive Care",
+    "Benzodiazepines",
+    "Physostigmine Antidote"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP3-ovarian-hyperstimulation-syndrome",
+  "name": "Ovarian hyperstimulation syndrome",
+  "etiology": [
+   "{{Exogenous gonadotropin administration}}",
+   "{{Human chorionic gonadotropin triggering}}",
+   "{{Assisted reproductive technology protocols}}"
+  ],
+  "pathogenesis": "{{Vascular endothelial growth factor secreted by hyperstimulated corpora lutea increases systemic capillary permeability. This massive fluid shift results in third-space sequestration of intravascular volume into peritoneal and pleural cavities. Consequently, patients develop severe haemoconcentration, decreased effective circulating volume, and end-organ hypoperfusion.}}",
+  "morphology": "{{Ovaries demonstrate marked enlargement with multiple hyperstimulated lutein cysts and hemorrhagic stroma. Serous fluid accumulation fills the peritoneal cavity, often accompanied by pleural and pericardial effusions. Microscopic examination of ovarian tissue shows massive luteinisation and stromal oedema.}}",
+  "clinicalFeatures": "{{Initial symptoms include abdominal distension, pelvic pain, nausea, vomiting, and rapidly progressive weight gain. Severe cases present with tense ascites, pleural effusion, severe oliguria, and thromboembolic complications. Clinical deterioration can occur swiftly following pregnancy establishment or ovulation trigger administration.}}",
+  "diagnosis": "{{Diagnosis relies on correlating clinical symptoms with a history of recent controlled ovarian stimulation and triggering. Transvaginal ultrasonography reveals markedly enlarged ovaries with multiple cysts and abundant pelvic ascites. Laboratory evaluations demonstrate elevated haematocrit, leukocytosis, and electrolyte disturbances.}}",
+  "treatment": "{{Management centers on aggressive fluid management with careful balance of crystalloids and volume expanders. Paracentesis and thoracentesis are performed to relieve severe respiratory distress and abdominal compartment syndrome. Anticoagulation prophylaxis is initiated to prevent catastrophic thromboembolic events in immobilised patients.}}",
+  "management": "{{Daily weight tracking, abdominal girth measurement, and strict fluid intake-output recording are mandatory. Patients require close serial monitoring of renal function panels and complete blood counts. Multidisciplinary coordination between reproductive endocrinologists and intensive care specialists is essential.}}",
+  "prognosis": "{{Mild to moderate forms resolve spontaneously within weeks with conservative outpatient supportive care. Severe manifestations require hospitalisation but carry a good outlook when managed proactively. Fatalities are rare and usually stem from thromboembolism, renal failure, or respiratory compromise. Needs-review.}}",
+  "notes": "{{Ovarian hyperstimulation syndrome is an exaggerated systemic response to ovulation induction therapy, characterised by ovarian enlargement and third-spacing of fluid. Patients typically present with abdominal distension, nausea, and vomiting, while severe cases may develop ascites, pleural effusion, and thromboembolic events. Management is primarily supportive, requiring careful fluid balance monitoring and thromboprophylaxis. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Gonadotropin Therapy",
+    "Fertility Treatment",
+    "Hormonal Trigger"
+   ],
+   "clinical": [
+    "Abdominal Distension",
+    "Oliguria",
+    "Third Spacing"
+   ],
+   "diagnosis": [
+    "Ultrasonography",
+    "Haemoconcentration",
+    "Clinical History"
+   ],
+   "treatment": [
+    "Fluid Management",
+    "Paracentesis",
+    "Anticoagulation"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP3-acute-fatty-liver-of-pregnancy",
+  "name": "Acute fatty liver of pregnancy",
+  "etiology": [
+   "{{Maternal mitochondrial fatty acid oxidation defects}}",
+   "{{Long-chain 3-hydroxyacyl-CoA dehydrogenase deficiency}}",
+   "{{Genetic predisposition in late gestation}}"
+  ],
+  "pathogenesis": "{{Defective maternal or fetal oxidation of fatty acids leads to hepatic accumulation of toxic intermediate metabolites. These metabolites induce severe microvesicular steatosis and widespread hepatocyte dysfunction without frank necrosis. Progressive liver failure subsequently impairs synthetic function, coagulation pathways, and multi-organ perfusion.}}",
+  "morphology": "{{The liver appears small, soft, yellow, and greasy upon gross inspection. Histological evaluation using oil red stains demonstrates diffuse microvesicular steatosis with central preservation of hepatocellular cords. Portal inflammation is typically minimal, distinguishing this entity from viral hepatitis.}}",
+  "clinicalFeatures": "{{Patients typically present in the third trimester with persistent nausea, vomiting, malaise, and right upper quadrant pain. Jaundice develops alongside profound coagulopathy, hypoglycaemia, and encephalopathy. Severe manifestations include acute kidney injury, disseminated intravascular coagulation, and maternal-fetal demise.}}",
+  "diagnosis": "{{Laboratory testing reveals elevated transaminases, hyperbilirubinemia, and coagulopathy with depressed fibrinogen levels. Hypoglycaemia and severe metabolic acidosis are common concurrent findings. Abdominal imaging or liver biopsy confirms diffuse steatosis when clinical ambiguity persists.}}",
+  "treatment": "{{Immediate emergency delivery of the fetus is the primary definitive treatment for this condition. Intensive supportive care focusing on correction of coagulopathy, hypoglycaemia, and electrolyte abnormalities is essential. Mechanical ventilation and renal replacement therapy are deployed as indicated by multi-organ failure.}}",
+  "management": "{{Comprehensive postpartum management requires intensive care unit admission and continuous hemodynamic monitoring. Serial coagulation profiles, blood glucose levels, and metabolic panels guide ongoing blood product and electrolyte administration. Close surveillance for infectious complications is maintained throughout recovery.}}",
+  "prognosis": "{{Early diagnosis and prompt delivery have dramatically improved maternal and fetal survival rates. Liver synthetic function typically normalises completely within weeks following delivery. Without timely intervention, maternal mortality remains exceptionally high due to sepsis or haemorrhage. Needs-review.}}",
+  "notes": "{{Acute fatty liver of pregnancy is a rare, life-threatening hepatic emergency that typically manifests during the final trimester. Affected individuals often present with nonspecific symptoms such as nausea, vomiting, malaise, and jaundice, which can rapidly progress to fulminant hepatic failure and coagulopathy. Prompt delivery of the foetus, alongside intensive multidisciplinary supportive care, is vital for maternal and neonatal survival. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Fatty Acid Oxidation",
+    "Genetic Mutation",
+    "Late Gestation"
+   ],
+   "clinical": [
+    "Jaundice",
+    "Coagulopathy",
+    "Hypoglycaemia"
+   ],
+   "diagnosis": [
+    "Liver Function Tests",
+    "Coagulation Profile",
+    "Metabolic Acidosis"
+   ],
+   "treatment": [
+    "Emergency Delivery",
+    "Supportive Care",
+    "Blood Products"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP3-blackwater-fever",
+  "name": "Blackwater fever",
+  "etiology": [
+   "{{Severe Plasmodium falciparum malaria infection}}",
+   "{{Repeated antimalarial drug exposure}}",
+   "{{Host immune-mediated red blood cell lysis}}"
+  ],
+  "pathogenesis": "{{Intense parasitic invasion and immune mechanisms trigger massive intravascular haemolysis of erythrocytes. The resulting flood of free plasma haemoglobin overwhelms haptoglobin binding capacity and renal filtration thresholds. Consequently, haemoglobinuria ensues, causing acute tubular necrosis and pigment-induced renal injury.}}",
+  "morphology": "{{Kidneys demonstrate swollen, dark cortices with microscopic evidence of pigmented tubular casts and tubular epithelial necrosis. Spleen and liver show marked congestion, hyperpigmentation, and phagocytic activity containing malarial pigment. Peripheral blood films reveal profound normocytic anaemia alongside parasitised erythrocytes.}}",
+  "clinicalFeatures": "{{Patients present with sudden high fever, rigors, prostration, and characteristic dark red or black urine. Jaundice develops rapidly alongside severe anaemia, hepatosplenomegaly, and lumbar back pain. Acute renal failure frequently supervenes, manifesting as oliguria, anuria, and metabolic acidosis.}}",
+  "diagnosis": "{{Microscopic examination of thick and thin blood films confirms active Plasmodium falciparum parasitaemia. Urinalysis demonstrates heavy haemoglobinuria without intact red blood cells. Laboratory panels show profound anaemia, indirect hyperbilirubinemia, elevated free plasma haemoglobin, and uraemia.}}",
+  "treatment": "{{Immediate administration of intravenous antimalarial agents targeting the underlying parasite is mandatory. Aggressive supportive care includes blood transfusions and careful management of fluid and electrolyte balance. Renal replacement therapy is implemented promptly if acute kidney injury leads to severe uraemia or fluid overload.}}",
+  "management": "{{Rigorous hemodynamic and renal function monitoring are required in an inpatient setting. Serial haemoglobin checks guide ongoing transfusion requirements while avoiding volume overload. Preventative counselling regarding future malaria prophylaxis is essential upon recovery.}}",
+  "prognosis": "{{Prognosis depends heavily on the speed of diagnosis, rapid parasite clearance, and renal support. Mortality remains significant when severe acute kidney injury and profound anaemia are left untreated. Survivors generally experience full resolution of renal function over time. Needs-review.}}",
+  "notes": "{{Blackwater fever is a severe, historic complication of repeated malaria infections, particularly caused by Plasmodium falciparum. It is characterised by massive intravascular haemolysis resulting in haemoglobinuria, which turns the urine dark, alongside acute kidney injury and profound anaemia. Management centres on rapid antimalarial therapy, aggressive fluid resuscitation, and blood transfusions. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Plasmodium Falciparum",
+    "Malaria Complication",
+    "Intravascular Haemolysis"
+   ],
+   "clinical": [
+    "Haemoglobinuria",
+    "Severe Anaemia",
+    "Jaundice"
+   ],
+   "diagnosis": [
+    "Blood Smear",
+    "Urinalysis",
+    "Renal Panel"
+   ],
+   "treatment": [
+    "Intravenous Antimalarials",
+    "Blood Transfusion",
+    "Renal Support"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP3-blackwater-fever-PAEDS",
+  "name": "Blackwater fever",
+  "etiology": [
+   "{{Severe Plasmodium falciparum malaria infection}}",
+   "{{Repeated antimalarial drug exposure}}",
+   "{{Host immune-mediated red blood cell lysis}}"
+  ],
+  "pathogenesis": "{{Intense parasitic invasion and immune mechanisms trigger massive intravascular haemolysis of erythrocytes. The resulting flood of free plasma haemoglobin overwhelms haptoglobin binding capacity and renal filtration thresholds. Consequently, haemoglobinuria ensues, causing acute tubular necrosis and pigment-induced renal injury.}}",
+  "morphology": "{{Kidneys demonstrate swollen, dark cortices with microscopic evidence of pigmented tubular casts and tubular epithelial necrosis. Spleen and liver show marked congestion, hyperpigmentation, and phagocytic activity containing malarial pigment. Peripheral blood films reveal profound normocytic anaemia alongside parasitised erythrocytes.}}",
+  "clinicalFeatures": "{{Patients present with sudden high fever, rigors, prostration, and characteristic dark red or black urine. Jaundice develops rapidly alongside severe anaemia, hepatosplenomegaly, and lumbar back pain. Acute renal failure frequently supervenes, manifesting as oliguria, anuria, and metabolic acidosis.}}",
+  "diagnosis": "{{Microscopic examination of thick and thin blood films confirms active Plasmodium falciparum parasitaemia. Urinalysis demonstrates heavy haemoglobinuria without intact red blood cells. Laboratory panels show profound anaemia, indirect hyperbilirubinemia, elevated free plasma haemoglobin, and uraemia.}}",
+  "treatment": "{{Immediate administration of intravenous antimalarial agents targeting the underlying parasite is mandatory. Aggressive supportive care includes blood transfusions and careful management of fluid and electrolyte balance. Renal replacement therapy is implemented promptly if acute kidney injury leads to severe uraemia or fluid overload.}}",
+  "management": "{{Rigorous hemodynamic and renal function monitoring are required in an inpatient setting. Serial haemoglobin checks guide ongoing transfusion requirements while avoiding volume overload. Preventative counselling regarding future malaria prophylaxis is essential upon recovery.}}",
+  "prognosis": "{{Prognosis depends heavily on the speed of diagnosis, rapid parasite clearance, and renal support. Mortality remains significant when severe acute kidney injury and profound anaemia are left untreated. Survivors generally experience full resolution of renal function over time. Needs-review.}}",
+  "notes": "{{Blackwater fever is a severe, historic complication of repeated malaria infections, particularly caused by Plasmodium falciparum. It is characterised by massive intravascular haemolysis resulting in haemoglobinuria, which turns the urine dark, alongside acute kidney injury and profound anaemia. Management centres on rapid antimalarial therapy, aggressive fluid resuscitation, and blood transfusions. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Plasmodium Falciparum",
+    "Malaria Complication",
+    "Intravascular Haemolysis"
+   ],
+   "clinical": [
+    "Haemoglobinuria",
+    "Severe Anaemia",
+    "Jaundice"
+   ],
+   "diagnosis": [
+    "Blood Smear",
+    "Urinalysis",
+    "Renal Panel"
+   ],
+   "treatment": [
+    "Intravenous Antimalarials",
+    "Blood Transfusion",
+    "Renal Support"
+   ]
+  },
+  "population": "paediatric"
  }
 ]

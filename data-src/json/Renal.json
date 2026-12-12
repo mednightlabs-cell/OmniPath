@@ -3757,5 +3757,605 @@
    ]
   },
   "population": "paediatric"
+ },
+ {
+  "id": "EXP3-liddle-syndrome",
+  "name": "Liddle syndrome",
+  "etiology": [
+   "{{Gain-of-function mutations in SCNN1B encoding beta-ENaC}}",
+   "{{Gain-of-function mutations in SCNN1G encoding gamma-ENaC}}",
+   "{{Rare activating mutations in SCNN1A encoding alpha-ENaC}}"
+  ],
+  "pathogenesis": "{{Mutations delete or disrupt the proline-rich PY motif in the cytoplasmic carboxy-terminus of epithelial sodium channel subunits. This disruption prevents the normal binding of the ubiquitin ligase NEDD4, thereby abolishing channel ubiquitination and subsequent endocytosis. The resulting accumulation and constitutive activation of sodium channels in the apical membrane of cortical collecting duct principal cells triggers excessive sodium reabsorption, extracellular fluid volume expansion, and secondary potassium and proton wasting.}}",
+  "morphology": "{{Kidneys generally display normal gross macroscopic architecture without cysts or developmental anomalies. Long-standing severe hypertension may produce intrarenal arteriolosclerosis, intimal hyperplasia, and focal tubular atrophy. Light and electron microscopy of collecting ducts does not show structural defects, reflecting a strictly functional channelopathy rather than structural tissue dysplasia.}}",
+  "clinicalFeatures": "{{Patients present with early-onset, often severe or refractory hypertension in childhood, adolescence, or early adulthood. Associated hypokalaemia can cause muscle weakness, fatigue, muscle cramping, constipation, and polyuria due to nephrogenic concentrating defects. A strong family history of early stroke, cardiovascular disease, or premature cardiovascular death is commonly present.}}",
+  "diagnosis": "{{Laboratory investigations characteristically show hypokalaemia, metabolic alkalosis, and profoundly suppressed plasma renin activity alongside low or undetectable plasma aldosterone levels. Urinary potassium excretion remains inappropriately elevated in the setting of systemic hypokalaemia. Definitive diagnosis is established by molecular genetic testing identifying heterozygous pathogenic variants in the ENaC subunit genes.}}",
+  "treatment": "{{The condition responds promptly to direct epithelial sodium channel blockers, specifically amiloride or triamterene. Mineralocorticoid receptor antagonists such as spironolactone and eplerenone are completely ineffective because channel hyperactivity is independent of aldosterone signalling. Moderate dietary sodium restriction enhances the blood pressure-lowering efficacy of channel-blocking medications.}}",
+  "management": "{{Routine clinical review focuses on blood pressure optimisation and serial monitoring of serum electrolytes and renal function. Channel blockers must be titrated carefully to avoid hyperkalaemia, especially if underlying renal impairment develops over time. Cascade family screening with genetic counselling is recommended for all first-degree relatives to identify asymptomatic or undiagnosed hypertensive individuals.}}",
+  "prognosis": "{{Prognosis is excellent when the disease is recognised early and managed with specific epithelial sodium channel blockers. Long-term compliance normalises arterial pressure, corrects electrolyte disturbances, and halts target-organ cardiovascular and renal damage. Unrecognised disease leads to severe hypertensive heart disease, premature cerebral haemorrhage, and progressive chronic kidney failure.}}",
+  "notes": "{{Liddle syndrome represents a classic monogenic form of low-renin, low-aldosterone pseudohyperaldosteronism. Distinguishing it from primary aldosteronism is critical because aldosterone antagonists fail to improve the hypertension. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "SCNN1B Mutation",
+    "ENaC Channelopathy",
+    "Autosomal Dominant Hypertension"
+   ],
+   "clinical": [
+    "Refractory Early Hypertension",
+    "Hypokalaemic Weakness",
+    "Positive Family History"
+   ],
+   "diagnosis": [
+    "Suppressed Plasma Aldosterone",
+    "Low Plasma Renin",
+    "Molecular Genetic Sequencing"
+   ],
+   "treatment": [
+    "Amiloride Therapy",
+    "Triamterene Administration",
+    "Dietary Salt Restriction"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP3-liddle-syndrome-PAEDS",
+  "name": "Liddle syndrome",
+  "etiology": [
+   "{{Gain-of-function mutations in SCNN1B encoding beta-ENaC}}",
+   "{{Gain-of-function mutations in SCNN1G encoding gamma-ENaC}}",
+   "{{Rare activating mutations in SCNN1A encoding alpha-ENaC}}"
+  ],
+  "pathogenesis": "{{Mutations delete or disrupt the proline-rich PY motif in the cytoplasmic carboxy-terminus of epithelial sodium channel subunits. This disruption prevents the normal binding of the ubiquitin ligase NEDD4, thereby abolishing channel ubiquitination and subsequent endocytosis. The resulting accumulation and constitutive activation of sodium channels in the apical membrane of cortical collecting duct principal cells triggers excessive sodium reabsorption, extracellular fluid volume expansion, and secondary potassium and proton wasting.}}",
+  "morphology": "{{Kidneys generally display normal gross macroscopic architecture without cysts or developmental anomalies. Long-standing severe hypertension may produce intrarenal arteriolosclerosis, intimal hyperplasia, and focal tubular atrophy. Light and electron microscopy of collecting ducts does not show structural defects, reflecting a strictly functional channelopathy rather than structural tissue dysplasia.}}",
+  "clinicalFeatures": "{{Patients present with early-onset, often severe or refractory hypertension in childhood, adolescence, or early adulthood. Associated hypokalaemia can cause muscle weakness, fatigue, muscle cramping, constipation, and polyuria due to nephrogenic concentrating defects. A strong family history of early stroke, cardiovascular disease, or premature cardiovascular death is commonly present.}}",
+  "diagnosis": "{{Laboratory investigations characteristically show hypokalaemia, metabolic alkalosis, and profoundly suppressed plasma renin activity alongside low or undetectable plasma aldosterone levels. Urinary potassium excretion remains inappropriately elevated in the setting of systemic hypokalaemia. Definitive diagnosis is established by molecular genetic testing identifying heterozygous pathogenic variants in the ENaC subunit genes.}}",
+  "treatment": "{{The condition responds promptly to direct epithelial sodium channel blockers, specifically amiloride or triamterene. Mineralocorticoid receptor antagonists such as spironolactone and eplerenone are completely ineffective because channel hyperactivity is independent of aldosterone signalling. Moderate dietary sodium restriction enhances the blood pressure-lowering efficacy of channel-blocking medications.}}",
+  "management": "{{Routine clinical review focuses on blood pressure optimisation and serial monitoring of serum electrolytes and renal function. Channel blockers must be titrated carefully to avoid hyperkalaemia, especially if underlying renal impairment develops over time. Cascade family screening with genetic counselling is recommended for all first-degree relatives to identify asymptomatic or undiagnosed hypertensive individuals.}}",
+  "prognosis": "{{Prognosis is excellent when the disease is recognised early and managed with specific epithelial sodium channel blockers. Long-term compliance normalises arterial pressure, corrects electrolyte disturbances, and halts target-organ cardiovascular and renal damage. Unrecognised disease leads to severe hypertensive heart disease, premature cerebral haemorrhage, and progressive chronic kidney failure.}}",
+  "notes": "{{Liddle syndrome represents a classic monogenic form of low-renin, low-aldosterone pseudohyperaldosteronism. Distinguishing it from primary aldosteronism is critical because aldosterone antagonists fail to improve the hypertension. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "SCNN1B Mutation",
+    "ENaC Channelopathy",
+    "Autosomal Dominant Hypertension"
+   ],
+   "clinical": [
+    "Refractory Early Hypertension",
+    "Hypokalaemic Weakness",
+    "Positive Family History"
+   ],
+   "diagnosis": [
+    "Suppressed Plasma Aldosterone",
+    "Low Plasma Renin",
+    "Molecular Genetic Sequencing"
+   ],
+   "treatment": [
+    "Amiloride Therapy",
+    "Triamterene Administration",
+    "Dietary Salt Restriction"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP3-cholesterol-embolisation-syndrome",
+  "name": "Cholesterol embolisation syndrome",
+  "etiology": [
+   "{{Iatrogenic vascular instrumentation such as catheterisation}}",
+   "{{Systemic anticoagulation or thrombolytic therapy}}",
+   "{{Spontaneous rupture of ulcerated atheromatous aortic plaques}}"
+  ],
+  "pathogenesis": "{{Mechanical disruption or chemical destabilisation of severe aortic atheromatous plaques releases showers of microcrystalline cholesterol into arterial streams. These needle-shaped crystals travel downstream and become mechanically lodged in small arcuate and interlobular renal arteries and arterioles. The trapped crystals provoke a rapid foreign-body inflammatory reaction, endovascular proliferation, macrophage infiltration, and progressive intraluminal thrombosis, leading to multifocal tissue ischaemia and infarction.}}",
+  "morphology": "{{Renal biopsy reveals pathognomonic biconvex, needle-shaped clefts within arteriolar lumens, representing spaces left by dissolved cholesterol crystals during histological processing. Surrounding vascular tissue demonstrates marked foreign-body giant cell reactions, mononuclear leukocyte infiltration, and extensive intimal fibroplasia. Over time, progressive concentric luminal obliteration and downstream interstitial fibrosis with tubular atrophy ensue.}}",
+  "clinicalFeatures": "{{Clinical manifestations follow an inciting endovascular procedure after a latency of days to weeks, presenting with subacute stepwise kidney injury. Cutaneous signs are prominent and include livedo reticularis, blue toe syndrome, digital gangrene with intact peripheral pulses, and palpable purpura. Systemic inflammatory signs such as low-grade fever, weight loss, myalgias, and severe secondary hypertension are common accompaniments.}}",
+  "diagnosis": "{{Laboratory testing shows progressive worsening of serum creatinine, peripheral eosinophilia, elevated inflammatory markers, and transient hypocomplementaemia. Urinalysis demonstrates mild proteinuria, microhaematuria, and occasional eosinophiluria on special staining. Definitive diagnosis relies on histopathological confirmation of cholesterol clefts in renal or skin biopsy specimens or fundoscopic identification of Hollenhorst retinal plaques.}}",
+  "treatment": "{{Management is primarily supportive, mandating the immediate cessation of anticoagulants and avoidance of any further arterial instrumentation. High-intensity statin therapy is prescribed to stabilise atheromatous plaques and downregulate vascular inflammation. Systemic corticosteroids are sometimes employed during acute, progressive systemic inflammatory presentations, although routine efficacy remains debated.}}",
+  "management": "{{Haemodialysis or peritoneal dialysis may be required for acute or end-stage renal failure and should be managed with non-heparin regimens where feasible. Pain control, local wound care for ischaemic digits, and aggressive blood pressure control with renin-angiotensin system inhibitors or calcium channel blockers are necessary. Longitudinal vascular monitoring is essential to avoid unnecessary repeat invasive interventions.}}",
+  "prognosis": "{{The condition carries a guarded prognosis with substantial morbidity, high cardiovascular mortality, and significant rates of permanent dialysis dependence. Renal function stabilises or partially recovers in some patients after months of supportive therapy, provided further embolic events are prevented. Cutaneous ulcerations and digital gangrene can require debridement or surgical amputation.}}",
+  "notes": "{{The characteristic triad of recent vascular intervention, acute renal impairment, and peripheral livedo reticularis or purple toes should immediately raise clinical suspicion. Anticoagulation is strongly contraindicated as it promotes further plaque instability and repeated crystal showers. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Atherosclerotic Plaque Rupture",
+    "Iatrogenic Arterial Catheterisation",
+    "Anticoagulation Destabilisation"
+   ],
+   "clinical": [
+    "Livedo Reticularis",
+    "Subacute Renal Failure",
+    "Blue Toe Syndrome"
+   ],
+   "diagnosis": [
+    "Biconvex Cholesterol Clefts",
+    "Peripheral Blood Eosinophilia",
+    "Hollenhorst Retinal Plaques"
+   ],
+   "treatment": [
+    "Statin Plaque Stabilisation",
+    "Anticoagulation Cessation",
+    "Renal Replacement Support"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP3-urinary-tuberculosis",
+  "name": "Urinary tuberculosis",
+  "etiology": [
+   "{{Haematogenous seeding of Mycobacterium tuberculosis}}",
+   "{{Reactivation of latent renal cortical granulomas}}",
+   "{{Iatrogenic intravesical bacillus Calmette-Guerin therapy}}"
+  ],
+  "pathogenesis": "{{Mycobacteria disseminate haematogenously during initial pulmonary infection and establish dormant subcapsular cortical foci in the renal parenchyma. Decades later, local immune senescence permits mycobacterial reactivation with granuloma enlargement, central caseation necrosis, and rupture into the collecting system. Descending mycobacterial seeding causes granulomatous inflammation, ulceration, and progressive fibrotic scarring of the renal calyces, ureters, and bladder wall.}}",
+  "morphology": "{{Gross pathology reveals renal papillary necrosis, cavitary ulcerations, and a small, shrunken, thick-walled fibrotic thimble bladder. Histology demonstrates necrotising caseating granulomas with central amorphous debris surrounded by epithelioid histiocytes and multinucleated Langhans giant cells. Extensive healing by fibrosis leads to ureteric strictures, infundibular stenosis, hydronephrosis, and autonephrectomy with extensive dystrophic calcification.}}",
+  "clinicalFeatures": "{{Patients typically present with chronic dysuria, urinary frequency, urgency, and dull flank or suprapubic pain refractory to standard antibiotics. Gross or microscopic painless haematuria is frequent, while constitutional symptoms including night sweats, low-grade fever, and weight loss may be present. A key clinical red flag is sterile pyuria found on routine bacterial culture in a symptomatic individual.}}",
+  "diagnosis": "{{Urinalysis typically demonstrates acid-fast bacilli on Ziehl-Neelsen staining or positive mycobacterial culture from multiple early morning urine specimens. Nucleic acid amplification tests such as polymerase chain reaction provide rapid and sensitive confirmation of mycobacterial deoxyribonucleic acid. Computed tomography urography reveals characteristic radiological hallmarks including caliceal distortion, strictures, cortical calcifications, and the contracted small bladder.}}",
+  "treatment": "{{Standard multi-agent antituberculous therapy involves a rifampicin, isoniazid, pyrazinamide, and ethambutol induction regimen followed by a two-drug continuation phase. Systemic corticosteroids are added when severe ureteric inflammation is present to prevent stricture formation and progressive obstructive nephropathy. Surgical interventions including ureteric stenting, strictureplasty, bladder augmentation, or nephrectomy are deployed for severe structural sequelae.}}",
+  "management": "{{Therapy requires directly observed adherence monitoring alongside routine surveillance of liver function tests and visual acuity during ethambutol administration. Serial renal ultrasonography or computed tomography monitors for worsening hydronephrosis during the initial inflammatory phase of treatment. Urine mycobacterial cultures are repeated to document microbiological clearance and monitor for drug resistance.}}",
+  "prognosis": "{{Microbiological cure is attainable in the vast majority of cases when drug regimens are completed without interruption. However, functional renal recovery is often restricted if extensive irreversible ureteric strictures, parenchymal destruction, or small-capacity bladder have already developed. Prompt diagnosis before the onset of extensive fibrotic complications significantly improves long-term urological outcomes.}}",
+  "notes": "{{Often termed the urological masquerader due to its non-specific symptoms and insidious progression mimicking recurrent bacterial cystitis. Sterile pyuria with persistent lower urinary tract symptoms should always prompt targeted investigation for mycobacterial infection. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Mycobacterium Tuberculosis",
+    "Haematogenous Dissemination",
+    "Intravesical BCG Infection"
+   ],
+   "clinical": [
+    "Sterile Pyuria",
+    "Chronic Intractable Dysuria",
+    "Painless Haematuria"
+   ],
+   "diagnosis": [
+    "Urine Mycobacterial Culture",
+    "Nucleic Acid Amplification",
+    "Computed Tomography Urography"
+   ],
+   "treatment": [
+    "Multidrug Antituberculous Regimen",
+    "Adjunctive Corticosteroid Therapy",
+    "Urological Reconstruction"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP3-urinary-tuberculosis-PAEDS",
+  "name": "Urinary tuberculosis",
+  "etiology": [
+   "{{Haematogenous seeding of Mycobacterium tuberculosis}}",
+   "{{Reactivation of latent renal cortical granulomas}}",
+   "{{Iatrogenic intravesical bacillus Calmette-Guerin therapy}}"
+  ],
+  "pathogenesis": "{{Mycobacteria disseminate haematogenously during initial pulmonary infection and establish dormant subcapsular cortical foci in the renal parenchyma. Decades later, local immune senescence permits mycobacterial reactivation with granuloma enlargement, central caseation necrosis, and rupture into the collecting system. Descending mycobacterial seeding causes granulomatous inflammation, ulceration, and progressive fibrotic scarring of the renal calyces, ureters, and bladder wall.}}",
+  "morphology": "{{Gross pathology reveals renal papillary necrosis, cavitary ulcerations, and a small, shrunken, thick-walled fibrotic thimble bladder. Histology demonstrates necrotising caseating granulomas with central amorphous debris surrounded by epithelioid histiocytes and multinucleated Langhans giant cells. Extensive healing by fibrosis leads to ureteric strictures, infundibular stenosis, hydronephrosis, and autonephrectomy with extensive dystrophic calcification.}}",
+  "clinicalFeatures": "{{Patients typically present with chronic dysuria, urinary frequency, urgency, and dull flank or suprapubic pain refractory to standard antibiotics. Gross or microscopic painless haematuria is frequent, while constitutional symptoms including night sweats, low-grade fever, and weight loss may be present. A key clinical red flag is sterile pyuria found on routine bacterial culture in a symptomatic individual.}}",
+  "diagnosis": "{{Urinalysis typically demonstrates acid-fast bacilli on Ziehl-Neelsen staining or positive mycobacterial culture from multiple early morning urine specimens. Nucleic acid amplification tests such as polymerase chain reaction provide rapid and sensitive confirmation of mycobacterial deoxyribonucleic acid. Computed tomography urography reveals characteristic radiological hallmarks including caliceal distortion, strictures, cortical calcifications, and the contracted small bladder.}}",
+  "treatment": "{{Standard multi-agent antituberculous therapy involves a rifampicin, isoniazid, pyrazinamide, and ethambutol induction regimen followed by a two-drug continuation phase. Systemic corticosteroids are added when severe ureteric inflammation is present to prevent stricture formation and progressive obstructive nephropathy. Surgical interventions including ureteric stenting, strictureplasty, bladder augmentation, or nephrectomy are deployed for severe structural sequelae.}}",
+  "management": "{{Therapy requires directly observed adherence monitoring alongside routine surveillance of liver function tests and visual acuity during ethambutol administration. Serial renal ultrasonography or computed tomography monitors for worsening hydronephrosis during the initial inflammatory phase of treatment. Urine mycobacterial cultures are repeated to document microbiological clearance and monitor for drug resistance.}}",
+  "prognosis": "{{Microbiological cure is attainable in the vast majority of cases when drug regimens are completed without interruption. However, functional renal recovery is often restricted if extensive irreversible ureteric strictures, parenchymal destruction, or small-capacity bladder have already developed. Prompt diagnosis before the onset of extensive fibrotic complications significantly improves long-term urological outcomes.}}",
+  "notes": "{{Often termed the urological masquerader due to its non-specific symptoms and insidious progression mimicking recurrent bacterial cystitis. Sterile pyuria with persistent lower urinary tract symptoms should always prompt targeted investigation for mycobacterial infection. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Mycobacterium Tuberculosis",
+    "Haematogenous Dissemination",
+    "Intravesical BCG Infection"
+   ],
+   "clinical": [
+    "Sterile Pyuria",
+    "Chronic Intractable Dysuria",
+    "Painless Haematuria"
+   ],
+   "diagnosis": [
+    "Urine Mycobacterial Culture",
+    "Nucleic Acid Amplification",
+    "Computed Tomography Urography"
+   ],
+   "treatment": [
+    "Multidrug Antituberculous Regimen",
+    "Adjunctive Corticosteroid Therapy",
+    "Urological Reconstruction"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP3-ectopic-kidney",
+  "name": "Ectopic kidney",
+  "etiology": [
+   "{{Failed embryonic cranial migration of the metanephros}}",
+   "{{Aberrant fetal renal vascular supply preventing ascent}}",
+   "{{Defective ureteric bud outgrowth and metanephric blastema induction}}"
+  ],
+  "pathogenesis": "{{During normal fetal embryogenesis between the fifth and eighth weeks of gestation, the metanephric kidney ascends from the sacral region to the lumbar retroperitoneum. Disruption of molecular guidance signals, umbilical arterial malformations, or genetic anomalies arrest or misdirect this cephalad migration. The kidney remains in an abnormal anatomical location, such as the pelvis, iliac fossa, or contralateral retroperitoneum, accompanied by incomplete embryonic rotation and anomalous vascular supply from regional pelvic vessels.}}",
+  "morphology": "{{The ectopic organ is frequently smaller than normal, discoid or lobulated in contour, and situated within the bony pelvis, iliac fossa, or across the midline as crossed fused ectopia. The renal pelvis is characteristically anteriorly directed due to incomplete or absent medial rotation. Microscopic examination demonstrates normal renal parenchyma unless secondary chronic obstruction, reflux nephropathy, or chronic pyelonephritis has supervened.}}",
+  "clinicalFeatures": "{{Many individuals remain entirely asymptomatic throughout life, with the anomaly discovered incidentally during imaging or surgery. When clinical manifestations occur, they include recurrent urinary tract infections, flank or lower quadrant abdominal pain, and palpable pelvic mass. Red flag complications include acute ureteropelvic junction obstruction, urinary calculus formation, and difficult fetal descent during labour in pregnant females with pelvic kidneys.}}",
+  "diagnosis": "{{Abdominal and pelvic ultrasonography reveals an empty renal fossa on the affected side and localises the ectopic organ within the lower abdomen or pelvis. Computed tomography urography or magnetic resonance urography accurately details anomalous vascular anatomy, rotation, and collecting system orientation. Dynamic nuclear scintigraphy evaluates differential renal function and assesses for functional urinary outflow obstruction.}}",
+  "treatment": "{{Asymptomatic ectopic kidneys require no active medical or surgical therapy beyond patient education. Urinary tract infections require appropriate antibiotic therapy tailored to antimicrobial sensitivities. Surgical interventions, including ureteral reimplantation, pyeloplasty for ureteropelvic junction obstruction, or percutaneous nephrolithotomy for urolithiasis, are indicated when complications arise.}}",
+  "management": "{{Periodic blood pressure monitoring and urinalysis help detect secondary hypertensive disease or renal parenchymal injury over time. Obstetric planning is indicated for pregnant women with a pelvic kidney to anticipate potential cephalopelvic disproportion during delivery. Detailed pre-procedural vascular imaging is critical prior to any planned pelvic or aortic intervention to avoid inadvertent renal vascular injury.}}",
+  "prognosis": "{{Overall prognosis is excellent in the absence of concomitant complex urogenital anomalies, high-grade vesicoureteral reflux, or persistent urinary obstruction. The majority of ectopic kidneys maintain stable long-term renal function throughout adult life. Complications, if detected early, are amenable to modern endoscopic or reconstructive urological techniques.}}",
+  "notes": "{{Pelvic kidney is the most common anatomical subtype, followed by iliac and crossed ectopia. Associated reproductive tract anomalies, such as bicornuate uterus or absent vas deferens, should be actively surveyed. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Arrested Metanephric Migration",
+    "Aberrant Fetal Vasculature",
+    "Ureteric Bud Maldevelopment"
+   ],
+   "clinical": [
+    "Incidental Pelvic Mass",
+    "Recurrent Urinary Infection",
+    "Lower Abdominal Discomfort"
+   ],
+   "diagnosis": [
+    "Renal Ultrasonography",
+    "Magnetic Resonance Urography",
+    "Nuclear Scintigraphy Scan"
+   ],
+   "treatment": [
+    "Conservative Expectant Monitoring",
+    "Antibiotic Infection Eradication",
+    "Corrective Urological Surgery"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP3-ectopic-kidney-PAEDS",
+  "name": "Ectopic kidney",
+  "etiology": [
+   "{{Failed embryonic cranial migration of the metanephros}}",
+   "{{Aberrant fetal renal vascular supply preventing ascent}}",
+   "{{Defective ureteric bud outgrowth and metanephric blastema induction}}"
+  ],
+  "pathogenesis": "{{During normal fetal embryogenesis between the fifth and eighth weeks of gestation, the metanephric kidney ascends from the sacral region to the lumbar retroperitoneum. Disruption of molecular guidance signals, umbilical arterial malformations, or genetic anomalies arrest or misdirect this cephalad migration. The kidney remains in an abnormal anatomical location, such as the pelvis, iliac fossa, or contralateral retroperitoneum, accompanied by incomplete embryonic rotation and anomalous vascular supply from regional pelvic vessels.}}",
+  "morphology": "{{The ectopic organ is frequently smaller than normal, discoid or lobulated in contour, and situated within the bony pelvis, iliac fossa, or across the midline as crossed fused ectopia. The renal pelvis is characteristically anteriorly directed due to incomplete or absent medial rotation. Microscopic examination demonstrates normal renal parenchyma unless secondary chronic obstruction, reflux nephropathy, or chronic pyelonephritis has supervened.}}",
+  "clinicalFeatures": "{{Many individuals remain entirely asymptomatic throughout life, with the anomaly discovered incidentally during imaging or surgery. When clinical manifestations occur, they include recurrent urinary tract infections, flank or lower quadrant abdominal pain, and palpable pelvic mass. Red flag complications include acute ureteropelvic junction obstruction, urinary calculus formation, and difficult fetal descent during labour in pregnant females with pelvic kidneys.}}",
+  "diagnosis": "{{Abdominal and pelvic ultrasonography reveals an empty renal fossa on the affected side and localises the ectopic organ within the lower abdomen or pelvis. Computed tomography urography or magnetic resonance urography accurately details anomalous vascular anatomy, rotation, and collecting system orientation. Dynamic nuclear scintigraphy evaluates differential renal function and assesses for functional urinary outflow obstruction.}}",
+  "treatment": "{{Asymptomatic ectopic kidneys require no active medical or surgical therapy beyond patient education. Urinary tract infections require appropriate antibiotic therapy tailored to antimicrobial sensitivities. Surgical interventions, including ureteral reimplantation, pyeloplasty for ureteropelvic junction obstruction, or percutaneous nephrolithotomy for urolithiasis, are indicated when complications arise.}}",
+  "management": "{{Periodic blood pressure monitoring and urinalysis help detect secondary hypertensive disease or renal parenchymal injury over time. Obstetric planning is indicated for pregnant women with a pelvic kidney to anticipate potential cephalopelvic disproportion during delivery. Detailed pre-procedural vascular imaging is critical prior to any planned pelvic or aortic intervention to avoid inadvertent renal vascular injury.}}",
+  "prognosis": "{{Overall prognosis is excellent in the absence of concomitant complex urogenital anomalies, high-grade vesicoureteral reflux, or persistent urinary obstruction. The majority of ectopic kidneys maintain stable long-term renal function throughout adult life. Complications, if detected early, are amenable to modern endoscopic or reconstructive urological techniques.}}",
+  "notes": "{{Pelvic kidney is the most common anatomical subtype, followed by iliac and crossed ectopia. Associated reproductive tract anomalies, such as bicornuate uterus or absent vas deferens, should be actively surveyed. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Arrested Metanephric Migration",
+    "Aberrant Fetal Vasculature",
+    "Ureteric Bud Maldevelopment"
+   ],
+   "clinical": [
+    "Incidental Pelvic Mass",
+    "Recurrent Urinary Infection",
+    "Lower Abdominal Discomfort"
+   ],
+   "diagnosis": [
+    "Renal Ultrasonography",
+    "Magnetic Resonance Urography",
+    "Nuclear Scintigraphy Scan"
+   ],
+   "treatment": [
+    "Conservative Expectant Monitoring",
+    "Antibiotic Infection Eradication",
+    "Corrective Urological Surgery"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP3-duplex-collecting-system",
+  "name": "Duplex collecting system",
+  "etiology": [
+   "{{Premature division of the ureteric bud}}",
+   "{{Development of two independent ureteric buds}}",
+   "{{Genetic predisposition influencing metanephric blastema signalling}}"
+  ],
+  "pathogenesis": "{{Duplication arises when two separate ureteric buds arise from a single mesonephric duct or when a single ureteric bud bifurcates prior to invading the metanephric blastema. According to the Weigert-Meyer rule in complete duplication, the upper pole ureter inserts inferomedially and frequently ends ectopically or forms an obstructing ureterocele. Conversely, the lower pole ureter inserts superolaterally and has a shorter intramural tunnel, predisposing it to primary vesicoureteral reflux.}}",
+  "morphology": "{{Macroscopically, the kidney exhibits two distinct pelvicalyceal units which may fuse partially or remain completely separate with duplicated ureters. The upper pole parenchyma often exhibits hydronephrotic thinning, cortical atrophy, and chronic interstitial inflammation secondary to chronic outflow obstruction. The lower moiety commonly demonstrates chronic pyelonephritic scarring with tubular thyroidisation and interstitial fibrosis due to recurrent ascending infection.}}",
+  "clinicalFeatures": "{{Many individuals remain entirely asymptomatic, with the anomaly discovered incidentally during radiological imaging for unrelated indications. When symptomatic, patients present with recurrent urinary tract infections, flank pain, palpable abdominal masses, or pyelonephritis. Females with ectopic upper pole ureteric insertion distal to the external urinary sphincter may present with continuous urinary incontinence alongside normal voiding patterns.}}",
+  "diagnosis": "{{Renal and bladder ultrasonography serves as the initial modality of choice, revealing moiety disparity, hydronephrosis, or an intravesical cystic ureterocele. Voiding cystourethrography confirms the presence and severity of lower pole vesicoureteral reflux and bladder base anatomy. Magnetic resonance urography or intravenous urography provides definitive functional and anatomical delineation of renal parenchyma and aberrant ureteric courses.}}",
+  "treatment": "{{Asymptomatic cases require no active surgical intervention and can be managed conservatively. Symptomatic reflux or obstruction may necessitate surgical reimplantation, ureteroureterostomy, or endoscopic puncture of an obstructive ureterocele. If a moiety is non-functioning and associated with recurrent sepsis, heminephrectomy of the affected pole provides definitive resolution.}}",
+  "management": "{{Surveillance involves serial renal ultrasound evaluations to monitor moiety growth and assess for progressive pelvicalyceal dilatation. Antibiotic prophylaxis may be indicated in infants and young children with severe vesicoureteral reflux to prevent pyelonephritic renal scarring. Blood pressure and renal function require long-term tracking in those with significant dysplastic or scarred parenchyma.}}",
+  "prognosis": "{{Overall prognosis is excellent when the condition is detected early and managed before significant parenchymal scarring ensues. Preservation of functional renal units generally prevents progression to chronic kidney failure. Long-term morbidity primarily stems from repeated episodes of acute pyelonephritis or delayed intervention for high-grade obstruction.}}",
+  "notes": "{{Duplex systems represent the most common congenital renal tract anomaly encountered in clinical practice. Careful delineation of upper versus lower pole drainage is critical prior to surgical reconstruction. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Ureteric Bud Duplication",
+    "Mesonephric Duct Anomaly",
+    "Metanephric Blastema Variation"
+   ],
+   "clinical": [
+    "Recurrent Urinary Infection",
+    "Urinary Incontinence",
+    "Flank Pain"
+   ],
+   "diagnosis": [
+    "Renal Ultrasonography",
+    "Voiding Cystourethrography",
+    "Magnetic Resonance Urography"
+   ],
+   "treatment": [
+    "Heminephrectomy",
+    "Ureteroureterostomy",
+    "Ureterocele Decompression"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP3-duplex-collecting-system-PAEDS",
+  "name": "Duplex collecting system",
+  "etiology": [
+   "{{Premature division of the ureteric bud}}",
+   "{{Development of two independent ureteric buds}}",
+   "{{Genetic predisposition influencing metanephric blastema signalling}}"
+  ],
+  "pathogenesis": "{{Duplication arises when two separate ureteric buds arise from a single mesonephric duct or when a single ureteric bud bifurcates prior to invading the metanephric blastema. According to the Weigert-Meyer rule in complete duplication, the upper pole ureter inserts inferomedially and frequently ends ectopically or forms an obstructing ureterocele. Conversely, the lower pole ureter inserts superolaterally and has a shorter intramural tunnel, predisposing it to primary vesicoureteral reflux.}}",
+  "morphology": "{{Macroscopically, the kidney exhibits two distinct pelvicalyceal units which may fuse partially or remain completely separate with duplicated ureters. The upper pole parenchyma often exhibits hydronephrotic thinning, cortical atrophy, and chronic interstitial inflammation secondary to chronic outflow obstruction. The lower moiety commonly demonstrates chronic pyelonephritic scarring with tubular thyroidisation and interstitial fibrosis due to recurrent ascending infection.}}",
+  "clinicalFeatures": "{{Many individuals remain entirely asymptomatic, with the anomaly discovered incidentally during radiological imaging for unrelated indications. When symptomatic, patients present with recurrent urinary tract infections, flank pain, palpable abdominal masses, or pyelonephritis. Females with ectopic upper pole ureteric insertion distal to the external urinary sphincter may present with continuous urinary incontinence alongside normal voiding patterns.}}",
+  "diagnosis": "{{Renal and bladder ultrasonography serves as the initial modality of choice, revealing moiety disparity, hydronephrosis, or an intravesical cystic ureterocele. Voiding cystourethrography confirms the presence and severity of lower pole vesicoureteral reflux and bladder base anatomy. Magnetic resonance urography or intravenous urography provides definitive functional and anatomical delineation of renal parenchyma and aberrant ureteric courses.}}",
+  "treatment": "{{Asymptomatic cases require no active surgical intervention and can be managed conservatively. Symptomatic reflux or obstruction may necessitate surgical reimplantation, ureteroureterostomy, or endoscopic puncture of an obstructive ureterocele. If a moiety is non-functioning and associated with recurrent sepsis, heminephrectomy of the affected pole provides definitive resolution.}}",
+  "management": "{{Surveillance involves serial renal ultrasound evaluations to monitor moiety growth and assess for progressive pelvicalyceal dilatation. Antibiotic prophylaxis may be indicated in infants and young children with severe vesicoureteral reflux to prevent pyelonephritic renal scarring. Blood pressure and renal function require long-term tracking in those with significant dysplastic or scarred parenchyma.}}",
+  "prognosis": "{{Overall prognosis is excellent when the condition is detected early and managed before significant parenchymal scarring ensues. Preservation of functional renal units generally prevents progression to chronic kidney failure. Long-term morbidity primarily stems from repeated episodes of acute pyelonephritis or delayed intervention for high-grade obstruction.}}",
+  "notes": "{{Duplex systems represent the most common congenital renal tract anomaly encountered in clinical practice. Careful delineation of upper versus lower pole drainage is critical prior to surgical reconstruction. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Ureteric Bud Duplication",
+    "Mesonephric Duct Anomaly",
+    "Metanephric Blastema Variation"
+   ],
+   "clinical": [
+    "Recurrent Urinary Infection",
+    "Urinary Incontinence",
+    "Flank Pain"
+   ],
+   "diagnosis": [
+    "Renal Ultrasonography",
+    "Voiding Cystourethrography",
+    "Magnetic Resonance Urography"
+   ],
+   "treatment": [
+    "Heminephrectomy",
+    "Ureteroureterostomy",
+    "Ureterocele Decompression"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP3-acute-phosphate-nephropathy",
+  "name": "Acute phosphate nephropathy",
+  "etiology": [
+   "{{Oral sodium phosphate bowel purgatives}}",
+   "{{Pre-existing volume depletion}}",
+   "{{Impaired renal baseline function}}"
+  ],
+  "pathogenesis": "{{Rapid absorption of large oral phosphate loads exceeds renal tubular excretory capacity, resulting in transient marked hyperphosphataemia. High luminal phosphate concentrations combined with avid distal tubular calcium reabsorption and fluid resorption lead to critical calcium phosphate supersaturation. Precipitation of calcium phosphate crystals within tubular lumens triggers acute tubular injury, tubular obstruction, epithelial necrosis, and progressive interstitial inflammation.}}",
+  "morphology": "{{Renal biopsy shows widespread intraluminal and interstitial deposition of calcium phosphate crystals predominantly within distal tubules and collecting ducts. These crystals appear as basophilic, non-birefringent or weakly birefringent deposits that stain intensely black on von Kossa staining. Tubular epithelial attenuation, vacuolation, apical sloughing, and marked interstitial oedema with chronic mononuclear infiltrates are prominently observed.}}",
+  "clinicalFeatures": "{{Patients typically present with asymptomatic acute kidney injury detected incidentally by serum creatinine elevation days to weeks following bowel preparation. A subset of patients develops symptomatic acute kidney failure manifesting as oliguria, malaise, nausea, vomiting, and volume overload. Severe acute metabolic derangements may induce neuromuscular hyperexcitability, tetany, or cardiac arrhythmias secondary to hypocalcaemia and hyperphosphataemia.}}",
+  "diagnosis": "{{Serum biochemistry reveals elevated creatinine, hyperphosphataemia, and hypocalcaemia in the hyperacute stage, though phosphate levels frequently normalise before clinical recognition. Urinalysis demonstrates minimal proteinuria and bland sediment, occasionally with calcium phosphate crystals or epithelial cell casts. Definitive diagnosis is established by percutaneous renal biopsy demonstrating extensive tubular calcium phosphate deposits with positive von Kossa reaction in the absence of significant glomerular disease.}}",
+  "treatment": "{{Prompt fluid resuscitation with intravenous isotonic saline is the primary intervention to expand intravascular volume and promote phosphate excretion. Electrolyte disturbances including hypocalcaemia and hyperphosphataemia require careful correction, avoiding excessive intravenous calcium unless symptomatic tetany occurs to prevent further crystal precipitation. Severe acute renal failure with refractory volume overload, uraemia, or severe electrolyte derangements warrants prompt haemodialysis.}}",
+  "management": "{{Renal function, serum electrolytes, and mineral metabolism require serial monitoring throughout the acute and convalescent phases. Avoidance of nephrotoxic medications, nonsteroidal anti-inflammatory agents, and renin-angiotensin system inhibitors is mandatory during recovery. Prevention focuses on avoiding oral sodium phosphate preparations in high-risk populations including elderly patients and those with underlying renal impairment.}}",
+  "prognosis": "{{Renal recovery is frequently incomplete, with a substantial proportion of patients developing permanent chronic kidney disease. Histological progression to extensive interstitial fibrosis and tubular atrophy often leads to persistent renal impairment. Early recognition and aggressive early volume support offer the best chance of mitigating permanent loss of nephron mass.}}",
+  "notes": "{{The use of oral sodium phosphate solutions for colonoscopy bowel cleansing has largely been superseded by polyethylene glycol formulations due to this severe risk. Renal biopsy remains essential for confirmation when recovery fails to occur following colonoscopy. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Oral Phosphate Purgative",
+    "Dehydration Predisposition",
+    "Underlying Nephropathy"
+   ],
+   "clinical": [
+    "Acute Kidney Injury",
+    "Oliguria",
+    "Hypocalcaemic Tetany"
+   ],
+   "diagnosis": [
+    "Renal Biopsy",
+    "Von Kossa Staining",
+    "Serum Biochemistry"
+   ],
+   "treatment": [
+    "Intravenous Fluid Resuscitation",
+    "Haemodialysis",
+    "Electrolyte Correction"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP3-dense-deposit-disease",
+  "name": "Dense deposit disease",
+  "etiology": [
+   "{{Complement factor H autoantibodies}}",
+   "{{C3 nephritic factor autoantibody}}",
+   "{{Genetic mutations in complement regulatory proteins}}"
+  ],
+  "pathogenesis": "{{Unchecked hyperactivation of the complement alternative pathway results from circulating autoantibodies or loss-of-function regulatory mutations. Continuous fluid-phase convertase activity produces persistent cleavage of C3, generating copious active breakdown fragments that circulate systemically. These complement fragments and breakdown products deposit uncontrollably within the lamina densa of the glomerular basement membrane, causing complement-mediated podocyte and endothelial cell injury.}}",
+  "morphology": "{{Light microscopy typically demonstrates a membranoproliferative pattern with mesangial hypercellularity, endocapillary proliferation, and thickened capillary walls. Electron microscopy is pathognomonic, revealing extremely dense, ribbon-like, osmiophilic deposits replacing and transforming the lamina densa of the glomerular basement membrane. Immunofluorescence demonstrates bright, isolated C3 deposition in a prominent capillary wall and mesangial rings pattern, with an absence of significant immunoglobulins.}}",
+  "clinicalFeatures": "{{Patients present classically with nephrotic or nephritic syndrome, macroscopic or microscopic haematuria, hypertension, and progressive renal dysfunction. Extra-renal manifestations include partial lipodystrophy characterised by loss of subcutaneous fat in the upper body and face. Ocular involvement frequently manifests as drusen-like retinal deposits located within Bruch membrane, potentially causing impaired visual acuity.}}",
+  "diagnosis": "{{Serum testing reveals markedly depressed C3 levels with characteristically normal C4 levels, reflecting isolated alternative pathway activation. Detection of C3 nephritic factor, factor H autoantibodies, and elevated soluble C5b-9 complement complexes confirms the dysregulation. Renal biopsy with electron microscopy showing uninterrupted osmiophilic ribbon transformation of the basement membrane provides the definitive confirmation.}}",
+  "treatment": "{{Supportive therapy requires aggressive blood pressure control and reduction of proteinuria using renin-angiotensin-aldosterone system inhibitors. Immunosuppressive therapy with systemic corticosteroids and mycophenolate mofetil is employed for progressive or nephrotic-range presentations. The terminal complement inhibitor eculizumab may be considered in refractory patients with rapid deterioration or elevated soluble terminal complement activation products.}}",
+  "management": "{{Long-term monitoring involves regular quantitation of urinary protein-to-creatinine ratio, serum creatinine, and complement component concentrations. Routine ophthalmological examinations are necessary to detect retinal drusen and manage secondary choroidal neovascularisation. Patients undergoing renal transplantation require counselling regarding the exceptionally high rate of disease recurrence in renal allografts.}}",
+  "prognosis": "{{The long-term renal prognosis is poor, with approximately half of all affected individuals progressing to end-stage kidney disease within ten years of onset. Presence of persistent nephrotic syndrome, initial renal impairment, and severe crescentic proliferation herald rapid progression. Recurrence in renal allografts occurs in virtually all transplanted patients and frequently leads to graft loss.}}",
+  "notes": "{{Formerly categorised as membranoproliferative glomerulonephritis type II, it is now classified definitively under C3 glomerulopathies. Drusen deposits in the retina mimic age-related macular degeneration changes. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "C3 Nephritic Factor",
+    "Alternative Complement Dysregulation",
+    "Factor H Mutation"
+   ],
+   "clinical": [
+    "Nephrotic Syndrome",
+    "Haematuria",
+    "Retinal Drusen"
+   ],
+   "diagnosis": [
+    "Electron Microscopy",
+    "Serum C3 Measurement",
+    "Renal Immunofluorescence"
+   ],
+   "treatment": [
+    "Corticosteroids",
+    "Mycophenolate Mofetil",
+    "Eculizumab"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP3-dense-deposit-disease-PAEDS",
+  "name": "Dense deposit disease",
+  "etiology": [
+   "{{Complement factor H autoantibodies}}",
+   "{{C3 nephritic factor autoantibody}}",
+   "{{Genetic mutations in complement regulatory proteins}}"
+  ],
+  "pathogenesis": "{{Unchecked hyperactivation of the complement alternative pathway results from circulating autoantibodies or loss-of-function regulatory mutations. Continuous fluid-phase convertase activity produces persistent cleavage of C3, generating copious active breakdown fragments that circulate systemically. These complement fragments and breakdown products deposit uncontrollably within the lamina densa of the glomerular basement membrane, causing complement-mediated podocyte and endothelial cell injury.}}",
+  "morphology": "{{Light microscopy typically demonstrates a membranoproliferative pattern with mesangial hypercellularity, endocapillary proliferation, and thickened capillary walls. Electron microscopy is pathognomonic, revealing extremely dense, ribbon-like, osmiophilic deposits replacing and transforming the lamina densa of the glomerular basement membrane. Immunofluorescence demonstrates bright, isolated C3 deposition in a prominent capillary wall and mesangial rings pattern, with an absence of significant immunoglobulins.}}",
+  "clinicalFeatures": "{{Patients present classically with nephrotic or nephritic syndrome, macroscopic or microscopic haematuria, hypertension, and progressive renal dysfunction. Extra-renal manifestations include partial lipodystrophy characterised by loss of subcutaneous fat in the upper body and face. Ocular involvement frequently manifests as drusen-like retinal deposits located within Bruch membrane, potentially causing impaired visual acuity.}}",
+  "diagnosis": "{{Serum testing reveals markedly depressed C3 levels with characteristically normal C4 levels, reflecting isolated alternative pathway activation. Detection of C3 nephritic factor, factor H autoantibodies, and elevated soluble C5b-9 complement complexes confirms the dysregulation. Renal biopsy with electron microscopy showing uninterrupted osmiophilic ribbon transformation of the basement membrane provides the definitive confirmation.}}",
+  "treatment": "{{Supportive therapy requires aggressive blood pressure control and reduction of proteinuria using renin-angiotensin-aldosterone system inhibitors. Immunosuppressive therapy with systemic corticosteroids and mycophenolate mofetil is employed for progressive or nephrotic-range presentations. The terminal complement inhibitor eculizumab may be considered in refractory patients with rapid deterioration or elevated soluble terminal complement activation products.}}",
+  "management": "{{Long-term monitoring involves regular quantitation of urinary protein-to-creatinine ratio, serum creatinine, and complement component concentrations. Routine ophthalmological examinations are necessary to detect retinal drusen and manage secondary choroidal neovascularisation. Patients undergoing renal transplantation require counselling regarding the exceptionally high rate of disease recurrence in renal allografts.}}",
+  "prognosis": "{{The long-term renal prognosis is poor, with approximately half of all affected individuals progressing to end-stage kidney disease within ten years of onset. Presence of persistent nephrotic syndrome, initial renal impairment, and severe crescentic proliferation herald rapid progression. Recurrence in renal allografts occurs in virtually all transplanted patients and frequently leads to graft loss.}}",
+  "notes": "{{Formerly categorised as membranoproliferative glomerulonephritis type II, it is now classified definitively under C3 glomerulopathies. Drusen deposits in the retina mimic age-related macular degeneration changes. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "C3 Nephritic Factor",
+    "Alternative Complement Dysregulation",
+    "Factor H Mutation"
+   ],
+   "clinical": [
+    "Nephrotic Syndrome",
+    "Haematuria",
+    "Retinal Drusen"
+   ],
+   "diagnosis": [
+    "Electron Microscopy",
+    "Serum C3 Measurement",
+    "Renal Immunofluorescence"
+   ],
+   "treatment": [
+    "Corticosteroids",
+    "Mycophenolate Mofetil",
+    "Eculizumab"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP3-fibrillary-glomerulonephritis",
+  "name": "Fibrillary glomerulonephritis",
+  "etiology": [
+   "{{Autoimmune response against DNAJB9}}",
+   "{{Underlying autoimmune disease association}}",
+   "{{Paraneoplastic or plasma cell dyscrasia trigger}}"
+  ],
+  "pathogenesis": "{{The condition is driven by the glomerular accumulation of DNAJB9, a heat-shock protein co-chaperone that serves as a putative autoantigen and diagnostic tissue biomarker. Circulating or locally expressed DNAJB9 complexes with immunoglobulins and complement components, forming insoluble non-branching fibrils. These fibrils deposit within the mesangium and glomerular basement membranes, disrupting filtration barrier integrity and inducing local inflammation.}}",
+  "morphology": "{{Light microscopy reveals mesangial expansion and capillary wall thickening exhibiting membranoproliferative, diffuse proliferative, or mesangioproliferative patterns. Electron microscopy demonstrates randomly oriented, non-branching, straight fibrils within the mesangium and glomerular basement membrane measuring larger than amyloid fibrils. Immunofluorescence reveals prominent polyclonal IgG and C3 staining, while immunohistochemical staining for DNAJB9 demonstrates marked, highly sensitive, and specific glomerular positivity.}}",
+  "clinicalFeatures": "{{Adults classically present with significant proteinuria, which is frequently within the nephrotic range, accompanied by microscopic haematuria. Hypertension and progressive renal insufficiency are present at initial evaluation in a large majority of affected individuals. Peripheral oedema, fatigue, and manifestations of underlying autoimmune diseases or malignancies may accompany the primary renal syndrome.}}",
+  "diagnosis": "{{Urinalysis demonstrates dysmorphic red blood cells, red cell casts, and marked proteinuria. Negative Congo red staining on light microscopy distinguishes the fibrillar deposits definitively from amyloidosis. Definitive diagnosis requires renal biopsy demonstrating random fibrils on electron microscopy or, more definitively, intense glomerular positivity on DNAJB9 immunohistochemistry.}}",
+  "treatment": "{{Conservative management includes rigorous blood pressure control, sodium restriction, and maximal tolerated renin-angiotensin-aldosterone system inhibition. Immunosuppressive regimens incorporating systemic corticosteroids combined with cyclophosphamide, mycophenolate mofetil, or rituximab are utilised for aggressive or declining disease. Patients with underlying monoclonal gammopathy or underlying autoimmune disorders require targeted treatment of the primary process.}}",
+  "management": "{{Serial assessment of proteinuria, estimated glomerular filtration rate, and blood pressure is required to gauge response and progression. Screening for occult lymphoproliferative disorders, plasma cell dyscrasias, and solid malignancies is recommended at the time of diagnosis. Pre-transplant evaluation is essential, as the disease can recur in renal allografts, though often at an indolent pace.}}",
+  "prognosis": "{{Renal prognosis is generally guarded, with nearly half of all patients progressing to end-stage kidney failure within a few years of diagnosis. Severe baseline renal impairment, persistent heavy proteinuria, and extensive glomerular crescents or interstitial fibrosis predict poor outcomes. Therapeutic responses to immunosuppressive protocols remain variable and often inconsistent.}}",
+  "notes": "{{The discovery of DNAJB9 as a near-universal tissue biomarker has revolutionised diagnostic accuracy for this previously challenging entity. Fibril diameter is distinctly thicker than that of amyloid fibrils and lacks birefringence under polarised light. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "DNAJB9 Autoimmunity",
+    "Plasma Cell Dyscrasia",
+    "Autoimmune Association"
+   ],
+   "clinical": [
+    "Nephrotic Range Proteinuria",
+    "Microscopic Haematuria",
+    "Systemic Hypertension"
+   ],
+   "diagnosis": [
+    "DNAJB9 Immunohistochemistry",
+    "Glomerular Electron Microscopy",
+    "Negative Congo Red"
+   ],
+   "treatment": [
+    "Rituximab",
+    "Corticosteroids",
+    "Renin Angiotensin Inhibition"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP3-immunotactoid-glomerulopathy",
+  "name": "Immunotactoid glomerulopathy",
+  "etiology": [
+   "{{Underlying monoclonal gammopathy}}",
+   "{{B-cell lymphoproliferative disorders}}",
+   "{{Chronic haematological malignancy}}"
+  ],
+  "pathogenesis": "{{Clonal B-cell or plasma cell proliferations secrete abnormal, intact monotypic immunoglobulins or paraproteins into the circulation. These monoclonal immunoglobulins undergo self-assembly into organised, hollow-centred cylindrical microtubular arrays rather than random fibrils. These large microtubular structures deposit progressively within the glomerular mesangium and subendothelial space, causing mechanical architectural disruption and secondary inflammatory activation.}}",
+  "morphology": "{{Light microscopy demonstrates nodular mesangial expansion, endocapillary proliferation, or classic membranoproliferative glomerulonephritis features. Electron microscopy is diagnostic, displaying large, hollow-appearing, microtubular structures arranged in parallel or stacked arrays within the mesangium and capillary walls. Immunofluorescence reveals bright, monotypic immunoglobulin staining, typically of a single light-chain class, without amyloid-like affinity for Congo red.}}",
+  "clinicalFeatures": "{{Patients are predominantly middle-aged or elderly adults presenting with heavy proteinuria, peripheral oedema, and macroscopic or microscopic haematuria. Systemic hypertension and variable degrees of renal insufficiency are common presenting findings. Clinical features of an occult lymphoproliferative disorder, such as lymphadenopathy, splenomegaly, constitutional symptoms, or peripheral neuropathy, may be present.}}",
+  "diagnosis": "{{Renal biopsy establishes the diagnosis by demonstrating organised hollow microtubules on transmission electron microscopy with corresponding monotypic immunoglobulin deposition. Comprehensive haematological evaluation is mandatory, including serum and urine protein electrophoresis with immunofixation, serum free light chains, and bone marrow examination. Full-body cross-sectional imaging is indicated to identify occult lymphoma or chronic lymphocytic leukaemia.}}",
+  "treatment": "{{Treatment is primarily directed at the underlying clone of B cells or plasma cells responsible for paraprotein secretion. Clone-directed chemotherapy using regimens containing cyclophosphamide, bortezomib, or rituximab is implemented depending on clonal phenotype. Supportive measures include renin-angiotensin-aldosterone system blockers for proteinuria and careful blood pressure management.}}",
+  "management": "{{Close co-management between nephrology and haematology is critical to monitor haematological response alongside renal recovery. Serial quantitation of circulating paraproteins, light chains, serum creatinine, and proteinuria must be conducted at regular intervals. Surveillance for bone marrow disease progression or overt transformation to high-grade lymphoma is vital.}}",
+  "prognosis": "{{Renal and patient outcomes are intimately linked to the haematological response achieved against the underlying clonal proliferation. Achieving a complete or very good partial haematological response frequently leads to renal stabilization or significant proteinuria reduction. Uncontrolled clone activity results in inexorable progression to end-stage kidney disease and increased haematological morbidity.}}",
+  "notes": "{{Unlike fibrillary glomerulonephritis, immunotactoid glomerulopathy is overwhelmingly monoclonal and carries a profound association with haematological malignancies. The microtubules possess hollow cores and are substantially wider than amyloid or fibrillary fibrils. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Monoclonal Gammopathy",
+    "B Cell Lymphoma",
+    "Chronic Lymphocytic Leukaemia"
+   ],
+   "clinical": [
+    "Peripheral Oedema",
+    "Haematuria",
+    "Constitutional Symptoms"
+   ],
+   "diagnosis": [
+    "Hollow Microtubule Morphology",
+    "Monotypic Immunofluorescence",
+    "Paraprotein Electrophoresis"
+   ],
+   "treatment": [
+    "Rituximab",
+    "Bortezomib",
+    "Clone Directed Chemotherapy"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP3-collapsing-glomerulopathy",
+  "name": "Collapsing glomerulopathy",
+  "etiology": [
+   "{{APOL1 high-risk genetic variants}}",
+   "{{Human immunodeficiency virus infection}}",
+   "{{Interferon exposure or severe viral infection}}"
+  ],
+  "pathogenesis": "{{Severe toxic, viral, or cytokine-mediated stress induces profound mitochondrial dysfunction and podocyte dedifferentiation. In genetically susceptible individuals carrying APOL1 risk alleles, cellular injury triggers loss of podocyte mature phenotypic markers and loss of replicative quiescence. Podocytes undergo exuberant, dysregulated hyperplasia and hypertrophy within Bowman space, leading to global or segmental collapse of underlying capillary tufts and extensive denudation of the basement membrane.}}",
+  "morphology": "{{Light microscopy displays segmental or global collapse of the glomerular capillary tuft accompanied by marked hypertrophy and hyperplasia of overlying visceral epithelial cells forming cellular pseudocrescents. Tubulointerstitial changes are prominent, featuring severe microcystic tubular dilatation containing dense proteinaceous casts, epithelial necrosis, and interstitial inflammation. Electron microscopy shows complete and extensive effacement of podocyte foot processes with loss of normal architecture and podocyte detachment.}}",
+  "clinicalFeatures": "{{Patients present dramatically with severe nephrotic syndrome, profound generalised anasarca, and rapid deterioration of renal function. Marked hypertension, massive proteinuria, and hypoalbuminaemia develop acutely over days to weeks. Constitutional symptoms or manifestations of underlying infectious triggers, such as HIV-1, cytomegalovirus, or parvovirus B19 infection, may accompany presentation.}}",
+  "diagnosis": "{{Laboratory tests demonstrate massive nephrotic-range proteinuria, profound hypoalbuminaemia, hypercholesterolaemia, and rapidly rising serum creatinine. Serological evaluation for viral triggers including HIV-1, hepatitis viruses, and acute viral panels is essential, alongside review of drug exposures. Definitive diagnosis requires percutaneous renal biopsy showing characteristic capillary tuft collapse with exuberant podocyte proliferation and microcystic tubular changes.}}",
+  "treatment": "{{Treatment of secondary variants requires prompt elimination of triggers, including initiation of antiretroviral therapy for HIV-associated cases or withdrawal of interferons and pamidronate. Idiopathic forms are managed with high-dose systemic corticosteroids often combined with calcineurin inhibitors such as cyclosporine or tacrolimus. Supportive therapy includes loop diuretics for fluid control, statins, and cautious renin-angiotensin system blockade.}}",
+  "management": "{{Patients require intensive outpatient monitoring of renal function, serum albumin, and fluid status due to the high risk of rapid renal failure. Prophylactic anticoagulation may be indicated in severe hypoalbuminaemia to mitigate thromboembolic risks. Routine screening and prophylaxis for opportunistic infections should be administered during potent immunosuppression.}}",
+  "prognosis": "{{Collapsing glomerulopathy carries the poorest renal prognosis among focal segmental glomerulosclerosis variants, with rapid progression to end-stage kidney disease common. Secondary forms responsive to prompt trigger removal or early antiretroviral therapy have a comparatively better renal recovery profile. Relapse is frequent, and recurrence in renal allografts following transplantation occurs in a substantial subset of patients.}}",
+  "notes": "{{This variant was initially characterised in association with HIV infection as HIV-associated nephropathy but is now recognised across numerous toxic and genetic contexts. APOL1 variants strongly predispose individuals of African ancestry to this devastating lesion. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "APOL1 Genetic Variant",
+    "Retroviral Infection",
+    "Exogenous Interferon Therapy"
+   ],
+   "clinical": [
+    "Profound Anasarca",
+    "Massive Proteinuria",
+    "Rapid Azotaemia"
+   ],
+   "diagnosis": [
+    "Renal Core Biopsy",
+    "Capillary Tuft Collapse",
+    "Viral Screening Serology"
+   ],
+   "treatment": [
+    "Antiretroviral Therapy",
+    "Systemic Corticosteroids",
+    "Calcineurin Inhibitors"
+   ]
+  },
+  "population": "adult"
  }
 ]

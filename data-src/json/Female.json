@@ -4765,5 +4765,165 @@
    ]
   },
   "population": "paediatric"
+ },
+ {
+  "id": "EXP3-molar-pregnancy",
+  "name": "Molar pregnancy",
+  "etiology": [
+   "{{Abnormal fertilization resulting in aberrant trophoblastic proliferation}}",
+   "{{Dispermic fertilization of an anuclear ovum in complete hydatidiform moles}}",
+   "{{Fertilization of an egg with two sperm lines in partial hydatidiform moles}}"
+  ],
+  "pathogenesis": "{{Genetic imbalance leads to hyperproliferation of placental trophoblastic tissue and vesicular swelling of chorionic villi. Complete moles contain exclusively paternal genetic material and lack embryonic structures. Partial moles are typically triploid, containing both maternal and paternal contributions alongside rudimentary fetal parts.}}",
+  "morphology": "{{Grossly, the uterine cavity is filled with grape-like clusters of oedematous, swollen chorionic villi. Histologically, complete moles exhibit diffuse trophoblastic hyperplasia, chorionic villi edema, and absence of fetal tissue. Partial moles show focal trophoblastic proliferation, scalloped villous borders, and occasional fetal erythrocytes or parts.}}",
+  "clinicalFeatures": "{{Patients typically present with first-trimester vaginal bleeding, uterine size significantly larger than gestational age, and severe hyperemesis gravidarum. Early-onset pre-eclampsia and passage of vesicular tissue per vaginam serve as notable red flags. Elevated serum human chorionic gonadotrophin levels far exceeding normal gestational parameters are characteristic.}}",
+  "diagnosis": "{{Transvaginal ultrasonography demonstrates the classic snowstorm appearance or a complex echogenic intrauterine mass with cystic spaces. Serum human chorionic gonadotrophin quantification reveals abnormally high titers for gestational age. Histopathological examination of evacuation products confirms the definitive diagnosis.}}",
+  "treatment": "{{Uterine evacuation via suction curettage is the primary treatment modality for management of molar pregnancy. Hysterectomy may be considered in older patients who have completed childbearing to reduce local recurrence risk. Prophylactic chemotherapy is occasionally administered in high-risk scenarios.}}",
+  "management": "{{Strict post-evacuation surveillance involving serial serum human chorionic gonadotrophin measurements is vital to monitor for gestational trophoblastic neoplasia. Reliable contraception must be maintained during the surveillance period to prevent confounding subsequent hCG elevations. Referral to a specialist oncology centre is indicated if malignant transformation occurs.}}",
+  "prognosis": "{{Prognosis is generally excellent following complete evacuation and appropriate surveillance, with high cure rates achieved. A small percentage of complete moles progress to invasive moles or choriocarcinoma, requiring systemic chemotherapy. Long-term reproductive capability is usually preserved in uncomplicated cases.}}",
+  "notes": "{{Thorough follow-up of hormone levels is crucial to ensure complete resolution of trophoblastic proliferation. Distinguishing between complete and partial forms guides clinical surveillance protocols. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Abnormal Fertilization",
+    "Dispermic Insemination",
+    "Genetic Imbalance"
+   ],
+   "clinical": [
+    "Vaginal Bleeding",
+    "Uterine Enlargement",
+    "Hyperemesis Gravidarum"
+   ],
+   "diagnosis": [
+    "Pelvic Ultrasound",
+    "HCG Quantification",
+    "Histopathology"
+   ],
+   "treatment": [
+    "Suction Curettage",
+    "Hysterectomy",
+    "Specialist Surveillance"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP3-placenta-accreta-spectrum",
+  "name": "Placenta accreta spectrum",
+  "etiology": [
+   "{{Previous uterine surgery such as caesarean section}}",
+   "{{Uterine scarring and abnormal decidualisation}}",
+   "{{Previous curettage or Asherman syndrome}}"
+  ],
+  "pathogenesis": "{{Defective formation of the decidua basalis allows chorionic villi to attach directly to or invade the myometrium without intervening decidual layers. Depending on the depth of invasion, villi may simply adhere, invade into the myometrium, or penetrate entirely through the uterine serosa and into adjacent pelvic organs. This aberrant placentation prevents normal placental separation after delivery, leading to catastrophic haemorrhage.}}",
+  "morphology": "{{Macroscopically, the placenta fails to separate spontaneously from the underlying myometrium during the third stage of labour. Histologically, there is an absence of the normal decidua basalis between the placental villi and the myometrial smooth muscle fibres. Trophoblastic cells invade deeply into myometrial spaces and surrounding vasculature.}}",
+  "clinicalFeatures": "{{The condition is frequently asymptomatic during pregnancy until discovered during routine third-trimester ultrasound screening. Massive, life-threatening postpartum haemorrhage following attempted manual placental removal is the cardinal clinical presentation and red flag. Haemodynamic instability, shock, and disseminated intravascular coagulation can develop rapidly.}}",
+  "diagnosis": "{{Antenatal diagnosis relies on transabdominal and transvaginal ultrasonography demonstrating loss of the retroplacental clear space, myometrial thinning, and hypervascular lacunae. Magnetic resonance imaging provides adjunctive evaluation for deep myometrial or parametrial invasion. Intraoperative inspection confirms the exact depth of placental attachment.}}",
+  "treatment": "{{Planned caesarean hysterectomy with the placenta left in situ is the standard definitive treatment to prevent massive haemorrhage. Conservative management involving uterine preservation and methotrexate may be attempted in highly selected, stable patients desiring future fertility. Blood product transfusion protocols must be activated immediately during surgical intervention.}}",
+  "management": "{{Multidisciplinary team planning involving obstetricians, maternal-fetal medicine specialists, gynaecological oncologists, and blood bank services is essential. Delivery should be scheduled electively in a tertiary care centre prior to the onset of spontaneous labour. Intensive care unit monitoring is routinely required postoperatively.}}",
+  "prognosis": "{{Prognosis depends heavily on antenatal diagnosis and delivery in an experienced tertiary facility with immediate access to massive transfusion protocols. Maternal morbidity remains significant due to the high risk of severe haemorrhage, adjacent organ injury, and surgical complications. Mortality is greatly reduced when the condition is identified prior to delivery.}}",
+  "notes": "{{Early antenatal detection via specialized ultrasound imaging is critical for reducing maternal morbidity and mortality. Multidisciplinary surgical planning ensures rapid response to catastrophic intraoperative bleeding. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Previous Caesarean Section",
+    "Uterine Scarring",
+    "Abnormal Decidualisation"
+   ],
+   "clinical": [
+    "Postpartum Haemorrhage",
+    "Asymptomatic Antenatally",
+    "Haemodynamic Instability"
+   ],
+   "diagnosis": [
+    "Obstetric Ultrasound",
+    "Magnetic Resonance Imaging",
+    "Intraoperative Assessment"
+   ],
+   "treatment": [
+    "Caesarean Hysterectomy",
+    "Transfusion Protocol",
+    "Multidisciplinary Surgery"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP3-uterine-prolapse",
+  "name": "Uterine prolapse",
+  "etiology": [
+   "{{Obstetric trauma from vaginal delivery}}",
+   "{{Chronic pelvic floor muscle denervation}}",
+   "{{Age-related collagen degradation and hypoestrogenism}}"
+  ],
+  "pathogenesis": "{{Loss of mechanical support from the cardinal and uterosacral ligament complexes allows inferior descent of the uterus through the vaginal canal. Increased intra-abdominal pressure combined with fascial defects progressively widens the genital hiatus. This structural failure places traction on adjacent pelvic viscera, resulting in secondary cystocele or rectocele formation.}}",
+  "morphology": "{{Macroscopic examination reveals downward displacement of the uterine cervix and corpus relative to the ischial spines. Histological evaluation of pelvic supportive connective tissue demonstrates fragmented collagen fibrils and diminished elastin content. Mucosal surfaces exposed to friction frequently develop hyperkeratosis and ulceration.}}",
+  "clinicalFeatures": "{{Patients typically report a sensation of vaginal heaviness, a visible or palpable lump protruding from the introitus, and lower backache that worsens with prolonged standing. Severe cases present with urinary retention, recurrent urinary tract infections, and difficulty with defecation due to mechanical obstruction. Red flags include complete procidentia with urinary obstruction or severely infected mucosal ulcerations.}}",
+  "diagnosis": "{{Pelvic examination using a bivalve speculum or single blade allows visualization of the leading edge of descent relative to the hymenal ring during Valsalva manoeuvre. Quantification of prolapse stage utilizes standardized pelvic organ prolapse scoring systems without requiring numerical thresholds. Imaging such as dynamic pelvic MRI is reserved for complex or occult anatomical defects.}}",
+  "treatment": "{{Conservative management involves pelvic floor muscle physiotherapy and the fitting of a supportive silicone pessary to maintain anatomical position. Surgical intervention ranges from vaginal hysterectomy with colporrhaphy to uterus-sparing sacrospinous fixation or sacral colpopexy utilizing synthetic mesh. Minimally invasive approaches aim to restore normal pelvic geometry and reinforce fascial supports.}}",
+  "management": "{{Regular clinical review is required for patients utilizing pessaries to monitor for vaginal erosion, fistulae, and infection. Postoperative care includes activity restriction and avoidance of heavy lifting to ensure proper tissue healing. Long-term follow-up assesses recurrence risk and pelvic floor symptom burden.}}",
+  "prognosis": "{{Prognosis is generally favourable following appropriate surgical repair or pessary management, with significant improvement in quality of life. Recurrence of pelvic organ prolapse remains possible, particularly in patients with ongoing connective tissue weakness or chronic raised intra-abdominal pressure. Reoperation rates depend on the chosen initial surgical modality and patient age.}}",
+  "notes": "{{Consider concurrent screening for urinary incontinence and fecal dysfunction during comprehensive pelvic floor evaluation. Patient education regarding lifestyle modifications can mitigate risk factors for further progression. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Obstetric Trauma",
+    "Connective Tissue Weakness",
+    "Raised Abdominal Pressure"
+   ],
+   "clinical": [
+    "Vaginal Heaviness",
+    "Protruding Lump",
+    "Urinary Obstruction"
+   ],
+   "diagnosis": [
+    "Pelvic Examination",
+    "Val Salva Manoeuvre",
+    "Anatomical Staging"
+   ],
+   "treatment": [
+    "Pelvic Physiotherapy",
+    "Pessary Insertion",
+    "Ligament Fixation"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP3-imperforate-hymen",
+  "name": "Imperforate hymen",
+  "etiology": [
+   "{{Congenital failure of central hymenal canalisation during embryogenesis}}",
+   "{{Persistent urogenital membrane remnant}}",
+   "{{Sporadic developmental anomaly of the lower female genital tract}}"
+  ],
+  "pathogenesis": "{{Failure of the inferior portion of the vaginal plate to canalise leaves a continuous fibrous membrane occluding the vaginal introitus. Following menarche, menstrual shedding accumulates within the vaginal vault, leading to progressive distension of the vagina and potentially the uterine cavity. This trapped fluid causes retrograde flow through the fallopian tubes and subsequent pelvic accumulation of blood.}}",
+  "morphology": "{{Physical examination reveals a tense, bulging, bluish membrane protruding from the vaginal introitus secondary to retained dark blood. The uterus and upper vagina are markedly distended, creating a pelvic mass effect. Histological sections of the excised hymenal tissue show stratified squamous epithelium without central perforation.}}",
+  "clinicalFeatures": "{{Adolescent females present with primary amenorrhea, cyclical lower abdominal pain, and symptoms of acute urinary retention due to urethral compression. Examination demonstrates a characteristic bulging bluish hymenal membrane without a visible vaginal opening. Red flags include severe abdominal distension, signs of peritonitis from tubal rupture, or severe hydronephrosis.}}",
+  "diagnosis": "{{Diagnosis is established primarily by careful visual inspection of the external genitalia during physical examination in a routine clinic setting. Pelvic ultrasonography confirms the diagnosis by visualising a fluid-filled, distended vagina and hematometra. Magnetic resonance imaging is rarely necessary unless complex urogenital anomalies are suspected.}}",
+  "treatment": "{{Surgical management involves performing a cruciform or radial incision of the imperforate hymen to evacuate the accumulated hematocolpos. Excess redundant hymenal tissue is excised and the edges are sutured to maintain patency. Analgesics and supportive care are provided postoperatively to manage discomfort.}}",
+  "management": "{{Postoperative monitoring focuses on ensuring adequate drainage of menstrual products and preventing adhesion formation at the incision site. Follow-up clinical visits confirm normal healing and subsequent regular menstrual flow. Reassurance and psychological support are offered to the patient and family.}}",
+  "prognosis": "{{Prognosis is excellent following successful surgical hymenotomy, with immediate relief of symptoms and preservation of future fertility. Complications such as infection or re-occlusion are rare when appropriate surgical techniques are employed. Normal reproductive outcomes are expected in the vast majority of cases.}}",
+  "notes": "{{Examine the urinary tract concurrently to rule out associated upper renal anomalies often linked with müllerian duct defects. Ensure sensitive communication given the age and psychological context of presentation. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Embryonic Failure",
+    "Membrane Persistence",
+    "Developmental Anomaly"
+   ],
+   "clinical": [
+    "Primary Amenorrhoea",
+    "Cyclical Pain",
+    "Bulging Membrane"
+   ],
+   "diagnosis": [
+    "Visual Inspection",
+    "Pelvic Ultrasound",
+    "Hematocolpos Imaging"
+   ],
+   "treatment": [
+    "Hymenotomy Incision",
+    "Tissue Excision",
+    "Surgical Drainage"
+   ]
+  },
+  "population": "paediatric"
  }
 ]
