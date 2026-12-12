@@ -580,7 +580,8 @@ class MainActivity : AppCompatActivity() {
 
     internal fun updateBrowseBy() {
         val expanded = browseByExpanded
-        browseByRow?.text = "Browse by: ${browseByPath()}  ${if (expanded) "▾" else "▸"}"
+        // Same pattern as the Filters row below: arrow first, then the label.
+        browseByRow?.text = "${if (expanded) "▾" else "▸"}  Browse by: ${browseByPath()}"
         browseByRow?.contentDescription =
             "Browse by, ${browseByPath()}. Tap to ${if (expanded) "collapse" else "expand"}."
         if (::categoryRow.isInitialized) categoryRow.visibility = if (expanded) View.VISIBLE else View.GONE
