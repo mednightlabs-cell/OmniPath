@@ -7899,5 +7899,965 @@
    ]
   },
   "population": "paediatric"
+ },
+ {
+  "id": "EXP7-petrol-poisoning",
+  "name": "Petrol poisoning",
+  "etiology": [
+   "{{Accidental ingestion}}",
+   "{{Intentional self-harm}}",
+   "{{Occupational exposure via siphon}}"
+  ],
+  "pathogenesis": "{{Inhalation or aspiration of low-viscosity hydrocarbons leads to immediate chemical disruption of pulmonary surfactant, causing alveolar collapse and severe ventilation-perfusion mismatch. Systemic absorption results in central nervous system depression and potential myocardial sensitisation to catecholamines, precipitating arrhythmias. Direct mucosal irritation causes local burning pain and inflammation along the gastrointestinal tract.}}",
+  "morphology": "{{Post-mortem or endoscopic examination reveals severe pulmonary congestion, haemorrhagic chemical pneumonitis, and widespread alveolar necrosis. The upper airway and oesophagus show mucosal erythema, blistering, and superficial ulceration. Histological analysis demonstrates lipid pneumonia features with macrophage accumulation and intra-alveolar haemorrhage.}}",
+  "clinicalFeatures": "{{Patients typically present with coughing, choking, and a chemical breath odour immediately following exposure, often progressing to dyspnoea and tachypnoea. Severe presentations feature cyanosis, confusion, seizures, and cardiovascular instability indicating significant pulmonary and systemic toxicity. Red flags include refractory hypoxia, altered mental status, and severe respiratory distress requiring urgent intervention.}}",
+  "diagnosis": "{{Diagnosis relies heavily on a clear history of hydrocarbon exposure combined with characteristic clinical findings of respiratory compromise. Arterial blood gas analysis typically demonstrates hypoxaemia and metabolic acidosis, while chest radiography reveals bilateral pulmonary infiltrates consistent with chemical aspiration. Toxicological screening is rarely required acutely as management is guided by clinical presentation.}}",
+  "treatment": "{{Initial management focuses on securing the airway and providing supplemental oxygen to maintain adequate saturation, avoiding emesis to prevent secondary aspiration. Bronchodilators and supportive respiratory support, ranging from non-invasive ventilation to mechanical ventilation, are employed for bronchospasm and hypoxia. Antibiotics are reserved for confirmed secondary bacterial infections rather than routine prophylaxis.}}",
+  "management": "{{Continuous cardiorespiratory monitoring is essential during the acute phase to detect delayed pulmonary deterioration and potential cardiac arrhythmias. Patients require close serial assessment of oxygenation and repeated chest imaging to monitor the progression of pneumonitis. Multidisciplinary follow-up should include psychiatric evaluation if intentional ingestion is suspected.}}",
+  "prognosis": "{{The prognosis is highly variable and depends on the volume aspirated and the promptness of supportive care provided. Mild cases generally resolve completely with conservative management over several weeks, whereas massive aspiration can lead to acute respiratory distress syndrome and death. Long-term pulmonary sequelae such as restrictive lung disease may persist in severe survivors.}}",
+  "notes": "{{Hydrocarbon products must never be evacuated via induced emesis due to the extremely high risk of recurrent pulmonary aspiration. Clinical deterioration can occur hours after initial exposure, necessitating extended inpatient observation. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Accidental Ingestion",
+    "Intentional Harm",
+    "Occupational Exposure"
+   ],
+   "clinical": [
+    "Chemical Pneumonitis",
+    "Respiratory Distress",
+    "Central Nervous Depression"
+   ],
+   "diagnosis": [
+    "Arterial Blood Gas",
+    "Chest Radiography",
+    "Clinical History"
+   ],
+   "treatment": [
+    "Airway Support",
+    "Supplemental Oxygen",
+    "Ventilatory Management"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP7-petrol-poisoning-PAEDS",
+  "name": "Petrol poisoning",
+  "etiology": [
+   "{{Accidental ingestion}}",
+   "{{Intentional self-harm}}",
+   "{{Occupational exposure via siphon}}"
+  ],
+  "pathogenesis": "{{Inhalation or aspiration of low-viscosity hydrocarbons leads to immediate chemical disruption of pulmonary surfactant, causing alveolar collapse and severe ventilation-perfusion mismatch. Systemic absorption results in central nervous system depression and potential myocardial sensitisation to catecholamines, precipitating arrhythmias. Direct mucosal irritation causes local burning pain and inflammation along the gastrointestinal tract.}}",
+  "morphology": "{{Post-mortem or endoscopic examination reveals severe pulmonary congestion, haemorrhagic chemical pneumonitis, and widespread alveolar necrosis. The upper airway and oesophagus show mucosal erythema, blistering, and superficial ulceration. Histological analysis demonstrates lipid pneumonia features with macrophage accumulation and intra-alveolar haemorrhage.}}",
+  "clinicalFeatures": "{{Patients typically present with coughing, choking, and a chemical breath odour immediately following exposure, often progressing to dyspnoea and tachypnoea. Severe presentations feature cyanosis, confusion, seizures, and cardiovascular instability indicating significant pulmonary and systemic toxicity. Red flags include refractory hypoxia, altered mental status, and severe respiratory distress requiring urgent intervention.}}",
+  "diagnosis": "{{Diagnosis relies heavily on a clear history of hydrocarbon exposure combined with characteristic clinical findings of respiratory compromise. Arterial blood gas analysis typically demonstrates hypoxaemia and metabolic acidosis, while chest radiography reveals bilateral pulmonary infiltrates consistent with chemical aspiration. Toxicological screening is rarely required acutely as management is guided by clinical presentation.}}",
+  "treatment": "{{Initial management focuses on securing the airway and providing supplemental oxygen to maintain adequate saturation, avoiding emesis to prevent secondary aspiration. Bronchodilators and supportive respiratory support, ranging from non-invasive ventilation to mechanical ventilation, are employed for bronchospasm and hypoxia. Antibiotics are reserved for confirmed secondary bacterial infections rather than routine prophylaxis.}}",
+  "management": "{{Continuous cardiorespiratory monitoring is essential during the acute phase to detect delayed pulmonary deterioration and potential cardiac arrhythmias. Patients require close serial assessment of oxygenation and repeated chest imaging to monitor the progression of pneumonitis. Multidisciplinary follow-up should include psychiatric evaluation if intentional ingestion is suspected.}}",
+  "prognosis": "{{The prognosis is highly variable and depends on the volume aspirated and the promptness of supportive care provided. Mild cases generally resolve completely with conservative management over several weeks, whereas massive aspiration can lead to acute respiratory distress syndrome and death. Long-term pulmonary sequelae such as restrictive lung disease may persist in severe survivors.}}",
+  "notes": "{{Hydrocarbon products must never be evacuated via induced emesis due to the extremely high risk of recurrent pulmonary aspiration. Clinical deterioration can occur hours after initial exposure, necessitating extended inpatient observation. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Accidental Ingestion",
+    "Intentional Harm",
+    "Occupational Exposure"
+   ],
+   "clinical": [
+    "Chemical Pneumonitis",
+    "Respiratory Distress",
+    "Central Nervous Depression"
+   ],
+   "diagnosis": [
+    "Arterial Blood Gas",
+    "Chest Radiography",
+    "Clinical History"
+   ],
+   "treatment": [
+    "Airway Support",
+    "Supplemental Oxygen",
+    "Ventilatory Management"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP7-cocaine-toxicity",
+  "name": "Cocaine toxicity",
+  "etiology": [
+   "{{Recreational drug use}}",
+   "{{Body packing or stuffing}}",
+   "{{Iatrogenic overdose}}"
+  ],
+  "pathogenesis": "{{Cocaine blocks the presynaptic reuptake of monoamine neurotransmitters including dopamine, norepinephrine, and serotonin, leading to excessive sympathetic stimulation. This surge provokes peripheral vasoconstriction, tachycardia, and marked myocardial oxygen demand alongside restricted coronary blood flow. Central nervous system hyper-stimulation results in lowered seizure thresholds and hyperthermia.}}",
+  "morphology": "{{Pathological findings reflect severe systemic vasoconstriction and ischemia, frequently demonstrating acute myocardial infarction or intracranial haemorrhage. Microscopic examination of affected vascular beds often shows endothelial damage, localized thrombosis, and vasospasm-induced necrosis. Brain tissue may exhibit cerebral oedema and ischemic stroke changes secondary to hypertensive crises.}}",
+  "clinicalFeatures": "{{Presentation typically includes chest pain, agitation, mydriasis, diaphoresis, hypertension, and tachycardia, which can progress rapidly to malignant hyperthermia and seizures. Cardiovascular red flags encompass acute coronary syndrome, aortic dissection, and life-threatening ventricular arrhythmias. Neurological red flags involve focal deficits, altered mental status, and status epilepticus.}}",
+  "diagnosis": "{{Diagnosis is established through a comprehensive history of substance use supported by characteristic sympathomimetic vital sign abnormalities. Electrocardiography is mandatory to evaluate for ischemia, dysrhythmias, and conduction delays indicative of sodium channel blockade. Serum chemistry and cardiac biomarkers assist in identifying end-organ damage such as rhabdomyolysis or myocardial injury.}}",
+  "treatment": "{{Acute management prioritises immediate control of agitation and sympathetic surge using benzodiazepines as first-line pharmacotherapy. Cooling measures are initiated for hyperthermia, while vasodilators and targeted cardiac medications manage severe hypertension and ischemia. Uncontrolled seizures or refractory arrhythmias require aggressive advanced life support protocols.}}",
+  "management": "{{Continuous cardiac telemetry and frequent vital sign monitoring are essential until all clinical signs of toxicity resolve. Patients require serial electrocardiograms and monitoring for delayed complications like renal failure from rhabdomyolysis. Addiction medicine consultation and mental health support should be integrated prior to discharge.}}",
+  "prognosis": "{{Early intervention generally yields a favourable outcome for uncomplicated sympathomimetic toxicity, with full recovery expected after clearance. Conversely, delayed treatment of severe cardiovascular events, cerebral haemorrhage, or profound hyperthermia carries a high risk of permanent morbidity or mortality. Recurrent usage significantly elevates the long-term risk of cardiomyopathy and stroke.}}",
+  "notes": "{{Beta-blockers should be avoided in acute toxicity due to the theoretical risk of unopposed alpha-mediated vasoconstriction exacerbating hypertension and ischemia. Comprehensive urine drug screening may be useful but management must rely primarily on clinical findings. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Recreational Substance Use",
+    "Body Packing",
+    "Adulterated Ingestion"
+   ],
+   "clinical": [
+    "Sympathomimetic Excess",
+    "Acute Chest Pain",
+    "Hypertensive Crisis"
+   ],
+   "diagnosis": [
+    "Electrocardiography Evaluation",
+    "Cardiac Biomarkers",
+    "Clinical Presentation"
+   ],
+   "treatment": [
+    "Benzodiazepine Administration",
+    "Aggressive Cooling",
+    "Vasodilator Therapy"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP7-scombroid-poisoning",
+  "name": "Scombroid poisoning",
+  "etiology": [
+   "{{Ingestion of spoiled scombroid fish}}",
+   "{{Bacterial decarboxylation of histidine}}",
+   "{{Accumulation of high levels of histamine}}"
+  ],
+  "pathogenesis": "{{Inadequate refrigeration of dark-fleshed fish permits bacterial proliferation and enzymatic conversion of muscle histidine into toxic histamine. Upon ingestion, this preformed biogenic amine bypasses normal gastrointestinal degradation and rapidly enters the systemic circulation. The resulting massive vasodilation and mast cell activation mimic a severe allergic hypersensitivity reaction despite lacking true immunologic pathogenesis.}}",
+  "morphology": "{{Macroscopic inspection of implicated fish muscle reveals no unique structural deformities or putrefactive alterations beyond potential softening of tissue. Histological examination of mucosal biopsy specimens from affected patients demonstrates acute submucosal capillary congestion and local inflammatory cell infiltration. Vascular endothelial swelling and prominent perivascular oedema are frequently observed in dermal biopsy samples taken from flush lesions.}}",
+  "clinicalFeatures": "{{Patients typically present with a rapid onset of intense flushing of the face, neck, and upper torso accompanied by throbbing headache and dizziness. Gastrointestinal distress including nausea, vomiting, and abdominal cramps frequently accompanies the cutaneous manifestations. Severe presentations may feature bronchospasm, palpitations, and profound hypotension requiring urgent clinical intervention.}}",
+  "diagnosis": "{{Diagnosis is primarily established through a careful dietary history regarding recent fish consumption and the characteristic rapid onset of symptoms. Serum histamine assays and plasma tryptase levels can support the clinical impression, though treatment should never be delayed for laboratory confirmation. Exclusion of true IgE-mediated anaphylaxis is critical, particularly given the absence of pruritic urticaria and respiratory stridor in classic presentations.}}",
+  "treatment": "{{Initial resuscitation focuses on airway stability and intravenous fluid administration to counteract peripheral vasodilation and hypotension. Antihistamine therapy utilizing both H1 and H2 receptor antagonists is administered to rapidly control flushing and cutaneous symptoms. Inhaled beta-agonists are deployed for patients manifesting acute bronchospasm, and epinephrine is reserved for severe hypotensive crises.}}",
+  "management": "{{Continuous hemodynamic monitoring is essential during the acute phase to assess treatment response and correct persistent volume depletion. Dietary counseling regarding proper seafood storage and handling should be provided prior to hospital discharge. Patients should be observed until complete resolution of symptoms before release from the emergency department.}}",
+  "prognosis": "{{The outlook for recovery is exceptionally favorable with prompt administration of antihistamines and supportive care. Most patients experience complete symptom resolution within several hours without lingering systemic sequelae. Fatalities are exceedingly rare and typically restricted to frail individuals with significant underlying cardiovascular compromise. Needs-review.}}",
+  "notes": "{{This condition mimics a severe allergic reaction due to high histamine accumulation in spoiled dark meat fish. Management relies primarily on supportive care and antihistamines, as symptoms typically resolve spontaneously within a brief period. Prevention depends on proper cold storage of susceptible marine species to inhibit bacterial decarboxylation. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Spoiled Seafood",
+    "Histamine Toxicity",
+    "Improper Refrigeration"
+   ],
+   "clinical": [
+    "Acute Flushing",
+    "Headache",
+    "Gastrointestinal Distress"
+   ],
+   "diagnosis": [
+    "Dietary History",
+    "Clinical Presentation",
+    "Exclusion Of Anaphylaxis"
+   ],
+   "treatment": [
+    "H1 Antagonists",
+    "H2 Antagonists",
+    "Intravenous Fluids"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP7-scombroid-poisoning-PAEDS",
+  "name": "Scombroid poisoning",
+  "etiology": [
+   "{{Ingestion of spoiled scombroid fish}}",
+   "{{Bacterial decarboxylation of histidine}}",
+   "{{Accumulation of high levels of histamine}}"
+  ],
+  "pathogenesis": "{{Inadequate refrigeration of dark-fleshed fish permits bacterial proliferation and enzymatic conversion of muscle histidine into toxic histamine. Upon ingestion, this preformed biogenic amine bypasses normal gastrointestinal degradation and rapidly enters the systemic circulation. The resulting massive vasodilation and mast cell activation mimic a severe allergic hypersensitivity reaction despite lacking true immunologic pathogenesis.}}",
+  "morphology": "{{Macroscopic inspection of implicated fish muscle reveals no unique structural deformities or putrefactive alterations beyond potential softening of tissue. Histological examination of mucosal biopsy specimens from affected patients demonstrates acute submucosal capillary congestion and local inflammatory cell infiltration. Vascular endothelial swelling and prominent perivascular oedema are frequently observed in dermal biopsy samples taken from flush lesions.}}",
+  "clinicalFeatures": "{{Patients typically present with a rapid onset of intense flushing of the face, neck, and upper torso accompanied by throbbing headache and dizziness. Gastrointestinal distress including nausea, vomiting, and abdominal cramps frequently accompanies the cutaneous manifestations. Severe presentations may feature bronchospasm, palpitations, and profound hypotension requiring urgent clinical intervention.}}",
+  "diagnosis": "{{Diagnosis is primarily established through a careful dietary history regarding recent fish consumption and the characteristic rapid onset of symptoms. Serum histamine assays and plasma tryptase levels can support the clinical impression, though treatment should never be delayed for laboratory confirmation. Exclusion of true IgE-mediated anaphylaxis is critical, particularly given the absence of pruritic urticaria and respiratory stridor in classic presentations.}}",
+  "treatment": "{{Initial resuscitation focuses on airway stability and intravenous fluid administration to counteract peripheral vasodilation and hypotension. Antihistamine therapy utilizing both H1 and H2 receptor antagonists is administered to rapidly control flushing and cutaneous symptoms. Inhaled beta-agonists are deployed for patients manifesting acute bronchospasm, and epinephrine is reserved for severe hypotensive crises.}}",
+  "management": "{{Continuous hemodynamic monitoring is essential during the acute phase to assess treatment response and correct persistent volume depletion. Dietary counseling regarding proper seafood storage and handling should be provided prior to hospital discharge. Patients should be observed until complete resolution of symptoms before release from the emergency department.}}",
+  "prognosis": "{{The outlook for recovery is exceptionally favorable with prompt administration of antihistamines and supportive care. Most patients experience complete symptom resolution within several hours without lingering systemic sequelae. Fatalities are exceedingly rare and typically restricted to frail individuals with significant underlying cardiovascular compromise. Needs-review.}}",
+  "notes": "{{This condition mimics a severe allergic reaction due to high histamine accumulation in spoiled dark meat fish. Management relies primarily on supportive care and antihistamines, as symptoms typically resolve spontaneously within a brief period. Prevention depends on proper cold storage of susceptible marine species to inhibit bacterial decarboxylation. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Spoiled Seafood",
+    "Histamine Toxicity",
+    "Improper Refrigeration"
+   ],
+   "clinical": [
+    "Acute Flushing",
+    "Headache",
+    "Gastrointestinal Distress"
+   ],
+   "diagnosis": [
+    "Dietary History",
+    "Clinical Presentation",
+    "Exclusion Of Anaphylaxis"
+   ],
+   "treatment": [
+    "H1 Antagonists",
+    "H2 Antagonists",
+    "Intravenous Fluids"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP7-retrobulbar-haemorrhage",
+  "name": "Retrobulbar haemorrhage",
+  "etiology": [
+   "{{Severe facial or orbital trauma}}",
+   "{{Postoperative complication of orbital surgery}}",
+   "{{Coagulopathy or anticoagulant therapy}}"
+  ],
+  "pathogenesis": "{{Arterial or venous bleeding occurs within the confined anatomical space of the bony orbit behind the orbital septum. As blood accumulates, orbital pressure rises sharply because the rigid bony walls prevent outward expansion. This rising intraorbital pressure severely compromises optic nerve perfusion and retinal blood supply, leading to acute compartment syndrome of the eye.}}",
+  "morphology": "{{Ophthalmic examination reveals marked proptosis and tense, firm eyelids accompanied by significant tense orbital fullness. Conjunctival chemosis and subconjunctival ecchymosis are universally present due to tracking extravasated blood. The globe demonstrates restricted extraocular motility in all directions secondary to mechanical compression of the extraocular muscles.}}",
+  "clinicalFeatures": "{{Patients present with excruciating orbital pain, acute visual loss, and a sensation of the eye pushing forward. Examination findings include a relative afferent pupillary defect, ophthalmoplegia, and markedly elevated intraocular pressure. Absence of light perception represents an absolute ophthalmic red flag requiring immediate decompression to preserve vision.}}",
+  "diagnosis": "{{Diagnosis is established clinically through urgent bedside assessment of visual acuity, pupillary reflexes, and orbital tension. Computed tomography scanning of the orbits can confirm the presence of retrobulbar blood and assess bony fractures if stability permits. Imaging must never delay emergency surgical decompression when sight-threatening ischemia is clinically evident.}}",
+  "treatment": "{{Emergency lateral sclerotomy and inferior cantholysis are performed immediately to relieve critical intraocular pressure and restore perfusion. Medical therapy utilizing intravenous carbonic anhydrase inhibitors and osmotic agents is initiated to lower intraocular pressure rapidly. High-dose systemic corticosteroids may be administered adjunctively to reduce acute orbital inflammation and swelling.}}",
+  "management": "{{Frequent serial reassessments of visual acuity, pupillary responses, and intraocular pressure are mandatory following decompression. Patients require close collaborative management between emergency physicians, ophthalmologists, and maxillofacial surgeons. Reversal of any underlying coagulopathy must be coordinated urgently with hematology services.}}",
+  "prognosis": "{{Visual prognosis is heavily dependent on the speed of diagnosis and the promptness of surgical decompression. Rapid intervention frequently restores vision and alleviates ischemic optic neuropathy before permanent axonal damage occurs. Delayed treatment carries a grave risk of irreversible blindness and permanent extraocular muscle dysfunction. Needs-review.}}",
+  "notes": "{{This sight threatening orbital emergency results from trauma or surgery, causing acute intraorbital pressure elevation and optic nerve ischaemia. Urgent surgical decompression via lateral canthotomy and cantholysis is essential to preserve vision when medical therapies fail. Close monitoring of visual acuity and extraocular movements remains critical throughout recovery. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Orbital Trauma",
+    "Postoperative Bleeding",
+    "Coagulopathy"
+   ],
+   "clinical": [
+    "Severe Orbital Pain",
+    "Proptosis",
+    "Vision Loss"
+   ],
+   "diagnosis": [
+    "Clinical Examination",
+    "Urgent Ophthalmic Assessment",
+    "Computed Tomography"
+   ],
+   "treatment": [
+    "Lateral Cantholysis",
+    "Osmotic Agents",
+    "Surgical Decompression"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP7-retrobulbar-haemorrhage-PAEDS",
+  "name": "Retrobulbar haemorrhage",
+  "etiology": [
+   "{{Severe facial or orbital trauma}}",
+   "{{Postoperative complication of orbital surgery}}",
+   "{{Coagulopathy or anticoagulant therapy}}"
+  ],
+  "pathogenesis": "{{Arterial or venous bleeding occurs within the confined anatomical space of the bony orbit behind the orbital septum. As blood accumulates, orbital pressure rises sharply because the rigid bony walls prevent outward expansion. This rising intraorbital pressure severely compromises optic nerve perfusion and retinal blood supply, leading to acute compartment syndrome of the eye.}}",
+  "morphology": "{{Ophthalmic examination reveals marked proptosis and tense, firm eyelids accompanied by significant tense orbital fullness. Conjunctival chemosis and subconjunctival ecchymosis are universally present due to tracking extravasated blood. The globe demonstrates restricted extraocular motility in all directions secondary to mechanical compression of the extraocular muscles.}}",
+  "clinicalFeatures": "{{Patients present with excruciating orbital pain, acute visual loss, and a sensation of the eye pushing forward. Examination findings include a relative afferent pupillary defect, ophthalmoplegia, and markedly elevated intraocular pressure. Absence of light perception represents an absolute ophthalmic red flag requiring immediate decompression to preserve vision.}}",
+  "diagnosis": "{{Diagnosis is established clinically through urgent bedside assessment of visual acuity, pupillary reflexes, and orbital tension. Computed tomography scanning of the orbits can confirm the presence of retrobulbar blood and assess bony fractures if stability permits. Imaging must never delay emergency surgical decompression when sight-threatening ischemia is clinically evident.}}",
+  "treatment": "{{Emergency lateral sclerotomy and inferior cantholysis are performed immediately to relieve critical intraocular pressure and restore perfusion. Medical therapy utilizing intravenous carbonic anhydrase inhibitors and osmotic agents is initiated to lower intraocular pressure rapidly. High-dose systemic corticosteroids may be administered adjunctively to reduce acute orbital inflammation and swelling.}}",
+  "management": "{{Frequent serial reassessments of visual acuity, pupillary responses, and intraocular pressure are mandatory following decompression. Patients require close collaborative management between emergency physicians, ophthalmologists, and maxillofacial surgeons. Reversal of any underlying coagulopathy must be coordinated urgently with hematology services.}}",
+  "prognosis": "{{Visual prognosis is heavily dependent on the speed of diagnosis and the promptness of surgical decompression. Rapid intervention frequently restores vision and alleviates ischemic optic neuropathy before permanent axonal damage occurs. Delayed treatment carries a grave risk of irreversible blindness and permanent extraocular muscle dysfunction. Needs-review.}}",
+  "notes": "{{This sight threatening orbital emergency results from trauma or surgery, causing acute intraorbital pressure elevation and optic nerve ischaemia. Urgent surgical decompression via lateral canthotomy and cantholysis is essential to preserve vision when medical therapies fail. Close monitoring of visual acuity and extraocular movements remains critical throughout recovery. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Orbital Trauma",
+    "Postoperative Bleeding",
+    "Coagulopathy"
+   ],
+   "clinical": [
+    "Severe Orbital Pain",
+    "Proptosis",
+    "Vision Loss"
+   ],
+   "diagnosis": [
+    "Clinical Examination",
+    "Urgent Ophthalmic Assessment",
+    "Computed Tomography"
+   ],
+   "treatment": [
+    "Lateral Cantholysis",
+    "Osmotic Agents",
+    "Surgical Decompression"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP7-volkmann-ischaemic-contracture",
+  "name": "Volkmann ischaemic contracture",
+  "etiology": [
+   "{{Supracondylar fracture of the humerus}}",
+   "{{Compartment syndrome of the forearm}}",
+   "{{Tight circumferential casts or dressings}}"
+  ],
+  "pathogenesis": "{{Elevated pressure within osteofascial compartments compromises capillary perfusion, leading to muscle and nerve ischaemia. Without timely decompression, cellular hypoxia results in irreversible muscle necrosis followed by fibrous replacement and scar contracture. This process predominantly affects the deep flexor muscles of the forearm, particularly the flexor digitorum profundus and flexor pollicis longus.}}",
+  "morphology": "{{Affected muscle groups demonstrate classic signs of ischaemic necrosis, progressing to pale, firm, and contracted fibrotic tissue bands. Surrounding nerves show perineural oedema, demyelination, and eventual axonal degeneration. Gross examination reveals woody, non-functional muscle architecture lacking normal red-brown coloration.}}",
+  "clinicalFeatures": "{{Patients typically present with severe disproportionate forearm pain aggravated by passive finger extension, alongside progressive sensory deficits in the affected nerve distributions. The classic presentation includes the triad of pain, pallor, and pulselessness, though absent distal pulses are a late and ominous sign. Red flags include fixed flexion deformities of the wrist and fingers coupled with absent capillary refill.}}",
+  "diagnosis": "{{Diagnosis relies primarily on clinical evaluation of pain and compartment tension, supported by direct compartment pressure monitoring. Plain radiographs are essential to identify underlying skeletal fractures that caused the initial vascular compromise. Doppler ultrasound or angiography may be utilised to assess arterial patency and blood flow.}}",
+  "treatment": "{{Immediate surgical intervention via emergency fasciotomy is required to relieve elevated compartment pressures and restore microvascular perfusion. Concurrently, any constrictive dressings or casts must be bivalved and removed immediately. Supportive care includes wound management and intravenous fluid resuscitation to mitigate rhabdomyolysis risks.}}",
+  "management": "{{Post-operative management involves intensive monitoring of neurovascular status and serial wound inspections until secondary closure or skin grafting is achieved. Early referral to hand therapy and physiotherapy is vital to prevent permanent joint stiffness and maximise functional recovery. Long-term follow-up evaluates the need for secondary tendon transfers or corrective osteotomies.}}",
+  "prognosis": "{{Prognosis depends heavily on the duration of ischaemia prior to decompression and the extent of irreversible tissue necrosis. Early intervention can yield substantial functional recovery, whereas delayed treatment results in permanent claw-hand deformity and profound disability. Chronic neuropathic pain and persistent weakness are common long-term sequelae.}}",
+  "notes": "{{Maintaining a high index of suspicion in high-energy trauma involving paediatric supracondylar fractures is critical for preventing permanent morbidity. Serial clinical examinations remain superior to single pressure measurements when evaluating obtunded or uncooperative patients. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Supracondylar Fracture",
+    "Compartment Syndrome",
+    "Tight Casts"
+   ],
+   "clinical": [
+    "Severe Forearm Pain",
+    "Flexion Contracture",
+    "Pulselessness"
+   ],
+   "diagnosis": [
+    "Compartment Pressure Monitoring",
+    "Plain Radiography",
+    "Doppler Ultrasound"
+   ],
+   "treatment": [
+    "Emergency Fasciotomy",
+    "Cast Removal",
+    "Physiotherapy"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP7-volkmann-ischaemic-contracture-PAEDS",
+  "name": "Volkmann ischaemic contracture",
+  "etiology": [
+   "{{Supracondylar fracture of the humerus}}",
+   "{{Compartment syndrome of the forearm}}",
+   "{{Tight circumferential casts or dressings}}"
+  ],
+  "pathogenesis": "{{Elevated pressure within osteofascial compartments compromises capillary perfusion, leading to muscle and nerve ischaemia. Without timely decompression, cellular hypoxia results in irreversible muscle necrosis followed by fibrous replacement and scar contracture. This process predominantly affects the deep flexor muscles of the forearm, particularly the flexor digitorum profundus and flexor pollicis longus.}}",
+  "morphology": "{{Affected muscle groups demonstrate classic signs of ischaemic necrosis, progressing to pale, firm, and contracted fibrotic tissue bands. Surrounding nerves show perineural oedema, demyelination, and eventual axonal degeneration. Gross examination reveals woody, non-functional muscle architecture lacking normal red-brown coloration.}}",
+  "clinicalFeatures": "{{Patients typically present with severe disproportionate forearm pain aggravated by passive finger extension, alongside progressive sensory deficits in the affected nerve distributions. The classic presentation includes the triad of pain, pallor, and pulselessness, though absent distal pulses are a late and ominous sign. Red flags include fixed flexion deformities of the wrist and fingers coupled with absent capillary refill.}}",
+  "diagnosis": "{{Diagnosis relies primarily on clinical evaluation of pain and compartment tension, supported by direct compartment pressure monitoring. Plain radiographs are essential to identify underlying skeletal fractures that caused the initial vascular compromise. Doppler ultrasound or angiography may be utilised to assess arterial patency and blood flow.}}",
+  "treatment": "{{Immediate surgical intervention via emergency fasciotomy is required to relieve elevated compartment pressures and restore microvascular perfusion. Concurrently, any constrictive dressings or casts must be bivalved and removed immediately. Supportive care includes wound management and intravenous fluid resuscitation to mitigate rhabdomyolysis risks.}}",
+  "management": "{{Post-operative management involves intensive monitoring of neurovascular status and serial wound inspections until secondary closure or skin grafting is achieved. Early referral to hand therapy and physiotherapy is vital to prevent permanent joint stiffness and maximise functional recovery. Long-term follow-up evaluates the need for secondary tendon transfers or corrective osteotomies.}}",
+  "prognosis": "{{Prognosis depends heavily on the duration of ischaemia prior to decompression and the extent of irreversible tissue necrosis. Early intervention can yield substantial functional recovery, whereas delayed treatment results in permanent claw-hand deformity and profound disability. Chronic neuropathic pain and persistent weakness are common long-term sequelae.}}",
+  "notes": "{{Maintaining a high index of suspicion in high-energy trauma involving paediatric supracondylar fractures is critical for preventing permanent morbidity. Serial clinical examinations remain superior to single pressure measurements when evaluating obtunded or uncooperative patients. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Supracondylar Fracture",
+    "Compartment Syndrome",
+    "Tight Casts"
+   ],
+   "clinical": [
+    "Severe Forearm Pain",
+    "Flexion Contracture",
+    "Pulselessness"
+   ],
+   "diagnosis": [
+    "Compartment Pressure Monitoring",
+    "Plain Radiography",
+    "Doppler Ultrasound"
+   ],
+   "treatment": [
+    "Emergency Fasciotomy",
+    "Cast Removal",
+    "Physiotherapy"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP7-amphetamine-toxicity",
+  "name": "Amphetamine toxicity",
+  "etiology": [
+   "{{Overdose of prescription psychostimulants}}",
+   "{{Recreational use of illicit amphetamines}}",
+   "{{Unintentional ingestion by children}}"
+  ],
+  "pathogenesis": "{{Amphetamines stimulate the central nervous system and peripheral sympathetic nervous system by promoting excessive release of catecholamines like noradrenaline and dopamine. This massive neurotransmitter surge prevents neuronal reuptake, driving profound sympathomimetic overstimulation across multiple organ systems. Severe toxicity frequently results in hyperthermia, hypertensive crises, and lethal cardiac dysrhythmias.}}",
+  "morphology": "{{Post-mortem or histological examination typically reveals systemic signs of severe vasospasm, widespread petechial haemorrhages, and multi-organ ischaemia. Brain tissue frequently demonstrates cerebral oedema, focal ischaemic strokes, or intracranial haemorrhage secondary to extreme hypertension. Myocardial tissue may exhibit contraction band necrosis and subendocardial ischaemia.}}",
+  "clinicalFeatures": "{{Patients typically present with severe agitation, tachycardia, hypertension, mydriasis, diaphoresis, and hyperthermia. Red flags include chest pain, seizures, severe psychosis, malignant hyperthermia, and cardiovascular collapse. Secondary complications frequently involve acute kidney injury driven by rhabdomyolysis and severe dehydration.}}",
+  "diagnosis": "{{Diagnosis is primarily established through a thorough clinical history and physical examination revealing classic sympathomimetic toxidrome features. Urine drug screens can confirm exposure, while comprehensive metabolic panels and creatine kinase levels help assess end-organ damage and rhabdomyolysis. Electrocardiograms are mandatory to evaluate for dysrhythmias and ischaemic changes.}}",
+  "treatment": "{{Immediate management focuses on aggressive supportive care, external cooling for hyperthermia, and intravenous hydration. Agitation and psychomotor hyperactivity are managed using benzodiazepines such as lorazepam or diazepam to control sympathetic outflow. Severe hypertension requires vasodilators like nitroglycerin, while antipsychotics may be used for persistent psychotic symptoms.}}",
+  "management": "{{Continuous cardiac monitoring and frequent vital sign reassessment are essential in a high-acuity or intensive care setting. Renal function and urine output must be tracked closely to manage pigment nephropathy from rhabdomyolysis. Psychiatric consultation and referral for substance use rehabilitation are indicated prior to discharge.}}",
+  "prognosis": "{{Prognosis is generally favourable with prompt supportive care and decontamination, provided treatment is initiated before end-organ failure occurs. Severe complications such as intracranial haemorrhage, status epilepticus, or malignant hyperthermia carry significantly higher mortality rates. Long-term outcomes often depend on successful treatment of underlying substance use disorders.}}",
+  "notes": "{{Avoid beta-blockers as first-line anti-hypertensive therapy in isolated amphetamine toxicity due to the risk of unopposed alpha-adrenergic vasoconstriction. Decontamination with activated charcoal may be considered if the patient presents very early following acute oral ingestion and is fully cooperative. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Prescription Overdose",
+    "Illicit Drug Use",
+    "Accidental Ingestion"
+   ],
+   "clinical": [
+    "Severe Agitation",
+    "Tachycardia And Hypertension",
+    "Hyperthermia"
+   ],
+   "diagnosis": [
+    "Urine Drug Screen",
+    "Electrocardiogram",
+    "Metabolic Panel"
+   ],
+   "treatment": [
+    "Intravenous Benzodiazepines",
+    "Supportive Hydration",
+    "External Cooling"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP7-sedative-hypnotic-withdrawal",
+  "name": "Sedative-hypnotic withdrawal",
+  "etiology": [
+   "{{Abrupt cessation of long-term benzodiazepine therapy}}",
+   "{{Rapid tapering of barbiturate medications}}",
+   "{{Chronic misuse of central nervous system depressants}}"
+  ],
+  "pathogenesis": "{{Prolonged exogenous exposure to sedative-hypnotics causes down-regulation of gamma-aminobutyric acid receptors and up-regulation of excitatory N-methyl-D-aspartate pathways. Upon sudden removal of the substance, unopposed central nervous system hyperexcitability ensues, leading to profound autonomic instability and neuronal irritability. This imbalance triggers the characteristic clinical syndrome spanning mild anxiety to life-threatening seizures.}}",
+  "morphology": "{{Neuroimaging typically reveals no acute structural abnormalities, though functional imaging studies demonstrate global alterations in cerebral perfusion and metabolic activity during the acute phase. Neuropathological changes are absent unless complicated by hypoxic-ischaemic injury secondary to prolonged seizures or cardiovascular collapse.}}",
+  "clinicalFeatures": "{{Patients typically present with severe anxiety, autonomic hyperactivity including tachycardia and diaphoresis, tremor, and perceptual disturbances. In severe cases, generalized tonic-clonic seizures and profound delirium tremens can occur, representing a critical medical emergency. Early recognition of agitation and hypertension is vital to prevent fatal cardiovascular collapse.}}",
+  "diagnosis": "{{Diagnosis is established primarily through a detailed clinical history confirming recent reduction or cessation of a sedative-hypnotic agent, alongside characteristic physical examination findings. Urine toxicology screens and serum panels help exclude co-ingestions of other toxic substances or metabolic derangements. Continuous cardiac and neurological monitoring is essential to assess the trajectory of central nervous system irritability.}}",
+  "treatment": "{{Immediate management focuses on re-establishing gamma-aminobutyric acid tone using long-acting benzodiazepines as substitution therapy. Intravenous fluids and supportive care are administered to manage autonomic instability and prevent electrolyte disturbances. Anticonvulsant medications such as levetiracetam or propofol may be required if seizures prove refractory to standard benzodiazepine protocols.}}",
+  "management": "{{Admit the patient to an intensive care unit or dedicated step-down unit for rigorous neurological and cardiovascular surveillance. Implement a gradual, individualized tapering schedule once the acute withdrawal syndrome has stabilized. Provide psychological support and substance use counselling to address underlying dependence and prevent future recurrence.}}",
+  "prognosis": "{{The prognosis is generally favourable when the condition is identified early and managed with appropriate substitution therapy and supportive care. Prolonged or untreated withdrawal can result in status epilepticus, severe hyperthermia, and significant morbidity or mortality. Full recovery of baseline neurological function is typical once neurochemical homeostasis is restored.}}",
+  "notes": "{{Careful differentiation from alcohol withdrawal and sympathomimetic toxicity is crucial before finalising the management plan, as misdiagnosis can lead to inappropriate pharmacological interventions. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Benzodiazepine Cessation",
+    "Barbiturate Tapering",
+    "Depressant Misuse"
+   ],
+   "clinical": [
+    "Autonomic Instability",
+    "Tremor And Anxiety",
+    "Withdrawal Seizures"
+   ],
+   "diagnosis": [
+    "Clinical History",
+    "Toxicology Screen",
+    "Neurological Monitoring"
+   ],
+   "treatment": [
+    "Benzodiazepine Substitution",
+    "Supportive Care",
+    "Intensive Monitoring"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP7-baclofen-overdose",
+  "name": "Baclofen overdose",
+  "etiology": [
+   "{{Intentional ingestion of high quantities of muscle relaxant medication}}",
+   "{{Accidental double dosing by patients using intrathecal pump delivery systems}}",
+   "{{Accidental paediatric ingestion of prescribed oral tablets}}"
+  ],
+  "pathogenesis": "{{Excessive baclofen agonism at gamma-aminobutyric acid type B receptors within the central nervous system causes widespread neuronal inhibition. This intense depression leads to profound central nervous system depression, hypothermia, hypotension, and respiratory failure. Disruption of brainstem reflexes can rapidly progress to unresponsiveness and loss of protective airway mechanisms.}}",
+  "morphology": "{{Post-mortem or biopsy findings are generally unremarkable for specific structural lesions, though signs of secondary hypoxic-ischaemic encephalopathy may be present if prolonged respiratory depression occurred. Cerebral oedema can occasionally be observed in severe cases complicated by profound shock.}}",
+  "clinicalFeatures": "{{Initial manifestations include profound drowsiness, dizziness, and hypotonia that can rapidly escalate to coma and areflexia. Patients frequently exhibit respiratory depression, hypothermia, and paradoxical seizures or myoclonic jerks. Cardiovascular manifestations involve profound bradycardia and refractory hypotension requiring aggressive circulatory support.}}",
+  "diagnosis": "{{Diagnosis relies heavily on a high index of suspicion in patients presenting with unheralded coma, hypotonia, and a history of baclofen exposure. Serum and urine toxicological assays can confirm the presence of the drug, though management must proceed empirically based on clinical presentation. Arterial blood gas analysis is essential to monitor for hypercapnia and hypoxia secondary to respiratory failure.}}",
+  "treatment": "{{Primary treatment is entirely supportive, focusing on meticulous airway protection, mechanical ventilation, and circulatory resuscitation with intravenous fluids and vasopressors. Severe toxicity, particularly involving intrathecal pump delivery failures, may necessitate emergency lumbar puncture or surgical CSF clearance. Flumazenil is ineffective, and therapy relies on supportive intensive care until the drug is metabolised and cleared.}}",
+  "management": "{{Transfer the patient immediately to an intensive care unit for continuous respiratory and hemodynamic monitoring. Consult clinical toxicology and neurosurgery early, especially if an intrathecal delivery device malfunction is suspected. Provide comprehensive rehabilitation support and psychiatric evaluation once the acute toxic effects have resolved.}}",
+  "prognosis": "{{With prompt recognition, aggressive airway management, and supportive intensive care, the majority of patients achieve full recovery. Delayed intervention can result in permanent neurological sequelae from anoxic brain injury or fatal cardiorespiratory arrest. Intrathecal overdoses carry a particularly high risk of rapid clinical deterioration if cerebrospinal fluid removal is delayed.}}",
+  "notes": "{{Special attention must be given to evaluating intrathecal pump integrity and reservoir volume in patients presenting with implanted devices. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Intentional Ingestion",
+    "Pump Malfunction",
+    "Accidental Exposure"
+   ],
+   "clinical": [
+    "Profound Coma",
+    "Hypotonia",
+    "Respiratory Depression"
+   ],
+   "diagnosis": [
+    "Clinical Presentation",
+    "Toxicology Assay",
+    "Blood Gas Analysis"
+   ],
+   "treatment": [
+    "Airway Protection",
+    "Mechanical Ventilation",
+    "Supportive Care"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP7-baclofen-overdose-PAEDS",
+  "name": "Baclofen overdose",
+  "etiology": [
+   "{{Intentional ingestion of high quantities of muscle relaxant medication}}",
+   "{{Accidental double dosing by patients using intrathecal pump delivery systems}}",
+   "{{Accidental paediatric ingestion of prescribed oral tablets}}"
+  ],
+  "pathogenesis": "{{Excessive baclofen agonism at gamma-aminobutyric acid type B receptors within the central nervous system causes widespread neuronal inhibition. This intense depression leads to profound central nervous system depression, hypothermia, hypotension, and respiratory failure. Disruption of brainstem reflexes can rapidly progress to unresponsiveness and loss of protective airway mechanisms.}}",
+  "morphology": "{{Post-mortem or biopsy findings are generally unremarkable for specific structural lesions, though signs of secondary hypoxic-ischaemic encephalopathy may be present if prolonged respiratory depression occurred. Cerebral oedema can occasionally be observed in severe cases complicated by profound shock.}}",
+  "clinicalFeatures": "{{Initial manifestations include profound drowsiness, dizziness, and hypotonia that can rapidly escalate to coma and areflexia. Patients frequently exhibit respiratory depression, hypothermia, and paradoxical seizures or myoclonic jerks. Cardiovascular manifestations involve profound bradycardia and refractory hypotension requiring aggressive circulatory support.}}",
+  "diagnosis": "{{Diagnosis relies heavily on a high index of suspicion in patients presenting with unheralded coma, hypotonia, and a history of baclofen exposure. Serum and urine toxicological assays can confirm the presence of the drug, though management must proceed empirically based on clinical presentation. Arterial blood gas analysis is essential to monitor for hypercapnia and hypoxia secondary to respiratory failure.}}",
+  "treatment": "{{Primary treatment is entirely supportive, focusing on meticulous airway protection, mechanical ventilation, and circulatory resuscitation with intravenous fluids and vasopressors. Severe toxicity, particularly involving intrathecal pump delivery failures, may necessitate emergency lumbar puncture or surgical CSF clearance. Flumazenil is ineffective, and therapy relies on supportive intensive care until the drug is metabolised and cleared.}}",
+  "management": "{{Transfer the patient immediately to an intensive care unit for continuous respiratory and hemodynamic monitoring. Consult clinical toxicology and neurosurgery early, especially if an intrathecal delivery device malfunction is suspected. Provide comprehensive rehabilitation support and psychiatric evaluation once the acute toxic effects have resolved.}}",
+  "prognosis": "{{With prompt recognition, aggressive airway management, and supportive intensive care, the majority of patients achieve full recovery. Delayed intervention can result in permanent neurological sequelae from anoxic brain injury or fatal cardiorespiratory arrest. Intrathecal overdoses carry a particularly high risk of rapid clinical deterioration if cerebrospinal fluid removal is delayed.}}",
+  "notes": "{{Special attention must be given to evaluating intrathecal pump integrity and reservoir volume in patients presenting with implanted devices. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Intentional Ingestion",
+    "Pump Malfunction",
+    "Accidental Exposure"
+   ],
+   "clinical": [
+    "Profound Coma",
+    "Hypotonia",
+    "Respiratory Depression"
+   ],
+   "diagnosis": [
+    "Clinical Presentation",
+    "Toxicology Assay",
+    "Blood Gas Analysis"
+   ],
+   "treatment": [
+    "Airway Protection",
+    "Mechanical Ventilation",
+    "Supportive Care"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP7-acute-radiation-syndrome",
+  "name": "Acute radiation syndrome",
+  "etiology": [
+   "{{Whole-body exposure to high-dose ionizing radiation}}",
+   "{{Nuclear accidents or industrial radiation spills}}",
+   "{{Radiological dispersal device detonation}}"
+  ],
+  "pathogenesis": "{{High-energy ionizing radiation causes direct damage to cellular DNA and generates reactive oxygen species, leading to rapid apoptosis in rapidly dividing tissues. The haematopoietic, gastrointestinal, and neurovascular systems are sequentially overwhelmed depending on the total absorbed dose. Systemic inflammatory cascades and profound immunosuppression ensue.}}",
+  "morphology": "{{Post-mortem examination reveals profound bone marrow hypocellularity, severe mucosal ulceration and crypt loss throughout the gastrointestinal tract, and widespread petechial haemorrhages. Lymphoid tissue shows massive lymphocyte depletion and apoptotic debris within lymph nodes and spleen.}}",
+  "clinicalFeatures": "{{Initial prodromal phase presents with nausea, vomiting, diarrhoea, and fatigue occurring hours after exposure. A latent period follows before the manifest illness phase emerges, characterised by severe pancytopenia, bleeding diathesis, high fever, and bloody diarrhoea. Red flags include early-onset persistent vomiting, cardiovascular collapse, and rapid neurological decline indicating a fatal neurovascular syndrome.}}",
+  "diagnosis": "{{Diagnosis relies on estimating the absorbed radiation dose through detailed exposure history, time to onset of prodromal symptoms, and serial complete blood counts showing falling lymphocyte counts. Cytogenetic analysis of peripheral blood lymphocytes using dicentric chromosome assays confirms the radiation dose. Additional investigations include metabolic panels and HLA typing if haematopoietic stem cell transplantation is considered.}}",
+  "treatment": "{{Immediate management focuses on aggressive supportive care, fluid resuscitation, and reverse isolation to prevent infection. Broad-spectrum antibiotics and antifungal agents are administered empirically for severe neutropenia, alongside colony-stimulating factors to stimulate bone marrow recovery. Blood product transfusions are given for significant anaemia and thrombocytopenia.}}",
+  "management": "{{Patient management requires strict barrier nursing in specialised containment units with continuous monitoring of vital signs and daily blood counts. Multidisciplinary involvement includes radiation oncologists, haematologists, and critical care specialists. Psychological support is essential for patients and families facing profound trauma.}}",
+  "prognosis": "{{Prognosis is extremely guarded and directly correlates with the total absorbed radiation dose and the speed of prodrome onset. Patients who develop severe gastrointestinal and neurovascular syndromes experience near-universal mortality within days to weeks. Those with primarily haematopoietic involvement have variable survival depending on timely growth factor support and bone marrow transplantation success.}}",
+  "notes": "{{Radiation safety protocols must be strictly followed during patient decontamination to protect healthcare personnel from secondary contamination. Long-term survivors require lifelong monitoring for secondary malignancies, cataracts, and endocrine dysfunction. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Radiation Exposure",
+    "Nuclear Accident",
+    "Radiological Event"
+   ],
+   "clinical": [
+    "Pancytopenia",
+    "Gastrointestinal Failure",
+    "Prodromal Nausea"
+   ],
+   "diagnosis": [
+    "Lymphocyte Kinetics",
+    "Dicentric Chromosome Assay",
+    "Serial Blood Counts"
+   ],
+   "treatment": [
+    "Supportive Care",
+    "Colony-Stimulating Factors",
+    "Infection Prevention"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP7-acute-radiation-syndrome-PAEDS",
+  "name": "Acute radiation syndrome",
+  "etiology": [
+   "{{Whole-body exposure to high-dose ionizing radiation}}",
+   "{{Nuclear accidents or industrial radiation spills}}",
+   "{{Radiological dispersal device detonation}}"
+  ],
+  "pathogenesis": "{{High-energy ionizing radiation causes direct damage to cellular DNA and generates reactive oxygen species, leading to rapid apoptosis in rapidly dividing tissues. The haematopoietic, gastrointestinal, and neurovascular systems are sequentially overwhelmed depending on the total absorbed dose. Systemic inflammatory cascades and profound immunosuppression ensue.}}",
+  "morphology": "{{Post-mortem examination reveals profound bone marrow hypocellularity, severe mucosal ulceration and crypt loss throughout the gastrointestinal tract, and widespread petechial haemorrhages. Lymphoid tissue shows massive lymphocyte depletion and apoptotic debris within lymph nodes and spleen.}}",
+  "clinicalFeatures": "{{Initial prodromal phase presents with nausea, vomiting, diarrhoea, and fatigue occurring hours after exposure. A latent period follows before the manifest illness phase emerges, characterised by severe pancytopenia, bleeding diathesis, high fever, and bloody diarrhoea. Red flags include early-onset persistent vomiting, cardiovascular collapse, and rapid neurological decline indicating a fatal neurovascular syndrome.}}",
+  "diagnosis": "{{Diagnosis relies on estimating the absorbed radiation dose through detailed exposure history, time to onset of prodromal symptoms, and serial complete blood counts showing falling lymphocyte counts. Cytogenetic analysis of peripheral blood lymphocytes using dicentric chromosome assays confirms the radiation dose. Additional investigations include metabolic panels and HLA typing if haematopoietic stem cell transplantation is considered.}}",
+  "treatment": "{{Immediate management focuses on aggressive supportive care, fluid resuscitation, and reverse isolation to prevent infection. Broad-spectrum antibiotics and antifungal agents are administered empirically for severe neutropenia, alongside colony-stimulating factors to stimulate bone marrow recovery. Blood product transfusions are given for significant anaemia and thrombocytopenia.}}",
+  "management": "{{Patient management requires strict barrier nursing in specialised containment units with continuous monitoring of vital signs and daily blood counts. Multidisciplinary involvement includes radiation oncologists, haematologists, and critical care specialists. Psychological support is essential for patients and families facing profound trauma.}}",
+  "prognosis": "{{Prognosis is extremely guarded and directly correlates with the total absorbed radiation dose and the speed of prodrome onset. Patients who develop severe gastrointestinal and neurovascular syndromes experience near-universal mortality within days to weeks. Those with primarily haematopoietic involvement have variable survival depending on timely growth factor support and bone marrow transplantation success.}}",
+  "notes": "{{Radiation safety protocols must be strictly followed during patient decontamination to protect healthcare personnel from secondary contamination. Long-term survivors require lifelong monitoring for secondary malignancies, cataracts, and endocrine dysfunction. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Radiation Exposure",
+    "Nuclear Accident",
+    "Radiological Event"
+   ],
+   "clinical": [
+    "Pancytopenia",
+    "Gastrointestinal Failure",
+    "Prodromal Nausea"
+   ],
+   "diagnosis": [
+    "Lymphocyte Kinetics",
+    "Dicentric Chromosome Assay",
+    "Serial Blood Counts"
+   ],
+   "treatment": [
+    "Supportive Care",
+    "Colony-Stimulating Factors",
+    "Infection Prevention"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP7-sympathomimetic-toxidrome",
+  "name": "Sympathomimetic toxidrome",
+  "etiology": [
+   "{{Overdose of illicit stimulants like cocaine or methamphetamine}}",
+   "{{Inappropriate use of prescription decongestants or amphetamines}}",
+   "{{Ingestion of novel psychoactive substances with adrenergic activity}}"
+  ],
+  "pathogenesis": "{{Excess catecholamines stimulate central and peripheral alpha and beta adrenergic receptors, leading to widespread sympathetic overactivity. This massive surge causes profound vasoconstriction, increased myocardial oxygen demand, and central nervous system stimulation. Severe hyperthermia and metabolic acidosis can develop secondary to uncoupled cellular metabolism and extreme muscular activity.}}",
+  "morphology": "{{Histopathological examination in fatal cases demonstrates acute myocardial necrosis, cerebral haemorrhage, and ischemic damage to the renal tubules. Vascular beds show signs of severe vasospasm and microvascular thrombosis. Skeletal muscle displays widespread rhabdomyolysis with myoglobin casts in renal tubules.}}",
+  "clinicalFeatures": "{{Patients present with marked agitation, paranoia, mydriasis, diaphoresis, hypertension, and tachycardia. Red flags include chest pain suggestive of coronary vasospasm, severe hyperthermia, generalised seizures, and acute kidney injury from rhabdomyolysis. Coma and cardiovascular collapse may occur in catastrophic exposures.}}",
+  "diagnosis": "{{Diagnosis is primarily clinical, based on the classic constellation of tachycardia, hypertension, diaphoresis, and psychomotor agitation. Urine drug screens and comprehensive serum panels help identify the offending agent, though management should never be delayed awaiting toxicology results. Electrocardiograms and cardiac biomarkers are vital to assess for ischemia and dysrhythmias.}}",
+  "treatment": "{{Initial treatment focuses on aggressive central nervous system sedation using benzodiazepines to control agitation, hypertension, and tachycardia. Active external cooling measures are employed for severe hyperthermia, alongside aggressive intravenous hydration for rhabdomyolysis. Vasoactive agents such as nitroglycerin or phentolamine are utilised if persistent coronary vasospasm occurs.}}",
+  "management": "{{Continuous cardiac telemetry, frequent vital sign checks, and neurological monitoring are mandatory in a high-acuity setting. Consultation with clinical toxicology and psychiatric services is required once the patient is stabilised. Long-term care involves addressing underlying substance use disorders and providing psychological rehabilitation.}}",
+  "prognosis": "{{Prognosis is generally favourable if supportive care and sedation are initiated promptly before irreversible end-organ damage occurs. Delayed presentation with severe hyperthermia, status epilepticus, or intracranial haemorrhage carries a significantly higher risk of permanent disability or death. Full recovery is typical in uncomplicated cases managed with rapid decontamination and supportive therapy.}}",
+  "notes": "{{Beta-blockers should be avoided in pure sympathomimetic overdoses due to the risk of unopposed alpha-receptor-mediated vasoconstriction. Healthcare providers must ensure personal safety and security presence during the management of highly agitated or violent patients. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Stimulant Overdose",
+    "Illicit Drug Use",
+    "Adrenergic Ingestion"
+   ],
+   "clinical": [
+    "Agitation And Mydriasis",
+    "Hypertension And Tachycardia",
+    "Diaphoresis And Hyperthermia"
+   ],
+   "diagnosis": [
+    "Clinical Toxidrome",
+    "Urine Drug Screen",
+    "Electrocardiogram Monitoring"
+   ],
+   "treatment": [
+    "Benzodiazepine Sedation",
+    "Active Cooling",
+    "Intravenous Hydration"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP7-sympathomimetic-toxidrome-PAEDS",
+  "name": "Sympathomimetic toxidrome",
+  "etiology": [
+   "{{Overdose of illicit stimulants like cocaine or methamphetamine}}",
+   "{{Inappropriate use of prescription decongestants or amphetamines}}",
+   "{{Ingestion of novel psychoactive substances with adrenergic activity}}"
+  ],
+  "pathogenesis": "{{Excess catecholamines stimulate central and peripheral alpha and beta adrenergic receptors, leading to widespread sympathetic overactivity. This massive surge causes profound vasoconstriction, increased myocardial oxygen demand, and central nervous system stimulation. Severe hyperthermia and metabolic acidosis can develop secondary to uncoupled cellular metabolism and extreme muscular activity.}}",
+  "morphology": "{{Histopathological examination in fatal cases demonstrates acute myocardial necrosis, cerebral haemorrhage, and ischemic damage to the renal tubules. Vascular beds show signs of severe vasospasm and microvascular thrombosis. Skeletal muscle displays widespread rhabdomyolysis with myoglobin casts in renal tubules.}}",
+  "clinicalFeatures": "{{Patients present with marked agitation, paranoia, mydriasis, diaphoresis, hypertension, and tachycardia. Red flags include chest pain suggestive of coronary vasospasm, severe hyperthermia, generalised seizures, and acute kidney injury from rhabdomyolysis. Coma and cardiovascular collapse may occur in catastrophic exposures.}}",
+  "diagnosis": "{{Diagnosis is primarily clinical, based on the classic constellation of tachycardia, hypertension, diaphoresis, and psychomotor agitation. Urine drug screens and comprehensive serum panels help identify the offending agent, though management should never be delayed awaiting toxicology results. Electrocardiograms and cardiac biomarkers are vital to assess for ischemia and dysrhythmias.}}",
+  "treatment": "{{Initial treatment focuses on aggressive central nervous system sedation using benzodiazepines to control agitation, hypertension, and tachycardia. Active external cooling measures are employed for severe hyperthermia, alongside aggressive intravenous hydration for rhabdomyolysis. Vasoactive agents such as nitroglycerin or phentolamine are utilised if persistent coronary vasospasm occurs.}}",
+  "management": "{{Continuous cardiac telemetry, frequent vital sign checks, and neurological monitoring are mandatory in a high-acuity setting. Consultation with clinical toxicology and psychiatric services is required once the patient is stabilised. Long-term care involves addressing underlying substance use disorders and providing psychological rehabilitation.}}",
+  "prognosis": "{{Prognosis is generally favourable if supportive care and sedation are initiated promptly before irreversible end-organ damage occurs. Delayed presentation with severe hyperthermia, status epilepticus, or intracranial haemorrhage carries a significantly higher risk of permanent disability or death. Full recovery is typical in uncomplicated cases managed with rapid decontamination and supportive therapy.}}",
+  "notes": "{{Beta-blockers should be avoided in pure sympathomimetic overdoses due to the risk of unopposed alpha-receptor-mediated vasoconstriction. Healthcare providers must ensure personal safety and security presence during the management of highly agitated or violent patients. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Stimulant Overdose",
+    "Illicit Drug Use",
+    "Adrenergic Ingestion"
+   ],
+   "clinical": [
+    "Agitation And Mydriasis",
+    "Hypertension And Tachycardia",
+    "Diaphoresis And Hyperthermia"
+   ],
+   "diagnosis": [
+    "Clinical Toxidrome",
+    "Urine Drug Screen",
+    "Electrocardiogram Monitoring"
+   ],
+   "treatment": [
+    "Benzodiazepine Sedation",
+    "Active Cooling",
+    "Intravenous Hydration"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP7-ventriculoperitoneal-shunt-malfunction",
+  "name": "Ventriculoperitoneal shunt malfunction",
+  "etiology": [
+   "{{Mechanical obstruction by tissue debris or choroid plexus}}",
+   "{{Proximal or distal catheter disconnection and fracture}}",
+   "{{Distal catheter migration or peritoneal loculation}}"
+  ],
+  "pathogenesis": "{{Failure of cerebrospinal fluid diversion leads to a progressive increase in intracranial pressure due to ongoing ventricular production. This accumulation strains the cerebral mantle and compromises cerebral perfusion, potentially causing herniation syndromes if left uncorrected. Blockage anywhere along the circuit halts drainage, while overdrainage can conversely cause slit ventricle dynamics and subdural collections.}}",
+  "morphology": "{{Gross inspection typically reveals physical disruption, kinking, or cellular debris occluding the catheter lumen. Imaging demonstrates marked ventriculomegaly with periventricular interstitial oedema, though slit ventricles may occasionally be seen in overdrainage or proximal occlusion states. The surrounding brain parenchyma shows signs of mechanical compression without intrinsic primary inflammatory lesions unless complicated by infection.}}",
+  "clinicalFeatures": "{{Patients present with classic signs of raised intracranial pressure including headache, nausea, projectile vomiting, and progressive lethargy or altered mental status. Visual disturbances such as papilloedema and abducens nerve palsy frequently develop alongside irritability in paediatric populations. Red flags include rapid neurological decline, Cushing triad of hypertension, bradycardia, and irregular respirations indicating imminent herniation.}}",
+  "diagnosis": "{{Non-contrast computed tomography of the head is the primary modality to assess ventricular size compared to prior baseline imaging. A shunt series of plain radiographs is essential to evaluate the entire hardware path for discontinuities, fractures, or disconnections. Manometric pressure testing via the shunt reservoir can definitively confirm mechanical failure if performed by experienced neurosurgical teams.}}",
+  "treatment": "{{Emergency neurosurgical consultation is required for urgent exploration, revision, or replacement of the compromised shunt hardware. External ventricular drainage may be instituted temporarily if acute intracranial hypertension persists or if active infection complicates the revision. Analgesia and supportive care are provided while definitive surgical decompression is prepared.}}",
+  "management": "{{Postoperative monitoring focuses on neurological status assessments, wound healing checks, and serial neuroimaging to confirm resolution of ventriculomegaly. Patients and caregivers receive detailed education regarding recognition of future pressure symptoms and red flag warning signs. Regular outpatient neurosurgical follow-up is scheduled to monitor long-term hardware integrity.}}",
+  "prognosis": "{{Prognosis is generally favourable when mechanical failure is identified and revised promptly before permanent neurological injury occurs. Delays in surgical intervention carry a high risk of permanent cognitive impairment, visual loss, or fatal brain herniation. Recurrent malfunctions are common and require ongoing surveillance throughout the patient's lifetime.}}",
+  "notes": "{{Prompt differentiation between shunt malfunction and infection is crucial as clinical presentations frequently overlap significantly in acute settings. Baseline imaging comparisons remain invaluable for accurate interpretation of ventricular caliber changes. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Catheter Obstruction",
+    "Hardware Disconnection",
+    "Peritoneal Malposition"
+   ],
+   "clinical": [
+    "Raised Pressure",
+    "Headache And Vomiting",
+    "Decreased Consciousness"
+   ],
+   "diagnosis": [
+    "Computed Tomography",
+    "Shunt Series Radiographs",
+    "Reservoir Manometry"
+   ],
+   "treatment": [
+    "Neurosurgical Revision",
+    "External Drainage",
+    "Supportive Care"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP7-ventriculoperitoneal-shunt-malfunction-PAEDS",
+  "name": "Ventriculoperitoneal shunt malfunction",
+  "etiology": [
+   "{{Mechanical obstruction by tissue debris or choroid plexus}}",
+   "{{Proximal or distal catheter disconnection and fracture}}",
+   "{{Distal catheter migration or peritoneal loculation}}"
+  ],
+  "pathogenesis": "{{Failure of cerebrospinal fluid diversion leads to a progressive increase in intracranial pressure due to ongoing ventricular production. This accumulation strains the cerebral mantle and compromises cerebral perfusion, potentially causing herniation syndromes if left uncorrected. Blockage anywhere along the circuit halts drainage, while overdrainage can conversely cause slit ventricle dynamics and subdural collections.}}",
+  "morphology": "{{Gross inspection typically reveals physical disruption, kinking, or cellular debris occluding the catheter lumen. Imaging demonstrates marked ventriculomegaly with periventricular interstitial oedema, though slit ventricles may occasionally be seen in overdrainage or proximal occlusion states. The surrounding brain parenchyma shows signs of mechanical compression without intrinsic primary inflammatory lesions unless complicated by infection.}}",
+  "clinicalFeatures": "{{Patients present with classic signs of raised intracranial pressure including headache, nausea, projectile vomiting, and progressive lethargy or altered mental status. Visual disturbances such as papilloedema and abducens nerve palsy frequently develop alongside irritability in paediatric populations. Red flags include rapid neurological decline, Cushing triad of hypertension, bradycardia, and irregular respirations indicating imminent herniation.}}",
+  "diagnosis": "{{Non-contrast computed tomography of the head is the primary modality to assess ventricular size compared to prior baseline imaging. A shunt series of plain radiographs is essential to evaluate the entire hardware path for discontinuities, fractures, or disconnections. Manometric pressure testing via the shunt reservoir can definitively confirm mechanical failure if performed by experienced neurosurgical teams.}}",
+  "treatment": "{{Emergency neurosurgical consultation is required for urgent exploration, revision, or replacement of the compromised shunt hardware. External ventricular drainage may be instituted temporarily if acute intracranial hypertension persists or if active infection complicates the revision. Analgesia and supportive care are provided while definitive surgical decompression is prepared.}}",
+  "management": "{{Postoperative monitoring focuses on neurological status assessments, wound healing checks, and serial neuroimaging to confirm resolution of ventriculomegaly. Patients and caregivers receive detailed education regarding recognition of future pressure symptoms and red flag warning signs. Regular outpatient neurosurgical follow-up is scheduled to monitor long-term hardware integrity.}}",
+  "prognosis": "{{Prognosis is generally favourable when mechanical failure is identified and revised promptly before permanent neurological injury occurs. Delays in surgical intervention carry a high risk of permanent cognitive impairment, visual loss, or fatal brain herniation. Recurrent malfunctions are common and require ongoing surveillance throughout the patient's lifetime.}}",
+  "notes": "{{Prompt differentiation between shunt malfunction and infection is crucial as clinical presentations frequently overlap significantly in acute settings. Baseline imaging comparisons remain invaluable for accurate interpretation of ventricular caliber changes. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Catheter Obstruction",
+    "Hardware Disconnection",
+    "Peritoneal Malposition"
+   ],
+   "clinical": [
+    "Raised Pressure",
+    "Headache And Vomiting",
+    "Decreased Consciousness"
+   ],
+   "diagnosis": [
+    "Computed Tomography",
+    "Shunt Series Radiographs",
+    "Reservoir Manometry"
+   ],
+   "treatment": [
+    "Neurosurgical Revision",
+    "External Drainage",
+    "Supportive Care"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP7-ventriculoperitoneal-shunt-infection",
+  "name": "Ventriculoperitoneal shunt infection",
+  "etiology": [
+   "{{Skin flora contamination during surgical placement or revision}}",
+   "{{Ascending retrograde infection from the distal peritoneal tract}}",
+   "{{Hematogenous seeding from a remote systemic infection focus}}"
+  ],
+  "pathogenesis": "{{Bacterial colonization along the foreign surfaces of the shunt hardware leads to biofilm formation that protects pathogens from host immune responses. The infection spreads along the catheter tract into the ventricular system, causing ventriculitis and ependymitis. Inflammatory exudate can subsequently obstruct cerebrospinal fluid pathways, compounding the clinical picture with secondary raised intracranial pressure.}}",
+  "morphology": "{{Pathological examination reveals purulent exudate tracking along the subcutaneous shunt pathway and lining the ventricular cavities. Cerebrospinal fluid analysis demonstrates marked pleocytosis with neutrophilic predominance, elevated protein concentration, and depressed glucose levels. Surrounding tissues display acute inflammatory cell infiltration and localized tissue necrosis.}}",
+  "clinicalFeatures": "{{Patients typically manifest fever, irritability, lethargy, and localized erythema or tenderness along the subcutaneous shunt tract. Signs of meningism and raised intracranial pressure such as headache, vomiting, and photophobia frequently accompany the systemic illness. Red flags include seizures, focal neurological deficits, and profound sepsis with hemodynamic instability.}}",
+  "diagnosis": "{{Diagnosis is established through cerebrospinal fluid sampling obtained via aseptic aspiration of the shunt reservoir. Cultures, gram stain, and biochemical assays of the fluid confirm the causative microbial pathogen. Blood cultures and neuroimaging are also performed to assess systemic spread and ventricular enlargement.}}",
+  "treatment": "{{Management necessitates complete removal of the infected hardware combined with the placement of an external ventricular drain. Targeted systemic antimicrobial therapy is administered using appropriate intravenous antibiotics active against the isolated pathogen. A new shunt system is inserted only after cerebrospinal fluid cultures are definitively sterilized.}}",
+  "management": "{{Inpatient care requires rigorous monitoring of systemic infection parameters, neurosurgical wound healing, and cerebrospinal fluid sterilisation. Serial lumbar punctures or drain aspirations are performed to guide the duration of antimicrobial therapy. Multidisciplinary follow-up ensures complete infection resolution before definitive hardware replacement.}}",
+  "prognosis": "{{Outcomes depend heavily on early pathogen identification, complete hardware removal, and appropriate antimicrobial administration. Severe infections can lead to permanent cognitive deficits, developmental delay, or mortality if treatment is delayed. Recurrence rates remain notable, requiring vigilant long-term clinical observation.}}",
+  "notes": "{{Preservation of the infected shunt without hardware removal almost invariably results in treatment failure due to biofilm persistence. Consultation with infectious disease specialists is strongly recommended to optimize antimicrobial regimens. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Surgical Contamination",
+    "Retrograde Spread",
+    "Hematogenous Seeding"
+   ],
+   "clinical": [
+    "Fever And Lethargy",
+    "Tract Erythema",
+    "Meningeal Signs"
+   ],
+   "diagnosis": [
+    "Reservoir Aspiration",
+    "Cerebrospinal Fluid Analysis",
+    "Blood Cultures"
+   ],
+   "treatment": [
+    "Hardware Removal",
+    "External Drainage",
+    "Intravenous Antibiotics"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP7-ventriculoperitoneal-shunt-infection-PAEDS",
+  "name": "Ventriculoperitoneal shunt infection",
+  "etiology": [
+   "{{Skin flora contamination during surgical placement or revision}}",
+   "{{Ascending retrograde infection from the distal peritoneal tract}}",
+   "{{Hematogenous seeding from a remote systemic infection focus}}"
+  ],
+  "pathogenesis": "{{Bacterial colonization along the foreign surfaces of the shunt hardware leads to biofilm formation that protects pathogens from host immune responses. The infection spreads along the catheter tract into the ventricular system, causing ventriculitis and ependymitis. Inflammatory exudate can subsequently obstruct cerebrospinal fluid pathways, compounding the clinical picture with secondary raised intracranial pressure.}}",
+  "morphology": "{{Pathological examination reveals purulent exudate tracking along the subcutaneous shunt pathway and lining the ventricular cavities. Cerebrospinal fluid analysis demonstrates marked pleocytosis with neutrophilic predominance, elevated protein concentration, and depressed glucose levels. Surrounding tissues display acute inflammatory cell infiltration and localized tissue necrosis.}}",
+  "clinicalFeatures": "{{Patients typically manifest fever, irritability, lethargy, and localized erythema or tenderness along the subcutaneous shunt tract. Signs of meningism and raised intracranial pressure such as headache, vomiting, and photophobia frequently accompany the systemic illness. Red flags include seizures, focal neurological deficits, and profound sepsis with hemodynamic instability.}}",
+  "diagnosis": "{{Diagnosis is established through cerebrospinal fluid sampling obtained via aseptic aspiration of the shunt reservoir. Cultures, gram stain, and biochemical assays of the fluid confirm the causative microbial pathogen. Blood cultures and neuroimaging are also performed to assess systemic spread and ventricular enlargement.}}",
+  "treatment": "{{Management necessitates complete removal of the infected hardware combined with the placement of an external ventricular drain. Targeted systemic antimicrobial therapy is administered using appropriate intravenous antibiotics active against the isolated pathogen. A new shunt system is inserted only after cerebrospinal fluid cultures are definitively sterilized.}}",
+  "management": "{{Inpatient care requires rigorous monitoring of systemic infection parameters, neurosurgical wound healing, and cerebrospinal fluid sterilisation. Serial lumbar punctures or drain aspirations are performed to guide the duration of antimicrobial therapy. Multidisciplinary follow-up ensures complete infection resolution before definitive hardware replacement.}}",
+  "prognosis": "{{Outcomes depend heavily on early pathogen identification, complete hardware removal, and appropriate antimicrobial administration. Severe infections can lead to permanent cognitive deficits, developmental delay, or mortality if treatment is delayed. Recurrence rates remain notable, requiring vigilant long-term clinical observation.}}",
+  "notes": "{{Preservation of the infected shunt without hardware removal almost invariably results in treatment failure due to biofilm persistence. Consultation with infectious disease specialists is strongly recommended to optimize antimicrobial regimens. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Surgical Contamination",
+    "Retrograde Spread",
+    "Hematogenous Seeding"
+   ],
+   "clinical": [
+    "Fever And Lethargy",
+    "Tract Erythema",
+    "Meningeal Signs"
+   ],
+   "diagnosis": [
+    "Reservoir Aspiration",
+    "Cerebrospinal Fluid Analysis",
+    "Blood Cultures"
+   ],
+   "treatment": [
+    "Hardware Removal",
+    "External Drainage",
+    "Intravenous Antibiotics"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP7-hyperviscosity-syndrome",
+  "name": "Hyperviscosity syndrome",
+  "etiology": [
+   "{{Multiple myeloma}}",
+   "{{Waldenstrom macroglobulinaemia}}",
+   "{{Severe polycythaemia}}"
+  ],
+  "pathogenesis": "{{Elevated concentrations of monoclonal paraproteins or cellular elements markedly increase whole blood viscosity. This sluggish microcirculatory flow causes profound tissue hypoxia, endothelial activation, and impaired shear stress. Consequently, delicate capillary beds in the cerebral and retinal circulations become severely congested.}}",
+  "morphology": "{{Peripheral blood films reveal prominent red cell rouleaux formation alongside marked background proteinaceous debris. Bone marrow examination typically demonstrates neoplastic infiltration by malignant plasma cells or lymphoplasmacytic clones. Retinal pathology exhibits severe venous engorgement, intraretinal haemorrhages, and papilloedema.}}",
+  "clinicalFeatures": "{{Patients classically present with the triad of mucosal bleeding, visual disturbances, and neurological symptoms ranging from headache to stupor. Red flags include sudden visual loss, profound lethargy, and altered mental status indicating impending stroke. Physical examination often reveals dilated retinal veins and a bleeding diathesis.}}",
+  "diagnosis": "{{Diagnosis relies on identifying elevated serum viscosity levels alongside characteristic paraproteinaemia on protein electrophoresis. Full blood count and coagulation profiles help differentiate paraprotein-mediated causes from primary polycythaemias. Imaging studies such as computed tomography exclude acute intracranial haemorrhage.}}",
+  "treatment": "{{Urgent plasma exchange is the primary therapeutic modality to rapidly remove circulating paraproteins and lower blood viscosity. Specific chemotherapy regimens are subsequently initiated to target the underlying clonal haematological malignancy. Adjunctive supportive care includes cautious hydration and avoidance of unnecessary red blood cell transfusions.}}",
+  "management": "{{Continuous monitoring of neurological status and visual acuity is essential during and after therapeutic plasma exchange procedures. Multidisciplinary involvement with haematology ensures timely delivery of disease-directed systemic therapy. Patients require close surveillance for recurrent symptoms and complications of underlying disorders.}}",
+  "prognosis": "{{Prognosis is largely dictated by the nature and aggressiveness of the underlying plasma cell dyscrasia or proliferative disorder. Prompt recognition and urgent intervention dramatically improve acute survival and prevent irreversible end-organ ischaemia. Long-term outcomes depend on sustained disease remission following chemotherapy.}}",
+  "notes": "{{Early recognition of hyperviscosity symptoms is critical to prevent permanent neurological and retinal damage in vulnerable patients. Emergency physicians must coordinate immediate plasmapheresis with haematology teams. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Paraproteinaemia",
+    "Malignancy",
+    "Polycythaemia"
+   ],
+   "clinical": [
+    "Visual Disturbance",
+    "Mucosal Bleeding",
+    "Neurological Deficit"
+   ],
+   "diagnosis": [
+    "Serum Viscosity",
+    "Protein Electrophoresis",
+    "Fundoscopy"
+   ],
+   "treatment": [
+    "Plasma Exchange",
+    "Chemotherapy",
+    "Supportive Care"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP7-traumatic-cardiac-arrest",
+  "name": "Traumatic cardiac arrest",
+  "etiology": [
+   "{{Severe blunt trauma}}",
+   "{{Penetrating trauma}}",
+   "{{Tension pneumothorax}}"
+  ],
+  "pathogenesis": "{{Cardiac arrest following trauma typically results from profound hypovolaemia, obstructive shock, or direct catastrophic injury to the heart and great vessels. Severe hypoxia and acidosis rapidly ensue, leading to electromechanical dissociation or asystole. Rapid identification of reversible physiological causes is vital for successful resuscitation.}}",
+  "morphology": "{{Post-mortem or surgical exploration frequently reveals massive internal haemorrhage, cardiac tamponade, or cardiac rupture. Lungs often demonstrate severe contusion alongside tension physiology and airway disruption. Vascular pathways display transections or severe disruption with surrounding extensive tissue destruction.}}",
+  "clinicalFeatures": "{{The patient presents unresponsive with absent central pulses and no signs of effective spontaneous circulation following traumatic injury. Red flags include agonal breathing, profound cyanosis, and external signs of severe truncal or head trauma. Rapid primary survey confirms the absence of perfusing rhythm.}}",
+  "diagnosis": "{{Diagnosis is established clinically through the absence of signs of life and confirmed by emergency point-of-care ultrasound. Ultrasound specifically looks for cardiac standstill versus pericardial fluid or absent lung sliding. Rapid trauma survey identifies immediate surgical targets and reversible contributors.}}",
+  "treatment": "{{Immediate management mandates high-quality cardiopulmonary resuscitation coupled with urgent reversal of reversible causes like tension pneumothorax and hypovolaemia. Emergency procedures include bilateral thoracostomies, pelvic binder application, and emergency department resuscitative thoracotomy where indicated. Administration of blood products takes precedence over crystalloid infusion.}}",
+  "management": "{{Resuscitation efforts require coordinated trauma team leadership adhering to advanced trauma life support protocols. Decisions regarding the cessation of resuscitative efforts must balance downtime against injury mechanism and initial rhythm. Post-resuscitation care focuses on damage control surgery and intensive care unit stabilization.}}",
+  "prognosis": "{{Overall survival following traumatic cardiac arrest remains exceptionally poor, particularly in blunt trauma presentations. Penetrating mechanisms witnessed in emergency settings carry a marginally more favourable outlook if surgical intervention is immediate. Neurological recovery in survivors depends heavily on the duration of low-flow states.}}",
+  "notes": "{{Traumatic cardiac arrest protocols differ substantially from medical arrest algorithms due to the primacy of surgical and mechanical reversibility. Clear communication within the trauma team is essential for optimal patient outcomes. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Blunt Trauma",
+    "Penetrating Injury",
+    "Tension Pneumothorax"
+   ],
+   "clinical": [
+    "Unresponsiveness",
+    "Pulselessness",
+    "Agonal Respiration"
+   ],
+   "diagnosis": [
+    "Point Of Care Ultrasound",
+    "Trauma Survey",
+    "Clinical Assessment"
+   ],
+   "treatment": [
+    "Resuscitative Thoracotomy",
+    "Thoracostomy",
+    "Blood Product Transfusion"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP7-traumatic-cardiac-arrest-PAEDS",
+  "name": "Traumatic cardiac arrest",
+  "etiology": [
+   "{{Severe blunt trauma}}",
+   "{{Penetrating trauma}}",
+   "{{Tension pneumothorax}}"
+  ],
+  "pathogenesis": "{{Cardiac arrest following trauma typically results from profound hypovolaemia, obstructive shock, or direct catastrophic injury to the heart and great vessels. Severe hypoxia and acidosis rapidly ensue, leading to electromechanical dissociation or asystole. Rapid identification of reversible physiological causes is vital for successful resuscitation.}}",
+  "morphology": "{{Post-mortem or surgical exploration frequently reveals massive internal haemorrhage, cardiac tamponade, or cardiac rupture. Lungs often demonstrate severe contusion alongside tension physiology and airway disruption. Vascular pathways display transections or severe disruption with surrounding extensive tissue destruction.}}",
+  "clinicalFeatures": "{{The patient presents unresponsive with absent central pulses and no signs of effective spontaneous circulation following traumatic injury. Red flags include agonal breathing, profound cyanosis, and external signs of severe truncal or head trauma. Rapid primary survey confirms the absence of perfusing rhythm.}}",
+  "diagnosis": "{{Diagnosis is established clinically through the absence of signs of life and confirmed by emergency point-of-care ultrasound. Ultrasound specifically looks for cardiac standstill versus pericardial fluid or absent lung sliding. Rapid trauma survey identifies immediate surgical targets and reversible contributors.}}",
+  "treatment": "{{Immediate management mandates high-quality cardiopulmonary resuscitation coupled with urgent reversal of reversible causes like tension pneumothorax and hypovolaemia. Emergency procedures include bilateral thoracostomies, pelvic binder application, and emergency department resuscitative thoracotomy where indicated. Administration of blood products takes precedence over crystalloid infusion.}}",
+  "management": "{{Resuscitation efforts require coordinated trauma team leadership adhering to advanced trauma life support protocols. Decisions regarding the cessation of resuscitative efforts must balance downtime against injury mechanism and initial rhythm. Post-resuscitation care focuses on damage control surgery and intensive care unit stabilization.}}",
+  "prognosis": "{{Overall survival following traumatic cardiac arrest remains exceptionally poor, particularly in blunt trauma presentations. Penetrating mechanisms witnessed in emergency settings carry a marginally more favourable outlook if surgical intervention is immediate. Neurological recovery in survivors depends heavily on the duration of low-flow states.}}",
+  "notes": "{{Traumatic cardiac arrest protocols differ substantially from medical arrest algorithms due to the primacy of surgical and mechanical reversibility. Clear communication within the trauma team is essential for optimal patient outcomes. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Blunt Trauma",
+    "Penetrating Injury",
+    "Tension Pneumothorax"
+   ],
+   "clinical": [
+    "Unresponsiveness",
+    "Pulselessness",
+    "Agonal Respiration"
+   ],
+   "diagnosis": [
+    "Point Of Care Ultrasound",
+    "Trauma Survey",
+    "Clinical Assessment"
+   ],
+   "treatment": [
+    "Resuscitative Thoracotomy",
+    "Thoracostomy",
+    "Blood Product Transfusion"
+   ]
+  },
+  "population": "paediatric"
  }
 ]

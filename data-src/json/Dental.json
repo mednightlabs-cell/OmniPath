@@ -1854,5 +1854,205 @@
    ]
   },
   "population": "adult"
+ },
+ {
+  "id": "EXP7-linear-gingival-erythema",
+  "name": "Linear gingival erythema",
+  "etiology": [
+   "{{Candida species infection}}",
+   "{{Human immunodeficiency virus infection}}",
+   "{{Immunocompromised status}}"
+  ],
+  "pathogenesis": "{{Persistent mucosal inflammation arises from opportunistic microbial colonization within the periodontal sulcus of immunocompromised hosts. Altered local immune responses fail to control commensal organisms, leading to a localized hypersensitivity reaction at the gingival margin. Microvascular dilation and persistent hyperaemia produce the characteristic distinct band of redness along the free gingiva.}}",
+  "morphology": "{{Gross examination reveals a prominent, distinct fiery red band limited to the free gingiva extending along the mucosal margin. Histological evaluation demonstrates subepithelial chronic inflammatory cell infiltration with dense lymphocytic and plasma cell aggregates. Mucosal ulceration is typically absent, differentiating this entity from necrotising periodontal diseases.}}",
+  "clinicalFeatures": "{{Patients present with a characteristic continuous red line running along the gingival margin that appears disproportionate to the amount of local plaque accumulation. Spontaneous gingival bleeding and persistent burning discomfort of the oral mucosa are frequently reported. Red flags include progression to deeper periodontal tissue destruction or systemic signs of severe immunosuppression.}}",
+  "diagnosis": "{{Clinical diagnosis is established through careful evaluation of the distinctive appearance of the gingival band and patient medical history. Serological testing for underlying retroviral infection is indicated when systemic status is unconfirmed. Microbial cultures and cytologic smears help confirm the presence of opportunistic fungal elements.}}",
+  "treatment": "{{Therapeutic management involves aggressive oral hygiene instruction alongside professional scaling and root debridement to reduce local microbial load. Topical or systemic antifungal medications are administered to target associated candidal colonisation. Chlorhexidine mouth rinses are prescribed to reduce overall oral bioburden and soothe inflamed tissues.}}",
+  "management": "{{Regular periodontal maintenance visits are scheduled to monitor gingival health and prevent progression to necrotising disease. Coordination with infectious disease specialists ensures optimization of systemic immune function and antiretroviral therapy. Patients are educated on meticulous daily plaque control techniques to maintain mucosal stability.}}",
+  "prognosis": "{{The outlook is generally favourable with prompt management of underlying systemic conditions and targeted local antimicrobial therapy. Failure to address systemic immunosuppression or improve oral hygiene often results in persistent mucosal inflammation. Long-term stability depends on sustained immune recovery and consistent plaque removal.}}",
+  "notes": "{{This presentation serves as an important oral marker of previously undiagnosed systemic immune compromise requiring thorough clinical investigation. Clinicians must differentiate this condition from standard plaque-induced gingivitis which responds solely to mechanical debridement. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Fungal Infection",
+    "Immunodeficiency",
+    "Microbial Colonisation"
+   ],
+   "clinical": [
+    "Gingival Redness",
+    "Mucosal Discomfort",
+    "Spontaneous Bleeding"
+   ],
+   "diagnosis": [
+    "Clinical Evaluation",
+    "Serological Testing",
+    "Fungal Smear"
+   ],
+   "treatment": [
+    "Antifungal Therapy",
+    "Periodontal Debridement",
+    "Antimicrobial Rinse"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP7-necrotising-ulcerative-stomatitis",
+  "name": "Necrotising ulcerative stomatitis",
+  "etiology": [
+   "{{Severe immunosuppression}}",
+   "{{Severe protein energy malnutrition}}",
+   "{{Synergistic polymicrobial infection}}"
+  ],
+  "pathogenesis": "{{Rapid tissue destruction is driven by an aggressive synergistic polymicrobial invasion within severely compromised host tissues. Severe systemic stress and impaired cell-mediated immunity permit unchecked bacterial proliferation that overwhelms local host defenses. Ischaemic necrosis of the oral mucosa and underlying bone ensues rapidly due to profound microvascular thrombosis and acute inflammation.}}",
+  "morphology": "{{Gross inspection demonstrates extensive deep crater-like ulceration with exposed necrotic bone and sequester formation beyond the gingival margins. Histological sections reveal massive tissue necrosis, dense polymorphonuclear infiltrates, and numerous spirochetes and fusiform bacteria invading deep connective tissues. Severe tissue destruction extends rapidly through mucosal barriers into adjacent facial structures.}}",
+  "clinicalFeatures": "{{Affected individuals experience excruciating spontaneous pain, profuse salivation, and severe halitosis accompanied by exposed necrotic bone. Clinical examination shows punched-out ulcerations with pseudomembranous sloughing extending into the alveolar mucosa and palate. Red flags include rapid facial destruction, severe systemic toxicity, airway compromise, and noma development.}}",
+  "diagnosis": "{{Diagnosis relies upon rapid clinical recognition of characteristic necrotic lesions, severe pain, and fetid breath in a vulnerable host. Microbiological smears and tissue biopsies confirm the heavy presence of fusospirochetal organisms and exclude malignancy. Urgent systemic laboratory evaluations are performed to assess underlying nutritional and immunologic status.}}",
+  "treatment": "{{Emergency medical and dental intervention requires broad-spectrum systemic antibiotics alongside meticulous gentle debridement of necrotic debris. Antiseptic mouthwashes and nutritional support are instituted immediately to halt tissue destruction and promote healing. Surgical sequestrectomy and definitive reconstructive procedures are considered only after the acute infection resolves.}}",
+  "management": "{{Hospital admission is frequently required for intensive supportive care, fluid management, and correction of severe systemic deficiencies. Multidisciplinary involvement of infectious disease specialists, dietitians, and maxillofacial surgeons ensures comprehensive patient stabilization. Close clinical monitoring is essential to prevent rapid progression to facial disfigurement or systemic sepsis.}}",
+  "prognosis": "{{Prognosis is guarded and heavily dependent on the promptness of medical intervention and the underlying systemic status. Significant morbidity, including permanent facial disfigurement and extensive tissue loss, is common despite aggressive therapy. Mortality can be high in severely malnourished and immunocompromised populations if treatment is delayed.}}",
+  "notes": "{{This condition represents an extreme emergency requiring immediate intervention to prevent catastrophic tissue loss and life-threatening systemic complications. Early recognition in vulnerable populations is vital for mitigating severe morbidity and disfigurement. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Severe Immunodeficiency",
+    "Malnutrition",
+    "Polymicrobial Infection"
+   ],
+   "clinical": [
+    "Necrotic Ulceration",
+    "Exposed Bone",
+    "Severe Pain"
+   ],
+   "diagnosis": [
+    "Clinical Inspection",
+    "Microbial Smear",
+    "Systemic Workup"
+   ],
+   "treatment": [
+    "Systemic Antibiotics",
+    "Surgical Debridement",
+    "Supportive Care"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP7-necrotising-ulcerative-stomatitis-PAEDS",
+  "name": "Necrotising ulcerative stomatitis",
+  "etiology": [
+   "{{Severe immunosuppression}}",
+   "{{Severe protein energy malnutrition}}",
+   "{{Synergistic polymicrobial infection}}"
+  ],
+  "pathogenesis": "{{Rapid tissue destruction is driven by an aggressive synergistic polymicrobial invasion within severely compromised host tissues. Severe systemic stress and impaired cell-mediated immunity permit unchecked bacterial proliferation that overwhelms local host defenses. Ischaemic necrosis of the oral mucosa and underlying bone ensues rapidly due to profound microvascular thrombosis and acute inflammation.}}",
+  "morphology": "{{Gross inspection demonstrates extensive deep crater-like ulceration with exposed necrotic bone and sequester formation beyond the gingival margins. Histological sections reveal massive tissue necrosis, dense polymorphonuclear infiltrates, and numerous spirochetes and fusiform bacteria invading deep connective tissues. Severe tissue destruction extends rapidly through mucosal barriers into adjacent facial structures.}}",
+  "clinicalFeatures": "{{Affected individuals experience excruciating spontaneous pain, profuse salivation, and severe halitosis accompanied by exposed necrotic bone. Clinical examination shows punched-out ulcerations with pseudomembranous sloughing extending into the alveolar mucosa and palate. Red flags include rapid facial destruction, severe systemic toxicity, airway compromise, and noma development.}}",
+  "diagnosis": "{{Diagnosis relies upon rapid clinical recognition of characteristic necrotic lesions, severe pain, and fetid breath in a vulnerable host. Microbiological smears and tissue biopsies confirm the heavy presence of fusospirochetal organisms and exclude malignancy. Urgent systemic laboratory evaluations are performed to assess underlying nutritional and immunologic status.}}",
+  "treatment": "{{Emergency medical and dental intervention requires broad-spectrum systemic antibiotics alongside meticulous gentle debridement of necrotic debris. Antiseptic mouthwashes and nutritional support are instituted immediately to halt tissue destruction and promote healing. Surgical sequestrectomy and definitive reconstructive procedures are considered only after the acute infection resolves.}}",
+  "management": "{{Hospital admission is frequently required for intensive supportive care, fluid management, and correction of severe systemic deficiencies. Multidisciplinary involvement of infectious disease specialists, dietitians, and maxillofacial surgeons ensures comprehensive patient stabilization. Close clinical monitoring is essential to prevent rapid progression to facial disfigurement or systemic sepsis.}}",
+  "prognosis": "{{Prognosis is guarded and heavily dependent on the promptness of medical intervention and the underlying systemic status. Significant morbidity, including permanent facial disfigurement and extensive tissue loss, is common despite aggressive therapy. Mortality can be high in severely malnourished and immunocompromised populations if treatment is delayed.}}",
+  "notes": "{{This condition represents an extreme emergency requiring immediate intervention to prevent catastrophic tissue loss and life-threatening systemic complications. Early recognition in vulnerable populations is vital for mitigating severe morbidity and disfigurement. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Severe Immunodeficiency",
+    "Malnutrition",
+    "Polymicrobial Infection"
+   ],
+   "clinical": [
+    "Necrotic Ulceration",
+    "Exposed Bone",
+    "Severe Pain"
+   ],
+   "diagnosis": [
+    "Clinical Inspection",
+    "Microbial Smear",
+    "Systemic Workup"
+   ],
+   "treatment": [
+    "Systemic Antibiotics",
+    "Surgical Debridement",
+    "Supportive Care"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP7-oral-hairy-leukoplakia",
+  "name": "Oral hairy leukoplakia",
+  "etiology": [
+   "{{Epstein-Barr virus reactivation}}",
+   "{{Immunocompromised state}}",
+   "{{Mucosal epithelial hyperplasia}}"
+  ],
+  "pathogenesis": "{{The condition arises from active replication of the Epstein-Barr virus within the spinous layer of the oral mucosal epithelium. This viral proliferation induces localized epithelial thickening and hyperparakeratosis without inciting a significant local inflammatory infiltrate. It serves as an important clinical marker of declining cellular immunity, particularly in advanced viral disease.}}",
+  "morphology": "{{Grossly, lesions present as well-demarcated, corrugated or vertically folded white plaques that cannot be scraped off the mucosa. Histological examination reveals hyperparakeratosis, acanthosis, and ballooning koilocyte-like epithelial cells with intranuclear viral inclusions. There is a notable absence of underlying mucosal inflammation or dysplasia.}}",
+  "clinicalFeatures": "{{Patients typically develop asymptomatic, non-removable white plaques predominantly along the lateral borders of the tongue, which can occasionally spread to the dorsal surface or buccal mucosa. While generally benign and painless, lesions may occasionally cause mild local discomfort or cosmetic concern. A sudden or widespread appearance warrants urgent evaluation for underlying systemic immunosuppression.}}",
+  "diagnosis": "{{Diagnosis is primarily established through clinical recognition of characteristic non-scrapable plaques on the lateral tongue in an immunocompromised individual. Confirmation can be achieved via biopsy demonstrating typical histopathological features or through viral detection techniques such as immunohistochemistry or polymerase chain reaction. Clinicians must exclude other oral white lesions such as candidiasis or leukoplakia through appropriate diagnostic workup.}}",
+  "treatment": "{{Management of the underlying immune deficiency is the primary therapeutic goal, often involving the initiation or optimization of antiretroviral therapy. Direct lesion treatment is rarely necessary unless for cosmetic reasons or functional interference, in which case systemic antiviral agents or topical therapies may be employed. Spontaneous resolution can occur if systemic immune function improves significantly.}}",
+  "management": "{{Regular dental and medical reviews are required to monitor lesion progression and evaluate the status of the patient's immune system. Clinicians should educate patients on oral hygiene maintenance and screen for other opportunistic oral infections. Ongoing multidisciplinary coordination between dental professionals and infectious disease specialists is essential for holistic care.}}",
+  "prognosis": "{{The outlook is generally favorable regarding the oral lesions themselves, though they reflect a state of significant immunosuppression. Resolution of the plaques often correlates directly with successful immune reconstitution through medical management. The condition itself carries no malignant potential and does not transform into squamous cell carcinoma.}}",
+  "notes": "{{Oral hairy leukoplakia is a distinct clinical entity that should not be confused with malignant premalignant leukoplakia or oral candidiasis. Early recognition can lead to timely identification of undiagnosed systemic immunodeficiency states. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Viral Reactivation",
+    "Immune Suppression",
+    "Epithelial Hyperplasia"
+   ],
+   "clinical": [
+    "Lateral Tongue Plaques",
+    "Non Scrapable White Lesions",
+    "Asymptomatic Presentation"
+   ],
+   "diagnosis": [
+    "Clinical Inspection",
+    "Histopathological Confirmation",
+    "Viral Detection"
+   ],
+   "treatment": [
+    "Immune Restoration",
+    "Antiviral Therapy",
+    "Conservative Monitoring"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP7-pregnancy-epulis",
+  "name": "Pregnancy epulis",
+  "etiology": [
+   "{{Elevated hormonal levels}}",
+   "{{Local chronic irritation}}",
+   "{{Exaggerated inflammatory response}}"
+  ],
+  "pathogenesis": "{{High circulating levels of oestrogen and progesterone during gestation induce heightened vascular permeability and alter the local immune response within the gingival tissues. This hormonal surge provokes an exaggerated proliferation of granulation tissue in reaction to minor local irritants such as dental plaque or calculus. The resulting lesion represents a reactive vascular hyperplasia rather than a true neoplasm.}}",
+  "morphology": "{{Macroscopically, it appears as a smooth or lobulated, pedunculated or sessile nodule that frequently exhibits a deep red or purple hue. Histologically, the lesion is characterized by a richly vascularized stroma packed with proliferating endothelial cells, fibroblasts, and a mixed inflammatory infiltrate. Numerous delicate capillaries and surface ulceration are commonly observed due to repetitive mechanical trauma.}}",
+  "clinicalFeatures": "{{Patients typically present with a localized, rapidly growing gingival swelling situated most commonly in the anterior maxillary interdental papillae. The lesion is prone to spontaneous bleeding, particularly during toothbrushing or mastication, and may occasionally cause aesthetic or functional disturbance. Rapid enlargement can raise patient anxiety, necessitating prompt clinical reassurance and evaluation to rule out other neoplasms.}}",
+  "diagnosis": "{{Clinical diagnosis is based on the appearance of a vascular gingival nodule arising during the gestational period in conjunction with local irritants. Biopsy and histopathological examination are reserved for atypical presentations or lesions that persist following parturition to exclude malignancies. Differential diagnoses include pyogenic granuloma, peripheral giant cell granuloma, and peripheral fibroma.}}",
+  "treatment": "{{Initial conservative management focuses on meticulous oral hygiene instruction, professional plaque removal, and the elimination of local irritants. Surgical excision is generally deferred until after delivery due to the high recurrence rate during pregnancy and the spontaneous regression potential postpartum. However, surgical removal may be indicated if the lesion causes severe haemorrhage, pain, or significant functional impairment.}}",
+  "management": "{{Regular periodontal maintenance and supportive dental hygiene visits are crucial throughout the gestational period to control local inflammatory factors. Postpartum monitoring is essential, as many lesions spontaneously regress or shrink significantly after childbirth. Clinicians should coordinate care with obstetric teams to ensure patient and foetal safety during any necessary interventions.}}",
+  "prognosis": "{{The outlook is excellent, with a high likelihood of spontaneous reduction in size or complete resolution following delivery. Recurrence can occasionally occur if the underlying local irritants are not fully removed or if subsequent pregnancies introduce similar hormonal fluctuations. The lesion is entirely benign and bears no risk of malignant transformation.}}",
+  "notes": "{{Also commonly referred to as a pyogenic granuloma of pregnancy, this reactive lesion is entirely benign and hormone-influenced. Hormonal shifts during gestation play a pivotal role in both its development and subsequent resolution. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Hormonal Changes",
+    "Placental Oestrogens",
+    "Gingival Irritation"
+   ],
+   "clinical": [
+    "Gingival Nodule",
+    "Spontaneous Bleeding",
+    "Anterior Maxillary Swelling"
+   ],
+   "diagnosis": [
+    "Clinical Observation",
+    "Histological Analysis",
+    "Biopsy Excision"
+   ],
+   "treatment": [
+    "Periodontal Hygiene",
+    "Surgical Excision",
+    "Postpartum Review"
+   ]
+  },
+  "population": "adult"
  }
 ]
