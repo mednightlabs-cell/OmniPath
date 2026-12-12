@@ -7117,5 +7117,645 @@
    ]
   },
   "population": "paediatric"
+ },
+ {
+  "id": "EXP9-sepsis-associated-acute-kidney-injury",
+  "name": "Sepsis-associated acute kidney injury",
+  "etiology": [
+   "{{Systemic inflammatory response}}",
+   "{{Microvascular dysregulation}}",
+   "{{Renal tubular injury}}"
+  ],
+  "pathogenesis": "{{Sepsis induces an intense inflammatory cascade that leads to global microcirculatory dysfunction within the renal parenchyma. This causes maladaptive shunting of blood and local ischaemia despite preserved or elevated systemic cardiac output. Oxidative stress further precipitates tubular epithelial cell injury and subsequent filtration failure.}}",
+  "morphology": "{{Histopathological examination often shows surprisingly subtle findings, such as mild tubular vacuolisation or brush border loss, which contrast with the severity of functional impairment. There may be evidence of endothelial cell activation and scattered interstitial inflammation. Extensive necrosis is notably infrequent in the early stages compared to ischaemic or toxic nephropathy.}}",
+  "clinicalFeatures": "{{Patients typically present with an abrupt decrease in urine output and rising nitrogenous waste products in a critically ill setting. Systemic signs include hypotension, tachycardia, and evidence of underlying infection such as fever or altered mental state. Clinical diagnosis is often delayed due to the masking effect of intravenous fluid resuscitation.}}",
+  "diagnosis": "{{The diagnosis is established using clinical criteria based on serum creatinine trends and hourly urine volume monitoring. Investigations should focus on identifying the source of sepsis through cultures and imaging. Point of care ultrasound is useful to exclude obstructive uropathy and to assess renal venous congestion.}}",
+  "treatment": "{{Therapy focuses on early source control through surgical intervention and appropriate antimicrobial administration. Haemodynamic stabilisation is achieved through judicious fluid resuscitation and vasopressor agents like norepinephrine. Renal replacement therapy is indicated if refractory fluid overload or severe electrolyte imbalances develop.}}",
+  "management": "{{Continuous monitoring of fluid balance and acid-base status is mandatory in the intensive care unit. Nephrotoxic agents must be promptly withdrawn to prevent further insult to the renal tubules. Close communication with the renal team ensures timely adjustment of medication dosages in accordance with residual function.}}",
+  "prognosis": "{{The prognosis is generally guarded, as the development of this complication is associated with increased morbidity and mortality in the critically ill. Survivors may experience residual renal impairment or transition to chronic kidney disease. Full functional recovery is possible if the underlying systemic inflammation is rapidly reversed.}}",
+  "notes": "{{Careful fluid management is essential to avoid pulmonary oedema while maintaining adequate renal perfusion pressure. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Inflammatory Response",
+    "Microvascular Dysfunction",
+    "Tubular Injury"
+   ],
+   "clinical": [
+    "Oliguria Presentation",
+    "Systemic Sepsis",
+    "Elevated Creatinine"
+   ],
+   "diagnosis": [
+    "Renal Monitoring",
+    "Cultures Analysis",
+    "Urinary Assessment"
+   ],
+   "treatment": [
+    "Antimicrobial Administration",
+    "Vasopressor Support",
+    "Replacement Therapy"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP9-sepsis-associated-acute-kidney-injury-PAEDS",
+  "name": "Sepsis-associated acute kidney injury",
+  "etiology": [
+   "{{Systemic inflammatory response}}",
+   "{{Microvascular dysregulation}}",
+   "{{Renal tubular injury}}"
+  ],
+  "pathogenesis": "{{Sepsis induces an intense inflammatory cascade that leads to global microcirculatory dysfunction within the renal parenchyma. This causes maladaptive shunting of blood and local ischaemia despite preserved or elevated systemic cardiac output. Oxidative stress further precipitates tubular epithelial cell injury and subsequent filtration failure.}}",
+  "morphology": "{{Histopathological examination often shows surprisingly subtle findings, such as mild tubular vacuolisation or brush border loss, which contrast with the severity of functional impairment. There may be evidence of endothelial cell activation and scattered interstitial inflammation. Extensive necrosis is notably infrequent in the early stages compared to ischaemic or toxic nephropathy.}}",
+  "clinicalFeatures": "{{Patients typically present with an abrupt decrease in urine output and rising nitrogenous waste products in a critically ill setting. Systemic signs include hypotension, tachycardia, and evidence of underlying infection such as fever or altered mental state. Clinical diagnosis is often delayed due to the masking effect of intravenous fluid resuscitation.}}",
+  "diagnosis": "{{The diagnosis is established using clinical criteria based on serum creatinine trends and hourly urine volume monitoring. Investigations should focus on identifying the source of sepsis through cultures and imaging. Point of care ultrasound is useful to exclude obstructive uropathy and to assess renal venous congestion.}}",
+  "treatment": "{{Therapy focuses on early source control through surgical intervention and appropriate antimicrobial administration. Haemodynamic stabilisation is achieved through judicious fluid resuscitation and vasopressor agents like norepinephrine. Renal replacement therapy is indicated if refractory fluid overload or severe electrolyte imbalances develop.}}",
+  "management": "{{Continuous monitoring of fluid balance and acid-base status is mandatory in the intensive care unit. Nephrotoxic agents must be promptly withdrawn to prevent further insult to the renal tubules. Close communication with the renal team ensures timely adjustment of medication dosages in accordance with residual function.}}",
+  "prognosis": "{{The prognosis is generally guarded, as the development of this complication is associated with increased morbidity and mortality in the critically ill. Survivors may experience residual renal impairment or transition to chronic kidney disease. Full functional recovery is possible if the underlying systemic inflammation is rapidly reversed.}}",
+  "notes": "{{Careful fluid management is essential to avoid pulmonary oedema while maintaining adequate renal perfusion pressure. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Inflammatory Response",
+    "Microvascular Dysfunction",
+    "Tubular Injury"
+   ],
+   "clinical": [
+    "Oliguria Presentation",
+    "Systemic Sepsis",
+    "Elevated Creatinine"
+   ],
+   "diagnosis": [
+    "Renal Monitoring",
+    "Cultures Analysis",
+    "Urinary Assessment"
+   ],
+   "treatment": [
+    "Antimicrobial Administration",
+    "Vasopressor Support",
+    "Replacement Therapy"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP9-dengue-associated-acute-kidney-injury",
+  "name": "Dengue-associated acute kidney injury",
+  "etiology": [
+   "{{Dengue virus infection via Aedes mosquito vector}}",
+   "{{Severe plasma leakage leading to prerenal hypoperfusion}}",
+   "{{Direct viral-mediated renal tubular toxicity}}"
+  ],
+  "pathogenesis": "{{Dengue virus induces marked vascular permeability and capillary leakage, resulting in intravascular volume depletion and prerenal haemodynamic failure. Direct viral invasion of renal parenchymal cells combined with systemic inflammatory cytokine release promotes acute tubular necrosis and glomerulonephritis. Additionally, skeletal muscle breakdown leading to rhabdomyolysis and immune complex deposition can further exacerbate acute tubular injury.}}",
+  "morphology": "{{Light microscopy typically demonstrates variable degrees of acute tubular necrosis with loss of brush borders and tubular epithelial desquamation. Glomeruli may show mild mesangial proliferation or endocapillary hypercellularity with interstitial oedema and inflammatory infiltrates. Immunofluorescence occasionally reveals granular deposits of immunoglobulin G and complement components within the mesangium.}}",
+  "clinicalFeatures": "{{Patients present during or immediately following severe dengue fever with oliguria, dark urine, and fluid overload manifestations such as peripheral oedema and pulmonary congestion. Systemic symptoms include high fever, retro-orbital pain, severe myalgias, abdominal pain, and mucosal haemorrhage. Red flag features include rapid haemodynamic instability, severe metabolic acidosis, lethargy, and persistent vomiting indicating severe dengue shock.}}",
+  "diagnosis": "{{Diagnosis relies on establishing acute dengue virus infection alongside clinical and laboratory evidence of sudden renal dysfunction. Serological testing for non-structural protein one antigen or anti-dengue immunoglobulins confirms viral etiology, while urinalysis reveals proteinuria, microscopic haematuria, and pigmented granular casts. Serum chemistry demonstrates progressive elevations in blood urea nitrogen and serum creatinine alongside electrolyte derangements such as hyperkalaemia.}}",
+  "treatment": "{{Initial resuscitation focuses on careful intravenous fluid administration using isotonic crystalloids to restore intravascular volume while avoiding hyperhydration. In patients with severe fluid overload, metabolic acidosis, or refractory hyperkalaemia, renal replacement therapy such as continuous renal replacement therapy or haemodialysis is indicated. Vasoactive support with vasopressors is initiated if hypotension persists despite fluid resuscitation.}}",
+  "management": "{{Close monitoring of urine output, fluid balance, serial renal function tests, and serum electrolytes is critical throughout the critical phase of dengue. Inotrope and fluid titration must be balanced carefully against the risk of worsening pulmonary oedema during the fluid reabsorption phase. Outpatient follow-up includes serial assessment of kidney function and urinalysis to ensure complete resolution of renal damage.}}",
+  "prognosis": "{{Most patients who survive the critical phase of severe dengue experience full recovery of renal function with appropriate supportive care. However, mortality is significantly higher among patients who develop acute kidney injury compared to those with uncomplicated dengue. A subset of affected individuals may suffer persistent renal impairment or progress to chronic kidney disease.}}",
+  "notes": "{{Dengue-associated acute kidney injury is a serious complication predominantly seen in severe dengue hemorrhagic fever and dengue shock syndrome. Early recognition of plasma leakage and cautious fluid management are essential to prevent severe kidney injury and reduce mortality. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Viral Infection",
+    "Capillary Leak",
+    "Systemic Inflammation"
+   ],
+   "clinical": [
+    "Oliguria",
+    "Fluid Overload",
+    "High Fever"
+   ],
+   "diagnosis": [
+    "Dengue Serology",
+    "Elevated Creatinine",
+    "Granular Casts"
+   ],
+   "treatment": [
+    "Isotonic Crystalloids",
+    "Renal Replacement",
+    "Vasopressor Support"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP9-dengue-associated-acute-kidney-injury-PAEDS",
+  "name": "Dengue-associated acute kidney injury",
+  "etiology": [
+   "{{Dengue virus infection via Aedes mosquito vector}}",
+   "{{Severe plasma leakage leading to prerenal hypoperfusion}}",
+   "{{Direct viral-mediated renal tubular toxicity}}"
+  ],
+  "pathogenesis": "{{Dengue virus induces marked vascular permeability and capillary leakage, resulting in intravascular volume depletion and prerenal haemodynamic failure. Direct viral invasion of renal parenchymal cells combined with systemic inflammatory cytokine release promotes acute tubular necrosis and glomerulonephritis. Additionally, skeletal muscle breakdown leading to rhabdomyolysis and immune complex deposition can further exacerbate acute tubular injury.}}",
+  "morphology": "{{Light microscopy typically demonstrates variable degrees of acute tubular necrosis with loss of brush borders and tubular epithelial desquamation. Glomeruli may show mild mesangial proliferation or endocapillary hypercellularity with interstitial oedema and inflammatory infiltrates. Immunofluorescence occasionally reveals granular deposits of immunoglobulin G and complement components within the mesangium.}}",
+  "clinicalFeatures": "{{Patients present during or immediately following severe dengue fever with oliguria, dark urine, and fluid overload manifestations such as peripheral oedema and pulmonary congestion. Systemic symptoms include high fever, retro-orbital pain, severe myalgias, abdominal pain, and mucosal haemorrhage. Red flag features include rapid haemodynamic instability, severe metabolic acidosis, lethargy, and persistent vomiting indicating severe dengue shock.}}",
+  "diagnosis": "{{Diagnosis relies on establishing acute dengue virus infection alongside clinical and laboratory evidence of sudden renal dysfunction. Serological testing for non-structural protein one antigen or anti-dengue immunoglobulins confirms viral etiology, while urinalysis reveals proteinuria, microscopic haematuria, and pigmented granular casts. Serum chemistry demonstrates progressive elevations in blood urea nitrogen and serum creatinine alongside electrolyte derangements such as hyperkalaemia.}}",
+  "treatment": "{{Initial resuscitation focuses on careful intravenous fluid administration using isotonic crystalloids to restore intravascular volume while avoiding hyperhydration. In patients with severe fluid overload, metabolic acidosis, or refractory hyperkalaemia, renal replacement therapy such as continuous renal replacement therapy or haemodialysis is indicated. Vasoactive support with vasopressors is initiated if hypotension persists despite fluid resuscitation.}}",
+  "management": "{{Close monitoring of urine output, fluid balance, serial renal function tests, and serum electrolytes is critical throughout the critical phase of dengue. Inotrope and fluid titration must be balanced carefully against the risk of worsening pulmonary oedema during the fluid reabsorption phase. Outpatient follow-up includes serial assessment of kidney function and urinalysis to ensure complete resolution of renal damage.}}",
+  "prognosis": "{{Most patients who survive the critical phase of severe dengue experience full recovery of renal function with appropriate supportive care. However, mortality is significantly higher among patients who develop acute kidney injury compared to those with uncomplicated dengue. A subset of affected individuals may suffer persistent renal impairment or progress to chronic kidney disease.}}",
+  "notes": "{{Dengue-associated acute kidney injury is a serious complication predominantly seen in severe dengue hemorrhagic fever and dengue shock syndrome. Early recognition of plasma leakage and cautious fluid management are essential to prevent severe kidney injury and reduce mortality. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Viral Infection",
+    "Capillary Leak",
+    "Systemic Inflammation"
+   ],
+   "clinical": [
+    "Oliguria",
+    "Fluid Overload",
+    "High Fever"
+   ],
+   "diagnosis": [
+    "Dengue Serology",
+    "Elevated Creatinine",
+    "Granular Casts"
+   ],
+   "treatment": [
+    "Isotonic Crystalloids",
+    "Renal Replacement",
+    "Vasopressor Support"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP9-cisplatin-nephrotoxicity",
+  "name": "Cisplatin nephrotoxicity",
+  "etiology": [
+   "{{Accumulation of platinum complexes within renal proximal tubular cells}}",
+   "{{Mitochondrial dysfunction and oxidative stress secondary to cisplatin exposure}}",
+   "{{Pro-inflammatory cytokine activation and apoptosis of tubular epithelium}}"
+  ],
+  "pathogenesis": "{{Cisplatin enters proximal tubular epithelial cells via specific transport proteins where it forms reactive intermediates that induce DNA damage and mitochondrial disruption. Generation of reactive oxygen species leads to cell membrane damage, oxidative stress, and activation of apoptotic signalling pathways. Concurrent activation of inflammatory cascades and renal vasoconstriction leads to reduced glomerular filtration rate and widespread acute tubular injury.}}",
+  "morphology": "{{Renal biopsy demonstrates selective necrosis and detachment of proximal tubular epithelial cells, predominantly affecting the straight segment. Interstitial space reveals marked oedema along with patchy inflammatory cell infiltrates composed of lymphocytes and macrophages. Regenerative tubular changes, such as nuclear hyperchromasia and mitotic figures, appear alongside residual cellular debris in tubular lumens during recovery.}}",
+  "clinicalFeatures": "{{Patients present with a gradual rise in serum creatinine, decline in urine output, and features of electrolyte wasting several days following chemotherapy administration. Prominent clinical manifestations include hypomagnesaemia, hypokalaemia, and hypocalcaemia, leading to muscle cramps, fatigue, and cardiac arrhythmias. Red flag features include profound oliguria, severe volume overload, pericardial friction rub, and neurological irritability secondary to electrolyte depletion.}}",
+  "diagnosis": "{{Diagnosis is established based on a history of recent cisplatin administration combined with laboratory findings of acute kidney injury and specific tubular transport defects. Laboratory evaluation demonstrates elevated blood urea nitrogen and serum creatinine alongside severe urinary magnesium and potassium wasting. Urinalysis shows low-grade proteinuria, renal tubular epithelial cells, and granular casts without significant haematuria.}}",
+  "treatment": "{{Prevention and initial treatment involve vigorous intravenous hydration with normal saline prior to and following cisplatin administration to enhance diuresis. Supplementation with intravenous or oral magnesium and potassium is required to correct electrolyte deficiencies. In cases of severe renal failure or refractory metabolic derangements, renal replacement therapy such as haemodialysis is indicated.}}",
+  "management": "{{Monitoring requires frequent evaluation of serum creatinine, blood urea nitrogen, urine output, and serum electrolyte levels before and during treatment cycles. Dose adjustment or substitution with less nephrotoxic platinum agents like carboplatin should be considered if renal impairment develops. Long-term follow-up involves monitoring for persistent renal impairment and ongoing electrolyte supplementation if tubulopathy persists.}}",
+  "prognosis": "{{Renal toxicity is often partially reversible, but cumulative exposure increases the risk of permanent tubular damage and chronic kidney disease. Prompt hydration strategies significantly decrease severity, though some baseline reduction in glomerular filtration rate may persist long-term. Severe unrecovered cases may become dialysis-dependent, particularly in patients with pre-existing renal disease.}}",
+  "notes": "{{Cisplatin nephrotoxicity remains a major dose-limiting adverse effect of platinum-based chemotherapy regimens. Prophylactic hyperhydration and electrolyte monitoring are fundamental strategies to mitigate kidney damage. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Platinum Toxicity",
+    "Oxidative Stress",
+    "Tubular Apoptosis"
+   ],
+   "clinical": [
+    "Hypomagnesaemia",
+    "Elevated Creatinine",
+    "Muscle Cramps"
+   ],
+   "diagnosis": [
+    "Electrolyte Wasting",
+    "Renal Function Tests",
+    "Granular Casts"
+   ],
+   "treatment": [
+    "Intravenous Hydration",
+    "Electrolyte Replacement",
+    "Haemodialysis"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP9-cisplatin-nephrotoxicity-PAEDS",
+  "name": "Cisplatin nephrotoxicity",
+  "etiology": [
+   "{{Accumulation of platinum complexes within renal proximal tubular cells}}",
+   "{{Mitochondrial dysfunction and oxidative stress secondary to cisplatin exposure}}",
+   "{{Pro-inflammatory cytokine activation and apoptosis of tubular epithelium}}"
+  ],
+  "pathogenesis": "{{Cisplatin enters proximal tubular epithelial cells via specific transport proteins where it forms reactive intermediates that induce DNA damage and mitochondrial disruption. Generation of reactive oxygen species leads to cell membrane damage, oxidative stress, and activation of apoptotic signalling pathways. Concurrent activation of inflammatory cascades and renal vasoconstriction leads to reduced glomerular filtration rate and widespread acute tubular injury.}}",
+  "morphology": "{{Renal biopsy demonstrates selective necrosis and detachment of proximal tubular epithelial cells, predominantly affecting the straight segment. Interstitial space reveals marked oedema along with patchy inflammatory cell infiltrates composed of lymphocytes and macrophages. Regenerative tubular changes, such as nuclear hyperchromasia and mitotic figures, appear alongside residual cellular debris in tubular lumens during recovery.}}",
+  "clinicalFeatures": "{{Patients present with a gradual rise in serum creatinine, decline in urine output, and features of electrolyte wasting several days following chemotherapy administration. Prominent clinical manifestations include hypomagnesaemia, hypokalaemia, and hypocalcaemia, leading to muscle cramps, fatigue, and cardiac arrhythmias. Red flag features include profound oliguria, severe volume overload, pericardial friction rub, and neurological irritability secondary to electrolyte depletion.}}",
+  "diagnosis": "{{Diagnosis is established based on a history of recent cisplatin administration combined with laboratory findings of acute kidney injury and specific tubular transport defects. Laboratory evaluation demonstrates elevated blood urea nitrogen and serum creatinine alongside severe urinary magnesium and potassium wasting. Urinalysis shows low-grade proteinuria, renal tubular epithelial cells, and granular casts without significant haematuria.}}",
+  "treatment": "{{Prevention and initial treatment involve vigorous intravenous hydration with normal saline prior to and following cisplatin administration to enhance diuresis. Supplementation with intravenous or oral magnesium and potassium is required to correct electrolyte deficiencies. In cases of severe renal failure or refractory metabolic derangements, renal replacement therapy such as haemodialysis is indicated.}}",
+  "management": "{{Monitoring requires frequent evaluation of serum creatinine, blood urea nitrogen, urine output, and serum electrolyte levels before and during treatment cycles. Dose adjustment or substitution with less nephrotoxic platinum agents like carboplatin should be considered if renal impairment develops. Long-term follow-up involves monitoring for persistent renal impairment and ongoing electrolyte supplementation if tubulopathy persists.}}",
+  "prognosis": "{{Renal toxicity is often partially reversible, but cumulative exposure increases the risk of permanent tubular damage and chronic kidney disease. Prompt hydration strategies significantly decrease severity, though some baseline reduction in glomerular filtration rate may persist long-term. Severe unrecovered cases may become dialysis-dependent, particularly in patients with pre-existing renal disease.}}",
+  "notes": "{{Cisplatin nephrotoxicity remains a major dose-limiting adverse effect of platinum-based chemotherapy regimens. Prophylactic hyperhydration and electrolyte monitoring are fundamental strategies to mitigate kidney damage. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Platinum Toxicity",
+    "Oxidative Stress",
+    "Tubular Apoptosis"
+   ],
+   "clinical": [
+    "Hypomagnesaemia",
+    "Elevated Creatinine",
+    "Muscle Cramps"
+   ],
+   "diagnosis": [
+    "Electrolyte Wasting",
+    "Renal Function Tests",
+    "Granular Casts"
+   ],
+   "treatment": [
+    "Intravenous Hydration",
+    "Electrolyte Replacement",
+    "Haemodialysis"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP9-ifosfamide-nephrotoxicity",
+  "name": "Ifosfamide nephrotoxicity",
+  "etiology": [
+   "{{Ifosfamide chemotherapy exposure}}",
+   "{{Accumulation of toxic metabolite chloroacetaldehyde}}",
+   "{{Pre-existing renal impairment or concurrent nephrotoxic agent use}}"
+  ],
+  "pathogenesis": "{{Ifosfamide is metabolized to chloroacetaldehyde, which depletes intracellular renal tubular glutathione and impairs mitochondrial oxidative phosphorylation. This leads to cellular energy failure, lipid peroxidation, and selective oxidative damage to proximal tubule epithelial cells. Progressive dysfunction results in impaired tubular reabsorption of electrolytes, glucose, amino acids, and bicarbonate.}}",
+  "morphology": "{{Renal biopsy reveals acute tubular injury predominantly localized to the proximal convoluted tubules with loss of brush border microvilli. Light microscopy demonstrates tubular epithelial cell swelling, vacuolations, focal necrosis, and detached luminal debris. Interstitial oedema and mild inflammatory infiltrate may be present without prominent glomerular architectural changes.}}",
+  "clinicalFeatures": "{{Patients present with features of Fanconi syndrome, including urinary electrolyte wasting, glycosuria with normal blood glucose levels, and metabolic acidosis. Severe cases manifest with muscle weakness secondary to hypokalemia, bone pain due to hypophosphatemic rickets or osteomalacia, and polyuria. Acute kidney injury with elevated serum creatinine or chronic irreversible renal insufficiency may develop.}}",
+  "diagnosis": "{{Diagnosis is established by identifying characteristic proximal tubular defects following ifosfamide administration. Urinalysis demonstrates glycosuria, generalized aminoaciduria, low molecular weight proteinuria, and alkaline urine despite systemic metabolic acidosis. Blood tests reveal hypophosphatemia, hypokalemia, hypomagnesemia, elevated serum creatinine, and non-anion gap metabolic acidosis.}}",
+  "treatment": "{{Treatment requires immediate discontinuation or reduction of the ifosfamide infusion depending on severity. Vigorous intravenous hydration along with aggressive electrolyte replacement, including potassium, phosphate, and magnesium supplements, must be initiated. Sodium bicarbonate or sodium citrate infusions are administered to correct systemic metabolic acidosis.}}",
+  "management": "{{Regular monitoring of serum electrolytes, bicarbonate, calcium, phosphate, and renal function is required during and after treatment courses. Urinary excretion of glucose and protein should be evaluated periodically to screen for subclinical tubular toxicity. Long-term nephrology follow-up is essential for monitoring persistent tubular defects or progressive chronic kidney disease.}}",
+  "prognosis": "{{Subclinical tubular dysfunction often resolves slowly after drug cessation, but established severe Fanconi syndrome may be irreversible. Children and patients receiving high cumulative doses face a greater risk of permanent renal failure and growth impairment. Early recognition and prompt supportive care significantly reduce long-term renal morbidity.}}",
+  "notes": "{{Ifosfamide nephrotoxicity primarily targets the proximal renal tubule, leading to metabolic acidosis and electrolyte wasting. Mesna confers protection against urotoxicity but does not prevent chloroacetaldehyde-mediated renal tubular injury. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Ifosfamide Chemotherapy",
+    "Chloroacetaldehyde Toxicity",
+    "Prior Renal Impairment"
+   ],
+   "clinical": [
+    "Fanconi Syndrome",
+    "Metabolic Acidosis",
+    "Hypophosphatemic Rickets"
+   ],
+   "diagnosis": [
+    "Urinary Electrolyte Wasting",
+    "Glycosuria With Euglycaemia",
+    "Hypokalemia And Acidosis"
+   ],
+   "treatment": [
+    "Discontinue Ifosfamide",
+    "Electrolyte Replacement",
+    "Sodium Bicarbonate Infusion"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP9-ifosfamide-nephrotoxicity-PAEDS",
+  "name": "Ifosfamide nephrotoxicity",
+  "etiology": [
+   "{{Ifosfamide chemotherapy exposure}}",
+   "{{Accumulation of toxic metabolite chloroacetaldehyde}}",
+   "{{Pre-existing renal impairment or concurrent nephrotoxic agent use}}"
+  ],
+  "pathogenesis": "{{Ifosfamide is metabolized to chloroacetaldehyde, which depletes intracellular renal tubular glutathione and impairs mitochondrial oxidative phosphorylation. This leads to cellular energy failure, lipid peroxidation, and selective oxidative damage to proximal tubule epithelial cells. Progressive dysfunction results in impaired tubular reabsorption of electrolytes, glucose, amino acids, and bicarbonate.}}",
+  "morphology": "{{Renal biopsy reveals acute tubular injury predominantly localized to the proximal convoluted tubules with loss of brush border microvilli. Light microscopy demonstrates tubular epithelial cell swelling, vacuolations, focal necrosis, and detached luminal debris. Interstitial oedema and mild inflammatory infiltrate may be present without prominent glomerular architectural changes.}}",
+  "clinicalFeatures": "{{Patients present with features of Fanconi syndrome, including urinary electrolyte wasting, glycosuria with normal blood glucose levels, and metabolic acidosis. Severe cases manifest with muscle weakness secondary to hypokalemia, bone pain due to hypophosphatemic rickets or osteomalacia, and polyuria. Acute kidney injury with elevated serum creatinine or chronic irreversible renal insufficiency may develop.}}",
+  "diagnosis": "{{Diagnosis is established by identifying characteristic proximal tubular defects following ifosfamide administration. Urinalysis demonstrates glycosuria, generalized aminoaciduria, low molecular weight proteinuria, and alkaline urine despite systemic metabolic acidosis. Blood tests reveal hypophosphatemia, hypokalemia, hypomagnesemia, elevated serum creatinine, and non-anion gap metabolic acidosis.}}",
+  "treatment": "{{Treatment requires immediate discontinuation or reduction of the ifosfamide infusion depending on severity. Vigorous intravenous hydration along with aggressive electrolyte replacement, including potassium, phosphate, and magnesium supplements, must be initiated. Sodium bicarbonate or sodium citrate infusions are administered to correct systemic metabolic acidosis.}}",
+  "management": "{{Regular monitoring of serum electrolytes, bicarbonate, calcium, phosphate, and renal function is required during and after treatment courses. Urinary excretion of glucose and protein should be evaluated periodically to screen for subclinical tubular toxicity. Long-term nephrology follow-up is essential for monitoring persistent tubular defects or progressive chronic kidney disease.}}",
+  "prognosis": "{{Subclinical tubular dysfunction often resolves slowly after drug cessation, but established severe Fanconi syndrome may be irreversible. Children and patients receiving high cumulative doses face a greater risk of permanent renal failure and growth impairment. Early recognition and prompt supportive care significantly reduce long-term renal morbidity.}}",
+  "notes": "{{Ifosfamide nephrotoxicity primarily targets the proximal renal tubule, leading to metabolic acidosis and electrolyte wasting. Mesna confers protection against urotoxicity but does not prevent chloroacetaldehyde-mediated renal tubular injury. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Ifosfamide Chemotherapy",
+    "Chloroacetaldehyde Toxicity",
+    "Prior Renal Impairment"
+   ],
+   "clinical": [
+    "Fanconi Syndrome",
+    "Metabolic Acidosis",
+    "Hypophosphatemic Rickets"
+   ],
+   "diagnosis": [
+    "Urinary Electrolyte Wasting",
+    "Glycosuria With Euglycaemia",
+    "Hypokalemia And Acidosis"
+   ],
+   "treatment": [
+    "Discontinue Ifosfamide",
+    "Electrolyte Replacement",
+    "Sodium Bicarbonate Infusion"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP9-methotrexate-crystal-nephropathy",
+  "name": "Methotrexate crystal nephropathy",
+  "etiology": [
+   "{{High-dose methotrexate infusion}}",
+   "{{Low urinary pH promoting drug precipitation}}",
+   "{{Intravascular volume depletion and sluggish tubular flow}}"
+  ],
+  "pathogenesis": "{{High systemic levels of methotrexate and its hydroxymethotrexate metabolite exceed luminal solubility, particularly in acidic urine. Precipitation of insoluble drug crystals occurs within the lumen of the distal tubules and collecting ducts. This intratubular obstruction causes mechanical renal tubular injury, localized inflammation, secondary acute tubular necrosis, and sharp drops in glomerular filtration rate.}}",
+  "morphology": "{{Renal histopathology exhibits yellow-brown needle-shaped or golden intratubular crystals visible under polarized light within renal tubules. Morphologic changes include extensive acute tubular necrosis, flattened tubular epithelium, and luminal dilation behind obstructed segments. Interstitial oedema accompanied by a mixed inflammatory infiltrate containing neutrophils and macrophages surrounds affected tubules.}}",
+  "clinicalFeatures": "{{Patients typically present with oliguria or anuria shortly after receiving high-dose intravenous methotrexate. Associated systemic features include fluid overload, peripheral oedema, hypertension, and signs of systemic methotrexate toxicity such as mucositis or myelosuppression. Flank pain may occur secondary to rapid renal capsule stretching from acute tubular obstruction.}}",
+  "diagnosis": "{{Diagnosis relies on the temporal association of acute kidney injury following methotrexate administration combined with elevated serum methotrexate concentrations. Urinalysis reveals microscopic hematuria, mild proteinuria, and characteristic yellow-brown methotrexate crystals under polarized light microscopy. Blood investigations confirm a sudden rise in serum creatinine and urea alongside metabolic derangements.}}",
+  "treatment": "{{Treatment mandates urinary alkalinization using intravenous sodium bicarbonate to increase drug solubility. Vigorous hyperhydration is administered to maintain high urine output and flush tubular lumens. Glucarpidase is administered for severe toxicity to rapidly degrade circulating methotrexate into inactive metabolites, while high-dose folinic acid rescue is continued.}}",
+  "management": "{{Serial monitoring of serum methotrexate concentrations and renal function panels must be performed at specified intervals until drug levels drop to non-toxic ranges. Urine pH must be continuously monitored and maintained in the alkaline range to prevent re-precipitation. Haemodialysis or high-flux haemofiltration may be considered if renal clearance fails completely and glucarpidase is unavailable.}}",
+  "prognosis": "{{Renal recovery is generally favorable if urinary alkalinization and volume expansion are instituted promptly. Delayed clearance of methotrexate dramatically increases the risk of severe life-threatening systemic toxicities, including bone marrow suppression and enteritis. Chronic renal impairment is uncommon when acute obstructive crystalluria is successfully managed.}}",
+  "notes": "{{Methotrexate crystal nephropathy is a major complication of oncologic regimens that requires preventive urinary alkalinization and aggressive hyperhydration. Glucarpidase provides an effective rescue mechanism by clearing plasma methotrexate independent of renal excretion pathways. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "High Dose Methotrexate",
+    "Acidic Urine pH",
+    "Volume Depletion"
+   ],
+   "clinical": [
+    "Oliguric Acute Kidney Injury",
+    "Fluid Overload",
+    "Systemic Drug Toxicity"
+   ],
+   "diagnosis": [
+    "Polarized Microscopic Crystals",
+    "Elevated Serum Methotrexate",
+    "Serum Creatinine Elevation"
+   ],
+   "treatment": [
+    "Urinary Alkalinization",
+    "Aggressive Intravenous Hydration",
+    "Glucarpidase Administration"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP9-methotrexate-crystal-nephropathy-PAEDS",
+  "name": "Methotrexate crystal nephropathy",
+  "etiology": [
+   "{{High-dose methotrexate infusion}}",
+   "{{Low urinary pH promoting drug precipitation}}",
+   "{{Intravascular volume depletion and sluggish tubular flow}}"
+  ],
+  "pathogenesis": "{{High systemic levels of methotrexate and its hydroxymethotrexate metabolite exceed luminal solubility, particularly in acidic urine. Precipitation of insoluble drug crystals occurs within the lumen of the distal tubules and collecting ducts. This intratubular obstruction causes mechanical renal tubular injury, localized inflammation, secondary acute tubular necrosis, and sharp drops in glomerular filtration rate.}}",
+  "morphology": "{{Renal histopathology exhibits yellow-brown needle-shaped or golden intratubular crystals visible under polarized light within renal tubules. Morphologic changes include extensive acute tubular necrosis, flattened tubular epithelium, and luminal dilation behind obstructed segments. Interstitial oedema accompanied by a mixed inflammatory infiltrate containing neutrophils and macrophages surrounds affected tubules.}}",
+  "clinicalFeatures": "{{Patients typically present with oliguria or anuria shortly after receiving high-dose intravenous methotrexate. Associated systemic features include fluid overload, peripheral oedema, hypertension, and signs of systemic methotrexate toxicity such as mucositis or myelosuppression. Flank pain may occur secondary to rapid renal capsule stretching from acute tubular obstruction.}}",
+  "diagnosis": "{{Diagnosis relies on the temporal association of acute kidney injury following methotrexate administration combined with elevated serum methotrexate concentrations. Urinalysis reveals microscopic hematuria, mild proteinuria, and characteristic yellow-brown methotrexate crystals under polarized light microscopy. Blood investigations confirm a sudden rise in serum creatinine and urea alongside metabolic derangements.}}",
+  "treatment": "{{Treatment mandates urinary alkalinization using intravenous sodium bicarbonate to increase drug solubility. Vigorous hyperhydration is administered to maintain high urine output and flush tubular lumens. Glucarpidase is administered for severe toxicity to rapidly degrade circulating methotrexate into inactive metabolites, while high-dose folinic acid rescue is continued.}}",
+  "management": "{{Serial monitoring of serum methotrexate concentrations and renal function panels must be performed at specified intervals until drug levels drop to non-toxic ranges. Urine pH must be continuously monitored and maintained in the alkaline range to prevent re-precipitation. Haemodialysis or high-flux haemofiltration may be considered if renal clearance fails completely and glucarpidase is unavailable.}}",
+  "prognosis": "{{Renal recovery is generally favorable if urinary alkalinization and volume expansion are instituted promptly. Delayed clearance of methotrexate dramatically increases the risk of severe life-threatening systemic toxicities, including bone marrow suppression and enteritis. Chronic renal impairment is uncommon when acute obstructive crystalluria is successfully managed.}}",
+  "notes": "{{Methotrexate crystal nephropathy is a major complication of oncologic regimens that requires preventive urinary alkalinization and aggressive hyperhydration. Glucarpidase provides an effective rescue mechanism by clearing plasma methotrexate independent of renal excretion pathways. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "High Dose Methotrexate",
+    "Acidic Urine pH",
+    "Volume Depletion"
+   ],
+   "clinical": [
+    "Oliguric Acute Kidney Injury",
+    "Fluid Overload",
+    "Systemic Drug Toxicity"
+   ],
+   "diagnosis": [
+    "Polarized Microscopic Crystals",
+    "Elevated Serum Methotrexate",
+    "Serum Creatinine Elevation"
+   ],
+   "treatment": [
+    "Urinary Alkalinization",
+    "Aggressive Intravenous Hydration",
+    "Glucarpidase Administration"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP9-wunderlich-syndrome",
+  "name": "Wunderlich syndrome",
+  "etiology": [
+   "{{Renal angiomyolipoma rupture}}",
+   "{{Renal cell carcinoma erosion}}",
+   "{{Renal vascular malformations or vasculitis}}"
+  ],
+  "pathogenesis": "{{Spontaneous non-traumatic subcapsular and retroperitoneal haemorrhage arises primarily from hypervascular renal parenchyma or underlying neoplasia. Disruption of fragile pathological vessels leads to rapid accumulation of blood within the perinephric space and subcapsular region. This progressive haematoma expansion compresses adjacent renal parenchyma and can lead to hypovolaemic shock if untreated.}}",
+  "morphology": "{{Macroscopic examination reveals a large retroperitoneal blood clot surrounding the affected kidney, often displacing the renal tissue medially or anteriorly. Histology typically demonstrates the underlying primary lesion, such as triphasic dysmorphic blood vessels, smooth muscle, and adipose tissue in angiomyolipoma. Areas of extensive parenchymal tear, tissue necrosis, and acute focal inflammation are prominent around the haematoma.}}",
+  "clinicalFeatures": "{{Patients classic presentation involves Lenks triad comprising acute severe flank pain, a palpable abdominal mass, and signs of hypovolaemic shock. Red flag symptoms include sudden circulatory collapse, severe hypotension, and rapid abdominal distension. Haematuria may be absent if the collecting system remains uninjured despite massive retroperitoneal bleeding.}}",
+  "diagnosis": "{{Computed tomography of the abdomen with intravenous contrast is the definitive diagnostic modality, demonstrating hyperdense fluid collection in the perinephric space. Serial laboratory evaluation shows a precipitous fall in haemoglobin and haematocrit alongside signs of acute renal impairment. Selective renal angiography serves both diagnostic and therapeutic roles by pinpointing active contrast extravasation.}}",
+  "treatment": "{{Initial resuscitation requires immediate intravenous fluid replacement and blood transfusion to stabilize haemodynamic status. Transcatheter arterial embolisation is the primary therapeutic procedure to occlude bleeding vessels while preserving functional renal parenchyma. Surgical intervention, such as partial or total nephrectomy, is reserved for persistent haemodynamic instability or confirmed malignant underlying lesions.}}",
+  "management": "{{Post-procedure monitoring includes regular blood pressure checks, serial renal function panels, and monitoring of haematocrit levels. Long-term follow-up involves surveillance imaging with magnetic resonance imaging or ultrasonography to evaluate residual renal masses or recurrent vascular lesions. Interdisciplinary coordination between interventional radiology and urology ensures optimal functional preservation.}}",
+  "prognosis": "{{Prognosis is generally favourable when prompt diagnosis and minimally invasive vessel embolisation are achieved. Morbidity and mortality are heavily influenced by the speed of resuscitation and the underlying clinical cause, such as high-grade malignancy. Long-term renal function typically recovers well if a significant portion of healthy contralateral and ipsilateral parenchyma is spared.}}",
+  "notes": "{{Wunderlich syndrome represents a true urological emergency demanding high clinical suspicion in patients presenting with unexplained flank pain and collapse. Differentiation between benign angiomyolipoma and malignant underlying causes is essential for post-acute planning. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Angiomyolipoma Rupture",
+    "Renal Cell Carcinoma",
+    "Vascular Malformation"
+   ],
+   "clinical": [
+    "Lenks Triad",
+    "Acute Flank Pain",
+    "Hypovolaemic Shock"
+   ],
+   "diagnosis": [
+    "Abdominal Computed Tomography",
+    "Renal Angiography",
+    "Serial Haemoglobin Monitoring"
+   ],
+   "treatment": [
+    "Transcatheter Arterial Embolisation",
+    "Emergency Fluid Resuscitation",
+    "Surgical Nephrectomy"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP9-wunderlich-syndrome-PAEDS",
+  "name": "Wunderlich syndrome",
+  "etiology": [
+   "{{Renal angiomyolipoma rupture}}",
+   "{{Renal cell carcinoma erosion}}",
+   "{{Renal vascular malformations or vasculitis}}"
+  ],
+  "pathogenesis": "{{Spontaneous non-traumatic subcapsular and retroperitoneal haemorrhage arises primarily from hypervascular renal parenchyma or underlying neoplasia. Disruption of fragile pathological vessels leads to rapid accumulation of blood within the perinephric space and subcapsular region. This progressive haematoma expansion compresses adjacent renal parenchyma and can lead to hypovolaemic shock if untreated.}}",
+  "morphology": "{{Macroscopic examination reveals a large retroperitoneal blood clot surrounding the affected kidney, often displacing the renal tissue medially or anteriorly. Histology typically demonstrates the underlying primary lesion, such as triphasic dysmorphic blood vessels, smooth muscle, and adipose tissue in angiomyolipoma. Areas of extensive parenchymal tear, tissue necrosis, and acute focal inflammation are prominent around the haematoma.}}",
+  "clinicalFeatures": "{{Patients classic presentation involves Lenks triad comprising acute severe flank pain, a palpable abdominal mass, and signs of hypovolaemic shock. Red flag symptoms include sudden circulatory collapse, severe hypotension, and rapid abdominal distension. Haematuria may be absent if the collecting system remains uninjured despite massive retroperitoneal bleeding.}}",
+  "diagnosis": "{{Computed tomography of the abdomen with intravenous contrast is the definitive diagnostic modality, demonstrating hyperdense fluid collection in the perinephric space. Serial laboratory evaluation shows a precipitous fall in haemoglobin and haematocrit alongside signs of acute renal impairment. Selective renal angiography serves both diagnostic and therapeutic roles by pinpointing active contrast extravasation.}}",
+  "treatment": "{{Initial resuscitation requires immediate intravenous fluid replacement and blood transfusion to stabilize haemodynamic status. Transcatheter arterial embolisation is the primary therapeutic procedure to occlude bleeding vessels while preserving functional renal parenchyma. Surgical intervention, such as partial or total nephrectomy, is reserved for persistent haemodynamic instability or confirmed malignant underlying lesions.}}",
+  "management": "{{Post-procedure monitoring includes regular blood pressure checks, serial renal function panels, and monitoring of haematocrit levels. Long-term follow-up involves surveillance imaging with magnetic resonance imaging or ultrasonography to evaluate residual renal masses or recurrent vascular lesions. Interdisciplinary coordination between interventional radiology and urology ensures optimal functional preservation.}}",
+  "prognosis": "{{Prognosis is generally favourable when prompt diagnosis and minimally invasive vessel embolisation are achieved. Morbidity and mortality are heavily influenced by the speed of resuscitation and the underlying clinical cause, such as high-grade malignancy. Long-term renal function typically recovers well if a significant portion of healthy contralateral and ipsilateral parenchyma is spared.}}",
+  "notes": "{{Wunderlich syndrome represents a true urological emergency demanding high clinical suspicion in patients presenting with unexplained flank pain and collapse. Differentiation between benign angiomyolipoma and malignant underlying causes is essential for post-acute planning. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Angiomyolipoma Rupture",
+    "Renal Cell Carcinoma",
+    "Vascular Malformation"
+   ],
+   "clinical": [
+    "Lenks Triad",
+    "Acute Flank Pain",
+    "Hypovolaemic Shock"
+   ],
+   "diagnosis": [
+    "Abdominal Computed Tomography",
+    "Renal Angiography",
+    "Serial Haemoglobin Monitoring"
+   ],
+   "treatment": [
+    "Transcatheter Arterial Embolisation",
+    "Emergency Fluid Resuscitation",
+    "Surgical Nephrectomy"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP9-liquorice-induced-pseudohyperaldosteronism",
+  "name": "Liquorice-induced pseudohyperaldosteronism",
+  "etiology": [
+   "{{Excessive ingestion of real liquorice confectionery}}",
+   "{{Use of glycyrrhizic acid-containing herbal supplements}}",
+   "{{Habitual consumption of liquorice-flavoured beverages or tobacco}}"
+  ],
+  "pathogenesis": "{{Glycyrrhetinic acid, the active metabolite of glycyrrhizin, potently inhibits the enzyme eleven-beta-hydroxysteroid dehydrogenase type two in renal tubular cells. Inhibition of this enzyme prevents the peripheral inactivation of cortisol to cortisone, allowing elevated local cortisol concentrations to occupy and inappropriately activate mineralocorticoid receptors. This results in excessive renal sodium reabsorption, expanded extracellular fluid volume, systemic hypertension, and secondary suppression of endogenous renin and aldosterone levels.}}",
+  "morphology": "{{Renal biopsy is rarely performed, but light microscopy reveals normal glomerular structures with non-specific changes secondary to chronic hypertension. Renal tubular cells may display mild vacuolation and features of hypokalaemic nephropathy, such as tubular cell swelling and interstitial fibrosis in severe prolonged cases. There is an absence of intrinsic structural glomerular or vascular immune complex deposits.}}",
+  "clinicalFeatures": "{{Patients typically present with severe resistant hypertension accompanied by hypokalaemic symptoms such as muscle weakness, fatigue, and cramps. Red flag manifestations include cardiac arrhythmias, profound muscle paralysis, or hypertensive encephalopathy resulting from acute electrolyte derangements. Physical examination often reveals significant peripheral oedema and elevated blood pressure without underlying hyperaldosteronism.}}",
+  "diagnosis": "{{Diagnostic testing reveals hypokalaemia, metabolic alkalosis, and paradoxically low plasma renin activity coupled with low serum aldosterone concentrations. Detailed dietary history taking confirms prolonged intake of glycyrrhizin-containing products. Imaging studies of the adrenal glands demonstrate normal bilateral adrenal morphology, effectively ruling out aldosterone-producing adenomas.}}",
+  "treatment": "{{The principal intervention is immediate complete cessation of all liquorice and glycyrrhizin-containing substances. Potassium supplementation with oral potassium chloride is administered to correct severe electrolyte depletion. Mineralocorticoid receptor antagonists such as spironolactone or eplerenone are utilised short-term to block residual receptor activation and accelerate clinical recovery.}}",
+  "management": "{{Electrolytes and blood pressure require frequent inpatient or outpatient monitoring until complete normalisation occurs. Dietary education must be provided to prevent accidental re-exposure through herbal remedies, teas, or confectionery. Follow-up assessment ensures that suppression of the renin-angiotensin-aldosterone axis resolves over several weeks.}}",
+  "prognosis": "{{The long-term outlook is excellent with complete recovery anticipated following withdrawal of the offending agent. Electrolyte abnormalities typically resolve within days to weeks, whereas blood pressure normalisation and hypothalamic-pituitary-adrenal axis recovery may take several months. Permanent renal or cardiovascular damage is rare if the condition is recognized early and managed appropriately.}}",
+  "notes": "{{Liquorice-induced pseudohyperaldosteronism must be considered in any patient presenting with unexplained hypokalaemic hypertension and low aldosterone levels. Prompt identification avoids unnecessary invasive adrenal investigations and prolonged antihypertensive polypharmacy. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Glycyrrhizin Ingestion",
+    "Herbal Supplement Exposure",
+    "Liquorice Confectionery Overuse"
+   ],
+   "clinical": [
+    "Resistant Hypertension",
+    "Hypokalaemic Muscle Weakness",
+    "Peripheral Oedema"
+   ],
+   "diagnosis": [
+    "Low Plasma Renin",
+    "Low Serum Aldosterone",
+    "Dietary Ingestion History"
+   ],
+   "treatment": [
+    "Substance Withdrawal",
+    "Potassium Replacement",
+    "Mineralocorticoid Receptor Antagonists"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP9-chronic-kidney-disease-in-pregnancy",
+  "name": "Chronic kidney disease in pregnancy",
+  "etiology": [
+   "{{Glomerulonephritis history}}",
+   "{{Hypertensive renal damage}}",
+   "{{Diabetic nephropathy}}"
+  ],
+  "pathogenesis": "{{Pregnancy induces significant physiological changes including increased renal blood flow and glomerular filtration rate which places stress on compromised renal units. Pre-existing glomerular sclerosis or interstitial fibrosis limits the adaptive capacity of the kidneys to meet these heightened haemodynamic demands. Progressive decline in renal function often mirrors the underlying severity of the maternal parenchymal damage.}}",
+  "morphology": "{{Renal biopsy findings typically reveal the underlying chronic disease process such as glomerulosclerosis or tubulointerstitial scarring. There is often evidence of vascular changes related to systemic hypertension which frequently complicates the clinical picture. Secondary features of hypertrophy in remaining nephrons may also be observed depending on the stage of the disease.}}",
+  "clinicalFeatures": "{{Patients often present with persistent proteinuria or worsening systemic hypertension early in the gestational period. Red flags include rapid elevation in serum creatinine levels or signs of pre-eclampsia which can mimic or exacerbate the condition. Patients may report generalised oedema or systemic symptoms of uraemia if renal function is severely impaired.}}",
+  "diagnosis": "{{The diagnosis relies on a documented history of renal impairment prior to or identified early in the first trimester. Investigations involve regular monitoring of creatinine and estimated glomerular filtration rate alongside urinalysis for protein and cellular casts. Renal ultrasound is utilised to assess kidney size and exclude obstructive uropathy without exposing the foetus to ionising radiation.}}",
+  "treatment": "{{Management involves the judicious use of antihypertensive agents such as labetalol or nifedipine to maintain blood pressure within safe ranges for the pregnancy. Angiotensin converting enzyme inhibitors must be discontinued due to their teratogenic potential and replaced with safer alternatives. Supportive care focuses on the prevention of maternal anaemia and electrolyte imbalances.}}",
+  "management": "{{Multidisciplinary care involves close collaboration between obstetricians and nephrologists throughout all trimesters. Frequent assessment of foetal growth and placental health is essential due to the high risk of intrauterine growth restriction. Patients require heightened surveillance for superimposed pre-eclampsia and rapid declines in maternal renal function.}}",
+  "prognosis": "{{The outlook depends heavily on the baseline level of renal function and the degree of proteinuria before conception. While many women achieve successful outcomes, there is a risk of accelerated decline in long term maternal renal function. Foetal risks include preterm birth and low birth weight which necessitate intensive monitoring. Needs-review.}}",
+  "notes": "{{Pregnancy in patients with established renal impairment requires intensive multidisciplinary management to mitigate risks of pre-eclampsia and preterm delivery. Careful monitoring of maternal blood pressure and proteinuria is essential throughout the gestation period. Obstetricians and nephrologists should coordinate care to ensure optimal maternal and foetal outcomes. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Glomerular Disease",
+    "Systemic Hypertension",
+    "Diabetic Complications"
+   ],
+   "clinical": [
+    "Proteinuria Presentation",
+    "Maternal Hypertension",
+    "Renal Dysfunction"
+   ],
+   "diagnosis": [
+    "Laboratory Evaluation",
+    "Imaging Assessment",
+    "Obstetric Monitoring"
+   ],
+   "treatment": [
+    "Antihypertensive Therapy",
+    "Multidisciplinary Care",
+    "Supportive Management"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP9-calcineurin-inhibitor-nephrotoxicity",
+  "name": "Calcineurin inhibitor nephrotoxicity",
+  "etiology": [
+   "{{Tacrolimus exposure}}",
+   "{{Cyclosporine exposure}}",
+   "{{Intrarenal vasoconstriction}}"
+  ],
+  "pathogenesis": "{{Calcineurin inhibitors induce afferent arteriolar vasoconstriction through the activation of the sympathetic nervous system and the renin-angiotensin-aldosterone axis. This mechanism reduces glomerular capillary pressure leading to acute functional impairment and potential ischaemic injury. Prolonged exposure can trigger chronic structural changes including interstitial fibrosis and tubular atrophy.}}",
+  "morphology": "{{Acute toxicity is often characterised by isometric vacuolisation of the proximal tubular epithelial cells. Chronic changes include a pattern of striped interstitial fibrosis and tubular atrophy reflecting chronic ischaemia of the renal parenchyma. Arteriolopathy featuring hyaline deposits and medial thickening is frequently observed in the afferent arterioles.}}",
+  "clinicalFeatures": "{{The condition typically presents as an unexplained rise in serum creatinine in a patient receiving immunosuppressive therapy. Patients may manifest systemic hypertension and hyperkalaemia due to impaired distal tubular potassium excretion. Red flags include sudden onset of oliguria or overt signs of transplant dysfunction if the patient is a graft recipient.}}",
+  "diagnosis": "{{Diagnosis is primarily based on clinical suspicion supported by the monitoring of trough levels of the culprit medication in the blood. Renal biopsy remains the gold standard to differentiate toxicity from other causes of graft injury such as rejection. Investigations should also rule out volume depletion or concurrent use of nephrotoxic antibiotics.}}",
+  "treatment": "{{The primary strategy is the reduction or cessation of the offending calcineurin inhibitor or switching to an alternative class such as an antiproliferative agent. Close monitoring of renal function and blood pressure is required during the dose adjustment phase. Supportive measures include optimising fluid status and withdrawing any other nephrotoxic agents that may be contributing to the insult.}}",
+  "management": "{{Clinical management necessitates balancing the risk of graft rejection against the risk of ongoing renal injury. Therapeutic drug monitoring is essential to ensure that the patient remains within a target range that minimises toxicity while preserving immunosuppressive efficacy. Frequent communication between transplant teams and pharmacists is vital to prevent medication errors. Needs-review.}}",
+  "prognosis": "{{If identified early and managed by dose reduction, the functional impairment associated with acute toxicity is often reversible. Chronic nephrotoxicity can lead to permanent structural damage and a progressive loss of renal function over time. Careful long term surveillance is required to preserve the lifespan of the transplanted organ. Needs-review.}}",
+  "notes": "{{Calcineurin inhibitor therapy is associated with structural changes in the renal parenchyma that may lead to progressive functional decline. Chronic exposure often manifests as interstitial fibrosis and tubular atrophy within the graft or native kidney. Regular histological evaluation or non-invasive markers are necessary to distinguish this drug effect from transplant rejection. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Immunosuppressive Therapy",
+    "Arteriolar Vasoconstriction",
+    "Drug Interaction"
+   ],
+   "clinical": [
+    "Rising Creatinine",
+    "Systemic Hypertension",
+    "Renal Graft Dysfunction"
+   ],
+   "diagnosis": [
+    "Trough Level Monitoring",
+    "Renal Histopathology",
+    "Biopsy Analysis"
+   ],
+   "treatment": [
+    "Dose Adjustment",
+    "Drug Substitution",
+    "Supportive Care"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP9-cystinosis",
+  "name": "Cystinosis",
+  "etiology": [
+   "{{Autosomal recessive CTNS gene mutations}}",
+   "{{Lysosomal cystine transporter deficiency}}",
+   "{{Intracellular cystine accumulation}}"
+  ],
+  "pathogenesis": "{{Mutations in the CTNS gene lead to functional deficiency of cystinosin, a specific lysosomal membrane transporter responsible for cystine efflux. Intralysosomal cystine accumulates and forms poorly soluble crystals within various tissues, particularly the proximal renal tubular cells. The resulting cellular injury triggers oxidative stress, mitochondrial dysfunction, accelerated apoptosis, and progressive renal Fanconi syndrome. Ongoing tissue crystal deposition eventually causes widespread organ damage including end-stage renal disease, hypothyroidism, and corneal pathology.}}",
+  "morphology": "{{Renal biopsy demonstrates prominent hexagonal or polyhedral cystine crystals within lysosomes of interstitial macrophages and tubular epithelial cells. Proximal tubules show marked atrophy, loss of brush borders, and characteristic swan-neck deformities at the glomerulotubular junction. Cornea and interstitial ocular tissues exhibit widespread birefringent crystal deposition visible under slit-lamp examination. Advanced cases show interstitial fibrosis, glomerulosclerosis, and multinucleated podocytes.}}",
+  "clinicalFeatures": "{{Infants typically present with failure to thrive, severe polyuria, polydipsia, and features of renal Fanconi syndrome such as hypokalaemic metabolic acidosis and rickets. Photophobia, corneal irritation, and blepharospasm emerge as corneal cystine crystals accumulate during early childhood. Untreated patients develop progressive growth retardation, muscle weakness, and features of systemic involvement including hypothyroidism and delayed puberty. Progression to end-stage renal disease occurs within the first decade of life if therapy is not initiated.}}",
+  "diagnosis": "{{Diagnosis is confirmed by measuring elevated cystine concentrations within isolated polymorphonuclear leucocytes. Slit-lamp biomicroscopy reveals pathognomonic corneal cystine crystals that typically appear after the first year of life. Laboratory investigations show characteristic renal Fanconi syndrome findings including glucosuria, generalised aminoaciduria, phosphaturia, and metabolic acidosis. Molecular genetic testing identifying biallelic pathogenic variants in the CTNS gene provides definitive verification.}}",
+  "treatment": "{{Targeted medical therapy relies on oral cysteamine bitartrate to reduce intracellular cystine accumulation by forming mixed disulphides that exit lysosomes. Ophthalmic cysteamine drops are required to clear corneal crystals and relieve photophobia, as systemic cysteamine does not penetrate the avascular cornea. Supportive treatment includes aggressive replacement of fluid, electrolytes, bicarbonate, phosphate, and active vitamin D analogues to manage Fanconi syndrome and rickets. Paediatric kidney transplantation is indicated for progressive end-stage renal disease and prevents recurrence in the graft.}}",
+  "management": "{{Long-term management requires regular monitoring of leucocyte cystine levels to ensure therapeutic suppression and optimise oral dosing intervals. Routine clinical evaluations must assess renal function, electrolyte balance, growth parameters, and thyroid function to prompt timely hormone replacement. Multidisciplinary monitoring involves ophthalmology examinations, nutritional support, and screening for neuromuscular or endocrine complications. Adherence support is vital due to strict administration timing and potential gastrointestinal adverse effects.}}",
+  "prognosis": "{{Early initiation of cystine-depleting therapy significantly delays the progression to end-stage renal failure and improves linear growth. Renal transplantation offers excellent long-term graft survival, as the underlying genetic defect does not recur in donor tissue. However, non-renal extrarenal complications, such as distal myopathy, encephalopathy, and diabetes mellitus, may still develop in later adult life. Overall life expectancy has markedly improved with modern cysteamine regimens and kidney replacement options.}}",
+  "notes": "{{Infantile nephropathic cystinosis represents the most severe and common clinical form of the disorder. Delayed diagnosis leads to irreversible renal damage and profound growth failure before nephropathy is recognised. Continuous lifelong therapy is mandatory even following successful renal transplantation. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Autosomal Recessive Mutation",
+    "Lysosomal Transporter Defect",
+    "Gene Mutation"
+   ],
+   "clinical": [
+    "Renal Fanconi Syndrome",
+    "Photophobia And Rickets",
+    "Failure To Thrive"
+   ],
+   "diagnosis": [
+    "Leucocyte Cystine Level",
+    "Slit Lamp Examination",
+    "Gene Variant Analysis"
+   ],
+   "treatment": [
+    "Cysteamine Depleting Therapy",
+    "Electrolyte Replacement",
+    "Renal Transplantation"
+   ]
+  },
+  "population": "paediatric"
  }
 ]
