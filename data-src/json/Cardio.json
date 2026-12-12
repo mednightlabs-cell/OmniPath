@@ -9444,5 +9444,685 @@
    ]
   },
   "population": "adult"
+ },
+ {
+  "id": "EXP7-rheumatic-aortic-stenosis",
+  "name": "Rheumatic aortic stenosis",
+  "etiology": [
+   "{{Group A streptococcal infection}}",
+   "{{Repeated rheumatic fever episodes}}",
+   "{{Chronic autoimmune inflammation}}"
+  ],
+  "pathogenesis": "{{Recurrent immune-mediated attacks trigger progressive scarring and fibrosis of the aortic valve cusps. Chronic inflammation leads to leaflet thickening, calcification, and commissural fusion over many years. This structural fixed obstruction progressively restricts left ventricular outflow, causing compensatory myocardial hypertrophy.}}",
+  "morphology": "{{The aortic valve leaflets show diffuse fibrosis, calcific nodules, and distinct fusion of the commissures. Unlike degenerative calcific aortic stenosis, rheumatic disease frequently involves fusion of the valve commissures and is typically associated with rheumatic mitral valve disease. The left ventricular wall displays marked concentric hypertrophy due to chronic pressure overload.}}",
+  "clinicalFeatures": "{{Patients often remain asymptomatic for decades until the orifice area narrows critically or heart failure develops. Presenting complaints include exertional dyspnoea, effort-induced chest pain, and syncope on exertion, which serve as crucial red flags. Examination typically reveals a harsh crescendo-decrescendo systolic ejection murmur radiating to the carotids alongside a diminished second heart sound.}}",
+  "diagnosis": "{{Transthoracic echocardiography is the primary imaging modality to confirm restricted leaflet opening, commissural fusion, and elevated transvalvular gradients. Electrocardiography frequently shows signs of left ventricular hypertrophy with secondary repolarisation abnormalities. Chest radiography may demonstrate left ventricular enlargement and post-stenotic dilatation of the ascending aorta.}}",
+  "treatment": "{{Medical management focuses on controlling symptoms and treating heart failure using diuretics and guideline-directed medical therapy. Definitive intervention requires surgical aortic valve replacement or transcatheter aortic valve implantation once severe symptoms or left ventricular dysfunction manifest. Prophylactic long-term antibiotic therapy is indicated to prevent recurrent rheumatic fever attacks.}}",
+  "management": "{{Regular clinical follow-up and serial echocardiographic surveillance are essential to monitor left ventricular function and gradient progression. Patients must be educated to report new symptoms promptly and avoid strenuous competitive exertion. Multidisciplinary heart team evaluation is necessary to determine the optimal timing and modality for valve intervention.}}",
+  "prognosis": "{{The prognosis is generally favourable during the long asymptomatic latent phase but deteriorates rapidly once classic symptoms appear. Untreated symptomatic severe stenosis carries a high mortality rate within a few years of presentation. Successful valve replacement significantly relieves symptoms and improves long-term survival rates, provided irreversible myocardial damage has not occurred.}}",
+  "notes": "{{Rheumatic aortic stenosis rarely occurs in complete isolation and is almost invariably accompanied by rheumatic mitral valve involvement. Distinguishing rheumatic aetiology from degenerative calcific disease guides appropriate secondary rheumatic fever prophylaxis in younger cohorts. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Streptococcal Infection",
+    "Rheumatic Fever",
+    "Autoimmune Inflammation"
+   ],
+   "clinical": [
+    "Exertional Dyspnoea",
+    "Ejection Murmur",
+    "Heart Failure"
+   ],
+   "diagnosis": [
+    "Echocardiography",
+    "Electrocardiography",
+    "Chest Radiography"
+   ],
+   "treatment": [
+    "Valve Replacement",
+    "Diuretic Therapy",
+    "Antibiotic Prophylaxis"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP7-rheumatic-aortic-stenosis-PAEDS",
+  "name": "Rheumatic aortic stenosis",
+  "etiology": [
+   "{{Group A streptococcal infection}}",
+   "{{Repeated rheumatic fever episodes}}",
+   "{{Chronic autoimmune inflammation}}"
+  ],
+  "pathogenesis": "{{Recurrent immune-mediated attacks trigger progressive scarring and fibrosis of the aortic valve cusps. Chronic inflammation leads to leaflet thickening, calcification, and commissural fusion over many years. This structural fixed obstruction progressively restricts left ventricular outflow, causing compensatory myocardial hypertrophy.}}",
+  "morphology": "{{The aortic valve leaflets show diffuse fibrosis, calcific nodules, and distinct fusion of the commissures. Unlike degenerative calcific aortic stenosis, rheumatic disease frequently involves fusion of the valve commissures and is typically associated with rheumatic mitral valve disease. The left ventricular wall displays marked concentric hypertrophy due to chronic pressure overload.}}",
+  "clinicalFeatures": "{{Patients often remain asymptomatic for decades until the orifice area narrows critically or heart failure develops. Presenting complaints include exertional dyspnoea, effort-induced chest pain, and syncope on exertion, which serve as crucial red flags. Examination typically reveals a harsh crescendo-decrescendo systolic ejection murmur radiating to the carotids alongside a diminished second heart sound.}}",
+  "diagnosis": "{{Transthoracic echocardiography is the primary imaging modality to confirm restricted leaflet opening, commissural fusion, and elevated transvalvular gradients. Electrocardiography frequently shows signs of left ventricular hypertrophy with secondary repolarisation abnormalities. Chest radiography may demonstrate left ventricular enlargement and post-stenotic dilatation of the ascending aorta.}}",
+  "treatment": "{{Medical management focuses on controlling symptoms and treating heart failure using diuretics and guideline-directed medical therapy. Definitive intervention requires surgical aortic valve replacement or transcatheter aortic valve implantation once severe symptoms or left ventricular dysfunction manifest. Prophylactic long-term antibiotic therapy is indicated to prevent recurrent rheumatic fever attacks.}}",
+  "management": "{{Regular clinical follow-up and serial echocardiographic surveillance are essential to monitor left ventricular function and gradient progression. Patients must be educated to report new symptoms promptly and avoid strenuous competitive exertion. Multidisciplinary heart team evaluation is necessary to determine the optimal timing and modality for valve intervention.}}",
+  "prognosis": "{{The prognosis is generally favourable during the long asymptomatic latent phase but deteriorates rapidly once classic symptoms appear. Untreated symptomatic severe stenosis carries a high mortality rate within a few years of presentation. Successful valve replacement significantly relieves symptoms and improves long-term survival rates, provided irreversible myocardial damage has not occurred.}}",
+  "notes": "{{Rheumatic aortic stenosis rarely occurs in complete isolation and is almost invariably accompanied by rheumatic mitral valve involvement. Distinguishing rheumatic aetiology from degenerative calcific disease guides appropriate secondary rheumatic fever prophylaxis in younger cohorts. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Streptococcal Infection",
+    "Rheumatic Fever",
+    "Autoimmune Inflammation"
+   ],
+   "clinical": [
+    "Exertional Dyspnoea",
+    "Ejection Murmur",
+    "Heart Failure"
+   ],
+   "diagnosis": [
+    "Echocardiography",
+    "Electrocardiography",
+    "Chest Radiography"
+   ],
+   "treatment": [
+    "Valve Replacement",
+    "Diuretic Therapy",
+    "Antibiotic Prophylaxis"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP7-rheumatic-aortic-regurgitation",
+  "name": "Rheumatic aortic regurgitation",
+  "etiology": [
+   "{{Group A streptococcal pharyngitis}}",
+   "{{Acute rheumatic fever}}",
+   "{{Chronic valvular inflammation}}"
+  ],
+  "pathogenesis": "{{Inflammatory damage from rheumatic fever causes fibrous thickening, retraction, and distortion of the aortic valve leaflets. These structural alterations prevent proper leaflet coaptation during diastole, causing blood to flow backward into the left ventricle. The resulting volume overload induces eccentric left ventricular hypertrophy and chamber dilatation over time.}}",
+  "morphology": "{{The aortic cusps appear thickened, shrunken, and deformed, preventing complete closure of the valve orifice. Commissural fusion and calcification may also be present, often accompanied by changes in the mitral and other cardiac valves. The left ventricle exhibits significant eccentric hypertrophy and pronounced internal chamber dilatation.}}",
+  "clinicalFeatures": "{{Patients may tolerate chronic volume overload for years before developing fatigue, palpitations, or left-sided heart failure. Physical examination reveals characteristic peripheral signs of severe run-off, such as a wide pulse pressure and a high-pitched early diastolic decrescendo murmur. Progressive dyspnoea on exertion and orthopnoea signal decompensation and require urgent evaluation.}}",
+  "diagnosis": "{{Colour Doppler echocardiography is indispensable for visualising the regurgitant jet and quantifying the severity of volume overload. Cardiac magnetic resonance imaging provides precise assessment of ventricular volumes, ejection fraction, and regurgitant fraction when echocardiography is inconclusive. Electrocardiography demonstrates signs of left ventricular volume overload and chamber enlargement.}}",
+  "treatment": "{{Medical therapy employs vasodilators and heart failure medications to reduce afterload and improve forward cardiac output. Definitive management relies on surgical aortic valve repair or replacement before irreversible myocardial dysfunction develops. Continuous secondary antibiotic prophylaxis is mandatory to prevent recurrent streptococcal infections and further rheumatic damage.}}",
+  "management": "{{Lifelong clinical monitoring with periodic echocardiographic assessments is crucial to track left ventricular dimensions and systolic function. Lifestyle modifications, including the restriction of heavy isometric exertion, are recommended for individuals with significant regurgitation. Close coordination between cardiology and cardiothoracic surgery teams ensures timely intervention before permanent myocardial damage ensues.}}",
+  "prognosis": "{{The long-term outlook remains favourable during the compensated phase of chronic volume overload. Once symptoms of heart failure or objective signs of ventricular dysfunction appear, the prognosis declines without surgical intervention. Timely valve replacement successfully reverses ventricular remodelling and restores normal life expectancy in the majority of patients.}}",
+  "notes": "{{Rheumatic aortic regurgitation frequently coexists with rheumatic mitral stenosis or regurgitation, creating complex multi-valve pathology. Differentiation from congenital bicuspid valve disease or infective endocarditis is vital for accurate management. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Streptococcal Pharyngitis",
+    "Rheumatic Fever",
+    "Valvular Inflammation"
+   ],
+   "clinical": [
+    "Diastolic Murmur",
+    "Wide Pulse Pressure",
+    "Volume Overload"
+   ],
+   "diagnosis": [
+    "Doppler Echocardiography",
+    "Cardiac MRI",
+    "Electrocardiography"
+   ],
+   "treatment": [
+    "Vasodilator Therapy",
+    "Surgical Replacement",
+    "Secondary Prophylaxis"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP7-rheumatic-aortic-regurgitation-PAEDS",
+  "name": "Rheumatic aortic regurgitation",
+  "etiology": [
+   "{{Group A streptococcal pharyngitis}}",
+   "{{Acute rheumatic fever}}",
+   "{{Chronic valvular inflammation}}"
+  ],
+  "pathogenesis": "{{Inflammatory damage from rheumatic fever causes fibrous thickening, retraction, and distortion of the aortic valve leaflets. These structural alterations prevent proper leaflet coaptation during diastole, causing blood to flow backward into the left ventricle. The resulting volume overload induces eccentric left ventricular hypertrophy and chamber dilatation over time.}}",
+  "morphology": "{{The aortic cusps appear thickened, shrunken, and deformed, preventing complete closure of the valve orifice. Commissural fusion and calcification may also be present, often accompanied by changes in the mitral and other cardiac valves. The left ventricle exhibits significant eccentric hypertrophy and pronounced internal chamber dilatation.}}",
+  "clinicalFeatures": "{{Patients may tolerate chronic volume overload for years before developing fatigue, palpitations, or left-sided heart failure. Physical examination reveals characteristic peripheral signs of severe run-off, such as a wide pulse pressure and a high-pitched early diastolic decrescendo murmur. Progressive dyspnoea on exertion and orthopnoea signal decompensation and require urgent evaluation.}}",
+  "diagnosis": "{{Colour Doppler echocardiography is indispensable for visualising the regurgitant jet and quantifying the severity of volume overload. Cardiac magnetic resonance imaging provides precise assessment of ventricular volumes, ejection fraction, and regurgitant fraction when echocardiography is inconclusive. Electrocardiography demonstrates signs of left ventricular volume overload and chamber enlargement.}}",
+  "treatment": "{{Medical therapy employs vasodilators and heart failure medications to reduce afterload and improve forward cardiac output. Definitive management relies on surgical aortic valve repair or replacement before irreversible myocardial dysfunction develops. Continuous secondary antibiotic prophylaxis is mandatory to prevent recurrent streptococcal infections and further rheumatic damage.}}",
+  "management": "{{Lifelong clinical monitoring with periodic echocardiographic assessments is crucial to track left ventricular dimensions and systolic function. Lifestyle modifications, including the restriction of heavy isometric exertion, are recommended for individuals with significant regurgitation. Close coordination between cardiology and cardiothoracic surgery teams ensures timely intervention before permanent myocardial damage ensues.}}",
+  "prognosis": "{{The long-term outlook remains favourable during the compensated phase of chronic volume overload. Once symptoms of heart failure or objective signs of ventricular dysfunction appear, the prognosis declines without surgical intervention. Timely valve replacement successfully reverses ventricular remodelling and restores normal life expectancy in the majority of patients.}}",
+  "notes": "{{Rheumatic aortic regurgitation frequently coexists with rheumatic mitral stenosis or regurgitation, creating complex multi-valve pathology. Differentiation from congenital bicuspid valve disease or infective endocarditis is vital for accurate management. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Streptococcal Pharyngitis",
+    "Rheumatic Fever",
+    "Valvular Inflammation"
+   ],
+   "clinical": [
+    "Diastolic Murmur",
+    "Wide Pulse Pressure",
+    "Volume Overload"
+   ],
+   "diagnosis": [
+    "Doppler Echocardiography",
+    "Cardiac MRI",
+    "Electrocardiography"
+   ],
+   "treatment": [
+    "Vasodilator Therapy",
+    "Surgical Replacement",
+    "Secondary Prophylaxis"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP7-rheumatic-tricuspid-stenosis",
+  "name": "Rheumatic tricuspid stenosis",
+  "etiology": [
+   "{{Rheumatic fever sequelae}}",
+   "{{Group A streptococcal infection}}",
+   "{{Autoimmune valvulitis}}"
+  ],
+  "pathogenesis": "{{Recurrent rheumatic fever triggers an autoimmune response causing chronic inflammation of the tricuspid valve leaflets. This leads to progressive commissural fusion, leaflet thickening, and shortening of the subvalvular apparatus. Consequently, right atrial outflow is obstructed, resulting in systemic venous congestion and elevated right atrial pressures.}}",
+  "morphology": "{{The tricuspid valve displays characteristic leaflet thickening, commissural fusion, and shortening with chordae tendineae thickening and tethering. The orifice is reduced to a narrow 'fish-mouth' opening, typically accompanied by varying degrees of tricuspid regurgitation. Dilatation of the right atrium is uniformly present alongside normal or small left heart chambers.}}",
+  "clinicalFeatures": "{{Patients frequently present with fatigue, peripheral oedema, and right upper quadrant discomfort due to congestive hepatomegaly. On auscultation, a diastolic rumble with presystolic accentuation is audible along the left lower sternal border, often intensifying during inspiration. Red flags include severe refractory ascites, progressive hepatic dysfunction, and signs of low cardiac output syndrome.}}",
+  "diagnosis": "{{Transthoracic echocardiography establishes the diagnosis by demonstrating leaflet restriction, mean diastolic gradients, and restricted valve opening area. Electrocardiography may show right atrial enlargement without evidence of right ventricular hypertrophy if isolated. Chest radiography typically reveals prominent right atrial borders and superior vena cava dilatation in the absence of left atrial enlargement.}}",
+  "treatment": "{{Medical management involves sodium restriction and loop diuretics to alleviate systemic congestion and peripheral oedema. Symptomatic or severe disease requires surgical intervention such as commissurotomy, valve repair, or valve replacement using bioprosthetic or mechanical valves. Anticoagulation therapy is indicated for patients with associated atrial fibrillation or mechanical valve replacements.}}",
+  "management": "{{Regular clinical follow-up includes serial echocardiographic assessments to monitor transvalvular gradients and right ventricular function. Patients require rigorous education regarding symptom recognition, dietary salt restriction, and adherence to prescribed heart failure medications. Prophylactic antibiotic regimens are considered for the prevention of recurrent rheumatic fever depending on patient age and risk factors.}}",
+  "prognosis": "{{Long-term outlook depends heavily on the severity of the obstruction, the extent of associated multi-valve disease, and right ventricular function. Surgical correction can significantly relieve symptoms and improve exercise capacity, though residual right-sided heart failure may persist. Advanced disease complicated by severe hepatic fibrosis or irreversible right ventricular failure carries a guarded outlook. Needs-review.}}",
+  "notes": "{{Careful differentiation from functional tricuspid stenosis or mixed lesions is essential to guide appropriate surgical timing. Concomitant mitral and aortic valve lesions from the same rheumatic process must be systematically evaluated. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Rheumatic Fever",
+    "Streptococcal Infection",
+    "Valvular Inflammation"
+   ],
+   "clinical": [
+    "Systemic Congestion",
+    "Diastolic Murmur",
+    "Peripheral Oedema"
+   ],
+   "diagnosis": [
+    "Echocardiography",
+    "Electrocardiography",
+    "Chest Radiography"
+   ],
+   "treatment": [
+    "Diuretic Therapy",
+    "Valvular Surgery",
+    "Anticoagulation"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP7-rheumatic-tricuspid-stenosis-PAEDS",
+  "name": "Rheumatic tricuspid stenosis",
+  "etiology": [
+   "{{Rheumatic fever sequelae}}",
+   "{{Group A streptococcal infection}}",
+   "{{Autoimmune valvulitis}}"
+  ],
+  "pathogenesis": "{{Recurrent rheumatic fever triggers an autoimmune response causing chronic inflammation of the tricuspid valve leaflets. This leads to progressive commissural fusion, leaflet thickening, and shortening of the subvalvular apparatus. Consequently, right atrial outflow is obstructed, resulting in systemic venous congestion and elevated right atrial pressures.}}",
+  "morphology": "{{The tricuspid valve displays characteristic leaflet thickening, commissural fusion, and shortening with chordae tendineae thickening and tethering. The orifice is reduced to a narrow 'fish-mouth' opening, typically accompanied by varying degrees of tricuspid regurgitation. Dilatation of the right atrium is uniformly present alongside normal or small left heart chambers.}}",
+  "clinicalFeatures": "{{Patients frequently present with fatigue, peripheral oedema, and right upper quadrant discomfort due to congestive hepatomegaly. On auscultation, a diastolic rumble with presystolic accentuation is audible along the left lower sternal border, often intensifying during inspiration. Red flags include severe refractory ascites, progressive hepatic dysfunction, and signs of low cardiac output syndrome.}}",
+  "diagnosis": "{{Transthoracic echocardiography establishes the diagnosis by demonstrating leaflet restriction, mean diastolic gradients, and restricted valve opening area. Electrocardiography may show right atrial enlargement without evidence of right ventricular hypertrophy if isolated. Chest radiography typically reveals prominent right atrial borders and superior vena cava dilatation in the absence of left atrial enlargement.}}",
+  "treatment": "{{Medical management involves sodium restriction and loop diuretics to alleviate systemic congestion and peripheral oedema. Symptomatic or severe disease requires surgical intervention such as commissurotomy, valve repair, or valve replacement using bioprosthetic or mechanical valves. Anticoagulation therapy is indicated for patients with associated atrial fibrillation or mechanical valve replacements.}}",
+  "management": "{{Regular clinical follow-up includes serial echocardiographic assessments to monitor transvalvular gradients and right ventricular function. Patients require rigorous education regarding symptom recognition, dietary salt restriction, and adherence to prescribed heart failure medications. Prophylactic antibiotic regimens are considered for the prevention of recurrent rheumatic fever depending on patient age and risk factors.}}",
+  "prognosis": "{{Long-term outlook depends heavily on the severity of the obstruction, the extent of associated multi-valve disease, and right ventricular function. Surgical correction can significantly relieve symptoms and improve exercise capacity, though residual right-sided heart failure may persist. Advanced disease complicated by severe hepatic fibrosis or irreversible right ventricular failure carries a guarded outlook. Needs-review.}}",
+  "notes": "{{Careful differentiation from functional tricuspid stenosis or mixed lesions is essential to guide appropriate surgical timing. Concomitant mitral and aortic valve lesions from the same rheumatic process must be systematically evaluated. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Rheumatic Fever",
+    "Streptococcal Infection",
+    "Valvular Inflammation"
+   ],
+   "clinical": [
+    "Systemic Congestion",
+    "Diastolic Murmur",
+    "Peripheral Oedema"
+   ],
+   "diagnosis": [
+    "Echocardiography",
+    "Electrocardiography",
+    "Chest Radiography"
+   ],
+   "treatment": [
+    "Diuretic Therapy",
+    "Valvular Surgery",
+    "Anticoagulation"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP7-aortic-root-dilatation",
+  "name": "Aortic root dilatation",
+  "etiology": [
+   "{{Connective tissue disorders}}",
+   "{{Chronic systemic hypertension}}",
+   "{{Bicuspid aortic valve}}"
+  ],
+  "pathogenesis": "{{Weakening of the aortic media occurs through cystic medial degeneration, smooth muscle cell loss, and degradation of elastic fibres. Haemodynamic wall stress and turbulent flow exacerbate structural failure, causing progressive outward expansion of the aortic root. This structural remodeling can ultimately lead to aortic regurgitation, dissection, or aneurysm rupture.}}",
+  "morphology": "{{The aortic root demonstrates localized or diffuse aneurysmal expansion involving the sinuses of Valsalva and sinotubular junction. Histological examination reveals disruption of elastic lamellae, accumulation of basophilic ground substance, and smooth muscle apoptosis. The surrounding adventitia may show signs of chronic inflammatory infiltration and fibrosis.}}",
+  "clinicalFeatures": "{{Most individuals remain asymptomatic until significant enlargement, acute dissection, or severe aortic regurgitation develops. Presentations can include chest or back pain, a diastolic murmur of aortic regurgitation, or features of heart failure. Red flags include sudden tearing chest pain radiating to the back, pulse deficits, and acute hemodynamic collapse.}}",
+  "diagnosis": "{{Transthoracic and transoesophageal echocardiography provide accurate measurement of aortic root diameters across the sinuses of Valsalva. Computed tomography angiography or magnetic resonance imaging offers detailed three-dimensional visualization of the entire aorta to detect aneurysms or dissection flaps. Genetic testing is often incorporated when inherited connective tissue syndromes are suspected clinically.}}",
+  "treatment": "{{Medical management focuses on blood pressure control using beta-blockers or angiotensin receptor blockers to reduce aortic wall stress. Surgical intervention involving root replacement or valve-sparing techniques is indicated when dimensions exceed established safety thresholds. Emergency surgical repair is mandatory if acute aortic dissection or rapid expansion is documented.}}",
+  "management": "{{Surveillance involves serial imaging at regular intervals to monitor the rate of aortic root expansion. Patients are advised to avoid heavy isometric lifting, competitive contact sports, and uncontrolled hypertension. Multidisciplinary care involving cardiology and cardiothoracic surgery ensures timely planning for prophylactic surgical intervention.}}",
+  "prognosis": "{{Prognosis varies depending on the underlying aetiology, rate of root expansion, and promptness of medical or surgical intervention. Elective surgical repair carries a low procedural risk and prevents fatal complications like rupture or dissection. Untreated progressive aneurysms bear a high mortality rate due to catastrophic vascular events. Needs-review.}}",
+  "notes": "{{Family screening is strongly recommended when a genetic or inherited connective tissue disorder is identified. Blood pressure management remains a cornerstone of therapy regardless of baseline surgical candidacy. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Connective Tissue Disease",
+    "Systemic Hypertension",
+    "Congenital Anomaly"
+   ],
+   "clinical": [
+    "Aortic Murmur",
+    "Chest Pain",
+    "Asymptomatic Aneurysm"
+   ],
+   "diagnosis": [
+    "Echocardiography",
+    "Computed Tomography",
+    "Magnetic Resonance"
+   ],
+   "treatment": [
+    "Blood Pressure Control",
+    "Surgical Replacement",
+    "Imaging Surveillance"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP7-aortic-root-dilatation-PAEDS",
+  "name": "Aortic root dilatation",
+  "etiology": [
+   "{{Connective tissue disorders}}",
+   "{{Chronic systemic hypertension}}",
+   "{{Bicuspid aortic valve}}"
+  ],
+  "pathogenesis": "{{Weakening of the aortic media occurs through cystic medial degeneration, smooth muscle cell loss, and degradation of elastic fibres. Haemodynamic wall stress and turbulent flow exacerbate structural failure, causing progressive outward expansion of the aortic root. This structural remodeling can ultimately lead to aortic regurgitation, dissection, or aneurysm rupture.}}",
+  "morphology": "{{The aortic root demonstrates localized or diffuse aneurysmal expansion involving the sinuses of Valsalva and sinotubular junction. Histological examination reveals disruption of elastic lamellae, accumulation of basophilic ground substance, and smooth muscle apoptosis. The surrounding adventitia may show signs of chronic inflammatory infiltration and fibrosis.}}",
+  "clinicalFeatures": "{{Most individuals remain asymptomatic until significant enlargement, acute dissection, or severe aortic regurgitation develops. Presentations can include chest or back pain, a diastolic murmur of aortic regurgitation, or features of heart failure. Red flags include sudden tearing chest pain radiating to the back, pulse deficits, and acute hemodynamic collapse.}}",
+  "diagnosis": "{{Transthoracic and transoesophageal echocardiography provide accurate measurement of aortic root diameters across the sinuses of Valsalva. Computed tomography angiography or magnetic resonance imaging offers detailed three-dimensional visualization of the entire aorta to detect aneurysms or dissection flaps. Genetic testing is often incorporated when inherited connective tissue syndromes are suspected clinically.}}",
+  "treatment": "{{Medical management focuses on blood pressure control using beta-blockers or angiotensin receptor blockers to reduce aortic wall stress. Surgical intervention involving root replacement or valve-sparing techniques is indicated when dimensions exceed established safety thresholds. Emergency surgical repair is mandatory if acute aortic dissection or rapid expansion is documented.}}",
+  "management": "{{Surveillance involves serial imaging at regular intervals to monitor the rate of aortic root expansion. Patients are advised to avoid heavy isometric lifting, competitive contact sports, and uncontrolled hypertension. Multidisciplinary care involving cardiology and cardiothoracic surgery ensures timely planning for prophylactic surgical intervention.}}",
+  "prognosis": "{{Prognosis varies depending on the underlying aetiology, rate of root expansion, and promptness of medical or surgical intervention. Elective surgical repair carries a low procedural risk and prevents fatal complications like rupture or dissection. Untreated progressive aneurysms bear a high mortality rate due to catastrophic vascular events. Needs-review.}}",
+  "notes": "{{Family screening is strongly recommended when a genetic or inherited connective tissue disorder is identified. Blood pressure management remains a cornerstone of therapy regardless of baseline surgical candidacy. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Connective Tissue Disease",
+    "Systemic Hypertension",
+    "Congenital Anomaly"
+   ],
+   "clinical": [
+    "Aortic Murmur",
+    "Chest Pain",
+    "Asymptomatic Aneurysm"
+   ],
+   "diagnosis": [
+    "Echocardiography",
+    "Computed Tomography",
+    "Magnetic Resonance"
+   ],
+   "treatment": [
+    "Blood Pressure Control",
+    "Surgical Replacement",
+    "Imaging Surveillance"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP7-sinus-of-valsalva-aneurysm",
+  "name": "Sinus of Valsalva aneurysm",
+  "etiology": [
+   "{{Congenital weakness of the aortic wall}}",
+   "{{Atherosclerosis and chronic hypertension}}",
+   "{{Connective tissue disorders like Marfan syndrome}}"
+  ],
+  "pathogenesis": "{{Defective elastic tissue within the aortic media leads to progressive dilation of the aortic sinus under systemic arterial pressure. This pouching most commonly involves the right coronary sinus and can eventually dissect or rupture into adjacent cardiac chambers. The resulting intracardiac shunt causes volume overload and haemodynamic instability.}}",
+  "morphology": "{{Gross examination reveals a localized windsock-like pouch arising from one of the aortic sinuses, most frequently protruding into the right ventricle or right atrium. Histological evaluation shows degeneration of elastic fibres and smooth muscle cells within the aortic wall, accompanied by medial attenuation and fibrosis.}}",
+  "clinicalFeatures": "{{Unruptured aneurysms are frequently asymptomatic and discovered incidentally during imaging for unrelated conditions. Ruptured aneurysms present with sudden onset of chest pain, continuous heart murmur, and progressive symptoms of heart failure. Red flags include severe dyspnoea, acute circulatory collapse, and profound hypotension.}}",
+  "diagnosis": "{{Transthoracic and transoesophageal echocardiography serve as primary imaging modalities to visualize the aneurysmal sac and assess chamber involvement. Computed tomography angiography and magnetic resonance imaging provide detailed anatomical delineation of the aortic root and fistula tract. Cardiac catheterisation confirms shunt severity and rules out coronary artery disease.}}",
+  "treatment": "{{Surgical repair via cardiopulmonary bypass remains the definitive treatment, involving resection of the aneurysm and primary closure or patch grafting of the defect. Concomitant aortic valve replacement or repair may be performed if the valve is significantly compromised. Medical management focuses on controlling blood pressure using beta-blockers and managing heart failure symptoms.}}",
+  "management": "{{Postoperative care requires intensive monitoring in a specialized cardiac unit to stabilise haemodynamics and manage fluid balance. Long-term follow-up involves serial echocardiographic evaluations to monitor aortic root dimensions and detect any residual shunts or recurrent aneurysms. Patients are advised to avoid strenuous physical exertion until cleared by their cardiologist.}}",
+  "prognosis": "{{Prognosis is generally excellent following successful surgical intervention, with low long-term mortality and restoration of normal cardiac function. Untreated ruptured aneurysms carry a very high mortality rate due to rapid progression to intractable heart failure or cardiac tamponade. Timely diagnosis and repair dramatically improve overall survival and quality of life.}}",
+  "notes": "{{Careful intraoperative transoesophageal echocardiography is essential to guide the surgical team and ensure complete obliteration of the fistulous tract. Genetic counselling should be offered when an underlying connective tissue disorder is suspected. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Congenital Wall Weakness",
+    "Connective Tissue Disease",
+    "Atherosclerotic Degeneration"
+   ],
+   "clinical": [
+    "Continuous Heart Murmur",
+    "Acute Chest Pain",
+    "Progressive Heart Failure"
+   ],
+   "diagnosis": [
+    "Transoesophageal Echocardiography",
+    "Computed Tomography Angiography",
+    "Cardiac Catheterisation"
+   ],
+   "treatment": [
+    "Surgical Resection",
+    "Cardiopulmonary Bypass",
+    "Beta-Blocker Therapy"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP7-sinus-of-valsalva-aneurysm-PAEDS",
+  "name": "Sinus of Valsalva aneurysm",
+  "etiology": [
+   "{{Congenital weakness of the aortic wall}}",
+   "{{Atherosclerosis and chronic hypertension}}",
+   "{{Connective tissue disorders like Marfan syndrome}}"
+  ],
+  "pathogenesis": "{{Defective elastic tissue within the aortic media leads to progressive dilation of the aortic sinus under systemic arterial pressure. This pouching most commonly involves the right coronary sinus and can eventually dissect or rupture into adjacent cardiac chambers. The resulting intracardiac shunt causes volume overload and haemodynamic instability.}}",
+  "morphology": "{{Gross examination reveals a localized windsock-like pouch arising from one of the aortic sinuses, most frequently protruding into the right ventricle or right atrium. Histological evaluation shows degeneration of elastic fibres and smooth muscle cells within the aortic wall, accompanied by medial attenuation and fibrosis.}}",
+  "clinicalFeatures": "{{Unruptured aneurysms are frequently asymptomatic and discovered incidentally during imaging for unrelated conditions. Ruptured aneurysms present with sudden onset of chest pain, continuous heart murmur, and progressive symptoms of heart failure. Red flags include severe dyspnoea, acute circulatory collapse, and profound hypotension.}}",
+  "diagnosis": "{{Transthoracic and transoesophageal echocardiography serve as primary imaging modalities to visualize the aneurysmal sac and assess chamber involvement. Computed tomography angiography and magnetic resonance imaging provide detailed anatomical delineation of the aortic root and fistula tract. Cardiac catheterisation confirms shunt severity and rules out coronary artery disease.}}",
+  "treatment": "{{Surgical repair via cardiopulmonary bypass remains the definitive treatment, involving resection of the aneurysm and primary closure or patch grafting of the defect. Concomitant aortic valve replacement or repair may be performed if the valve is significantly compromised. Medical management focuses on controlling blood pressure using beta-blockers and managing heart failure symptoms.}}",
+  "management": "{{Postoperative care requires intensive monitoring in a specialized cardiac unit to stabilise haemodynamics and manage fluid balance. Long-term follow-up involves serial echocardiographic evaluations to monitor aortic root dimensions and detect any residual shunts or recurrent aneurysms. Patients are advised to avoid strenuous physical exertion until cleared by their cardiologist.}}",
+  "prognosis": "{{Prognosis is generally excellent following successful surgical intervention, with low long-term mortality and restoration of normal cardiac function. Untreated ruptured aneurysms carry a very high mortality rate due to rapid progression to intractable heart failure or cardiac tamponade. Timely diagnosis and repair dramatically improve overall survival and quality of life.}}",
+  "notes": "{{Careful intraoperative transoesophageal echocardiography is essential to guide the surgical team and ensure complete obliteration of the fistulous tract. Genetic counselling should be offered when an underlying connective tissue disorder is suspected. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Congenital Wall Weakness",
+    "Connective Tissue Disease",
+    "Atherosclerotic Degeneration"
+   ],
+   "clinical": [
+    "Continuous Heart Murmur",
+    "Acute Chest Pain",
+    "Progressive Heart Failure"
+   ],
+   "diagnosis": [
+    "Transoesophageal Echocardiography",
+    "Computed Tomography Angiography",
+    "Cardiac Catheterisation"
+   ],
+   "treatment": [
+    "Surgical Resection",
+    "Cardiopulmonary Bypass",
+    "Beta-Blocker Therapy"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP7-anthracycline-cardiotoxicity",
+  "name": "Anthracycline cardiotoxicity",
+  "etiology": [
+   "{{Cumulative exposure to anthracycline chemotherapy drugs}}",
+   "{{Pre-existing cardiovascular disease and hypertension}}",
+   "{{Concomitant mediastinal radiation therapy}}"
+  ],
+  "pathogenesis": "{{Cellular injury is primarily mediated by the generation of reactive oxygen species within cardiomyocytes, leading to oxidative stress and mitochondrial dysfunction. This damages intracellular macromolecules and activates apoptotic pathways, resulting in progressive loss of functional myocardial cells. Consequently, ventricular remodelling occurs, manifesting as impaired systolic and diastolic function.}}",
+  "morphology": "{{Microscopic examination of myocardial tissue reveals extensive vacuolisation of the sarcoplasmic reticulum and swelling of mitochondria. Myofibrillar disarray and loss, along with interstitial fibrosis, are prominent features in advanced stages. Grossly, the heart may demonstrate biventricular dilation and thinning of the ventricular walls.}}",
+  "clinicalFeatures": "{{Patients typically present with symptoms of progressive heart failure, including exertional dyspnoea, peripheral oedema, and fatigue. Presentation can range from acute arrhythmias occurring shortly after administration to late-onset cardiomyopathy appearing years after treatment completion. Red flags include acute pulmonary oedema, cardiogenic shock, and life-threatening ventricular tachyarrhythmias.}}",
+  "diagnosis": "{{Baseline and serial assessment of left ventricular ejection fraction is performed using echocardiography or multigated acquisition scans. Biomarkers such as cardiac troponins and natriuretic peptides are utilised for early detection of myocardial injury and strain. Cardiac magnetic resonance imaging provides advanced characterisation of myocardial tissue and diffuse fibrosis.}}",
+  "treatment": "{{Management of established cardiotoxicity involves guideline-directed medical therapy for heart failure, incorporating ACE inhibitors, angiotensin receptor-neprilysin inhibitors, and beta-blockers. Cardioprotective agents like dexrazoxane may be administered concurrently with chemotherapy in high-risk patients. Advanced mechanical circulatory support or heart transplant evaluation is reserved for end-stage refractory failure.}}",
+  "management": "{{Ongoing cardiovascular surveillance is mandatory for all cancer survivors treated with these agents, with frequency tailored to cumulative dose and risk factors. Multidisciplinary coordination between oncology and cardiology teams ensures timely adjustment of cancer therapy and prompt heart failure intervention. Lifestyle modifications, including dietary sodium restriction and supervised exercise, are encouraged to support myocardial health.}}",
+  "prognosis": "{{Prognosis varies depending on the timing of onset and promptness of heart failure therapy initiation. Chronic progressive cardiomyopathy often carries a poor long-term outlook if ventricular dysfunction becomes irreversible. Early detection through biomarker and imaging surveillance significantly enhances the likelihood of functional recovery.}}",
+  "notes": "{{Patients with pediatric cancer treatment histories require lifelong cardiac monitoring due to the potential for very delayed onset cardiotoxicity. Liposomal formulations of chemotherapy can be considered to reduce the incidence of myocardial injury in vulnerable individuals. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Chemotherapy Exposure",
+    "Mediastinal Radiation",
+    "Pre-existing Heart Disease"
+   ],
+   "clinical": [
+    "Exertional Dyspnoea",
+    "Peripheral Oedema",
+    "Progressive Fatigue"
+   ],
+   "diagnosis": [
+    "Echocardiography",
+    "Cardiac Biomarkers",
+    "Magnetic Resonance Imaging"
+   ],
+   "treatment": [
+    "Heart Failure Medication",
+    "Dexrazoxane Prophylaxis",
+    "Mechanical Support"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP7-anthracycline-cardiotoxicity-PAEDS",
+  "name": "Anthracycline cardiotoxicity",
+  "etiology": [
+   "{{Cumulative exposure to anthracycline chemotherapy drugs}}",
+   "{{Pre-existing cardiovascular disease and hypertension}}",
+   "{{Concomitant mediastinal radiation therapy}}"
+  ],
+  "pathogenesis": "{{Cellular injury is primarily mediated by the generation of reactive oxygen species within cardiomyocytes, leading to oxidative stress and mitochondrial dysfunction. This damages intracellular macromolecules and activates apoptotic pathways, resulting in progressive loss of functional myocardial cells. Consequently, ventricular remodelling occurs, manifesting as impaired systolic and diastolic function.}}",
+  "morphology": "{{Microscopic examination of myocardial tissue reveals extensive vacuolisation of the sarcoplasmic reticulum and swelling of mitochondria. Myofibrillar disarray and loss, along with interstitial fibrosis, are prominent features in advanced stages. Grossly, the heart may demonstrate biventricular dilation and thinning of the ventricular walls.}}",
+  "clinicalFeatures": "{{Patients typically present with symptoms of progressive heart failure, including exertional dyspnoea, peripheral oedema, and fatigue. Presentation can range from acute arrhythmias occurring shortly after administration to late-onset cardiomyopathy appearing years after treatment completion. Red flags include acute pulmonary oedema, cardiogenic shock, and life-threatening ventricular tachyarrhythmias.}}",
+  "diagnosis": "{{Baseline and serial assessment of left ventricular ejection fraction is performed using echocardiography or multigated acquisition scans. Biomarkers such as cardiac troponins and natriuretic peptides are utilised for early detection of myocardial injury and strain. Cardiac magnetic resonance imaging provides advanced characterisation of myocardial tissue and diffuse fibrosis.}}",
+  "treatment": "{{Management of established cardiotoxicity involves guideline-directed medical therapy for heart failure, incorporating ACE inhibitors, angiotensin receptor-neprilysin inhibitors, and beta-blockers. Cardioprotective agents like dexrazoxane may be administered concurrently with chemotherapy in high-risk patients. Advanced mechanical circulatory support or heart transplant evaluation is reserved for end-stage refractory failure.}}",
+  "management": "{{Ongoing cardiovascular surveillance is mandatory for all cancer survivors treated with these agents, with frequency tailored to cumulative dose and risk factors. Multidisciplinary coordination between oncology and cardiology teams ensures timely adjustment of cancer therapy and prompt heart failure intervention. Lifestyle modifications, including dietary sodium restriction and supervised exercise, are encouraged to support myocardial health.}}",
+  "prognosis": "{{Prognosis varies depending on the timing of onset and promptness of heart failure therapy initiation. Chronic progressive cardiomyopathy often carries a poor long-term outlook if ventricular dysfunction becomes irreversible. Early detection through biomarker and imaging surveillance significantly enhances the likelihood of functional recovery.}}",
+  "notes": "{{Patients with pediatric cancer treatment histories require lifelong cardiac monitoring due to the potential for very delayed onset cardiotoxicity. Liposomal formulations of chemotherapy can be considered to reduce the incidence of myocardial injury in vulnerable individuals. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Chemotherapy Exposure",
+    "Mediastinal Radiation",
+    "Pre-existing Heart Disease"
+   ],
+   "clinical": [
+    "Exertional Dyspnoea",
+    "Peripheral Oedema",
+    "Progressive Fatigue"
+   ],
+   "diagnosis": [
+    "Echocardiography",
+    "Cardiac Biomarkers",
+    "Magnetic Resonance Imaging"
+   ],
+   "treatment": [
+    "Heart Failure Medication",
+    "Dexrazoxane Prophylaxis",
+    "Mechanical Support"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP7-immune-checkpoint-inhibitor-myocarditis",
+  "name": "Immune checkpoint inhibitor myocarditis",
+  "etiology": [
+   "{{Programmed cell death protein one inhibition}}",
+   "{{Cytotoxic T lymphocyte antigen four blockade}}",
+   "{{Shared T cell receptor clones in myocardium and tumour}}"
+  ],
+  "pathogenesis": "{{Immune checkpoint inhibitors disrupt peripheral immune tolerance by blocking inhibitory pathways, allowing T cells to aberrantly target myocardial tissue. Activated lymphocytes infiltrate the heart muscle and release inflammatory cytokines, leading to myocyte necrosis and conduction system disruption. Shared antigens between tumour cells and cardiac muscle trigger a cross-reactive autoimmune response.}}",
+  "morphology": "{{Endomyocardial biopsy reveals a dense lymphocytic infiltrate composed predominantly of CD four and CD eight positive T cells alongside macrophages. Extensive myocyte degeneration and necrosis are visible alongside interstitial oedema and sparse fibrosis. In severe cases, inflammatory cells infiltrate the sinuatrio and atrioventricular nodes.}}",
+  "clinicalFeatures": "{{Patients typically present with severe fatigue, dyspnoea, chest pain, and palpitations shortly after commencing immunotherapy. Red flags include rapid onset heart failure, cardiogenic shock, and life-threatening ventricular arrhythmias or complete heart block. Concurrent myositis and myasthenia gravis-like syndromes frequently accompany the cardiac presentation.}}",
+  "diagnosis": "{{Diagnosis relies on clinical suspicion supported by markedly elevated cardiac troponins and brain natriuretic peptide levels. Electrocardiography demonstrates new conduction abnormalities, ST segment shifts, or complex arrhythmias. Cardiovascular magnetic resonance imaging shows myocardial oedema and late gadolinium enhancement, while endomyocardial biopsy remains the definitive standard.}}",
+  "treatment": "{{Immediate cessation of the offending immune checkpoint inhibitor is mandatory upon suspicion of toxicity. High-dose intravenous corticosteroids are administered promptly as first-line therapy to blunt the inflammatory cascade. Refractory cases require secondary immunomodulatory agents such as antithymocyte globulin, mycophenolate mofetil, or abatacept.}}",
+  "management": "{{Continuous cardiac telemetry and intensive care unit monitoring are essential during the acute phase to detect lethal arrhythmias. Serial troponin measurements and echocardiography guide the tapering of immunosuppressive therapy. Comprehensive multidisciplinary follow-up involves cardio-oncology specialists and clinical immunology teams.}}",
+  "prognosis": "{{Immune checkpoint inhibitor myocarditis carries a high mortality rate despite aggressive immunosuppressive intervention. Early recognition and prompt steroid administration significantly improve survival and reduce the incidence of permanent heart failure. Survivors face long-term monitoring for chronic myocardial dysfunction and other autoimmune sequelae.}}",
+  "notes": "{{Cardiotoxicity from checkpoint inhibitors can evolve with alarming rapidity and may present with normal ejection fraction initially. Clinicians must maintain a low threshold for investigation when patients report atypical chest discomfort or fatigue. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Checkpoint Blockade",
+    "T Cell Activation",
+    "Autoimmune Crossreactivity"
+   ],
+   "clinical": [
+    "Chest Pain",
+    "Arrhythmia Risk",
+    "Rapid Heart Failure"
+   ],
+   "diagnosis": [
+    "Elevated Troponin",
+    "Cardiac Magnetic Resonance",
+    "Endomyocardial Biopsy"
+   ],
+   "treatment": [
+    "Drug Cessation",
+    "Corticosteroid Therapy",
+    "Secondary Immunomodulation"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP7-giant-cell-myocarditis",
+  "name": "Giant cell myocarditis",
+  "etiology": [
+   "{{Autoimmune mediated myocardial destruction}}",
+   "{{Underlying systemic immune disorders}}",
+   "{{Idiopathic inflammatory pathways}}"
+  ],
+  "pathogenesis": "{{Giant cell myocarditis is driven by a cell-mediated autoimmune reaction targeting cardiac myocytes. T lymphocytes orchestrate a destructive inflammatory response characterised by multinucleated giant cells derived from fused macrophages. This relentless process causes widespread myocyte destruction and replacement fibrosis.}}",
+  "morphology": "{{Histological examination demonstrates widespread confluent myocardial necrosis accompanied by a polymorphous inflammatory infiltrate. Multinucleated giant cells are interspersed among lymphocytes, plasma cells, eosinophils, and macrophages. The lesions typically affect both ventricles and the interventricular septum without sparing the conduction system.}}",
+  "clinicalFeatures": "{{The presentation is typically dramatic, featuring rapidly progressive heart failure, ventricular arrhythmias, and refractory conduction blocks. Patients frequently report sudden onset dyspnoea, orthopnoea, and precordial chest discomfort. Syncope or sudden cardiac death may be the initial manifestation of this aggressive disease.}}",
+  "diagnosis": "{{Electrocardiography reveals extensive conduction abnormalities, ST segment changes, and malignant ventricular arrhythmias. Echocardiography and cardiovascular magnetic resonance demonstrate biventricular dilatation and impaired systolic function. Endomyocardial biopsy is mandatory to confirm the diagnosis by identifying characteristic multinucleated giant cells.}}",
+  "treatment": "{{Aggressive multidrug immunosuppressive therapy is initiated immediately upon confirmation to halt the autoimmune destruction. Combinations of high-dose corticosteroids, calcineurin inhibitors, and antimetabolites are standard regimen components. Mechanical circulatory support or urgent heart transplantation is required for patients with end-stage failure.}}",
+  "management": "{{Patients require admission to a specialised cardiac care unit with continuous rhythm monitoring and haemodynamic surveillance. Long-term surveillance involves serial imaging, ambulatory electrocardiography, and monitoring for immunosuppression complications. Ongoing management is coordinated through advanced heart failure and transplant centres.}}",
+  "prognosis": "{{Giant cell myocarditis historically has a very poor prognosis with high rates of mortality and disease recurrence. Without transplantation or intensive immunosuppression, most patients progress rapidly to cardiogenic shock or fatal arrhythmia. Long-term survivors frequently live with chronic heart failure and require permanent device therapy.}}",
+  "notes": "{{Sampling error on endomyocardial biopsy can delay diagnosis because the inflammatory lesions are patchy in distribution. A negative biopsy does not definitively rule out the condition if clinical suspicion remains exceptionally high. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Autoimmune Destruction",
+    "Idiopathic Inflammation",
+    "Systemic Immune Disorders"
+   ],
+   "clinical": [
+    "Rapid Heart Failure",
+    "Ventricular Arrhythmias",
+    "Conduction Blocks"
+   ],
+   "diagnosis": [
+    "Myocardial Biopsy",
+    "Echocardiography",
+    "Magnetic Resonance Imaging"
+   ],
+   "treatment": [
+    "Intensive Immunosuppression",
+    "Circulatory Support",
+    "Heart Transplantation"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP7-eosinophilic-myocarditis",
+  "name": "Eosinophilic myocarditis",
+  "etiology": [
+   "{{Hypersensitivity reactions to drugs}}",
+   "{{Hypereosinophilic syndromes and disorders}}",
+   "{{Parasitic or systemic infections}}"
+  ],
+  "pathogenesis": "{{Immune-mediated myocardial injury is driven by tissue infiltration of activated eosinophils releasing potent cytotoxic granules. Major basic protein and eosinophil cationic protein directly damage myocytes, causing necrosis, interstitial oedema, and microvascular thrombosis. This inflammatory cascade rapidly progresses through acute necrotic, thrombotic, and fibrotic phases if unchecked.}}",
+  "morphology": "{{Macroscopically, the heart appears flabby with patchy pale areas and mural thrombi within the ventricles. Microscopically, there is a dense interstitial infiltrate composed predominantly of eosinophils, lymphocytes, and histiocytes, accompanied by myocyte necrosis and degranulation. Endomyocardial fibrosis and subendocardial scarring become prominent features in chronic stages.}}",
+  "clinicalFeatures": "{{Patients frequently present with rapid-onset heart failure, chest pain, arrhythmias, or cardiogenic shock mimicking acute myocardial infarction. Warning signs include sudden profound hypotension, new conduction blocks, and thromboembolic events despite clean coronary arteries. A detailed drug history and assessment for systemic allergic features are vital during initial evaluation.}}",
+  "diagnosis": "{{Diagnosis relies on a high index of suspicion combined with marked peripheral blood eosinophilia and elevated cardiac biomarkers of injury. Echocardiography and cardiac magnetic resonance imaging demonstrate regional wall motion abnormalities, myocardial oedema, and late gadolinium enhancement. Definitive diagnosis requires endomyocardial biopsy showing characteristic tissue eosinophilic infiltration and myocyte damage.}}",
+  "treatment": "{{Immediate management mandates discontinuation of any suspected offending drug and administration of systemic corticosteroids to suppress inflammation. Severe cases with hemodynamic instability require aggressive inotropic support, mechanical circulatory devices, and cytotoxic agents or immunosuppressants. Monitoring involves serial cardiac imaging, biomarker tracking, and follow-up rhythm checks to detect late arrhythmias.}}",
+  "management": "{{Multidisciplinary care involves close collaboration between cardiologists, immunologists, and hematologists to address underlying systemic drivers. Patients require prolonged outpatient follow-up with gradual corticosteroid tapering guided by clinical and imaging parameters. Physical activity restriction is advised during the acute inflammatory phase to reduce myocardial workload.}}",
+  "prognosis": "{{The prognosis ranges from complete recovery following prompt withdrawal of offending agents and steroid initiation to fulminant, fatal heart failure. Chronic forms carry a significant risk of progressing to restrictive cardiomyopathy and persistent arrhythmias. Early recognition and aggressive immunosuppression markedly improve overall survival outcomes.}}",
+  "notes": "{{Eosinophilic myocarditis remains a diagnostic challenge due to its variable clinical presentation and overlap with other inflammatory cardiomyopathies. Urgent biopsy is frequently deferred, making clinical and imaging correlation critical for timely therapeutic intervention. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Drug Hypersensitivity",
+    "Hypereosinophilic Syndromes",
+    "Parasitic Infections"
+   ],
+   "clinical": [
+    "Acute Heart Failure",
+    "Chest Pain",
+    "Cardiogenic Shock"
+   ],
+   "diagnosis": [
+    "Echocardiography",
+    "Cardiac Magnetic Resonance",
+    "Endomyocardial Biopsy"
+   ],
+   "treatment": [
+    "Corticosteroids",
+    "Immunosuppressive Therapy",
+    "Mechanical Circulatory Support"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP7-eosinophilic-myocarditis-PAEDS",
+  "name": "Eosinophilic myocarditis",
+  "etiology": [
+   "{{Hypersensitivity reactions to drugs}}",
+   "{{Hypereosinophilic syndromes and disorders}}",
+   "{{Parasitic or systemic infections}}"
+  ],
+  "pathogenesis": "{{Immune-mediated myocardial injury is driven by tissue infiltration of activated eosinophils releasing potent cytotoxic granules. Major basic protein and eosinophil cationic protein directly damage myocytes, causing necrosis, interstitial oedema, and microvascular thrombosis. This inflammatory cascade rapidly progresses through acute necrotic, thrombotic, and fibrotic phases if unchecked.}}",
+  "morphology": "{{Macroscopically, the heart appears flabby with patchy pale areas and mural thrombi within the ventricles. Microscopically, there is a dense interstitial infiltrate composed predominantly of eosinophils, lymphocytes, and histiocytes, accompanied by myocyte necrosis and degranulation. Endomyocardial fibrosis and subendocardial scarring become prominent features in chronic stages.}}",
+  "clinicalFeatures": "{{Patients frequently present with rapid-onset heart failure, chest pain, arrhythmias, or cardiogenic shock mimicking acute myocardial infarction. Warning signs include sudden profound hypotension, new conduction blocks, and thromboembolic events despite clean coronary arteries. A detailed drug history and assessment for systemic allergic features are vital during initial evaluation.}}",
+  "diagnosis": "{{Diagnosis relies on a high index of suspicion combined with marked peripheral blood eosinophilia and elevated cardiac biomarkers of injury. Echocardiography and cardiac magnetic resonance imaging demonstrate regional wall motion abnormalities, myocardial oedema, and late gadolinium enhancement. Definitive diagnosis requires endomyocardial biopsy showing characteristic tissue eosinophilic infiltration and myocyte damage.}}",
+  "treatment": "{{Immediate management mandates discontinuation of any suspected offending drug and administration of systemic corticosteroids to suppress inflammation. Severe cases with hemodynamic instability require aggressive inotropic support, mechanical circulatory devices, and cytotoxic agents or immunosuppressants. Monitoring involves serial cardiac imaging, biomarker tracking, and follow-up rhythm checks to detect late arrhythmias.}}",
+  "management": "{{Multidisciplinary care involves close collaboration between cardiologists, immunologists, and hematologists to address underlying systemic drivers. Patients require prolonged outpatient follow-up with gradual corticosteroid tapering guided by clinical and imaging parameters. Physical activity restriction is advised during the acute inflammatory phase to reduce myocardial workload.}}",
+  "prognosis": "{{The prognosis ranges from complete recovery following prompt withdrawal of offending agents and steroid initiation to fulminant, fatal heart failure. Chronic forms carry a significant risk of progressing to restrictive cardiomyopathy and persistent arrhythmias. Early recognition and aggressive immunosuppression markedly improve overall survival outcomes.}}",
+  "notes": "{{Eosinophilic myocarditis remains a diagnostic challenge due to its variable clinical presentation and overlap with other inflammatory cardiomyopathies. Urgent biopsy is frequently deferred, making clinical and imaging correlation critical for timely therapeutic intervention. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Drug Hypersensitivity",
+    "Hypereosinophilic Syndromes",
+    "Parasitic Infections"
+   ],
+   "clinical": [
+    "Acute Heart Failure",
+    "Chest Pain",
+    "Cardiogenic Shock"
+   ],
+   "diagnosis": [
+    "Echocardiography",
+    "Cardiac Magnetic Resonance",
+    "Endomyocardial Biopsy"
+   ],
+   "treatment": [
+    "Corticosteroids",
+    "Immunosuppressive Therapy",
+    "Mechanical Circulatory Support"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP7-effusive-constrictive-pericarditis",
+  "name": "Effusive-constrictive pericarditis",
+  "etiology": [
+   "{{Idiopathic pericarditis and viral infections}}",
+   "{{Malignant disease and tumour infiltration}}",
+   "{{Previous radiation therapy or trauma}}"
+  ],
+  "pathogenesis": "{{The condition arises when concurrent pericardial effusion and visceral pericardial constriction coexist to impede cardiac filling. Even after pericardiocentesis removes the fluid component, the underlying rigid pericardial shell persists and restricts diastolic expansion. This results in elevated and equalised diastolic pressures across all cardiac chambers, leading to impaired stroke volume and systemic congestion.}}",
+  "morphology": "{{Macroscopic examination reveals a thickened, fibrotic, and sometimes calcified visceral pericardium encasing the heart, combined with serosanguinous fluid in the pericardial space. Microscopic analysis shows chronic inflammatory cell infiltration, dense collagen deposition, and neovascularisation within the pericardial layers. The underlying myocardium may exhibit secondary pressure-related atrophy without intrinsic disease.}}",
+  "clinicalFeatures": "{{Patients typically present with symptoms of right-sided heart failure including peripheral oedema, ascites, and raised jugular venous pressure with a prominent descent. Red flags include persistent elevated venous pressure despite the resolution of cardiac tamponade after fluid drainage, pulsus paradoxus, and hepatomegaly. Auscultation may occasionally reveal a pericardial knock alongside distant heart sounds.}}",
+  "diagnosis": "{{Diagnosis is established through a combination of echocardiography, invasive cardiac catheterisation, and cross-sectional imaging. Echocardiography demonstrates features of tamponade combined with persistent restrictive filling dynamics and respiratory variation in ventricular septal position after fluid removal. Simultaneous right and left heart catheterisation confirms the diagnosis by revealing the characteristic unmasked elevated and equalised diastolic pressures.}}",
+  "treatment": "{{Initial management involves therapeutic pericardiocentesis to relieve tamponade, followed by anti-inflammatory medications for any ongoing pericarditis. Definitive treatment for persistent constriction requires surgical pericardiectomy to strip the rigid visceral pericardium. Post-operative care focuses on hemodynamic stabilisation, diuresis, and monitoring for low cardiac output syndrome.}}",
+  "management": "{{Comprehensive management demands careful fluid balance monitoring and cautious use of diuretics to avoid precipitating sudden drops in cardiac output. Long-term follow-up includes serial echocardiographic evaluations of ventricular function and clinical assessment for recurrent heart failure symptoms. Rehabilitation programs help patients regain functional capacity following major pericardial surgery.}}",
+  "prognosis": "{{The prognosis is generally favourable for patients who undergo successful and complete surgical pericardiectomy before irreversible myocardial restriction sets in. Delayed intervention or comorbid malignant aetiologies lead to significantly higher morbidity and persistent refractory heart failure. Long-term outlook depends heavily on the underlying primary disease process driving the pericardial pathology.}}",
+  "notes": "{{Recognition of effusive-constrictive pericarditis is crucial because relieving the effusion alone fails to normalise intracardiac pressures. Invasive manometry is often necessary to confirm the diagnosis when imaging findings remain inconclusive. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Idiopathic Pericarditis",
+    "Malignant Infiltration",
+    "Radiation Therapy"
+   ],
+   "clinical": [
+    "Raised Venous Pressure",
+    "Peripheral Oedema",
+    "Pulsus Paradoxus"
+   ],
+   "diagnosis": [
+    "Echocardiography",
+    "Cardiac Catheterisation",
+    "Computed Tomography"
+   ],
+   "treatment": [
+    "Pericardiocentesis",
+    "Anti-inflammatory Therapy",
+    "Surgical Pericardiectomy"
+   ]
+  },
+  "population": "adult"
  }
 ]
