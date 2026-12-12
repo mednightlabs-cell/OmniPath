@@ -12125,5 +12125,525 @@
    ]
   },
   "population": "paediatric"
+ },
+ {
+  "id": "EXP6-diabetic-charcot-foot",
+  "name": "Diabetic Charcot foot",
+  "etiology": [
+   "{{Longstanding peripheral neuropathy}}",
+   "{{Repetitive microtrauma to foot}}",
+   "{{Autonomic bone mineral dysregulation}}"
+  ],
+  "pathogenesis": "{{Severe peripheral neuropathy causes loss of protective sensation, leading to repetitive unrecognized microtrauma and joint instability. Concomitant autonomic dysfunction increases regional blood flow through Arteriovenous shunts, stimulating osteoclast activity via inflammatory cytokine release. This uninhibited bone resorption results in rapid osteopenia, microfractures, structural collapse, and joint dislocation.}}",
+  "morphology": "{{Pathology demonstrates severe joint destruction, fragmentation of articular surfaces, and extensive bone remodelling. Histological examination reveals active osteoclastogenesis, microfractures of trabecular bone, and chronic inflammatory cell infiltration. Over time, healing produces exuberant bony callus formation and characteristic rocker-bottom foot deformity.}}",
+  "clinicalFeatures": "{{Patients present with a warm, erythematous, and swollen foot in the setting of long-standing diabetes and neuropathy. Red flags include significant temperature asymmetry compared to the contralateral limb, joint instability, and secondary skin ulceration. Pain may be surprisingly mild or absent due to the underlying diabetic neuropathy.}}",
+  "diagnosis": "{{Diagnosis is supported by clinical findings of a hot swollen neuropathic foot in the absence of overt infection. Plain radiography reveals joint subluxation, dislocation, and periarticular bone fragmentation. Magnetic resonance imaging is invaluable for differentiating acute Charcot neuroarthropathy from osteomyelitis.}}",
+  "treatment": "{{Total contact casting is the gold standard conservative treatment to immobilize the foot and halt structural collapse. Offloading devices and custom orthotics are mandatory to protect the fragile skeletal architecture during ambulation. Surgical arthrodesis and reconstruction are reserved for severe instability or unmanageable deformities.}}",
+  "management": "{{Provide strict non-weight-bearing immobilization followed by prolonged casting until clinical and imaging signs of inflammation resolve. Monitor the contralateral foot closely, as it carries a high risk of developing bilateral Charcot neuroarthropathy. Coordinate multidisciplinary care involving podiatry, orthopaedics, and diabetes education.}}",
+  "prognosis": "{{Prognosis depends on early recognition and strict immobilization to prevent permanent structural foot deformity. Untreated cases lead to severe rocker-bottom deformities, chronic ulceration, and a high risk of lower extremity amputation. Long-term management requires permanent specialized footwear to prevent recurrence.}}",
+  "notes": "{{Misdiagnosing Charcot foot as acute cellulitis or osteomyelitis leads to inappropriate antibiotic use and delayed offloading. Total contact casting requires meticulous technique to prevent secondary pressure ulcers. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Peripheral Neuropathy",
+    "Repetitive Trauma",
+    "Bone Resorption"
+   ],
+   "clinical": [
+    "Warm Swollen Foot",
+    "Joint Instability",
+    "Deformity"
+   ],
+   "diagnosis": [
+    "Plain Radiography",
+    "MRI Scan",
+    "Clinical Examination"
+   ],
+   "treatment": [
+    "Total Contact Casting",
+    "Offloading Devices",
+    "Surgical Arthrodesis"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP6-hypoglycaemia-unawareness",
+  "name": "Hypoglycaemia unawareness",
+  "etiology": [
+   "{{Recurrent episodes of hypoglycaemia}}",
+   "{{Long duration of diabetes mellitus}}",
+   "{{Autonomic neuropathy progression}}"
+  ],
+  "pathogenesis": "{{Frequent low blood glucose episodes blunt the counter-regulatory hormonal response, specifically suppressing adrenaline and glucagon release. Simultaneously, central nervous system adaptation dampens perception of the autonomic warning symptoms that typically alert patients to falling glucose levels. This creates a dangerous cycle where patients fail to recognize impending severe hypoglycaemia until neuroglycopenic symptoms occur.}}",
+  "morphology": "{{Central nervous system pathology reveals subtle neuronal adaptation within hypothalamic and brainstem nuclei governing glucose sensing and autonomic output. Peripheral tissues generally show no specific morphological lesions directly attributable to the unawareness phenomenon itself. Chronic recurrent severe hypoglycaemia can lead to diffuse cerebral cortical atrophy and cognitive decline.}}",
+  "clinicalFeatures": "{{Patients lack the typical early warning signs of sweating, palpitations, and tremulousness during low blood glucose episodes. Red flags include abrupt progression to severe neuroglycopenic symptoms such as confusion, seizures, loss of consciousness, and coma. Family members or partners often notice behavioral changes or unresponsiveness before the patient recognizes any problem.}}",
+  "diagnosis": "{{Diagnosis is established through careful clinical history detailing loss of typical autonomic warning symptoms during low glucose episodes. Continuous glucose monitoring systems are essential to identify asymptomatic nocturnal and daytime hypoglycaemic events. Retrospective analysis of blood glucose logs helps quantify the frequency of unrecognized biochemical lows.}}",
+  "treatment": "{{The primary treatment involves strict avoidance of hypoglycaemia for several weeks to months to restore counter-regulatory responses. Insulin regimens are adjusted, and continuous glucose monitoring alarms are implemented to alert patients to dropping glucose levels. Structured educational programs focusing on intensive diabetes management and flexible dosing are highly effective.}}",
+  "management": "{{Schedule frequent follow-up consultations to review continuous glucose monitoring data and refine insulin therapy. Educate family members, coworkers, and caregivers on the administration of emergency rescue treatments such as glucagon. Encourage patients to set higher temporary blood glucose targets during periods of increased risk.}}",
+  "prognosis": "{{Prognosis is generally favorable, as awareness of hypoglycaemia can often be partially or fully restored with meticulous avoidance of low glucose episodes. Persistent unawareness carries a lifelong risk of severe accidental injury, motor vehicle accidents, and fatal hypoglycaemia. Long-term outcome relies heavily on patient adherence to advanced monitoring technology.}}",
+  "notes": "{{Restoring hypoglycaemia awareness requires a sustained period of strict avoidance of low blood glucose values. Continuous glucose monitoring with predictive low glucose alerts is transformative for affected patients. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Recurrent Hypoglycaemia",
+    "Longstanding Diabetes",
+    "Autonomic Neuropathy"
+   ],
+   "clinical": [
+    "Absent Warning Signs",
+    "Neuroglycopenia",
+    "Sudden Confusion"
+   ],
+   "diagnosis": [
+    "Clinical History",
+    "Continuous Glucose Monitoring",
+    "Glucose Logs"
+   ],
+   "treatment": [
+    "Avoid Hypoglycaemia",
+    "Insulin Adjustment",
+    "Glucagon Rescue"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP6-premature-thelarche",
+  "name": "Premature thelarche",
+  "etiology": [
+   "{{Transient hypothalamic pituitary ovarian axis activation}}",
+   "{{Increased peripheral breast tissue sensitivity to low circulating oestrogens}}",
+   "{{Exogenous endocrine disrupting chemical exposure}}"
+  ],
+  "pathogenesis": "{{Premature thelarche arises from transient, incomplete activation of the hypothalamic pituitary gonadal axis, resulting in intermittent follicle stimulating hormone release without sustained luteinising hormone secretion. This low level gonadotrophin stimulation provokes follicular development and temporary oestradiol secretion from the ovaries. Alternatively, enhanced peripheral end organ sensitivity of breast parenchyma to physiological prepubertal circulating oestrogens triggers ductal growth. Because the central axis does not fully mature, there is an absence of progressive pubertal maturation or accelerated somatic development.}}",
+  "morphology": "{{Histological evaluation of breast tissue, though rarely indicated, demonstrates benign glandular ductal proliferation surrounded by loose fibrovascular stroma without true acinar or lobular maturation. Pelvic ultrasound reveals infantile uterine morphology with a tubular configuration and thin endometrial stripe. The ovaries typically demonstrate a prepubertal volume, occasionally showing a small number of isolated microcysts without stromal hypertrophy.}}",
+  "clinicalFeatures": "{{The hallmark presentation is isolated unilateral or bilateral breast enlargement in young girls, characteristically manifesting without other signs of secondary sexual characteristics. Palpable subareolar glandular tissue is soft to firm and may fluctuate in size or regress spontaneously. Somatic growth velocity remains entirely normal for age and sex. Red flags indicating progression to central precocious puberty include rapid linear growth acceleration, progressive thelarche beyond initial staging, vaginal bleeding, and the development of pubic or axillary hair.}}",
+  "diagnosis": "{{Diagnosis is primarily clinical, supported by normal linear growth velocity and normal bone age radiography. Serum follicle stimulating hormone and luteinising hormone remain within prepubertal baseline ranges, and gonadotrophin releasing hormone stimulation testing demonstrates a follicle stimulating hormone predominant response without significant luteinising hormone rise. Pelvic ultrasonography confirms prepubertal uterine and ovarian dimensions, ruling out autonomous ovarian follicular cysts or neoplasms. Further endocrine workup is reserved for atypical presentations or rapid clinical progression.}}",
+  "treatment": "{{Pharmacological intervention is not indicated because the condition is a self limiting physiological variant. Management centres on careful watchful waiting and avoidance of unnecessary pharmaceutical therapies such as gonadotrophin releasing hormone agonists. Reassurance of parents regarding the benign nature of the condition is essential. Potential exposure to exogenous oestrogen sources or endocrine disrupting compounds must be identified and eliminated.}}",
+  "management": "{{Structured clinical monitoring involves regular longitudinal assessments of linear growth velocity and physical pubertal staging. Serial bone age radiographs are indicated only if linear growth accelerates or secondary sexual characteristics progress. Parental education must detail warning symptoms that warrant early review, such as uterine bleeding or progressive breast enlargement. Referral to a paediatric endocrinologist is indicated if features of true central or peripheral precocious puberty emerge.}}",
+  "prognosis": "{{Prognosis is uniformly excellent, with the condition resolving spontaneously over several months to years in the vast majority of affected girls. Adult stature is not compromised, and final adult height remains consistent with midparental target height predictions. Subsequent pubertal onset, timing of menarche, and reproductive fertility occur normally in later childhood. Long term risks of metabolic dysfunction or endocrine neoplasms are not increased.}}",
+  "notes": "{{Premature thelarche must be distinguished from early true central precocious puberty and ovarian follicular cysts. Careful follow up over several months is crucial to confirm stability of breast development and normal linear growth. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Hypothalamic Axis Activation",
+    "Oestrogen Sensitivity",
+    "Endocrine Disruptors"
+   ],
+   "clinical": [
+    "Isolated Breast Budding",
+    "Normal Growth Velocity",
+    "Prepubertal Genitalia"
+   ],
+   "diagnosis": [
+    "Normal Bone Age",
+    "Prepubertal Gonadotrophins",
+    "Pelvic Ultrasonography"
+   ],
+   "treatment": [
+    "Watchful Waiting",
+    "Reassurance",
+    "Exogenous Exposure Avoidance"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP6-premature-adrenarche",
+  "name": "Premature adrenarche",
+  "etiology": [
+   "{{Premature maturation of the adrenal zona reticularis}}",
+   "{{Low birth weight and intrauterine growth restriction}}",
+   "{{Insulin resistance and childhood obesity}}"
+  ],
+  "pathogenesis": "{{Premature adrenarche is driven by the precocious functional maturation of the zona reticularis within the adrenal cortex. This results in accelerated enzymatic activity of cytochrome P four-fifty seventeen alpha hydroxylase and seventeen twenty lyase, promoting enhanced secretion of weak adrenal androgens, principally dehydroepiandrosterone and its sulphate ester. Peripheral conversion of these weak androgens into more potent testosterone and dihydrotestosterone via peripheral enzymes stimulates androgen responsive tissues. The hypothalamic pituitary gonadal axis remains quiescent, preventing true isosexual precocious puberty.}}",
+  "morphology": "{{Adrenal imaging typically demonstrates bilateral anatomically normal adrenal glands without discrete masses or diffuse macronodular enlargement. Histologically, the zona reticularis exhibits premature expansion and structural maturation resembling that of late childhood, while the zona fasciculata and glomerulosa remain histologically unaltered. Peripheral pilosebaceous units show hypertrophic sebaceous glands and early terminal hair follicle transformation.}}",
+  "clinicalFeatures": "{{Patients typically present with early appearance of sparse, coarse pubic hair, axillary hair, or adult type body odour in early childhood. Mild comedonal acne on the face or upper trunk is commonly observed alongside subtle transient linear growth acceleration. Importantly, there is no evidence of true virilisation, such as clitoromegaly in girls or testicular enlargement and phallic enlargement in boys. Red flag signs warranting rapid investigation for late onset congenital adrenal hyperplasia or adrenal tumours include rapid virilisation, significant clitoromegaly, or dramatic voice deepening.}}",
+  "diagnosis": "{{Initial diagnostic workup requires demonstrating elevated serum dehydroepiandrosterone sulphate concentrations appropriate for adrenarche but with baseline luteinising hormone within the prepubertal range. Serum seventeen hydroxyprogesterone measurement is mandatory to exclude non classic congenital adrenal hyperplasia. Bone age radiography often shows mild advancement corresponding with biological androgen exposure, usually within two standard deviations of chronological age. Adrenal ultrasonography or cross sectional imaging is reserved for patients presenting with overt virilisation or marked androgen elevations.}}",
+  "treatment": "{{Active pharmacological intervention is contraindicated, as the condition represents an isolated benign physiological variation. Treatment revolves around lifestyle modifications, addressing excess adiposity and metabolic risk through structured dietary adjustments and regular physical activity. Reassurance regarding the benign nature and absence of sexual precocity is provided to the family. Cosmetological measures such as gentle shaving or waxing may be used if body hair causes psychological distress.}}",
+  "management": "{{Follow up entails regular clinical assessment of growth velocity, physical staging, and surveillance for progressive virilisation. Serial metabolic surveillance is recommended due to an established association with subsequent insulin resistance and polycystic ovary syndrome in adolescent females. Children born small for gestational age require especially close metabolic tracking. Paediatric endocrinology referral is warranted if growth acceleration becomes pronounced or virilisation develops.}}",
+  "prognosis": "{{Overall long term prognosis for final adult height is reassuring, with most individuals attaining their expected midparental height potential. However, affected females carry an increased risk of developing functional ovarian hyperandrogenism, metabolic syndrome, and polycystic ovary syndrome during adolescence and adult life. Lifestyle interventions initiated during childhood reduce the downstream risk of impaired glucose tolerance and cardiovascular disease. Pubertal progression usually proceeds along a normal timeline.}}",
+  "notes": "{{Distinguishing premature adrenarche from non classic congenital adrenal hyperplasia due to twenty-one hydroxylase deficiency is paramount. Long term surveillance for metabolic syndrome is warranted. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Zona Reticularis Maturation",
+    "Intrauterine Growth Restriction",
+    "Insulin Resistance"
+   ],
+   "clinical": [
+    "Isolated Pubic Hair",
+    "Adult Body Odour",
+    "Absence Of Virilisation"
+   ],
+   "diagnosis": [
+    "Elevated Adrenal Androgens",
+    "Normal Hydroxyprogesterone",
+    "Mild Bone Age Advancement"
+   ],
+   "treatment": [
+    "Watchful Waiting",
+    "Lifestyle Modification",
+    "Cosmetic Hair Management"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP6-maple-syrup-urine-disease",
+  "name": "Maple syrup urine disease",
+  "etiology": [
+   "{{Autosomal recessive mutations in branched chain alpha keto acid dehydrogenase complex genes}}",
+   "{{Deficiency of BCKDHA gene encoding E1 alpha subunit}}",
+   "{{Deficiency of BCKDHB or DBT genes encoding E1 beta or E2 subunits}}"
+  ],
+  "pathogenesis": "{{The condition is caused by a profound defect in the mitochondrial branched chain alpha keto acid dehydrogenase multienzyme complex. Impaired oxidative decarboxylation prevents the normal catabolism of the branched chain amino acids leucine, isoleucine, and valine, as well as their corresponding toxic alpha keto acids. Severe systemic accumulation of leucine and its keto acid, alpha ketoisocaproic acid, exerts direct neurotoxicity by disrupting cerebral amino acid transport, inhibiting neurotransmitter synthesis, and impairing cellular energy metabolism. This leads to marked intramyelinic oedema, severe cerebral oedema, and progressive encephalopathy.}}",
+  "morphology": "{{Neuropathology demonstrates diffuse cerebral oedema, demyelination, and vacuolating spongiform changes within white matter tracts, termed intramyelinic vacuolation. Magnetic resonance imaging of the brain during acute metabolic decompensation reveals restricted diffusion involving the cerebellar deep white matter, brainstem, cerebral peduncles, and internal capsules, characteristic of maple syrup urine disease oedema. In chronically affected untreated brains, atrophy and impaired myelination are prominent.}}",
+  "clinicalFeatures": "{{Neonates typically appear healthy at birth but develop feeding difficulties, irritability, lethargy, and a sweet, maple syrup or burnt sugar odour in the cerumen and urine within days. Rapid progression to hypertonia, bicycling limb movements, opisthotonos, metabolic encephalopathy, and central respiratory depression ensues. In intermittent or milder forms, episodic ataxia, hallucinations, and ketoacidosis are triggered by physiological stress, infections, or fasting. Red flags include stupor, refractory seizures, bulging anterior fontanelle, and signs of brainstem herniation due to cerebral oedema.}}",
+  "diagnosis": "{{Newborn screening identifies markedly elevated blood leucine and isoleucine alongside branched chain amino acid ratios via tandem mass spectrometry. Quantitative plasma amino acid chromatography confirms massive elevations of leucine, isoleucine, and valine, with the pathognomonic presence of alloisoleucine. Urine organic acid analysis reveals prominent branched chain keto acids and hydroxy acids. Molecular genetic testing identifies biallelic pathogenic variants in BCKDHA, BCKDHB, or DBT.}}",
+  "treatment": "{{Acute metabolic decompensation requires immediate cessation of protein intake, aggressive intravenous dextrose and lipids to promote anabolism, and emergency extracorporeal dialysis such as haemodialysis to rapidly clear neurotoxic leucine. Long term therapy necessitates a strict lifelong dietary restriction of branched chain amino acids using specialised leucine free medical formulas supplemented with measured natural protein. Thiamine supplementation is trialled to determine whether the patient has a thiamine responsive variant. Liver transplantation serves as an effective cellular gene therapy that restores sufficient branched chain keto acid dehydrogenase activity to prevent metabolic crises.}}",
+  "management": "{{Management requires close multidisciplinary coordination involving metabolic specialists, metabolic dietitians, and metabolic biochemical monitoring. Home monitoring of urinary ketones and plasma amino acid levels allows early detection of incipient catabolism. Emergency management plans must be activated immediately during intercurrent febrile illnesses, incorporating sick day feeding regimens with increased caloric intake. Regular neurodevelopmental and cognitive assessments are essential throughout childhood.}}",
+  "prognosis": "{{Prognosis depends heavily on the timing of diagnosis and the rapidity of intervention during acute metabolic crises. Early initiation of dietary management via newborn screening preserves cognitive development and prevents fatal cerebral oedema. Recurrent episodes of severe metabolic decompensation carry a high risk of permanent intellectual impairment, movement disorders, and premature mortality. Liver transplantation significantly improves metabolic stability and liberalises dietary intake without reversing established brain injury.}}",
+  "notes": "{{Pathognomonic detection of alloisoleucine distinguishes this condition from other causes of ketoacidosis and hyperleucinosis. Emergency management protocols must be instituted immediately during intercurrent infections. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Dehydrogenase Complex Mutation",
+    "Autosomal Recessive Inheritance",
+    "Branched Chain Catabolic Defect"
+   ],
+   "clinical": [
+    "Sweet Smelling Urine",
+    "Neonatal Encephalopathy",
+    "Alternating Muscle Tone"
+   ],
+   "diagnosis": [
+    "Plasma Alloisoleucine",
+    "Elevated Branched Amino Acids",
+    "Urine Organic Acids"
+   ],
+   "treatment": [
+    "Haemodialysis",
+    "Dietary Leucine Restriction",
+    "Liver Transplantation"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP6-medium-chain-acyl-coa-dehydrogenase-deficiency",
+  "name": "Medium-chain acyl-CoA dehydrogenase deficiency",
+  "etiology": [
+   "{{Autosomal recessive inheritance of ACADM gene mutations}}",
+   "{{Homozygosity for common founder pathogenic missense variants}}",
+   "{{Compound heterozygous loss of function alleles in the ACADM locus}}"
+  ],
+  "pathogenesis": "{{The condition stems from a deficiency of the mitochondrial medium chain acyl coenzyme A dehydrogenase enzyme, which catalyses the initial step in the beta oxidation of medium chain fatty acids. During prolonged fasting or catabolic illness, glycogen reserves become depleted, forcing reliance on fatty acid oxidation for cellular adenosine triphosphate generation and hepatic ketogenesis. Inability to metabolise medium chain fatty acids leads to severe energy failure, non ketotic hypoglycaemia, and toxic accumulation of medium chain acylcarnitines and dicarboxylic acids. Impaired hepatic gluconeogenesis and secondary urea cycle disruption precipitate profound hepatic dysfunction and hyperammonaemia.}}",
+  "morphology": "{{Post mortem examination or liver biopsy during an acute decompensation demonstrates marked microvesicular and macrovesicular hepatic steatosis. Histologically, hepatocytes are distended with lipid droplets without marked inflammatory infiltration or significant fibrosis. Autopsy in fatal cases may also reveal lipid vacuolation in cardiac myocytes, skeletal muscle fibres, and renal tubular epithelium, accompanied by cerebral oedema.}}",
+  "clinicalFeatures": "{{Infants and children classically present during an intercurrent viral illness or extended fast with severe lethargy, vomiting, and hypotonia. Rapid deterioration to hypoketotic hypoglycaemia, seizures, coma, and cardiorespiratory arrest may occur without prominent premonitory signs. Hepatomegaly is commonly detected on physical examination during metabolic crises. Red flags include unresponsiveness, sudden death in infancy, unexplained apnoea, and acute encephalopathy following mild gastroenteritis or fasting.}}",
+  "diagnosis": "{{Newborn screening using tandem mass spectrometry typically identifies elevated octanoylcarnitine and elevated octanoylcarnitine to decanoylcarnitine ratios in dried blood spots. During acute episodes, plasma acylcarnitine profiling shows a characteristic elevation of hexanoylcarnitine, octanoylcarnitine, and decanoylcarnitine. Urine organic acid analysis reveals distinctive medium chain dicarboxylic aciduria, notably suberic, sebacic, and adipic acids, accompanied by hexanoylglycine and suberylglycine. Diagnosis is confirmed by molecular genetic testing demonstrating biallelic mutations in the ACADM gene.}}",
+  "treatment": "{{Acute decompensation is treated as a medical emergency with continuous intravenous infusion of dextrose to arrest lipolysis and restore euglycaemia. Long term therapy relies on strict avoidance of prolonged fasting, with scheduled carbohydrate intake during wakefulness and sleep. During intercurrent illnesses, high caloric oral carbohydrate solutions or emergency hospital admission for intravenous glucose must be initiated promptly. Oral carnitine supplementation is sometimes employed to facilitate urinary excretion of medium chain acyl conjugates, though routine chronic use remains subject to clinical debate.}}",
+  "management": "{{Care requires a comprehensive emergency management protocol provided to parents, caregivers, and primary healthcare teams. Uncooked cornstarch may be introduced at bedtime in older infants and children to extend fasting tolerance and maintain nocturnal normoglycaemia. Dietary fat restriction is generally unnecessary, though consumption of medium chain triglyceride oil must be strictly avoided. Regular multidisciplinary metabolic reviews ensure growth monitoring, developmental assessments, and appropriate adjustments to maximum allowable fasting intervals.}}",
+  "prognosis": "{{Prognosis is outstanding if the condition is identified early via newborn screening and episodes of prolonged fasting are meticulously prevented. Neurological development and physical growth are entirely normal in children who avoid acute metabolic encephalopathy. Unrecognised crises carry a substantial risk of sudden childhood death or irreversible hypoxic ischaemic brain damage. Fasting tolerance improves gradually with age as muscle and hepatic glycogen reserves expand.}}",
+  "notes": "{{Hypoketotic hypoglycaemia triggered by fasting or intercurrent illness is the cardinal metabolic hallmark of this condition. Avoidance of medium chain triglyceride oils is imperative. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "ACADM Gene Mutation",
+    "Autosomal Recessive Inheritance",
+    "Beta Oxidation Defect"
+   ],
+   "clinical": [
+    "Hypoketotic Hypoglycaemia",
+    "Lethargy Post Fasting",
+    "Hepatomegaly"
+   ],
+   "diagnosis": [
+    "Elevated Octanoylcarnitine",
+    "Dicarboxylic Aciduria",
+    "ACADM Sequencing"
+   ],
+   "treatment": [
+    "Intravenous Dextrose",
+    "Fasting Avoidance",
+    "Uncooked Cornstarch"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP6-niemann-pick-disease",
+  "name": "Niemann-Pick disease",
+  "etiology": [
+   "{{Autosomal recessive SMPD1 mutations causing acid sphingomyelinase deficiency}}",
+   "{{Autosomal recessive mutations in the NPC1 intracellular cholesterol trafficking gene}}",
+   "{{Autosomal recessive mutations in the NPC2 lysosomal lipid transporter gene}}"
+  ],
+  "pathogenesis": "{{Niemann Pick disease encompasses distinct lysosomal storage disorders classified fundamentally into acid sphingomyelinase deficiencies and intracellular cholesterol trafficking disorders. In sphingomyelinase deficient forms, loss of catalytic enzymatic activity prevents the breakdown of sphingomyelin into ceramide and phosphorylcholine, leading to sphingomyelin accumulation within macrophages and the reticuloendothelial system. In types characterized by NPC1 or NPC2 defects, disrupted egress of unesterified cholesterol from late endosomes and lysosomes causes widespread organellar lipid overload. Secondary neurodegeneration, cerebellar Purkinje cell death, and systemic macrophage infiltration drive progressive hepatosplenomegaly, pulmonary consolidation, and catastrophic neurological dysfunction.}}",
+  "morphology": "{{Tissue biopsies and bone marrow aspirates characteristically demonstrate large, foamy, lipid laden histiocytes known as Niemann Pick foam cells. These macrophages possess multivacuolated, clear cytoplasm containing sphingomyelin, cholesterol, and glycolipids. Retinal examination reveals a striking cherry red spot at the macula in acute neurovisceral variants, caused by pallor of lipid stuffed retinal ganglion cells contrasting with the vascular choroid. Central nervous system histology exhibits profound loss of Purkinje cells, cytoplasmic ballooning of surviving neurons, and neurofibrillary tangle formation.}}",
+  "clinicalFeatures": "{{Clinical manifestations vary widely across types, presenting with prominent hepatosplenomegaly, failure to thrive, interstitial lung disease, and progressive neurovisceral regression in early life. Vertical supranuclear gaze palsy is the classical pathognomonic sign in intracellular trafficking variants, often accompanied by gelastic cataplexy, ataxia, dystonia, and cognitive decline. In acid sphingomyelinase deficiency, patients range from infants with severe hypotonia, psychomotor arrest, and macular cherry red spots to adults with isolated organomegaly and restrictive pulmonary disease. Red flags include loss of developmental milestones, intractable seizures, dysphagia, and rapidly advancing pulmonary compromise.}}",
+  "diagnosis": "{{Acid sphingomyelinase activity can be quantified in peripheral blood leukocytes or cultured skin fibroblasts to identify enzyme deficient subtypes. For trafficking variants, filipin staining of cultured fibroblasts demonstrates punctate perinuclear accumulations of unesterified cholesterol, supported by elevated serum oxysterols such as cholestane triol. Diagnostic confirmation across all subtypes relies on targeted next generation sequencing of SMPD1, NPC1, and NPC2 genes. Abdominal imaging evaluates hepatosplenomegaly, and high resolution chest tomography assesses interstitial alveolar infiltration.}}",
+  "treatment": "{{Enzyme replacement therapy with olipudase alfa is approved for non central nervous system manifestations of acid sphingomyelinase deficiency, effectively reducing organomegaly and improving pulmonary gas exchange. For intracellular cholesterol trafficking defects, the glucosylceramide synthase inhibitor miglustat is prescribed to delay neurological progression, specifically stabilising swallowing and vertical saccadic eye movements. Intrathecal and systemic substrate reduction or cyclodextrin therapies are explored in investigational settings. Supportive therapies include anticonvulsants for seizures, chest physiotherapy for respiratory disease, and gastrostomy placement for severe dysphagia.}}",
+  "management": "{{Multidisciplinary care involves regular neurological evaluations, formal swallowing studies to prevent aspiration pneumonia, and pulmonary function testing. Abdominal ultrasonography monitors hepatic and splenic architecture alongside surveillance for portal hypertension. Physical and occupational therapy maintain mobility and manage spasticity or dystonic contractures. Palliative care teams provide symptom management, advance care planning, and family psychological support as neurodegenerative symptoms advance.}}",
+  "prognosis": "{{Prognosis is heavily dependent on the specific biochemical form and the age of neurological symptom onset. The infantile neurovisceral form of acid sphingomyelinase deficiency is uniformly fatal in early childhood due to progressive neurodegeneration and respiratory failure. In trafficking disorders, early infantile onset carries a severe prognosis, whereas juvenile or adult onset manifestations progress more slowly over decades. Non neuronopathic acid sphingomyelinase deficiency treated with enzyme replacement demonstrates significantly improved life expectancy and functional quality of life.}}",
+  "notes": "{{Vertical supranuclear gaze palsy is the signature neurological examination finding for cholesterol trafficking forms of the disease. Miglustat slows cognitive and motor decline in appropriate subtypes. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "SMPD1 Mutation",
+    "NPC1 Mutation",
+    "Lysosomal Storage Defect"
+   ],
+   "clinical": [
+    "Hepatosplenomegaly",
+    "Vertical Gaze Palsy",
+    "Cherry Red Spot"
+   ],
+   "diagnosis": [
+    "Acid Sphingomyelinase Assay",
+    "Filipin Staining",
+    "Gene Sequencing"
+   ],
+   "treatment": [
+    "Olipudase Alfa",
+    "Miglustat",
+    "Supportive Care"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP6-niemann-pick-disease-PAEDS",
+  "name": "Niemann-Pick disease",
+  "etiology": [
+   "{{Autosomal recessive SMPD1 mutations causing acid sphingomyelinase deficiency}}",
+   "{{Autosomal recessive mutations in the NPC1 intracellular cholesterol trafficking gene}}",
+   "{{Autosomal recessive mutations in the NPC2 lysosomal lipid transporter gene}}"
+  ],
+  "pathogenesis": "{{Niemann Pick disease encompasses distinct lysosomal storage disorders classified fundamentally into acid sphingomyelinase deficiencies and intracellular cholesterol trafficking disorders. In sphingomyelinase deficient forms, loss of catalytic enzymatic activity prevents the breakdown of sphingomyelin into ceramide and phosphorylcholine, leading to sphingomyelin accumulation within macrophages and the reticuloendothelial system. In types characterized by NPC1 or NPC2 defects, disrupted egress of unesterified cholesterol from late endosomes and lysosomes causes widespread organellar lipid overload. Secondary neurodegeneration, cerebellar Purkinje cell death, and systemic macrophage infiltration drive progressive hepatosplenomegaly, pulmonary consolidation, and catastrophic neurological dysfunction.}}",
+  "morphology": "{{Tissue biopsies and bone marrow aspirates characteristically demonstrate large, foamy, lipid laden histiocytes known as Niemann Pick foam cells. These macrophages possess multivacuolated, clear cytoplasm containing sphingomyelin, cholesterol, and glycolipids. Retinal examination reveals a striking cherry red spot at the macula in acute neurovisceral variants, caused by pallor of lipid stuffed retinal ganglion cells contrasting with the vascular choroid. Central nervous system histology exhibits profound loss of Purkinje cells, cytoplasmic ballooning of surviving neurons, and neurofibrillary tangle formation.}}",
+  "clinicalFeatures": "{{Clinical manifestations vary widely across types, presenting with prominent hepatosplenomegaly, failure to thrive, interstitial lung disease, and progressive neurovisceral regression in early life. Vertical supranuclear gaze palsy is the classical pathognomonic sign in intracellular trafficking variants, often accompanied by gelastic cataplexy, ataxia, dystonia, and cognitive decline. In acid sphingomyelinase deficiency, patients range from infants with severe hypotonia, psychomotor arrest, and macular cherry red spots to adults with isolated organomegaly and restrictive pulmonary disease. Red flags include loss of developmental milestones, intractable seizures, dysphagia, and rapidly advancing pulmonary compromise.}}",
+  "diagnosis": "{{Acid sphingomyelinase activity can be quantified in peripheral blood leukocytes or cultured skin fibroblasts to identify enzyme deficient subtypes. For trafficking variants, filipin staining of cultured fibroblasts demonstrates punctate perinuclear accumulations of unesterified cholesterol, supported by elevated serum oxysterols such as cholestane triol. Diagnostic confirmation across all subtypes relies on targeted next generation sequencing of SMPD1, NPC1, and NPC2 genes. Abdominal imaging evaluates hepatosplenomegaly, and high resolution chest tomography assesses interstitial alveolar infiltration.}}",
+  "treatment": "{{Enzyme replacement therapy with olipudase alfa is approved for non central nervous system manifestations of acid sphingomyelinase deficiency, effectively reducing organomegaly and improving pulmonary gas exchange. For intracellular cholesterol trafficking defects, the glucosylceramide synthase inhibitor miglustat is prescribed to delay neurological progression, specifically stabilising swallowing and vertical saccadic eye movements. Intrathecal and systemic substrate reduction or cyclodextrin therapies are explored in investigational settings. Supportive therapies include anticonvulsants for seizures, chest physiotherapy for respiratory disease, and gastrostomy placement for severe dysphagia.}}",
+  "management": "{{Multidisciplinary care involves regular neurological evaluations, formal swallowing studies to prevent aspiration pneumonia, and pulmonary function testing. Abdominal ultrasonography monitors hepatic and splenic architecture alongside surveillance for portal hypertension. Physical and occupational therapy maintain mobility and manage spasticity or dystonic contractures. Palliative care teams provide symptom management, advance care planning, and family psychological support as neurodegenerative symptoms advance.}}",
+  "prognosis": "{{Prognosis is heavily dependent on the specific biochemical form and the age of neurological symptom onset. The infantile neurovisceral form of acid sphingomyelinase deficiency is uniformly fatal in early childhood due to progressive neurodegeneration and respiratory failure. In trafficking disorders, early infantile onset carries a severe prognosis, whereas juvenile or adult onset manifestations progress more slowly over decades. Non neuronopathic acid sphingomyelinase deficiency treated with enzyme replacement demonstrates significantly improved life expectancy and functional quality of life.}}",
+  "notes": "{{Vertical supranuclear gaze palsy is the signature neurological examination finding for cholesterol trafficking forms of the disease. Miglustat slows cognitive and motor decline in appropriate subtypes. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "SMPD1 Mutation",
+    "NPC1 Mutation",
+    "Lysosomal Storage Defect"
+   ],
+   "clinical": [
+    "Hepatosplenomegaly",
+    "Vertical Gaze Palsy",
+    "Cherry Red Spot"
+   ],
+   "diagnosis": [
+    "Acid Sphingomyelinase Assay",
+    "Filipin Staining",
+    "Gene Sequencing"
+   ],
+   "treatment": [
+    "Olipudase Alfa",
+    "Miglustat",
+    "Supportive Care"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP6-adrenal-haemorrhage",
+  "name": "Adrenal haemorrhage",
+  "etiology": [
+   "{{Severe systemic sepsis notably meningococcaemia or Waterhouse Friderichsen syndrome}}",
+   "{{Perinatal birth trauma or neonatal asphyxia}}",
+   "{{Systemic coagulopathy or therapeutic anticoagulant therapy}}"
+  ],
+  "pathogenesis": "{{Adrenal haemorrhage occurs because the adrenal glands possess a rich arterial vascular plexus supplied by three main arterial sources that drain into a single central adrenal vein. During severe physiological stress, adrenocorticotropic hormone stimulation triggers massive adrenal blood flow that easily overwhelms venous drainage capacity, leading to dramatic microvascular congestion. Endothelial damage from severe sepsis, disseminated intravascular coagulation, or birth trauma causes catastrophic vascular rupture into the adrenal cortex and medulla. Massive bilateral haemorrhage destroys functional adrenal tissue, resulting in primary acute adrenal failure, profound mineralocorticoid and glucocorticoid deficiency, and fatal distributive shock.}}",
+  "morphology": "{{Gross examination reveals enlarged, dark red to purple, blood distended adrenal glands with disruption of the normal corticomedullary architecture. Histologically, there is extensive transmural extravasation of erythrocytes, interstitial fibrin thrombi, necrosis of the cortical cords, and preservation of only tiny rim fragments of viable subcapsular cortex. In chronic or resolving cases, the hematoma undergoes organisation, central cystic liquefaction, peripheral fibrous pseudocapsule formation, and extensive ring like dystrophic calcification.}}",
+  "clinicalFeatures": "{{Presentation ranges from an asymptomatic incidental radiological finding to catastrophic cardiovascular collapse with refractory hypotension and circulatory shock. Patients frequently experience acute abdominal, flank, or back pain accompanied by pyrexia, nausea, vomiting, and marked abdominal guarding. In neonates, scrotal discolouration, a palpable flank mass, and severe jaundice or anaemia are characteristic. Red flags encompass the sudden appearance of purpuric skin lesions, profound refractory hypotension resistant to fluid resuscitation, hypoglycaemia, hyperkalaemia, and metabolic acidosis.}}",
+  "diagnosis": "{{Contrast enhanced computed tomography of the abdomen is the diagnostic modality of choice in adults, demonstrating enlarged, round or oval adrenal glands with central high attenuation and non enhancing haematoma. In neonates and infants, abdominal ultrasonography is preferred and demonstrates heterogeneous, cystic or complex suprarenal masses with progressive calcification over time. Laboratory evaluation reveals acute anaemia, leukocytosis, profound hyponatraemia, hyperkalaemia, and hypoglycaemia. Immediate biochemical confirmation of adrenal insufficiency involves measuring low morning serum cortisol and elevated adrenocorticotropic hormone, though life saving treatment must never await laboratory results.}}",
+  "treatment": "{{Management of acute adrenal crisis due to bilateral haemorrhage requires immediate emergency administration of intravenous hydrocortisone, followed by continuous intravenous crystalloid fluids containing dextrose. Vasopressors such as noradrenaline are coadministered if circulatory shock persists despite corticosteroid and fluid replenishment. Concurrent coagulopathies and severe thrombocytopenia require prompt correction with fresh frozen plasma, prothrombin complex concentrate, or platelet transfusions. Direct surgical intervention such as adrenalectomy or embolisation is rarely required unless there is life threatening uncontrolled retroperitoneal bleeding.}}",
+  "management": "{{Patients require intensive care admission with continuous invasive hemodynamic monitoring, serial blood gas analyses, and rigorous electrolyte tracking. Endocrine follow up involves initiating long term oral replacement therapy with hydrocortisone and fludrocortisone if permanent bilateral cortical destruction occurs. Serial imaging at intervals evaluates haematoma resorption and excludes underlying occult adrenal tumours like phaeochromocytoma. Corticosteroid emergency education, medical alert identification, and self injectable hydrocortisone kits are mandatory prior to hospital discharge.}}",
+  "prognosis": "{{Prognosis is determined by the speed of clinical recognition, the promptness of corticosteroid administration, and the nature of the underlying illness. Massive bilateral adrenal haemorrhage carries high mortality if acute adrenal crisis is not immediately identified and managed. Neonatal unilateral adrenal haemorrhage generally resolves spontaneously with preservation of normal adrenal function. Bilateral glandular destruction often produces lifelong primary adrenal insufficiency requiring uninterrupted daily hormone replacement therapy.}}",
+  "notes": "{{Waterhouse Friderichsen syndrome represents catastrophic fulminant meningococcal septicaemia complicated by bilateral adrenal haemorrhage. Corticosteroid replacement must be administered immediately upon suspicion without waiting for diagnostic confirmation. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Severe Sepsis",
+    "Birth Trauma",
+    "Anticoagulant Therapy"
+   ],
+   "clinical": [
+    "Flank Pain",
+    "Refractory Hypotension",
+    "Addisonian Crisis"
+   ],
+   "diagnosis": [
+    "Computed Tomography",
+    "Low Cortisol",
+    "Adrenal Ultrasonography"
+   ],
+   "treatment": [
+    "Intravenous Hydrocortisone",
+    "Fluid Resuscitation",
+    "Coagulopathy Correction"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP6-adrenal-haemorrhage-PAEDS",
+  "name": "Adrenal haemorrhage",
+  "etiology": [
+   "{{Severe systemic sepsis notably meningococcaemia or Waterhouse Friderichsen syndrome}}",
+   "{{Perinatal birth trauma or neonatal asphyxia}}",
+   "{{Systemic coagulopathy or therapeutic anticoagulant therapy}}"
+  ],
+  "pathogenesis": "{{Adrenal haemorrhage occurs because the adrenal glands possess a rich arterial vascular plexus supplied by three main arterial sources that drain into a single central adrenal vein. During severe physiological stress, adrenocorticotropic hormone stimulation triggers massive adrenal blood flow that easily overwhelms venous drainage capacity, leading to dramatic microvascular congestion. Endothelial damage from severe sepsis, disseminated intravascular coagulation, or birth trauma causes catastrophic vascular rupture into the adrenal cortex and medulla. Massive bilateral haemorrhage destroys functional adrenal tissue, resulting in primary acute adrenal failure, profound mineralocorticoid and glucocorticoid deficiency, and fatal distributive shock.}}",
+  "morphology": "{{Gross examination reveals enlarged, dark red to purple, blood distended adrenal glands with disruption of the normal corticomedullary architecture. Histologically, there is extensive transmural extravasation of erythrocytes, interstitial fibrin thrombi, necrosis of the cortical cords, and preservation of only tiny rim fragments of viable subcapsular cortex. In chronic or resolving cases, the hematoma undergoes organisation, central cystic liquefaction, peripheral fibrous pseudocapsule formation, and extensive ring like dystrophic calcification.}}",
+  "clinicalFeatures": "{{Presentation ranges from an asymptomatic incidental radiological finding to catastrophic cardiovascular collapse with refractory hypotension and circulatory shock. Patients frequently experience acute abdominal, flank, or back pain accompanied by pyrexia, nausea, vomiting, and marked abdominal guarding. In neonates, scrotal discolouration, a palpable flank mass, and severe jaundice or anaemia are characteristic. Red flags encompass the sudden appearance of purpuric skin lesions, profound refractory hypotension resistant to fluid resuscitation, hypoglycaemia, hyperkalaemia, and metabolic acidosis.}}",
+  "diagnosis": "{{Contrast enhanced computed tomography of the abdomen is the diagnostic modality of choice in adults, demonstrating enlarged, round or oval adrenal glands with central high attenuation and non enhancing haematoma. In neonates and infants, abdominal ultrasonography is preferred and demonstrates heterogeneous, cystic or complex suprarenal masses with progressive calcification over time. Laboratory evaluation reveals acute anaemia, leukocytosis, profound hyponatraemia, hyperkalaemia, and hypoglycaemia. Immediate biochemical confirmation of adrenal insufficiency involves measuring low morning serum cortisol and elevated adrenocorticotropic hormone, though life saving treatment must never await laboratory results.}}",
+  "treatment": "{{Management of acute adrenal crisis due to bilateral haemorrhage requires immediate emergency administration of intravenous hydrocortisone, followed by continuous intravenous crystalloid fluids containing dextrose. Vasopressors such as noradrenaline are coadministered if circulatory shock persists despite corticosteroid and fluid replenishment. Concurrent coagulopathies and severe thrombocytopenia require prompt correction with fresh frozen plasma, prothrombin complex concentrate, or platelet transfusions. Direct surgical intervention such as adrenalectomy or embolisation is rarely required unless there is life threatening uncontrolled retroperitoneal bleeding.}}",
+  "management": "{{Patients require intensive care admission with continuous invasive hemodynamic monitoring, serial blood gas analyses, and rigorous electrolyte tracking. Endocrine follow up involves initiating long term oral replacement therapy with hydrocortisone and fludrocortisone if permanent bilateral cortical destruction occurs. Serial imaging at intervals evaluates haematoma resorption and excludes underlying occult adrenal tumours like phaeochromocytoma. Corticosteroid emergency education, medical alert identification, and self injectable hydrocortisone kits are mandatory prior to hospital discharge.}}",
+  "prognosis": "{{Prognosis is determined by the speed of clinical recognition, the promptness of corticosteroid administration, and the nature of the underlying illness. Massive bilateral adrenal haemorrhage carries high mortality if acute adrenal crisis is not immediately identified and managed. Neonatal unilateral adrenal haemorrhage generally resolves spontaneously with preservation of normal adrenal function. Bilateral glandular destruction often produces lifelong primary adrenal insufficiency requiring uninterrupted daily hormone replacement therapy.}}",
+  "notes": "{{Waterhouse Friderichsen syndrome represents catastrophic fulminant meningococcal septicaemia complicated by bilateral adrenal haemorrhage. Corticosteroid replacement must be administered immediately upon suspicion without waiting for diagnostic confirmation. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Severe Sepsis",
+    "Birth Trauma",
+    "Anticoagulant Therapy"
+   ],
+   "clinical": [
+    "Flank Pain",
+    "Refractory Hypotension",
+    "Addisonian Crisis"
+   ],
+   "diagnosis": [
+    "Computed Tomography",
+    "Low Cortisol",
+    "Adrenal Ultrasonography"
+   ],
+   "treatment": [
+    "Intravenous Hydrocortisone",
+    "Fluid Resuscitation",
+    "Coagulopathy Correction"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP6-milk-alkali-syndrome",
+  "name": "Milk-alkali syndrome",
+  "etiology": [
+   "{{Excessive ingestion of calcium carbonate supplements}}",
+   "{{High dose over the counter antacid consumption}}",
+   "{{Concomitant use of thiazide diuretics alongside calcium salts}}"
+  ],
+  "pathogenesis": "{{The condition, also known as calcium alkali syndrome, is triggered by the concurrent massive consumption of bioavailable calcium salts and absorbable alkali. Excessive enteral calcium intake saturates regulatory mechanisms, inducing hypercalcaemia that activates the calcium sensing receptor in the thick ascending limb of Henle and collecting tubules. This produces profound renal vasoconstriction, medullary vasodilation, natriuresis, and impaired antidiuretic hormone responsiveness, precipitating nephrogenic diabetes insipidus and hypovolaemia. Hypovolaemia drives renal tubular bicarbonate reabsorption while concurrent alkali intake overloads the diminished glomerular filtration rate, establishing a self perpetuating cycle of worsening hypercalcaemia, metabolic alkalosis, and acute kidney injury.}}",
+  "morphology": "{{Renal histological examination reveals severe acute tubular necrosis accompanied by extensive calcium phosphate deposition within tubular lumens and interstitial tissues, a condition termed nephrocalcinosis. Over time, interstitial mononuclear inflammatory infiltration and extensive tubular atrophy develop. In severe chronic cases, metastatic calcification develops in extrarenal tissues, including soft tissue periarticular areas, gastric mucosa, pulmonary alveolar septa, and the tunica media of medium sized arteries.}}",
+  "clinicalFeatures": "{{Patients typically present with gastrointestinal distress, including persistent nausea, vomiting, anorexia, constipation, and generalised abdominal discomfort. Progressive neurological impairment manifests as lethargy, apathy, muscle weakness, confusion, delirium, and, in severe cases, stupor or coma. Nephrogenic diabetes insipidus leads to marked polyuria and compensatory polydipsia, yet progressive dehydration accelerates renal failure. Red flag features include shortened electrocardiographic intervals, severe cardiac dysrhythmias, marked acute oliguria, and profound encephalopathy.}}",
+  "diagnosis": "{{The classic diagnostic triad comprises hypercalcaemia, metabolic alkalosis on arterial or venous blood gas analysis, and elevated serum creatinine reflecting acute kidney injury. Serum parathyroid hormone concentrations are suppressed into the profound prepubertal or undetectable range, effectively ruling out primary hyperparathyroidism. Serum parathyroid hormone related protein and active vitamin D levels are typically normal or low. Renal ultrasonography or non contrast computed tomography may demonstrate diffuse medullary nephrocalcinosis or nephrolithiasis.}}",
+  "treatment": "{{Immediate cessation of all exogenous calcium and absorbable alkali products is the primary therapeutic imperative. Vigorous intravenous hydration with isotonic sodium chloride solution restores intravascular volume, enhances glomerular filtration, and promotes brisk urinary calcium excretion. Loop diuretics such as furosemide may be introduced only after full intravascular volume repletion has been achieved to further increase calcuria. In cases refractory to volume expansion or where severe oliguric acute kidney injury prevents safe hydration, haemodialysis using a low calcium or calcium free dialysate is indicated. Bisphosphonates or calcitonin may be cautiously considered, although bisphosphonates require extreme vigilance in the setting of severe renal impairment.}}",
+  "management": "{{Continuous inpatient monitoring includes serial assessments of serum electrolytes, ionized calcium, renal function tests, and venous blood gas parameters until full stabilization. Careful tracking of fluid balance and central volume status avoids both under resuscitation and fluid overload. Once acute toxicity resolves, patient education regarding the hazards of unmonitored over the counter calcium antacid ingestion and dietary supplement overuse is paramount. Review of all concomitant medications must ensure discontinuation or adjustment of offending agents like thiazide diuretics or renin angiotensin system inhibitors.}}",
+  "prognosis": "{{Prognosis is generally favourable, with rapid normalization of serum calcium and reversal of metabolic alkalosis occurring within days of discontinuing calcium and alkali ingestion and initiating fluid therapy. Renal function typically recovers fully if intervention is prompt, although chronic nephrocalcinosis can leave permanent residual renal impairment. Mortality is rare but increases significantly when severe hypercalcaemia causes malignant cardiac arrhythmias or when underlying chronic kidney disease pre-exists. Long term recurrence is readily prevented by patient education and avoidance of excess supplementation.}}",
+  "notes": "{{The condition is increasingly encountered due to over the counter calcium carbonate supplementation for osteoporosis prevention and dyspepsia. Parathyroid hormone suppression is critical to distinguish this syndrome from primary hyperparathyroidism. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Calcium Carbonate Ingestion",
+    "Alkali Supplementation",
+    "Thiazide Diuretic Interaction"
+   ],
+   "clinical": [
+    "Hypercalcaemia Symptoms",
+    "Metabolic Alkalosis",
+    "Acute Kidney Injury"
+   ],
+   "diagnosis": [
+    "Suppressed Parathyroid Hormone",
+    "Arterial Blood Gas",
+    "Elevated Creatinine"
+   ],
+   "treatment": [
+    "Intravenous Saline",
+    "Offending Agent Cessation",
+    "Haemodialysis"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP6-vitamin-d-intoxication",
+  "name": "Vitamin D intoxication",
+  "etiology": [
+   "{{Excessive high dose oral vitamin D supplementation}}",
+   "{{Industrial or commercial errors in fortified dairy products}}",
+   "{{Loss of function mutations in the CYP24A1 catabolic gene}}"
+  ],
+  "pathogenesis": "{{Toxicity develops when massive exogenous ingestion of ergocalciferol or cholecalciferol saturates the physiological capacity of vitamin D binding protein. Markedly elevated circulating twenty five hydroxyvitamin D directly enters cells and binds to the intracellular vitamin D receptor with moderate affinity, while also displacing active one twenty-five dihydroxyvitamin D into the free circulation. This drives profound intestinal hyperabsorption of calcium and phosphorus alongside accelerated osteoclastic bone resorption. Ensuing severe hypercalcaemia downregulates parathyroid hormone secretion, impairs renal concentrating mechanisms, induces severe arteriolar nephrosclerosis, and promotes extensive metastatic tissue calcification.}}",
+  "morphology": "{{Histological assessment demonstrates extensive soft tissue calcification, termed metastatic calcinosis, affecting the renal interstitium, tubular basement membranes, myocardium, and arterial media. In the kidneys, microscopic calcium phosphate deposits initiate tubular degeneration, interstitial fibrosis, and secondary glomerulosclerosis. Skeletal histology demonstrates increased osteoclastic resorption lacunae with marked thinning of trabecular and cortical bone, indicative of excessive bone turnover driven by high concentrations of active sterols.}}",
+  "clinicalFeatures": "{{Clinical manifestations are largely driven by hypercalcaemia and include intractable nausea, vomiting, profound anorexia, severe constipation, and abdominal pain. Central nervous system features manifest as marked lethargy, cognitive dulling, depression, confusion, and potential progression to coma. Renal involvement produces early polyuria, polydipsia, nocturia, and rapidly advancing dehydration leading to prerenal azotaemia. Red flags include malignant cardiac arrhythmias, profound hypovolaemic shock, acute pancreatitis, and acute encephalopathy.}}",
+  "diagnosis": "{{Serum twenty five hydroxyvitamin D levels are extraordinarily elevated, typically many times above the upper physiological limit. In contrast, one twenty-five dihydroxyvitamin D levels may be normal or only moderately elevated due to tight renal substrate regulation. Routine biochemistry demonstrates severe hypercalcaemia, hyperphosphataemia, elevated serum creatinine, and suppressed intact parathyroid hormone. Electrocardiography demonstrates a shortened corrected QT interval, and renal ultrasound reveals prominent medullary nephrocalcinosis or nephrolithiasis.}}",
+  "treatment": "{{Immediate cessation of all vitamin D supplements, calcium formulations, and dietary calcium intake is required. Aggressive intravenous fluid hydration with isotonic sodium chloride solution is initiated to expand extracellular volume and promote calciuresis. Systemic glucocorticoids, such as oral prednisolone or intravenous hydrocortisone, represent the mainstay of pharmacotherapy by inhibiting intestinal calcium absorption and downregulating renal conversion to active metabolites. Intravenous bisphosphonates, such as zoledronic acid or pamidronate, or the subcutaneous receptor activator of nuclear factor kappa B ligand inhibitor denosumab are employed to rapidly suppress osteoclast mediated bone resorption.}}",
+  "management": "{{Because vitamin D is highly lipophilic and stored extensively in adipose tissue, toxic hypercalcaemic effects can persist for weeks to months after stopping intake, necessitating prolonged serial monitoring. Inpatient telemetry is required during severe hypercalcaemic phases to detect and manage cardiac dysrhythmias. Outpatient surveillance mandates regular measurements of serum calcium, phosphorus, urinary calcium excretion, and renal function. Long term genetic screening for CYP24A1 or SLC34A1 pathogenic variants is indicated when hypercalcaemia follows modest supplement doses.}}",
+  "prognosis": "{{With timely diagnosis and aggressive management, the acute life threatening complications of hypercalcaemia usually resolve without mortality. However, complete biochemical normalization of circulating twenty five hydroxyvitamin D may require several months due to prolonged release from lipid storage depots. Persistent medullary nephrocalcinosis can lead to permanent chronic kidney disease in delayed presentations. Recurrence is prevented through patient education regarding safe dietary supplement dosing and vigilant labelling of commercial nutritional products.}}",
+  "notes": "{{Due to adipose tissue deposition, vitamin D toxicity has an exceptionally prolonged biological half life, requiring weeks of therapy and monitoring. Corticosteroids play a central role in diminishing enteral calcium uptake. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Excessive Oral Supplementation",
+    "Fortification Production Errors",
+    "CYP24A1 Inactivating Mutation"
+   ],
+   "clinical": [
+    "Nausea And Vomiting",
+    "Polyuria And Polydipsia",
+    "Encephalopathy"
+   ],
+   "diagnosis": [
+    "High Twenty Five Hydroxyvitamin D",
+    "Suppressed Parathyroid Hormone",
+    "Medullary Nephrocalcinosis"
+   ],
+   "treatment": [
+    "Intravenous Saline Hydration",
+    "Systemic Glucocorticoids",
+    "Intravenous Bisphosphonates"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP6-vitamin-d-intoxication-PAEDS",
+  "name": "Vitamin D intoxication",
+  "etiology": [
+   "{{Excessive high dose oral vitamin D supplementation}}",
+   "{{Industrial or commercial errors in fortified dairy products}}",
+   "{{Loss of function mutations in the CYP24A1 catabolic gene}}"
+  ],
+  "pathogenesis": "{{Toxicity develops when massive exogenous ingestion of ergocalciferol or cholecalciferol saturates the physiological capacity of vitamin D binding protein. Markedly elevated circulating twenty five hydroxyvitamin D directly enters cells and binds to the intracellular vitamin D receptor with moderate affinity, while also displacing active one twenty-five dihydroxyvitamin D into the free circulation. This drives profound intestinal hyperabsorption of calcium and phosphorus alongside accelerated osteoclastic bone resorption. Ensuing severe hypercalcaemia downregulates parathyroid hormone secretion, impairs renal concentrating mechanisms, induces severe arteriolar nephrosclerosis, and promotes extensive metastatic tissue calcification.}}",
+  "morphology": "{{Histological assessment demonstrates extensive soft tissue calcification, termed metastatic calcinosis, affecting the renal interstitium, tubular basement membranes, myocardium, and arterial media. In the kidneys, microscopic calcium phosphate deposits initiate tubular degeneration, interstitial fibrosis, and secondary glomerulosclerosis. Skeletal histology demonstrates increased osteoclastic resorption lacunae with marked thinning of trabecular and cortical bone, indicative of excessive bone turnover driven by high concentrations of active sterols.}}",
+  "clinicalFeatures": "{{Clinical manifestations are largely driven by hypercalcaemia and include intractable nausea, vomiting, profound anorexia, severe constipation, and abdominal pain. Central nervous system features manifest as marked lethargy, cognitive dulling, depression, confusion, and potential progression to coma. Renal involvement produces early polyuria, polydipsia, nocturia, and rapidly advancing dehydration leading to prerenal azotaemia. Red flags include malignant cardiac arrhythmias, profound hypovolaemic shock, acute pancreatitis, and acute encephalopathy.}}",
+  "diagnosis": "{{Serum twenty five hydroxyvitamin D levels are extraordinarily elevated, typically many times above the upper physiological limit. In contrast, one twenty-five dihydroxyvitamin D levels may be normal or only moderately elevated due to tight renal substrate regulation. Routine biochemistry demonstrates severe hypercalcaemia, hyperphosphataemia, elevated serum creatinine, and suppressed intact parathyroid hormone. Electrocardiography demonstrates a shortened corrected QT interval, and renal ultrasound reveals prominent medullary nephrocalcinosis or nephrolithiasis.}}",
+  "treatment": "{{Immediate cessation of all vitamin D supplements, calcium formulations, and dietary calcium intake is required. Aggressive intravenous fluid hydration with isotonic sodium chloride solution is initiated to expand extracellular volume and promote calciuresis. Systemic glucocorticoids, such as oral prednisolone or intravenous hydrocortisone, represent the mainstay of pharmacotherapy by inhibiting intestinal calcium absorption and downregulating renal conversion to active metabolites. Intravenous bisphosphonates, such as zoledronic acid or pamidronate, or the subcutaneous receptor activator of nuclear factor kappa B ligand inhibitor denosumab are employed to rapidly suppress osteoclast mediated bone resorption.}}",
+  "management": "{{Because vitamin D is highly lipophilic and stored extensively in adipose tissue, toxic hypercalcaemic effects can persist for weeks to months after stopping intake, necessitating prolonged serial monitoring. Inpatient telemetry is required during severe hypercalcaemic phases to detect and manage cardiac dysrhythmias. Outpatient surveillance mandates regular measurements of serum calcium, phosphorus, urinary calcium excretion, and renal function. Long term genetic screening for CYP24A1 or SLC34A1 pathogenic variants is indicated when hypercalcaemia follows modest supplement doses.}}",
+  "prognosis": "{{With timely diagnosis and aggressive management, the acute life threatening complications of hypercalcaemia usually resolve without mortality. However, complete biochemical normalization of circulating twenty five hydroxyvitamin D may require several months due to prolonged release from lipid storage depots. Persistent medullary nephrocalcinosis can lead to permanent chronic kidney disease in delayed presentations. Recurrence is prevented through patient education regarding safe dietary supplement dosing and vigilant labelling of commercial nutritional products.}}",
+  "notes": "{{Due to adipose tissue deposition, vitamin D toxicity has an exceptionally prolonged biological half life, requiring weeks of therapy and monitoring. Corticosteroids play a central role in diminishing enteral calcium uptake. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Excessive Oral Supplementation",
+    "Fortification Production Errors",
+    "CYP24A1 Inactivating Mutation"
+   ],
+   "clinical": [
+    "Nausea And Vomiting",
+    "Polyuria And Polydipsia",
+    "Encephalopathy"
+   ],
+   "diagnosis": [
+    "High Twenty Five Hydroxyvitamin D",
+    "Suppressed Parathyroid Hormone",
+    "Medullary Nephrocalcinosis"
+   ],
+   "treatment": [
+    "Intravenous Saline Hydration",
+    "Systemic Glucocorticoids",
+    "Intravenous Bisphosphonates"
+   ]
+  },
+  "population": "paediatric"
  }
 ]
