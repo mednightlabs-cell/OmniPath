@@ -11716,5 +11716,925 @@
    ]
   },
   "population": "adult"
+ },
+ {
+  "id": "EXP3-rat-bite-fever",
+  "name": "Rat-bite fever",
+  "etiology": [
+   "{{Streptobacillus moniliformis infection}}",
+   "{{Spirillum minus infection}}",
+   "{{Rodent bite or scratch exposure}}"
+  ],
+  "pathogenesis": "{{Organisms enter through broken skin following direct contact with rodents or contaminated food and water. Bacteria disseminate hematogenously, causing systemic inflammatory responses and localized vascular endothelial injury. Immune complex deposition contributes to the characteristic migratory polyarthralgia and cutaneous rashes.}}",
+  "morphology": "{{The initial bite wound often heals completely before systemic symptoms emerge, showing minimal residual inflammation. Histological examination of skin lesions reveals perivascular leukocytic infiltration and endothelial swelling. Synovial biopsies demonstrate non-specific inflammatory changes without frank purulence.}}",
+  "clinicalFeatures": "{{Patients present with recurring bouts of fever, chills, vomiting, and migratory polyarthralgia. A characteristic maculopapular or petechial rash typically develops over the extremities and palms. Complications include endocarditis, myocarditis, and focal abscess formation if left untreated.}}",
+  "diagnosis": "{{Diagnosis involves identifying the organism through blood cultures, synovial fluid analysis, or wound PCR testing. Dark-field microscopy of blood or tissue can visualise spiral organisms in Spirillum infections. Serological testing supports the diagnosis when culture yields are negative.}}",
+  "treatment": "{{Prolonged courses of systemic antibiotic therapy, such as penicillin regimens, are curative. Alternative antimicrobial agents are administered for patients with documented beta-lactam allergies. Supportive management addresses dehydration, joint pain, and hemodynamic instability.}}",
+  "management": "{{Outpatient monitoring is suitable for mild cases, while severe systemic infections require hospitalisation. Clinical response to antibiotic therapy is evaluated through serial physical examinations and temperature tracking. Education on rodent avoidance prevents future recurrence.}}",
+  "prognosis": "{{The outlook is excellent with timely and appropriate antimicrobial therapy. Untreated infections carry a significant mortality rate, often secondary to infective endocarditis. Joint symptoms may persist for several weeks even after successful bacterial eradication. Needs-review.}}",
+  "notes": "{{Rat-bite fever is a zoonotic infection transmitted through the bite or scratch of an infected rodent, or via ingestion of contaminated food and water. The condition classically presents with relapsing fevers, migratory polyarthralgia, and a characteristic maculopapular rash involving the extremities. Appropriate antimicrobial therapy leads to full recovery, whereas delayed diagnosis can cause endocarditis or other serious systemic complications. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Streptobacillus Moniliformis",
+    "Spirillum Minus",
+    "Rodent Exposure"
+   ],
+   "clinical": [
+    "Recurrent Fever",
+    "Rash",
+    "Polyarthralgia"
+   ],
+   "diagnosis": [
+    "Blood Culture",
+    "Polymerase Chain Reaction",
+    "Microscopy"
+   ],
+   "treatment": [
+    "Penicillin Therapy",
+    "Antimicrobial Regimens",
+    "Supportive Care"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP3-rat-bite-fever-PAEDS",
+  "name": "Rat-bite fever",
+  "etiology": [
+   "{{Streptobacillus moniliformis infection}}",
+   "{{Spirillum minus infection}}",
+   "{{Rodent bite or scratch exposure}}"
+  ],
+  "pathogenesis": "{{Organisms enter through broken skin following direct contact with rodents or contaminated food and water. Bacteria disseminate hematogenously, causing systemic inflammatory responses and localized vascular endothelial injury. Immune complex deposition contributes to the characteristic migratory polyarthralgia and cutaneous rashes.}}",
+  "morphology": "{{The initial bite wound often heals completely before systemic symptoms emerge, showing minimal residual inflammation. Histological examination of skin lesions reveals perivascular leukocytic infiltration and endothelial swelling. Synovial biopsies demonstrate non-specific inflammatory changes without frank purulence.}}",
+  "clinicalFeatures": "{{Patients present with recurring bouts of fever, chills, vomiting, and migratory polyarthralgia. A characteristic maculopapular or petechial rash typically develops over the extremities and palms. Complications include endocarditis, myocarditis, and focal abscess formation if left untreated.}}",
+  "diagnosis": "{{Diagnosis involves identifying the organism through blood cultures, synovial fluid analysis, or wound PCR testing. Dark-field microscopy of blood or tissue can visualise spiral organisms in Spirillum infections. Serological testing supports the diagnosis when culture yields are negative.}}",
+  "treatment": "{{Prolonged courses of systemic antibiotic therapy, such as penicillin regimens, are curative. Alternative antimicrobial agents are administered for patients with documented beta-lactam allergies. Supportive management addresses dehydration, joint pain, and hemodynamic instability.}}",
+  "management": "{{Outpatient monitoring is suitable for mild cases, while severe systemic infections require hospitalisation. Clinical response to antibiotic therapy is evaluated through serial physical examinations and temperature tracking. Education on rodent avoidance prevents future recurrence.}}",
+  "prognosis": "{{The outlook is excellent with timely and appropriate antimicrobial therapy. Untreated infections carry a significant mortality rate, often secondary to infective endocarditis. Joint symptoms may persist for several weeks even after successful bacterial eradication. Needs-review.}}",
+  "notes": "{{Rat-bite fever is a zoonotic infection transmitted through the bite or scratch of an infected rodent, or via ingestion of contaminated food and water. The condition classically presents with relapsing fevers, migratory polyarthralgia, and a characteristic maculopapular rash involving the extremities. Appropriate antimicrobial therapy leads to full recovery, whereas delayed diagnosis can cause endocarditis or other serious systemic complications. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Streptobacillus Moniliformis",
+    "Spirillum Minus",
+    "Rodent Exposure"
+   ],
+   "clinical": [
+    "Recurrent Fever",
+    "Rash",
+    "Polyarthralgia"
+   ],
+   "diagnosis": [
+    "Blood Culture",
+    "Polymerase Chain Reaction",
+    "Microscopy"
+   ],
+   "treatment": [
+    "Penicillin Therapy",
+    "Antimicrobial Regimens",
+    "Supportive Care"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP3-granuloma-inguinale",
+  "name": "Granuloma inguinale",
+  "etiology": [
+   "{{Klebsiella granulomatis infection}}",
+   "{{Sexually transmitted bacterial exposure}}",
+   "{{Autoinoculation of mucosal surfaces}}"
+  ],
+  "pathogenesis": "{{Intracellular bacteria infect macrophages and proliferate within vacuoles, forming pathognomonic inclusion bodies. Chronic granulomatous inflammation leads to progressive tissue destruction, ulceration, and pseudoepitheliomatous hyperplasia. Extensive fibrosis and lymphatic obstruction can occur as healing attempts progress.}}",
+  "morphology": "{{Lesions present as beefy red, highly vascular nodules that bleed easily upon contact. Microscopic examination reveals dense infiltrates of plasma cells and macrophages containing characteristic Donovan bodies within the cytoplasm. Epithelial hyperplasia mimics malignancy upon histological review.}}",
+  "clinicalFeatures": "{{The condition classically presents as painless, slowly progressive genital papules that ulcerate. Ulcers feature rolled, exuberant granulation tissue edges without significant regional lymphadenopathy. Secondary bacterial superinfection can cause pain, foul discharge, and extensive tissue scarring.}}",
+  "diagnosis": "{{Definitive diagnosis relies on visualising intracellular Donovan bodies on tissue crush preparations or biopsies stained appropriately. Polymerase chain reaction assays offer high sensitivity for confirming the bacterial pathogen. Serological tests are generally unavailable for routine clinical use.}}",
+  "treatment": "{{Systemic antibiotic regimens, such as macrolides or tetracyclines, are administered for extended durations. Treatment must continue until all ulcerative lesions have completely epithelialised to prevent relapse. Surgical evaluation may be required for severe scarring or stricture management.}}",
+  "management": "{{Regular clinical follow-up is mandatory to ensure complete healing and monitor for treatment failure. Screening for concurrent sexually transmitted infections and partner notification are essential components. Counselling on safe sexual practices reduces reinfection risk.}}",
+  "prognosis": "{{Long-term prognosis is favourable with prolonged, compliant antimicrobial therapy. Delayed treatment can lead to extensive tissue destruction, chronic lymphedema, and genital mutilation. Malignant transformation in chronic scars has been rarely reported. Needs-review.}}",
+  "notes": "{{Granuloma inguinale is a chronic, progressively destructive bacterial infection of the genitalia and inguinal regions caused by Klebsiella granulomatis. It typically presents as painless, highly vascular nodules that ulcerate easily and bleed upon contact, often mimicking other ulcerative sexually transmitted infections. Prolonged courses of targeted antibiotic therapy are essential to achieve complete healing and prevent extensive scarring. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Klebsiella Granulomatis",
+    "Sexually Transmitted",
+    "Intracellular Bacteria"
+   ],
+   "clinical": [
+    "Genital Ulcer",
+    "Granulation Tissue",
+    "Painless Lesions"
+   ],
+   "diagnosis": [
+    "Tissue Biopsy",
+    "Donovan Bodies",
+    "Polymerase Chain Reaction"
+   ],
+   "treatment": [
+    "Macrolide Antibiotics",
+    "Tetracycline Regimens",
+    "Extended Therapy"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP3-tularemia",
+  "name": "Tularemia",
+  "etiology": [
+   "{{Francisella tularensis infection}}",
+   "{{Tick or deer fly vector bite}}",
+   "{{Inhalation of contaminated dust aerosols}}"
+  ],
+  "pathogenesis": "{{Intracellular bacteria evade host immune destruction and multiply within macrophages and reticuloendothelial organs. Dissemination leads to caseating granulomatous inflammation, necrosis, and systemic toxicity. The clinical presentation varies depending on the initial route of inoculation.}}",
+  "morphology": "{{Lymph nodes and affected organs demonstrate necrotizing granulomas with central suppurative necrosis. Histological sections reveal pleomorphic, Gram-negative coccobacilli within reticuloendothelial tissues. Skin ulcers show intense neutrophilic infiltration and vascular thrombosis.}}",
+  "clinicalFeatures": "{{Depending on the clinical form, patients present with painful skin ulcers, regional lymphadenopathy, or pharyngitis. Pneumonic tularemia causes abrupt high fever, cough, chest pain, and severe respiratory distress. Systemic manifestations include chills, fatigue, myalgia, and hepatosplenomegaly.}}",
+  "diagnosis": "{{Diagnosis is established through serological antibody titers or polymerase chain reaction testing on clinical specimens. Blood and tissue cultures require specialised media and pose high laboratory acquisition risks. Chest radiography is essential when evaluating pulmonary involvement.}}",
+  "treatment": "{{Parenteral aminoglycoside therapy or tetracycline regimens form the mainstay of antimicrobial treatment. Early initiation of antibiotics significantly improves clinical outcomes and reduces complication rates. Supportive care addresses respiratory failure, dehydration, and high fever.}}",
+  "management": "{{Laboratory personnel must be alerted to suspected specimens to prevent accidental occupational exposure. Inpatient admission is required for severe pneumonic or systemic disease manifestations. Post-exposure prophylaxis is considered for high-risk laboratory or environmental exposures.}}",
+  "prognosis": "{{Promptly treated ulceroglandular tularemia carries a very low mortality rate and excellent recovery. Pneumonic and typhoidal forms are significantly more severe and carry higher mortality if treatment is delayed. Relapses are uncommon following adequate antimicrobial courses. Needs-review.}}",
+  "notes": "{{Tularemia is a zoonotic disease caused by Francisella tularensis, with clinical manifestations varying widely depending on the route of inoculation. Ulceroglandular disease features a painful cutaneous ulcer accompanied by regional lymphadenopathy, whereas inhalation causes a severe pneumonic illness. Prompt initiation of appropriate systemic antimicrobial therapy is crucial to prevent significant morbidity and mortality. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Francisella Tularensis",
+    "Vector Borne",
+    "Zoonotic Pathogen"
+   ],
+   "clinical": [
+    "Glandular Ulcer",
+    "Lymphadenopathy",
+    "Pneumonia"
+   ],
+   "diagnosis": [
+    "Serology",
+    "Polymerase Chain Reaction",
+    "Chest Radiography"
+   ],
+   "treatment": [
+    "Aminoglycoside Antibiotics",
+    "Tetracyclines",
+    "Antimicrobial Therapy"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP3-tularemia-PAEDS",
+  "name": "Tularemia",
+  "etiology": [
+   "{{Francisella tularensis infection}}",
+   "{{Tick or deer fly vector bite}}",
+   "{{Inhalation of contaminated dust aerosols}}"
+  ],
+  "pathogenesis": "{{Intracellular bacteria evade host immune destruction and multiply within macrophages and reticuloendothelial organs. Dissemination leads to caseating granulomatous inflammation, necrosis, and systemic toxicity. The clinical presentation varies depending on the initial route of inoculation.}}",
+  "morphology": "{{Lymph nodes and affected organs demonstrate necrotizing granulomas with central suppurative necrosis. Histological sections reveal pleomorphic, Gram-negative coccobacilli within reticuloendothelial tissues. Skin ulcers show intense neutrophilic infiltration and vascular thrombosis.}}",
+  "clinicalFeatures": "{{Depending on the clinical form, patients present with painful skin ulcers, regional lymphadenopathy, or pharyngitis. Pneumonic tularemia causes abrupt high fever, cough, chest pain, and severe respiratory distress. Systemic manifestations include chills, fatigue, myalgia, and hepatosplenomegaly.}}",
+  "diagnosis": "{{Diagnosis is established through serological antibody titers or polymerase chain reaction testing on clinical specimens. Blood and tissue cultures require specialised media and pose high laboratory acquisition risks. Chest radiography is essential when evaluating pulmonary involvement.}}",
+  "treatment": "{{Parenteral aminoglycoside therapy or tetracycline regimens form the mainstay of antimicrobial treatment. Early initiation of antibiotics significantly improves clinical outcomes and reduces complication rates. Supportive care addresses respiratory failure, dehydration, and high fever.}}",
+  "management": "{{Laboratory personnel must be alerted to suspected specimens to prevent accidental occupational exposure. Inpatient admission is required for severe pneumonic or systemic disease manifestations. Post-exposure prophylaxis is considered for high-risk laboratory or environmental exposures.}}",
+  "prognosis": "{{Promptly treated ulceroglandular tularemia carries a very low mortality rate and excellent recovery. Pneumonic and typhoidal forms are significantly more severe and carry higher mortality if treatment is delayed. Relapses are uncommon following adequate antimicrobial courses. Needs-review.}}",
+  "notes": "{{Tularemia is a zoonotic disease caused by Francisella tularensis, with clinical manifestations varying widely depending on the route of inoculation. Ulceroglandular disease features a painful cutaneous ulcer accompanied by regional lymphadenopathy, whereas inhalation causes a severe pneumonic illness. Prompt initiation of appropriate systemic antimicrobial therapy is crucial to prevent significant morbidity and mortality. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Francisella Tularensis",
+    "Vector Borne",
+    "Zoonotic Pathogen"
+   ],
+   "clinical": [
+    "Glandular Ulcer",
+    "Lymphadenopathy",
+    "Pneumonia"
+   ],
+   "diagnosis": [
+    "Serology",
+    "Polymerase Chain Reaction",
+    "Chest Radiography"
+   ],
+   "treatment": [
+    "Aminoglycoside Antibiotics",
+    "Tetracyclines",
+    "Antimicrobial Therapy"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP3-ehrlichiosis",
+  "name": "Ehrlichiosis",
+  "etiology": [
+   "{{Ehrlichia chaffeensis infection}}",
+   "{{Ehrlichia ewingii infection}}",
+   "{{Lone star tick vector transmission}}"
+  ],
+  "pathogenesis": "{{Ticks transmit obligate intracellular bacteria that preferentially infect peripheral blood leukocytes. Microbes multiply within cytoplasmic vacuoles, forming cellular aggregates known as morulae. Host inflammatory cytokine release causes systemic endothelial activation and multi-organ dysfunction.}}",
+  "morphology": "{{Peripheral blood smears or buffy coat preparations may reveal characteristic morulae within infected monocytes or granulocytes. Bone marrow examination shows cellular hypoplasia with increased macrophage phagocytic activity. Liver histology demonstrates portal lymphocytic infiltrates and focal necrosis.}}",
+  "clinicalFeatures": "{{Patients present with acute fever, severe headache, myalgia, malaise, and rigors following tick exposure. A maculopapular or petechial rash can occur, though less frequently than in other rickettsial diseases. Severe complications include meningoencephalitis, acute respiratory distress syndrome, and renal failure.}}",
+  "diagnosis": "{{Indirect immunofluorescence assay demonstrating rising antibody titers confirms the diagnosis. Polymerase chain reaction assays offer high sensitivity during the acute febrile phase. Laboratory findings typically include leukopenia, thrombocytopenia, and elevated transaminases.}}",
+  "treatment": "{{Tetracycline class antibiotics, specifically doxycycline, serve as the definitive first-line treatment. Antimicrobial therapy should be initiated empirically upon clinical suspicion without waiting for confirmatory laboratory results. Supportive care manages fluid balance and respiratory status.}}",
+  "management": "{{Outpatient treatment with oral antibiotics is suitable for mild disease presentations. Hospitalisation and intravenous therapy are reserved for severe systemic illness or neurological complications. Monitoring of complete blood counts ensures resolution of cytopenias.}}",
+  "prognosis": "{{Recovery is rapid and complete when appropriate antibiotic therapy is started early. Delayed diagnosis can lead to life-threatening opportunistic infections due to profound immunosuppression. Mortality is higher in immunocompromised patients and older adults. Needs-review.}}",
+  "notes": "{{Ehrlichiosis is a tick-borne bacterial illness caused by intracellular pathogens that primarily infect white blood cells. Patients frequently present with nonspecific influenza-like symptoms, sometimes accompanied by a rash, though cutaneous findings are less common than in other tick-related diseases. Laboratory abnormalities commonly feature leucopenia, thrombocytopenia, and elevated liver enzymes, necessitating timely empirical antimicrobial treatment. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Ehrlichia Species",
+    "Tick Vector",
+    "Intracellular Bacteria"
+   ],
+   "clinical": [
+    "Acute Fever",
+    "Leukopenia",
+    "Thrombocytopenia"
+   ],
+   "diagnosis": [
+    "Immunofluorescence Assay",
+    "Polymerase Chain Reaction",
+    "Blood Smear"
+   ],
+   "treatment": [
+    "Doxycycline Therapy",
+    "Tetracycline Antibiotics",
+    "Supportive Care"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP3-ehrlichiosis-PAEDS",
+  "name": "Ehrlichiosis",
+  "etiology": [
+   "{{Ehrlichia chaffeensis infection}}",
+   "{{Ehrlichia ewingii infection}}",
+   "{{Lone star tick vector transmission}}"
+  ],
+  "pathogenesis": "{{Ticks transmit obligate intracellular bacteria that preferentially infect peripheral blood leukocytes. Microbes multiply within cytoplasmic vacuoles, forming cellular aggregates known as morulae. Host inflammatory cytokine release causes systemic endothelial activation and multi-organ dysfunction.}}",
+  "morphology": "{{Peripheral blood smears or buffy coat preparations may reveal characteristic morulae within infected monocytes or granulocytes. Bone marrow examination shows cellular hypoplasia with increased macrophage phagocytic activity. Liver histology demonstrates portal lymphocytic infiltrates and focal necrosis.}}",
+  "clinicalFeatures": "{{Patients present with acute fever, severe headache, myalgia, malaise, and rigors following tick exposure. A maculopapular or petechial rash can occur, though less frequently than in other rickettsial diseases. Severe complications include meningoencephalitis, acute respiratory distress syndrome, and renal failure.}}",
+  "diagnosis": "{{Indirect immunofluorescence assay demonstrating rising antibody titers confirms the diagnosis. Polymerase chain reaction assays offer high sensitivity during the acute febrile phase. Laboratory findings typically include leukopenia, thrombocytopenia, and elevated transaminases.}}",
+  "treatment": "{{Tetracycline class antibiotics, specifically doxycycline, serve as the definitive first-line treatment. Antimicrobial therapy should be initiated empirically upon clinical suspicion without waiting for confirmatory laboratory results. Supportive care manages fluid balance and respiratory status.}}",
+  "management": "{{Outpatient treatment with oral antibiotics is suitable for mild disease presentations. Hospitalisation and intravenous therapy are reserved for severe systemic illness or neurological complications. Monitoring of complete blood counts ensures resolution of cytopenias.}}",
+  "prognosis": "{{Recovery is rapid and complete when appropriate antibiotic therapy is started early. Delayed diagnosis can lead to life-threatening opportunistic infections due to profound immunosuppression. Mortality is higher in immunocompromised patients and older adults. Needs-review.}}",
+  "notes": "{{Ehrlichiosis is a tick-borne bacterial illness caused by intracellular pathogens that primarily infect white blood cells. Patients frequently present with nonspecific influenza-like symptoms, sometimes accompanied by a rash, though cutaneous findings are less common than in other tick-related diseases. Laboratory abnormalities commonly feature leucopenia, thrombocytopenia, and elevated liver enzymes, necessitating timely empirical antimicrobial treatment. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Ehrlichia Species",
+    "Tick Vector",
+    "Intracellular Bacteria"
+   ],
+   "clinical": [
+    "Acute Fever",
+    "Leukopenia",
+    "Thrombocytopenia"
+   ],
+   "diagnosis": [
+    "Immunofluorescence Assay",
+    "Polymerase Chain Reaction",
+    "Blood Smear"
+   ],
+   "treatment": [
+    "Doxycycline Therapy",
+    "Tetracycline Antibiotics",
+    "Supportive Care"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP3-spotted-fever-rickettsiosis",
+  "name": "Spotted fever rickettsiosis",
+  "etiology": [
+   "{{Rickettsia rickettsii infection}}",
+   "{{Dermacentor tick vector transmission}}",
+   "{{Obligate intracellular bacterial exposure}}"
+  ],
+  "pathogenesis": "{{Organisms infect vascular endothelial cells lining small and medium blood vessels throughout the body. Intracellular replication causes direct cellular damage, increased vascular permeability, and microhaemorrhages. Resulting systemic vasculitis leads to interstitial oedema, hypovolemia, and ischemia in multiple organs.}}",
+  "morphology": "{{Skin biopsies show perivascular lymphocytic infiltrates and endothelial cell necrosis with thrombosis. Immunofluorescence staining of tissue sections localises organisms within vascular endothelium. Brain and myocardial tissues reveal microinfarcts and perivascular inflammatory cuffs.}}",
+  "clinicalFeatures": "{{The classic triad consists of sudden high fever, severe headache, and a characteristic centrifugal petechial rash. The rash typically begins on the wrists and ankles before spreading centrally to the trunk. Severe illness manifests as delirium, shock, multi-organ failure, and disseminated intravascular coagulation.}}",
+  "diagnosis": "{{Diagnosis is primarily clinical, requiring prompt empirical treatment before laboratory confirmation returns. Indirect immunofluorescence assays demonstrate diagnostic titer rises in convalescent sera. Polymerase chain reaction on skin biopsy samples provides rapid confirmation.}}",
+  "treatment": "{{Early administration of doxycycline is life-saving and represents the definitive antimicrobial treatment. Treatment should never be withheld awaiting laboratory test results when clinical suspicion is high. Supportive care addresses fluid resuscitation and electrolyte correction.}}",
+  "management": "{{Close inpatient monitoring is essential for patients with moderate to severe systemic manifestations. Serial evaluation of renal function, coagulation panels, and respiratory status guides supportive interventions. Tick avoidance counselling is provided prior to discharge.}}",
+  "prognosis": "{{Prognosis is excellent when effective antibiotic therapy is initiated within the first days of illness. Delay in treatment frequently leads to severe, irreversible multi-organ failure and death. Permanent neurological deficits can occur in survivors of severe meningoencephalitis. Needs-review.}}",
+  "notes": "{{Spotted fever rickettsiosis encompasses a group of tick-borne infections characterised by fever, headache, and a distinct centrifugal rash that often begins on the wrists and ankles. Early recognition is essential because delaying targeted antimicrobial treatment can lead to multi-organ failure and severe vascular collapse. Diagnosis is predominantly clinical, supported by epidemiological history and subsequent serological confirmation. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Rickettsia Rickettsii",
+    "Tick Transmission",
+    "Vascular Endothelium"
+   ],
+   "clinical": [
+    "Centrifugal Rash",
+    "Fever",
+    "Vasculitis"
+   ],
+   "diagnosis": [
+    "Clinical Presentation",
+    "Immunofluorescence Assay",
+    "Skin Biopsy"
+   ],
+   "treatment": [
+    "Doxycycline",
+    "Empiric Antimicrobial",
+    "Supportive Care"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP3-spotted-fever-rickettsiosis-PAEDS",
+  "name": "Spotted fever rickettsiosis",
+  "etiology": [
+   "{{Rickettsia rickettsii infection}}",
+   "{{Dermacentor tick vector transmission}}",
+   "{{Obligate intracellular bacterial exposure}}"
+  ],
+  "pathogenesis": "{{Organisms infect vascular endothelial cells lining small and medium blood vessels throughout the body. Intracellular replication causes direct cellular damage, increased vascular permeability, and microhaemorrhages. Resulting systemic vasculitis leads to interstitial oedema, hypovolemia, and ischemia in multiple organs.}}",
+  "morphology": "{{Skin biopsies show perivascular lymphocytic infiltrates and endothelial cell necrosis with thrombosis. Immunofluorescence staining of tissue sections localises organisms within vascular endothelium. Brain and myocardial tissues reveal microinfarcts and perivascular inflammatory cuffs.}}",
+  "clinicalFeatures": "{{The classic triad consists of sudden high fever, severe headache, and a characteristic centrifugal petechial rash. The rash typically begins on the wrists and ankles before spreading centrally to the trunk. Severe illness manifests as delirium, shock, multi-organ failure, and disseminated intravascular coagulation.}}",
+  "diagnosis": "{{Diagnosis is primarily clinical, requiring prompt empirical treatment before laboratory confirmation returns. Indirect immunofluorescence assays demonstrate diagnostic titer rises in convalescent sera. Polymerase chain reaction on skin biopsy samples provides rapid confirmation.}}",
+  "treatment": "{{Early administration of doxycycline is life-saving and represents the definitive antimicrobial treatment. Treatment should never be withheld awaiting laboratory test results when clinical suspicion is high. Supportive care addresses fluid resuscitation and electrolyte correction.}}",
+  "management": "{{Close inpatient monitoring is essential for patients with moderate to severe systemic manifestations. Serial evaluation of renal function, coagulation panels, and respiratory status guides supportive interventions. Tick avoidance counselling is provided prior to discharge.}}",
+  "prognosis": "{{Prognosis is excellent when effective antibiotic therapy is initiated within the first days of illness. Delay in treatment frequently leads to severe, irreversible multi-organ failure and death. Permanent neurological deficits can occur in survivors of severe meningoencephalitis. Needs-review.}}",
+  "notes": "{{Spotted fever rickettsiosis encompasses a group of tick-borne infections characterised by fever, headache, and a distinct centrifugal rash that often begins on the wrists and ankles. Early recognition is essential because delaying targeted antimicrobial treatment can lead to multi-organ failure and severe vascular collapse. Diagnosis is predominantly clinical, supported by epidemiological history and subsequent serological confirmation. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Rickettsia Rickettsii",
+    "Tick Transmission",
+    "Vascular Endothelium"
+   ],
+   "clinical": [
+    "Centrifugal Rash",
+    "Fever",
+    "Vasculitis"
+   ],
+   "diagnosis": [
+    "Clinical Presentation",
+    "Immunofluorescence Assay",
+    "Skin Biopsy"
+   ],
+   "treatment": [
+    "Doxycycline",
+    "Empiric Antimicrobial",
+    "Supportive Care"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP3-balantidiasis",
+  "name": "Balantidiasis",
+  "etiology": [
+   "{{Balantidium coli infection}}",
+   "{{Ingestion of contaminated cyst-containing water}}",
+   "{{Zoonotic transmission involving swine hosts}}"
+  ],
+  "pathogenesis": "{{Cysts ingested from contaminated sources excyst into trophozoites within the large intestine. Trophozoites invade the mucosa and submucosa, releasing hyaluronidase to facilitate tissue penetration. This mechanical invasion and enzymatic destruction result in flask-shaped ulcers and mucosal inflammation.}}",
+  "morphology": "{{Colonic mucosal biopsies demonstrate characteristic large ciliated trophozoites within ulcer margins and crypts. Histological sections reveal superficial erosions, mucosal congestion, and chronic inflammatory infiltrates. Flask-shaped ulcerations resemble those seen in amoebic colitis.}}",
+  "clinicalFeatures": "{{Most infected individuals remain asymptomatic or experience mild, self-limiting intermittent diarrhoea. Symptomatic patients present with dysentery, characterized by frequent watery stools containing blood and mucus. Systemic symptoms include abdominal pain, tenesmus, weight loss, and fatigue.}}",
+  "diagnosis": "{{Microscopic examination of fresh stool samples reveals large, motile trophozoites or round cysts. Colonoscopy with mucosal biopsy allows direct visualisation of organisms within tissue sections. Stool concentration techniques improve diagnostic sensitivity for cyst detection.}}",
+  "treatment": "{{Systemic antimicrobial therapy using tetracyclines or metronidazole is effective for eradicating the parasite. Rehydration therapy and nutritional support are crucial adjuncts in managing severe dysentery. Symptomatic relief agents are used cautiously to avoid prolonged parasite retention.}}",
+  "management": "{{Outpatient management is appropriate for mild cases with oral rehydration and antimicrobial treatment. Public health measures focus on improving sanitation, water purification, and safe swine handling practices. Follow-up stool examinations confirm treatment efficacy.}}",
+  "prognosis": "{{Prognosis is very favourable with prompt antimicrobial treatment and adequate rehydration. Untreated infections in malnourished or immunocompromised patients can lead to severe intestinal perforation and mortality. Full recovery of bowel architecture is expected post-treatment. Needs-review.}}",
+  "notes": "{{Balantidiasis is a rare intestinal protozoan infection acquired through the ingestion of cysts from contaminated food or water, with pigs serving as the primary reservoir. While many colonisations remain asymptomatic, symptomatic patients can suffer from persistent diarrhoea, dysentery, and abdominal pain resembling amoebic colitis. Specific antimicrobial agents are utilised alongside supportive hydration to clear the parasite and resolve symptoms. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Balantidium Coli",
+    "Parasitic Infection",
+    "Zoonotic Pathogen"
+   ],
+   "clinical": [
+    "Dysentery",
+    "Abdominal Pain",
+    "Colonic Ulceration"
+   ],
+   "diagnosis": [
+    "Stool Microscopy",
+    "Colonic Biopsy",
+    "Parasite Detection"
+   ],
+   "treatment": [
+    "Tetracycline Therapy",
+    "Metronidazole",
+    "Rehydration Support"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP3-balantidiasis-PAEDS",
+  "name": "Balantidiasis",
+  "etiology": [
+   "{{Balantidium coli infection}}",
+   "{{Ingestion of contaminated cyst-containing water}}",
+   "{{Zoonotic transmission involving swine hosts}}"
+  ],
+  "pathogenesis": "{{Cysts ingested from contaminated sources excyst into trophozoites within the large intestine. Trophozoites invade the mucosa and submucosa, releasing hyaluronidase to facilitate tissue penetration. This mechanical invasion and enzymatic destruction result in flask-shaped ulcers and mucosal inflammation.}}",
+  "morphology": "{{Colonic mucosal biopsies demonstrate characteristic large ciliated trophozoites within ulcer margins and crypts. Histological sections reveal superficial erosions, mucosal congestion, and chronic inflammatory infiltrates. Flask-shaped ulcerations resemble those seen in amoebic colitis.}}",
+  "clinicalFeatures": "{{Most infected individuals remain asymptomatic or experience mild, self-limiting intermittent diarrhoea. Symptomatic patients present with dysentery, characterized by frequent watery stools containing blood and mucus. Systemic symptoms include abdominal pain, tenesmus, weight loss, and fatigue.}}",
+  "diagnosis": "{{Microscopic examination of fresh stool samples reveals large, motile trophozoites or round cysts. Colonoscopy with mucosal biopsy allows direct visualisation of organisms within tissue sections. Stool concentration techniques improve diagnostic sensitivity for cyst detection.}}",
+  "treatment": "{{Systemic antimicrobial therapy using tetracyclines or metronidazole is effective for eradicating the parasite. Rehydration therapy and nutritional support are crucial adjuncts in managing severe dysentery. Symptomatic relief agents are used cautiously to avoid prolonged parasite retention.}}",
+  "management": "{{Outpatient management is appropriate for mild cases with oral rehydration and antimicrobial treatment. Public health measures focus on improving sanitation, water purification, and safe swine handling practices. Follow-up stool examinations confirm treatment efficacy.}}",
+  "prognosis": "{{Prognosis is very favourable with prompt antimicrobial treatment and adequate rehydration. Untreated infections in malnourished or immunocompromised patients can lead to severe intestinal perforation and mortality. Full recovery of bowel architecture is expected post-treatment. Needs-review.}}",
+  "notes": "{{Balantidiasis is a rare intestinal protozoan infection acquired through the ingestion of cysts from contaminated food or water, with pigs serving as the primary reservoir. While many colonisations remain asymptomatic, symptomatic patients can suffer from persistent diarrhoea, dysentery, and abdominal pain resembling amoebic colitis. Specific antimicrobial agents are utilised alongside supportive hydration to clear the parasite and resolve symptoms. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Balantidium Coli",
+    "Parasitic Infection",
+    "Zoonotic Pathogen"
+   ],
+   "clinical": [
+    "Dysentery",
+    "Abdominal Pain",
+    "Colonic Ulceration"
+   ],
+   "diagnosis": [
+    "Stool Microscopy",
+    "Colonic Biopsy",
+    "Parasite Detection"
+   ],
+   "treatment": [
+    "Tetracycline Therapy",
+    "Metronidazole",
+    "Rehydration Support"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP3-angiostrongyliasis",
+  "name": "Angiostrongyliasis",
+  "etiology": [
+   "{{Angiostrongylus cantonensis ingestion}}",
+   "{{Raw snail or slug consumption}}",
+   "{{Contaminated vegetable intake}}"
+  ],
+  "pathogenesis": "{{Ingested third-stage larvae penetrate the intestinal mucosa, enter the bloodstream, and migrate to the central nervous system where they induce a marked eosinophilic inflammatory response. The dying worms release antigens that provoke severe meningeal irritation, elevated intracranial pressure, and localized parenchymal destruction. Aberrant larval migration can also affect the ocular chambers, resulting in direct mechanical injury and secondary inflammation.}}{{Needs-review.}}",
+  "morphology": "{{Gross inspection of infected neural tissue reveals gelatinous exudate and multifocal haemorrhagic tracts along larval migration paths. Microscopic examination demonstrates dense perivascular infiltration by eosinophils, lymphocytes, and plasma cells within the leptomeninges. Granulomatous reactions surrounding degenerating larvae are occasionally identified in severe parenchymal infections.}}{{Needs-review.}}",
+  "clinicalFeatures": "{{Patients typically present with severe headache, nausea, vomiting, neck stiffness, and paraesthesias indicating acute eosinophilic meningitis. Cranial nerve palsies and visual disturbances may occur if larvae migrate into the optic pathways or extraocular muscles. Red flag symptoms include profound lethargy, papilloedema, and focal neurological deficits signalling dangerously elevated intracranial pressure.}}{{Needs-review.}}",
+  "diagnosis": "{{Diagnosis relies on clinical travel history combined with cerebrospinal fluid analysis demonstrating marked eosinophilic pleocytosis and elevated protein levels. Serological testing via enzyme-linked immunosorbent assay detects specific antibodies in serum or cerebrospinal fluid to confirm the diagnosis. Neuroimaging such as magnetic resonance imaging may reveal leptomeningeal enhancement or nodular subcortical lesions.}}{{Needs-review.}}",
+  "treatment": "{{Management focuses on supportive care, analgesics, and serial lumbar punctures to relieve high intracranial pressure. Corticosteroids are administered to suppress the severe inflammatory reaction induced by dying parasites. Anthelmintic drugs are generally avoided because killing the larvae rapidly can worsen the local hypersensitivity response.}}{{Needs-review.}}",
+  "management": "{{Patients require close inpatient monitoring of neurological status, visual acuity, and cerebrospinal fluid pressure dynamics. Follow-up clinical evaluations assess the resolution of headache and cognitive deficits after corticosteroid tapering. Rehabilitation therapy is arranged for individuals suffering prolonged cranial nerve deficits or visual impairment.}}{{Needs-review.}}",
+  "prognosis": "{{The prognosis is generally favourable with spontaneous resolution or appropriate anti-inflammatory therapy leading to full recovery. Permanent visual loss or residual neurological deficits can occur following severe infections with extensive larval invasion. Mortality is rare but may result from uncontrolled intracranial hypertension and brainstem herniation.}}{{Needs-review.}}",
+  "notes": "{{Early recognition of travel history and cerebrospinal fluid eosinophilia prevents inappropriate anthelmintic administration and guides safe supportive management. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Parasitic Infection",
+    "Raw Mollusc Ingestion",
+    "Contaminated Produce"
+   ],
+   "clinical": [
+    "Eosinophilic Meningitis",
+    "Severe Headache",
+    "Cranial Nerve Palsy"
+   ],
+   "diagnosis": [
+    "Cerebrospinal Fluid Analysis",
+    "Serological Testing",
+    "Magnetic Resonance Imaging"
+   ],
+   "treatment": [
+    "Corticosteroid Therapy",
+    "Lumbar Puncture",
+    "Supportive Care"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP3-angiostrongyliasis-PAEDS",
+  "name": "Angiostrongyliasis",
+  "etiology": [
+   "{{Angiostrongylus cantonensis ingestion}}",
+   "{{Raw snail or slug consumption}}",
+   "{{Contaminated vegetable intake}}"
+  ],
+  "pathogenesis": "{{Ingested third-stage larvae penetrate the intestinal mucosa, enter the bloodstream, and migrate to the central nervous system where they induce a marked eosinophilic inflammatory response. The dying worms release antigens that provoke severe meningeal irritation, elevated intracranial pressure, and localized parenchymal destruction. Aberrant larval migration can also affect the ocular chambers, resulting in direct mechanical injury and secondary inflammation.}}{{Needs-review.}}",
+  "morphology": "{{Gross inspection of infected neural tissue reveals gelatinous exudate and multifocal haemorrhagic tracts along larval migration paths. Microscopic examination demonstrates dense perivascular infiltration by eosinophils, lymphocytes, and plasma cells within the leptomeninges. Granulomatous reactions surrounding degenerating larvae are occasionally identified in severe parenchymal infections.}}{{Needs-review.}}",
+  "clinicalFeatures": "{{Patients typically present with severe headache, nausea, vomiting, neck stiffness, and paraesthesias indicating acute eosinophilic meningitis. Cranial nerve palsies and visual disturbances may occur if larvae migrate into the optic pathways or extraocular muscles. Red flag symptoms include profound lethargy, papilloedema, and focal neurological deficits signalling dangerously elevated intracranial pressure.}}{{Needs-review.}}",
+  "diagnosis": "{{Diagnosis relies on clinical travel history combined with cerebrospinal fluid analysis demonstrating marked eosinophilic pleocytosis and elevated protein levels. Serological testing via enzyme-linked immunosorbent assay detects specific antibodies in serum or cerebrospinal fluid to confirm the diagnosis. Neuroimaging such as magnetic resonance imaging may reveal leptomeningeal enhancement or nodular subcortical lesions.}}{{Needs-review.}}",
+  "treatment": "{{Management focuses on supportive care, analgesics, and serial lumbar punctures to relieve high intracranial pressure. Corticosteroids are administered to suppress the severe inflammatory reaction induced by dying parasites. Anthelmintic drugs are generally avoided because killing the larvae rapidly can worsen the local hypersensitivity response.}}{{Needs-review.}}",
+  "management": "{{Patients require close inpatient monitoring of neurological status, visual acuity, and cerebrospinal fluid pressure dynamics. Follow-up clinical evaluations assess the resolution of headache and cognitive deficits after corticosteroid tapering. Rehabilitation therapy is arranged for individuals suffering prolonged cranial nerve deficits or visual impairment.}}{{Needs-review.}}",
+  "prognosis": "{{The prognosis is generally favourable with spontaneous resolution or appropriate anti-inflammatory therapy leading to full recovery. Permanent visual loss or residual neurological deficits can occur following severe infections with extensive larval invasion. Mortality is rare but may result from uncontrolled intracranial hypertension and brainstem herniation.}}{{Needs-review.}}",
+  "notes": "{{Early recognition of travel history and cerebrospinal fluid eosinophilia prevents inappropriate anthelmintic administration and guides safe supportive management. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Parasitic Infection",
+    "Raw Mollusc Ingestion",
+    "Contaminated Produce"
+   ],
+   "clinical": [
+    "Eosinophilic Meningitis",
+    "Severe Headache",
+    "Cranial Nerve Palsy"
+   ],
+   "diagnosis": [
+    "Cerebrospinal Fluid Analysis",
+    "Serological Testing",
+    "Magnetic Resonance Imaging"
+   ],
+   "treatment": [
+    "Corticosteroid Therapy",
+    "Lumbar Puncture",
+    "Supportive Care"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP3-gnathostomiasis",
+  "name": "Gnathostomiasis",
+  "etiology": [
+   "{{Gnathostoma spinigerum ingestion}}",
+   "{{Underconsumed raw freshwater fish}}",
+   "{{Ingestion of infected paratenic hosts}}"
+  ],
+  "pathogenesis": "{{Advanced larvae penetrate the human gastrointestinal tract and migrate through visceral tissues before settling in subcutaneous spaces or deep organs. The migrating larvae secrete proteolytic enzymes that destroy surrounding host tissue, provoking intense eosinophilic inflammation and intermittent tract formation. Ectopic migration can lead to invasion of the central nervous system, causing profound neurognathostomiasis with radiculomyelitis.}}{{Needs-review.}}",
+  "morphology": "{{Biopsy of migrating skin lesions demonstrates intense dermal and subcutaneous infiltration by eosinophils, macrophages, and multinucleated giant cells. Tracts of liquefactive necrosis and haemorrhage surround the moving larval path within the affected tissue planes. The parasite itself is rarely recovered in histological sections due to its rapid and erratic movement.}}{{Needs-review.}}",
+  "clinicalFeatures": "{{The classic presentation involves migratory subcutaneous swellings that are pruritic, erythematous, and painful, often resolving and reappearing in adjacent areas. Visceral larva migrans can affect the lungs, eyes, or gastrointestinal tract, producing organ-specific symptoms like cough or visual loss. Red flag features include ascending paralysis, severe radicular pain, and altered mental status indicating central nervous system involvement.}}{{Needs-review.}}",
+  "diagnosis": "{{Diagnosis is supported by peripheral blood eosinophilia and a clear history of consuming raw or undercooked seafood in endemic areas. Serological confirmation is achieved using immunoblot assays to detect specific antibodies against parasite antigens. Imaging studies such as ultrasound or magnetic resonance imaging help delineate subcutaneous tracts or central nervous system lesions.}}{{Needs-review.}}",
+  "treatment": "{{Systemic anthelmintic agents such as albendazole or ivermectin are utilised to eradicate the tissue-dwelling nematodes. Surgical extraction of visible subcutaneous or ocular worms provides definitive cure when larvae are accessible. Corticosteroids are added to manage severe inflammatory reactions during the migration phase or after anthelmintic therapy.}}{{Needs-review.}}",
+  "management": "{{Patients need serial clinical monitoring to track the cessation of migratory skin swellings and resolution of organ dysfunction. Post-treatment evaluations check for complete eradication of the parasite and recovery from neurological or ocular deficits. Preventive counselling emphasises avoiding raw freshwater fish consumption in endemic regions.}}{{Needs-review.}}",
+  "prognosis": "{{Cutaneous gnathostomiasis generally has an excellent prognosis with complete resolution following medical or surgical treatment. Ocular or central nervous system involvement carries a guarded prognosis with potential for permanent visual impairment or neurological disability. Fatalities are primarily associated with severe encephalomyelitis and respiratory failure.}}{{Needs-review.}}",
+  "notes": "{{Diagnosis requires high clinical suspicion in patients presenting with migratory swellings and peripheral eosinophilia after travel. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Nematode Infection",
+    "Raw Seafood Consumption",
+    "Parasitic Migration"
+   ],
+   "clinical": [
+    "Migratory Subcutaneous Swelling",
+    "Peripheral Eosinophilia",
+    "Radicular Pain"
+   ],
+   "diagnosis": [
+    "Immunoblot Assay",
+    "Magnetic Resonance Imaging",
+    "Blood Examination"
+   ],
+   "treatment": [
+    "Anthelmintic Medication",
+    "Surgical Extraction",
+    "Antiinflammatory Agents"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP3-gnathostomiasis-PAEDS",
+  "name": "Gnathostomiasis",
+  "etiology": [
+   "{{Gnathostoma spinigerum ingestion}}",
+   "{{Underconsumed raw freshwater fish}}",
+   "{{Ingestion of infected paratenic hosts}}"
+  ],
+  "pathogenesis": "{{Advanced larvae penetrate the human gastrointestinal tract and migrate through visceral tissues before settling in subcutaneous spaces or deep organs. The migrating larvae secrete proteolytic enzymes that destroy surrounding host tissue, provoking intense eosinophilic inflammation and intermittent tract formation. Ectopic migration can lead to invasion of the central nervous system, causing profound neurognathostomiasis with radiculomyelitis.}}{{Needs-review.}}",
+  "morphology": "{{Biopsy of migrating skin lesions demonstrates intense dermal and subcutaneous infiltration by eosinophils, macrophages, and multinucleated giant cells. Tracts of liquefactive necrosis and haemorrhage surround the moving larval path within the affected tissue planes. The parasite itself is rarely recovered in histological sections due to its rapid and erratic movement.}}{{Needs-review.}}",
+  "clinicalFeatures": "{{The classic presentation involves migratory subcutaneous swellings that are pruritic, erythematous, and painful, often resolving and reappearing in adjacent areas. Visceral larva migrans can affect the lungs, eyes, or gastrointestinal tract, producing organ-specific symptoms like cough or visual loss. Red flag features include ascending paralysis, severe radicular pain, and altered mental status indicating central nervous system involvement.}}{{Needs-review.}}",
+  "diagnosis": "{{Diagnosis is supported by peripheral blood eosinophilia and a clear history of consuming raw or undercooked seafood in endemic areas. Serological confirmation is achieved using immunoblot assays to detect specific antibodies against parasite antigens. Imaging studies such as ultrasound or magnetic resonance imaging help delineate subcutaneous tracts or central nervous system lesions.}}{{Needs-review.}}",
+  "treatment": "{{Systemic anthelmintic agents such as albendazole or ivermectin are utilised to eradicate the tissue-dwelling nematodes. Surgical extraction of visible subcutaneous or ocular worms provides definitive cure when larvae are accessible. Corticosteroids are added to manage severe inflammatory reactions during the migration phase or after anthelmintic therapy.}}{{Needs-review.}}",
+  "management": "{{Patients need serial clinical monitoring to track the cessation of migratory skin swellings and resolution of organ dysfunction. Post-treatment evaluations check for complete eradication of the parasite and recovery from neurological or ocular deficits. Preventive counselling emphasises avoiding raw freshwater fish consumption in endemic regions.}}{{Needs-review.}}",
+  "prognosis": "{{Cutaneous gnathostomiasis generally has an excellent prognosis with complete resolution following medical or surgical treatment. Ocular or central nervous system involvement carries a guarded prognosis with potential for permanent visual impairment or neurological disability. Fatalities are primarily associated with severe encephalomyelitis and respiratory failure.}}{{Needs-review.}}",
+  "notes": "{{Diagnosis requires high clinical suspicion in patients presenting with migratory swellings and peripheral eosinophilia after travel. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Nematode Infection",
+    "Raw Seafood Consumption",
+    "Parasitic Migration"
+   ],
+   "clinical": [
+    "Migratory Subcutaneous Swelling",
+    "Peripheral Eosinophilia",
+    "Radicular Pain"
+   ],
+   "diagnosis": [
+    "Immunoblot Assay",
+    "Magnetic Resonance Imaging",
+    "Blood Examination"
+   ],
+   "treatment": [
+    "Anthelmintic Medication",
+    "Surgical Extraction",
+    "Antiinflammatory Agents"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP3-hymenolepiasis",
+  "name": "Hymenolepiasis",
+  "etiology": [
+   "{{Hymenolepis nana infection}}",
+   "{{Hymenolepis diminuta ingestion}}",
+   "{{Fecal-oral transmission route}}"
+  ],
+  "pathogenesis": "{{Ingested oncospheres hatch in the small intestine, penetrate the villi to develop into cysticercoids, and subsequently re-emerge into the lumen to mature into adult tapeworms. Internal autoinfection can occur with Hymenolepis nana, allowing the cycle to repeat without reingestion and leading to massive worm burdens. Chronic mucosal irritation and local inflammation result from direct attachment of the scolex to the intestinal epithelium.}}{{Needs-review.}}",
+  "morphology": "{{Microscopic examination of the small bowel mucosa may show mild villous blunting and localized infiltration by lymphocytes and eosinophils. Intestinal lumen contents reveal characteristic spherical or oval eggs with distinct polar filaments. Adult tapeworms feature a small scolex with a rostellum and numerous proglottids extending along the lumen.}}{{Needs-review.}}",
+  "clinicalFeatures": "{{Light infections are frequently asymptomatic, while heavy worm burdens cause abdominal pain, diarrhoea, anorexia, and weight loss. Pruritus ani and irritability are occasionally reported by infected individuals due to local irritation or mild allergic phenomena. Red flag signs of severe dehydration or acute intestinal obstruction can develop in heavily burdened, malnourished children.}}{{Needs-review.}}",
+  "diagnosis": "{{Diagnosis is established through microscopic stool examination identifying the characteristic eggs of the tapeworm. Concentration techniques increase sensitivity when parasite loads are low. Serological testing is rarely required due to the high diagnostic yield of standard stool microscopy.}}{{Needs-review.}}",
+  "treatment": "{{Oral anthelmintic therapy with praziquantel or niclosamide is the standard treatment for eradicating the tapeworm. Treatment regimens must be completed and often repeated to ensure elimination of cysticercoids undergoing internal autoinfection. Concurrent family members or close contacts should be screened and treated simultaneously to prevent reinfection.}}{{Needs-review.}}",
+  "management": "{{Management includes post-treatment stool checks to confirm complete parasite clearance from the intestinal tract. Nutritional support and micronutrient replacement are provided for children experiencing failure to thrive or malnutrition. Public health measures emphasise hand hygiene, sanitation, and avoiding ingestion of contaminated food or insects.}}{{Needs-review.}}",
+  "prognosis": "{{The prognosis is excellent with prompt anthelmintic therapy leading to rapid parasite clearance and symptom resolution. Complications are extremely rare outside of heavy autoinfection in immunocompromised hosts. Full recovery of nutritional status is expected following successful eradication.}}{{Needs-review.}}",
+  "notes": "{{Hymenolepis nana is unique among tapeworms in its ability to complete its life cycle and cause autoinfection in a single human host. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Cestode Infection",
+    "Fecal Oral Route",
+    "Autoinfection Cycle"
+   ],
+   "clinical": [
+    "Abdominal Pain",
+    "Intestinal Parasite",
+    "Asymptomatic Carriage"
+   ],
+   "diagnosis": [
+    "Stool Microscopy",
+    "Egg Concentration",
+    "Parasite Detection"
+   ],
+   "treatment": [
+    "Praziquantel Therapy",
+    "Niclosamide Administration",
+    "Hygienic Measures"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP3-hymenolepiasis-PAEDS",
+  "name": "Hymenolepiasis",
+  "etiology": [
+   "{{Hymenolepis nana infection}}",
+   "{{Hymenolepis diminuta ingestion}}",
+   "{{Fecal-oral transmission route}}"
+  ],
+  "pathogenesis": "{{Ingested oncospheres hatch in the small intestine, penetrate the villi to develop into cysticercoids, and subsequently re-emerge into the lumen to mature into adult tapeworms. Internal autoinfection can occur with Hymenolepis nana, allowing the cycle to repeat without reingestion and leading to massive worm burdens. Chronic mucosal irritation and local inflammation result from direct attachment of the scolex to the intestinal epithelium.}}{{Needs-review.}}",
+  "morphology": "{{Microscopic examination of the small bowel mucosa may show mild villous blunting and localized infiltration by lymphocytes and eosinophils. Intestinal lumen contents reveal characteristic spherical or oval eggs with distinct polar filaments. Adult tapeworms feature a small scolex with a rostellum and numerous proglottids extending along the lumen.}}{{Needs-review.}}",
+  "clinicalFeatures": "{{Light infections are frequently asymptomatic, while heavy worm burdens cause abdominal pain, diarrhoea, anorexia, and weight loss. Pruritus ani and irritability are occasionally reported by infected individuals due to local irritation or mild allergic phenomena. Red flag signs of severe dehydration or acute intestinal obstruction can develop in heavily burdened, malnourished children.}}{{Needs-review.}}",
+  "diagnosis": "{{Diagnosis is established through microscopic stool examination identifying the characteristic eggs of the tapeworm. Concentration techniques increase sensitivity when parasite loads are low. Serological testing is rarely required due to the high diagnostic yield of standard stool microscopy.}}{{Needs-review.}}",
+  "treatment": "{{Oral anthelmintic therapy with praziquantel or niclosamide is the standard treatment for eradicating the tapeworm. Treatment regimens must be completed and often repeated to ensure elimination of cysticercoids undergoing internal autoinfection. Concurrent family members or close contacts should be screened and treated simultaneously to prevent reinfection.}}{{Needs-review.}}",
+  "management": "{{Management includes post-treatment stool checks to confirm complete parasite clearance from the intestinal tract. Nutritional support and micronutrient replacement are provided for children experiencing failure to thrive or malnutrition. Public health measures emphasise hand hygiene, sanitation, and avoiding ingestion of contaminated food or insects.}}{{Needs-review.}}",
+  "prognosis": "{{The prognosis is excellent with prompt anthelmintic therapy leading to rapid parasite clearance and symptom resolution. Complications are extremely rare outside of heavy autoinfection in immunocompromised hosts. Full recovery of nutritional status is expected following successful eradication.}}{{Needs-review.}}",
+  "notes": "{{Hymenolepis nana is unique among tapeworms in its ability to complete its life cycle and cause autoinfection in a single human host. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Cestode Infection",
+    "Fecal Oral Route",
+    "Autoinfection Cycle"
+   ],
+   "clinical": [
+    "Abdominal Pain",
+    "Intestinal Parasite",
+    "Asymptomatic Carriage"
+   ],
+   "diagnosis": [
+    "Stool Microscopy",
+    "Egg Concentration",
+    "Parasite Detection"
+   ],
+   "treatment": [
+    "Praziquantel Therapy",
+    "Niclosamide Administration",
+    "Hygienic Measures"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP3-clonorchiasis",
+  "name": "Clonorchiasis",
+  "etiology": [
+   "{{Clonorchis sinensis ingestion}}",
+   "{{Raw freshwater fish consumption}}",
+   "{{Undercooked cyprinoid fish intake}}"
+  ],
+  "pathogenesis": "{{Ingeted metacercariae excyst in the duodenum and ascend through the ampulla of Vater into the intrahepatic bile ducts to mature into adult flukes. Chronic physical irritation and metabolic secretions from the flukes cause epithelial hyperplasia, periductal fibrosis, and adenomatous changes. Long-standing infection promotes chronic inflammation and oxidative DNA damage, significantly increasing the risk of cholangiocarcinoma.}}{{Needs-review.}}",
+  "morphology": "{{Gross examination of the liver reveals dilated, thickened bile ducts containing leaf-like adult trematodes and viscous bile sludge. Microscopic analysis demonstrates marked biliary epithelial adenomatous hyperplasia, goblet cell metaplasia, and chronic inflammatory cell infiltration. Advanced cases show extensive periductal fibrosis extending into the surrounding hepatic parenchyma.}}{{Needs-review.}}",
+  "clinicalFeatures": "{{Most light infections are asymptomatic, but heavy burdens cause right upper quadrant abdominal pain, dyspepsia, fatigue, and hepatomegaly. Secondary bacterial cholangitis, obstructive jaundice, and cholelithiasis can develop as the bile ducts become progressively scarred and occluded. Red flag features include high fever, severe jaundice, and septic shock indicating ascending cholangitis or malignant transformation.}}{{Needs-review.}}",
+  "diagnosis": "{{Diagnosis is confirmed by identifying characteristic operculated eggs in stool samples or duodenal aspirates using concentration methods. Serological tests such as enzyme-linked immunosorbent assay assist in screening, but cross-reactivity can occur with other trematodes. Imaging modalities like ultrasonography, computed tomography, or magnetic resonance cholangiopancreatography reveal intrahepatic bile duct dilatation and wall thickening.}}{{Needs-review.}}",
+  "treatment": "{{Praziquantel is the primary oral anthelmintic agent used to clear the fluke infection from the biliary tree. Alternative agents like albendazole are also utilised depending on availability and patient tolerance. Endoscopic retrograde cholangiopancreatography is performed to manage complications such as biliary obstruction or secondary stone formation.}}{{Needs-review.}}",
+  "management": "{{Long-term management requires regular surveillance imaging for patients with heavy chronic infections due to the elevated risk of cholangiocarcinoma. Post-treatment stool examinations are conducted to verify successful parasite eradication. Dietary counseling advises complete avoidance of raw or undercooked freshwater fish.}}{{Needs-review.}}",
+  "prognosis": "{{The prognosis is generally favourable in early infections treated with appropriate anthelmintic therapy. Chronic, untreated infections carry a poor long-term prognosis due to irreversible biliary cirrhosis and malignant degeneration into cholangiocarcinoma. Mortality is typically linked to biliary sepsis or advanced hepatobiliary malignancy.}}{{Needs-review.}}",
+  "notes": "{{Clonorchiasis is a well-established biological risk factor for the development of cholangiocarcinoma in endemic geographic regions. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Trematode Infection",
+    "Raw Fish Ingestion",
+    "Parasitic Biliary Disease"
+   ],
+   "clinical": [
+    "Right Upper Quadrant Pain",
+    "Obstructive Jaundice",
+    "Biliary Hyperplasia"
+   ],
+   "diagnosis": [
+    "Stool Examination",
+    "Biliary Imaging",
+    "Serological Assay"
+   ],
+   "treatment": [
+    "Praziquantel Therapy",
+    "Biliary Drainage",
+    "Endoscopic Intervention"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP3-clonorchiasis-PAEDS",
+  "name": "Clonorchiasis",
+  "etiology": [
+   "{{Clonorchis sinensis ingestion}}",
+   "{{Raw freshwater fish consumption}}",
+   "{{Undercooked cyprinoid fish intake}}"
+  ],
+  "pathogenesis": "{{Ingeted metacercariae excyst in the duodenum and ascend through the ampulla of Vater into the intrahepatic bile ducts to mature into adult flukes. Chronic physical irritation and metabolic secretions from the flukes cause epithelial hyperplasia, periductal fibrosis, and adenomatous changes. Long-standing infection promotes chronic inflammation and oxidative DNA damage, significantly increasing the risk of cholangiocarcinoma.}}{{Needs-review.}}",
+  "morphology": "{{Gross examination of the liver reveals dilated, thickened bile ducts containing leaf-like adult trematodes and viscous bile sludge. Microscopic analysis demonstrates marked biliary epithelial adenomatous hyperplasia, goblet cell metaplasia, and chronic inflammatory cell infiltration. Advanced cases show extensive periductal fibrosis extending into the surrounding hepatic parenchyma.}}{{Needs-review.}}",
+  "clinicalFeatures": "{{Most light infections are asymptomatic, but heavy burdens cause right upper quadrant abdominal pain, dyspepsia, fatigue, and hepatomegaly. Secondary bacterial cholangitis, obstructive jaundice, and cholelithiasis can develop as the bile ducts become progressively scarred and occluded. Red flag features include high fever, severe jaundice, and septic shock indicating ascending cholangitis or malignant transformation.}}{{Needs-review.}}",
+  "diagnosis": "{{Diagnosis is confirmed by identifying characteristic operculated eggs in stool samples or duodenal aspirates using concentration methods. Serological tests such as enzyme-linked immunosorbent assay assist in screening, but cross-reactivity can occur with other trematodes. Imaging modalities like ultrasonography, computed tomography, or magnetic resonance cholangiopancreatography reveal intrahepatic bile duct dilatation and wall thickening.}}{{Needs-review.}}",
+  "treatment": "{{Praziquantel is the primary oral anthelmintic agent used to clear the fluke infection from the biliary tree. Alternative agents like albendazole are also utilised depending on availability and patient tolerance. Endoscopic retrograde cholangiopancreatography is performed to manage complications such as biliary obstruction or secondary stone formation.}}{{Needs-review.}}",
+  "management": "{{Long-term management requires regular surveillance imaging for patients with heavy chronic infections due to the elevated risk of cholangiocarcinoma. Post-treatment stool examinations are conducted to verify successful parasite eradication. Dietary counseling advises complete avoidance of raw or undercooked freshwater fish.}}{{Needs-review.}}",
+  "prognosis": "{{The prognosis is generally favourable in early infections treated with appropriate anthelmintic therapy. Chronic, untreated infections carry a poor long-term prognosis due to irreversible biliary cirrhosis and malignant degeneration into cholangiocarcinoma. Mortality is typically linked to biliary sepsis or advanced hepatobiliary malignancy.}}{{Needs-review.}}",
+  "notes": "{{Clonorchiasis is a well-established biological risk factor for the development of cholangiocarcinoma in endemic geographic regions. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Trematode Infection",
+    "Raw Fish Ingestion",
+    "Parasitic Biliary Disease"
+   ],
+   "clinical": [
+    "Right Upper Quadrant Pain",
+    "Obstructive Jaundice",
+    "Biliary Hyperplasia"
+   ],
+   "diagnosis": [
+    "Stool Examination",
+    "Biliary Imaging",
+    "Serological Assay"
+   ],
+   "treatment": [
+    "Praziquantel Therapy",
+    "Biliary Drainage",
+    "Endoscopic Intervention"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP3-opisthorchiasis",
+  "name": "Opisthorchiasis",
+  "etiology": [
+   "{{Opisthorchis species ingestion}}",
+   "{{Raw cyprinoid fish consumption}}",
+   "{{Underconsumed freshwater fish intake}}"
+  ],
+  "pathogenesis": "{{Following ingestion, metacercariae excyst in the duodenum and migrate via the common bile duct into the small intrahepatic bile ducts. Adult flukes attach to the biliary epithelium, causing mechanical and chemical irritation that leads to desquamation, adenomatous hyperplasia, and fibrosis. Prolonged infection induces sustained inflammatory cascades and free radical production, predisposing the biliary epithelium to malignant transformation.}}{{Needs-review.}}",
+  "morphology": "{{Pathological inspection of the liver shows dilated intrahepatic bile ducts packed with small lancet-shaped flukes and cellular debris. Histology demonstrates epithelial proliferation, goblet cell metaplasia, and dense periductal fibrosis accompanied by infiltration of lymphocytes and plasma cells. Cirrhotic changes and localized liver atrophy may surround chronically obstructed and inflamed bile ducts.}}{{Needs-review.}}",
+  "clinicalFeatures": "{{Initial acute infection presents with fever, malaise, right upper quadrant pain, arthralgias, and transient eosinophilia. Chronic infections manifest as recurrent dyspepsia, anorexia, hepatomegaly, and right upper quadrant discomfort. Red flag symptoms include persistent jaundice, severe weight loss, and rigors pointing towards cholangiocarcinoma or severe suppurative cholangitis.}}{{Needs-review.}}",
+  "diagnosis": "{{Diagnosis relies on finding characteristic small operculated eggs in the stool or duodenal fluid via concentration techniques. Ultrasonography or magnetic resonance cholangiopancreatography demonstrates diffuse dilatation of the intrahepatic bile ducts and irregularity of duct walls. Serological assays provide supportive evidence in non-endemic travelers presenting with compatible clinical syndromes.}}{{Needs-review.}}",
+  "treatment": "{{Praziquantel administered over multiple doses is the mainstay of antiparasitic treatment to eliminate the flukes. Biliary drainage procedures and antibiotics are required when secondary bacterial cholangitis or ductal obstruction occurs. Supportive nutritional care is integrated into the management plan for debilitated individuals.}}{{Needs-review.}}",
+  "management": "{{Patients require periodic clinical follow-up and imaging surveillance to monitor for resolution of biliary abnormalities and screen for malignancy. Public health education campaigns promote cooking freshwater fish thoroughly before consumption. Screening family members helps control transmission within endemic community settings.}}{{Needs-review.}}",
+  "prognosis": "{{Early-stage disease has an excellent prognosis with complete cure following successful anthelmintic therapy. Chronic untreated infections carry a significant risk of irreversible biliary fibrosis and fatal cholangiocarcinoma. Long-term survival depends heavily on early detection of malignant transformation.}}{{Needs-review.}}",
+  "notes": "{{Continuous exposure to Opisthorchis species is a major public health concern linked to high regional rates of liver cancer. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Liver Fluke",
+    "Contaminated Fish",
+    "Parasitic Infestation"
+   ],
+   "clinical": [
+    "Hepatomegaly",
+    "Dyspepsia",
+    "Biliary Inflammation"
+   ],
+   "diagnosis": [
+    "Microscopic Stool Analysis",
+    "Cholangiography",
+    "Ultrasonography"
+   ],
+   "treatment": [
+    "Anthelmintic Drugs",
+    "Antibiotic Therapy",
+    "Biliary Decompression"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP3-opisthorchiasis-PAEDS",
+  "name": "Opisthorchiasis",
+  "etiology": [
+   "{{Opisthorchis species ingestion}}",
+   "{{Raw cyprinoid fish consumption}}",
+   "{{Underconsumed freshwater fish intake}}"
+  ],
+  "pathogenesis": "{{Following ingestion, metacercariae excyst in the duodenum and migrate via the common bile duct into the small intrahepatic bile ducts. Adult flukes attach to the biliary epithelium, causing mechanical and chemical irritation that leads to desquamation, adenomatous hyperplasia, and fibrosis. Prolonged infection induces sustained inflammatory cascades and free radical production, predisposing the biliary epithelium to malignant transformation.}}{{Needs-review.}}",
+  "morphology": "{{Pathological inspection of the liver shows dilated intrahepatic bile ducts packed with small lancet-shaped flukes and cellular debris. Histology demonstrates epithelial proliferation, goblet cell metaplasia, and dense periductal fibrosis accompanied by infiltration of lymphocytes and plasma cells. Cirrhotic changes and localized liver atrophy may surround chronically obstructed and inflamed bile ducts.}}{{Needs-review.}}",
+  "clinicalFeatures": "{{Initial acute infection presents with fever, malaise, right upper quadrant pain, arthralgias, and transient eosinophilia. Chronic infections manifest as recurrent dyspepsia, anorexia, hepatomegaly, and right upper quadrant discomfort. Red flag symptoms include persistent jaundice, severe weight loss, and rigors pointing towards cholangiocarcinoma or severe suppurative cholangitis.}}{{Needs-review.}}",
+  "diagnosis": "{{Diagnosis relies on finding characteristic small operculated eggs in the stool or duodenal fluid via concentration techniques. Ultrasonography or magnetic resonance cholangiopancreatography demonstrates diffuse dilatation of the intrahepatic bile ducts and irregularity of duct walls. Serological assays provide supportive evidence in non-endemic travelers presenting with compatible clinical syndromes.}}{{Needs-review.}}",
+  "treatment": "{{Praziquantel administered over multiple doses is the mainstay of antiparasitic treatment to eliminate the flukes. Biliary drainage procedures and antibiotics are required when secondary bacterial cholangitis or ductal obstruction occurs. Supportive nutritional care is integrated into the management plan for debilitated individuals.}}{{Needs-review.}}",
+  "management": "{{Patients require periodic clinical follow-up and imaging surveillance to monitor for resolution of biliary abnormalities and screen for malignancy. Public health education campaigns promote cooking freshwater fish thoroughly before consumption. Screening family members helps control transmission within endemic community settings.}}{{Needs-review.}}",
+  "prognosis": "{{Early-stage disease has an excellent prognosis with complete cure following successful anthelmintic therapy. Chronic untreated infections carry a significant risk of irreversible biliary fibrosis and fatal cholangiocarcinoma. Long-term survival depends heavily on early detection of malignant transformation.}}{{Needs-review.}}",
+  "notes": "{{Continuous exposure to Opisthorchis species is a major public health concern linked to high regional rates of liver cancer. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Liver Fluke",
+    "Contaminated Fish",
+    "Parasitic Infestation"
+   ],
+   "clinical": [
+    "Hepatomegaly",
+    "Dyspepsia",
+    "Biliary Inflammation"
+   ],
+   "diagnosis": [
+    "Microscopic Stool Analysis",
+    "Cholangiography",
+    "Ultrasonography"
+   ],
+   "treatment": [
+    "Anthelmintic Drugs",
+    "Antibiotic Therapy",
+    "Biliary Decompression"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP3-west-nile-virus-infection",
+  "name": "West Nile virus infection",
+  "etiology": [
+   "{{Mosquito vector transmission}}",
+   "{{Culex species mosquito bite}}",
+   "{{Rare blood transfusion route}}"
+  ],
+  "pathogenesis": "{{Inoculated virus replicates in Langerhans cells and regional lymph nodes before seeding the bloodstream to cause viraemia. In vulnerable hosts, the virus crosses the blood-brain barrier and infects neurons, particularly within the basal ganglia, brainstem, and anterior horn cells. Direct viral cytopathic effect combined with host immune-mediated injury leads to neuronal destruction and local neuroinflammation.}}{{Needs-review.}}",
+  "morphology": "{{Neuropathological examination reveals multifocal perivascular lymphocytic cuffing, microglial nodules, and neuronal phagocytosis throughout the gray matter. The inflammatory infiltrate is most pronounced in the brainstem, thalamus, basal ganglia, and spinal cord anterior horns. Destruction of anterior horn motor neurons accounts for the characteristic flaccid paralysis seen in severe neuroinvasive disease.}}{{Needs-review.}}",
+  "clinicalFeatures": "{{The majority of infections are asymptomatic, while others present as a self-limiting febrile illness with headache, myalgia, fatigue, and maculopapular rash. Severe neuroinvasive disease manifests as meningitis, encephalitis, or an acute flaccid paralysis resembling poliomyelitis. Red flag signs include altered mental status, profound muscle weakness, tremors, and seizures indicating central nervous system involvement.}}{{Needs-review.}}",
+  "diagnosis": "{{Diagnosis is established by detecting virus-specific immunoglobulin M antibodies in cerebrospinal fluid or serum using enzyme-linked immunosorbent assay. Reverse transcription polymerase chain reaction can detect viral ribonucleic acid in blood or cerebrospinal fluid, particularly early in the disease course. Plaque reduction neutralization tests are often used to confirm cross-reactive antibody results.}}{{Needs-review.}}",
+  "treatment": "{{Management is primarily supportive, focusing on maintaining hydration, electrolyte balance, and respiratory function in severe cases. Intravenous fluids, antipyretics, and mechanical ventilation are utilised as dictated by the clinical presentation. Investigational antiviral agents and immune globulins have not demonstrated consistent efficacy in clinical trials.}}{{Needs-review.}}",
+  "management": "{{Inpatients require rigorous neurological observation, hemodynamic monitoring, and physical therapy for motor deficits. Rehabilitation services are essential for patients recovering from severe neuroinvasive disease and prolonged paralysis. Public health measures emphasize mosquito abatement programs and personal protection against insect bites.}}{{Needs-review.}}",
+  "prognosis": "{{The prognosis for uncomplicated febrile illness is excellent with complete spontaneous recovery. Neuroinvasive disease carries significant morbidity, with prolonged fatigue, cognitive impairment, and permanent motor deficits frequently persisting. Mortality is higher among elderly patients and those with severe encephalitis or flaccid paralysis.}}{{Needs-review.}}",
+  "notes": "{{Serological cross-reactivity with other flaviviruses requires confirmatory neutralization testing for definitive diagnosis in endemic regions. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Flavivirus Infection",
+    "Mosquito Bite",
+    "Viral Pathogen"
+   ],
+   "clinical": [
+    "Viral Encephalitis",
+    "Acute Flaccid Paralysis",
+    "Febrile Illness"
+   ],
+   "diagnosis": [
+    "Immunoglobulin M Assay",
+    "Polymerase Chain Reaction",
+    "Cerebrospinal Fluid Analysis"
+   ],
+   "treatment": [
+    "Supportive Care",
+    "Mechanical Ventilation",
+    "Rehabilitation Therapy"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP3-west-nile-virus-infection-PAEDS",
+  "name": "West Nile virus infection",
+  "etiology": [
+   "{{Mosquito vector transmission}}",
+   "{{Culex species mosquito bite}}",
+   "{{Rare blood transfusion route}}"
+  ],
+  "pathogenesis": "{{Inoculated virus replicates in Langerhans cells and regional lymph nodes before seeding the bloodstream to cause viraemia. In vulnerable hosts, the virus crosses the blood-brain barrier and infects neurons, particularly within the basal ganglia, brainstem, and anterior horn cells. Direct viral cytopathic effect combined with host immune-mediated injury leads to neuronal destruction and local neuroinflammation.}}{{Needs-review.}}",
+  "morphology": "{{Neuropathological examination reveals multifocal perivascular lymphocytic cuffing, microglial nodules, and neuronal phagocytosis throughout the gray matter. The inflammatory infiltrate is most pronounced in the brainstem, thalamus, basal ganglia, and spinal cord anterior horns. Destruction of anterior horn motor neurons accounts for the characteristic flaccid paralysis seen in severe neuroinvasive disease.}}{{Needs-review.}}",
+  "clinicalFeatures": "{{The majority of infections are asymptomatic, while others present as a self-limiting febrile illness with headache, myalgia, fatigue, and maculopapular rash. Severe neuroinvasive disease manifests as meningitis, encephalitis, or an acute flaccid paralysis resembling poliomyelitis. Red flag signs include altered mental status, profound muscle weakness, tremors, and seizures indicating central nervous system involvement.}}{{Needs-review.}}",
+  "diagnosis": "{{Diagnosis is established by detecting virus-specific immunoglobulin M antibodies in cerebrospinal fluid or serum using enzyme-linked immunosorbent assay. Reverse transcription polymerase chain reaction can detect viral ribonucleic acid in blood or cerebrospinal fluid, particularly early in the disease course. Plaque reduction neutralization tests are often used to confirm cross-reactive antibody results.}}{{Needs-review.}}",
+  "treatment": "{{Management is primarily supportive, focusing on maintaining hydration, electrolyte balance, and respiratory function in severe cases. Intravenous fluids, antipyretics, and mechanical ventilation are utilised as dictated by the clinical presentation. Investigational antiviral agents and immune globulins have not demonstrated consistent efficacy in clinical trials.}}{{Needs-review.}}",
+  "management": "{{Inpatients require rigorous neurological observation, hemodynamic monitoring, and physical therapy for motor deficits. Rehabilitation services are essential for patients recovering from severe neuroinvasive disease and prolonged paralysis. Public health measures emphasize mosquito abatement programs and personal protection against insect bites.}}{{Needs-review.}}",
+  "prognosis": "{{The prognosis for uncomplicated febrile illness is excellent with complete spontaneous recovery. Neuroinvasive disease carries significant morbidity, with prolonged fatigue, cognitive impairment, and permanent motor deficits frequently persisting. Mortality is higher among elderly patients and those with severe encephalitis or flaccid paralysis.}}{{Needs-review.}}",
+  "notes": "{{Serological cross-reactivity with other flaviviruses requires confirmatory neutralization testing for definitive diagnosis in endemic regions. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Flavivirus Infection",
+    "Mosquito Bite",
+    "Viral Pathogen"
+   ],
+   "clinical": [
+    "Viral Encephalitis",
+    "Acute Flaccid Paralysis",
+    "Febrile Illness"
+   ],
+   "diagnosis": [
+    "Immunoglobulin M Assay",
+    "Polymerase Chain Reaction",
+    "Cerebrospinal Fluid Analysis"
+   ],
+   "treatment": [
+    "Supportive Care",
+    "Mechanical Ventilation",
+    "Rehabilitation Therapy"
+   ]
+  },
+  "population": "paediatric"
  }
 ]
