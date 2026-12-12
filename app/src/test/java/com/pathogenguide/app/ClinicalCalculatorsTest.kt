@@ -86,4 +86,35 @@ class ClinicalCalculatorsTest {
             assertTrue("empty headline for ${def.name}", r.headline.isNotBlank())
         }
     }
+
+    @Test fun `abg interpreter is a calculator now`() {
+        val h = headline("ABG / VBG interpreter", 0.0, 7.20, 25.0, 10.0, 140.0, 105.0, 4.0)
+        assertTrue(h.contains("metabolic acidosis"))
+    }
+
+    @Test fun `fluid planner is a calculator now`() {
+        assertEquals("127 mL/hour initial plan", headline("Fluid / electrolyte planner", 25.0, 5.0, 24.0, 10.0))
+    }
+
+    @Test fun `every calculator category is reachable from the chips`() {
+        for (def in clinicalCalcDefs) {
+            assertTrue("${def.name} category ${def.category} not in chip list", def.category in clinicalCalcCategories)
+        }
+    }
+
+    @Test fun `calculators and scores link to related topics`() {
+        assertTrue(relatedTopicsForTool("qSOFA", "Emergency & critical care").contains("Sepsis"))
+        assertTrue(
+            relatedTopicsForTool("CURB-65", "Respiratory")
+                .contains("Community-acquired bacterial pneumonia")
+        )
+        assertTrue(relatedTopicsForTool("Weight", "Unit converters").isEmpty())
+        for (def in clinicalCalcDefs) {
+            if (def.category == "Unit converters") continue
+            assertTrue("no related topics for ${def.name}", relatedTopicsForTool(def.name, def.category).isNotEmpty())
+        }
+        for (def in clinicalScoreDefs) {
+            assertTrue("no related topics for ${def.name}", relatedTopicsForTool(def.name, def.group).isNotEmpty())
+        }
+    }
 }

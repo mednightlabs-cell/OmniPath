@@ -73,7 +73,7 @@ private val DEMO_CARDS = listOf(
     TourCard("Start here", "Browse Conditions, Organisms and Drugs. Suggested starting points come first; use Browse by to narrow by system, class or age.", "Emergencies stay one tap away under Conditions."),
     TourCard("Find it by name or symptom", "Search by name, switch to Symptoms to enter findings like fever + rash, or use Compare to view entries side by side."),
     TourCard("See the whole path", "Search a condition to draw its map — cause, presentation, diagnosis and treatment as branches. Tap a branch to expand it, tap again to collapse."),
-    TourCard("Bedside tools, offline", "Scores, Calculators, Dosing, Interactions and Bedside references, all available without a connection."),
+    TourCard("Bedside tools, offline", "Scores, Calculators, Dosing, Interactions and Emergency quick-reference, all available without a connection."),
     TourCard("Make it yours", "Bookmarks, recently viewed pages and Theme Studio live here. You can replay this tour anytime from Guided tour.")
 )
 
@@ -94,7 +94,7 @@ private val WALKTHROUGHS: Map<String, List<TourCard>> = mapOf(
         TourCard("Clear map", "Clear map empties the canvas for a new condition. Your saved path edits are kept.")
     ),
     TAB_TOOLS to listOf(
-        TourCard("Five toolboxes", "Scores, Calculators, Dosing, Interactions and Bedside are separate tabs at the top."),
+        TourCard("Five toolboxes", "Scores, Calculators, Dosing, Interactions and Emergency are separate tabs at the top."),
         TourCard("Scores and calculators", "Enter the findings and the result updates with its meaning, not just a number."),
         TourCard("Dosing and interactions", "Check a drug's dosing reference and its interactions before you prescribe.")
     ),
@@ -195,7 +195,7 @@ private val PAGE_GUIDES = listOf(
     PageGuide(TAB_EXPLORE, "Explore", "The catalogue. Pick Conditions, Organisms or Drugs, narrow with Browse by and Filters, then tap a card to open it. Suggested starting points come first."),
     PageGuide(TAB_SEARCH, "Search", "Find an entry by name, enter symptoms to narrow a differential, or add entries to Compare and view them side by side."),
     PageGuide(TAB_COMPARE, "Omni path", "One condition drawn as a map: cause, presentation, diagnosis and treatment as branches you tap to expand or collapse."),
-    PageGuide(TAB_TOOLS, "Tools", "Bedside toolboxes — Scores, Calculators, Dosing, Interactions and Bedside references — that work offline."),
+    PageGuide(TAB_TOOLS, "Tools", "Bedside toolboxes — Scores, Calculators, Dosing, Interactions and Emergency quick-reference — that work offline."),
     PageGuide(TAB_OPTIONS, "Settings", "Appearance and Theme Studio, your saved searches, bookmarks and recent pages, the guided tour and these page guides.")
 )
 
@@ -279,7 +279,7 @@ private fun MainActivity.mockScreenshot(guide: PageGuide): View {
         }
         TAB_TOOLS -> {
             frame.addView(mockChipRow(listOf("Scores" to true, "Calculators" to false, "Dosing" to false)))
-            frame.addView(mockChipRow(listOf("Interactions" to false, "Bedside" to false)))
+            frame.addView(mockChipRow(listOf("Interactions" to false, "Emergency" to false)))
             frame.addView(mockCard("", "Enter the findings", "The result updates with its meaning"))
             frame.addView(mockRow("Check dosing and interactions before prescribing"))
         }

@@ -592,6 +592,43 @@ private val V43_REPLACED_CALCS = setOf(
 )
 
 private val v43CalcDefs: List<CalcDef> = listOf(
+    // ABG/VBG and fluid planning moved here from the Bedside tab (iteration #16): they are
+    // calculators, so they belong with search, category chips and the other calculators.
+    CalcDef(
+        "Acid-base & electrolytes", "ABG / VBG interpreter", "Primary disorder, expected compensation and anion gap",
+        listOf(
+            CSel("Sample", listOf("ABG" to 0.0, "VBG" to 1.0)),
+            CIn("pH", listOf(u("pH units"))),
+            CIn("pCO₂", U_ONLY_MMHG),
+            CIn("HCO₃", U_ONLY_MMOLL),
+            CIn("Sodium (optional)", U_ONLY_MMOLL, optional = true),
+            CIn("Chloride (optional)", U_ONLY_MMOLL, optional = true),
+            CIn("Albumin (optional)", U_ALB, optional = true)
+        ),
+        "pH defines acid/alkalaemia. Winter: expected pCO₂ = 1.5 × HCO₃ + 8 ±2 in metabolic acidosis. Anion gap = Na − Cl − HCO₃; albumin correction adds 2.5 × (4 − albumin g/dL)."
+    ) { v ->
+        fun opt(x: Double): Double? = if (x.isNaN()) null else x
+        when (val r = interpretBloodGas(v[1], v[2], v[3], opt(v[4]), opt(v[5]), opt(v[6]), v[0] == 1.0)) {
+            is ToolResult.Ok -> CalcResult(r.headline, r.detail + " Interpret with the patient, oxygenation, lactate and trend.")
+            is ToolResult.Error -> CalcResult("Check ${r.field}", r.error.label)
+        }
+    },
+    CalcDef(
+        "Renal & fluids", "Fluid / electrolyte planner", "Maintenance + deficit replacement + ongoing losses",
+        listOf(
+            CIn("Weight", U_KG),
+            CIn("Deficit (optional)", U_ONLY_PCT, optional = true),
+            CIn("Replace deficit over", U_HOURS),
+            CIn("Ongoing losses (optional)", listOf(u("mL/hour")), optional = true)
+        ),
+        "Maintenance: 100/50/20 mL/kg/day and 4-2-1 mL/kg/hour. Deficit = weight × dehydration % × 1000 mL, divided over the chosen replacement interval."
+    ) { v ->
+        fun opt0(x: Double): Double = if (x.isNaN()) 0.0 else x
+        when (val r = planFluids(v[0], opt0(v[1]), v[2], opt0(v[3]))) {
+            is ToolResult.Ok -> CalcResult(r.headline, r.detail + " Check sodium/glucose, cardiac/renal status, shock and local paediatric or adult fluid guidance.")
+            is ToolResult.Error -> CalcResult("Check ${r.field}", r.error.label)
+        }
+    },
     CalcDef(
         "Renal & fluids", "CKD-EPI eGFR (2021)", "Race-free estimated GFR",
         listOf(

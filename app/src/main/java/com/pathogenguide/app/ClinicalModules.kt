@@ -8,7 +8,7 @@ import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
 
-/** Builds the Tools tab: Scores, Calculators, Dosing, Interactions and Bedside (v43). */
+/** Builds the Tools tab: Scores, Calculators, Dosing, Interactions and Emergency quick-reference. */
 internal fun MainActivity.buildClinicalModules(): View {
     hideKeyboard()
     val shell = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setBackgroundColor(bg()) }
@@ -70,7 +70,7 @@ internal fun MainActivity.buildClinicalModules(): View {
     tab("Calculators") { showCalculators() }
     tab("Dosing") { showDosing() }
     tab("Interactions") { showInteractions() }
-    tab("Bedside") { showBedside() }
+    tab("Emergency") { showBedside() }
 
     paint(0)
     showScores()
