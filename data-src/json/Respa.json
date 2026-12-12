@@ -9236,5 +9236,565 @@
    ]
   },
   "population": "paediatric"
+ },
+ {
+  "id": "EXP5-mediastinitis",
+  "name": "Mediastinitis",
+  "etiology": [
+   "{{Complication of median sternotomy following cardiac surgery}}",
+   "{{Oesophageal perforation from iatrogenic instrumentation or Boerhaave syndrome}}",
+   "{{Descending necrotising spread from deep neck space infections}}"
+  ],
+  "pathogenesis": "{{Infection spreads into the loose connective tissue spaces of the mediastinum via surgical disruption, transmural visceral perforation, or downward fascial plane tracking. The negative intrathoracic pressure created during respiration draws contaminated exudates down cervical fascial planes into the pretracheal and retropharyngeal spaces. Rapidly proliferating polymicrobial flora induce extensive microvascular thrombosis, tissue necrosis, and purulent mediastinal abscess formation.}}",
+  "morphology": "{{Gross examination reveals extensive liquefactive necrosis of mediastinal adipose tissue, diffuse fibrinous exudates, and purulent collections within the anterior or posterior mediastinum. Histology demonstrates dense neutrophilic infiltration, widespread microvascular thrombosis, bacterial aggregates, and marked tissue oedema.}}",
+  "clinicalFeatures": "{{Patients typically present with severe retrosternal chest pain, high fevers, chills, tachycardia, and dyspnoea. Post-surgical presentations feature sternal wound erythema, purulent drainage, subcutaneous crepitus, and sternal dehiscence or clicking instability. Perforation or descending infections cause severe dysphagia, neck stiffness, subcutaneous emphysema, and rapid progression into septic shock.}}",
+  "diagnosis": "{{Contrast-enhanced computed tomography of the chest is the diagnostic modality of choice, revealing mediastinal fluid collections, fat stranding, and soft tissue gas. A swallowed water-soluble contrast esophagram confirms or excludes transmural esophageal disruption. Blood cultures and deep operative wound aspirates yield polymicrobial pathogens, including staphylococci, streptococci, and oral anaerobes.}}",
+  "treatment": "{{Urgent surgical intervention involving extensive mediastinal debridement, drainage, and wound reconstruction is mandatory. Empiric broad-spectrum intravenous antimicrobial therapy covering gram-positive cocci, gram-negative bacilli, and anaerobes is initiated immediately. Oesophageal perforations require primary surgical repair, diversion, or endoscopic covered stent placement depending on timing and tissue viability.}}",
+  "management": "{{Post-surgical management includes intensive care monitoring with invasive arterial and central venous pressure tracking. Continuous closed mediastinal irrigation or negative-pressure wound therapy is frequently utilized following debridement. Enteral feeding through nasojejunal tubes or total parenteral nutrition must be established to bypass upper digestive tracts during healing.}}",
+  "prognosis": "{{Acute mediastinitis carries a high overall mortality rate that increases dramatically with delays in surgical intervention. Descending necrotising mediastinitis and esophageal perforations diagnosed after prolonged delays carry the worst clinical outcomes. Survivors frequently face protracted hospitalizations, secondary sternal reconstruction, and complex soft tissue defects.}}",
+  "notes": "{{Mediastinitis is a life-threatening thoracic emergency requiring seamless collaboration between thoracic surgeons, intensivists, and infectious disease specialists. Negative-pressure wound therapy has significantly improved sternal salvage in recent decades. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Median Sternotomy Infection",
+    "Oesophageal Perforation Injury",
+    "Descending Deep Neck Infection"
+   ],
+   "clinical": [
+    "Retrosternal Chest Pain",
+    "Sternal Dehiscence Signs",
+    "Subcutaneous Emphysema"
+   ],
+   "diagnosis": [
+    "Contrast Chest Tomography",
+    "Water Soluble Esophagram",
+    "Deep Wound Culture"
+   ],
+   "treatment": [
+    "Urgent Surgical Debridement",
+    "Intravenous Broad Spectrum Antibiotics",
+    "Negative Pressure Wound Therapy"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP5-chronic-pulmonary-aspergillosis",
+  "name": "Chronic pulmonary aspergillosis",
+  "etiology": [
+   "{{Preexisting cavitary lung disease from previous tuberculosis or sarcoidosis}}",
+   "{{Colonisation and tissue invasion by Aspergillus fumigatus}}",
+   "{{Subtle host immune defects or chronic obstructive pulmonary disease}}"
+  ],
+  "pathogenesis": "{{Aspergillus conidia colonise pre-existing pulmonary cavities or bullae where local host airway defence mechanisms are impaired. The fungus forms dense mycelial aggregates, evoking chronic granulomatous inflammation, progressive wall thickening, and local vascular proliferation. Persisting mycelial invasion stimulates systemic and local antibody production, leading to slow contiguous destruction of adjacent lung parenchyma.}}",
+  "morphology": "{{Grossly, preformed pulmonary cavities contain an aspergilloma consisting of tangled fungal hyphae, cellular debris, mucus, and calcium oxalate crystals. Histological examination shows dichotomously branching septate hyphae embedded in necrotic debris with chronic fibrous cavity wall thickening and lymphoplasmacytic infiltration.}}",
+  "clinicalFeatures": "{{Patients present with insidious progressive constitutional symptoms including profound fatigue, low-grade fevers, night sweats, and weight loss. Chronic productive cough is near universal, and recurrent haemoptysis ranges from minor streaking to life-threatening bronchial haemorrhage. Progressive exertional dyspnoea accompanies the slow destruction of functioning pulmonary parenchyma.}}",
+  "diagnosis": "{{Diagnosis requires compatible radiological cavitary changes on thoracic computed tomography present for several months alongside microbiological evidence. Positive Aspergillus IgG serology or precipitins are present in the vast majority of cases. Sputum or bronchoalveolar lavage fungal culture, or elevated galactomannan antigen in respiratory fluids, supports confirmation.}}",
+  "treatment": "{{Long-term oral triazole antifungal therapy with itraconazole or voriconazole represents the standard medical treatment. Intravenous amphotericin B or echinocandins may be utilized when oral triazoles fail or are poorly tolerated. Bronchial artery embolisation is indicated for severe or life-threatening haemoptysis, while surgical resection is reserved for localized disease in low-risk operative candidates.}}",
+  "management": "{{Patients require regular clinical reviews, serial thoracic computed tomography scans, and monitoring of Aspergillus antibody titers to assess therapeutic response. Therapeutic drug monitoring for oral triazole antifungals is essential to ensure adequate plasma exposure while avoiding hepatotoxicity. Comprehensive nutritional support and pulmonary rehabilitation should be integrated into long-term management.}}",
+  "prognosis": "{{Chronic pulmonary aspergillosis is a progressive disorder with substantial mortality over several years if untreated. Therapeutic failure and disease recurrence are frequent due to drug toxicities, pharmacokinetic variability, and emergence of antifungal resistance. Major causes of mortality include massive pulmonary haemorrhage, secondary bacterial sepsis, and end-stage respiratory failure.}}",
+  "notes": "{{Chronic pulmonary aspergillosis differs from invasive aspergillosis in that it occurs primarily in non-neutropenic hosts with underlying structural lung defects. Long-term antifungal treatment is often required for months or years. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Aspergillus Fumigatus Colonisation",
+    "Preexisting Cavitary Disease",
+    "Mild Immune Dysfunction"
+   ],
+   "clinical": [
+    "Recurrent Haemoptysis Episodes",
+    "Chronic Productive Cough",
+    "Involuntary Weight Loss"
+   ],
+   "diagnosis": [
+    "Aspergillus IgG Serology",
+    "Thoracic Computed Tomography",
+    "Respiratory Fungal Culture"
+   ],
+   "treatment": [
+    "Oral Itraconazole Regimen",
+    "Oral Voriconazole Therapy",
+    "Bronchial Artery Embolisation"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP5-septic-pulmonary-embolism",
+  "name": "Septic pulmonary embolism",
+  "etiology": [
+   "{{Tricuspid valve infective endocarditis}}",
+   "{{Suppurative thrombophlebitis including Lemierre syndrome}}",
+   "{{Infected intravascular catheters or venous access devices}}"
+  ],
+  "pathogenesis": "{{Infected thrombi detach from a primary endovascular source and travel through the right heart chambers into pulmonary arterial vessels. Mechanical occlusion of distal pulmonary arterioles causes localized pulmonary infarction and parenchymal ischemia. Microorganisms within the embolus subsequently invade the ischemic tissue, converting bland infarcts into metastatic pulmonary abscesses and empyemas.}}",
+  "morphology": "{{Gross examination demonstrates discrete, peripheral, wedge-shaped hemorrhagic infarcts throughout both lung fields. Microscopy reveals pulmonary arterial lumen occlusion by fibrin-rich thrombi containing dense bacterial colonies, surrounded by extensive coagulative necrosis and neutrophilic suppuration that rapidly cavitates.}}",
+  "clinicalFeatures": "{{Patients typically present acutely with high fevers, rigors, pleuritic chest pain, tachypnoea, and cough. Haemoptysis is common and may be associated with signs of right-sided heart failure or systemic sepsis. Physical signs often include an active murmur of tricuspid regurgitation, tender peripheral venous cords, or local neck tenderness along the internal jugular vein.}}",
+  "diagnosis": "{{Contrast-enhanced computed tomography of the chest reveals characteristic bilateral, peripherally located, wedge-shaped nodular opacities, many showing central cavitation and feeding vessel signs. Serial blood cultures are almost uniformly positive, commonly identifying Staphylococcus aureus, streptococci, or Fusobacterium necrophorum. Transthoracic or transesophageal echocardiography is mandatory to identify right-sided valvar vegetations.}}",
+  "treatment": "{{Empiric broad-spectrum intravenous antimicrobial therapy directed against staphylococci, streptococci, and anaerobes must be initiated promptly, tailored according to culture results. Definitive therapy requires removal of infected intravascular foreign bodies, including venous catheters or cardiac pacing leads. Anticoagulation may be considered in selected cases of septic thrombophlebitis, although its routine use remains controversial.}}",
+  "management": "{{Intensive care admission is necessary for patients with significant hemodynamic instability, respiratory failure, or septic shock. Serial computed tomography and repeat blood cultures should confirm clearance of bacteremia and resolution of pulmonary cavitary lesions. Surgical intervention, including tricuspid valve replacement or empyema decortication, is indicated for refractory infection or structural cardiac destruction.}}",
+  "prognosis": "{{Prognosis depends largely on the underlying source of embolisation, causative organism, and timeliness of medical intervention. Early diagnosis and targeted antimicrobial therapy carry a favorable outcome in the majority of patients. Complications such as tension pneumothorax, massive haemoptysis, and refractory septic shock significantly increase mortality.}}",
+  "notes": "{{Septic pulmonary embolism is a recognized complication of intravenous drug use, intravascular instrumentation, and deep neck infections. The appearance of multiple cavitating peripheral nodules on chest tomography should prompt immediate evaluation of the right heart valves and central veins. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Infective Endocarditis Source",
+    "Septic Thrombophlebitis Origin",
+    "Infected Intravascular Catheter"
+   ],
+   "clinical": [
+    "Pleuritic Chest Pain",
+    "High Spiking Fevers",
+    "Acute Haemoptysis Episodes"
+   ],
+   "diagnosis": [
+    "Contrast Chest Tomography",
+    "Serial Blood Cultures",
+    "Transesophageal Echocardiography Assessment"
+   ],
+   "treatment": [
+    "Intravenous Antimicrobial Therapy",
+    "Intravascular Device Removal",
+    "Cardiovascular Surgical Intervention"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP5-septic-pulmonary-embolism-PAEDS",
+  "name": "Septic pulmonary embolism",
+  "etiology": [
+   "{{Tricuspid valve infective endocarditis}}",
+   "{{Suppurative thrombophlebitis including Lemierre syndrome}}",
+   "{{Infected intravascular catheters or venous access devices}}"
+  ],
+  "pathogenesis": "{{Infected thrombi detach from a primary endovascular source and travel through the right heart chambers into pulmonary arterial vessels. Mechanical occlusion of distal pulmonary arterioles causes localized pulmonary infarction and parenchymal ischemia. Microorganisms within the embolus subsequently invade the ischemic tissue, converting bland infarcts into metastatic pulmonary abscesses and empyemas.}}",
+  "morphology": "{{Gross examination demonstrates discrete, peripheral, wedge-shaped hemorrhagic infarcts throughout both lung fields. Microscopy reveals pulmonary arterial lumen occlusion by fibrin-rich thrombi containing dense bacterial colonies, surrounded by extensive coagulative necrosis and neutrophilic suppuration that rapidly cavitates.}}",
+  "clinicalFeatures": "{{Patients typically present acutely with high fevers, rigors, pleuritic chest pain, tachypnoea, and cough. Haemoptysis is common and may be associated with signs of right-sided heart failure or systemic sepsis. Physical signs often include an active murmur of tricuspid regurgitation, tender peripheral venous cords, or local neck tenderness along the internal jugular vein.}}",
+  "diagnosis": "{{Contrast-enhanced computed tomography of the chest reveals characteristic bilateral, peripherally located, wedge-shaped nodular opacities, many showing central cavitation and feeding vessel signs. Serial blood cultures are almost uniformly positive, commonly identifying Staphylococcus aureus, streptococci, or Fusobacterium necrophorum. Transthoracic or transesophageal echocardiography is mandatory to identify right-sided valvar vegetations.}}",
+  "treatment": "{{Empiric broad-spectrum intravenous antimicrobial therapy directed against staphylococci, streptococci, and anaerobes must be initiated promptly, tailored according to culture results. Definitive therapy requires removal of infected intravascular foreign bodies, including venous catheters or cardiac pacing leads. Anticoagulation may be considered in selected cases of septic thrombophlebitis, although its routine use remains controversial.}}",
+  "management": "{{Intensive care admission is necessary for patients with significant hemodynamic instability, respiratory failure, or septic shock. Serial computed tomography and repeat blood cultures should confirm clearance of bacteremia and resolution of pulmonary cavitary lesions. Surgical intervention, including tricuspid valve replacement or empyema decortication, is indicated for refractory infection or structural cardiac destruction.}}",
+  "prognosis": "{{Prognosis depends largely on the underlying source of embolisation, causative organism, and timeliness of medical intervention. Early diagnosis and targeted antimicrobial therapy carry a favorable outcome in the majority of patients. Complications such as tension pneumothorax, massive haemoptysis, and refractory septic shock significantly increase mortality.}}",
+  "notes": "{{Septic pulmonary embolism is a recognized complication of intravenous drug use, intravascular instrumentation, and deep neck infections. The appearance of multiple cavitating peripheral nodules on chest tomography should prompt immediate evaluation of the right heart valves and central veins. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Infective Endocarditis Source",
+    "Septic Thrombophlebitis Origin",
+    "Infected Intravascular Catheter"
+   ],
+   "clinical": [
+    "Pleuritic Chest Pain",
+    "High Spiking Fevers",
+    "Acute Haemoptysis Episodes"
+   ],
+   "diagnosis": [
+    "Contrast Chest Tomography",
+    "Serial Blood Cultures",
+    "Transesophageal Echocardiography Assessment"
+   ],
+   "treatment": [
+    "Intravenous Antimicrobial Therapy",
+    "Intravascular Device Removal",
+    "Cardiovascular Surgical Intervention"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP5-acute-interstitial-pneumonia",
+  "name": "Acute interstitial pneumonia",
+  "etiology": [
+   "{{Idiopathic trigger inciting diffuse alveolar damage}}",
+   "{{Preceding viral-like upper respiratory tract prodrome}}",
+   "{{Unidentified environmental or genetic susceptible host factors}}"
+  ],
+  "pathogenesis": "{{An unknown inciting insult triggers catastrophic endothelial and epithelial injury across the diffuse pulmonary microvasculature. Uncontrolled capillary leakage leads to severe alveolar flooding, loss of surfactant, and deposition of rich fibrin hyaline membranes along denuded alveolar septa. In the organising phase, widespread myofibroblastic proliferation and collagen deposition rapidly obliterate alveolar airspaces, causing severe ventilation-perfusion mismatch and refractory hypoxaemia.}}",
+  "morphology": "{{Histological hallmark is uniform diffuse alveolar damage exhibiting exudative and organising phases without geographic heterogeneity. Early stages display alveolar septal oedema and conspicuous eosinophilic hyaline membranes, followed rapidly by marked interstitial myofibroblastic proliferation, microvascular thrombosis, and architectural remodelling.}}",
+  "clinicalFeatures": "{{Patients present with an abrupt onset of severe progressive dyspnoea, dry cough, and high fevers, often following a brief flu-like prodrome. Rapid clinical deterioration occurs over several days, culminating in acute hypoxaemic respiratory failure that is refractory to standard supplemental oxygen therapy. Physical examination demonstrates marked tachypnoea, diffuse inspiratory crackles, central cyanosis, and signs of extreme respiratory fatigue.}}",
+  "diagnosis": "{{Diagnosis requires high-resolution computed tomography of the chest demonstrating widespread bilateral ground-glass opacities, dependent consolidation, and architectural distortion. Bronchoalveolar lavage is mandatory to rule out acute pulmonary infection, diffuse alveolar haemorrhage, or malignancy. Surgical lung biopsy or cryobiopsy demonstrating diffuse alveolar damage without alternative identifiable cause establishes the definitive diagnosis.}}",
+  "treatment": "{{Management relies on high-dose intravenous corticosteroid pulse therapy, typically methylprednisolone, although definitive controlled trial evidence is lacking. Additional immunosuppressive agents such as cyclophosphamide, intravenous immunoglobulin, or pirfenidone are sometimes introduced in refractory disease. Broad-spectrum empiric antimicrobial coverage is initiated until infectious etiologies are comprehensively excluded.}}",
+  "management": "{{Patients require admission to an intensive care unit for lung-protective mechanical ventilation using low tidal volumes and permissive hypercapnia. Extracorporeal membrane oxygenation provides vital salvage support in patients with catastrophic gas exchange failure refractory to mechanical ventilation. Close haemodynamic monitoring and strict fluid management are necessary to avoid exacerbating non-cardiogenic pulmonary oedema.}}",
+  "prognosis": "{{Acute interstitial pneumonia carries an extremely poor prognosis, with acute hospital mortality exceeding fifty percent. Most deaths occur within several months of symptom onset due to refractory hypoxaemia or secondary nosocomial complications. Survivors may experience complete functional recovery, though many develop chronic fibrotic lung disease with persistent exertional impairment.}}",
+  "notes": "{{Acute interstitial pneumonia, historically termed Hamman-Rich syndrome, represents the idiopathic form of acute respiratory distress syndrome. Distinguishing this condition from acute exacerbations of pre-existing idiopathic pulmonary fibrosis is essential for clinical management. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Idiopathic Pulmonary Insult",
+    "Preceding Respiratory Prodrome",
+    "Host Genetic Susceptibility"
+   ],
+   "clinical": [
+    "Abrupt Progressive Dyspnoea",
+    "Severe Hypoxaemic Failure",
+    "Diffuse Inspiratory Crackles"
+   ],
+   "diagnosis": [
+    "High Resolution Tomography",
+    "Bronchoalveolar Lavage Analysis",
+    "Surgical Lung Biopsy"
+   ],
+   "treatment": [
+    "Intravenous Methylprednisolone Pulse",
+    "Lung Protective Ventilation",
+    "Extracorporeal Membrane Oxygenation"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP5-malignant-pleural-effusion",
+  "name": "Malignant pleural effusion",
+  "etiology": [
+   "{{Metastatic lung adenocarcinoma}}",
+   "{{Metastatic breast carcinoma}}",
+   "{{Malignant pleural mesothelioma}}"
+  ],
+  "pathogenesis": "{{Tumour cells seed the visceral and parietal pleura via haematogenous dissemination, direct invasion, or retrograde lymphatic spread. The malignant deposits disrupt normal pleural fluid turnover by occluding subpleural lymphatic stomas and increasing microvascular permeability through vascular endothelial growth factor secretion. This results in progressive exudative accumulation, impaired gas exchange, and eventual restrictive ventilatory impairment.}}",
+  "morphology": "{{Gross examination of the pleural surface reveals scattered nodular implants, diffuse fibrous thickening, and serosanguinous or frankly haemorrhagic fluid. Histopathological assessment shows malignant epithelial cell clusters or atypical mesothelial proliferations invading pleural connective tissue. Chronic inflammatory infiltrates and secondary fibrinous exudates commonly coat the mesothelial surface.}}",
+  "clinicalFeatures": "{{Patients typically present with insidious, progressive breathlessness on exertion, a non-productive cough, and dull unremitting chest wall discomfort. Physical examination demonstrates reduced chest expansion, dullness to percussion, and decreased or absent breath sounds on the affected side. Constitutional symptoms including unexplained weight loss, anorexia, and fatigue frequently accompany the presentation.}}",
+  "diagnosis": "{{Chest radiography and thoracic ultrasound demonstrate an anechoic or complex fluid collection with pleural thickening or nodularity. Diagnostic thoracocentesis yields an exudate with elevated protein and lactate dehydrogenase, while cytological analysis identifies malignant cells. In cytologically negative cases with strong clinical suspicion, medical or surgical thoracoscopy with targeted pleural biopsy provides definitive diagnostic tissue.}}",
+  "treatment": "{{Initial management focuses on symptom relief through therapeutic thoracocentesis for immediate lung re-expansion. Long-term control requires definitive fluid management, such as chemical pleurodesis using sterile talc slurry or poudrage, or insertion of an indwelling pleural catheter. Systemic antineoplastic therapy tailored to the primary malignancy may diminish effusion recurrence in responsive tumours.}}",
+  "management": "{{Outpatient drainage protocols via indwelling catheters require patient education and community nursing support to maintain sterile technique. Monitoring focuses on catheter patency, assessment for pleural space infection, and serial evaluation of symptomatic dyspnoea. Palliative care integration ensures comprehensive symptom control, including oral opioids for refractory breathlessness and psychosocial support.}}",
+  "prognosis": "{{Overall prognosis is poor, reflecting advanced disseminated malignancy with a median survival measured in months. Outcomes vary according to primary tumour biology, performance status, and systemic therapeutic options. Successful fluid control substantially improves remaining quality of life even when survival duration remains limited.}}",
+  "notes": "{{A trapped lung due to extensive visceral pleural tumour coating precludes successful chemical pleurodesis and mandates indwelling catheter placement. Routine cytological yield increases when repeated thoracocentesis is performed, though pleural biopsy remains the definitive investigation. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Lung Cancer",
+    "Breast Cancer",
+    "Malignant Mesothelioma"
+   ],
+   "clinical": [
+    "Progressive Dyspnoea",
+    "Stony Dullness",
+    "Weight Loss"
+   ],
+   "diagnosis": [
+    "Pleural Fluid Cytology",
+    "Thoracic Ultrasound",
+    "Thoracoscopic Biopsy"
+   ],
+   "treatment": [
+    "Talc Pleurodesis",
+    "Indwelling Pleural Catheter",
+    "Therapeutic Thoracocentesis"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP5-tracheal-stenosis",
+  "name": "Tracheal stenosis",
+  "etiology": [
+   "{{Post-intubation or tracheostomy cuff injury}}",
+   "{{Granulomatosis with polyangiitis}}",
+   "{{Idiopathic subglottic stenosis}}"
+  ],
+  "pathogenesis": "{{High mucosal pressure from an inflated endotracheal or tracheostomy tube cuff compromises local capillary perfusion, producing mucosal ischaemia and subsequent ulceration. The subsequent healing response generates disorganized fibroblastic proliferation, chondritis, and dense concentric collagen deposition. In autoimmune forms, granulomatous inflammation and vasculitis directly destroy the cartilaginous rings, culminating in progressive lumen compromise.}}",
+  "morphology": "{{Macroscopic inspection shows web-like fibrous diaphragms or extensive cylindrical, rigid narrowing of the tracheal lumen with loss of identifiable cartilaginous ring architecture. Histological sections reveal dense submucosal fibrosis, loss of normal respiratory epithelium with squamous metaplasia, and variable chronic lymphocytic infiltrates. Autoimmune causes show necrotizing granulomatous inflammation and microvascular necrosis surrounding disrupted cartilaginous plates.}}",
+  "clinicalFeatures": "{{Patients describe progressive exertional dyspnoea, biphasic or inspiratory stridor, and a harsh brassy cough frequently misdiagnosed as refractory adult-onset asthma. Inability to clear pulmonary secretions and recurrent lower respiratory tract infections are common. Severe critical airway narrowing may lead to acute asphyxiation, intercostal recession, and respiratory fatigue.}}",
+  "diagnosis": "{{Flow-volume loops on spirometry reveal a classic flattened pattern characteristic of a fixed upper airway obstruction. High-resolution computed tomography of the neck and chest with multiplanar reconstructions defines the stenosis length, internal diameter, and distance from the vocal cords. Flexible or rigid bronchoscopy provides direct visual confirmation, structural dynamic assessment, and tissue biopsy when an inflammatory or neoplastic cause is suspected.}}",
+  "treatment": "{{Endoscopic intervention with balloon dilatation, radial electrocautery or laser incision, and local adjuvant mitomycin application provides immediate mechanical relief. Single-stage tracheal resection with primary end-to-end anastomosis represents the definitive surgical curative option for localized mature stenosis. Systemic corticosteroids and immunosuppressive agents such as cyclophosphamide or rituximab are indicated for active systemic vasculitis.}}",
+  "management": "{{Post-procedural care involves humidified air inhalation, avoidance of neck hyperextension following surgical resection, and speech therapy evaluation for vocal cord function. Surveillance bronchoscopy or serial flow-volume loops detect early recurrence of fibrotic narrowing. Multidisciplinary airway teams coordinate long-term follow-up and emergency airway management plans.}}",
+  "prognosis": "{{Surgical resection yields excellent long-term airway patency in well-selected candidates without active inflammatory disease. Endoscopic interventions carry a moderate risk of recurrent stenosis, necessitating repeated procedures. Autoimmune or idiopathic subglottic variants often follow an indolent relapsing course requiring continuous multidisciplinary surveillance.}}",
+  "notes": "{{Misdiagnosis as treatment-resistant asthma is exceptionally frequent and often delays appropriate endoscopic intervention for months. Emergency tracheostomy should ideally be placed through or below the stenotic segment, though formal rigid bronchoscopic dilatation is preferable to avoid extending airway damage. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Post Intubation Injury",
+    "Granulomatosis With Polyangiitis",
+    "Idiopathic Subglottic Stenosis"
+   ],
+   "clinical": [
+    "Inspiratory Stridor",
+    "Exertional Dyspnoea",
+    "Brassy Cough"
+   ],
+   "diagnosis": [
+    "Flow Volume Loops",
+    "Computed Tomography Airway",
+    "Diagnostic Bronchoscopy"
+   ],
+   "treatment": [
+    "Balloon Dilatation",
+    "Tracheal Resection",
+    "Systemic Corticosteroids"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP5-tracheal-stenosis-PAEDS",
+  "name": "Tracheal stenosis",
+  "etiology": [
+   "{{Post-intubation or tracheostomy cuff injury}}",
+   "{{Granulomatosis with polyangiitis}}",
+   "{{Idiopathic subglottic stenosis}}"
+  ],
+  "pathogenesis": "{{High mucosal pressure from an inflated endotracheal or tracheostomy tube cuff compromises local capillary perfusion, producing mucosal ischaemia and subsequent ulceration. The subsequent healing response generates disorganized fibroblastic proliferation, chondritis, and dense concentric collagen deposition. In autoimmune forms, granulomatous inflammation and vasculitis directly destroy the cartilaginous rings, culminating in progressive lumen compromise.}}",
+  "morphology": "{{Macroscopic inspection shows web-like fibrous diaphragms or extensive cylindrical, rigid narrowing of the tracheal lumen with loss of identifiable cartilaginous ring architecture. Histological sections reveal dense submucosal fibrosis, loss of normal respiratory epithelium with squamous metaplasia, and variable chronic lymphocytic infiltrates. Autoimmune causes show necrotizing granulomatous inflammation and microvascular necrosis surrounding disrupted cartilaginous plates.}}",
+  "clinicalFeatures": "{{Patients describe progressive exertional dyspnoea, biphasic or inspiratory stridor, and a harsh brassy cough frequently misdiagnosed as refractory adult-onset asthma. Inability to clear pulmonary secretions and recurrent lower respiratory tract infections are common. Severe critical airway narrowing may lead to acute asphyxiation, intercostal recession, and respiratory fatigue.}}",
+  "diagnosis": "{{Flow-volume loops on spirometry reveal a classic flattened pattern characteristic of a fixed upper airway obstruction. High-resolution computed tomography of the neck and chest with multiplanar reconstructions defines the stenosis length, internal diameter, and distance from the vocal cords. Flexible or rigid bronchoscopy provides direct visual confirmation, structural dynamic assessment, and tissue biopsy when an inflammatory or neoplastic cause is suspected.}}",
+  "treatment": "{{Endoscopic intervention with balloon dilatation, radial electrocautery or laser incision, and local adjuvant mitomycin application provides immediate mechanical relief. Single-stage tracheal resection with primary end-to-end anastomosis represents the definitive surgical curative option for localized mature stenosis. Systemic corticosteroids and immunosuppressive agents such as cyclophosphamide or rituximab are indicated for active systemic vasculitis.}}",
+  "management": "{{Post-procedural care involves humidified air inhalation, avoidance of neck hyperextension following surgical resection, and speech therapy evaluation for vocal cord function. Surveillance bronchoscopy or serial flow-volume loops detect early recurrence of fibrotic narrowing. Multidisciplinary airway teams coordinate long-term follow-up and emergency airway management plans.}}",
+  "prognosis": "{{Surgical resection yields excellent long-term airway patency in well-selected candidates without active inflammatory disease. Endoscopic interventions carry a moderate risk of recurrent stenosis, necessitating repeated procedures. Autoimmune or idiopathic subglottic variants often follow an indolent relapsing course requiring continuous multidisciplinary surveillance.}}",
+  "notes": "{{Misdiagnosis as treatment-resistant asthma is exceptionally frequent and often delays appropriate endoscopic intervention for months. Emergency tracheostomy should ideally be placed through or below the stenotic segment, though formal rigid bronchoscopic dilatation is preferable to avoid extending airway damage. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Post Intubation Injury",
+    "Granulomatosis With Polyangiitis",
+    "Idiopathic Subglottic Stenosis"
+   ],
+   "clinical": [
+    "Inspiratory Stridor",
+    "Exertional Dyspnoea",
+    "Brassy Cough"
+   ],
+   "diagnosis": [
+    "Flow Volume Loops",
+    "Computed Tomography Airway",
+    "Diagnostic Bronchoscopy"
+   ],
+   "treatment": [
+    "Balloon Dilatation",
+    "Tracheal Resection",
+    "Systemic Corticosteroids"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP5-methotrexate-pneumonitis",
+  "name": "Methotrexate pneumonitis",
+  "etiology": [
+   "{{Low-dose methotrexate for rheumatoid arthritis}}",
+   "{{Methotrexate for severe plaque psoriasis}}",
+   "{{Oncological high-dose methotrexate regimens}}"
+  ],
+  "pathogenesis": "{{The condition represents an idiosyncratic hypersensitivity reaction to methotrexate rather than direct dose-dependent chemical toxicity. Exposure triggers an aberrant immunological response characterized by T-cell activation, cytokine release, and macrophage recruitment into alveolar walls. This causes diffuse alveolar damage, non-caseating granulomatous inflammation, and accumulation of proteinaceous exudate within the alveolar spaces.}}",
+  "morphology": "{{Histological analysis demonstrates interstitial lymphocytic and plasma cell infiltration with prominent tissue eosinophilia and hyperplastic type two pneumocytes. Non-necrotizing, poorly formed epithelioid granulomas and interstitial fibrosis are frequently visible within the interalveolar septa. Organizing pneumonia patterns and intra-alveolar fibrinous exudates may be present in more severe presentations.}}",
+  "clinicalFeatures": "{{The presentation is typically acute or subacute, developing over days to weeks with a triad of dry cough, progressive shortness of breath, and high fever. Constitutional symptoms including malaise, headache, chills, and chest tightness often precede overt pulmonary symptoms. Tachypnoea, cyanosis, and diffuse bilateral fine inspiratory crackles are evident on physical examination.}}",
+  "diagnosis": "{{High-resolution computed tomography demonstrates bilateral ground-glass opacities, fine reticular markings, and patchy consolidations with a predominantly mid-to-lower lung zone distribution. Peripheral blood testing frequently reveals marked peripheral eosinophilia, leukocytosis, and elevated systemic inflammatory markers. Bronchoalveolar lavage shows marked lymphocytic alveolitis, alongside negative microbiological investigations to exclude opportunists.}}",
+  "treatment": "{{Immediate and permanent cessation of methotrexate is the mandatory first therapeutic intervention. Systemic corticosteroid therapy, such as oral prednisolone or intravenous methylprednisolone for severe respiratory failure, accelerates radiographic and functional recovery. Supplemental oxygen and mechanical ventilatory support are instituted according to the severity of acute hypoxaemic failure.}}",
+  "management": "{{Patients require hospital admission with continuous pulse oximetry and close monitoring of gas exchange during the initial inflammatory phase. Methotrexate must be listed as a severe drug allergy to prevent inadvertent re-exposure, which can cause fatal recurrence. Alternative disease-modifying agents from distinct biological or non-antimetabolite classes should be considered for underlying autoimmune disease management once recovered.}}",
+  "prognosis": "{{Most patients achieve complete clinical and radiological resolution following prompt drug withdrawal and corticosteroid therapy. Mortality occurs in a minority of presentations, particularly when advanced acute respiratory distress syndrome develops before drug withdrawal. Residual pulmonary fibrosis can cause persistent mild restrictive ventilatory impairment in severe cases.}}",
+  "notes": "{{Distinguishing methotrexate pneumonitis from Pneumocystis jirovecii pneumonia is crucial, necessitating thorough microbiological assessment via lavage before solely relying on immunosuppression. Drug-induced lung injury does not correlate with cumulative drug exposure or serum concentrations. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Rheumatoid Arthritis Therapy",
+    "Psoriasis Treatment",
+    "Oncological Antimetabolites"
+   ],
+   "clinical": [
+    "Subacute Dry Cough",
+    "Progressive Breathlessness",
+    "High Fever"
+   ],
+   "diagnosis": [
+    "High Resolution Scan",
+    "Peripheral Eosinophilia",
+    "Bronchoalveolar Lavage"
+   ],
+   "treatment": [
+    "Methotrexate Cessation",
+    "Systemic Corticosteroids",
+    "Supplemental Oxygen"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP5-lipoid-pneumonia",
+  "name": "Lipoid pneumonia",
+  "etiology": [
+   "{{Aspiration of mineral oil laxatives}}",
+   "{{Inhalation of lipid-containing nasal sprays}}",
+   "{{Endogenous alveolar breakdown distal to airway obstruction}}"
+  ],
+  "pathogenesis": "{{Exogenous lipid substances enter the lower airways due to impaired swallowing, gastro-oesophageal reflux, or direct inhalation of oily agents. Because lipids impair normal mucociliary clearance and cough reflexes, droplets reach the alveolar spaces where alveolar macrophages phagocytose the non-digestible lipid. In endogenous forms, obstructed airways lead to distal cell destruction and liberation of endogenous cholesterol and fatty acids from broken cell membranes.}}",
+  "morphology": "{{Grossly, involved lung regions present as firm, pale yellow or orange consolidations with a greasy cut surface. Microscopic evaluation demonstrates abundant large, foamy, vacuolated macrophages filling the alveolar lumens and expanding the interstitial space. Special lipid stains, such as Oil Red O or Sudan black, confirm positive intracytoplasmic lipid accumulation, accompanied by chronic foreign-body giant cell inflammation and eventual interstitial fibrosis.}}",
+  "clinicalFeatures": "{{Clinical manifestations range from asymptomatic incidental radiological findings to chronic dry cough, low-grade fever, chest discomfort, and insidious exertional breathlessness. Vulnerable populations include infants, elderly individuals with neurological deficits, and patients with chronic constipation habitually using liquid paraffin. Auscultation reveals localized crackles, wheezes, or dullness over dependent pulmonary segments.}}",
+  "diagnosis": "{{Chest computed tomography characteristically reveals areas of low attenuation within airspace consolidations, ground-glass attenuation, and a crazy-paving pattern corresponding to interstitial lipid deposition. Bronchoalveolar lavage produces a turbid, milky fluid with an oily sheen on the meniscus. Microscopic examination of bronchoalveolar lavage fluid or lung biopsy stained with Oil Red O definitively demonstrates lipid-laden alveolar macrophages.}}",
+  "treatment": "{{The primary intervention is strict avoidance and cessation of the offending lipid-containing oral, topical, or inhalational agent. In severe or extensive bilateral disease causing hypoxaemia, therapeutic whole-lung lavage has been successfully utilized to wash out intra-alveolar lipid debris. Systemic corticosteroids may be administered in cases featuring prominent inflammatory or granulomatous parenchymal reactions.}}",
+  "management": "{{Underlying predisposing conditions, such as gastro-oesophageal reflux, achalasia, or neurological dysphagia, require comprehensive multidisciplinary evaluation and speech therapy dietary modifications. Follow-up includes serial thoracic imaging and functional spirometry to monitor disease stabilization or resolution. Patient and caregiver education regarding the hazards of mineral oil laxatives in bed-bound individuals is essential.}}",
+  "prognosis": "{{Discontinuation of exogenous exposure usually results in clinical stabilization and gradual symptomatic improvement over several months. Extensive longstanding exposure can lead to irreversible pulmonary fibrosis, recurrent secondary bacterial infections, or chronic respiratory impairment. Endogenous lipoid pneumonia prognosis is dictated primarily by the successful treatment of the underlying obstructing bronchial lesion.}}",
+  "notes": "{{Because of negative attenuation values on computed tomography, the presence of lipid attenuation within an airspace consolidation is virtually pathognomonic. Children and elderly patients with neuromuscular impairment are at particularly elevated risk of massive subclinical aspiration. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Mineral Oil Aspiration",
+    "Lipid Nasal Decongestants",
+    "Bronchial Neoplasm Obstruction"
+   ],
+   "clinical": [
+    "Insidious Exertional Dyspnoea",
+    "Chronic Dry Cough",
+    "Localized Pulmonary Crackles"
+   ],
+   "diagnosis": [
+    "Computed Tomography Attenuation",
+    "Oil Red O Stain",
+    "Bronchoalveolar Lavage"
+   ],
+   "treatment": [
+    "Offending Agent Cessation",
+    "Whole Lung Lavage",
+    "Systemic Corticosteroids"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP5-lipoid-pneumonia-PAEDS",
+  "name": "Lipoid pneumonia",
+  "etiology": [
+   "{{Aspiration of mineral oil laxatives}}",
+   "{{Inhalation of lipid-containing nasal sprays}}",
+   "{{Endogenous alveolar breakdown distal to airway obstruction}}"
+  ],
+  "pathogenesis": "{{Exogenous lipid substances enter the lower airways due to impaired swallowing, gastro-oesophageal reflux, or direct inhalation of oily agents. Because lipids impair normal mucociliary clearance and cough reflexes, droplets reach the alveolar spaces where alveolar macrophages phagocytose the non-digestible lipid. In endogenous forms, obstructed airways lead to distal cell destruction and liberation of endogenous cholesterol and fatty acids from broken cell membranes.}}",
+  "morphology": "{{Grossly, involved lung regions present as firm, pale yellow or orange consolidations with a greasy cut surface. Microscopic evaluation demonstrates abundant large, foamy, vacuolated macrophages filling the alveolar lumens and expanding the interstitial space. Special lipid stains, such as Oil Red O or Sudan black, confirm positive intracytoplasmic lipid accumulation, accompanied by chronic foreign-body giant cell inflammation and eventual interstitial fibrosis.}}",
+  "clinicalFeatures": "{{Clinical manifestations range from asymptomatic incidental radiological findings to chronic dry cough, low-grade fever, chest discomfort, and insidious exertional breathlessness. Vulnerable populations include infants, elderly individuals with neurological deficits, and patients with chronic constipation habitually using liquid paraffin. Auscultation reveals localized crackles, wheezes, or dullness over dependent pulmonary segments.}}",
+  "diagnosis": "{{Chest computed tomography characteristically reveals areas of low attenuation within airspace consolidations, ground-glass attenuation, and a crazy-paving pattern corresponding to interstitial lipid deposition. Bronchoalveolar lavage produces a turbid, milky fluid with an oily sheen on the meniscus. Microscopic examination of bronchoalveolar lavage fluid or lung biopsy stained with Oil Red O definitively demonstrates lipid-laden alveolar macrophages.}}",
+  "treatment": "{{The primary intervention is strict avoidance and cessation of the offending lipid-containing oral, topical, or inhalational agent. In severe or extensive bilateral disease causing hypoxaemia, therapeutic whole-lung lavage has been successfully utilized to wash out intra-alveolar lipid debris. Systemic corticosteroids may be administered in cases featuring prominent inflammatory or granulomatous parenchymal reactions.}}",
+  "management": "{{Underlying predisposing conditions, such as gastro-oesophageal reflux, achalasia, or neurological dysphagia, require comprehensive multidisciplinary evaluation and speech therapy dietary modifications. Follow-up includes serial thoracic imaging and functional spirometry to monitor disease stabilization or resolution. Patient and caregiver education regarding the hazards of mineral oil laxatives in bed-bound individuals is essential.}}",
+  "prognosis": "{{Discontinuation of exogenous exposure usually results in clinical stabilization and gradual symptomatic improvement over several months. Extensive longstanding exposure can lead to irreversible pulmonary fibrosis, recurrent secondary bacterial infections, or chronic respiratory impairment. Endogenous lipoid pneumonia prognosis is dictated primarily by the successful treatment of the underlying obstructing bronchial lesion.}}",
+  "notes": "{{Because of negative attenuation values on computed tomography, the presence of lipid attenuation within an airspace consolidation is virtually pathognomonic. Children and elderly patients with neuromuscular impairment are at particularly elevated risk of massive subclinical aspiration. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Mineral Oil Aspiration",
+    "Lipid Nasal Decongestants",
+    "Bronchial Neoplasm Obstruction"
+   ],
+   "clinical": [
+    "Insidious Exertional Dyspnoea",
+    "Chronic Dry Cough",
+    "Localized Pulmonary Crackles"
+   ],
+   "diagnosis": [
+    "Computed Tomography Attenuation",
+    "Oil Red O Stain",
+    "Bronchoalveolar Lavage"
+   ],
+   "treatment": [
+    "Offending Agent Cessation",
+    "Whole Lung Lavage",
+    "Systemic Corticosteroids"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP5-vaping-associated-lung-injury",
+  "name": "Vaping-associated lung injury",
+  "etiology": [
+   "{{Inhalation of vitamin E acetate in aerosolized fluids}}",
+   "{{Tetrahydrocannabinol-containing electronic cigarette liquids}}",
+   "{{Thermal degradation products of vaping solvents}}"
+  ],
+  "pathogenesis": "{{Vitamin E acetate, commonly used as a cutting agent in illicit vaporization products, disrupts natural pulmonary surfactant architecture and destabilizes the phospholipid monolayer. The aerosolized lipids and associated thermal pyrolysis products trigger widespread cytotoxic injury to alveolar epithelial and capillary endothelial cells. This provokes an acute inflammatory cascade causing non-cardiogenic pulmonary oedema, diffuse alveolar damage, and chemical pneumonitis.}}",
+  "morphology": "{{Histological features vary but predominantly exhibit acute and organizing diffuse alveolar damage with extensive intra-alveolar fibrin deposition and hyaline membrane formation. Alveolar spaces contain numerous vacuolated, lipid-laden macrophages and reactive type two pneumocyte hyperplasia. Interstitial expansion with mild mixed lymphocytic and neutrophilic infiltrates is present, without evidence of fungal or viral cytopathic changes.}}",
+  "clinicalFeatures": "{{Patients typically present with rapidly progressive dyspnoea, pleuritic chest pain, non-productive cough, and severe hypoxaemia. Prominent systemic and gastrointestinal manifestations, including high fevers, chills, nausea, vomiting, diarrhoea, and abdominal pain, frequently precede respiratory deterioration. Physical examination shows tachycardia, tachypnoea, low peripheral oxygen saturation, and bilateral inspiratory crackles.}}",
+  "diagnosis": "{{Diagnosis requires a history of electronic cigarette or vaping product use within the preceding ninety days, bilateral pulmonary infiltrates, and exclusion of alternative infectious or cardiac causes. High-resolution computed tomography shows multifocal bilateral ground-glass opacities, frequently with subpleural sparing, and areas of consolidation. Bronchoalveolar lavage and comprehensive respiratory microbiological panels are negative for viral and bacterial pathogens while confirming lipid-laden alveolar macrophages.}}",
+  "treatment": "{{Systemic corticosteroids represent the cornerstone of therapy, resulting in dramatic and rapid improvements in oxygenation and lung mechanics. Supplemental oxygen therapy, high-flow nasal cannula support, non-invasive ventilation, or mechanical ventilation are required for severe hypoxaemia. Empirical broad-spectrum antimicrobials are initiated on admission and discontinued once infectious aetiologies have been confidently excluded.}}",
+  "management": "{{Severe cases necessitate admission to an intensive care unit for invasive ventilatory support or consideration of extracorporeal membrane oxygenation. Comprehensive cessation counselling regarding all electronic cigarette, vaping, and tobacco products is mandatory prior to discharge. Outpatient pulmonary follow-up with spirometry, diffusion capacity testing, and repeat chest imaging evaluates for persistent impairment.}}",
+  "prognosis": "{{Most patients achieve substantial clinical and functional recovery following prompt systemic corticosteroid treatment and cessation of vaping. A subset experiences persistent residual symptoms, reduced carbon monoxide diffusing capacity, or persistent radiological scarring. Recurrence is well documented among individuals who resume electronic cigarette use, carrying risks of fatal respiratory failure.}}",
+  "notes": "{{A history of vaping must be actively sought in all young individuals presenting with unexplained severe pneumonia-like illness and gastrointestinal symptoms. Subpleural sparing on thoracic computed tomography is a characteristic radiological hallmark that helps differentiate this condition from other causes of acute lung injury. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Vitamin E Acetate",
+    "Tetrahydrocannabinol Liquids",
+    "Vaporizer Solvents"
+   ],
+   "clinical": [
+    "Rapid Hypoxaemic Failure",
+    "Gastrointestinal Symptoms",
+    "Bilateral Chest Crackles"
+   ],
+   "diagnosis": [
+    "Thoracic Computed Tomography",
+    "Infectious Panel Exclusion",
+    "Subpleural Sparing"
+   ],
+   "treatment": [
+    "Systemic Corticosteroids",
+    "Respiratory Support",
+    "Empirical Antimicrobials"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP5-vaping-associated-lung-injury-PAEDS",
+  "name": "Vaping-associated lung injury",
+  "etiology": [
+   "{{Inhalation of vitamin E acetate in aerosolized fluids}}",
+   "{{Tetrahydrocannabinol-containing electronic cigarette liquids}}",
+   "{{Thermal degradation products of vaping solvents}}"
+  ],
+  "pathogenesis": "{{Vitamin E acetate, commonly used as a cutting agent in illicit vaporization products, disrupts natural pulmonary surfactant architecture and destabilizes the phospholipid monolayer. The aerosolized lipids and associated thermal pyrolysis products trigger widespread cytotoxic injury to alveolar epithelial and capillary endothelial cells. This provokes an acute inflammatory cascade causing non-cardiogenic pulmonary oedema, diffuse alveolar damage, and chemical pneumonitis.}}",
+  "morphology": "{{Histological features vary but predominantly exhibit acute and organizing diffuse alveolar damage with extensive intra-alveolar fibrin deposition and hyaline membrane formation. Alveolar spaces contain numerous vacuolated, lipid-laden macrophages and reactive type two pneumocyte hyperplasia. Interstitial expansion with mild mixed lymphocytic and neutrophilic infiltrates is present, without evidence of fungal or viral cytopathic changes.}}",
+  "clinicalFeatures": "{{Patients typically present with rapidly progressive dyspnoea, pleuritic chest pain, non-productive cough, and severe hypoxaemia. Prominent systemic and gastrointestinal manifestations, including high fevers, chills, nausea, vomiting, diarrhoea, and abdominal pain, frequently precede respiratory deterioration. Physical examination shows tachycardia, tachypnoea, low peripheral oxygen saturation, and bilateral inspiratory crackles.}}",
+  "diagnosis": "{{Diagnosis requires a history of electronic cigarette or vaping product use within the preceding ninety days, bilateral pulmonary infiltrates, and exclusion of alternative infectious or cardiac causes. High-resolution computed tomography shows multifocal bilateral ground-glass opacities, frequently with subpleural sparing, and areas of consolidation. Bronchoalveolar lavage and comprehensive respiratory microbiological panels are negative for viral and bacterial pathogens while confirming lipid-laden alveolar macrophages.}}",
+  "treatment": "{{Systemic corticosteroids represent the cornerstone of therapy, resulting in dramatic and rapid improvements in oxygenation and lung mechanics. Supplemental oxygen therapy, high-flow nasal cannula support, non-invasive ventilation, or mechanical ventilation are required for severe hypoxaemia. Empirical broad-spectrum antimicrobials are initiated on admission and discontinued once infectious aetiologies have been confidently excluded.}}",
+  "management": "{{Severe cases necessitate admission to an intensive care unit for invasive ventilatory support or consideration of extracorporeal membrane oxygenation. Comprehensive cessation counselling regarding all electronic cigarette, vaping, and tobacco products is mandatory prior to discharge. Outpatient pulmonary follow-up with spirometry, diffusion capacity testing, and repeat chest imaging evaluates for persistent impairment.}}",
+  "prognosis": "{{Most patients achieve substantial clinical and functional recovery following prompt systemic corticosteroid treatment and cessation of vaping. A subset experiences persistent residual symptoms, reduced carbon monoxide diffusing capacity, or persistent radiological scarring. Recurrence is well documented among individuals who resume electronic cigarette use, carrying risks of fatal respiratory failure.}}",
+  "notes": "{{A history of vaping must be actively sought in all young individuals presenting with unexplained severe pneumonia-like illness and gastrointestinal symptoms. Subpleural sparing on thoracic computed tomography is a characteristic radiological hallmark that helps differentiate this condition from other causes of acute lung injury. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Vitamin E Acetate",
+    "Tetrahydrocannabinol Liquids",
+    "Vaporizer Solvents"
+   ],
+   "clinical": [
+    "Rapid Hypoxaemic Failure",
+    "Gastrointestinal Symptoms",
+    "Bilateral Chest Crackles"
+   ],
+   "diagnosis": [
+    "Thoracic Computed Tomography",
+    "Infectious Panel Exclusion",
+    "Subpleural Sparing"
+   ],
+   "treatment": [
+    "Systemic Corticosteroids",
+    "Respiratory Support",
+    "Empirical Antimicrobials"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP5-solitary-pulmonary-nodule",
+  "name": "Solitary pulmonary nodule",
+  "etiology": [
+   "{{Primary bronchogenic carcinoma}}",
+   "{{Infectious granuloma from mycobacteria or endemic fungi}}",
+   "{{Pulmonary hamartoma}}"
+  ],
+  "pathogenesis": "{{A solitary pulmonary nodule represents a single discrete, well-circumscribed intra-parenchymal opacity completely surrounded by aerated lung tissue, without associated lymphadenopathy or atelectasis. Neoplastic nodules arise from uncontrolled clonal proliferation of bronchial epithelial cells or mesenchymal elements, progressing from local micro-invasion to distinct parenchymal masses. Non-neoplastic lesions arise from localized, contained cell-mediated immune responses to inhaled pathogens or localized embryonic tissue entrapment.}}",
+  "morphology": "{{Malignant nodules typically exhibit irregular, spiculated, or micro-lobulated borders with heterogeneous internal architecture, eccentric calcification, or cavitation. Benign hamartomas present with smooth contours and contain a disorganized mixture of mature hyaline cartilage, fat, fibrous tissue, and epithelial clefts, often showing popcorn-like calcification. Granulomatous nodules demonstrate central concentric caseous or non-caseous necrosis encapsulated by dense collagenous fibrous tissue and epithelioid histiocytes.}}",
+  "clinicalFeatures": "{{The vast majority of solitary pulmonary nodules are entirely asymptomatic and detected incidentally on chest imaging obtained for unrelated indications. If located centrally or encroaching on a small airway, patients may rarely report a mild dry cough or minor haemoptysis. Key clinical assessment involves establishing individual risk factors for malignancy, including advanced age, heavy tobacco exposure, prior cancer history, and occupational asbestos contact.}}",
+  "diagnosis": "{{Thin-slice high-resolution chest computed tomography is the standard modality to evaluate size, attenuation, margin characteristics, and calcification patterns. Comparison with prior thoracic imaging is vital, as stability over two years strongly implies a benign aetiology. Positron emission tomography evaluates metabolic glucose avidity, while tissue diagnosis is obtained via CT-guided percutaneous needle biopsy, navigational bronchoscopy, or surgical wedge resection.}}",
+  "treatment": "{{Definitive surgical excision via video-assisted thoracoscopic surgery, segmentectomy, or lobectomy is recommended for nodules carrying a high clinical probability of primary lung cancer. Solid nodules identified as benign granulomas or hamartomas require no surgical intervention once histologically confirmed. Stereotactic body radiotherapy provides an effective alternative curative intervention for confirmed malignant nodules in medically inoperable patients.}}",
+  "management": "{{Low-risk or intermediate-risk indeterminate nodules undergo surveillance with serial non-contrast thin-section computed tomography according to international guideline schedules. Multidisciplinary pulmonary nodule teams utilize validated risk prediction calculators to stratify patients and tailor diagnostic pathways. Smoking cessation counselling is an integral component of comprehensive care for all patients with identified pulmonary nodules.}}",
+  "prognosis": "{{Prognosis for benign nodules is excellent, with zero disease-specific mortality and no impact on life expectancy. For malignant nodules, outcome depends entirely on histopathological staging; small localized primary lung cancers resected at an early stage exhibit high long-term cure rates. Delays in evaluating growing or suspicious indeterminate nodules substantially increase the risk of systemic dissemination.}}",
+  "notes": "{{The identification of diffuse, central, laminated, or popcorn patterns of calcification is highly reassuring for benign disease. Subsolid or ground-glass nodules require prolonged surveillance compared to solid nodules due to the typically indolent growth rates of adenocarcinoma in situ and minimally invasive adenocarcinoma. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Bronchogenic Carcinoma",
+    "Infectious Granuloma",
+    "Pulmonary Hamartoma"
+   ],
+   "clinical": [
+    "Incidental Radiological Finding",
+    "Occasional Dry Cough",
+    "Absence Of Symptoms"
+   ],
+   "diagnosis": [
+    "High Resolution Scan",
+    "Positron Emission Tomography",
+    "Percutaneous Needle Biopsy"
+   ],
+   "treatment": [
+    "Thoracoscopic Resection",
+    "Stereotactic Radiotherapy",
+    "Serial Imaging Surveillance"
+   ]
+  },
+  "population": "adult"
  }
 ]
