@@ -83,12 +83,27 @@ private fun MainActivity.resultCardShell(d: CardDensity, fullHeightDp: Int, acce
         setOnClickListener { openEntity(openId) }
     }
 
-/** Eyebrow and name, plus the compare and bookmark buttons (stacked under the name when compact). */
+/**
+ * Card header, top to bottom: the compare (+) and bookmark (star) icons on their own
+ * row, then the category eyebrow and the title below them — so the title always gets
+ * the card's full width and never competes with the icons.
+ */
 private fun MainActivity.addCardHeader(card: LinearLayout, d: CardDensity, id: String, eyebrowText: String, name: String, accentC: Int, selected: Boolean) {
-    val top = LinearLayout(this).apply { gravity = Gravity.TOP }
-    val identity = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
-    identity.addView(eyebrow(eyebrowText).apply { setTextColor(accentC) })
-    identity.addView(TextView(this).apply {
+    val actions = LinearLayout(this).apply {
+        orientation = LinearLayout.HORIZONTAL
+        gravity = Gravity.CENTER_VERTICAL or Gravity.END
+    }
+    actions.addView(iconAction(if (selected) "✓" else "+", accentC, selected, if (selected) "Remove from comparison" else "Add to comparison") {
+        if (toggleCompare(id)) onSelectionChanged()
+    })
+    actions.addView(iconAction(if (bookmarks.contains(id)) "★" else "☆", accent(), bookmarks.contains(id), if (bookmarks.contains(id)) "Remove bookmark" else "Save bookmark") {
+        toggleBookmark(id)
+    }, LinearLayout.LayoutParams(dp(38), dp(38)).apply { marginStart = dp(6) })
+    card.addView(actions, LinearLayout.LayoutParams(-1, -2))
+
+    card.addView(eyebrow(eyebrowText).apply { setTextColor(accentC) },
+        LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8) })
+    card.addView(TextView(this).apply {
         text = name
         textSize = ts(TypeScale.SP_ITEM_LG)
         setTypeface(typeface, Typeface.BOLD)
@@ -96,23 +111,7 @@ private fun MainActivity.addCardHeader(card: LinearLayout, d: CardDensity, id: S
         setLineSpacing(0f, 1.12f)
         setPadding(0, dp(4), 0, 0)
         if (d.compact) { maxLines = 4; ellipsize = android.text.TextUtils.TruncateAt.END }
-    })
-    top.addView(identity, LinearLayout.LayoutParams(0, -2, 1f))
-
-    val actions = LinearLayout(this).apply { gravity = Gravity.CENTER_VERTICAL }
-    actions.addView(iconAction(if (selected) "✓" else "+", accentC, selected, if (selected) "Remove from comparison" else "Add to comparison") {
-        if (toggleCompare(id)) onSelectionChanged()
-    })
-    actions.addView(iconAction(if (bookmarks.contains(id)) "★" else "☆", accent(), bookmarks.contains(id), if (bookmarks.contains(id)) "Remove bookmark" else "Save bookmark") {
-        toggleBookmark(id)
-    }, LinearLayout.LayoutParams(dp(38), dp(38)).apply { marginStart = dp(6) })
-    if (d.compact) {
-        card.addView(top)
-        card.addView(actions, LinearLayout.LayoutParams(-2, -2).apply { topMargin = dp(8) })
-    } else {
-        top.addView(actions)
-        card.addView(top)
-    }
+    }, LinearLayout.LayoutParams(-1, -2))
 }
 
 private fun MainActivity.cardSummary(text: String, medium: Boolean) = TextView(this).apply {
