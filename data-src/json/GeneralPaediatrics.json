@@ -10973,5 +10973,165 @@
    ]
   },
   "population": "paediatric"
+ },
+ {
+  "id": "EXP6-neonatal-meningitis",
+  "name": "Neonatal meningitis",
+  "etiology": [
+   "{{Group Streptococcus organisms}}",
+   "{{Escherichia coli strains}}",
+   "{{Listeria monocytogenes bacteria}}"
+  ],
+  "pathogenesis": "{{Infectious agents ascend from the lower genital tract or spread via the bloodstream to cross the blood-brain barrier. This triggers a robust inflammatory cascade within the cerebrospinal fluid, leading to cerebral oedema and tissue ischaemia. Subsequent intracranial pressure elevation and purulent exudate accumulation cause direct neuronal injury.}}",
+  "morphology": "{{Autopsy or neuroimaging findings typically demonstrate leptomeningeal congestion with thick, purulent exudate pooling over the cerebral convexities and base of the brain. Ventriculitis and focal areas of cerebral infarction or microabscess formation are frequently observed. Histological examination reveals intense neutrophil infiltration within the subarachnoid space and vascular thrombosis.}}",
+  "clinicalFeatures": "{{Infants often present with subtle and non-specific signs such as temperature instability, lethargy, poor feeding, and respiratory distress. Progression leads to focal seizures, a bulging fontanelle, irritability, and irritability followed by profound lethargy or coma. Red flags include high-pitched crying, apnoea, and signs of septic shock requiring urgent resuscitation.}}",
+  "diagnosis": "{{Definitive diagnosis relies on lumbar puncture yielding cerebrospinal fluid with elevated white blood cell counts, raised protein levels, and low glucose concentrations relative to serum. Gram staining and microbial culture of cerebrospinal fluid and blood identify the causative pathogen. Neuroimaging such as cranial ultrasonography or magnetic resonance imaging evaluates for complications like ventriculitis or abscesses.}}",
+  "treatment": "{{Empiric antimicrobial therapy involving broad-spectrum intravenous regimens such as ampicillin and an aminoglycoside or a third-generation cephalosporin is initiated immediately. Treatment is subsequently tailored according to cerebrospinal fluid and blood culture sensitivities. Supportive care includes maintaining adequate ventilation, managing fluid and electrolyte balance, and administering anticonvulsants for seizure control.}}",
+  "management": "{{Multidisciplinary care involves close monitoring in a neonatal intensive care unit with serial neurological examinations and repeated head circumference measurements. Audiological and developmental follow-up evaluations are essential due to the high risk of long-term neurodevelopmental sequelae. Infection control measures and screening for maternal colonization are integrated into postpartum care.}}",
+  "prognosis": "{{The prognosis remains guarded with significant mortality and morbidity despite prompt antimicrobial therapy. Survivors frequently face long-term complications including sensorineural hearing loss, developmental delay, hydrocephalus, and seizure disorders. Early recognition and targeted intervention are critical for optimizing functional recovery.}}",
+  "notes": "{{Adherence to local institutional infection protocols and close multidisciplinary follow-up are vital for managing long-term sequelae in survivors. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Group Streptococcus",
+    "Escherichia Coli",
+    "Listeria Monocytogenes"
+   ],
+   "clinical": [
+    "Lethargy",
+    "Bulging Fontanelle",
+    "Temperature Instability"
+   ],
+   "diagnosis": [
+    "Lumbar Puncture",
+    "Cerebrospinal Fluid Analysis",
+    "Blood Culture"
+   ],
+   "treatment": [
+    "Empiric Antibiotics",
+    "Anticonvulsant Therapy",
+    "Supportive Care"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP6-neonatal-pneumonia",
+  "name": "Neonatal pneumonia",
+  "etiology": [
+   "{{Vertical transmission of pathogens}}",
+   "{{Aspiration of infected amniotic fluid}}",
+   "{{Nosocomial bacterial acquisition}}"
+  ],
+  "pathogenesis": "{{Inhalation or haematogenous seeding of microorganisms into the lower respiratory tract initiates an acute inflammatory response within the alveoli and bronchioles. Exudation of protein-rich fluid, neutrophils, and erythrocytes into the alveolar spaces impairs gas exchange and causes ventilation-perfusion mismatch. Severe inflammation leads to alveolar collapse, surfactant inactivation, and progressive respiratory failure.}}",
+  "morphology": "{{Post-mortem or histological examination reveals extensive bronchopneumonia characterized by consolidation patches distributed throughout the lung parenchyma. Alveolar spaces are packed with purulent exudate, cellular debris, and desquamated epithelial cells. Hyaline membrane formation and interstitial oedema may also be prominent depending on gestational age and etiology.}}",
+  "clinicalFeatures": "{{Affected newborns typically present with tachypnoea, nasal flaring, grunting, and intercostal retractions shortly after birth. Cyanosis, apnoea episodes, and poor feeding often develop as respiratory distress worsens. Red flags include severe hypoxaemia, cardiovascular instability, and signs of systemic decompensation requiring immediate intervention.}}",
+  "diagnosis": "{{Chest radiography demonstrates patchy infiltrates, lobar consolidation, or diffuse air bronchograms consistent with pulmonary infection. Complete blood counts, acute phase reactants, and blood cultures help identify systemic inflammation and the causative organism. Tracheal aspirate cultures provide targeted microbiological data when endotracheal intubation is required.}}",
+  "treatment": "{{Management begins with prompt administration of broad-spectrum intravenous antibiotics providing coverage for common perinatal pathogens. Respiratory support ranges from supplemental oxygen and nasal continuous positive airway pressure to mechanical ventilation in severe cases. Hemodynamic stabilization and correction of acid-base disturbances are vital components of acute care.}}",
+  "management": "{{Continuous monitoring in a neonatal intensive care unit with pulse oximetry, arterial blood gases, and vital sign tracking is mandatory. Nutritional support via enteral or parenteral routes ensures adequate caloric intake during the acute phase. Long-term respiratory follow-up is necessary for infants who experience severe bronchopulmonary compromise.}}",
+  "prognosis": "{{The outlook depends heavily on gestational age, birth weight, and the timeliness of appropriate antimicrobial and respiratory therapy. While many infants recover fully with timely intervention, severe cases can lead to chronic lung disease, pulmonary hypertension, or mortality. Long-term monitoring helps mitigate chronic respiratory morbidity.}}",
+  "notes": "{{Coordination between obstetric and neonatal teams is essential to minimize perinatal transmission risks and optimize outcomes. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Vertical Transmission",
+    "Aspiration",
+    "Nosocomial Acquisition"
+   ],
+   "clinical": [
+    "Tachypnoea",
+    "Respiratory Distress",
+    "Cyanosis"
+   ],
+   "diagnosis": [
+    "Chest Radiography",
+    "Blood Cultures",
+    "Tracheal Aspirate"
+   ],
+   "treatment": [
+    "Intravenous Antibiotics",
+    "Mechanical Ventilation",
+    "Supportive Care"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP6-intraventricular-haemorrhage-of-prematurity",
+  "name": "Intraventricular haemorrhage of prematurity",
+  "etiology": [
+   "{{Fragile germinal matrix vasculature}}",
+   "{{Fluctuations in cerebral blood flow}}",
+   "{{Coagulation abnormalities in preterm neonates}}"
+  ],
+  "pathogenesis": "{{The fragile blood vessels of the subependymal germinal matrix rupture due to hypoxic-ischaemic stress and systemic blood pressure instability. Blood extravasates into the ventricular system, potentially causing post-haemorrhagic ventricular dilation and parenchymal infarction. The process often triggers an inflammatory cascade that impairs cerebrospinal fluid reabsorption.}}",
+  "morphology": "{{Macroscopic inspection reveals fresh or organised blood clots within the lateral, third, and fourth ventricles, with or without surrounding white matter destruction. Microscopic examination demonstrates microvascular fragility, periventricular necrosis, and hemosiderin-laden macrophages lining the ependymal surfaces.}}",
+  "clinicalFeatures": "{{Affected infants may present asymptomatically or show sudden clinical deterioration with hypotonia, decreased spontaneous movements, and a full fontanelle. Red flags include apnoea, sudden drops in haematocrit, seizures, and rapid head circumference expansion indicating hydrocephalus.}}",
+  "diagnosis": "{{Cranial ultrasonography serves as the primary imaging modality to identify germinal matrix haemorrhage and assess ventricular size. Serial scans are utilised to monitor the progression of ventricular dilation and parenchymal involvement, complemented by magnetic resonance imaging when subtle white matter injury is suspected.}}",
+  "treatment": "{{Supportive care focuses on maintaining cardiorespiratory stability, avoiding rapid volume expansion, and correcting coagulopathies with blood products. Neurosurgical intervention involving lumbar punctures, ventricular reservoirs, or ventriculoperitoneal shunts may be required for progressive post-haemorrhagic hydrocephalus.}}",
+  "management": "{{Multidisciplinary surveillance involves serial head circumference measurements, neurodevelopmental follow-up, and ongoing physical and occupational therapy assessments. Close coordination between neonatologists, paediatric neurologists, and neurosurgeons ensures timely intervention for rising intracranial pressure.}}",
+  "prognosis": "{{The outlook depends heavily on the initial grade of the haemorrhage and the presence of associated periventricular white matter injury. Mild cases often resolve without significant sequelae, whereas severe bleeding carries a high risk of long-term neurodevelopmental impairment and cerebral palsy. Needs-review.}}",
+  "notes": "{{Early recognition of subtle neurological signs in extremely preterm infants is critical for preventing permanent brain damage. Long-term surveillance must include regular cognitive and motor milestone evaluations. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Vascular Fragility",
+    "Blood Pressure Fluctuation",
+    "Preterm Immaturity"
+   ],
+   "clinical": [
+    "Apnoea",
+    "Bulging Fontanelle",
+    "Seizures"
+   ],
+   "diagnosis": [
+    "Cranial Ultrasonography",
+    "Serial Imaging",
+    "Haematocrit Monitoring"
+   ],
+   "treatment": [
+    "Supportive Care",
+    "Cerebrospinal Fluid Drainage",
+    "Neuroprotection"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP6-neonatal-hyperbilirubinaemia",
+  "name": "Neonatal hyperbilirubinaemia",
+  "etiology": [
+   "{{Increased bilirubin production from breakdown of fetal erythrocytes}}",
+   "{{Impaired hepatic conjugation due to enzyme immaturity}}",
+   "{{Enhanced enterohepatic circulation of bilirubin}}"
+  ],
+  "pathogenesis": "{{Fetal erythrocytes break down rapidly after birth, overwhelming the limited excretory capacity of the immature neonatal liver. Ineffective hepatic glucuronosyltransferase activity leads to an accumulation of unconjugated bilirubin in the circulation. If the binding capacity of serum albumin is exceeded, lipid-soluble unconjugated bilirubin crosses the blood-brain barrier, causing neurotoxicity.}}",
+  "morphology": "{{Pathological examination in severe cases demonstrates yellow staining of the basal ganglia, hippocampus, and brainstem nuclei, a condition known as kernicterus. Microscopic evaluation reveals neuronal necrosis, gliosis, and intracellular deposition of bile pigments within vulnerable central nervous system regions.}}",
+  "clinicalFeatures": "{{Infants present with cephalocaudal progression of yellow skin and scleral discoloration, often accompanied by lethargy and poor feeding. Red flags include high-pitched crying, hypertonia, retrocollis, opisthotonos, and lethargy that herald acute bilirubin encephalopathy.}}",
+  "diagnosis": "{{Transcutaneous bilirubinometry provides a rapid screening estimate, while total serum bilirubin quantification remains the definitive diagnostic test. Blood grouping, direct antiglobulin testing, and complete blood counts help identify underlying immune-mediated haemolytic processes or sepsis.}}",
+  "treatment": "{{Phototherapy utilising specific blue light wavelengths converts unconjugated bilirubin into water-soluble isomers for biliary and renal excretion. Exchange transfusion is reserved for severe cases unresponsive to intensive phototherapy or those showing early signs of acute bilirubin encephalopathy.}}",
+  "management": "{{Clinical surveillance involves plotting bilirubin levels on standardised hour-specific nomograms and monitoring hydration status and feeding efficacy. Follow-up includes outpatient bilirubin checks and developmental screening for infants who experienced profound jaundice.}}",
+  "prognosis": "{{Most infants recover completely following timely phototherapy without long-term adverse neurological sequelae. Untreated severe hyperbilirubinaemia can lead to chronic bilirubin encephalopathy, resulting in permanent choreoathetoid cerebral palsy and sensorineural hearing loss. Needs-review.}}",
+  "notes": "{{Visual inspection alone is unreliable for estimating bilirubin severity, necessitating objective laboratory or transcutaneous screening. Breastfeeding support should be integrated into management to prevent exaggerated physiological jaundice related to insufficient intake. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Haemolysis",
+    "Enzyme Immaturity",
+    "Enterohepatic Reabsorption"
+   ],
+   "clinical": [
+    "Jaundice",
+    "Lethargy",
+    "Opisthotonos"
+   ],
+   "diagnosis": [
+    "Serum Bilirubin",
+    "Transcutaneous Screening",
+    "Antiglobulin Testing"
+   ],
+   "treatment": [
+    "Phototherapy",
+    "Exchange Transfusion",
+    "Hydration Support"
+   ]
+  },
+  "population": "paediatric"
  }
 ]
