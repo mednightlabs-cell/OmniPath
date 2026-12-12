@@ -3529,5 +3529,125 @@
    ]
   },
   "population": "paediatric"
+ },
+ {
+  "id": "EXP8-malnutrition-in-pregnancy",
+  "name": "Malnutrition in pregnancy",
+  "etiology": [
+   "{{Socioeconomic and food insecurity}}",
+   "{{Hyperemesis gravidarum and gastrointestinal disorders}}",
+   "{{Inadequate micronutrient intake}}"
+  ],
+  "pathogenesis": "{{Inadequate dietary intake or malabsorption leads to maternal nutrient depletion, impairing placental development and nutrient transfer to the foetus. Maternal physiological adaptations increase metabolic demands, exacerbating deficits in protein, energy, and essential micronutrients. This state compromises maternal haematopoiesis and metabolic homeostasis while restricting foetal growth.}}",
+  "morphology": "{{Placental examination may reveal reduced weight, structural abnormalities, and microvascular changes indicative of chronic underperfusion and nutrient deprivation. Maternal tissues demonstrate signs of cellular atrophy, depletion of fat stores, and architectural changes secondary to severe deficiency states. Foetal tissues show proportional or asymmetric growth restriction depending on the timing and severity of the nutritional insult.}}",
+  "clinicalFeatures": "{{Affected individuals present with low body mass index, muscle wasting, peripheral oedema, and signs of specific vitamin or mineral deficiencies such as pallor or glossitis. Obstetric complications include intrauterine growth restriction, low birth weight, and increased susceptibility to gestational infections. Red flags comprise severe maternal lethargy, marked weight loss, and clinical signs of impending organ failure.}}",
+  "diagnosis": "{{Diagnosis is established through comprehensive dietary history, anthropometric measurements, and serial foetal growth assessments via ultrasound. Laboratory investigations include full blood counts to detect anaemia, serum ferritin, electrolyte panels, and specific micronutrient assays. Screening for underlying infectious or chronic medical contributors is routinely integrated into the workup.}}",
+  "treatment": "{{Therapeutic management centres on individualized nutritional rehabilitation incorporating balanced macronutrient supplementation and specific micronutrient replacements such as iron, folate, and calcium. Dietary counseling addresses food security issues and optimizes caloric intake under clinical supervision. Intravenous fluid and nutritional support may be necessary in severe cases complicated by intractable vomiting.}}",
+  "management": "{{Comprehensive antenatal care involves frequent monitoring of maternal weight trajectory, nutritional status, and foetal biometry. Multidisciplinary input from dietitians, obstetricians, and social workers ensures holistic support for the mother and developing foetus. Postpartum follow-up is vital to support lactation and maternal recovery from depletion.}}",
+  "prognosis": "{{Timely nutritional repletion generally leads to favorable maternal recovery and improves foetal growth trajectories toward normal parameters. Chronic or severe malnutrition untreated during critical developmental windows can result in long-term developmental delays in the offspring and lasting maternal health impairment. Early intervention remains the most critical determinant of a successful outcome.}}",
+  "notes": "{{Special attention must be given to preventing refeeding syndrome during the initial phases of nutritional rehabilitation in severely depleted individuals. Social and economic support referrals are integral to sustaining improvements after hospital discharge. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Food Insecurity",
+    "Gastrointestinal Disorders",
+    "Micronutrient Deficiency"
+   ],
+   "clinical": [
+    "Low Body Mass Index",
+    "Nutritional Deficiencies",
+    "Foetal Growth Restriction"
+   ],
+   "diagnosis": [
+    "Anthropometric Assessment",
+    "Full Blood Count",
+    "Foetal Ultrasound"
+   ],
+   "treatment": [
+    "Nutritional Rehabilitation",
+    "Micronutrient Supplementation",
+    "Dietary Counselling"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP8-infantile-beriberi",
+  "name": "Infantile beriberi",
+  "etiology": [
+   "{{Thiamine deficiency in breastfed infants}}",
+   "{{Maternal malnutrition or restrictive diets}}",
+   "{{Exclusive reliance on thiamine-deficient milk}}"
+  ],
+  "pathogenesis": "{{Inadequate dietary thiamine intake impairs cellular energy metabolism through dysfunction of key mitochondrial enzymes, notably pyruvate dehydrogenase and alpha-ketoglutarate dehydrogenase. This disruption heavily impacts high-demand organs such as the myocardium and peripheral nervous system, leading to systemic lactic acidosis and impaired ATP synthesis. Cardiovascular involvement is characterised by peripheral vasodilation, high-output cardiac failure, and profound capillary leakage.}}{{This metabolic crisis manifests acutely in infants, often precipitating sudden cardiovascular collapse if unrecognised.}}{{}}",
+  "morphology": "{{Autopsy findings typically reveal generalised cardiac hypertrophy, particularly affecting the right side of the heart, alongside chamber dilatation and pulmonary congestion. Histological examination of myocardial fibres demonstrates interstitial oedema and hydropic degeneration without significant inflammatory infiltration. Peripheral nerves may show focal demyelination and axonal degeneration.}}{{These structural alterations reflect the acute energy failure within high-metabolic-demand tissues.}}{{}}",
+  "clinicalFeatures": "{{Affected infants commonly present with lethargy, poor feeding, vomiting, and characteristic aphonic crying due to laryngeal oedema. Cardiovascular symptoms include tachycardia, cardiomegaly, hepatomegaly, and severe peripheral oedema, often culminating in acute fulminant heart failure and cyanosis. Neurological manifestations may include nystagmus, convulsions, and absent deep tendon reflexes, representing a medical emergency requiring immediate intervention.}}{{}}{{}}",
+  "diagnosis": "{{Diagnosis is primarily clinical, supported by a dietary history of exclusive breastfeeding by a thiamine-deficient mother and a rapid therapeutic response to thiamine administration. Laboratory investigations may reveal elevated blood lactate levels, metabolic acidosis, and nonspecific electrocardiographic abnormalities such as low QRS voltage and T-wave inversion. Erythrocyte transketolase activity assays and direct blood thiamine level measurements can confirm the deficiency where available.}}{{}}{{}}",
+  "treatment": "{{Parenteral administration of thiamine hydrochloride is initiated immediately upon clinical suspicion to reverse life-threatening cardiovascular and neurological manifestations. Supportive care includes supplemental oxygen and management of metabolic acidosis if present. Lactating mothers must also receive high-dose thiamine supplementation alongside dietary counseling to prevent recurrence.}}{{}}{{}}",
+  "management": "{{Hospital admission is mandatory for stabilisation, continuous cardiorespiratory monitoring, and administration of parenteral thiamine. Close monitoring of heart rate, respiratory status, and urine output is essential during the acute recovery phase. Nutritional rehabilitation and education on balanced maternal diets are instituted prior to discharge to ensure long-term wellness.}}{{}}{{}}",
+  "prognosis": "{{The prognosis is exceptionally favorable if thiamine is administered promptly, with rapid resolution of cardiac and neurological signs within hours to days. Conversely, delayed treatment carries a high mortality rate due to irreversible cardiovascular collapse or hypoxic encephalopathy. Long-term neurological sequelae are rare when acute intervention is successful.}}{{}}{{}}",
+  "notes": "{{Infantile beriberi represents a life-threatening medical emergency that demands immediate empirical thiamine therapy without waiting for laboratory confirmation. Clinicians must maintain a high index of suspicion in infants presenting with unexplained heart failure and aphonia in at-risk nutritional populations. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Thiamine Deficiency",
+    "Maternal Malnutrition",
+    "Breastfeeding Factors"
+   ],
+   "clinical": [
+    "Cardiovascular Collapse",
+    "Aphonic Crying",
+    "Peripheral Oedema"
+   ],
+   "diagnosis": [
+    "Clinical Evaluation",
+    "Lactate Assay",
+    "Therapeutic Trial"
+   ],
+   "treatment": [
+    "Parenteral Thiamine",
+    "Supportive Care",
+    "Maternal Supplementation"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP8-night-blindness-in-pregnancy",
+  "name": "Night blindness in pregnancy",
+  "etiology": [
+   "{{Gestational vitamin A deficiency}}",
+   "{{Increased physiological fetal demand}}",
+   "{{Inadequate dietary micronutrient intake}}"
+  ],
+  "pathogenesis": "{{Gestational vitamin A deficiency impairs the regeneration of rhodopsin within the rod photoreceptors of the retina, directly compromising scotopic vision and dark adaptation. The physiological demands of the developing fetus and maternal plasma volume expansion rapidly deplete maternal hepatic retinoid reserves during pregnancy. Prolonged deficiency can eventually lead to epithelial metaplasia, squamous cell keratinisation, and ocular surface damage such as corneal xerosis and ulceration.}}{{This systemic micronutrient depletion compromises overall maternal immune competence and mucosal integrity.}}{{}}",
+  "morphology": "{{Ocular examination may reveal dryness and loss of luster in the conjunctiva, accompanied by superficial foamy triangular patches known as Bitot spots. Histological assessment of affected conjunctival epithelium demonstrates loss of goblet cells and keratinisation of the mucosal surface. Advanced cases show corneal stromal thinning and necrosis characteristic of keratomalacia.}}{{These morphological changes signify progressive epithelial breakdown driven by severe retinoid depletion.}}{{}}",
+  "clinicalFeatures": "{{Expectant mothers typically report progressive difficulty seeing in dim light or adapting to dark environments during the evening or night. Additional symptoms may include ocular dryness, foreign body sensation, and irritation. Severe untreated cases can progress rapidly to permanent corneal perforation and irreversible visual impairment if maternal micronutrient status is not restored.}}{{}}{{}}",
+  "diagnosis": "{{Diagnosis is established through a thorough dietary history, characteristic clinical symptoms of impaired dark adaptation, and careful ophthalmic examination revealing conjunctival dryness or Bitot spots. Serum retinol levels can be measured to confirm deficiency, though interpretation requires accounting for pregnancy-associated plasma volume expansion and carrier protein alterations. Clinical improvement following a therapeutic trial of vitamin A provides strong retrospective confirmation.}}{{}}{{}}",
+  "treatment": "{{Management relies on maternal dietary supplementation with oral vitamin A or beta-carotene to restore hepatic stores and visual pigment production without exceeding teratogenic thresholds. Dietary diversification is encouraged, emphasising foods rich in provitamin A such as dark leafy greens, yellow vegetables, and dairy products. Concomitant maternal health issues, such as intestinal parasite infections or malabsorption syndromes, require prompt treatment with appropriate antihelminthic agents to optimise nutrient absorption. Routine antenatal monitoring ensures visual recovery and prevents maternal night blindness from progressing to severe xerophthalmia.}}",
+  "management": "{{Antenatal care visits should incorporate dietary counseling focusing on the inclusion of vitamin A-rich foods such as dark green leafy vegetables, orange fruits, and fortified staples. Monitoring of maternal nutritional status and visual symptoms is integrated into routine pregnancy checkups. Multivitamin supplementation containing appropriate physiological levels of vitamin A is prescribed for at-risk populations.}}{{}}{{}}",
+  "prognosis": "{{The visual prognosis is excellent when night blindness is identified early and managed with appropriate dietary modifications and supplementation. Complete restoration of scotopic vision and reversal of mild conjunctival changes typically occur rapidly following treatment. Advanced corneal involvement, however, carries a guarded prognosis with significant risk of permanent visual loss.}}{{}}{{}}",
+  "notes": "{{Night blindness serves as a critical clinical indicator of severe maternal micronutrient deficiency and overall socioeconomic vulnerability. Healthcare providers must remain vigilant during antenatal assessments to detect and treat deficiency before irreversible ocular damage occurs. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Vitamin A Deficiency",
+    "Increased Fetal Demand",
+    "Poor Maternal Diet"
+   ],
+   "clinical": [
+    "Impaired Dark Adaptation",
+    "Conjunctival Dryness",
+    "Bitot Spots"
+   ],
+   "diagnosis": [
+    "Clinical History",
+    "Ophthalmic Examination",
+    "Serum Retinol Assay"
+   ],
+   "treatment": [
+    "Oral Retinoid Supplementation",
+    "Dietary Counseling",
+    "Antenatal Nutritional Support"
+   ]
+  },
+  "population": "adult"
  }
 ]
