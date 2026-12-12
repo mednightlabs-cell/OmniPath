@@ -627,6 +627,7 @@ internal fun MainActivity.addScoreCard(parent: LinearLayout, def: ScoreDef) = ad
                     }
             }
         }
+        addRelatedTopics(body, def.name, def.group)
     },
     calculate = { values, panel ->
         val formula = def.formulaText()

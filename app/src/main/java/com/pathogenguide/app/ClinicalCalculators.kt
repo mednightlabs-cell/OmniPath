@@ -629,7 +629,7 @@ private val v43CalcDefs: List<CalcDef> = listOf(
         }
     },
     CalcDef(
-        "Cardiology", "Corrected QT interval (QTc)", "QT correction with Bazett and Fridericia",
+        "Cardiovascular", "Corrected QT interval (QTc)", "QT correction with Bazett and Fridericia",
         listOf(CIn("QT interval", U_MS), CIn("Heart rate", U_ONLY_BPM)),
         "RR = 60 ÷ heart rate. Bazett QTc = QT ÷ √RR. Fridericia QTc = QT ÷ RR^(1/3)."
     ) { v ->
@@ -701,6 +701,7 @@ internal fun MainActivity.addCalcCard(parent: LinearLayout, def: CalcDef) = addT
                 }
             }
         }
+        addRelatedTopics(body, def.name, def.category)
     },
     calculate = { values, panel ->
         val missing = def.inputs.indices.any { i -> val inp = def.inputs[i]; inp is CIn && !inp.optional && values[i].isNaN() }
