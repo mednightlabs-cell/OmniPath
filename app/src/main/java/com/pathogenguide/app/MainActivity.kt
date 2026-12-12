@@ -524,9 +524,6 @@ class MainActivity : AppCompatActivity() {
             ellipsize = android.text.TextUtils.TruncateAt.END
         })
         hero.addView(texts, LinearLayout.LayoutParams(0, -2, 1f))
-        hero.addView(smallButton("⌕ Search") { selectTab(TAB_SEARCH) }.apply {
-            contentDescription = "Search by name or symptom"
-        })
         heroEyebrow = texts.getChildAt(0) as? TextView
         heroTitle = texts.getChildAt(1) as? TextView
         heroSub = texts.getChildAt(2) as? TextView
