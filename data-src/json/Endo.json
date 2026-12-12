@@ -11005,5 +11005,525 @@
    ]
   },
   "population": "paediatric"
+ },
+ {
+  "id": "EXP4-pancreatogenic-diabetes",
+  "name": "Pancreatogenic diabetes",
+  "etiology": [
+   "{{Chronic pancreatitis}}",
+   "{{Pancreatic resection or surgery}}",
+   "{{Pancreatic carcinoma}}"
+  ],
+  "pathogenesis": "{{Destruction of pancreatic parenchymal architecture leads to simultaneous loss of both exocrine and endocrine tissue, including insulin-producing beta cells and glucagon-producing alpha cells. The resulting deficiency in insulin secretion coupled with impaired suppression of glucagon leads to erratic blood glucose control. Furthermore, concurrent loss of pancreatic polypeptide disrupts normal counter-regulatory hormonal feedback loops, predisposing patients to severe hypoglycaemia.}}",
+  "morphology": "{{Microscopic examination of the pancreas reveals extensive fibrosis, acinar atrophy, ductal distortion, and loss of the normal islet of Langerhans architecture. Remaining islets often show structural disorganisation and reduced beta-cell mass. Surrounding exocrine tissue demonstrates chronic inflammatory infiltrates and parenchymal scarring.}}",
+  "clinicalFeatures": "{{Patients present with signs of exocrine pancreatic insufficiency such as steatorrhoea and weight loss, alongside classic hyperglycaemic symptoms like polyuria and polydipsia. Red flags include severe brittle diabetes with unpredictable swings between profound hypoglycaemia and marked hyperglycaemia. Abdominal pain may also be present depending on the underlying pancreatic pathology.}}",
+  "diagnosis": "{{Diagnosis involves identifying secondary diabetes in the setting of documented structural pancreatic disease using imaging modalities like computed tomography or magnetic resonance cholangiopancreatography. Laboratory workup demonstrates impaired glucose tolerance or elevated glycated haemoglobin alongside evidence of exocrine insufficiency such as low faecal elastase. Autoantibodies associated with type one diabetes are characteristically absent.}}",
+  "treatment": "{{Management requires a combined approach addressing both endocrine and exocrine deficiencies using insulin therapy and pancreatic enzyme replacement therapy. Nutritional support and dietary counseling are vital to manage malabsorption and prevent drastic glucose fluctuations. Avoiding medications that exacerbate pancreatitis or worsen glucose control is essential.}}",
+  "management": "{{Ongoing management involves regular monitoring of blood glucose levels, nutritional status, and fat-soluble vitamin levels. Education regarding the high risk of brittle hypoglycaemia is crucial for patient safety. Coordinated care between endocrinology and gastroenterology specialists optimizes clinical outcomes.}}",
+  "prognosis": "{{Prognosis is largely dictated by the severity and progression of the underlying primary pancreatic disorder. Glycaemic control is notoriously difficult to achieve, increasing the long-term risk of microvascular and macrovascular complications. Nutritional debility significantly impacts overall survival and quality of life.}}",
+  "notes": "{{This condition is frequently misclassified as type two diabetes, leading to inappropriate management strategies that fail to address exocrine failure. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Chronic Pancreatitis",
+    "Pancreatic Surgery",
+    "Pancreatic Malignancy"
+   ],
+   "clinical": [
+    "Steatorrhoea",
+    "Brittle Glycaemia",
+    "Weight Loss"
+   ],
+   "diagnosis": [
+    "Cross-Sectional Imaging",
+    "Faecal Elastase",
+    "Glycated Haemoglobin"
+   ],
+   "treatment": [
+    "Insulin Therapy",
+    "Pancreatic Enzymes",
+    "Nutritional Support"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP4-steroid-induced-hyperglycemia",
+  "name": "Steroid-induced hyperglycaemia",
+  "etiology": [
+   "{{Exogenous glucocorticoid administration}}",
+   "{{Endogenous cortisol excess}}",
+   "{{Stress-induced adrenal activation}}"
+  ],
+  "pathogenesis": "{{Glucocorticoids induce elevated blood glucose by promoting hepatic gluconeogenesis and concurrently peripheral insulin resistance through impairment of skeletal muscle glucose uptake. These agents inhibit translocation of glucose transporter proteins to the cell membrane and suppress insulin secretion from pancreatic beta cells. The resulting metabolic profile typically features elevated postprandial blood glucose with relative sparing of fasting glucose levels.}}",
+  "morphology": "{{There are no specific macroscopic or microscopic tissue morphologies directly unique to steroid-induced hyperglycaemia itself. Histological findings in chronic exposure reflect the underlying cause, such as adipose redistribution or skeletal muscle atrophy. Islets of Langerhans may show functional suppression without overt structural destruction.}}",
+  "clinicalFeatures": "{{Patients typically present with elevated blood glucose readings following the initiation or escalation of systemic glucocorticoid therapy. Red flags include hyperosmolar hyperglycaemic state or diabetic ketoacidosis, which can occur despite the absence of classic diabetes history. Symptoms may include polyuria, polydipsia, fatigue, and blurred vision, though many cases are initially asymptomatic.}}",
+  "diagnosis": "{{Diagnosis is established through blood glucose monitoring demonstrating elevated levels temporally related to glucocorticoid administration. Glycated haemoglobin may not fully reflect acute steroid-induced elevations, making frequent finger-prick capillary blood glucose testing essential. Assessment rules out pre-existing undiagnosed diabetes through clinical history and laboratory evaluation.}}",
+  "treatment": "{{Management involves adjusting the glucocorticoid regimen where clinically feasible, such as tapering the dose or timing administration to match endogenous peaks. Antihyperglycemic therapy typically utilizes insulin regimens tailored to cover the distinct postprandial glucose excursions caused by glucocorticoids. Oral agents may be used in milder cases depending on patient stability and underlying renal function.}}",
+  "management": "{{Management requires structured blood glucose monitoring protocols, particularly timed around meals and bedtime when steroid peaks occur. Patient education regarding carbohydrate counting and recognition of hyperosmolar red flags is critical. Close outpatient follow-up ensures timely down-titration of glucose-lowering agents when steroids are reduced.}}",
+  "prognosis": "{{Prognosis is generally excellent regarding glucose control, as hyperglycaemia frequently resolves upon discontinuation of the inciting glucocorticoid therapy. Persistent dysglycaemia may unmask underlying subclinical type two diabetes, requiring long-term metabolic follow-up. Avoiding acute metabolic emergencies reduces overall morbidity.}}",
+  "notes": "{{Fasting blood glucose alone is often inadequate for screening because steroid-induced spikes predominantly affect postprandial periods. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Glucocorticoid Therapy",
+    "Cushing Syndrome",
+    "Endocrine Stress"
+   ],
+   "clinical": [
+    "Postprandial Hyperglycaemia",
+    "Polyuria",
+    "Fatigue"
+   ],
+   "diagnosis": [
+    "Capillary Blood Glucose",
+    "Glycated Haemoglobin",
+    "Clinical History"
+   ],
+   "treatment": [
+    "Insulin Therapy",
+    "Glucocorticoid Taper",
+    "Oral Antihyperglycemics"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP4-steroid-induced-hyperglycemia-PAEDS",
+  "name": "Steroid-induced hyperglycaemia",
+  "etiology": [
+   "{{Exogenous glucocorticoid administration}}",
+   "{{Endogenous cortisol excess}}",
+   "{{Stress-induced adrenal activation}}"
+  ],
+  "pathogenesis": "{{Glucocorticoids induce elevated blood glucose by promoting hepatic gluconeogenesis and concurrently peripheral insulin resistance through impairment of skeletal muscle glucose uptake. These agents inhibit translocation of glucose transporter proteins to the cell membrane and suppress insulin secretion from pancreatic beta cells. The resulting metabolic profile typically features elevated postprandial blood glucose with relative sparing of fasting glucose levels.}}",
+  "morphology": "{{There are no specific macroscopic or microscopic tissue morphologies directly unique to steroid-induced hyperglycaemia itself. Histological findings in chronic exposure reflect the underlying cause, such as adipose redistribution or skeletal muscle atrophy. Islets of Langerhans may show functional suppression without overt structural destruction.}}",
+  "clinicalFeatures": "{{Patients typically present with elevated blood glucose readings following the initiation or escalation of systemic glucocorticoid therapy. Red flags include hyperosmolar hyperglycaemic state or diabetic ketoacidosis, which can occur despite the absence of classic diabetes history. Symptoms may include polyuria, polydipsia, fatigue, and blurred vision, though many cases are initially asymptomatic.}}",
+  "diagnosis": "{{Diagnosis is established through blood glucose monitoring demonstrating elevated levels temporally related to glucocorticoid administration. Glycated haemoglobin may not fully reflect acute steroid-induced elevations, making frequent finger-prick capillary blood glucose testing essential. Assessment rules out pre-existing undiagnosed diabetes through clinical history and laboratory evaluation.}}",
+  "treatment": "{{Management involves adjusting the glucocorticoid regimen where clinically feasible, such as tapering the dose or timing administration to match endogenous peaks. Antihyperglycemic therapy typically utilizes insulin regimens tailored to cover the distinct postprandial glucose excursions caused by glucocorticoids. Oral agents may be used in milder cases depending on patient stability and underlying renal function.}}",
+  "management": "{{Management requires structured blood glucose monitoring protocols, particularly timed around meals and bedtime when steroid peaks occur. Patient education regarding carbohydrate counting and recognition of hyperosmolar red flags is critical. Close outpatient follow-up ensures timely down-titration of glucose-lowering agents when steroids are reduced.}}",
+  "prognosis": "{{Prognosis is generally excellent regarding glucose control, as hyperglycaemia frequently resolves upon discontinuation of the inciting glucocorticoid therapy. Persistent dysglycaemia may unmask underlying subclinical type two diabetes, requiring long-term metabolic follow-up. Avoiding acute metabolic emergencies reduces overall morbidity.}}",
+  "notes": "{{Fasting blood glucose alone is often inadequate for screening because steroid-induced spikes predominantly affect postprandial periods. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Glucocorticoid Therapy",
+    "Cushing Syndrome",
+    "Endocrine Stress"
+   ],
+   "clinical": [
+    "Postprandial Hyperglycaemia",
+    "Polyuria",
+    "Fatigue"
+   ],
+   "diagnosis": [
+    "Capillary Blood Glucose",
+    "Glycated Haemoglobin",
+    "Clinical History"
+   ],
+   "treatment": [
+    "Insulin Therapy",
+    "Glucocorticoid Taper",
+    "Oral Antihyperglycemics"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP4-calciphylaxis",
+  "name": "Calciphylaxis",
+  "etiology": [
+   "{{End-stage renal disease}}",
+   "{{Secondary hyperparathyroidism}}",
+   "{{Warfarin exposure}}"
+  ],
+  "pathogenesis": "{{Systemic mineral metabolism disturbances lead to calcium phosphate product precipitation within the media of small and medium-sized cutaneous arterioles. This deposition triggers severe vascular smooth muscle cell apoptosis, subintimal fibrosis, and thrombotic occlusion of the vessel lumen. The resulting ischaemia produces painful cutaneous ischemia, progression to tissue necrosis, and non-healing ulceration.}}",
+  "morphology": "{{Histological examination of skin and subcutaneous tissue biopsies reveals extensive medial calcification of dermal arterioles associated with subintimal fibroblastic proliferation and microthrombi. Surrounding adipose tissue and dermis demonstrate ischaemic necrosis, acute and chronic inflammatory infiltrates, and fat cell degeneration. Special calcium stains highlight mineral deposition within the vessel walls.}}",
+  "clinicalFeatures": "{{Patients present with extremely painful, mottled skin lesions such as purpura or livedo reticularis that rapidly progress to necrotic ulcers with eschars. Red flags include severe sepsis secondary to infected cutaneous wounds and excruciating pain refractory to standard analgesia. Lesions are most commonly located on areas with high adipose content such as the abdomen and thighs.}}",
+  "diagnosis": "{{Diagnosis is primarily clinical, supported by characteristic skin lesion appearance in patients with end-stage renal disease and mineral abnormalities. Skin biopsy confirms microvascular calcification and thrombosis, though it carries potential risks of non-healing wound formation and must be performed with caution. Laboratory tests reveal elevated calcium, phosphate, or parathyroid hormone imbalances in many cases.}}",
+  "treatment": "{{Management requires a multidisciplinary approach focusing on meticulous wound care, pain control, and normalisation of mineral metabolism. Sodium thiosulfate is frequently administered as a medical therapy to chelate calcium and improve vascular calcification. Discontinuation of offending agents like warfarin and aggressive management of secondary hyperparathyroidism are essential.}}",
+  "management": "{{Comprehensive management involves specialized wound care nursing, surgical debridement of necrotic tissue when appropriate, and rigorous pain management. Monitoring involves frequent assessment of calcium, phosphate, and parathyroid hormone levels. Nutritional support is vital to promote tissue healing in cachectic patients.}}",
+  "prognosis": "{{Prognosis is extremely poor, carrying high mortality rates predominantly driven by sepsis and multi-organ failure secondary to infected wounds. Widespread ulceration correlates with particularly bleak survival outcomes. Early recognition and aggressive reversal of mineral imbalances offer the best chance for recovery.}}",
+  "notes": "{{Skin biopsy should be weighed carefully against the risk of precipitating new non-healing ulcerations at the biopsy site. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Renal Failure",
+    "Hyperparathyroidism",
+    "Warfarin Therapy"
+   ],
+   "clinical": [
+    "Severe Cutaneous Pain",
+    "Livedo Reticularis",
+    "Necrotic Ulcers"
+   ],
+   "diagnosis": [
+    "Skin Biopsy",
+    "Mineral Profile",
+    "Clinical Inspection"
+   ],
+   "treatment": [
+    "Sodium Thiosulfate",
+    "Wound Debridement",
+    "Pain Management"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP4-hungry-bone-syndrome",
+  "name": "Hungry bone syndrome",
+  "etiology": [
+   "{{Parathyroidectomy for hyperparathyroidism}}",
+   "{{Thyroidectomy for severe hyperthyroidism}}",
+   "{{Surgical correction of metabolic bone disease}}"
+  ],
+  "pathogenesis": "{{Abrupt withdrawal of excessive parathyroid hormone or thyroid hormone levels causes a sudden cessation of osteoclast-mediated bone resorption while osteoblast bone formation continues unabated. This dramatic imbalance shifts mineral flux intensely into the skeletal matrix, leading to severe and prolonged hypocalcaemia, hypophosphataemia, and hypomagnesaemia. The previously mineral-starved bone avidly takes up circulating calcium and phosphate.}}",
+  "morphology": "{{Bone histology demonstrates evidence of reversal from high-turnover states, showing hypercellular osteoblastic lining along trabecular surfaces and marked reduction in osteoclast activity. Skeletal architecture exhibits remineralisation with immature woven bone transitioning to lamellar bone. Surrounding soft tissues lack specific morphological changes other than those attributable to severe electrolyte depletion.}}",
+  "clinicalFeatures": "{{Patients typically present with symptoms of severe hypocalcaemia developing rapidly following neck surgery, including perioral numbness, carpopedal spasm, and tetany. Red flags include life-threatening complications such as laryngospasm, generalised seizures, and malignant cardiac arrhythmias like prolongation of the QT interval. Trousseau and Chvostek signs are frequently positive on physical examination.}}",
+  "diagnosis": "{{Diagnosis is established by documenting profound hypocalcaemia and hypophosphataemia in the postoperative setting, accompanied by normal or elevated parathyroid hormone levels relative to the low calcium state, and elevated alkaline phosphatase. Exclusion of primary hypoparathyroidism is achieved by noting high bone-specific alkaline phosphatase reflecting active mineral uptake. Serum magnesium levels are assessed concurrently to rule out coexisting depletion.}}",
+  "treatment": "{{Management requires aggressive and sustained supplementation with high doses of oral or intravenous calcium salts and active vitamin D analogues. Concurrent correction of hypomagnesaemia is mandatory to restore parathyroid hormone secretion and renal tubular calcium reabsorption. Continuous intravenous calcium infusions may be required in the immediate postoperative period for severe tetany.}}",
+  "management": "{{Ongoing management involves frequent serial monitoring of serum calcium, phosphate, magnesium, and renal function to guide tapering of supplementation. Patient education regarding symptoms of hypocalcaemia and adherence to complex regimens is essential. Multidisciplinary coordination between surgeons and endocrinologists ensures safe outpatient weaning.}}",
+  "prognosis": "{{Prognosis is generally favourable as hungry bone syndrome is a transient, self-limiting condition that resolves once the skeleton becomes fully remineralised. The duration of required supplementation varies from weeks to several months depending on preoperative bone disease severity. Long-term calcium homeostasis is typically restored successfully.}}",
+  "notes": "{{Distinguishing hungry bone syndrome from permanent surgical hypoparathyroidism is critical, as calcium requirements eventually normalise rather than persist indefinitely. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Parathyroidectomy",
+    "Thyroidectomy",
+    "High Bone Turnover"
+   ],
+   "clinical": [
+    "Perioral Numbness",
+    "Tetany",
+    "Carpopedal Spasm"
+   ],
+   "diagnosis": [
+    "Serum Calcium",
+    "Alkaline Phosphatase",
+    "Electrolyte Panel"
+   ],
+   "treatment": [
+    "Calcium Supplementation",
+    "Active Vitamin D",
+    "Magnesium Repletion"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP4-adrenal-tuberculosis",
+  "name": "Adrenal tuberculosis",
+  "etiology": [
+   "{{Haematogenous dissemination of Mycobacterium tuberculosis}}",
+   "{{Reactivation of latent tuberculous infection}}",
+   "{{Direct extension from retroperitoneal tuberculous disease}}"
+  ],
+  "pathogenesis": "{{Mycobacterium tuberculosis bacilli seed the adrenal cortex via haematogenous or lymphogenous routes, establishing caseating granulomatous inflammation. Ongoing immunological destruction and necrosis replace normal adrenocortical parenchyma, impairing corticosteroid and mineralocorticoid synthesis. The severe deficiency of cortisol and aldosterone leads to systemic circulatory compromise, fluid loss, and metabolic derangements.}}",
+  "morphology": "{{Grossly, the adrenal glands are initially bilaterally enlarged and nodular with central yellowish caseous necrosis, subsequently undergoing atrophy and dense dystrophic calcification in chronic stages. Histologically, there is extensive destruction of cortical architecture replaced by necrotising granulomas with multinucleated Langhans giant cells, epithelioid histiocytes, and peripheral lymphocytic cuffs. Special stains such as Ziehl-Neelsen typically reveal acid-fast bacilli within the necrotic zones.}}",
+  "clinicalFeatures": "{{Patients present insidiously with chronic fatigue, anorexia, weight loss, and widespread mucocutaneous hyperpigmentation most prominent over sun-exposed areas and palmar creases. Postural hypotension, dizziness, and recurrent gastrointestinal disturbances including nausea, vomiting, and abdominal pain frequently occur. Acute adrenal crisis represents a life-threatening manifestation, presenting with severe hypovolaemic shock, altered mental status, and intractable pyrexia.}}",
+  "diagnosis": "{{Serum biochemical analysis demonstrates severe hyponatraemia, hyperkalaemia, hypoglycaemia, and non-gap metabolic acidosis. Plasma cortisol concentrations fail to rise adequately following synthetic corticotropin stimulation testing, while baseline plasma adrenocorticotropic hormone concentrations are markedly elevated. Abdominal computed tomography classically displays enlarged glands with necrotic low-attenuation centres and rim enhancement early on, progressing to coarse dystrophic calcification.}}",
+  "treatment": "{{Immediate treatment of acute adrenal crisis necessitates urgent resuscitation with intravenous crystalloid fluids and intravenous hydrocortisone. Maintenance therapy comprises oral glucocorticoid replacement with hydrocortisone alongside mineralocorticoid replacement with fludrocortisone. Concomitant antituberculous chemotherapy is initiated with rifampicin, isoniazid, pyrazinamide, and ethambutol, taking into account that rifampicin induces hepatic enzymes and necessitates increased glucocorticoid doses.}}",
+  "management": "{{Patients require education on stress dosing of glucocorticoids during intercurrent illness, trauma, or elective surgery to prevent crisis. Long-term surveillance involves regular evaluation of lying and standing arterial blood pressure, serum electrolytes, and therapeutic adherence. Multidisciplinary input from endocrinologists and infectious disease specialists ensures coordinated antituberculous completion and hormonal titration.}}",
+  "prognosis": "{{Prognosis is generally favourable with prompt antituberculous therapy and lifelong physiological hormone replacement, though adrenal function rarely recovers. Delayed identification carries substantial mortality due to fatal circulatory collapse during acute adrenal crisis. Secondary complications of prolonged under- or over-replacement include recurrent crisis or iatrogenic Cushingoid features, respectively.}}",
+  "notes": "{{Adrenal tuberculosis remains a leading cause of primary adrenal insufficiency in endemic regions worldwide. Rifampicin strongly induces hepatic cytochrome P enzymes, substantially accelerating cortisol metabolism and dictating an increased corticosteroid maintenance dose. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Mycobacterial Infection",
+    "Haematogenous Seeding",
+    "Granulomatous Disease"
+   ],
+   "clinical": [
+    "Cutaneous Hyperpigmentation",
+    "Orthostatic Hypotension",
+    "Severe Asthenia"
+   ],
+   "diagnosis": [
+    "Corticotropin Stimulation Test",
+    "Adrenal Computed Tomography",
+    "Serum Electrolyte Abnormalities"
+   ],
+   "treatment": [
+    "Antituberculous Chemotherapy",
+    "Hydrocortisone Replacement",
+    "Fludrocortisone Therapy"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP4-nelson-syndrome",
+  "name": "Nelson syndrome",
+  "etiology": [
+   "{{Bilateral adrenalectomy for Cushing disease}}",
+   "{{Loss of endogenous cortisol negative feedback}}",
+   "{{Aggressive corticotroph adenoma growth}}"
+  ],
+  "pathogenesis": "{{Following bilateral surgical removal of the adrenal glands for refractory Cushing disease, the complete loss of endogenous glucocorticoid feedback disinhibits the preexisting pituitary corticotroph tumour. The underlying microadenoma or macroadenoma undergoes aggressive clonal proliferation, synthesising vast quantities of pro-opiomelanocortin and adrenocorticotropic hormone. Progressive local expansion leads to invasion of parasellar structures, cavernous sinuses, and the optic chiasm.}}",
+  "morphology": "{{Grossly, the lesion presents as a sizable, invasive, soft pituitary macroadenoma often eroding the sellar floor and extending suprasellarly. Histopathological examination demonstrates sheets of densely granulated or sparsely granulated basophilic or chromophobic corticotroph cells exhibiting cellular pleomorphism and mitoses. Immunohistochemical staining reveals robust positivity for adrenocorticotropic hormone and transcription factor T-pit.}}",
+  "clinicalFeatures": "{{The hallmark clinical sign is progressive, intense, generalised cutaneous and mucosal hyperpigmentation caused by elevated circulating melanocyte-stimulating hormone fragments. Mass effects produce severe headaches, visual field deficits classically manifesting as bitemporal hemianopia, and cranial nerve palsies from cavernous sinus invasion. Panhypopituitarism may emerge due to compression of normal residual adenohypophyseal tissue.}}",
+  "diagnosis": "{{Diagnosis is established by demonstrating extremely elevated plasma adrenocorticotropic hormone concentrations in a patient with a history of bilateral adrenalectomy. Contrast-enhanced magnetic resonance imaging of the pituitary demonstrates progressive enlargement or invasiveness of a sellar mass. Formal automated perimetry is essential to document visual pathway compromise.}}",
+  "treatment": "{{Transsphenoidal pituitary surgery represents the primary treatment modality for decompression and tumour cytoreduction. When surgical resection is incomplete or contraindicated, stereotactic radiosurgery or conventional external beam radiotherapy is employed to arrest tumour growth. Pharmacotherapy with dopamine agonists such as cabergoline or somatostatin analogues such as pasireotide may be considered in refractory cases.}}",
+  "management": "{{Serial pituitary magnetic resonance imaging and plasma adrenocorticotropic hormone quantification are mandated at regular intervals to monitor residual disease or recurrence. Visual field testing must be repeated periodically alongside comprehensive assessments of anterior pituitary axes. Patients must strictly adhere to daily glucocorticoid and mineralocorticoid replacement regimens prescribed following their initial adrenalectomy.}}",
+  "prognosis": "{{The clinical course can be aggressive due to the invasive nature of corticotroph adenomas, though modern microsurgical and radiosurgical techniques have improved outcomes. Incomplete excision often predisposes to local recurrence and cranial neuropathies. Mortality is predominantly tied to local mass complications, intracranial extension, or unrecognised hypopituitarism.}}",
+  "notes": "{{Nelson syndrome has become less prevalent owing to the prioritisation of pituitary-directed therapies over bilateral adrenalectomy for Cushing disease. Early prophylactic pituitary irradiation following adrenalectomy has been debated, though active surveillance with neuroimaging is now more commonly favoured. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Bilateral Adrenalectomy",
+    "Loss Of Negative Feedback",
+    "Pituitary Corticotroph Proliferation"
+   ],
+   "clinical": [
+    "Intense Hyperpigmentation",
+    "Bitemporal Hemianopia",
+    "Severe Headaches"
+   ],
+   "diagnosis": [
+    "Elevated Adrenocorticotropic Hormone",
+    "Sellar Magnetic Resonance Imaging",
+    "Automated Visual Perimetry"
+   ],
+   "treatment": [
+    "Transsphenoidal Resection",
+    "Stereotactic Radiosurgery",
+    "Dopamine Agonist Therapy"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP4-nonfunctioning-pituitary-adenoma",
+  "name": "Nonfunctioning pituitary adenoma",
+  "etiology": [
+   "{{Monoclonal adenohypophyseal proliferation}}",
+   "{{Genetic mutations involving menin or AIP genes}}",
+   "{{Sporadic anterior pituitary tumorigenesis}}"
+  ],
+  "pathogenesis": "{{A benign clonal expansion of adenohypophyseal neuroendocrine cells arises without clinical or biochemical manifestations of systemic hormone excess. Most of these tumours are silent gonadotroph adenomas that produce intact gonadotropins or free alpha- or beta-subunits in quantities insufficient to cause clinical syndromes. As the tumour gradually increases in volume, it compresses normal pituitary tissue, the infundibular stalk, and neighbouring neurovascular structures.}}",
+  "morphology": "{{Gross examination reveals an encapsulated or locally compressive, soft, greyish-tan macroadenoma expanding within the sella turcica. Histopathologically, tumours show monomorphic round-to-oval cells arranged in sheets, cords, or pseudorosettes with minimal nuclear atypia. Immunohistochemical evaluation reveals reactivity for gonadotropins or lineage-specific transcription factors, without accompanying systemic hormone secretion.}}",
+  "clinicalFeatures": "{{Most patients present late in the disease process with compressive symptoms, primarily dull frontal or retro-orbital headaches and visual disturbances. Compression of the optic chiasm classically produces progressive bitemporal hemianopia and reduced visual acuity. Hypopituitarism develops as normal pituitary parenchyma is effaced, leading to secondary hypogonadism, central hypothyroidism, or secondary adrenal insufficiency.}}",
+  "diagnosis": "{{Magnetic resonance imaging of the sella turcica with gadolinium contrast demonstrates a well-circumscribed sellar mass, often with suprasellar extension. Comprehensive basal endocrine evaluation must be performed, including thyroid stimulating hormone, free thyroxine, adrenocorticotropic hormone, morning cortisol, prolactin, and sex steroids to detect hypopituitarism. High-resolution visual field perimetry confirms optic apparatus compression.}}",
+  "treatment": "{{Transsphenoidal microsurgical or endoscopic resection is the primary intervention for symptomatic tumours causing visual impairment or chiasmal compression. Patients with acute apoplexy or rapid visual deterioration require emergency surgical decompression. Stereotactic radiotherapy or radiosurgery serves as an adjuvant therapy for residual, inoperable, or recurrent tumour tissue.}}",
+  "management": "{{Asymptomatic microadenomas or non-compressive macroadenomas are typically managed conservatively with watchful waiting and interval magnetic resonance imaging. Long-term endocrine surveillance is necessary to identify emerging anterior pituitary hormone deficiencies requiring replacement therapy. Postoperative patients need regular neuro-ophthalmic evaluations and endocrine assessments to ensure sustained remission and adequate hormonal substitution.}}",
+  "prognosis": "{{Prognosis following complete or near-total transsphenoidal resection is excellent, with significant visual improvement observed in a majority of patients. Recurrence rates range from modest to moderate over long-term follow-up, necessitating persistent radiological monitoring. Permanent anterior pituitary hypofunction is a frequent sequela, demanding lifelong hormone replacement therapy.}}",
+  "notes": "{{Mild hyperprolactinaemia in this setting often represents stalk effect rather than prolactinoma, arising from diminished dopaminergic transport through the compressed infundibulum. Silent corticotroph or somatotroph variants may behave more aggressively than classical silent gonadotroph adenomas. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Monoclonal Pituitary Proliferation",
+    "Sporadic Pituitary Adenoma",
+    "Germline Predisposition Syndrome"
+   ],
+   "clinical": [
+    "Bitemporal Hemianopia",
+    "Frontal Headaches",
+    "Secondary Hypopituitarism"
+   ],
+   "diagnosis": [
+    "Pituitary Magnetic Resonance Imaging",
+    "Anterior Pituitary Profile",
+    "Automated Visual Field Perimetry"
+   ],
+   "treatment": [
+    "Transsphenoidal Surgery",
+    "Stereotactic Radiotherapy",
+    "Endocrine Replacement Therapy"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP4-cerebral-salt-wasting-syndrome",
+  "name": "Cerebral salt wasting syndrome",
+  "etiology": [
+   "{{Subarachnoid haemorrhage}}",
+   "{{Traumatic brain injury}}",
+   "{{Intracranial neurosurgical intervention}}"
+  ],
+  "pathogenesis": "{{Central nervous system injury triggers enhanced release of natriuretic peptides such as brain natriuretic peptide and atrial natriuretic peptide into the circulation. Concurrently, disruption of the descending sympathetic neural pathways attenuates renal sympathetic tone, impairing renal proximal tubular sodium and water reabsorption. This results in extensive renal natriuresis and osmotic diuresis, precipitating true hypovolaemic hyponatraemia and circulating plasma volume contraction.}}",
+  "morphology": "{{No primary renal structural lesions are observed, with kidney architecture remaining histologically normal. Neuropathological evaluation reveals underlying acute intracranial pathology such as subarachnoid blood, parenchymal contusion, cerebral oedema, or postoperative tissue disruption. Systemically, tissues exhibit signs of marked intravascular depletion and hemoconcentration.}}",
+  "clinicalFeatures": "{{Patients manifest symptoms of hyponatraemia including confusion, lethargy, headache, nausea, seizures, and progressive coma. Physical examination reliably uncovers unequivocal signs of extracellular volume depletion, including dry mucous membranes, decreased skin turgor, orthostatic hypotension, and collapsed jugular veins. Polyuria and profound weight loss accompany the excessive urinary sodium excretion.}}",
+  "diagnosis": "{{Laboratory testing reveals marked hyponatraemia accompanied by high urinary sodium concentrations and inappropriately elevated urine osmolality in the setting of true hypovolaemia. Central venous pressure or pulmonary artery occlusion pressure measurements confirm low intravascular filling pressures, distinguishing this entity from the syndrome of inappropriate antidiuretic hormone secretion. Elevated serum urea to creatinine ratio, elevated haematocrit, and serum hyperuricaemia further substantiate effective volume depletion.}}",
+  "treatment": "{{The cornerstone of therapy is vigorous volume repletion and sodium replacement utilising isotonic or hypertonic sodium chloride infusions. Mineralocorticoid therapy with oral fludrocortisone is frequently administered to stimulate renal sodium retention and reduce natriuresis. In cases of severe symptomatic hyponatraemia with neurological crisis, hypertonic saline is carefully infused to restore safe serum sodium levels.}}",
+  "management": "{{Fluid restriction is strictly contraindicated, as worsening volume depletion can precipitate cerebral ischaemia, vasospasm, or secondary infarction. Intensive care monitoring with continuous hemodynamic tracking, frequent serum sodium assays, and strict fluid balance charting is essential. The rate of sodium correction must be closely titrated to prevent osmotic demyelination syndrome.}}",
+  "prognosis": "{{The condition is characteristically self-limiting, typically resolving within several weeks as the underlying intracranial insult improves. Prompt differentiation from inappropriate antidiuretic hormone secretion and aggressive volume resuscitation yield favourable outcomes. Inadequate rehydration carries a high risk of cerebral vasospasm, stroke, permanent neurological deficit, or death.}}",
+  "notes": "{{Differentiating cerebral salt wasting from the syndrome of inappropriate antidiuretic hormone secretion is vital because fluid restriction—the primary treatment for the latter—proves fatal in cerebral salt wasting. Urinary sodium loss in this disorder persists despite declining serum sodium concentrations. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Subarachnoid Haemorrhage",
+    "Traumatic Brain Injury",
+    "Neurosurgical Procedures"
+   ],
+   "clinical": [
+    "Hypovolaemic Hyponatraemia",
+    "Orthostatic Tachycardia",
+    "Excessive Natriuresis"
+   ],
+   "diagnosis": [
+    "Low Central Venous Pressure",
+    "High Urinary Sodium",
+    "Hypertonic Urine Analysis"
+   ],
+   "treatment": [
+    "Intravenous Saline Resuscitation",
+    "Hypertonic Saline Therapy",
+    "Oral Fludrocortisone"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP4-cerebral-salt-wasting-syndrome-PAEDS",
+  "name": "Cerebral salt wasting syndrome",
+  "etiology": [
+   "{{Subarachnoid haemorrhage}}",
+   "{{Traumatic brain injury}}",
+   "{{Intracranial neurosurgical intervention}}"
+  ],
+  "pathogenesis": "{{Central nervous system injury triggers enhanced release of natriuretic peptides such as brain natriuretic peptide and atrial natriuretic peptide into the circulation. Concurrently, disruption of the descending sympathetic neural pathways attenuates renal sympathetic tone, impairing renal proximal tubular sodium and water reabsorption. This results in extensive renal natriuresis and osmotic diuresis, precipitating true hypovolaemic hyponatraemia and circulating plasma volume contraction.}}",
+  "morphology": "{{No primary renal structural lesions are observed, with kidney architecture remaining histologically normal. Neuropathological evaluation reveals underlying acute intracranial pathology such as subarachnoid blood, parenchymal contusion, cerebral oedema, or postoperative tissue disruption. Systemically, tissues exhibit signs of marked intravascular depletion and hemoconcentration.}}",
+  "clinicalFeatures": "{{Patients manifest symptoms of hyponatraemia including confusion, lethargy, headache, nausea, seizures, and progressive coma. Physical examination reliably uncovers unequivocal signs of extracellular volume depletion, including dry mucous membranes, decreased skin turgor, orthostatic hypotension, and collapsed jugular veins. Polyuria and profound weight loss accompany the excessive urinary sodium excretion.}}",
+  "diagnosis": "{{Laboratory testing reveals marked hyponatraemia accompanied by high urinary sodium concentrations and inappropriately elevated urine osmolality in the setting of true hypovolaemia. Central venous pressure or pulmonary artery occlusion pressure measurements confirm low intravascular filling pressures, distinguishing this entity from the syndrome of inappropriate antidiuretic hormone secretion. Elevated serum urea to creatinine ratio, elevated haematocrit, and serum hyperuricaemia further substantiate effective volume depletion.}}",
+  "treatment": "{{The cornerstone of therapy is vigorous volume repletion and sodium replacement utilising isotonic or hypertonic sodium chloride infusions. Mineralocorticoid therapy with oral fludrocortisone is frequently administered to stimulate renal sodium retention and reduce natriuresis. In cases of severe symptomatic hyponatraemia with neurological crisis, hypertonic saline is carefully infused to restore safe serum sodium levels.}}",
+  "management": "{{Fluid restriction is strictly contraindicated, as worsening volume depletion can precipitate cerebral ischaemia, vasospasm, or secondary infarction. Intensive care monitoring with continuous hemodynamic tracking, frequent serum sodium assays, and strict fluid balance charting is essential. The rate of sodium correction must be closely titrated to prevent osmotic demyelination syndrome.}}",
+  "prognosis": "{{The condition is characteristically self-limiting, typically resolving within several weeks as the underlying intracranial insult improves. Prompt differentiation from inappropriate antidiuretic hormone secretion and aggressive volume resuscitation yield favourable outcomes. Inadequate rehydration carries a high risk of cerebral vasospasm, stroke, permanent neurological deficit, or death.}}",
+  "notes": "{{Differentiating cerebral salt wasting from the syndrome of inappropriate antidiuretic hormone secretion is vital because fluid restriction—the primary treatment for the latter—proves fatal in cerebral salt wasting. Urinary sodium loss in this disorder persists despite declining serum sodium concentrations. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Subarachnoid Haemorrhage",
+    "Traumatic Brain Injury",
+    "Neurosurgical Procedures"
+   ],
+   "clinical": [
+    "Hypovolaemic Hyponatraemia",
+    "Orthostatic Tachycardia",
+    "Excessive Natriuresis"
+   ],
+   "diagnosis": [
+    "Low Central Venous Pressure",
+    "High Urinary Sodium",
+    "Hypertonic Urine Analysis"
+   ],
+   "treatment": [
+    "Intravenous Saline Resuscitation",
+    "Hypertonic Saline Therapy",
+    "Oral Fludrocortisone"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP4-porphyria-cutanea-tarda",
+  "name": "Porphyria cutanea tarda",
+  "etiology": [
+   "{{Hepatitis C viral infection}}",
+   "{{Chronic excessive ethanol consumption}}",
+   "{{Heterozygous UROD gene mutation}}"
+  ],
+  "pathogenesis": "{{The disease stems from a marked deficiency in hepatic uroporphyrinogen decarboxylase activity, either acquired due to oxidative inhibition or inherited via genetic mutation. Hepatic iron overload and reactive oxygen species generate uroporphomethene, an endogenously formed inhibitor of the enzyme, driving systemic accumulation of uroporphyrin and heptacarboxylic porphyrin. Circulating porphyrins deposit in the skin and undergo photoactivation by long-wave ultraviolet radiation, inducing lipid peroxidation, complement activation, and tissue fragility.}}",
+  "morphology": "{{Biopsy of cutaneous lesions demonstrates subepidermal bullae with minimal dermal inflammatory infiltration and festooning of the dermal papillae into the blister cavity. Periodic acid-Schiff staining highlights pronounced perivascular and basement membrane thickening with homogeneous hyaline deposits. Direct immunofluorescence reveals deposition of immunoglobulin G, immunoglobulin M, and complement component three around dermal capillary walls and along the dermoepidermal junction.}}",
+  "clinicalFeatures": "{{Patients present with extreme skin fragility, fluid-filled vesicles, and tense bullae exclusively on sun-exposed regions such as the dorsum of the hands, forearms, and face. Healing blisters resolve with milia formation, post-inflammatory hyperpigmentation, atrophic scarring, and sclerodermoid skin changes. Hypertrichosis, particularly over the malar areas and temples, is a prominent finding alongside darkening of the urine to a tea or port-wine colour.}}",
+  "diagnosis": "{{Screening reveals strong coral-red or pink fluorescence of acidified urine under a Wood lamp. Quantitative porphyrin analysis confirms elevated urinary uroporphyrin and heptacarboxyl porphyrin, accompanied by elevated isocoproporphyrin in faeces. Laboratory workup frequently demonstrates hyperferritinaemia, elevated transferrin saturation, abnormal liver biochemistry, and seropositivity for hepatitis C virus.}}",
+  "treatment": "{{Repeated therapeutic phlebotomy is the initial intervention of choice to deplete hepatic iron stores and restore uroporphyrinogen decarboxylase activity. Low-dose oral chloroquine or hydroxychloroquine is an effective alternative or adjunct that forms water-soluble porphyrin complexes, facilitating urinary excretion. Underlying triggers must be eliminated, including cessation of ethanol ingestion, discontinuation of exogenous oestrogens, and direct-acting antiviral therapy for hepatitis C.}}",
+  "management": "{{Patients require strict photoprotection against visible and ultraviolet light using broad-spectrum physical sunscreens containing zinc oxide or titanium dioxide alongside protective garments. Serial ferritin and serum or urine porphyrin measurements are monitored to guide the frequency and cessation of phlebotomy sessions. Regular hepatic surveillance, including ultrasound, is recommended due to an elevated risk of cirrhosis and hepatocellular carcinoma.}}",
+  "prognosis": "{{Clinical remission is achieved in most patients once iron depletion is attained and provoking triggers are resolved. Recurrences are uncommon if ferritin levels remain in the lower normal range and precipitating factors are permanently avoided. Long-term prognosis is primarily governed by the severity of the associated liver disease, such as advanced hepatitis C or alcohol-related cirrhosis.}}",
+  "notes": "{{Standard chemical sunscreens that block only ultraviolet B and ultraviolet A are inadequate because activation occurs at the Soret band of visible blue light. Standard doses of chloroquine must be avoided, as conventional antimalarial dosing causes rapid hepatic release of porphyrins and fulminant hepatitis. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Hepatic Iron Overload",
+    "Hepatitis C Virus",
+    "Alcoholic Liver Disease"
+   ],
+   "clinical": [
+    "Subepidermal Bullae",
+    "Cutaneous Fragility",
+    "Malar Hypertrichosis"
+   ],
+   "diagnosis": [
+    "Urine Wood Lamp Fluorescence",
+    "Elevated Urinary Uroporphyrin",
+    "Raised Serum Ferritin"
+   ],
+   "treatment": [
+    "Therapeutic Phlebotomy",
+    "Low Dose Hydroxychloroquine",
+    "Direct Acting Antivirals"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP4-gaucher-disease",
+  "name": "Gaucher disease",
+  "etiology": [
+   "{{Autosomal recessive GBA1 gene mutation}}",
+   "{{Glucocerebrosidase enzyme deficiency}}",
+   "{{Defective saposin C activator protein}}"
+  ],
+  "pathogenesis": "{{Biallelic mutations in the GBA1 gene cause a deficiency of the lysosomal hydrolase glucocerebrosidase, leading to the failure of glucosylceramide degradation. Undegraded glycolipids progressively accumulate within the lysosomes of cells belonging to the monocyte-macrophage system. These engorged macrophages, designated Gaucher cells, infiltrate the bone marrow, spleen, liver, and sometimes the lungs and central nervous system, eliciting chronic inflammation, fibrosis, and tissue distortion.}}",
+  "morphology": "{{Histological examination demonstrates classic Gaucher cells, which are enlarged macrophages with eccentric nuclei and an abundant, pale cytoplasm exhibiting a wrinkled-tissue-paper or crumpled-silk appearance. On bone marrow biopsy, these cells infiltrate intertrabecular spaces, effacing normal haematopoietic marrow. Cytochemical stains reveal marked positivity for tartrate-resistant acid phosphatase and periodic acid-Schiff.}}",
+  "clinicalFeatures": "{{Patients manifest marked hepatosplenomegaly, which may cause early satiety, abdominal distension, and hypersplenism. Haematological consequences include thrombocytopenia, chronic anaemia, and frequent bleeding tendencies such as epistaxis and ecchymoses. Skeletal manifestations are prominent and debilitating, featuring bone pain, recurrent acute bone crises, osteopenia, pathological fractures, and avascular necrosis of the femoral head.}}",
+  "diagnosis": "{{The definitive diagnostic test is demonstration of markedly deficient beta-glucocerebrosidase enzymatic activity in peripheral blood leukocytes. Molecular genetic sequencing of the GBA1 gene confirms the pathogenic variants and aids in phenotypic classification. Plain radiography often reveals the classic Erlenmeyer flask deformity of the distal femora, while serum biomarkers like chitotriosidase and glucosylsphingosine are significantly elevated.}}",
+  "treatment": "{{Enzyme replacement therapy with recombinant macrophage-targeted enzymes such as imiglucerase, velaglucerase alfa, or taliglucerase alfa forms the cornerstone of systemic management. Substrate reduction therapy using oral small-molecule inhibitors of glucosylceramide synthase, such as eliglustat or miglustat, serves as an oral alternative for qualifying adults. Analgesic regimens, bisphosphonates for osteopenia, and joint replacement surgeries address skeletal complications.}}",
+  "management": "{{Patients undergo periodic multi-organ assessment, including bone mineral density testing and volumetric magnetic resonance imaging of the liver and spleen. Monitoring plasma biomarkers like glucosylsphingosine and chitotriosidase assists in assessing therapeutic response and titrating medication. Splenectomy is strongly avoided due to the heightened risk of subsequent fulminant skeletal and hepatic deterioration.}}",
+  "prognosis": "{{Non-neuronopathic disease responds exceptionally well to modern enzyme replacement or substrate reduction therapy, with reversal of organomegaly and haematological recovery. Significant skeletal disease may persist if intervention is delayed, leading to irreversible joint destruction and chronic disability. Neuronopathic subtypes carry a poorer prognosis with refractory neurodegeneration, though systemic symptoms remain manageable.}}",
+  "notes": "{{Type one is the non-neuronopathic form, whereas types two and three involve acute infantile and subacute juvenile neuropathic presentations, respectively. Carriers and affected individuals exhibit an increased lifetime risk of developing Parkinson disease and Lewy body disorders. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Lysosomal Storage Disorder",
+    "Autosomal Recessive Mutation",
+    "GBA1 Gene Defect"
+   ],
+   "clinical": [
+    "Massive Hepatosplenomegaly",
+    "Avascular Bone Necrosis",
+    "Severe Thrombocytopenia"
+   ],
+   "diagnosis": [
+    "Beta Glucocerebrosidase Assay",
+    "Erlenmeyer Flask Deformity",
+    "GBA1 Gene Sequencing"
+   ],
+   "treatment": [
+    "Enzyme Replacement Therapy",
+    "Substrate Reduction Therapy",
+    "Bisphosphonate Therapy"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP4-gaucher-disease-PAEDS",
+  "name": "Gaucher disease",
+  "etiology": [
+   "{{Autosomal recessive GBA1 gene mutation}}",
+   "{{Glucocerebrosidase enzyme deficiency}}",
+   "{{Defective saposin C activator protein}}"
+  ],
+  "pathogenesis": "{{Biallelic mutations in the GBA1 gene cause a deficiency of the lysosomal hydrolase glucocerebrosidase, leading to the failure of glucosylceramide degradation. Undegraded glycolipids progressively accumulate within the lysosomes of cells belonging to the monocyte-macrophage system. These engorged macrophages, designated Gaucher cells, infiltrate the bone marrow, spleen, liver, and sometimes the lungs and central nervous system, eliciting chronic inflammation, fibrosis, and tissue distortion.}}",
+  "morphology": "{{Histological examination demonstrates classic Gaucher cells, which are enlarged macrophages with eccentric nuclei and an abundant, pale cytoplasm exhibiting a wrinkled-tissue-paper or crumpled-silk appearance. On bone marrow biopsy, these cells infiltrate intertrabecular spaces, effacing normal haematopoietic marrow. Cytochemical stains reveal marked positivity for tartrate-resistant acid phosphatase and periodic acid-Schiff.}}",
+  "clinicalFeatures": "{{Patients manifest marked hepatosplenomegaly, which may cause early satiety, abdominal distension, and hypersplenism. Haematological consequences include thrombocytopenia, chronic anaemia, and frequent bleeding tendencies such as epistaxis and ecchymoses. Skeletal manifestations are prominent and debilitating, featuring bone pain, recurrent acute bone crises, osteopenia, pathological fractures, and avascular necrosis of the femoral head.}}",
+  "diagnosis": "{{The definitive diagnostic test is demonstration of markedly deficient beta-glucocerebrosidase enzymatic activity in peripheral blood leukocytes. Molecular genetic sequencing of the GBA1 gene confirms the pathogenic variants and aids in phenotypic classification. Plain radiography often reveals the classic Erlenmeyer flask deformity of the distal femora, while serum biomarkers like chitotriosidase and glucosylsphingosine are significantly elevated.}}",
+  "treatment": "{{Enzyme replacement therapy with recombinant macrophage-targeted enzymes such as imiglucerase, velaglucerase alfa, or taliglucerase alfa forms the cornerstone of systemic management. Substrate reduction therapy using oral small-molecule inhibitors of glucosylceramide synthase, such as eliglustat or miglustat, serves as an oral alternative for qualifying adults. Analgesic regimens, bisphosphonates for osteopenia, and joint replacement surgeries address skeletal complications.}}",
+  "management": "{{Patients undergo periodic multi-organ assessment, including bone mineral density testing and volumetric magnetic resonance imaging of the liver and spleen. Monitoring plasma biomarkers like glucosylsphingosine and chitotriosidase assists in assessing therapeutic response and titrating medication. Splenectomy is strongly avoided due to the heightened risk of subsequent fulminant skeletal and hepatic deterioration.}}",
+  "prognosis": "{{Non-neuronopathic disease responds exceptionally well to modern enzyme replacement or substrate reduction therapy, with reversal of organomegaly and haematological recovery. Significant skeletal disease may persist if intervention is delayed, leading to irreversible joint destruction and chronic disability. Neuronopathic subtypes carry a poorer prognosis with refractory neurodegeneration, though systemic symptoms remain manageable.}}",
+  "notes": "{{Type one is the non-neuronopathic form, whereas types two and three involve acute infantile and subacute juvenile neuropathic presentations, respectively. Carriers and affected individuals exhibit an increased lifetime risk of developing Parkinson disease and Lewy body disorders. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Lysosomal Storage Disorder",
+    "Autosomal Recessive Mutation",
+    "GBA1 Gene Defect"
+   ],
+   "clinical": [
+    "Massive Hepatosplenomegaly",
+    "Avascular Bone Necrosis",
+    "Severe Thrombocytopenia"
+   ],
+   "diagnosis": [
+    "Beta Glucocerebrosidase Assay",
+    "Erlenmeyer Flask Deformity",
+    "GBA1 Gene Sequencing"
+   ],
+   "treatment": [
+    "Enzyme Replacement Therapy",
+    "Substrate Reduction Therapy",
+    "Bisphosphonate Therapy"
+   ]
+  },
+  "population": "paediatric"
  }
 ]
