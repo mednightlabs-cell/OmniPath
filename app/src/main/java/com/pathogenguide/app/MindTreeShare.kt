@@ -173,7 +173,7 @@ internal fun mtInteractiveHtml(title: String, stages: List<MtStage>): String {
             append("</ul></details></section>")
         }
     }.joinToString("\n")
-    val safeTitle = mtHtmlEscape(mtShareText(title))
+    val safeTitle = mtHtmlEscape(title.trim()) // escape, do not strip: a title is not card markup
     return """<!DOCTYPE html>
 <html lang="en">
 <head>
