@@ -275,7 +275,7 @@ private fun renderViewBitmap(view: View, background: Int): Bitmap {
 }
 
 /** Writes [bytes] to a MediaStore collection (API 29+ scoped storage); null on failure. */
-@android.annotation.RequiresApi(29)
+@androidx.annotation.RequiresApi(29)
 private fun MainActivity.mediaStoreWrite(
     collection: Uri, name: String, mime: String, relativePath: String, bytes: ByteArray
 ): Uri? {
