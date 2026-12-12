@@ -7324,5 +7324,565 @@
    ]
   },
   "population": "adult"
+ },
+ {
+  "id": "EXP3-prosthetic-valve-thrombosis",
+  "name": "Prosthetic valve thrombosis",
+  "etiology": [
+   "{{Inadequate therapeutic anticoagulation therapy}}",
+   "{{Hypercoagulable states and systemic inflammation}}",
+   "{{Endothelialization delay and pannus formation on valve mechanisms}}"
+  ],
+  "pathogenesis": "{{Thrombus formation on a prosthetic heart valve occurs due to disruption of blood flow, surface thrombogenicity, and subtherapeutic anticoagulation. Platelet aggregation and fibrin deposition accumulate on the occluder or sewing ring, restricting leaflet motion. This mechanical obstruction leads to acute pressure gradients, valve stenosis, and severe regurgitation.}}",
+  "morphology": "{{Gross examination reveals dark red or laminated thrombi adherent to the prosthetic valve leaflets, hinge points, or sewing ring. Associated findings may include pannus overgrowth, infected vegetations, or embolic fragments within systemic circulation. Microscopically, the mass consists of fibrin strands, aggregated platelets, and entrapped erythrocytes.}}",
+  "clinicalFeatures": "{{Patients present with acute or subacute worsening of heart failure symptoms, dyspnoea, orthopnoea, and peripheral oedema. Systemic thromboembolism leading to stroke or acute limb ischaemia is a frequent initial presentation. Auscultation reveals muffled prosthetic valve clicks or new regurgitant murmurs.}}",
+  "diagnosis": "{{Transthoracic and transoesophageal echocardiography are essential to visualize thrombus size, assess leaflet mobility, and measure transvalvular gradients. Cinefluoroscopy evaluates mechanical valve disc or leaflet motion in real time. Computed tomography provides detailed assessment of thrombus burden versus pannus formation.}}",
+  "treatment": "{{Emergent intervention is mandatory and includes immediate intravenous unfractionated heparin infusion for stabilization. Surgical thrombectomy or repeat valve replacement is the preferred treatment for obstructive left-sided prosthetic valve thrombosis. Fibrinolytic therapy is considered in high surgical risk patients or when surgery is immediately unavailable.}}",
+  "management": "{{Intensive care admission with continuous hemodynamic monitoring is required during the acute phase. Anticoagulation therapy must be optimized and monitored closely to prevent recurrence. Patient education regarding strict adherence to vitamin antagonists and regular international normalized ratio checks is vital.}}",
+  "prognosis": "{{Prognosis remains guarded, carrying significant morbidity and mortality rates related to cardiogenic shock or systemic embolism. Surgical intervention carries high procedural risk in acutely unstable patients. Long-term outlook depends on successful restoration of valve function and prevention of recurrence.}}",
+  "notes": "{{Distinguishing thrombus from pannus is critical because pannus does not respond to fibrinolytic therapy. Mechanical valves are at significantly higher risk than bioprosthetic valves. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Subtherapeutic Anticoagulation",
+    "Hypercoagulable State",
+    "Valve Thrombogenicity"
+   ],
+   "clinical": [
+    "Acute Heart Failure",
+    "Thromboembolism",
+    "Muffled Valve Clicks"
+   ],
+   "diagnosis": [
+    "Transoesophageal Echocardiography",
+    "Cinefluoroscopy",
+    "Valve Gradient"
+   ],
+   "treatment": [
+    "Anticoagulation Heparin",
+    "Surgical Thrombectomy",
+    "Fibrinolytic Therapy"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP3-coronary-artery-fistula",
+  "name": "Coronary artery fistula",
+  "etiology": [
+   "{{Congenital persistence of embryonic sinusoidal myocardial connections}}",
+   "{{Iatrogenic trauma from invasive cardiac catheterisation}}",
+   "{{Chest wall trauma or previous cardiac surgery complications}}"
+  ],
+  "pathogenesis": "{{Abnormal direct vascular communications bypass the myocardial capillary bed, connecting a coronary artery directly to a cardiac chamber or great vessel. High-pressure arterial blood shunts into a low-pressure receiving structure, leading to progressive dilatation of the feeding coronary artery. Over time, coronary steal phenomenon can result in myocardial ischaemia distal to the fistula origin.}}",
+  "morphology": "{{Gross inspection reveals markedly dilated, tortuous, and aneurysmal coronary arteries feeding the abnormal vascular connection. Microscopically, the vessel walls show medial hypertrophy, intimal thickening, and atherosclerotic changes due to chronic high-flow shear stress. The termination site may show localized endocardial thickening or fibrous plaque formation.}}",
+  "clinicalFeatures": "{{Small fistulas are typically asymptomatic and discovered incidentally during cardiac imaging. Large fistulas can cause continuous machinery murmurs, exertional dyspnoea, chest pain, and fatigue. Complications include myocardial ischaemia, heart failure, infective endocarditis, and fistula rupture.}}",
+  "diagnosis": "{{Transthoracic echocardiography with colour Doppler demonstrates the dilated feeding vessel and drainage site into a cardiac chamber. Coronary computed tomography angiography provides definitive anatomical mapping of the fistula path and dimensions. Invasive selective coronary angiography remains the gold standard for defining exact hemodynamics and anatomy.}}",
+  "treatment": "{{Symptomatic patients and those with large fistulas require closure to prevent long-term complications. Transcatheter coil or vascular plug embolisation is the preferred minimally invasive approach for most anatomies. Surgical ligation via open thoracotomy is reserved for complex, tortuous, or large fistulas unsuited for percutaneous closure.}}",
+  "management": "{{Post-procedure follow-up includes clinical evaluation and serial echocardiography to ensure complete occlusion and vessel regression. Endocarditis prophylaxis may be indicated for specific high-risk patients. Long-term monitoring checks for residual shunting or aneurysm expansion.}}",
+  "prognosis": "{{Prognosis is generally excellent following successful transcatheter or surgical closure. Asymptomatic small fistulas often remain stable and carry a benign long-term prognosis without intervention. Uncorrected large fistulas carry risks of premature coronary artery disease, heart failure, and rupture.}}",
+  "notes": "{{Most commonly drains into the right ventricle, right atrium, or pulmonary artery. Coronary steal can precipitate angina even in the absence of atherosclerotic coronary disease. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Congenital Persistence",
+    "Iatrogenic Trauma",
+    "Vascular Malformation"
+   ],
+   "clinical": [
+    "Continuous Murmur",
+    "Coronary Steal",
+    "Myocardial Ischaemia"
+   ],
+   "diagnosis": [
+    "Coronary Angiography",
+    "Computed Tomography",
+    "Colour Doppler"
+   ],
+   "treatment": [
+    "Transcatheter Embolisation",
+    "Surgical Ligation",
+    "Vascular Plug"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP3-coronary-artery-fistula-PAEDS",
+  "name": "Coronary artery fistula",
+  "etiology": [
+   "{{Congenital persistence of embryonic sinusoidal myocardial connections}}",
+   "{{Iatrogenic trauma from invasive cardiac catheterisation}}",
+   "{{Chest wall trauma or previous cardiac surgery complications}}"
+  ],
+  "pathogenesis": "{{Abnormal direct vascular communications bypass the myocardial capillary bed, connecting a coronary artery directly to a cardiac chamber or great vessel. High-pressure arterial blood shunts into a low-pressure receiving structure, leading to progressive dilatation of the feeding coronary artery. Over time, coronary steal phenomenon can result in myocardial ischaemia distal to the fistula origin.}}",
+  "morphology": "{{Gross inspection reveals markedly dilated, tortuous, and aneurysmal coronary arteries feeding the abnormal vascular connection. Microscopically, the vessel walls show medial hypertrophy, intimal thickening, and atherosclerotic changes due to chronic high-flow shear stress. The termination site may show localized endocardial thickening or fibrous plaque formation.}}",
+  "clinicalFeatures": "{{Small fistulas are typically asymptomatic and discovered incidentally during cardiac imaging. Large fistulas can cause continuous machinery murmurs, exertional dyspnoea, chest pain, and fatigue. Complications include myocardial ischaemia, heart failure, infective endocarditis, and fistula rupture.}}",
+  "diagnosis": "{{Transthoracic echocardiography with colour Doppler demonstrates the dilated feeding vessel and drainage site into a cardiac chamber. Coronary computed tomography angiography provides definitive anatomical mapping of the fistula path and dimensions. Invasive selective coronary angiography remains the gold standard for defining exact hemodynamics and anatomy.}}",
+  "treatment": "{{Symptomatic patients and those with large fistulas require closure to prevent long-term complications. Transcatheter coil or vascular plug embolisation is the preferred minimally invasive approach for most anatomies. Surgical ligation via open thoracotomy is reserved for complex, tortuous, or large fistulas unsuited for percutaneous closure.}}",
+  "management": "{{Post-procedure follow-up includes clinical evaluation and serial echocardiography to ensure complete occlusion and vessel regression. Endocarditis prophylaxis may be indicated for specific high-risk patients. Long-term monitoring checks for residual shunting or aneurysm expansion.}}",
+  "prognosis": "{{Prognosis is generally excellent following successful transcatheter or surgical closure. Asymptomatic small fistulas often remain stable and carry a benign long-term prognosis without intervention. Uncorrected large fistulas carry risks of premature coronary artery disease, heart failure, and rupture.}}",
+  "notes": "{{Most commonly drains into the right ventricle, right atrium, or pulmonary artery. Coronary steal can precipitate angina even in the absence of atherosclerotic coronary disease. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Congenital Persistence",
+    "Iatrogenic Trauma",
+    "Vascular Malformation"
+   ],
+   "clinical": [
+    "Continuous Murmur",
+    "Coronary Steal",
+    "Myocardial Ischaemia"
+   ],
+   "diagnosis": [
+    "Coronary Angiography",
+    "Computed Tomography",
+    "Colour Doppler"
+   ],
+   "treatment": [
+    "Transcatheter Embolisation",
+    "Surgical Ligation",
+    "Vascular Plug"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP3-myocardial-bridging",
+  "name": "Myocardial bridging",
+  "etiology": [
+   "{{Congenital anatomical variant of coronary artery course}}",
+   "{{Overgrowth of myocardial fibers across epicardial coronary segments}}",
+   "{{Developmental anomaly of coronary vessel embedding}}"
+  ],
+  "pathogenesis": "{{A segment of a major epicardial coronary artery, most commonly the left anterior descending artery, takes an intramyocardial course beneath a muscular bridge. During systole, myocardial contraction compresses the tunneled coronary segment, reducing blood flow. While normal coronary flow occurs predominantly during diastole, severe bridging can cause impaired diastolic relaxation and ischemia.}}",
+  "morphology": "{{Gross examination shows a normal epicardial coronary artery dipping into and running within the myocardium for a variable distance before re-emerging. Microscopically, the tunneled segment lacks typical epicardial fat and adventitia, surrounded directly by myocardial fibers. The proximal segment often shows early atherosclerotic changes due to altered local shear stresses.}}",
+  "clinicalFeatures": "{{Many individuals remain completely asymptomatic throughout life with no clinical manifestations. Symptomatic patients may present with atypical chest pain, exertional angina, or dyspnoea. Rare severe presentations include myocardial infarction, life-threatening arrhythmias, and sudden cardiac death.}}",
+  "diagnosis": "{{Invasive coronary angiography demonstrates the characteristic systolic compression and relaxation of the tunneled segment. Coronary computed tomography angiography provides superior visualization of the depth and length of the myocardial bridge. Intravascular ultrasound confirms systolic luminal narrowing and identifies associated coronary spasm.}}",
+  "treatment": "{{Asymptomatic patients require no medical or surgical intervention. Beta-blockers and non-dihydropyridine calcium channel blockers are first-line pharmacotherapy to prolong diastole and reduce heart rate. Surgical unroofing or coronary artery bypass grafting is reserved for medically refractory symptoms.}}",
+  "management": "{{Clinical follow-up involves assessing response to negative chronotropic agents and managing associated cardiovascular risk factors. Patients should avoid strenuous exertion if symptoms persist despite medication. Reassurance regarding the benign nature of typical cases is essential.}}",
+  "prognosis": "{{The prognosis is generally favorable, with most patients experiencing a benign clinical course. Medically managed symptomatic individuals usually achieve good symptom control. The risk of sudden cardiac death is extremely low but remains a rare documented complication.}}",
+  "notes": "{{The left anterior descending artery is involved in the vast majority of cases. Stenting is generally avoided due to high rates of stent fracture and restenosis. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Anatomical Variant",
+    "Myocardial Overgrowth",
+    "Congenital Embedding"
+   ],
+   "clinical": [
+    "Systolic Compression",
+    "Exertional Angina",
+    "Asymptomatic Course"
+   ],
+   "diagnosis": [
+    "Coronary Angiography",
+    "Computed Tomography",
+    "Intravascular Ultrasound"
+   ],
+   "treatment": [
+    "Beta-Blockers",
+    "Calcium Blockers",
+    "Surgical Unroofing"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP3-anomalous-coronary-artery-origin",
+  "name": "Anomalous coronary artery origin",
+  "etiology": [
+   "{{Congenital malformation of coronary bud development}}",
+   "{{Abnormal embryological migration of coronary ostia}}",
+   "{{Genetically influenced vascular patterning errors}}"
+  ],
+  "pathogenesis": "{{A coronary artery originates from an abnormal sinus of Valsalva or from the pulmonary trunk rather than its normal aortic sinus. High-risk anatomical variants feature an interarterial course passing between the aorta and pulmonary artery. Compression of this anomalous vessel during periods of increased cardiac output leads to acute myocardial ischaemia, arrhythmias, and sudden cardiac death.}}",
+  "morphology": "{{Gross examination reveals abnormal ostial positioning on the aortic root or direct origin from the pulmonary artery. The proximal segment often exhibits an acute takeoff angle, slit-like ostium, or intramural course within the aortic wall. Surrounding myocardium may show ischemic fibrosis or scarring if chronic hypoperfusion has occurred.}}",
+  "clinicalFeatures": "{{Patients are frequently asymptomatic until they experience exertional syncope, angina, or sudden cardiac death during intense physical exertion. Younger athletes are particularly vulnerable to catastrophic presentations during competitive sports. Associated symptoms include palpitations, dyspnoea, and heart failure if arising from the pulmonary trunk.}}",
+  "diagnosis": "{{Transthoracic echocardiography can identify proximal coronary origins, particularly in pediatric and adolescent populations. Coronary computed tomography angiography and magnetic resonance imaging provide definitive high-resolution visualization of the proximal course and relation to great vessels. Invasive coronary angiography remains essential for definitive hemodynamic assessment in adults.}}",
+  "treatment": "{{Surgical correction is mandatory for high-risk anomalous left coronary artery arising from the pulmonary artery or anomalous aortic origin with an interarterial course. Surgical options include coronary reimplantation, ostial translocation, or bypass grafting. Asymptomatic low-risk variants may be managed with conservative observation and activity restriction.}}",
+  "management": "{{Rigorous counseling regarding the restriction of competitive or high-intensity sports is crucial prior to definitive intervention. Post-operative surveillance includes serial imaging to verify graft or reimplantation patency. Long-term cardiology follow-up ensures monitoring for rhythm disturbances and ischemic symptoms.}}",
+  "prognosis": "{{Prognosis varies dramatically based on the specific anatomical subtype and treatment status. Uncorrected high-risk anomalies carry a substantial risk of sudden cardiac death during exertion. Early surgical intervention significantly improves long-term survival and eliminates high-risk ischemic events.}}",
+  "notes": "{{Anomalous left coronary artery arising from the pulmonary artery requires urgent surgical repair in infancy. Exercise restriction is critical while awaiting surgical evaluation. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Embryological Malformation",
+    "Ostial Misplacement",
+    "Vascular Patterning"
+   ],
+   "clinical": [
+    "Exertional Syncope",
+    "Sudden Death Risk",
+    "Interarterial Course"
+   ],
+   "diagnosis": [
+    "Computed Tomography",
+    "Magnetic Resonance",
+    "Coronary Angiography"
+   ],
+   "treatment": [
+    "Surgical Reimplantation",
+    "Coronary Bypass",
+    "Activity Restriction"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP3-anomalous-coronary-artery-origin-PAEDS",
+  "name": "Anomalous coronary artery origin",
+  "etiology": [
+   "{{Congenital malformation of coronary bud development}}",
+   "{{Abnormal embryological migration of coronary ostia}}",
+   "{{Genetically influenced vascular patterning errors}}"
+  ],
+  "pathogenesis": "{{A coronary artery originates from an abnormal sinus of Valsalva or from the pulmonary trunk rather than its normal aortic sinus. High-risk anatomical variants feature an interarterial course passing between the aorta and pulmonary artery. Compression of this anomalous vessel during periods of increased cardiac output leads to acute myocardial ischaemia, arrhythmias, and sudden cardiac death.}}",
+  "morphology": "{{Gross examination reveals abnormal ostial positioning on the aortic root or direct origin from the pulmonary artery. The proximal segment often exhibits an acute takeoff angle, slit-like ostium, or intramural course within the aortic wall. Surrounding myocardium may show ischemic fibrosis or scarring if chronic hypoperfusion has occurred.}}",
+  "clinicalFeatures": "{{Patients are frequently asymptomatic until they experience exertional syncope, angina, or sudden cardiac death during intense physical exertion. Younger athletes are particularly vulnerable to catastrophic presentations during competitive sports. Associated symptoms include palpitations, dyspnoea, and heart failure if arising from the pulmonary trunk.}}",
+  "diagnosis": "{{Transthoracic echocardiography can identify proximal coronary origins, particularly in pediatric and adolescent populations. Coronary computed tomography angiography and magnetic resonance imaging provide definitive high-resolution visualization of the proximal course and relation to great vessels. Invasive coronary angiography remains essential for definitive hemodynamic assessment in adults.}}",
+  "treatment": "{{Surgical correction is mandatory for high-risk anomalous left coronary artery arising from the pulmonary artery or anomalous aortic origin with an interarterial course. Surgical options include coronary reimplantation, ostial translocation, or bypass grafting. Asymptomatic low-risk variants may be managed with conservative observation and activity restriction.}}",
+  "management": "{{Rigorous counseling regarding the restriction of competitive or high-intensity sports is crucial prior to definitive intervention. Post-operative surveillance includes serial imaging to verify graft or reimplantation patency. Long-term cardiology follow-up ensures monitoring for rhythm disturbances and ischemic symptoms.}}",
+  "prognosis": "{{Prognosis varies dramatically based on the specific anatomical subtype and treatment status. Uncorrected high-risk anomalies carry a substantial risk of sudden cardiac death during exertion. Early surgical intervention significantly improves long-term survival and eliminates high-risk ischemic events.}}",
+  "notes": "{{Anomalous left coronary artery arising from the pulmonary artery requires urgent surgical repair in infancy. Exercise restriction is critical while awaiting surgical evaluation. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Embryological Malformation",
+    "Ostial Misplacement",
+    "Vascular Patterning"
+   ],
+   "clinical": [
+    "Exertional Syncope",
+    "Sudden Death Risk",
+    "Interarterial Course"
+   ],
+   "diagnosis": [
+    "Computed Tomography",
+    "Magnetic Resonance",
+    "Coronary Angiography"
+   ],
+   "treatment": [
+    "Surgical Reimplantation",
+    "Coronary Bypass",
+    "Activity Restriction"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP3-subclavian-steal-syndrome",
+  "name": "Subclavian steal syndrome",
+  "etiology": [
+   "{{Atherosclerotic subclavian artery stenosis}}",
+   "{{Takayasu arteritis}}",
+   "{{Thoracic outlet compression or surgical repair sequelae}}"
+  ],
+  "pathogenesis": "{{Severe stenosis or occlusion of the proximal subclavian artery reduces perfusion pressure distal to the obstruction. When metabolic demand in the ipsilateral upper extremity increases, blood is retrogradely siphoned from the ipsilateral vertebral artery away from the posterior cerebral circulation. This hemodynamic reversal compromises basilar and posterior cerebral perfusion, precipitating transient neurological ischemia during arm exertion.}}",
+  "morphology": "{{Vascular examination typically demonstrates atheromatous plaque with luminal narrowing or complete occlusion proximal to the vertebral artery origin. Histopathology in non-atherosclerotic cases reveals chronic granulomatous panarteritis with media disruption in Takayasu arteritis. Distal arterial beds typically exhibit compensatory dilatation with preserved wall architecture.}}",
+  "clinicalFeatures": "{{Patients present with exercise-induced arm claudication, paresthesias, and coolness of the affected upper extremity. Neurological manifestations include episodic vertigo, diplopia, ataxia, syncope, and visual field defects triggered by vigorous arm movement. Physical examination reveals asymmetric upper extremity blood pressure, delayed or diminished radial pulses, and a supraclavicular bruit.}}",
+  "diagnosis": "{{Duplex ultrasonography identifies flow reversal within the ipsilateral vertebral artery, often accentuated by cuff-induced reactive hyperaemia. Computed tomography angiography or magnetic resonance angiography delineates the proximal subclavian stenosis and collateral vascular pathways. Diagnostic catheter angiography remains the definitive modality for planning endovascular revascularization.}}",
+  "treatment": "{{Percutaneous transluminal angioplasty with primary stenting serves as the preferred intervention for symptomatic proximal stenosis. Surgical bypass, such as carotid-subclavian bypass or transposition, is indicated when endovascular approaches fail or are anatomically unsuitable. Medical therapy includes antiplatelet agents such as aspirin or clopidogrel and high-potency statins to arrest atheroma progression.}}",
+  "management": "{{Patients require routine vascular surveillance with duplex ultrasound to confirm stent patency and assess for in-stent restenosis. Comprehensive cardiovascular risk factor reduction entails smoking cessation, blood pressure control, and optimized glycemic management. Urgent specialist evaluation is warranted if recurrent vertebrobasilar symptoms or progressive limb ischemia develop.}}",
+  "prognosis": "{{Prognosis following successful endovascular or surgical revascularization is generally excellent, with rapid resolution of ischemic symptoms. Long-term outcomes are predominantly dictated by the extent of concomitant systemic atherosclerotic disease in coronary and carotid territories. In-stent restenosis rates remain low with appropriate antiplatelet therapy and rigorous risk-factor modification.}}",
+  "notes": "{{Subclavian steal phenomenon describes the hemodynamic reversal observed on imaging without accompanying neurological symptoms, whereas subclavian steal syndrome denotes the presence of symptomatic cerebral hypoperfusion. Distinction between the two is vital to prevent unnecessary invasive interventions in asymptomatic individuals. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Atherosclerotic Stenosis",
+    "Large Vessel Vasculitis",
+    "Thoracic Outlet Compression"
+   ],
+   "clinical": [
+    "Arm Claudication",
+    "Vertebrobasilar Symptoms",
+    "Blood Pressure Discrepancy"
+   ],
+   "diagnosis": [
+    "Duplex Ultrasonography",
+    "Computed Tomography Angiography",
+    "Catheter Angiography"
+   ],
+   "treatment": [
+    "Endovascular Stenting",
+    "Carotid Subclavian Bypass",
+    "Antiplatelet Therapy"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP3-lipedema",
+  "name": "Lipedema",
+  "etiology": [
+   "{{Familial genetic predisposition}}",
+   "{{Hormonal fluctuations during female endocrine transitions}}",
+   "{{Microvascular and lymphatic vessel fragility}}"
+  ],
+  "pathogenesis": "{{Abnormal symmetric deposition of subcutaneous adipose tissue occurs predominantly in the lower extremities, driven by estrogen-mediated adipogenesis and microvascular dysfunction. Increased capillary fragility and permeability lead to chronic interstitial fluid accumulation, microangiopathy, and secondary mechanical lymphatic vessel dysfunction. Progressive adipocyte hypertrophy and local tissue hypoxia foster chronic low-grade inflammation, fibrous tissue deposition, and neuropathic hyperalgesia.}}",
+  "morphology": "{{Biopsies demonstrate hypertrophic subcutaneous adipocytes surrounded by crown-like structures of infiltrating macrophages and extensive interstitial fibrosis. The dermal microvasculature shows capillary dilatation, microaneurysms, and vessel wall thickening. The dermal and subcutaneous architecture reveals intact foot dermis with a distinct demarcation cuff above the malleoli.}}",
+  "clinicalFeatures": "{{Patients present with bilateral, symmetrical enlargement of the buttocks and legs with characteristic sparing of the feet, creating an abrupt cuff above the ankles. The affected areas are exquisitely tender to palpation, feel nodular or lobular, and bruise easily following trivial trauma. Unlike lymphedema, the Stemmer sign is negative, and the swelling does not pit significantly or resolve with simple elevation.}}",
+  "diagnosis": "{{Diagnosis is clinical and established through detailed history and physical examination demonstrating symmetric disproportional fat distribution with foot sparing. High-resolution ultrasonography identifies increased subcutaneous thickness with a homogenous hypoechoic dermal layer and absence of lymphedematous fluid channels. Lymphoscintigraphy may be utilized in advanced stages to exclude primary lymphedema or evaluate secondary lipolymphedema.}}",
+  "treatment": "{{Specialized tumescent or water-assisted liposuction represents the definitive surgical technique to debulk pathologic adipose tissue while sparing lymphatic vessels. Conservative management centers on complex decongestive therapy, including manual lymphatic drainage and custom flat-knit compression garments. Analgesia targeting neuropathic pain mechanisms can be considered, though conventional analgesics often offer limited relief.}}",
+  "management": "{{Long-term care involves regular follow-up with specialized lymphoedema therapists and nutritional guidance focusing on anti-inflammatory dietary patterns. Weight-bearing physical activities in water, such as aquatic therapy, provide natural hydrostatic compression and preserve mobility. Psychosocial support and counseling are crucial components due to the profound psychological distress and body image impairment associated with the disorder.}}",
+  "prognosis": "{{Lipedema is a chronic progressive condition that does not respond to standard caloric restriction or bariatric surgery alone. Early diagnosis and intervention with decongestive measures can prevent progression to debilitating lipolymphedema and mobility impairment. Surgical debulking often yields sustained reductions in pain, bruising, and extremity volume, significantly enhancing quality of life.}}",
+  "notes": "{{Lipedema is frequently misdiagnosed as simple obesity or primary lymphedema, leading to inappropriate therapies and delayed care. Key distinguishing features include foot sparing, bruising tendency, and bilateral hypersensitivity to touch. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Genetic Predisposition",
+    "Estrogen Fluctuations",
+    "Microvascular Fragility"
+   ],
+   "clinical": [
+    "Symmetric Limb Enlargement",
+    "Foot Sparing",
+    "Tissue Tenderness"
+   ],
+   "diagnosis": [
+    "Clinical Examination",
+    "High Resolution Ultrasound",
+    "Negative Stemmer Sign"
+   ],
+   "treatment": [
+    "Tumescent Liposuction",
+    "Complex Decongestive Therapy",
+    "Compression Garments"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP3-pacemaker-syndrome",
+  "name": "Pacemaker syndrome",
+  "etiology": [
+   "{{Ventricular single chamber pacing mode}}",
+   "{{Ventriculoatrial retrograde conduction}}",
+   "{{Loss of physiological atrioventricular synchrony}}"
+  ],
+  "pathogenesis": "{{Asynchronous ventricular pacing leads to the loss of coordinated atrial contraction preceding ventricular systole, eliminating the atrial contribution to cardiac output. In the presence of retrograde ventriculoatrial conduction, ventricular depolarization induces atrial contraction against closed atrioventricular valves. This generates cannon waves, elevated venous pressures, non-physiological release of atrial natriuretic peptide, and inappropriate systemic vasodepressor reflexes. The net effect is systemic hypoperfusion and symptomatic venous congestion.}}",
+  "morphology": "{{Cardiac morphology generally reflects the patient's underlying structural disease, such as ischemic or dilated cardiomyopathy, rather than changes unique to the syndrome. Over time, persistent dyssynchronous pacing can induce left atrial enlargement and eccentric left ventricular remodeling. Histological evaluation shows myocyte hypertrophy and interstitial fibrosis typical of underlying conduction disease.}}",
+  "clinicalFeatures": "{{Patients describe profound fatigue, lightheadedness, exertional dyspnea, and episodic presyncope or syncope following pacemaker implantation. Physical findings include fluctuating systemic blood pressures, neck vein pulsations with prominent cannon waves, and variable heart sounds. Severe manifestations involve signs of congestive heart failure, such as pulmonary crackles, peripheral oedema, and right upper quadrant abdominal fullness.}}",
+  "diagnosis": "{{The diagnosis is confirmed by correlating clinical symptoms with electrocardiographic evidence of ventricular pacing devoid of physiological atrioventricular coupling. Noninvasive hemodynamic testing demonstrates a marked drop in systolic blood pressure during ventricular pacing compared to intrinsic rhythm or dual-chamber pacing. Echocardiography reveals absent or suboptimal atrial filling velocity and reversal of flow in the pulmonary and hepatic veins.}}",
+  "treatment": "{{The definitive treatment is reprogramming the pacing modality or upgrading the hardware to restore physiological atrioventricular synchrony. Upgrading from a single-chamber ventricular system to a dual-chamber or biventricular pacing system effectively eliminates the syndrome. Temporary pharmacological support with inotropic agents or diuretics may be used while awaiting device revision if acute heart failure ensues.}}",
+  "management": "{{Post-revision follow-up requires device interrogation to optimize atrioventricular delay intervals and ensure adequate ventricular sensing and pacing thresholds. Clinicians should evaluate for retrograde ventriculoatrial conduction during routine pacemaker checks. Long-term surveillance focuses on symptoms of heart failure and assessing pacing percentage to minimize unnecessary ventricular stimulation.}}",
+  "prognosis": "{{Prognosis is generally favorable once physiological atrioventricular synchrony is restored, with rapid resolution of hemodynamic and neurological symptoms. Failure to recognize the syndrome can lead to chronic functional decline, worsening heart failure, and increased hospitalization rates. Long-term survival depends primarily on the severity of the patient's underlying structural heart disease.}}",
+  "notes": "{{Although most classically associated with single-chamber ventricular pacing, pacemaker syndrome can also occur in dual-chamber pacing when programmed atrioventricular delays are excessively long. Maintaining a high index of suspicion in newly paced patients with unexplained fatigue is essential. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Single Chamber Pacing",
+    "Retrograde Conduction",
+    "Atrioventricular Dyssynchrony"
+   ],
+   "clinical": [
+    "Cannon Venous Waves",
+    "Exertional Presyncope",
+    "Blood Pressure Fluctuation"
+   ],
+   "diagnosis": [
+    "Pacemaker Interrogation",
+    "Electrocardiography",
+    "Echocardiographic Hemodynamics"
+   ],
+   "treatment": [
+    "Dual Chamber Upgrade",
+    "Device Reprogramming",
+    "Diuretic Therapy"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP3-pericardial-effusion",
+  "name": "Pericardial effusion",
+  "etiology": [
+   "{{Acute or recurrent pericarditis}}",
+   "{{Malignant pericardial metastases}}",
+   "{{Uraemia or autoimmune connective tissue diseases}}"
+  ],
+  "pathogenesis": "{{Disruption of the equilibrium between pericardial fluid production and lymphatic drainage leads to abnormal fluid accumulation within the pericardial sac. As volume expands beyond the reserve volume, intrapericardial pressure rises steeply, compressing the thin-walled cardiac chambers. Impaired diastolic filling of the ventricles diminishes stroke volume and cardiac output, potentially culminating in life-threatening cardiac tamponade.}}",
+  "morphology": "{{Grossly, the pericardial sac is distended with serous, serosanguinous, purulent, or frankly haemorrhagic fluid depending on the inciting pathology. Cytological and histological examination of the pericardium may reveal fibrinous exudates, chronic lymphocytic infiltration, or malignant cells forming micro-aggregates. In chronic cases, the parietal pericardium undergoes fibrous thickening with collagenous deposition.}}",
+  "clinicalFeatures": "{{Small effusions are frequently asymptomatic and detected incidentally on cardiac imaging. When symptomatic, patients describe dull substernal chest fullness, pleuritic chest pain, orthopnea, and progressive exertional dyspnea. Physical examination may reveal distant heart sounds, friction rub, elevated jugular venous pressure, and, in tamponade, the classic pulsus paradoxus and arterial hypotension.}}",
+  "diagnosis": "{{Transthoracic echocardiography is the primary imaging modality, identifying an echo-free space around the heart and evaluating for chamber collapse indicative of tamponade. An electrocardiogram often demonstrates electrical alternans and generalized low voltage across limb and precordial leads. Chest radiography may reveal an enlarged, globular water-bottle cardiac silhouette, while diagnostic pericardiocentesis provides fluid for biochemistry, cytology, and microbiological cultures.}}",
+  "treatment": "{{Hemodynamically compromised patients with tamponade require emergent percutaneous pericardiocentesis or surgical subxiphoid pericardiotomy. For non-emergent inflammatory effusions, anti-inflammatory therapy with nonsteroidal anti-inflammatory drugs and colchicine is standard. Corticosteroids are reserved for refractory autoimmune causes or specific contraindications to nonsteroidal agents, alongside targeted treatment of underlying malignancy or uraemia.}}",
+  "management": "{{Serial echocardiographic monitoring is essential to detect re-accumulation or early signs of hemodynamic compromise. Patients treated conservatively should avoid strenuous physical activity until inflammation and effusion resolve. Chronic or recurrent large effusions may warrant the creation of a pericardial window or definitive pericardiectomy.}}",
+  "prognosis": "{{Prognosis varies substantially based on the underlying etiology, with idiopathic and viral cases carrying a generally benign course. In contrast, neoplastic effusions portend a poor overall prognosis with a high risk of recurrence. Rapid identification and drainage of tamponade yield immediate hemodynamic recovery and prevent fatal cardiovascular collapse.}}",
+  "notes": "{{The rate of fluid accumulation is a more critical determinant of cardiac tamponade than the absolute volume, as rapid accumulation overwhelms pericardial compliance. Always evaluate for right atrial systolic collapse and right ventricular diastolic collapse on echocardiography. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Infectious Pericarditis",
+    "Malignant Metastasis",
+    "Autoimmune Disease"
+   ],
+   "clinical": [
+    "Muffled Heart Sounds",
+    "Pulsus Paradoxus",
+    "Exertional Dyspnea"
+   ],
+   "diagnosis": [
+    "Transthoracic Echocardiography",
+    "Electrical Alternans",
+    "Pericardial Fluid Analysis"
+   ],
+   "treatment": [
+    "Pericardiocentesis",
+    "Colchicine Therapy",
+    "Pericardial Window"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP3-pericardial-effusion-PAEDS",
+  "name": "Pericardial effusion",
+  "etiology": [
+   "{{Acute or recurrent pericarditis}}",
+   "{{Malignant pericardial metastases}}",
+   "{{Uraemia or autoimmune connective tissue diseases}}"
+  ],
+  "pathogenesis": "{{Disruption of the equilibrium between pericardial fluid production and lymphatic drainage leads to abnormal fluid accumulation within the pericardial sac. As volume expands beyond the reserve volume, intrapericardial pressure rises steeply, compressing the thin-walled cardiac chambers. Impaired diastolic filling of the ventricles diminishes stroke volume and cardiac output, potentially culminating in life-threatening cardiac tamponade.}}",
+  "morphology": "{{Grossly, the pericardial sac is distended with serous, serosanguinous, purulent, or frankly haemorrhagic fluid depending on the inciting pathology. Cytological and histological examination of the pericardium may reveal fibrinous exudates, chronic lymphocytic infiltration, or malignant cells forming micro-aggregates. In chronic cases, the parietal pericardium undergoes fibrous thickening with collagenous deposition.}}",
+  "clinicalFeatures": "{{Small effusions are frequently asymptomatic and detected incidentally on cardiac imaging. When symptomatic, patients describe dull substernal chest fullness, pleuritic chest pain, orthopnea, and progressive exertional dyspnea. Physical examination may reveal distant heart sounds, friction rub, elevated jugular venous pressure, and, in tamponade, the classic pulsus paradoxus and arterial hypotension.}}",
+  "diagnosis": "{{Transthoracic echocardiography is the primary imaging modality, identifying an echo-free space around the heart and evaluating for chamber collapse indicative of tamponade. An electrocardiogram often demonstrates electrical alternans and generalized low voltage across limb and precordial leads. Chest radiography may reveal an enlarged, globular water-bottle cardiac silhouette, while diagnostic pericardiocentesis provides fluid for biochemistry, cytology, and microbiological cultures.}}",
+  "treatment": "{{Hemodynamically compromised patients with tamponade require emergent percutaneous pericardiocentesis or surgical subxiphoid pericardiotomy. For non-emergent inflammatory effusions, anti-inflammatory therapy with nonsteroidal anti-inflammatory drugs and colchicine is standard. Corticosteroids are reserved for refractory autoimmune causes or specific contraindications to nonsteroidal agents, alongside targeted treatment of underlying malignancy or uraemia.}}",
+  "management": "{{Serial echocardiographic monitoring is essential to detect re-accumulation or early signs of hemodynamic compromise. Patients treated conservatively should avoid strenuous physical activity until inflammation and effusion resolve. Chronic or recurrent large effusions may warrant the creation of a pericardial window or definitive pericardiectomy.}}",
+  "prognosis": "{{Prognosis varies substantially based on the underlying etiology, with idiopathic and viral cases carrying a generally benign course. In contrast, neoplastic effusions portend a poor overall prognosis with a high risk of recurrence. Rapid identification and drainage of tamponade yield immediate hemodynamic recovery and prevent fatal cardiovascular collapse.}}",
+  "notes": "{{The rate of fluid accumulation is a more critical determinant of cardiac tamponade than the absolute volume, as rapid accumulation overwhelms pericardial compliance. Always evaluate for right atrial systolic collapse and right ventricular diastolic collapse on echocardiography. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Infectious Pericarditis",
+    "Malignant Metastasis",
+    "Autoimmune Disease"
+   ],
+   "clinical": [
+    "Muffled Heart Sounds",
+    "Pulsus Paradoxus",
+    "Exertional Dyspnea"
+   ],
+   "diagnosis": [
+    "Transthoracic Echocardiography",
+    "Electrical Alternans",
+    "Pericardial Fluid Analysis"
+   ],
+   "treatment": [
+    "Pericardiocentesis",
+    "Colchicine Therapy",
+    "Pericardial Window"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP3-left-ventricular-noncompaction",
+  "name": "Left ventricular noncompaction",
+  "etiology": [
+   "{{Mutations in sarcomeric or cytoskeletal genes}}",
+   "{{Mitochondrial or neuromuscular genetic disorders}}",
+   "{{Arrest of embryonic endomyocardial morphogenesis}}"
+  ],
+  "pathogenesis": "{{During early embryonic cardiac development, myocardial compaction fails to progress normally from the epicardium to the endocardium. This developmental arrest leaves a persistent meshwork of prominent myocardial trabeculations and deep intertrabecular recesses in direct communication with the left ventricular cavity. The structural abnormality causes impaired subendocardial microcirculation, progressive systolic and diastolic dysfunction, intracavitary thrombus formation, and ventricular arrhythmogenesis.}}",
+  "morphology": "{{Gross pathology reveals a characteristic two-layered myocardium composed of a thin, compacted epicardial layer and a markedly thickened, noncompacted endocardial layer. The apical and lateral segments of the left ventricle display prominent, branching hypertrabeculations with deep recesses lined by endothelium. Histologically, there is myocyte hypertrophy, interstitial fibrosis, and focal endomyocardial fibroelastosis without underlying inflammatory infiltrates.}}",
+  "clinicalFeatures": "{{Clinical presentation is heterogeneous, ranging from asymptomatic individuals identified on screening to patients with end-stage heart failure. Common symptoms include exertional dyspnea, orthopnea, fatigue, palpitations, and syncope due to ventricular tachyarrhythmias. Thromboembolic events, including stroke, transient ischemic attack, or mesenteric ischemia, represent severe complications arising from blood stasis in intertrabecular recesses.}}",
+  "diagnosis": "{{Echocardiography is the initial diagnostic modality, demonstrating deep perfused intertrabecular recesses and an elevated ratio of noncompacted to compacted myocardium at end-systole. Cardiac magnetic resonance imaging provides definitive structural assessment, using specialized criteria at end-diastole to confirm the diagnosis. Ambulatory electrocardiographic monitoring is required to identify subclinical ventricular arrhythmias, and comprehensive genetic testing should be offered.}}",
+  "treatment": "{{Management of heart failure follows established guideline-directed therapy including beta-blockers, angiotensin receptor-neprilysin inhibitors, and mineralocorticoid receptor antagonists. Anticoagulation with direct oral anticoagulants or warfarin is indicated in patients with ventricular dysfunction, atrial fibrillation, or prior thromboembolism. Implantation of an implantable cardioverter-defibrillator is recommended for primary or secondary prevention of sudden cardiac death in high-risk individuals.}}",
+  "management": "{{Patients require serial echocardiographic or magnetic resonance monitoring to track ventricular dimensions and ejection fraction over time. Cascade clinical and genetic screening of first-degree family members is strongly recommended to identify early asymptomatic disease. Advanced stages with refractory heart failure may require cardiac resynchronization therapy, ventricular assist devices, or cardiac transplantation.}}",
+  "prognosis": "{{Prognosis is primarily governed by the severity of left ventricular systolic impairment and the presence of ventricular arrhythmias. Patients with preserved ventricular function often remain asymptomatic with a favorable long-term course under surveillance. Conversely, those presenting with overt heart failure or complex ventricular tachyarrhythmias face higher risks of cardiovascular mortality and sudden cardiac death.}}",
+  "notes": "{{Care must be taken to distinguish left ventricular noncompaction from normal physiological hypertrabeculation, which is frequently observed in elite athletes or during pregnancy. Diagnostic overcall can be minimized by relying on multiparametric imaging and genetic context. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Sarcomeric Gene Mutation",
+    "Developmental Arrest",
+    "Mitochondrial Disorder"
+   ],
+   "clinical": [
+    "Congestive Heart Failure",
+    "Ventricular Tachyarrhythmia",
+    "Systemic Thromboembolism"
+   ],
+   "diagnosis": [
+    "Echocardiography",
+    "Cardiac Magnetic Resonance",
+    "Genetic Testing"
+   ],
+   "treatment": [
+    "Guideline Heart Failure Therapy",
+    "Systemic Anticoagulation",
+    "Cardioverter Defibrillator"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP3-left-ventricular-noncompaction-PAEDS",
+  "name": "Left ventricular noncompaction",
+  "etiology": [
+   "{{Mutations in sarcomeric or cytoskeletal genes}}",
+   "{{Mitochondrial or neuromuscular genetic disorders}}",
+   "{{Arrest of embryonic endomyocardial morphogenesis}}"
+  ],
+  "pathogenesis": "{{During early embryonic cardiac development, myocardial compaction fails to progress normally from the epicardium to the endocardium. This developmental arrest leaves a persistent meshwork of prominent myocardial trabeculations and deep intertrabecular recesses in direct communication with the left ventricular cavity. The structural abnormality causes impaired subendocardial microcirculation, progressive systolic and diastolic dysfunction, intracavitary thrombus formation, and ventricular arrhythmogenesis.}}",
+  "morphology": "{{Gross pathology reveals a characteristic two-layered myocardium composed of a thin, compacted epicardial layer and a markedly thickened, noncompacted endocardial layer. The apical and lateral segments of the left ventricle display prominent, branching hypertrabeculations with deep recesses lined by endothelium. Histologically, there is myocyte hypertrophy, interstitial fibrosis, and focal endomyocardial fibroelastosis without underlying inflammatory infiltrates.}}",
+  "clinicalFeatures": "{{Clinical presentation is heterogeneous, ranging from asymptomatic individuals identified on screening to patients with end-stage heart failure. Common symptoms include exertional dyspnea, orthopnea, fatigue, palpitations, and syncope due to ventricular tachyarrhythmias. Thromboembolic events, including stroke, transient ischemic attack, or mesenteric ischemia, represent severe complications arising from blood stasis in intertrabecular recesses.}}",
+  "diagnosis": "{{Echocardiography is the initial diagnostic modality, demonstrating deep perfused intertrabecular recesses and an elevated ratio of noncompacted to compacted myocardium at end-systole. Cardiac magnetic resonance imaging provides definitive structural assessment, using specialized criteria at end-diastole to confirm the diagnosis. Ambulatory electrocardiographic monitoring is required to identify subclinical ventricular arrhythmias, and comprehensive genetic testing should be offered.}}",
+  "treatment": "{{Management of heart failure follows established guideline-directed therapy including beta-blockers, angiotensin receptor-neprilysin inhibitors, and mineralocorticoid receptor antagonists. Anticoagulation with direct oral anticoagulants or warfarin is indicated in patients with ventricular dysfunction, atrial fibrillation, or prior thromboembolism. Implantation of an implantable cardioverter-defibrillator is recommended for primary or secondary prevention of sudden cardiac death in high-risk individuals.}}",
+  "management": "{{Patients require serial echocardiographic or magnetic resonance monitoring to track ventricular dimensions and ejection fraction over time. Cascade clinical and genetic screening of first-degree family members is strongly recommended to identify early asymptomatic disease. Advanced stages with refractory heart failure may require cardiac resynchronization therapy, ventricular assist devices, or cardiac transplantation.}}",
+  "prognosis": "{{Prognosis is primarily governed by the severity of left ventricular systolic impairment and the presence of ventricular arrhythmias. Patients with preserved ventricular function often remain asymptomatic with a favorable long-term course under surveillance. Conversely, those presenting with overt heart failure or complex ventricular tachyarrhythmias face higher risks of cardiovascular mortality and sudden cardiac death.}}",
+  "notes": "{{Care must be taken to distinguish left ventricular noncompaction from normal physiological hypertrabeculation, which is frequently observed in elite athletes or during pregnancy. Diagnostic overcall can be minimized by relying on multiparametric imaging and genetic context. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Sarcomeric Gene Mutation",
+    "Developmental Arrest",
+    "Mitochondrial Disorder"
+   ],
+   "clinical": [
+    "Congestive Heart Failure",
+    "Ventricular Tachyarrhythmia",
+    "Systemic Thromboembolism"
+   ],
+   "diagnosis": [
+    "Echocardiography",
+    "Cardiac Magnetic Resonance",
+    "Genetic Testing"
+   ],
+   "treatment": [
+    "Guideline Heart Failure Therapy",
+    "Systemic Anticoagulation",
+    "Cardioverter Defibrillator"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP3-kounis-syndrome",
+  "name": "Kounis syndrome",
+  "etiology": [
+   "{{Hymenoptera stings and environmental envenomation}}",
+   "{{Hypersensitivity to antibiotics, analgesics, or iodinated contrast}}",
+   "{{Food allergies or mechanical hypersensitivity triggers}}"
+  ],
+  "pathogenesis": "{{Exposure to an allergen triggers massive mast cell and basophil degranulation via immunoglobulin E or non-immune complement activation. Released inflammatory mediators, including histamine, leukotrienes, platelet-activating factor, and neutral proteases like tryptase and chymase, act on coronary vascular smooth muscle. This induces profound coronary artery vasospasm, acute plaque rupture, or stent thrombosis, leading to secondary myocardial ischemia or infarction.}}",
+  "morphology": "{{Coronary histopathology in fatal cases demonstrates intense mast cell and eosinophilic infiltration in the adventitia, media, and perivascular spaces of epicardial arteries. The coronary arteries may show pure functional spasm without atheroma, plaque erosion with localized thrombus, or acute intrastent thrombotic occlusion depending on the variant. Myocardial tissue exhibits acute ischemic contraction band necrosis with interstitial oedema.}}",
+  "clinicalFeatures": "{{Patients present with an acute allergic reaction accompanied simultaneously by acute coronary syndrome symptoms. Manifestations include pruritus, urticaria, angioedema, diaphoresis, retrosternal chest pain, dyspnea, and presyncope. Physical examination may reveal severe anaphylactic hypotension, wheezing, tachycardia, and signs of acute cardiac pump failure.}}",
+  "diagnosis": "{{Electrocardiography demonstrates transient ST-segment elevations, depressions, or T-wave inversions corresponding to the affected coronary territory. Cardiac biomarkers, such as cardiac troponin, are elevated when myocardial necrosis ensues, alongside marked spikes in serum tryptase and histamine levels. Coronary angiography differentiates between pure vasospasm in normal vessels, culprit plaque rupture, or in-stent thrombosis.}}",
+  "treatment": "{{Management necessitates treating the hypersensitivity reaction while reversing coronary vasospasm and myocardial ischemia. Intravenous fluids, corticosteroids, and antihistamines are administered alongside vasodilators like nitrates and calcium channel blockers for coronary spasm. Intramuscular adrenaline must be used judiciously with close cardiac monitoring, as it can potentially aggravate coronary vasospasm and induce malignant arrhythmias.}}",
+  "management": "{{Continuous hemodynamic and cardiac rhythm monitoring in an intensive care setting is mandatory until clinical stability is achieved. Post-acute management involves formal allergist evaluation with skin testing or specific immunoglobulin E assays to identify the offending allergen. Patients must receive education on strict allergen avoidance and prescription of an emergency adrenaline auto-injector.}}",
+  "prognosis": "{{Prognosis is generally excellent for patients with type one variant involving pure vasospasm once the allergic trigger is removed and spasm is reversed. Type two and three variants, involving preexisting coronary disease or stent thrombosis, carry higher morbidity and risk of myocardial infarction. Recurrent episodes can occur upon re-exposure to the specific inciting allergen.}}",
+  "notes": "{{Three variants are recognized: type one occurs in normal coronaries via vasospasm, type two occurs with preexisting atheroma leading to plaque rupture, and type three involves stent thrombosis with eosinophilic and mast cell infiltrate. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Drug Hypersensitivity",
+    "Hymenoptera Sting",
+    "Food Allergen"
+   ],
+   "clinical": [
+    "Anginal Chest Pain",
+    "Urticaria And Angioedema",
+    "Anaphylactic Shock"
+   ],
+   "diagnosis": [
+    "Serum Tryptase Level",
+    "Electrocardiography",
+    "Coronary Angiography"
+   ],
+   "treatment": [
+    "Antihistamines And Steroids",
+    "Coronary Vasodilators",
+    "Cautious Adrenaline"
+   ]
+  },
+  "population": "adult"
  }
 ]
