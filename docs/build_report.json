@@ -2,29 +2,29 @@
  "repairs": {
   "adult_exact_duplicates_dropped": 0,
   "paediatrics_json": {
-   "records": 1181,
+   "records": 1286,
    "note": "clean JSON source; no repair step"
   },
   "condition_facet_canonicalisation": {
    "etiology": {
-    "values_before": 4720,
-    "values_after": 4469,
-    "variants_merged": 251
+    "values_before": 5074,
+    "values_after": 4804,
+    "variants_merged": 270
    },
    "clinical": {
-    "values_before": 4907,
-    "values_after": 4588,
-    "variants_merged": 319
+    "values_before": 5170,
+    "values_after": 4839,
+    "variants_merged": 331
    },
    "diagnosis": {
-    "values_before": 3895,
-    "values_after": 3641,
-    "variants_merged": 254
+    "values_before": 4137,
+    "values_after": 3868,
+    "variants_merged": 269
    },
    "treatment": {
-    "values_before": 3792,
-    "values_after": 3493,
-    "variants_merged": 299
+    "values_before": 4030,
+    "values_after": 3717,
+    "variants_merged": 313
    }
   },
   "pharma_json": {
@@ -39,23 +39,23 @@
  },
  "counts": {
   "organisms": 405,
-  "adult_records": 2052,
-  "paediatric_records": 1181,
-  "paediatric_matched_to_adult": 818,
+  "adult_records": 2191,
+  "paediatric_records": 1286,
+  "paediatric_matched_to_adult": 902,
   "drugs": 1170,
   "drug_classes": 691,
   "structured_paeds_drug_edges": 490,
   "structured_organism_condition_edges": 709,
-  "inline_links": 56090,
+  "inline_links": 58023,
   "ambiguous_aliases_dropped": 85,
   "paths": {
-   "phases": 10667,
-   "attrs": 57869,
-   "summaries": 46938,
-   "steps": 36271,
-   "sources": 48096,
-   "doses": 19225,
-   "child_steps": 10010,
+   "phases": 11438,
+   "attrs": 61917,
+   "summaries": 50244,
+   "steps": 38806,
+   "sources": 51385,
+   "doses": 20434,
+   "child_steps": 10650,
    "findings": 1156
   }
  },
@@ -400,6 +400,34 @@
   },
   {
    "paediatric": [
+    "EXP6-rheumatic-mitral-stenosis-PAEDS Rheumatic mitral stenosis"
+   ],
+   "adult": "Rheumatic mitral stenosis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "EXP6-iron-overload-cardiomyopathy-PAEDS Iron overload cardiomyopathy"
+   ],
+   "adult": "Iron overload cardiomyopathy",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "EXP6-coronary-artery-aneurysm-PAEDS Coronary artery aneurysm"
+   ],
+   "adult": "Coronary artery aneurysm",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "EXP6-pneumopericardium-PAEDS Pneumopericardium"
+   ],
+   "adult": "Pneumopericardium",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
     "CNS7 Status Epilepticus"
    ],
    "adult": "Status Epilepticus",
@@ -649,6 +677,41 @@
     "EXP5-cerebral-cavernous-malformation-PAEDS Cerebral cavernous malformation"
    ],
    "adult": "Cerebral cavernous malformation",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "EXP6-tuberculous-arachnoiditis-PAEDS Tuberculous arachnoiditis"
+   ],
+   "adult": "Tuberculous arachnoiditis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "EXP6-spinal-tuberculoma-PAEDS Spinal tuberculoma"
+   ],
+   "adult": "Spinal tuberculoma",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "EXP6-cerebral-schistosomiasis-PAEDS Cerebral schistosomiasis"
+   ],
+   "adult": "Cerebral schistosomiasis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "EXP6-spinal-schistosomiasis-PAEDS Spinal schistosomiasis"
+   ],
+   "adult": "Spinal schistosomiasis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "EXP6-cavernous-sinus-thrombosis-PAEDS Cavernous sinus thrombosis"
+   ],
+   "adult": "Cavernous sinus thrombosis",
    "by": "name/abbreviation"
   },
   {
@@ -984,6 +1047,27 @@
   },
   {
    "paediatric": [
+    "EXP6-niemann-pick-disease-PAEDS Niemann-Pick disease"
+   ],
+   "adult": "Niemann-Pick disease",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "EXP6-adrenal-haemorrhage-PAEDS Adrenal haemorrhage"
+   ],
+   "adult": "Adrenal haemorrhage",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "EXP6-vitamin-d-intoxication-PAEDS Vitamin D intoxication"
+   ],
+   "adult": "Vitamin D intoxication",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
     "NUT5 Iron Deficiency Anemia",
     "HEME17 Iron Deficiency Anemia"
    ],
@@ -1135,6 +1219,27 @@
     "EXP5-ergotism-PAEDS Ergotism"
    ],
    "adult": "Ergotism",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "EXP6-undernutrition-PAEDS Undernutrition"
+   ],
+   "adult": "Undernutrition",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "EXP6-xerophthalmia-PAEDS Xerophthalmia"
+   ],
+   "adult": "Xerophthalmia",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "EXP6-starvation-PAEDS Starvation"
+   ],
+   "adult": "Starvation",
    "by": "name/abbreviation"
   },
   {
@@ -3500,6 +3605,83 @@
   },
   {
    "paediatric": [
+    "EXP6-schistosoma-mansoni-infection-PAEDS Schistosoma mansoni infection"
+   ],
+   "adult": "Schistosoma mansoni infection",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "EXP6-schistosoma-haematobium-infection-PAEDS Schistosoma haematobium infection"
+   ],
+   "adult": "Schistosoma haematobium infection",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "EXP6-strongyloides-hyperinfection-syndrome-PAEDS Strongyloides hyperinfection syndrome"
+   ],
+   "adult": "Strongyloides hyperinfection syndrome",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "EXP6-plasmodium-malariae-malaria-PAEDS Plasmodium malariae malaria"
+   ],
+   "adult": "Plasmodium malariae malaria",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "EXP6-tick-borne-relapsing-fever-PAEDS Tick-borne relapsing fever"
+   ],
+   "adult": "Tick-borne relapsing fever",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "EXP6-trichuris-infection-PAEDS Trichuris infection"
+   ],
+   "adult": "Trichuris infection",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "EXP6-fasciolopsiasis-PAEDS Fasciolopsiasis"
+   ],
+   "adult": "Fasciolopsiasis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "EXP6-alveolar-echinococcosis-PAEDS Alveolar echinococcosis"
+   ],
+   "adult": "Alveolar echinococcosis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "EXP6-cyclosporiasis-PAEDS Cyclosporiasis"
+   ],
+   "adult": "Cyclosporiasis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "EXP6-trichinellosis-PAEDS Trichinellosis"
+   ],
+   "adult": "Trichinellosis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "EXP6-rhinosporidiosis-PAEDS Rhinosporidiosis"
+   ],
+   "adult": "Rhinosporidiosis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
     "GIT1 Gastroesophageal Reflux Disease (GERD)"
    ],
    "adult": "Gastroesophageal Reflux Disease (GERD) / Reflux Esophagitis",
@@ -3811,6 +3993,27 @@
     "EXP5-bezoar-PAEDS Bezoar"
    ],
    "adult": "Bezoar",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "EXP6-tuberculous-peritonitis-PAEDS Tuberculous peritonitis"
+   ],
+   "adult": "Tuberculous peritonitis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "EXP6-hepatosplenic-schistosomiasis-PAEDS Hepatosplenic schistosomiasis"
+   ],
+   "adult": "Hepatosplenic schistosomiasis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "EXP6-hereditary-pancreatitis-PAEDS Hereditary pancreatitis"
+   ],
+   "adult": "Hereditary pancreatitis",
    "by": "name/abbreviation"
   },
   {
@@ -4243,6 +4446,55 @@
   },
   {
    "paediatric": [
+    "EXP6-hyperhaemolysis-syndrome-PAEDS Hyperhaemolysis syndrome"
+   ],
+   "adult": "Hyperhaemolysis syndrome",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "EXP6-delayed-haemolytic-transfusion-reaction-PAEDS Delayed haemolytic transfusion reaction"
+   ],
+   "adult": "Delayed haemolytic transfusion reaction",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "EXP6-catheter-related-thrombosis-PAEDS Catheter-related thrombosis"
+   ],
+   "adult": "Catheter-related thrombosis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "EXP6-haemoglobin-e-disease-PAEDS Haemoglobin E disease"
+   ],
+   "adult": "Haemoglobin E disease",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "EXP6-unstable-haemoglobin-disease-PAEDS Unstable haemoglobin disease"
+   ],
+   "adult": "Unstable haemoglobin disease",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "EXP6-dysfibrinogenaemia-PAEDS Dysfibrinogenaemia"
+   ],
+   "adult": "Dysfibrinogenaemia",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "EXP6-pseudothrombocytopenia-PAEDS Pseudothrombocytopenia"
+   ],
+   "adult": "Pseudothrombocytopenia",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
     "RESPA1 Allergic Rhinitis"
    ],
    "adult": "Allergic Rhinitis",
@@ -4488,6 +4740,48 @@
   },
   {
    "paediatric": [
+    "EXP6-tuberculous-empyema-PAEDS Tuberculous empyema"
+   ],
+   "adult": "Tuberculous empyema",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "EXP6-exercise-induced-bronchoconstriction-PAEDS Exercise-induced bronchoconstriction"
+   ],
+   "adult": "Exercise-induced bronchoconstriction",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "EXP6-ventilator-induced-lung-injury-PAEDS Ventilator-induced lung injury"
+   ],
+   "adult": "Ventilator-induced lung injury",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "EXP6-chemical-pneumonitis-PAEDS Chemical pneumonitis"
+   ],
+   "adult": "Chemical pneumonitis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "EXP6-pneumomediastinum-PAEDS Pneumomediastinum"
+   ],
+   "adult": "Pneumomediastinum",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "EXP6-phrenic-nerve-palsy-PAEDS Phrenic nerve palsy"
+   ],
+   "adult": "Phrenic nerve palsy",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
     "RHEUM1 Juvenile Idiopathic Arthritis (JIA) - Oligoarticular"
    ],
    "adult": "Juvenile Idiopathic Arthritis",
@@ -4644,6 +4938,13 @@
   },
   {
    "paediatric": [
+    "EXP6-tumour-necrosis-factor-receptor-associated-periodic-syndrome-PAEDS Tumour necrosis factor receptor-associated periodic syndrome"
+   ],
+   "adult": "Tumour necrosis factor receptor-associated periodic syndrome",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
     "EXP2-female-genital-mutilation-complications-PAEDS Female genital mutilation complications"
    ],
    "adult": "Female genital mutilation complications",
@@ -4661,6 +4962,13 @@
     "EXP3-paraphimosis-PAEDS Paraphimosis"
    ],
    "adult": "Paraphimosis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "EXP6-testicular-infarction-PAEDS Testicular infarction"
+   ],
+   "adult": "Testicular infarction",
    "by": "name/abbreviation"
   },
   {
@@ -4847,6 +5155,62 @@
   },
   {
    "paediatric": [
+    "EXP6-chronic-osteomyelitis-PAEDS Chronic osteomyelitis"
+   ],
+   "adult": "Chronic osteomyelitis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "EXP6-humeral-shaft-fracture-PAEDS Humeral shaft fracture"
+   ],
+   "adult": "Humeral shaft fracture",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "EXP6-patellar-fracture-PAEDS Patellar fracture"
+   ],
+   "adult": "Patellar fracture",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "EXP6-tibial-plateau-fracture-PAEDS Tibial plateau fracture"
+   ],
+   "adult": "Tibial plateau fracture",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "EXP6-boxer-fracture-PAEDS Boxer fracture"
+   ],
+   "adult": "Boxer fracture",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "EXP6-bennett-fracture-PAEDS Bennett fracture"
+   ],
+   "adult": "Bennett fracture",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "EXP6-ankle-dislocation-PAEDS Ankle dislocation"
+   ],
+   "adult": "Ankle dislocation",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "EXP6-lateral-collateral-ligament-injury-PAEDS Lateral collateral ligament injury"
+   ],
+   "adult": "Lateral collateral ligament injury",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
     "EXP1-renal-tubular-acidosis-PAEDS Renal tubular acidosis"
    ],
    "adult": "Renal tubular acidosis",
@@ -4994,6 +5358,20 @@
   },
   {
    "paediatric": [
+    "EXP6-post-renal-acute-kidney-injury-PAEDS Post-renal acute kidney injury"
+   ],
+   "adult": "Post-renal acute kidney injury",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "EXP6-complement-mediated-haemolytic-uraemic-syndrome-PAEDS Complement-mediated haemolytic uraemic syndrome"
+   ],
+   "adult": "Complement-mediated haemolytic uraemic syndrome",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
     "EXP1-perioral-dermatitis-PAEDS Perioral dermatitis"
    ],
    "adult": "Perioral dermatitis",
@@ -5088,6 +5466,34 @@
     "EXP5-eumycetoma-PAEDS Eumycetoma"
    ],
    "adult": "Eumycetoma",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "EXP6-actinomycetoma-PAEDS Actinomycetoma"
+   ],
+   "adult": "Actinomycetoma",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "EXP6-lupus-vulgaris-PAEDS Lupus vulgaris"
+   ],
+   "adult": "Lupus vulgaris",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "EXP6-scrofuloderma-PAEDS Scrofuloderma"
+   ],
+   "adult": "Scrofuloderma",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "EXP6-myiasis-PAEDS Myiasis"
+   ],
+   "adult": "Myiasis",
    "by": "name/abbreviation"
   },
   {
@@ -5246,6 +5652,34 @@
   },
   {
    "paediatric": [
+    "EXP6-tuberculous-otitis-media-PAEDS Tuberculous otitis media"
+   ],
+   "adult": "Tuberculous otitis media",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "EXP6-auricular-haematoma-PAEDS Auricular haematoma"
+   ],
+   "adult": "Auricular haematoma",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "EXP6-laryngeal-trauma-PAEDS Laryngeal trauma"
+   ],
+   "adult": "Laryngeal trauma",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "EXP6-septal-abscess-PAEDS Septal abscess"
+   ],
+   "adult": "Septal abscess",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
     "EXP1-myopia-PAEDS Myopia"
    ],
    "adult": "Myopia",
@@ -5309,6 +5743,27 @@
   },
   {
    "paediatric": [
+    "EXP6-bacterial-keratitis-PAEDS Bacterial keratitis"
+   ],
+   "adult": "Bacterial keratitis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "EXP6-intermediate-uveitis-PAEDS Intermediate uveitis"
+   ],
+   "adult": "Intermediate uveitis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "EXP6-panuveitis-PAEDS Panuveitis"
+   ],
+   "adult": "Panuveitis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
     "EXP1-bruxism-PAEDS Bruxism"
    ],
    "adult": "Bruxism",
@@ -5347,6 +5802,20 @@
     "EXP3-dental-fluorosis-PAEDS Dental fluorosis"
    ],
    "adult": "Dental fluorosis",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "EXP6-mandibular-fracture-PAEDS Mandibular fracture"
+   ],
+   "adult": "Mandibular fracture",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "EXP6-le-fort-fracture-PAEDS Le Fort fracture"
+   ],
+   "adult": "Le Fort fracture",
    "by": "name/abbreviation"
   },
   {
@@ -5722,6 +6191,104 @@
   },
   {
    "paediatric": [
+    "EXP6-tramadol-poisoning-PAEDS Tramadol poisoning"
+   ],
+   "adult": "Tramadol poisoning",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "EXP6-carbamate-poisoning-PAEDS Carbamate poisoning"
+   ],
+   "adult": "Carbamate poisoning",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "EXP6-landmine-injury-PAEDS Landmine injury"
+   ],
+   "adult": "Landmine injury",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "EXP6-gunshot-wound-PAEDS Gunshot wound"
+   ],
+   "adult": "Gunshot wound",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "EXP6-stab-wound-PAEDS Stab wound"
+   ],
+   "adult": "Stab wound",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "EXP6-tracheobronchial-injury-PAEDS Tracheobronchial injury"
+   ],
+   "adult": "Tracheobronchial injury",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "EXP6-globe-rupture-PAEDS Globe rupture"
+   ],
+   "adult": "Globe rupture",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "EXP6-electric-shock-injury-PAEDS Electric shock injury"
+   ],
+   "adult": "Electric shock injury",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "EXP6-bladder-rupture-PAEDS Bladder rupture"
+   ],
+   "adult": "Bladder rupture",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "EXP6-urethral-injury-PAEDS Urethral injury"
+   ],
+   "adult": "Urethral injury",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "EXP6-myocardial-contusion-PAEDS Myocardial contusion"
+   ],
+   "adult": "Myocardial contusion",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "EXP6-spinal-shock-PAEDS Spinal shock"
+   ],
+   "adult": "Spinal shock",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "EXP6-phenytoin-toxicity-PAEDS Phenytoin toxicity"
+   ],
+   "adult": "Phenytoin toxicity",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "EXP6-hymenoptera-sting-reaction-PAEDS Hymenoptera sting reaction"
+   ],
+   "adult": "Hymenoptera sting reaction",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
     "EXP1-selective-iga-deficiency-PAEDS Selective IgA deficiency"
    ],
    "adult": "Selective IgA deficiency",
@@ -5796,6 +6363,27 @@
    ],
    "adult": "C2 deficiency",
    "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "EXP6-igg-subclass-deficiency-PAEDS IgG subclass deficiency"
+   ],
+   "adult": "IgG subclass deficiency",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "EXP6-mannose-binding-lectin-deficiency-PAEDS Mannose-binding lectin deficiency"
+   ],
+   "adult": "Mannose-binding lectin deficiency",
+   "by": "name/abbreviation"
+  },
+  {
+   "paediatric": [
+    "EXP6-properdin-deficiency-PAEDS Properdin deficiency"
+   ],
+   "adult": "Properdin deficiency",
+   "by": "name/abbreviation"
   }
  ],
  "warnings": [],
@@ -5857,7 +6445,7 @@
   },
   {
    "paediatric": "ENDO25 Vitamin D Deficiency",
-   "adult": "Vitamin K Deficiency",
+   "adult": "Vitamin D intoxication",
    "overlap": 0.5
   },
   {
@@ -5976,6 +6564,11 @@
    "overlap": 0.67
   },
   {
+   "paediatric": "HEME68 Iron Overload (Hemosiderosis)",
+   "adult": "Iron overload cardiomyopathy",
+   "overlap": 0.67
+  },
+  {
    "paediatric": "RESPA14 Foreign Body Aspiration (Upper Airway)",
    "adult": "Eye foreign body",
    "overlap": 0.5
@@ -6006,6 +6599,11 @@
    "overlap": 0.5
   },
   {
+   "paediatric": "RHEUM19 TNF Receptor-Associated Periodic Syndrome (TRAPS)",
+   "adult": "Tumour necrosis factor receptor-associated periodic syndrome",
+   "overlap": 0.5
+  },
+  {
    "paediatric": "RHEUM27 Childhood Polyarteritis Nodosa (PAN)",
    "adult": "Polyarteritis Nodosa (PAN)",
    "overlap": 0.67
@@ -6023,6 +6621,11 @@
   {
    "paediatric": "EXP4-supracondylar-humerus-fracture Supracondylar humerus fracture",
    "adult": "Proximal humerus fracture",
+   "overlap": 0.5
+  },
+  {
+   "paediatric": "EXP6-shiga-toxin-haemolytic-uraemic-syndrome Shiga toxin haemolytic uraemic syndrome",
+   "adult": "Atypical haemolytic uraemic syndrome",
    "overlap": 0.5
   }
  ],
@@ -6062,28 +6665,28 @@
  ],
  "paths": {
   "engine": "carepath-2.0 (in-pipeline; facts quote the bundled sources)",
-  "conditions": 2356,
+  "conditions": 2516,
   "coverage": {
-   "complication": 1293,
-   "diagnosis": 2356,
-   "etiology": 2307,
-   "followup": 2257,
+   "complication": 1424,
+   "diagnosis": 2516,
+   "etiology": 2467,
+   "followup": 2417,
    "note": 63,
-   "pathogenesis": 2356,
-   "treatment": 2356
+   "pathogenesis": 2516,
+   "treatment": 2516
   },
   "truncated": [],
   "warnings": [],
-  "phases": 10667,
+  "phases": 11438,
   "steps": 0,
   "child_steps": 0,
   "findings": 1156,
-  "doses": 19225,
-  "complications": 3790,
+  "doses": 20434,
+  "complications": 4168,
   "notes": 107,
-  "attrs": 10931,
-  "sources": 48096,
-  "summaries": 46938
+  "attrs": 11673,
+  "sources": 51385,
+  "summaries": 50244
  },
  "ambiguous_alias_sample": [
   [
@@ -6369,23 +6972,23 @@
    ]
   ]
  ],
- "build_id": "s7-9c7485e14093559f4135f04c",
+ "build_id": "s7-6417a514a452173838373db5",
  "validation": {
   "dangling_edges": 0,
   "edges_missing_inverse": 0,
-  "link_rows": 78482,
-  "stored_edge_rows": 39241,
-  "link_rows_expected": 78482,
+  "link_rows": 80794,
+  "stored_edge_rows": 40397,
+  "link_rows_expected": 80794,
   "dangling_inline_links": 0,
   "orphans_no_edges": {
-   "CON": 38
+   "CON": 41
   },
   "entities_without_sections": 0,
   "edges_by_rel_how": {
-   "MENTIONED_IN/mention": 24618,
-   "MENTIONS/mention": 24618,
-   "TREATED_BY/mention": 4644,
-   "TREATS/mention": 4644,
+   "MENTIONED_IN/mention": 25424,
+   "MENTIONS/mention": 25424,
+   "TREATED_BY/mention": 4946,
+   "TREATS/mention": 4946,
    "INTERACTS_WITH/mention": 2804,
    "HAS_MEMBER/structured": 2778,
    "MEMBER_OF/structured": 2778,
@@ -6393,8 +6996,8 @@
    "TREATED_WITH/mention": 1902,
    "TREATED_BY/indication": 1423,
    "TREATS/indication": 1423,
-   "CAUSED_BY/mention": 1305,
-   "CAUSES/mention": 1305,
+   "CAUSED_BY/mention": 1353,
+   "CAUSES/mention": 1353,
    "CAUSED_BY/structured": 709,
    "CAUSES/structured": 709,
    "TREATED_BY/structured": 460,
@@ -6402,7 +7005,7 @@
   },
   "entities_by_type": {
    "CLS": 691,
-   "CON": 2356,
+   "CON": 2516,
    "DRG": 1170,
    "ORG": 405
   },
@@ -6410,8 +7013,8 @@
   "organisms_without_doc": 0,
   "organisms_without_deep_text": 0,
   "entities_without_fts_row": 0,
-  "path_step_rows": 46938,
-  "path_conditions": 2356,
+  "path_step_rows": 50244,
+  "path_conditions": 2516,
   "path_steps_unknown_entity": 0,
   "path_steps_bad_ref": 0,
   "path_steps_orphan_parent": 0,
@@ -6419,26 +7022,26 @@
   "path_steps_missing_summary": 0,
   "path_child_rows": {
    "finding": 1156,
-   "dose": 19225,
-   "source": 48096,
-   "attr": 57869
+   "dose": 20434,
+   "source": 51385,
+   "attr": 61917
   },
   "path_pack": [
    "paths-v3",
    3,
-   "022812d1e895e39817653d8ce5ae7692"
+   "9b0624affb7f03471d529f32aadea1bf"
   ],
   "path_domain_coverage": {
-   "treatment": 16123,
-   "diagnosis": 7182,
-   "complication": 3790,
-   "etiology": 3103,
-   "pathogenesis": 2530,
-   "followup": 2399,
-   "management": 1037,
+   "treatment": 17178,
+   "diagnosis": 7667,
+   "complication": 4168,
+   "etiology": 3301,
+   "pathogenesis": 2690,
+   "followup": 2559,
+   "management": 1136,
    "note": 107
   },
   "scans": {},
-  "db_bytes": 75247616
+  "db_bytes": 79634432
  }
 }

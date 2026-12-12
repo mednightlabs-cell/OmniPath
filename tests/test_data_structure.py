@@ -29,9 +29,9 @@ class ConditionSourceTests(unittest.TestCase):
             cls.records.extend(load('data-src', 'json', os.path.basename(path)))
 
     def test_record_counts_and_populations(self):
-        self.assertEqual(len(self.records), 3233)
-        self.assertEqual(sum(r['population'] == 'adult' for r in self.records), 2052)
-        self.assertEqual(sum(r['population'] == 'paediatric' for r in self.records), 1181)
+        self.assertEqual(len(self.records), 3477)
+        self.assertEqual(sum(r['population'] == 'adult' for r in self.records), 2191)
+        self.assertEqual(sum(r['population'] == 'paediatric' for r in self.records), 1286)
 
     def test_every_record_has_id_name_and_core_sections(self):
         for r in self.records:
