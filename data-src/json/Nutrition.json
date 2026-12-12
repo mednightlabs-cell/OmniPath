@@ -2969,5 +2969,205 @@
    ]
   },
   "population": "paediatric"
+ },
+ {
+  "id": "EXP5-endemic-goitre",
+  "name": "Endemic goitre",
+  "etiology": [
+   "{{Dietary iodine deficiency}}",
+   "{{Ingestion of natural goitrogens}}",
+   "{{Genetic defects in hormone synthesis}}"
+  ],
+  "pathogenesis": "{{Insufficient dietary iodine intake impairs the synthesis of thyroid hormones by the follicular cells. The resulting drop in circulating hormone levels triggers a sustained increase in pituitary thyroid-stimulating hormone secretion. This chronic stimulation drives compensatory hyperplasia and hypertrophy of the thyroid gland, resulting in visible enlargement.}}",
+  "morphology": "{{Gross examination reveals a diffusely or nodularly enlarged thyroid gland with increased vascularity. Histopathology shows varying patterns of follicular hypertrophy, colloid accumulation, and areas of degeneration or fibrosis in long-standing cases. Microscopic evaluation demonstrates crowded follicular cells with active reabsorption vacuoles in early stages.}}",
+  "clinicalFeatures": "{{Patients present with a visible or palpable swelling in the anterior neck region. Larger goitres may cause compressive symptoms such as dysphagia, dyspnoea, or a choking sensation. Monitor closely for signs of secondary thyrotoxicosis or tracheal compression in massive multinodular goitres.}}",
+  "diagnosis": "{{Diagnosis is confirmed through clinical examination of the neck alongside thyroid function tests showing variable hormone levels. Urinary iodine excretion assays help establish the population dietary status. Ultrasonography of the thyroid evaluates gland volume, echotexture, and the presence of discrete nodules.}}",
+  "treatment": "{{Primary medical management involves iodine supplementation through iodised salt, oil, or potassium iodide supplements. Thyroid hormone replacement therapy using levothyroxine is administered to suppress thyroid-stimulating hormone drive when necessary. Surgical thyroidectomy is indicated for massive goitres causing severe compressive symptoms or suspected malignancy.}}",
+  "management": "{{Public health management focuses on mandatory salt iodisation programmes in endemic geographic regions. Individual patient monitoring involves periodic assessment of thyroid function and clinical response to supplementation. Regular follow-up ensures appropriate adjustment of any replacement hormone therapy.}}",
+  "prognosis": "{{The outlook is excellent with public health measures and early iodine supplementation, which successfully reduce gland size. Most patients achieve complete resolution or significant reduction of the goitre once dietary deficiency is corrected. Long-term outcomes depend on the reversibility of structural changes within the gland.}}",
+  "notes": "{{Endemic goitre remains a major public health concern in mountainous and remote iodine-deficient regions globally. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Iodine Deficiency",
+    "Dietary Goitrogens",
+    "Hormonal Synthesis Defect"
+   ],
+   "clinical": [
+    "Thyroid Enlargement",
+    "Neck Swelling",
+    "Compressive Symptoms"
+   ],
+   "diagnosis": [
+    "Thyroid Function Tests",
+    "Urinary Iodine Assay",
+    "Thyroid Ultrasonography"
+   ],
+   "treatment": [
+    "Iodine Supplementation",
+    "Levothyroxine Therapy",
+    "Thyroidectomy"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP5-endemic-goitre-PAEDS",
+  "name": "Endemic goitre",
+  "etiology": [
+   "{{Dietary iodine deficiency}}",
+   "{{Ingestion of natural goitrogens}}",
+   "{{Genetic defects in hormone synthesis}}"
+  ],
+  "pathogenesis": "{{Insufficient dietary iodine intake impairs the synthesis of thyroid hormones by the follicular cells. The resulting drop in circulating hormone levels triggers a sustained increase in pituitary thyroid-stimulating hormone secretion. This chronic stimulation drives compensatory hyperplasia and hypertrophy of the thyroid gland, resulting in visible enlargement.}}",
+  "morphology": "{{Gross examination reveals a diffusely or nodularly enlarged thyroid gland with increased vascularity. Histopathology shows varying patterns of follicular hypertrophy, colloid accumulation, and areas of degeneration or fibrosis in long-standing cases. Microscopic evaluation demonstrates crowded follicular cells with active reabsorption vacuoles in early stages.}}",
+  "clinicalFeatures": "{{Patients present with a visible or palpable swelling in the anterior neck region. Larger goitres may cause compressive symptoms such as dysphagia, dyspnoea, or a choking sensation. Monitor closely for signs of secondary thyrotoxicosis or tracheal compression in massive multinodular goitres.}}",
+  "diagnosis": "{{Diagnosis is confirmed through clinical examination of the neck alongside thyroid function tests showing variable hormone levels. Urinary iodine excretion assays help establish the population dietary status. Ultrasonography of the thyroid evaluates gland volume, echotexture, and the presence of discrete nodules.}}",
+  "treatment": "{{Primary medical management involves iodine supplementation through iodised salt, oil, or potassium iodide supplements. Thyroid hormone replacement therapy using levothyroxine is administered to suppress thyroid-stimulating hormone drive when necessary. Surgical thyroidectomy is indicated for massive goitres causing severe compressive symptoms or suspected malignancy.}}",
+  "management": "{{Public health management focuses on mandatory salt iodisation programmes in endemic geographic regions. Individual patient monitoring involves periodic assessment of thyroid function and clinical response to supplementation. Regular follow-up ensures appropriate adjustment of any replacement hormone therapy.}}",
+  "prognosis": "{{The outlook is excellent with public health measures and early iodine supplementation, which successfully reduce gland size. Most patients achieve complete resolution or significant reduction of the goitre once dietary deficiency is corrected. Long-term outcomes depend on the reversibility of structural changes within the gland.}}",
+  "notes": "{{Endemic goitre remains a major public health concern in mountainous and remote iodine-deficient regions globally. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Iodine Deficiency",
+    "Dietary Goitrogens",
+    "Hormonal Synthesis Defect"
+   ],
+   "clinical": [
+    "Thyroid Enlargement",
+    "Neck Swelling",
+    "Compressive Symptoms"
+   ],
+   "diagnosis": [
+    "Thyroid Function Tests",
+    "Urinary Iodine Assay",
+    "Thyroid Ultrasonography"
+   ],
+   "treatment": [
+    "Iodine Supplementation",
+    "Levothyroxine Therapy",
+    "Thyroidectomy"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP5-skeletal-fluorosis",
+  "name": "Skeletal fluorosis",
+  "etiology": [
+   "{{Chronic excessive fluoride ingestion}}",
+   "{{Prolonged industrial inhalation}}",
+   "{{High fluoride well water consumption}}"
+  ],
+  "pathogenesis": "{{Fluoride ions substitute for hydroxyl ions in hydroxyapatite crystals, forming fluorapatite which stimulates osteoblast proliferation and new bone formation. This leads to abnormal mineralization, ligamentous calcification, and severe cortical thickening. Over time, excessive bone mass compromises joint mobility and causes spinal compression. Needs-review.}}",
+  "morphology": "{{Grossly, bones appear markedly thickened, heavy, and chalky white with extensive osteophyte formation and periostitis. Microscopically, there is chaotic trabecular architecture, mosaic patterns of cement lines, and areas of osteomalacia alongside dense osteosclerosis. Ligaments and insertions show extensive dystrophic calcification and ossification. Needs-review.}}",
+  "clinicalFeatures": "{{Patients present with joint stiffness, deep bone pain, and restricted spinal and extremity movement. Advanced cases develop neurological deficits from spinal cord compression, kyphosis, and crippling deformities. Watch for signs of myelopathy such as limb weakness and gait disturbance. Needs-review.}}",
+  "diagnosis": "{{Diagnosis relies on a thorough occupational and dietary history combined with characteristic radiographic findings showing dense osteosclerosis and ligamentous calcification. Elevated fluoride levels in serum and urine confirm excessive exposure. Bone mineral density scans reveal significantly increased values. Needs-review.}}",
+  "treatment": "{{Treatment is primarily supportive and includes analgesics for pain control and surgical decompression for spinal cord or nerve root impingement. Bisphosphonates or calcium supplements are sometimes evaluated but have limited proven reversal efficacy. Orthopaedic interventions may address severe joint contractures. Needs-review.}}",
+  "management": "{{Management focuses on immediate cessation of fluoride exposure through alternative water sources and dietary modification. Patients require physical therapy to maintain joint mobility and occupational support. Regular follow-up monitors neurological status and bone density changes. Needs-review.}}",
+  "prognosis": "{{Prognosis depends on the duration and severity of exposure at the time of diagnosis. Early removal of the fluoride source halts disease progression and relieves pain, but established skeletal deformities and nerve damage are permanent. Severe spinal compression carries significant long-term disability. Needs-review.}}",
+  "notes": "{{Early recognition prevents permanent neurological disability, though public health measures remain the cornerstone of control. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Chronic Fluoride Ingestion",
+    "Industrial Exposure",
+    "Contaminated Water"
+   ],
+   "clinical": [
+    "Bone Pain",
+    "Joint Stiffness",
+    "Spinal Compression"
+   ],
+   "diagnosis": [
+    "Radiography",
+    "Urine Fluoride",
+    "Bone Density Scan"
+   ],
+   "treatment": [
+    "Source Cessation",
+    "Surgical Decompression",
+    "Pain Management"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP5-ergotism",
+  "name": "Ergotism",
+  "etiology": [
+   "{{Ingestion of ergot alkaloids from infected grains}}",
+   "{{Overuse of ergotamine medications for migraine}}",
+   "{{Toxicity from claviceps purpurea contamination}}"
+  ],
+  "pathogenesis": "{{Ergot alkaloids act as potent agonists and partial agonists at alpha-adrenergic, serotonergic, and dopaminergic receptors. This sustained receptor activation triggers intense, prolonged vasoconstriction of arterioles, leading to ischaemia. Endothelial damage further promotes localized thrombosis and tissue infarction. Needs-review.}}",
+  "morphology": "{{Morphological examination reveals severe arterial narrowing, thrombosis, and ischemic necrosis in affected tissues. Gangrene of the distal extremities is common, characterized by dry, blackened, mummified tissue borders. Histology shows intimal proliferation, microthrombi, and severe medial smooth muscle contraction. Needs-review.}}",
+  "clinicalFeatures": "{{Convulsive ergotism presents with painful muscle cramps, hallucinations, seizures, and severe gastrointestinal distress. Gangrenous ergotism manifests as cold, numb extremities progressing to severe pain, weak pulses, and dry gangrene of the fingers and toes. Watch for rapidly developing peripheral cyanosis. Needs-review.}}",
+  "diagnosis": "{{Diagnosis is established through clinical history of exposure, compatible physical findings of peripheral ischaemia, and toxicological screening. Doppler ultrasound and angiography demonstrate severe, diffuse arterial vasospasm. Exclusion of other thromboembolic causes is essential. Needs-review.}}",
+  "treatment": "{{Treatment involves the administration of vasodilators such as nitroprusside, nifedipine, or prostaglandins to reverse vasospasm. Anticoagulation therapy may be utilized to prevent secondary thrombus formation. Surgical debridement or amputation becomes necessary if dry gangrene develops. Needs-review.}}",
+  "management": "{{Management requires immediate discontinuation of the offending agent and admission to a monitored setting. Supportive care includes warming the affected areas cautiously and providing adequate hydration. Close monitoring for progression to tissue necrosis is vital. Needs-review.}}",
+  "prognosis": "{{Prognosis is favorable if the offending agent is withdrawn early before irreversible ischaemic damage occurs. Once frank gangrene or extensive neurological impairment sets in, long-term tissue loss and disability are permanent. Mortality is high if systemic toxicity goes unrecognized. Needs-review.}}",
+  "notes": "{{Prompt recognition of vasospastic symptoms prevents catastrophic limb loss. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Grain Contamination",
+    "Ergotamine Overuse",
+    "Fungal Toxin"
+   ],
+   "clinical": [
+    "Peripheral Ischaemia",
+    "Dry Gangrene",
+    "Muscle Spasms"
+   ],
+   "diagnosis": [
+    "Toxicology Screen",
+    "Arteriography",
+    "Clinical History"
+   ],
+   "treatment": [
+    "Vasodilator Therapy",
+    "Anticoagulation",
+    "Surgical Amputation"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP5-ergotism-PAEDS",
+  "name": "Ergotism",
+  "etiology": [
+   "{{Ingestion of ergot alkaloids from infected grains}}",
+   "{{Overuse of ergotamine medications for migraine}}",
+   "{{Toxicity from claviceps purpurea contamination}}"
+  ],
+  "pathogenesis": "{{Ergot alkaloids act as potent agonists and partial agonists at alpha-adrenergic, serotonergic, and dopaminergic receptors. This sustained receptor activation triggers intense, prolonged vasoconstriction of arterioles, leading to ischaemia. Endothelial damage further promotes localized thrombosis and tissue infarction. Needs-review.}}",
+  "morphology": "{{Morphological examination reveals severe arterial narrowing, thrombosis, and ischemic necrosis in affected tissues. Gangrene of the distal extremities is common, characterized by dry, blackened, mummified tissue borders. Histology shows intimal proliferation, microthrombi, and severe medial smooth muscle contraction. Needs-review.}}",
+  "clinicalFeatures": "{{Convulsive ergotism presents with painful muscle cramps, hallucinations, seizures, and severe gastrointestinal distress. Gangrenous ergotism manifests as cold, numb extremities progressing to severe pain, weak pulses, and dry gangrene of the fingers and toes. Watch for rapidly developing peripheral cyanosis. Needs-review.}}",
+  "diagnosis": "{{Diagnosis is established through clinical history of exposure, compatible physical findings of peripheral ischaemia, and toxicological screening. Doppler ultrasound and angiography demonstrate severe, diffuse arterial vasospasm. Exclusion of other thromboembolic causes is essential. Needs-review.}}",
+  "treatment": "{{Treatment involves the administration of vasodilators such as nitroprusside, nifedipine, or prostaglandins to reverse vasospasm. Anticoagulation therapy may be utilized to prevent secondary thrombus formation. Surgical debridement or amputation becomes necessary if dry gangrene develops. Needs-review.}}",
+  "management": "{{Management requires immediate discontinuation of the offending agent and admission to a monitored setting. Supportive care includes warming the affected areas cautiously and providing adequate hydration. Close monitoring for progression to tissue necrosis is vital. Needs-review.}}",
+  "prognosis": "{{Prognosis is favorable if the offending agent is withdrawn early before irreversible ischaemic damage occurs. Once frank gangrene or extensive neurological impairment sets in, long-term tissue loss and disability are permanent. Mortality is high if systemic toxicity goes unrecognized. Needs-review.}}",
+  "notes": "{{Prompt recognition of vasospastic symptoms prevents catastrophic limb loss. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Grain Contamination",
+    "Ergotamine Overuse",
+    "Fungal Toxin"
+   ],
+   "clinical": [
+    "Peripheral Ischaemia",
+    "Dry Gangrene",
+    "Muscle Spasms"
+   ],
+   "diagnosis": [
+    "Toxicology Screen",
+    "Arteriography",
+    "Clinical History"
+   ],
+   "treatment": [
+    "Vasodilator Therapy",
+    "Anticoagulation",
+    "Surgical Amputation"
+   ]
+  },
+  "population": "paediatric"
  }
 ]

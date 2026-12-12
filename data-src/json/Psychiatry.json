@@ -3854,5 +3854,445 @@
    ]
   },
   "population": "paediatric"
+ },
+ {
+  "id": "EXP5-amphetamine-use-disorder",
+  "name": "Amphetamine use disorder",
+  "etiology": [
+   "{{Recurrent excessive stimulation of central monoamine neurotransmitter pathways}}",
+   "{{Genetic vulnerability and reward circuit neuroadaptation}}",
+   "{{Environmental stressors and socio-economic reinforcement factors}}"
+  ],
+  "pathogenesis": "{{Chronic amphetamine exposure causes excessive release and blockade of reuptake for dopamine, norepinephrine, and serotonin within mesolimbic reward pathways. This persistent neurochemical flooding leads to downregulation of postsynaptic receptors and structural alterations in neural plasticity. Consequently, normal natural reinforcers lose their salience, driving compulsive drug-seeking behaviour despite severe adverse consequences.}}",
+  "morphology": "{{Neuroimaging studies do not reveal gross structural lesions but demonstrate functional alterations in frontostriatal circuits. Histopathological analyses in animal models and post-mortem studies show neurotoxic damage to monoaminergic axon terminals and microglial activation. Cerebral perfusion scans often reveal regional hypoperfusion and metabolic deficits in prefrontal areas.}}",
+  "clinicalFeatures": "{{Individuals exhibit intense drug craving, loss of control over consumption, and continuation of use despite social or medical harm. Clinical signs include agitation, insomnia, tachycardia, hypertension, and paranoid psychosis during intoxication. Red flags comprise acute hypertensive emergency, hyperthermia, rhabdomyolysis, and severe suicidal ideation.}}",
+  "diagnosis": "{{Diagnosis is established through comprehensive psychiatric evaluation based on standardized diagnostic criteria for substance use disorders. Toxicology screening of urine or blood confirms recent substance ingestion but does not define chronicity. Assessment requires evaluating psychological dependence, psychosocial impairment, and comorbid psychiatric conditions.}}",
+  "treatment": "{{Management integrates evidence-based psychosocial interventions such as cognitive behavioural therapy and contingency management. Pharmacotherapy focuses on managing acute withdrawal symptoms and co-occurring psychiatric disturbances using symptom-specific medications. Structured rehabilitation programmes support long-term abstinence and lifestyle restructuring.}}",
+  "management": "{{Careful monitoring involves regular urine drug screening, mental health assessments, and physical health evaluations. Support systems should include family counselling and peer-support group participation. Relapse prevention strategies are continuously reviewed and adjusted.}}",
+  "prognosis": "{{The prognosis is guarded due to high rates of relapse and chronic relapsing nature of the condition. Long-term recovery is achievable with sustained engagement in comprehensive treatment programmes and psychosocial support. Co-occurring psychiatric disorders significantly impact overall functional outcomes and recovery trajectories. Needs-review.}}",
+  "notes": "{{Screening for infectious complications related to intravenous administration, such as hepatitis and human immunodeficiency virus, is mandatory. Comprehensive care must address both medical stabilisation and psychological rehabilitation. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Monoamine Pathway Overstimulation",
+    "Reward Circuit Adaptation",
+    "Environmental Vulnerability"
+   ],
+   "clinical": [
+    "Compulsive Drug Seeking",
+    "Paranoid Psychosis",
+    "Agitation and Hypertension"
+   ],
+   "diagnosis": [
+    "Psychiatric Evaluation",
+    "Toxicology Screening",
+    "Criterion Assessment"
+   ],
+   "treatment": [
+    "Cognitive Behavioural Therapy",
+    "Contingency Management",
+    "Rehabilitation Programmes"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP5-antidepressant-discontinuation-syndrome",
+  "name": "Antidepressant discontinuation syndrome",
+  "etiology": [
+   "{{Abrupt cessation or rapid reduction of chronic antidepressant therapy}}",
+   "{{High affinity and short elimination half-life of specific agents}}",
+   "{{Neurotransmitter receptor supersensitivity following chronic blockade}}"
+  ],
+  "pathogenesis": "{{Long-term administration of antidepressants induces adaptive downregulation of postsynaptic neurotransmitter receptors. When the drug is abruptly withdrawn, the sudden deficit in synaptic neurotransmitter levels leaves these downregulated receptors uninhibited. This physiological mismatch generates a constellation of physical and psychological withdrawal symptoms until receptor sensitivity normalizes.}}",
+  "morphology": "{{There are no structural brain lesions or characteristic macroscopic abnormalities associated with this functional withdrawal phenomenon. Neurobiological alterations are strictly molecular, involving transient changes in receptor sensitivity and synaptic neurotransmitter availability. Functional neuroimaging demonstrates temporary alterations in limbic and autonomic regulation centres.}}",
+  "clinicalFeatures": "{{Patients experience dizziness, fatigue, headache, and sensory disturbances often described as electric shock sensations. Psychological symptoms include anxiety, irritability, vivid dreams, and crying spells that mimic returning depression. A critical red flag is the emergence of severe agitation or suicidal ideation, requiring immediate clinical re-evaluation.}}",
+  "diagnosis": "{{Diagnosis is clinical, based on the temporal relationship between recent dose reduction or cessation and the onset of characteristic symptoms. Clinicians must carefully differentiate discontinuation symptoms from a relapse of the underlying depressive disorder. Detailed medication history regarding timing and formulation is essential for accurate assessment.}}",
+  "treatment": "{{Management involves reassuring the patient regarding the benign and self-limiting nature of the symptoms. For severe presentations, re-initiation of the original antidepressant followed by a very gradual tapering schedule is implemented. Switching to an agent with a longer half-life may facilitate smoother discontinuation when necessary.}}",
+  "management": "{{Monitoring requires regular follow-up contacts to assess symptom resolution and provide supportive psychotherapy. Caregivers and patients are educated on the importance of gradual dose reductions under medical supervision. Distinguishing withdrawal from depressive relapse guides subsequent pharmacological choices.}}",
+  "prognosis": "{{The prognosis is excellent, with most symptoms resolving spontaneously within weeks of discontinuation. A small subset of patients may experience protracted symptoms lasting several months. Re-introducing and slowly tapering the medication typically resolves persistent complaints successfully. Needs-review.}}",
+  "notes": "{{Gradual tapering schedules should be customized based on the specific pharmacological profile of the antidepressant agent. Clear patient communication prevents unnecessary re-medication for transient withdrawal effects. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Abrupt Medication Cessation",
+    "Short Elimination Half-Life",
+    "Receptor Supersensitivity"
+   ],
+   "clinical": [
+    "Electric Shock Sensations",
+    "Dizziness and Fatigue",
+    "Anxiety and Irritability"
+   ],
+   "diagnosis": [
+    "Temporal Symptom Onset",
+    "Medication History Review",
+    "Exclusion of Relapse"
+   ],
+   "treatment": [
+    "Patient Reassurance",
+    "Gradual Tapering Schedule",
+    "Longer Half-Life Substitution"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP5-schizotypal-personality-disorder",
+  "name": "Schizotypal personality disorder",
+  "etiology": [
+   "{{Genetic vulnerability within schizophrenia spectrum familial lines}}",
+   "{{Early neurodevelopmental insults and subtle structural brain variations}}",
+   "{{Adverse childhood experiences and social environmental stressors}}"
+  ],
+  "pathogenesis": "{{The condition stems from complex interactions between genetic predisposition and neurodevelopmental alterations affecting frontotemporal brain regions. These abnormalities manifest as persistent cognitive and perceptual distortions, interpersonal deficits, and eccentric behaviour. Neurotransmitter dysregulation, particularly involving dopamine and glutamate pathways, contributes to subclinical psychotic-like experiences.}}",
+  "morphology": "{{Structural neuroimaging studies frequently demonstrate subtle reductions in total brain volume, ventricular enlargement, and temporal lobe grey matter loss. Functional imaging reveals hypofrontality during cognitive tasks and altered connectivity within limbic networks. There are no discrete focal lesions identifiable on standard clinical neuroimaging.}}",
+  "clinicalFeatures": "{{Affected individuals exhibit pervasive patterns of social detachment, acute discomfort with close relationships, and eccentricities of behaviour. Characteristic features include ideas of reference, odd beliefs or magical thinking, and unusual perceptual experiences. Red flags include transient psychotic episodes, severe social isolation, and profound functional impairment.}}",
+  "diagnosis": "{{Diagnosis is established through comprehensive psychiatric evaluation and structured clinical interviews confirming pervasive personality traits. The evaluation must assess persistent interpersonal deficits, cognitive distortions, and odd behaviors across multiple contexts. Differential diagnosis requires excluding schizophrenia, bipolar disorder, and autism spectrum conditions.}}",
+  "treatment": "{{Management combines specialized psychotherapies, such as cognitive behavioural therapy and social skills training, with targeted pharmacotherapy. Low-dose antipsychotic medications are used selectively to manage transient psychotic symptoms, severe ideas of reference, or extreme anxiety. Supportive psychotherapy helps improve daily functioning and coping mechanisms.}}",
+  "management": "{{Long-term management focuses on maintaining stable therapeutic rapport and enhancing social adaptation skills. Regular psychiatric monitoring evaluates for the development of full psychotic disorders or major depressive episodes. Family support and psychoeducation assist in reducing interpersonal conflict and isolation.}}",
+  "prognosis": "{{The clinical course is generally chronic and stable, with fluctuations in symptom intensity during periods of stress. Complete remission of core personality traits is rare, but functional adaptation can improve with continuous therapy. A subset of patients may eventually transition to a schizophrenia spectrum psychotic disorder. Needs-review.}}",
+  "notes": "{{Establishing a trusting therapeutic relationship requires patience due to the patient's inherent interpersonal suspicion. Clinicians must remain vigilant for comorbid depression and substance use. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Schizophrenia Genetic Spectrum",
+    "Neurodevelopmental Alteration",
+    "Childhood Adversity"
+   ],
+   "clinical": [
+    "Magical Thinking",
+    "Social Detachment",
+    "Ideas of Reference"
+   ],
+   "diagnosis": [
+    "Structured Clinical Interview",
+    "Pervasive Personality Assessment",
+    "Exclusion of Schizophrenia"
+   ],
+   "treatment": [
+    "Cognitive Behavioural Therapy",
+    "Social Skills Training",
+    "Targeted Antipsychotics"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP5-dependent-personality-disorder",
+  "name": "Dependent personality disorder",
+  "etiology": [
+   "{{Early attachment disruptions and overprotective parenting styles}}",
+   "{{Learned behavioural patterns of compliance and helplessness}}",
+   "{{Genetic vulnerability and temperament traits of high neuroticism}}"
+  ],
+  "pathogenesis": "{{Chronic reinforcement of dependent behaviours during childhood impedes normal separation-individuation and autonomy development. Individuals internalize beliefs regarding their own incompetence and vulnerability, leading to a pervasive need to be cared for by others. This cognitive schema drives submissive behaviours and intense fears of abandonment, overriding personal agency.}}",
+  "morphology": "{{Functional neuroimaging investigations do not reveal structural brain lesions but indicate altered activation in emotion-regulation circuitry. Studies show heightened reactivity in limbic structures during interpersonal rejection or abandonment paradigms. Prefrontal cortex modulation of emotional appraisal shows reduced functional connectivity with threat-detection centres.}}",
+  "clinicalFeatures": "{{Patients demonstrate extreme difficulty making everyday decisions without excessive advice and reassurance from others. They frequently submit to the desires of others to avoid conflict and exhibit profound helplessness when left alone. Red flags include entering abusive relationships to maintain support, severe depressive episodes, and acute suicidal ideation upon separation.}}",
+  "diagnosis": "{{Diagnosis is made via thorough psychiatric evaluation and standardized personality inventories confirming pervasive dependent behavior. Criteria require submissive behavior, difficulty disagreeing with others, and urgent need for replacement relationships when one ends. The assessment must rule out mood disorders or medical conditions accounting for the passivity.}}",
+  "treatment": "{{Psychotherapy is the cornerstone of treatment, utilizing cognitive behavioural therapy and psychodynamic approaches to foster autonomy. Therapy aims to challenge maladaptive core beliefs about incompetence and build self-efficacy and decision-making skills. Pharmacotherapy is reserved for comorbid conditions such as major depression or generalized anxiety disorder.}}",
+  "management": "{{Ongoing management involves encouraging independent decision-making within the therapeutic alliance and daily life. Monitoring tracks progress in assertiveness training and vocational or social functioning. Support groups can provide additional validation and peer encouragement during recovery.}}",
+  "prognosis": "{{The prognosis is favourable with long-term psychotherapy focused on assertiveness and personal autonomy development. Many individuals achieve significant improvements in functioning and healthier interpersonal relationships over time. Comorbid anxiety and depression can complicate recovery if left untreated. Needs-review.}}",
+  "notes": "{{Therapists must maintain strict boundaries to prevent the patient from transferring dependent behaviors onto the clinician. Patience and structured goal-setting are essential for successful outcomes. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Attachment Disruption",
+    "Overprotective Parenting",
+    "Learned Submissiveness"
+   ],
+   "clinical": [
+    "Difficulty Making Decisions",
+    "Fear of Abandonment",
+    "Need for Reassurance"
+   ],
+   "diagnosis": [
+    "Psychiatric Evaluation",
+    "Personality Inventory",
+    "Criterion Assessment"
+   ],
+   "treatment": [
+    "Cognitive Behavioural Therapy",
+    "Assertiveness Training",
+    "Psychodynamic Psychotherapy"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP5-postpartum-blues",
+  "name": "Postpartum blues",
+  "etiology": [
+   "{{Rapid hormonal fluctuations following delivery}}",
+   "{{Severe sleep deprivation and fatigue}}",
+   "{{Psychological stress of newborn care}}]}}"
+  ],
+  "pathogenesis": "{{The condition arises from abrupt withdrawal of placental oestrogens and progesterone acting on central neurotransmitter systems shortly after birth. Functional neuroimaging studies show no structural brain lesions but reveal transient alterations in regional cerebral perfusion and mood-regulating circuits. Psychological vulnerability interacts with endocrine shifts to precipitate a self-limiting emotional disturbance.}}",
+  "morphology": "{{There are no macroscopic or microscopic structural abnormalities associated with this transient physiological state. Histopathological examination of brain tissue is unremarkable, reflecting a purely functional neurochemical adjustment. Any observed changes are limited to temporary modulation of receptor sensitivity in limbic pathways.}}",
+  "clinicalFeatures": "{{Affected individuals experience sudden mood lability, frequent crying spells, anxiety, and irritability starting within days of childbirth. Symptoms peak around the first week postpartum and typically resolve spontaneously within a fortnight. Red flags include suicidal ideation, psychotic symptoms, or functional impairment lasting beyond two weeks, which indicate progression to postpartum depression.}}",
+  "diagnosis": "{{Diagnosis is established clinically through careful evaluation of symptom onset, temporal pattern, and exclusion of major depressive disorder or psychosis. Routine blood investigations and neuroimaging are generally unnecessary unless organic causes of mood disturbance are suspected. Standardised rating scales may assist in quantifying symptom severity during the postpartum check.}}",
+  "treatment": "{{Management centres on supportive psychotherapy, reassurance, and validation of the mothering experience by healthcare professionals and family members. Pharmacological interventions are rarely required for this transient condition given its self-limiting nature. Psychoeducation regarding warning signs of major depression forms an essential component of care.}}",
+  "management": "{{Midwives and health visitors provide structured emotional support and monitor recovery through routine postnatal home visits. Encouraging adequate rest and practical assistance with infant care helps mitigate fatigue-related vulnerability. Follow-up contact ensures symptoms resolve promptly without escalation to clinical depression.}}",
+  "prognosis": "{{The outlook is exceptionally favourable with complete spontaneous resolution within a short period after birth. Most women regain emotional stability without long-term psychological sequelae or recurrence in subsequent pregnancies. However, experiencing the blues increases the susceptibility to future depressive episodes.}}",
+  "notes": "{{Early identification helps distinguish transient distress from more severe perinatal mental health disorders requiring active intervention. Clinicians must maintain vigilance for emerging depressive features during routine postnatal contacts. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Hormonal Shift",
+    "Sleep Deprivation",
+    "Psychological Stress"
+   ],
+   "clinical": [
+    "Mood Lability",
+    "Tearfulness",
+    "Anxiety"
+   ],
+   "diagnosis": [
+    "Clinical Evaluation",
+    "Symptom Timing",
+    "Exclusion"
+   ],
+   "treatment": [
+    "Reassurance",
+    "Supportive Care",
+    "Psychoeducation"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP5-tokophobia",
+  "name": "Tokophobia",
+  "etiology": [
+   "{{Previous traumatic medical or obstetric experiences}}",
+   "{{Underlying anxiety or panic disorder vulnerability}}",
+   "{{Catastrophic cognitive appraisal of childbirth}}"
+  ],
+  "pathogenesis": "{{Tokophobia involves hyperactivation of the fear circuitry in the amygdala and prefrontal cortex in response to pregnancy-related cues. Functional neuroimaging demonstrates exaggerated autonomic reactivity and fear conditioning linked to somatic sensations of gestation. Cognitive distortions amplify perceived threats regarding pain, bodily integrity, and maternal mortality.}}",
+  "morphology": "{{Structural neuroimaging reveals normal macroscopic anatomy without focal cerebral lesions or degenerative changes. Functional connectivity analyses show heightened synchrony between the amygdala and insular cortex during anticipation of threat. These neurobiological markers reflect conditioned anxiety responses rather than intrinsic structural pathology.}}",
+  "clinicalFeatures": "{{Patients present with intense, debilitating fear of pregnancy and childbirth leading to avoidance of conception or insistence on elective caesarean delivery. Somatic manifestations include panic attacks, insomnia, and obsessive preoccupation with potential obstetric complications. Severe cases can result in termination of wanted pregnancies or profound psychological distress.}}",
+  "diagnosis": "{{Diagnosis relies on comprehensive psychiatric evaluation exploring the nature and intensity of fear surrounding childbirth. Psychometric anxiety scales help assess severity and differentiate primary tokophobia from secondary forms linked to past trauma. Multidisciplinary consultation involving obstetricians and mental health specialists confirms the clinical picture.}}",
+  "treatment": "{{Evidence-based psychotherapy, particularly cognitive behavioural therapy focusing on exposure and cognitive restructuring, forms the cornerstone of treatment. Pharmacological management with selective serotonin reuptake inhibitors may be employed for comorbid anxiety or panic symptoms. Collaborative care planning between obstetric and psychiatric teams ensures a supportive birth environment.}}",
+  "management": "{{Regular antenatal appointments with dedicated psychological support help desensitise patients to the hospital environment and delivery procedures. Clear, compassionate birth planning addressing individual fears empowers the patient and reduces anticipatory anxiety. Postnatal follow-up ensures psychological stability and monitors for postpartum mood disorders.}}",
+  "prognosis": "{{Prognosis is generally favourable with timely psychological intervention and compassionate obstetric management. Many patients achieve successful vaginal or planned caesarean deliveries without enduring psychological trauma. Untreated tokophobia carries a high risk of prolonged distress and avoidance of future pregnancies.}}",
+  "notes": "{{Early recognition during antenatal booking is crucial to prevent unnecessary termination or traumatic emergency interventions. Close liaison between midwives and mental health services optimises outcomes. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Birth Trauma",
+    "Anxiety Vulnerability",
+    "Catastrophic Thinking"
+   ],
+   "clinical": [
+    "Severe Fear",
+    "Avoidance",
+    "Panic Attacks"
+   ],
+   "diagnosis": [
+    "Psychiatric Assessment",
+    "Anxiety Scales",
+    "Multidisciplinary Review"
+   ],
+   "treatment": [
+    "Cognitive Behavioural Therapy",
+    "Antidepressants",
+    "Birth Planning"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP5-hiv-associated-neurocognitive-disorder",
+  "name": "HIV-associated neurocognitive disorder",
+  "etiology": [
+   "{{Central nervous system invasion by human immunodeficiency virus}}",
+   "{{Chronic neuroinflammation driven by activated microglia}}",
+   "{{Direct neurotoxicity from viral proteins and cytokines}}"
+  ],
+  "pathogenesis": "{{The virus enters the central nervous system early in infection via infected monocytes and lymphocytes crossing the blood-brain barrier. Viral proteins and host inflammatory cytokines induce neuronal injury, astrogliosis, and synaptic pruning without direct neuronal infection. This neuroinflammatory cascade leads to progressive subcortical and frontal circuit dysfunction manifesting as cognitive impairment.}}",
+  "morphology": "{{Gross examination of the brain often demonstrates diffuse cerebral atrophy with ventricular enlargement and white matter pallor. Histopathology reveals multinucleated giant cells, microglial nodules, reactive astrogliosis, and neuronal loss particularly within the basal ganglia and subcortical white matter. Perivascular lymphocytic cuffing and myelin breakdown are prominent histological findings.}}",
+  "clinicalFeatures": "{{Patients present with insidious deficits in attention, concentration, executive function, and psychomotor speed accompanied by memory complaints. Motor manifestations include impaired fine dexterity, gait instability, and balance difficulties that worsen over time. Advanced stages culminate in severe global dementia characterised by apathy, mutism, and profound functional dependence.}}",
+  "diagnosis": "{{Diagnosis requires comprehensive neuropsychological testing demonstrating impairment across multiple cognitive domains alongside established human immunodeficiency virus status. Lumbar puncture reveals cerebrospinal fluid pleocytosis and detectable viral load while excluding opportunistic infections. Structural neuroimaging rules out alternative pathology and assesses the degree of cerebral atrophy.}}",
+  "treatment": "{{Treatment centers on optimising combination antiretroviral therapy regimens with high central nervous system penetration effectiveness to suppress viral replication. Management of metabolic and cardiovascular risk factors helps mitigate secondary vascular contributions to cognitive decline. Supportive care includes cognitive rehabilitation and occupational therapy to maintain independence.}}",
+  "management": "{{Regular multidisciplinary monitoring involving infectious disease specialists, neurologists, and psychiatrists tracks neurocognitive trajectory and treatment adherence. Assessment of daily functioning guides recommendations for home safety and social support services. Ongoing clinical evaluations detect emerging opportunistic central nervous system infections promptly.}}",
+  "prognosis": "{{The introduction of modern antiretroviral therapy has dramatically altered the disease course, converting a rapidly fatal dementia into a chronic, manageable condition. Many patients experience stabilisation or modest improvement in cognitive performance upon achieving viral suppression. However, chronic low-grade neuroinflammation can still cause persistent mild cognitive deficits.}}",
+  "notes": "{{Early initiation of central nervous system-penetrant antiretroviral therapy remains paramount in preventing irreversible neuronal damage. Screening tools are recommended during routine HIV care. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Viral Invasion",
+    "Neuroinflammation",
+    "Cytotoxicity"
+   ],
+   "clinical": [
+    "Cognitive Impairment",
+    "Motor Deficits",
+    "Executive Dysfunction"
+   ],
+   "diagnosis": [
+    "Neuropsychological Testing",
+    "Lumbar Puncture",
+    "Neuroimaging"
+   ],
+   "treatment": [
+    "Antiretroviral Therapy",
+    "Cognitive Rehabilitation",
+    "Supportive Care"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP5-developmental-coordination-disorder",
+  "name": "Developmental coordination disorder",
+  "etiology": [
+   "{{Atypical neurodevelopmental maturation of motor circuits}}",
+   "{{Genetic predisposition and family history of coordination difficulties}}",
+   "{{Perinatal risk factors including prematurity and low birth weight}}]}}"
+  ],
+  "pathogenesis": "{{The condition stems from subtle structural and functional alterations in the cerebellum, basal ganglia, and parietal networks responsible for motor planning and execution. Neuroimaging studies reveal reduced grey matter volume in regions governing sensory integration and motor learning. Impaired internal modelling prevents children from efficiently predicting and executing coordinated movements.}}",
+  "morphology": "{{Structural magnetic resonance imaging typically shows no gross focal lesions but may demonstrate subtle microstructural white matter abnormalities in sensorimotor tracts. Advanced neuroimaging indicates altered connectivity within cerebello-thalamo-cortical pathways. These findings reflect atypical neurodevelopment rather than acquired destructive pathology.}}",
+  "clinicalFeatures": "{{Children present with marked clumsiness, frequent dropping of items, and significant delays in acquiring motor milestones such as tying shoelaces or riding a bike. Difficulties interfere with academic achievement in handwriting and participation in playground sports or physical education. Secondary emotional consequences include low self-esteem, anxiety, and avoidance of physical activities.}}",
+  "diagnosis": "{{Diagnosis is established through comprehensive clinical assessment by paediatricians, physiotherapists, or occupational therapists evaluating motor skill proficiency. Standardised norm-referenced motor tests demonstrate performance substantially below chronological age expectations. Ruling out general medical conditions, neurological disorders, and intellectual disability is mandatory.}}",
+  "treatment": "{{Management relies on task-oriented occupational therapy and physical therapy focusing on functional motor skill acquisition and participation. Interventions involve breaking complex motor tasks down into manageable components and practising them repeatedly within natural contexts. Accommodations in the school environment support academic engagement and minimise frustration.}}",
+  "management": "{{Regular review by multidisciplinary paediatric teams monitors developmental progress and adapts intervention strategies as school and social demands evolve. Encouraging participation in adapted physical activities fosters cardiovascular fitness and social inclusion. Guidance for parents and teachers helps create supportive environments at home and school.}}",
+  "prognosis": "{{Motor difficulties typically persist into adolescence and adulthood, although individuals learn compensatory strategies to manage functional challenges. Persistence of motor impairments often leads to secondary vocational and psychosocial difficulties if unsupported. Early intervention significantly improves functional independence and quality of life.}}",
+  "notes": "{{Early identification prevents secondary psychological distress and educational underachievement associated with unrecognised motor deficits. Collaboration between health and education sectors is essential. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Neurodevelopmental Delay",
+    "Genetic Factors",
+    "Prematurity"
+   ],
+   "clinical": [
+    "Motor Clumsiness",
+    "Writing Difficulty",
+    "Sports Avoidance"
+   ],
+   "diagnosis": [
+    "Clinical Assessment",
+    "Motor Testing",
+    "Exclusion"
+   ],
+   "treatment": [
+    "Occupational Therapy",
+    "Physical Therapy",
+    "Skill Training"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP5-language-disorder",
+  "name": "Language disorder",
+  "etiology": [
+   "{{Complex genetic inheritance and polygenic risk factors}}",
+   "{{Atypical early cerebral lateralisation and language network development}}",
+   "{{Environmental language deprivation and reduced conversational exposure}}]}}"
+  ],
+  "pathogenesis": "{{The condition involves aberrant development of perisylvian language networks including Broca and Wernicke areas and their interconnecting white matter tracts. Neuroimaging demonstrates atypical structural asymmetry and reduced functional connectivity within regions dedicated to speech perception and grammar. These neurobiological variations disrupt auditory processing, lexical retrieval, and syntactic formulation.}}",
+  "morphology": "{{Magnetic resonance imaging generally reveals normal macroscopic brain architecture without destructive lesions or focal abnormalities. Advanced diffusion tensor imaging studies show reduced fractional anisotropy in the arcuate fasciculus and other language-associated white matter pathways. Histopathological analysis is unavailable as the condition is non-fatal and developmental in origin.}}",
+  "clinicalFeatures": "{{Children exhibit persistent difficulties in acquiring and using spoken, written, or sign language across comprehension and expression domains. Presentation includes limited vocabulary, simplified grammatical structures, difficulty following complex instructions, and impaired conversational discourse. Red flags include complete lack of communicative words by toddlerhood or loss of previously acquired language skills.}}",
+  "diagnosis": "{{Diagnosis requires comprehensive evaluation by speech and language therapists utilising standardized, culturally appropriate language batteries. Assessments must demonstrate scores significantly below age expectations across multiple linguistic domains. Hearing impairment, neurological disease, and global developmental delay must be systematically excluded.}}",
+  "treatment": "{{Treatment centers on specialized speech and language therapy delivered individually or in small groups by qualified professionals. Therapists employ structured linguistic interventions focusing on vocabulary expansion, narrative skills, and morphosyntactic development. Augmentative and alternative communication strategies may be introduced for severe expressive impairments.}}",
+  "management": "{{Close collaboration between speech therapists, educators, and families ensures consistent language facilitation across home and school settings. Regular monitoring tracks linguistic progress and informs adjustments to educational accommodations and therapy goals. Support for social communication helps mitigate risks of peer isolation and behavioral difficulties.}}",
+  "prognosis": "{{Prognosis varies depending on severity, cognitive ability, and presence of receptive language deficits. While some children achieve functional competence by school age, many experience persistent literacy and communication challenges into adolescence. Early initiation of targeted therapy significantly improves long-term academic and vocational outcomes.}}",
+  "notes": "{{Differentiating primary language disorder from secondary delays due to autism or hearing loss is critical for proper management. Multidisciplinary assessments yield the most accurate diagnoses. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Genetic Predisposition",
+    "Atypical Development",
+    "Environmental Factors"
+   ],
+   "clinical": [
+    "Expressive Delay",
+    "Receptive Deficit",
+    "Limited Vocabulary"
+   ],
+   "diagnosis": [
+    "Speech Evaluation",
+    "Language Testing",
+    "Hearing Screen"
+   ],
+   "treatment": [
+    "Speech Therapy",
+    "Language Intervention",
+    "Educational Support"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP5-sleepwalking",
+  "name": "Sleepwalking",
+  "etiology": [
+   "{{Genetic predisposition and family history of parasomnias}}",
+   "{{Sleep deprivation and severe sleep schedule disruption}}",
+   "{{Fever, acute illness, or central nervous system medication effects}}]}}"
+  ],
+  "pathogenesis": "{{Sleepwalking is a disorder of arousal occurring during deep non-rapid eye movement sleep, characterised by incomplete transition to wakefulness. Electroencephalographic studies show dissociated states where cortical arousal remains suppressed while motor and autonomic centres become activated. Precipitating factors trigger synchronous slow-wave bursts that precipitate abrupt motor automatisms without conscious awareness.}}",
+  "morphology": "{{Routine neuroimaging demonstrates no structural abnormalities or pathological lesions within cerebral or brainstem structures. Electroencephalography during episodes confirms high-amplitude slow-wave activity mixed with aberrant wakefulness patterns arising from deep non-rapid eye movement stages. There is no accompanying neurodegenerative or inflammatory tissue alteration.}}",
+  "clinicalFeatures": "{{Affected individuals arise from bed during deep sleep and perform semi-purposeful motor activities such as walking around, rearranging objects, or mumbling. Episodes are characterised by blank stares, unresponsiveness to questioning, and subsequent complete amnesia for the event. Red flags include violent behaviours during episodes, self-injury, or daytime excessive sleepiness suggesting alternative parasomnias.}}",
+  "diagnosis": "{{Diagnosis is primarily clinical, based on a detailed witness account of nocturnal behavioural episodes and morning amnesia. Polysomnography is rarely required unless diagnostic uncertainty exists or nocturnal seizures must be excluded. Evaluation includes screening for sleep-disordered breathing, stress, and triggering medications.}}",
+  "treatment": "{{Management focuses on ensuring a safe sleep environment by removing sharp objects, locking doors and windows, and avoiding hazardous conditions. Improving sleep hygiene, establishing regular schedules, and reducing stress or sleep deprivation successfully decrease episode frequency. Pharmacological treatment with benzodiazepines is reserved for refractory and dangerous cases.}}",
+  "management": "{{Counselling families to gently guide the sleepwalker back to bed without startling or confronting them prevents potential agitation. Regular follow-up monitors the frequency of episodes and assesses treatment safety and effectiveness. Addressing secondary triggers such as obstructive sleep apnea significantly reduces parasomnia events.}}",
+  "prognosis": "{{Childhood-onset sleepwalking generally has an excellent prognosis, with spontaneous remission typically occurring around puberty. Adult-onset cases may follow a more persistent course and often require identification of underlying medical or psychological triggers. Long-term outlook remains favourable provided injury risks are mitigated.}}",
+  "notes": "{{Ensuring home safety is the single most important intervention to prevent accidental trauma during episodes. Clinicians should inquire about family history of parasomnias. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Genetic Factors",
+    "Sleep Deprivation",
+    "Triggering Illness"
+   ],
+   "clinical": [
+    "Nocturnal Wandering",
+    "Unresponsiveness",
+    "Amnesia"
+   ],
+   "diagnosis": [
+    "Clinical History",
+    "Witness Account",
+    "Polysomnography"
+   ],
+   "treatment": [
+    "Sleep Hygiene",
+    "Safety Precautions",
+    "Benzodiazepines"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP5-sleepwalking-PAEDS",
+  "name": "Sleepwalking",
+  "etiology": [
+   "{{Genetic predisposition and family history of parasomnias}}",
+   "{{Sleep deprivation and severe sleep schedule disruption}}",
+   "{{Fever, acute illness, or central nervous system medication effects}}]}}"
+  ],
+  "pathogenesis": "{{Sleepwalking is a disorder of arousal occurring during deep non-rapid eye movement sleep, characterised by incomplete transition to wakefulness. Electroencephalographic studies show dissociated states where cortical arousal remains suppressed while motor and autonomic centres become activated. Precipitating factors trigger synchronous slow-wave bursts that precipitate abrupt motor automatisms without conscious awareness.}}",
+  "morphology": "{{Routine neuroimaging demonstrates no structural abnormalities or pathological lesions within cerebral or brainstem structures. Electroencephalography during episodes confirms high-amplitude slow-wave activity mixed with aberrant wakefulness patterns arising from deep non-rapid eye movement stages. There is no accompanying neurodegenerative or inflammatory tissue alteration.}}",
+  "clinicalFeatures": "{{Affected individuals arise from bed during deep sleep and perform semi-purposeful motor activities such as walking around, rearranging objects, or mumbling. Episodes are characterised by blank stares, unresponsiveness to questioning, and subsequent complete amnesia for the event. Red flags include violent behaviours during episodes, self-injury, or daytime excessive sleepiness suggesting alternative parasomnias.}}",
+  "diagnosis": "{{Diagnosis is primarily clinical, based on a detailed witness account of nocturnal behavioural episodes and morning amnesia. Polysomnography is rarely required unless diagnostic uncertainty exists or nocturnal seizures must be excluded. Evaluation includes screening for sleep-disordered breathing, stress, and triggering medications.}}",
+  "treatment": "{{Management focuses on ensuring a safe sleep environment by removing sharp objects, locking doors and windows, and avoiding hazardous conditions. Improving sleep hygiene, establishing regular schedules, and reducing stress or sleep deprivation successfully decrease episode frequency. Pharmacological treatment with benzodiazepines is reserved for refractory and dangerous cases.}}",
+  "management": "{{Counselling families to gently guide the sleepwalker back to bed without startling or confronting them prevents potential agitation. Regular follow-up monitors the frequency of episodes and assesses treatment safety and effectiveness. Addressing secondary triggers such as obstructive sleep apnea significantly reduces parasomnia events.}}",
+  "prognosis": "{{Childhood-onset sleepwalking generally has an excellent prognosis, with spontaneous remission typically occurring around puberty. Adult-onset cases may follow a more persistent course and often require identification of underlying medical or psychological triggers. Long-term outlook remains favourable provided injury risks are mitigated.}}",
+  "notes": "{{Ensuring home safety is the single most important intervention to prevent accidental trauma during episodes. Clinicians should inquire about family history of parasomnias. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Genetic Factors",
+    "Sleep Deprivation",
+    "Triggering Illness"
+   ],
+   "clinical": [
+    "Nocturnal Wandering",
+    "Unresponsiveness",
+    "Amnesia"
+   ],
+   "diagnosis": [
+    "Clinical History",
+    "Witness Account",
+    "Polysomnography"
+   ],
+   "treatment": [
+    "Sleep Hygiene",
+    "Safety Precautions",
+    "Benzodiazepines"
+   ]
+  },
+  "population": "paediatric"
  }
 ]
