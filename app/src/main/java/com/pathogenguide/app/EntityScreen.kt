@@ -153,7 +153,7 @@ private fun MainActivity.profileCard(profile: Map<String, String>): View {
     val tone = severityColor(severity)
     val card = LinearLayout(this).apply {
         orientation = LinearLayout.VERTICAL
-        setPadding(dp(15), dp(13), dp(15), dp(13))
+        setPadding(dp(14), dp(12), dp(14), dp(12))
         background = rounded(blend(cardBg(), tone, if (dark) 0.16f else 0.10f), tone, 15)
     }
     card.addView(eyebrow("SEVERITY AND TIMING"))
@@ -202,7 +202,8 @@ internal fun MainActivity.sectionHeading(text: String): View = TextView(this).ap
     setTypeface(typeface, Typeface.BOLD)
     letterSpacing = 0.1f
     setTextColor(primary())
-    setPadding(0, dp(4), 0, dp(10))
+    maxLines = Int.MAX_VALUE
+    setPadding(0, dp(4), dp(4), dp(10))
 }
 
 internal fun MainActivity.relGroups(type: String): List<Pair<String, String>> = when (type) {
@@ -216,7 +217,10 @@ internal fun MainActivity.relChip(r: KnowledgeDb.Related): View = TextView(this)
     text = r.name
     textSize = ts(TypeScale.SP_LABEL)
     setTextColor(typeColor(r.type))
+    // Minimum touch height only; the chip wraps its content and long names take a second
+    // line instead of clipping (problem 3).
     minHeight = dp(36)
+    maxLines = Int.MAX_VALUE
     gravity = Gravity.CENTER
     setPadding(dp(13), dp(7), dp(13), dp(7))
     background = roundedBtn(if (r.how == "mention") cardBg() else blend(surfaceSoft(), typeColor(r.type), 0.08f), if (r.how == "mention") lineColor() else typeColor(r.type), 99)
@@ -473,6 +477,45 @@ private fun MainActivity.buildEntityPage(id: String, data: EntityPageData, keepY
     top.addView(menuButton)
     top.addView(iconAction("×", fg(), false, "Close page") { closeEntities() })
     header.addView(top, LinearLayout.LayoutParams(-1, -2))
+    // Problem 3: link buttons (breadcrumb trail, section navigation, related-tool chips) sit
+    // BELOW the topic title, not above it. The header keeps only page chrome (back, compare,
+    // bookmark, menu, close); the links are built into the scroll body under the title.
+    surface.addView(header, LinearLayout.LayoutParams(-1, -2))
+    surface.addView(divider(), LinearLayout.LayoutParams(-1, dp(1)))
+
+    val scroll = ScrollView(this).apply { clipToPadding = false; isFillViewport = false }
+    entityScroll = scroll
+    val body = LinearLayout(this).apply {
+        orientation = LinearLayout.VERTICAL
+        // Tighter page padding (problem 3): with the card padding inside, the old 21dp sides
+        // left detail text in an oversized inset container.
+        setPadding(dp(16), dp(14), dp(16), dp(36))
+    }
+    body.addView(TextView(this).apply {
+        text = e.name
+        textSize = ts(TypeScale.SP_TITLE)
+        setTypeface(typeface, Typeface.BOLD)
+        setTextColor(fg())
+        letterSpacing = -0.02f
+        setLineSpacing(0f, 1.08f)
+        maxLines = Int.MAX_VALUE
+    })
+    val chips = FlowLayout(this).apply { horizontalGap = dp(7); verticalGap = dp(7) }
+    // Badges wrap their content: badge() pins a fixed height, which clipped a long subtitle
+    // onto a second line, so override it with wrap-content height and vertical padding.
+    fun wrapBadge(text: String, mutedBadge: Boolean): View = badge(text, mutedBadge).apply {
+        layoutParams = LinearLayout.LayoutParams(-2, -2)
+        setPadding(dp(10), dp(5), dp(10), dp(5))
+        (this as? TextView)?.maxLines = Int.MAX_VALUE
+    }
+    chips.addView(wrapBadge(typeLabel(e.type), false))
+    if (e.subtitle.isNotBlank()) chips.addView(wrapBadge(e.subtitle, true))
+    body.addView(chips, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8) })
+
+    // Link buttons below the title (problem 3): breadcrumb trail first, then the section
+    // navigation row (populated once the section anchors exist, further down), then the
+    // related scores/calculators quick links (problem 2).
+    val belowTitleLinks = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
     if (navStack.size > 1) {
         val crumbs = LinearLayout(this).apply { gravity = Gravity.CENTER_VERTICAL }
         for (i in 0 until navStack.size - 1) {
@@ -483,6 +526,7 @@ private fun MainActivity.buildEntityPage(id: String, data: EntityPageData, keepY
                 textSize = ts(TypeScale.SP_LABEL)
                 setTextColor(typeColor(sid.substringBefore(':')))
                 minHeight = dp(34)
+                maxLines = Int.MAX_VALUE
                 gravity = Gravity.CENTER
                 setPadding(dp(11), dp(6), dp(11), dp(6))
                 background = roundedBtn(surfaceSoft(), blend(lineColor(), typeColor(sid.substringBefore(':')), 0.40f), 11)
@@ -505,38 +549,25 @@ private fun MainActivity.buildEntityPage(id: String, data: EntityPageData, keepY
             addView(crumbs)
         }
         crumbScroll.post { crumbScroll.fullScroll(View.FOCUS_RIGHT) }
-        header.addView(crumbScroll, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(6) })
+        belowTitleLinks.addView(crumbScroll, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(10) })
     }
-    surface.addView(header, LinearLayout.LayoutParams(-1, -2))
-    surface.addView(divider(), LinearLayout.LayoutParams(-1, dp(1)))
+    // Section navigation chips are appended here once their anchors are known (below).
+    val sectionNavHolder = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+    belowTitleLinks.addView(sectionNavHolder, LinearLayout.LayoutParams(-1, -2))
+    addRelatedToolLinks(belowTitleLinks, e)
 
-    val scroll = ScrollView(this).apply { clipToPadding = false; isFillViewport = false }
-    entityScroll = scroll
-    val body = LinearLayout(this).apply {
-        orientation = LinearLayout.VERTICAL
-        setPadding(dp(21), dp(19), dp(21), dp(36))
-    }
-    body.addView(TextView(this).apply {
-        text = e.name
-        textSize = ts(TypeScale.SP_TITLE)
-        setTypeface(typeface, Typeface.BOLD)
-        setTextColor(fg())
-        letterSpacing = -0.02f
-        setLineSpacing(0f, 1.08f)
-    })
-    val chips = FlowLayout(this).apply { horizontalGap = dp(7); verticalGap = dp(7) }
-    chips.addView(badge(typeLabel(e.type), false))
-    if (e.subtitle.isNotBlank()) chips.addView(badge(e.subtitle, true))
-    body.addView(chips, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8) })
     if (e.summary.isNotBlank()) {
         body.addView(TextView(this).apply {
             text = cleanDisplayText(e.summary)
             textSize = ts(TypeScale.SP_BODY)
             setTextColor(muted())
             setLineSpacing(0f, 1.28f)
+            maxLines = Int.MAX_VALUE
             setPadding(0, dp(12), 0, dp(6))
         })
     }
+    // Title, badges and summary first; every link button follows below them (problem 3).
+    body.addView(belowTitleLinks, LinearLayout.LayoutParams(-1, -2))
 
     if (data.profile.isNotEmpty()) {
         body.addView(profileCard(data.profile), LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8); bottomMargin = dp(8) })
@@ -544,7 +575,7 @@ private fun MainActivity.buildEntityPage(id: String, data: EntityPageData, keepY
 
     // v32: the care path IS the condition page's content — and it now renders directly on the page
     // with no outer card container: a light section heading marks the block (the "Care path" chip in
-    // the top navigation row jumps here), the shared dual-view content follows, and a thin divider
+    // the below-title navigation row jumps here), the shared dual-view content follows, and a thin divider
     // hands over to the prose sections below. The connections block stays last.
     var carePathAnchor: View? = null
     if (e.type == "CON") {
@@ -587,7 +618,7 @@ private fun MainActivity.buildEntityPage(id: String, data: EntityPageData, keepY
             renderEntity(true)
         }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(12); bottomMargin = dp(4) })
     }
-    body.addView(View(this), LinearLayout.LayoutParams(-1, dp(10)))
+    body.addView(View(this), LinearLayout.LayoutParams(-1, dp(4)))
     val sourceSections = data.sections
     val shownHeading = displayHeadings(e.type, sourceSections.map { it.heading })
     // v32: conditions carry their prose sections again — the main text with the inline hot links
@@ -650,7 +681,10 @@ private fun MainActivity.buildEntityPage(id: String, data: EntityPageData, keepY
             if (open) referenceDetailsOpen.add(id) else referenceDetailsOpen.remove(id)
             (toggle as TextView).text = if (open) "Reference details ▾" else "Reference details ▸"
         }
-        body.addView(toggle, LinearLayout.LayoutParams(-1, dp(42)).apply { topMargin = dp(8); bottomMargin = dp(8) })
+        // Wrap-content height (problem 3): detailAction's minimum height keeps the touch
+        // target, but a fixed 42dp height clipped the label at large font scales.
+        (toggle as? TextView)?.maxLines = Int.MAX_VALUE
+        body.addView(toggle, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8); bottomMargin = dp(8) })
         body.addView(details)
     } else {
         sectionCards.forEach { body.addView(it) }
@@ -678,14 +712,15 @@ private fun MainActivity.buildEntityPage(id: String, data: EntityPageData, keepY
     scroll.addView(body, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
     val sectionViews = sectionCards
     val navLabels = sectionViews.map { (it.tag as? String).orEmpty() }
-    // v32: the top navigation chips now also exist on condition pages — a leading "Care path" chip
-    // jumps to the unboxed block, the rest mirror the prose sections (pathogenesis, diagnosis, …)
-    // exactly like the section navigator on organism and drug pages.
+    // Section navigation chips (v32; moved below the title for problem 3) — a leading
+    // "Care path" chip jumps to the unboxed block, the rest mirror the prose sections
+    // (pathogenesis, diagnosis, …) exactly like the section navigator on organism/drug pages.
+    // They live in sectionNavHolder under the title, inside the scroll, not above the title.
     if (navLabels.any { it.isNotBlank() } || carePathAnchor != null) {
         val nav = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
-            setPadding(dp(14), dp(9), dp(14), dp(9))
-            background = rounded(surfaceSoft(), Color.TRANSPARENT, 0)
+            setPadding(dp(10), dp(8), dp(10), dp(8))
+            background = rounded(surfaceSoft(), Color.TRANSPARENT, 12)
         }
         carePathAnchor?.let { anchor ->
             nav.addView(categoryChip("Care path", false) {
@@ -714,8 +749,10 @@ private fun MainActivity.buildEntityPage(id: String, data: EntityPageData, keepY
                 scroll.post { scroll.smoothScrollTo(0, y.coerceAtLeast(0)) }
             }, LinearLayout.LayoutParams(-2, -2).apply { marginEnd = dp(6) })
         }
-        surface.addView(horizontalScroll(nav), LinearLayout.LayoutParams(-1, -2))
-        surface.addView(divider(), LinearLayout.LayoutParams(-1, dp(1)))
+        sectionNavHolder.addView(
+            horizontalScroll(nav),
+            LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(10); bottomMargin = dp(4) }
+        )
     }
     // v33: the fast-scroll rail on the right — tap anywhere on the track to glide there with
     // quick motion, drag to scrub; no end buttons; synced both ways with the scroll.
