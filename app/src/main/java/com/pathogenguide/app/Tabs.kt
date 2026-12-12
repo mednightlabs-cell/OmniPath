@@ -157,7 +157,6 @@ internal fun MainActivity.selectTab(tab: String) {
         panelHolder.visibility = View.VISIBLE
     }
     renderNav()
-    updateHowChip(tab)
     onTabFirstShown(tab)
 }
 
@@ -758,8 +757,15 @@ internal fun MainActivity.buildOptionsPanel(): View {
     col.addView(menuTitleRow("Guided tour", "5-card introduction", "Replay") {
         showFirstRunDemo(force = true)
     })
-    col.addView(textButton("How this page works") { showWalkthrough(TAB_OPTIONS, force = true) },
-        LinearLayout.LayoutParams(-2, -2).apply { topMargin = dp(8) })
+    heading("Page guides")
+    col.addView(TextView(this).apply {
+        text = "What each page does, shown as a picture of the page. Tap a guide to replay its short walkthrough."
+        textSize = ts(TypeScale.SP_LABEL)
+        setTextColor(muted())
+        setLineSpacing(0f, 1.25f)
+        setPadding(0, 0, 0, dp(12))
+    })
+    col.addView(pageGuidesSection())
 
     heading("About this reference")
     col.addView(libraryStats())

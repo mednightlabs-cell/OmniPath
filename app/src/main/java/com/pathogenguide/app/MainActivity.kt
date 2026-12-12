@@ -527,7 +527,6 @@ class MainActivity : AppCompatActivity() {
         hero.addView(smallButton("⌕ Search") { selectTab(TAB_SEARCH) }.apply {
             contentDescription = "Search by name or symptom"
         })
-        hero.addView(textButton("How this page works") { showWalkthrough(TAB_EXPLORE, force = true) })
         heroEyebrow = texts.getChildAt(0) as? TextView
         heroTitle = texts.getChildAt(1) as? TextView
         heroSub = texts.getChildAt(2) as? TextView
