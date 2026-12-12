@@ -13245,5 +13245,645 @@
    ]
   },
   "population": "paediatric"
+ },
+ {
+  "id": "EXP8-ketosis-prone-diabetes",
+  "name": "Ketosis-prone diabetes",
+  "etiology": [
+   "{{Severe acute beta-cell functional impairment}}",
+   "{{Strong genetic predisposition and family history}}",
+   "{{Triggering environmental stressors such as viral infection}}"
+  ],
+  "pathogenesis": "{{The condition combines profound insulin secretory failure with transient peripheral insulin resistance during acute metabolic decompensation. Once the acute ketotic episode resolves, beta-cell function partially recovers, allowing many patients to discontinue insulin therapy temporarily. This atypical presentation bridges classical type one and type two diabetes phenotypes through complex immune and metabolic interactions.}}",
+  "morphology": "{{Pancreatic islet architecture demonstrates varying degrees of insulitis alongside beta-cell degranulation during acute presentation. Following clinical recovery, surviving islets show restoration of insulin-staining cells without permanent structural ablation. Microvascular beds in target organs display early basement membrane thickening consistent with chronic hyperglycaemia.}}",
+  "clinicalFeatures": "{{Patients typically present with severe hyperglycaemia, dehydration, and unprovoked diabetic ketoacidosis despite having features often associated with type two diabetes such as adult onset and obesity. Common red flags include nausea, vomiting, Kussmaul breathing, and progressive lethargy that can rapidly deteriorate into altered consciousness. Clinicians must maintain high suspicion when evaluating adult patients presenting with acute ketosis who lack typical autoimmune markers.}}",
+  "diagnosis": "{{Diagnosis is established through blood gas analysis revealing metabolic acidosis alongside elevated serum ketones and high blood glucose levels. Autoantibody screening for glutamic acid decarboxylase and islet cell antigens is performed to classify the subtype. Assessment of fasting C-peptide levels helps evaluate residual endogenous insulin secretory reserve.}}",
+  "treatment": "{{Initial management requires aggressive fluid resuscitation and continuous intravenous insulin infusion to correct ketoacidosis and hyperglycaemia. Electrolyte imbalances, particularly potassium depletion, must be corrected promptly using monitored intravenous replacement protocols. Once metabolic stability is achieved, transition to subcutaneous insulin regimens or oral glucose-lowering agents is considered based on functional recovery.}}",
+  "management": "{{Regular outpatient monitoring of glycaemic control is established through blood glucose self-testing and glycated haemoglobin assessments. Education regarding sick-day rules and recognition of early ketoacidosis symptoms is vital for preventing recurrent admissions. Periodic reassessment of beta-cell reserve guides decisions on stepping down insulin therapy.}}",
+  "prognosis": "{{The immediate outlook after acute crisis resolution is generally favourable with prompt medical intervention and metabolic stabilisation. Long-term glycaemic control varies widely, with many individuals experiencing subsequent episodes of ketoacidosis during periods of metabolic stress. Lifelong vigilance is essential to mitigate long-term microvascular and macrovascular complications.}}",
+  "notes": "{{This syndrome challenges traditional binary classifications of diabetes mellitus by combining ketoacidosis vulnerability with preserved long-term insulin independence in a subset of patients. Clinicians should document antibody status and functional recovery trajectory carefully in medical records. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Beta Cell Dysfunction",
+    "Genetic Predisposition",
+    "Environmental Triggers"
+   ],
+   "clinical": [
+    "Ketoacidosis Presentation",
+    "Hyperglycaemic Dehydration",
+    "Metabolic Instability"
+   ],
+   "diagnosis": [
+    "Ketone Measurement",
+    "Antibody Screening",
+    "Peptide Assessment"
+   ],
+   "treatment": [
+    "Fluid Resuscitation",
+    "Insulin Infusion",
+    "Electrolyte Correction"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP8-fibrocalculous-pancreatic-diabetes",
+  "name": "Fibrocalculous pancreatic diabetes",
+  "etiology": [
+   "{{Chronic dietary toxin exposure and malnutrition}}",
+   "{{Genetic variants affecting pancreatic stone protein synthesis}}",
+   "{{Longstanding chronic calcifying pancreatitis}}"
+  ],
+  "pathogenesis": "{{Chronic intraductal protein precipitation leads to stone formation within the pancreatic ducts, causing secondary ductal obstruction and upstream hypertension. Progressive parenchymal destruction ensues, characterised by extensive inter- and intralobular fibrosis and loss of both exocrine and endocrine tissue. The resulting destruction of islet cells culminates in severe secondary diabetes mellitus with marked resistance to ketosis.}}",
+  "morphology": "{{Gross examination of the pancreas reveals a hard, shrunken organ with dilated ducts containing multiple radiopaque calculi. Histopathology demonstrates widespread perilobular and interstitial fibrosis replacing normal acinar tissue alongside variable islet cell atrophy. Large pancreatic ducts show squamous metaplasia and chronic inflammatory infiltrates within their walls.}}",
+  "clinicalFeatures": "{{Affected individuals typically present with recurrent episodes of severe upper abdominal pain radiating to the back, accompanied by steatorrhoea and malnutrition. Red flags include severe cachexia, intractable abdominal pain, and sudden-onset jaundice secondary to biliary duct compression. Secondary diabetes manifests with hyperglycaemic symptoms, though spontaneous ketosis is notably rare due to concomitant alpha-cell deficiency.}}",
+  "diagnosis": "{{Diagnosis is confirmed through cross-sectional imaging such as computed tomography or magnetic resonance cholangiopancreatography demonstrating pancreatic ductal calculi and diffuse fibrosis. Plain abdominal radiographs often reveal characteristic punctate pancreatic calcifications outlining the ductal system. Laboratory investigations evaluate exocrine insufficiency via faecal elastase testing alongside standard diabetes panels.}}",
+  "treatment": "{{Management centres on lifelong pancreatic enzyme replacement therapy to control malabsorption and alleviate postprandial pain. Glycaemic control is achieved using insulin therapy, tailored carefully to avoid severe hypoglycaemia given the frequent presence of malnutrition. Endoscopic or surgical interventions may be required to relieve ductal obstruction and manage large calculi.}}",
+  "management": "{{Comprehensive nutritional support with high-protein diets and fat-soluble vitamin supplementation is critical for reversing cachexia. Regular surveillance imaging and clinical evaluations are necessary to monitor for the development of pancreatic adenocarcinoma. Multidisciplinary care involving endocrinologists and dietitians ensures optimal long-term outcomes.}}",
+  "prognosis": "{{The overall prognosis is guarded due to the progressive nature of the pancreatic damage and associated nutritional deficiencies. Mortality is frequently driven by sepsis, severe malnutrition, or the development of malignant transformation within the chronically inflamed gland. Early diagnosis and aggressive nutritional support can modestly improve functional capacity.}}",
+  "notes": "{{This distinct form of secondary diabetes is predominantly documented in tropical regions where malnutrition and specific dietary toxins intersect with genetic factors. Special attention must be paid to micronutrient repletion during clinical follow-up. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Chronic Malnutrition",
+    "Pancreatic Lithiasis",
+    "Toxin Exposure"
+   ],
+   "clinical": [
+    "Abdominal Pain",
+    "Steatorrhoea Cachexia",
+    "Ductal Obstruction"
+   ],
+   "diagnosis": [
+    "Imaging Calcification",
+    "Enzyme Assessment",
+    "Glycaemic Evaluation"
+   ],
+   "treatment": [
+    "Enzyme Replacement",
+    "Insulin Therapy",
+    "Nutritional Support"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP8-fibrocalculous-pancreatic-diabetes-PAEDS",
+  "name": "Fibrocalculous pancreatic diabetes",
+  "etiology": [
+   "{{Chronic dietary toxin exposure and malnutrition}}",
+   "{{Genetic variants affecting pancreatic stone protein synthesis}}",
+   "{{Longstanding chronic calcifying pancreatitis}}"
+  ],
+  "pathogenesis": "{{Chronic intraductal protein precipitation leads to stone formation within the pancreatic ducts, causing secondary ductal obstruction and upstream hypertension. Progressive parenchymal destruction ensues, characterised by extensive inter- and intralobular fibrosis and loss of both exocrine and endocrine tissue. The resulting destruction of islet cells culminates in severe secondary diabetes mellitus with marked resistance to ketosis.}}",
+  "morphology": "{{Gross examination of the pancreas reveals a hard, shrunken organ with dilated ducts containing multiple radiopaque calculi. Histopathology demonstrates widespread perilobular and interstitial fibrosis replacing normal acinar tissue alongside variable islet cell atrophy. Large pancreatic ducts show squamous metaplasia and chronic inflammatory infiltrates within their walls.}}",
+  "clinicalFeatures": "{{Affected individuals typically present with recurrent episodes of severe upper abdominal pain radiating to the back, accompanied by steatorrhoea and malnutrition. Red flags include severe cachexia, intractable abdominal pain, and sudden-onset jaundice secondary to biliary duct compression. Secondary diabetes manifests with hyperglycaemic symptoms, though spontaneous ketosis is notably rare due to concomitant alpha-cell deficiency.}}",
+  "diagnosis": "{{Diagnosis is confirmed through cross-sectional imaging such as computed tomography or magnetic resonance cholangiopancreatography demonstrating pancreatic ductal calculi and diffuse fibrosis. Plain abdominal radiographs often reveal characteristic punctate pancreatic calcifications outlining the ductal system. Laboratory investigations evaluate exocrine insufficiency via faecal elastase testing alongside standard diabetes panels.}}",
+  "treatment": "{{Management centres on lifelong pancreatic enzyme replacement therapy to control malabsorption and alleviate postprandial pain. Glycaemic control is achieved using insulin therapy, tailored carefully to avoid severe hypoglycaemia given the frequent presence of malnutrition. Endoscopic or surgical interventions may be required to relieve ductal obstruction and manage large calculi.}}",
+  "management": "{{Comprehensive nutritional support with high-protein diets and fat-soluble vitamin supplementation is critical for reversing cachexia. Regular surveillance imaging and clinical evaluations are necessary to monitor for the development of pancreatic adenocarcinoma. Multidisciplinary care involving endocrinologists and dietitians ensures optimal long-term outcomes.}}",
+  "prognosis": "{{The overall prognosis is guarded due to the progressive nature of the pancreatic damage and associated nutritional deficiencies. Mortality is frequently driven by sepsis, severe malnutrition, or the development of malignant transformation within the chronically inflamed gland. Early diagnosis and aggressive nutritional support can modestly improve functional capacity.}}",
+  "notes": "{{This distinct form of secondary diabetes is predominantly documented in tropical regions where malnutrition and specific dietary toxins intersect with genetic factors. Special attention must be paid to micronutrient repletion during clinical follow-up. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Chronic Malnutrition",
+    "Pancreatic Lithiasis",
+    "Toxin Exposure"
+   ],
+   "clinical": [
+    "Abdominal Pain",
+    "Steatorrhoea Cachexia",
+    "Ductal Obstruction"
+   ],
+   "diagnosis": [
+    "Imaging Calcification",
+    "Enzyme Assessment",
+    "Glycaemic Evaluation"
+   ],
+   "treatment": [
+    "Enzyme Replacement",
+    "Insulin Therapy",
+    "Nutritional Support"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP8-quinine-induced-hypoglycaemia",
+  "name": "Quinine-induced hypoglycaemia",
+  "etiology": [
+   "{{Administration of quinine for malaria treatment or nocturnal leg cramps}}",
+   "{{Accidental or intentional quinine overdose}}",
+   "{{Altered drug metabolism in patients with renal impairment}}"
+  ],
+  "pathogenesis": "{{Quinine directly stimulates pancreatic beta cells to release stored insulin into the systemic circulation. This unphysiological hyperinsulaemia dramatically suppresses hepatic glucose production while enhancing peripheral glucose uptake, rapidly precipitating profound hypoglycaemia. The secretory effect occurs independently of ambient glucose levels, creating a severe metabolic emergency.}}",
+  "morphology": "{{Post-mortem or histological examination generally reveals no specific structural lesions within the endocrine pancreas, though beta cell degranulation may occasionally be observed. Secondary histological changes associated with profound hypoglycaemia can include neuronal necrosis within the cerebral cortex and hippocampal regions, alongside systemic petechial haemorrhages.}}",
+  "clinicalFeatures": "{{Patients typically present with acute autonomic and neuroglycopenic symptoms including diaphoresis, tremulousness, confusion, visual disturbances, and loss of consciousness. Warning signs can progress rapidly to seizures, focal neurological deficits, and irreversible hypoxic-ischaemic brain injury if not immediately recognised. A careful history often reveals recent ingestion of quinine-containing medications or beverages.}}",
+  "diagnosis": "{{Diagnosis is established by documenting low plasma glucose levels in patients with a history of recent quinine exposure and hyperinsulinaemic hypoglycaemia. Laboratory evaluation reveals inappropriately elevated serum insulin and C-peptide concentrations relative to the suppressed blood glucose. Screening for other causes of endogenous hyperinsulaemia and excluding sulfonylurea ingestion are essential steps in confirming the aetiology.}}",
+  "treatment": "{{Immediate management requires intravenous administration of concentrated glucose solutions to rapidly normalise blood glucose concentrations. Continuous dextrose infusions are frequently necessary to prevent recurrent hypoglycaemia given the prolonged half-life of quinine. Administration of somatostatin analogues may be considered to suppress ongoing insulin hypersecretion in refractory cases.}}",
+  "management": "{{Hospitalisation in an intensive care unit is mandatory for continuous hemodynamic and glycaemic monitoring until the drug is fully cleared. Serial blood glucose measurements should be performed regularly to detect late relapses. Patient education regarding medication avoidance must be provided prior to discharge.}}",
+  "prognosis": "{{The prognosis is generally favourable with prompt recognition and aggressive carbohydrate repletion, leading to complete neurological recovery. However, delayed intervention can result in permanent neurological sequelae or fatal outcomes secondary to severe cerebral oedema. Coexisting severe malaria significantly worsens the overall clinical outlook.}}",
+  "notes": "{{Clinicians must maintain high vigilance for this condition in travellers returning from malaria-endemic regions who present with altered mental status. Diagnostic confusion with severe cerebral malaria is common and dangerous. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Antimalarial Medication",
+    "Pancreatic Beta Cell Stimulation",
+    "Drug Overdose"
+   ],
+   "clinical": [
+    "Neuroglycopenic Symptoms",
+    "Altered Mental Status",
+    "Autonomic Activation"
+   ],
+   "diagnosis": [
+    "Hyperinsulinaemic Hypoglycaemia",
+    "Elevated C Peptide",
+    "Toxicolgical Screening"
+   ],
+   "treatment": [
+    "Intravenous Dextrose",
+    "Continuous Infusion",
+    "Intensive Care Monitoring"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP8-quinine-induced-hypoglycaemia-PAEDS",
+  "name": "Quinine-induced hypoglycaemia",
+  "etiology": [
+   "{{Administration of quinine for malaria treatment or nocturnal leg cramps}}",
+   "{{Accidental or intentional quinine overdose}}",
+   "{{Altered drug metabolism in patients with renal impairment}}"
+  ],
+  "pathogenesis": "{{Quinine directly stimulates pancreatic beta cells to release stored insulin into the systemic circulation. This unphysiological hyperinsulaemia dramatically suppresses hepatic glucose production while enhancing peripheral glucose uptake, rapidly precipitating profound hypoglycaemia. The secretory effect occurs independently of ambient glucose levels, creating a severe metabolic emergency.}}",
+  "morphology": "{{Post-mortem or histological examination generally reveals no specific structural lesions within the endocrine pancreas, though beta cell degranulation may occasionally be observed. Secondary histological changes associated with profound hypoglycaemia can include neuronal necrosis within the cerebral cortex and hippocampal regions, alongside systemic petechial haemorrhages.}}",
+  "clinicalFeatures": "{{Patients typically present with acute autonomic and neuroglycopenic symptoms including diaphoresis, tremulousness, confusion, visual disturbances, and loss of consciousness. Warning signs can progress rapidly to seizures, focal neurological deficits, and irreversible hypoxic-ischaemic brain injury if not immediately recognised. A careful history often reveals recent ingestion of quinine-containing medications or beverages.}}",
+  "diagnosis": "{{Diagnosis is established by documenting low plasma glucose levels in patients with a history of recent quinine exposure and hyperinsulinaemic hypoglycaemia. Laboratory evaluation reveals inappropriately elevated serum insulin and C-peptide concentrations relative to the suppressed blood glucose. Screening for other causes of endogenous hyperinsulaemia and excluding sulfonylurea ingestion are essential steps in confirming the aetiology.}}",
+  "treatment": "{{Immediate management requires intravenous administration of concentrated glucose solutions to rapidly normalise blood glucose concentrations. Continuous dextrose infusions are frequently necessary to prevent recurrent hypoglycaemia given the prolonged half-life of quinine. Administration of somatostatin analogues may be considered to suppress ongoing insulin hypersecretion in refractory cases.}}",
+  "management": "{{Hospitalisation in an intensive care unit is mandatory for continuous hemodynamic and glycaemic monitoring until the drug is fully cleared. Serial blood glucose measurements should be performed regularly to detect late relapses. Patient education regarding medication avoidance must be provided prior to discharge.}}",
+  "prognosis": "{{The prognosis is generally favourable with prompt recognition and aggressive carbohydrate repletion, leading to complete neurological recovery. However, delayed intervention can result in permanent neurological sequelae or fatal outcomes secondary to severe cerebral oedema. Coexisting severe malaria significantly worsens the overall clinical outlook.}}",
+  "notes": "{{Clinicians must maintain high vigilance for this condition in travellers returning from malaria-endemic regions who present with altered mental status. Diagnostic confusion with severe cerebral malaria is common and dangerous. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Antimalarial Medication",
+    "Pancreatic Beta Cell Stimulation",
+    "Drug Overdose"
+   ],
+   "clinical": [
+    "Neuroglycopenic Symptoms",
+    "Altered Mental Status",
+    "Autonomic Activation"
+   ],
+   "diagnosis": [
+    "Hyperinsulinaemic Hypoglycaemia",
+    "Elevated C Peptide",
+    "Toxicolgical Screening"
+   ],
+   "treatment": [
+    "Intravenous Dextrose",
+    "Continuous Infusion",
+    "Intensive Care Monitoring"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP8-insulin-autoimmune-syndrome",
+  "name": "Insulin autoimmune syndrome",
+  "etiology": [
+   "{{Presence of circulating autoantibodies directed against endogenous insulin}}",
+   "{{Association with underlying autoimmune disorders such as Graves disease}}",
+   "{{Exposure to sulfhydryl-containing drugs acting as triggering agents}}"
+  ],
+  "pathogenesis": "{{The condition involves spontaneous autoantibody development that binds endogenous insulin, forming circulating immune complexes. These complexes periodically dissociate, releasing free insulin into the circulation at inappropriate times, typically postprandial. This uncoordinated insulin release triggers profound, unexpected hypoglycaemic episodes completely independent of exogenous administration.}}",
+  "morphology": "{{Histopathological analysis of the endocrine pancreas demonstrates normal or hyperplastic islets of Langerhans without evidence of destructive insulitis. Secondary morphological findings reflect the systemic consequences of recurrent severe hypoglycaemia on the central nervous system. Lymphoid tissue may show subtle reactive changes consistent with an underlying autoimmune diathesis.}}",
+  "clinicalFeatures": "{{Affected individuals experience recurrent episodes of symptomatic fasting and postprandial hypoglycaemia, ranging from mild autonomic symptoms to severe neuroglycopenia. Sweating, palpitations, confusion, and syncope typically occur hours after a meal when autoantibody-bound insulin dissociates. A lack of prior exposure to exogenous insulin or oral hypoglycaemic agents is a hallmark of the presentation.}}",
+  "diagnosis": "{{Diagnosis relies on demonstrating fasting or postprandial hyperinsulinaemic hypoglycaemia accompanied by very high titers of serum insulin autoantibodies. Measurement of proinsulin and C-peptide levels helps differentiate this syndrome from insulinoma. Exclusion of surreptitious insulin administration is confirmed by finding low or undetectable serum free insulin levels alongside high bound fractions during hypoglycaemic episodes.}}",
+  "treatment": "{{Initial management focuses on frequent, small carbohydrate meals to blunt postprandial glucose excursions and subsequent insulin release. Cessation of any suspected triggering medications containing sulfhydryl groups is mandatory. Pharmacological intervention with glucocorticoids or immunosuppressive agents may be utilised in persistent or severe cases to lower autoantibody titers.}}",
+  "management": "{{Patients require regular outpatient endocrinology follow-up with serial monitoring of blood glucose profiles and autoantibody levels. Continuous glucose monitoring devices can assist in identifying asymptomatic nocturnal hypoglycaemic events. Dietary counseling by a specialist dietitian is essential for long-term stabilization.}}",
+  "prognosis": "{{The natural history often involves spontaneous remission within several months as autoantibody titers naturally decline. The prognosis is generally excellent with appropriate dietary adjustments and avoidance of offending agents. Severe complications are rare provided the diagnosis is established before irreversible neurological injury occurs.}}",
+  "notes": "{{This rare condition is particularly prevalent in certain populations and is frequently linked to specific human leukocyte antigen alleles. Clinicians should consider this diagnosis when investigating unexplained endogenous hyperinsulaemia. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Autoimmune Phenomenon",
+    "Sulfhydryl Drug Exposure",
+    "Genetic Predisposition"
+   ],
+   "clinical": [
+    "Postprandial Hypoglycaemia",
+    "Recurrent Neuroglycopenia",
+    "Autonomic Symptoms"
+   ],
+   "diagnosis": [
+    "Insulin Autoantibodies",
+    "High Free Insulin",
+    "Excluded Insulinoma"
+   ],
+   "treatment": [
+    "Frequent Small Meals",
+    "Immunosuppressive Therapy",
+    "Drug Withdrawal"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP8-insulin-autoimmune-syndrome-PAEDS",
+  "name": "Insulin autoimmune syndrome",
+  "etiology": [
+   "{{Presence of circulating autoantibodies directed against endogenous insulin}}",
+   "{{Association with underlying autoimmune disorders such as Graves disease}}",
+   "{{Exposure to sulfhydryl-containing drugs acting as triggering agents}}"
+  ],
+  "pathogenesis": "{{The condition involves spontaneous autoantibody development that binds endogenous insulin, forming circulating immune complexes. These complexes periodically dissociate, releasing free insulin into the circulation at inappropriate times, typically postprandial. This uncoordinated insulin release triggers profound, unexpected hypoglycaemic episodes completely independent of exogenous administration.}}",
+  "morphology": "{{Histopathological analysis of the endocrine pancreas demonstrates normal or hyperplastic islets of Langerhans without evidence of destructive insulitis. Secondary morphological findings reflect the systemic consequences of recurrent severe hypoglycaemia on the central nervous system. Lymphoid tissue may show subtle reactive changes consistent with an underlying autoimmune diathesis.}}",
+  "clinicalFeatures": "{{Affected individuals experience recurrent episodes of symptomatic fasting and postprandial hypoglycaemia, ranging from mild autonomic symptoms to severe neuroglycopenia. Sweating, palpitations, confusion, and syncope typically occur hours after a meal when autoantibody-bound insulin dissociates. A lack of prior exposure to exogenous insulin or oral hypoglycaemic agents is a hallmark of the presentation.}}",
+  "diagnosis": "{{Diagnosis relies on demonstrating fasting or postprandial hyperinsulinaemic hypoglycaemia accompanied by very high titers of serum insulin autoantibodies. Measurement of proinsulin and C-peptide levels helps differentiate this syndrome from insulinoma. Exclusion of surreptitious insulin administration is confirmed by finding low or undetectable serum free insulin levels alongside high bound fractions during hypoglycaemic episodes.}}",
+  "treatment": "{{Initial management focuses on frequent, small carbohydrate meals to blunt postprandial glucose excursions and subsequent insulin release. Cessation of any suspected triggering medications containing sulfhydryl groups is mandatory. Pharmacological intervention with glucocorticoids or immunosuppressive agents may be utilised in persistent or severe cases to lower autoantibody titers.}}",
+  "management": "{{Patients require regular outpatient endocrinology follow-up with serial monitoring of blood glucose profiles and autoantibody levels. Continuous glucose monitoring devices can assist in identifying asymptomatic nocturnal hypoglycaemic events. Dietary counseling by a specialist dietitian is essential for long-term stabilization.}}",
+  "prognosis": "{{The natural history often involves spontaneous remission within several months as autoantibody titers naturally decline. The prognosis is generally excellent with appropriate dietary adjustments and avoidance of offending agents. Severe complications are rare provided the diagnosis is established before irreversible neurological injury occurs.}}",
+  "notes": "{{This rare condition is particularly prevalent in certain populations and is frequently linked to specific human leukocyte antigen alleles. Clinicians should consider this diagnosis when investigating unexplained endogenous hyperinsulaemia. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Autoimmune Phenomenon",
+    "Sulfhydryl Drug Exposure",
+    "Genetic Predisposition"
+   ],
+   "clinical": [
+    "Postprandial Hypoglycaemia",
+    "Recurrent Neuroglycopenia",
+    "Autonomic Symptoms"
+   ],
+   "diagnosis": [
+    "Insulin Autoantibodies",
+    "High Free Insulin",
+    "Excluded Insulinoma"
+   ],
+   "treatment": [
+    "Frequent Small Meals",
+    "Immunosuppressive Therapy",
+    "Drug Withdrawal"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP8-graves-disease-in-pregnancy",
+  "name": "Graves disease in pregnancy",
+  "etiology": [
+   "{{maternal thyroid stimulating immunoglobulin antibodies}}",
+   "{{underlying genetic autoimmune predisposition}}",
+   "{{gestational transient thyrotoxicosis overlap}}"
+  ],
+  "pathogenesis": "{{Circulating maternal thyroid stimulating immunoglobulins bind to and activate thyrotrophin receptors on thyroid follicular cells, leading to unregulated hormone synthesis and release. These antibodies readily cross the placenta, potentially stimulating the fetal thyroid gland and causing fetal or neonatal thyrotoxicosis. High maternal thyroid hormone levels increase metabolic demands and cross the placenta in varying amounts depending on maternal treatment status.}}",
+  "morphology": "{{The thyroid gland typically demonstrates diffuse symmetrical hypertrophy and hyperplasia with hypervascularity on ultrasonography. Histological examination, if performed, reveals columnar follicular epithelium with papillary infoldings and scant colloid showing scalloped edges. Placental morphology may show hypervascularity, while the fetal thyroid can exhibit enlargement or goitrogen-induced changes if exposed to excessive antithyroid drug therapy.}}",
+  "clinicalFeatures": "{{Patients present with palpitations, persistent tachycardia, heat intolerance, tremor, weight loss or inadequate gestational weight gain, and anterior neck swelling. Exophthalmos and pretibial myxoedema may be present as characteristic extrathyroidal manifestations of the underlying autoimmune process. Red flags include unprovoked tachycardia, congestive heart failure, pyrexia, and altered mental state indicating impending thyroid storm, which requires immediate emergency intervention.}}",
+  "diagnosis": "{{Diagnosis is established through biochemical testing demonstrating suppressed thyroid stimulating hormone alongside elevated free thyroxine and free triiodothyronine levels. Maternal serum is assayed for thyroid stimulating immunoglobulin antibodies to assess the risk of fetal and neonatal thyroid dysfunction. Ultrasonography of the maternal neck and fetal surveillance scans are utilized to evaluate maternal thyroid vascularity and fetal heart rate or goitre formation.}}",
+  "treatment": "{{Management relies on antithyroid drug therapy using propylthiouracil during the first trimester to minimise potential teratogenic risks, transitioning to methimazole in subsequent trimesters if needed. Beta-blockers are used cautiously for short-term control of adrenergic symptoms such as tachycardia and tremor. Thyroidectomy may be considered in rare cases of severe adverse drug reactions or failure to achieve euthyroidism, ideally performed during the second trimester.}}",
+  "management": "{{Multidisciplinary care involves close collaboration between obstetricians, endocrinologists, and neonatologists to monitor maternal thyroid function tests monthly. Serial fetal ultrasound examinations are scheduled to monitor for signs of fetal hyperthyroidism, growth restriction, or goitre development. Neonatal surveillance is mandatory following delivery to detect delayed manifestations of neonatal Graves disease.}}",
+  "prognosis": "{{With careful titration of antithyroid medication and regular biochemical monitoring, maternal and fetal outcomes are generally favourable. Uncontrolled thyrotoxicosis carries significant risks of maternal heart failure, pre-eclampsia, miscarriage, premature labour, and stillbirth. Neonatal thyrotoxicosis is typically transient, resolving as maternal antibodies clear from the infant circulation over several weeks.}}",
+  "notes": "{{Frequent monitoring of thyroid function is essential because immune activity often fluctuates across gestation, necessitating dose adjustments of antithyroid medications. Careful balance is required to prevent iatrogenic fetal hypothyroidism while controlling maternal thyrotoxicosis. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Autoimmune Antibodies",
+    "Genetic Predisposition",
+    "Gestational Physiology"
+   ],
+   "clinical": [
+    "Tachycardia And Tremor",
+    "Thyroid Enlargement",
+    "Thyroid Storm Red Flags"
+   ],
+   "diagnosis": [
+    "Biochemical Testing",
+    "Antibody Assay",
+    "Fetal Ultrasound"
+   ],
+   "treatment": [
+    "Antithyroid Drugs",
+    "Beta Blockers",
+    "Thyroidectomy"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP8-x-linked-hypophosphataemia",
+  "name": "X-linked hypophosphataemia",
+  "etiology": [
+   "{{mutations in the PHEX gene}}",
+   "{{excessive fibroblast growth factor production}}",
+   "{{inherited X-linked dominant transmission}}"
+  ],
+  "pathogenesis": "{{Loss of function mutations in the PHEX gene lead to impaired degradation of circulating regulatory proteins, resulting in excessive production and activity of fibroblast growth factor. Elevated fibroblast growth factor suppresses renal sodium-phosphate cotransporters in the proximal tubule, causing profound renal phosphate wasting and hypophosphataemia. Concurrently, renal tubular production of active vitamin D is inappropriately suppressed, impairing intestinal calcium and phosphate absorption and causing defective bone mineralization.}}",
+  "morphology": "{{Bone pathology is characterised by severe osteomalacia in adults and rickets in children, distinguished by markedly expanded unmineralized osteoid seams. Epiphyseal growth plates show disorganized chondrocyte maturation, irregular provisional calcification, and widening. Skeletal architecture exhibits cortical thickening of long bones alongside microarchitectural deterioration and pseudofractures known as Looser zones.}}",
+  "clinicalFeatures": "{{Affected individuals present with lower limb deformities such as genu varum or valgum, short stature, bone pain, and a waddling gait. Dental abnormalities including spontaneous dental abscesses, periapical lesions, and enamel defects are common due to deficient dentin mineralization. Red flags include severe skeletal pain, progressive neurological deficits from craniosynostosis or spinal stenosis, and disabling fragility fractures.}}",
+  "diagnosis": "{{Diagnosis is confirmed by demonstrating persistent hypophosphataemia in the setting of elevated renal phosphate wasting, normal serum calcium, and low or inappropriately normal active vitamin D levels. Genetic testing identifying a pathogenic mutation in the PHEX gene provides definitive confirmation. Radiographic evaluation reveals characteristic skeletal changes of rickets and osteomalacia, while biochemical panels exclude other causes of renal tubular acidosis.}}",
+  "treatment": "{{Medical therapy involves conventional management with oral phosphate supplements and active vitamin D analogues to promote bone mineralization. Targeted biologic therapy utilising monoclonal antibodies directed against fibroblastgrowth factor is employed to reduce renal phosphate wasting and improve serum phosphate levels. Supportive surgical interventions including osteotomies or guided growth procedures are utilized to correct severe lower limb deformities.}}",
+  "management": "{{Regular monitoring involves serial biochemical panels tracking serum phosphate, calcium, alkaline phosphatase, and parathyroid hormone levels to prevent hypercalciuria and nephrocalcinosis. Multidisciplinary care includes pediatric and adult endocrinology, orthopedic surgery, nephrology, and specialized dental follow-up. Continuous evaluation of growth velocity, skeletal alignment, and renal function is maintained throughout childhood and adulthood.}}",
+  "prognosis": "{{While lifelong management significantly improves bone pain, mobility, and growth outcomes, chronic musculoskeletal morbidity remains common. Early initiation of targeted therapy reduces the severity of skeletal deformities and the need for corrective orthopedic surgeries. Complications such as nephrocalcinosis, secondary hyperparathyroidism, and persistent dental infections require ongoing vigilance.}}",
+  "notes": "{{Balancing conventional oral phosphate and vitamin D supplementation requires careful surveillance to avoid hypercalcaemia and nephrocalcinosis. Newer targeted biological therapies offer improved biochemical control but still necessitate rigorous renal safety monitoring. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "PHEX Gene Mutation",
+    "Fibroblast Growth Factor Excess",
+    "X Linked Inheritance"
+   ],
+   "clinical": [
+    "Skeletal Deformities",
+    "Bone Pain",
+    "Dental Abscesses"
+   ],
+   "diagnosis": [
+    "Renal Phosphate Wasting",
+    "Genetic Testing",
+    "Radiographic Evaluation"
+   ],
+   "treatment": [
+    "Phosphate Supplementation",
+    "Active Vitamin D",
+    "Monoclonal Antibody Therapy"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP8-x-linked-hypophosphataemia-PAEDS",
+  "name": "X-linked hypophosphataemia",
+  "etiology": [
+   "{{mutations in the PHEX gene}}",
+   "{{excessive fibroblast growth factor production}}",
+   "{{inherited X-linked dominant transmission}}"
+  ],
+  "pathogenesis": "{{Loss of function mutations in the PHEX gene lead to impaired degradation of circulating regulatory proteins, resulting in excessive production and activity of fibroblast growth factor. Elevated fibroblast growth factor suppresses renal sodium-phosphate cotransporters in the proximal tubule, causing profound renal phosphate wasting and hypophosphataemia. Concurrently, renal tubular production of active vitamin D is inappropriately suppressed, impairing intestinal calcium and phosphate absorption and causing defective bone mineralization.}}",
+  "morphology": "{{Bone pathology is characterised by severe osteomalacia in adults and rickets in children, distinguished by markedly expanded unmineralized osteoid seams. Epiphyseal growth plates show disorganized chondrocyte maturation, irregular provisional calcification, and widening. Skeletal architecture exhibits cortical thickening of long bones alongside microarchitectural deterioration and pseudofractures known as Looser zones.}}",
+  "clinicalFeatures": "{{Affected individuals present with lower limb deformities such as genu varum or valgum, short stature, bone pain, and a waddling gait. Dental abnormalities including spontaneous dental abscesses, periapical lesions, and enamel defects are common due to deficient dentin mineralization. Red flags include severe skeletal pain, progressive neurological deficits from craniosynostosis or spinal stenosis, and disabling fragility fractures.}}",
+  "diagnosis": "{{Diagnosis is confirmed by demonstrating persistent hypophosphataemia in the setting of elevated renal phosphate wasting, normal serum calcium, and low or inappropriately normal active vitamin D levels. Genetic testing identifying a pathogenic mutation in the PHEX gene provides definitive confirmation. Radiographic evaluation reveals characteristic skeletal changes of rickets and osteomalacia, while biochemical panels exclude other causes of renal tubular acidosis.}}",
+  "treatment": "{{Medical therapy involves conventional management with oral phosphate supplements and active vitamin D analogues to promote bone mineralization. Targeted biologic therapy utilising monoclonal antibodies directed against fibroblastgrowth factor is employed to reduce renal phosphate wasting and improve serum phosphate levels. Supportive surgical interventions including osteotomies or guided growth procedures are utilized to correct severe lower limb deformities.}}",
+  "management": "{{Regular monitoring involves serial biochemical panels tracking serum phosphate, calcium, alkaline phosphatase, and parathyroid hormone levels to prevent hypercalciuria and nephrocalcinosis. Multidisciplinary care includes pediatric and adult endocrinology, orthopedic surgery, nephrology, and specialized dental follow-up. Continuous evaluation of growth velocity, skeletal alignment, and renal function is maintained throughout childhood and adulthood.}}",
+  "prognosis": "{{While lifelong management significantly improves bone pain, mobility, and growth outcomes, chronic musculoskeletal morbidity remains common. Early initiation of targeted therapy reduces the severity of skeletal deformities and the need for corrective orthopedic surgeries. Complications such as nephrocalcinosis, secondary hyperparathyroidism, and persistent dental infections require ongoing vigilance.}}",
+  "notes": "{{Balancing conventional oral phosphate and vitamin D supplementation requires careful surveillance to avoid hypercalcaemia and nephrocalcinosis. Newer targeted biological therapies offer improved biochemical control but still necessitate rigorous renal safety monitoring. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "PHEX Gene Mutation",
+    "Fibroblast Growth Factor Excess",
+    "X Linked Inheritance"
+   ],
+   "clinical": [
+    "Skeletal Deformities",
+    "Bone Pain",
+    "Dental Abscesses"
+   ],
+   "diagnosis": [
+    "Renal Phosphate Wasting",
+    "Genetic Testing",
+    "Radiographic Evaluation"
+   ],
+   "treatment": [
+    "Phosphate Supplementation",
+    "Active Vitamin D",
+    "Monoclonal Antibody Therapy"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP8-pheochromocytoma-in-pregnancy",
+  "name": "Pheochromocytoma in pregnancy",
+  "etiology": [
+   "{{Catecholamine-secreting neuroendocrine tumour}}",
+   "{{Underlying genetic predisposition syndromes}}",
+   "{{Sporadic chromaffin cell proliferation}}"
+  ],
+  "pathogenesis": "{{The tumour arises from chromaffin cells of the adrenal medulla, leading to autonomous and episodic release of high levels of epinephrine and norepinephrine. During gestation, mechanical pressure from the enlarging uterus, fetal movement, or uterine contractions can provoke massive catecholamine surges. These biochemical spikes induce profound systemic vasoconstriction, reduced uteroplacental perfusion, and severe maternal cardiovascular instability.}}",
+  "morphology": "{{Grossly, the tumour appears as a well-circumscribed, highly vascular, yellowish-brown mass within the adrenal gland, frequently showing areas of haemorrhage and cystic degeneration. Microscopically, polygonal or spindle-shaped chromaffin cells form Zellballen nests surrounded by a rich sinusoidal capillary network. Cytoplasmic granularity corresponds to stored catecholamine vesicles visible via special stains and immunohistochemistry.}}",
+  "clinicalFeatures": "{{Classic clinical manifestations include paroxysmal hypertension, severe episodic headaches, profuse sweating, and palpitations mimicking severe pre-eclampsia. Left unrecognized, maternal crises can precipitate acute heart failure, pulmonary oedema, cerebrovascular accidents, and maternal mortality. Fetal complications are equally devastating, marked by chronic hypoxia, intrauterine growth restriction, premature detachment of the placenta, and high fetal mortality rates.}}",
+  "diagnosis": "{{Initial biochemical confirmation relies on measuring plasma-free metanephrines or twenty-four-hour urinary fractionated metanephrines. Magnetic resonance imaging without contrast is the preferred modality for localising the adrenal mass without exposing the fetus to ionizing radiation. Computed tomography and radionuclide imaging are generally deferred until after delivery due to radiation risks.}}",
+  "treatment": "{{Medical management mandates sustained alpha-adrenergic blockade using agents such as phenoxybenzamine to normalise blood pressure and expand intravascular volume before any surgical intervention. Beta-adrenergic blockers may be introduced subsequently only after adequate alpha-blockade has been established to prevent paradoxical hypertensive crises. Surgical resection via open laparotomy or minimally invasive techniques is ideally performed during the second trimester when fetal risk is lowest.}}",
+  "management": "{{Multidisciplinary care involving maternal-fetal medicine specialists, endocrinologists, and experienced anaesthetists is essential throughout pregnancy and labour. Invasive intraoperative arterial monitoring and meticulous volume replacement are required to manage volatile blood pressure fluctuations during tumour manipulation. Planned delivery via elective caesarean section is frequently chosen to avoid the unpredictable hemodynamic stress of prolonged vaginal labour.}}",
+  "prognosis": "{{Early recognition and comprehensive multidisciplinary management significantly reduce both maternal and neonatal morbidity and mortality. Delayed diagnosis carries a catastrophic prognosis, with high rates of fatal cardiovascular collapse for the mother and fetal demise. Long-term maternal outlook is generally favourable following complete surgical excision, provided underlying familial syndromes are ruled out.}}",
+  "notes": "{{Differential diagnosis must carefully distinguish this condition from severe gestational hypertension and pre-eclampsia to prevent inappropriate administration of unopposed beta-blockers. Post-operative surveillance for persistent hypertension and biochemical cure is mandatory. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Neuroendocrine Tumour",
+    "Genetic Predisposition",
+    "Chromaffin Proliferation"
+   ],
+   "clinical": [
+    "Paroxysmal Hypertension",
+    "Episodic Headaches",
+    "Palpitations"
+   ],
+   "diagnosis": [
+    "Fractionated Metanephrines",
+    "Magnetic Resonance",
+    "Biochemical Testing"
+   ],
+   "treatment": [
+    "Alpha Blockade",
+    "Surgical Resection",
+    "Multidisciplinary Care"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP8-erythropoietic-protoporphyria",
+  "name": "Erythropoietic protoporphyria",
+  "etiology": [
+   "{{Deficiency of ferrochelatase enzyme activity}}",
+   "{{Mutations in the ferrochelatase gene}}",
+   "{{Inherited autosomal recessive inheritance patterns}}"
+  ],
+  "pathogenesis": "{{Inherited or acquired functional impairment of ferrochelatase leads to an intracellular accumulation of protoporphyrin IX within developing erythroid cells. Excess protoporphyrin enters the plasma and is deposited in cutaneous and subcutaneous tissues. Upon exposure to specific wavelengths of sunlight, these porphyrins absorb photon energy, become excited, and generate reactive oxygen species that inflict cellular damage and severe pain.}}",
+  "morphology": "{{Skin biopsies characteristically reveal hyaline material deposition within the walls of upper dermal capillaries, accompanied by PAS-positive thickening of the basement membrane zone. Bone marrow examination demonstrates a normal overall cellular architecture with a minor population of fluorescent normoblasts containing excess porphyrins. Hepatic pathology in complicated cases shows portal tract fibrosis and dark brown porphyrin pigment deposits within hepatocytes and canaliculi.}}",
+  "clinicalFeatures": "{{Patients typically present in early childhood with acute, intensely painful cutaneous burning, stinging, and itching minutes after sun exposure. Unlike classic cutaneous porphyrias, blistering and scarring are notably absent, though chronic sun-exposed skin may develop a weather-beaten, leathery texture. A subset of affected individuals may develop severe hepatobiliary complications secondary to porphyrin gallstones and progressive hepatic protoporphyria hepatopathy.}}",
+  "diagnosis": "{{Diagnosis is established by demonstrating elevated levels of free erythrocyte protoporphyrin and plasma protoporphyrin fractions. Fluorescence microscopy of peripheral blood smears can rapidly identify circulating protoporphyrin-laden erythrocytes. Genetic testing confirms pathogenic variants in the ferrochelatase gene or rarer gain-of-function variants in other heme synthesis genes.}}",
+  "treatment": "{{Management centers on strict photoprotection through the use of UV-blocking clothing, physical sunscreens, and avoidance of direct sunlight. Pharmacological therapy includes the use of afamelanotide implants to induce eumelanin production and enhance light tolerance. Supportive care for hepatobiliary complications involves ursodeoxycholic acid and, in end-stage liver failure, liver transplantation accompanied by bone marrow transplantation.}}",
+  "management": "{{Regular surveillance of liver function tests and fractionated porphyrin levels is necessary to detect subclinical hepatic involvement early. Patients require lifelong counselling regarding sun avoidance strategies and vitamin supplementation due to restricted outdoor activities. Multidisciplinary coordination between dermatologists, hepatologists, and geneticists ensures comprehensive longitudinal care.}}",
+  "prognosis": "{{The cutaneous disease is chronic and lifelong, significantly impairing quality of life due to the necessity of strict light avoidance. The vast majority of patients maintain a normal life expectancy unless progressive hepatobiliary disease supervenes. Severe hepatic failure carries a guarded prognosis requiring prompt intervention and organ transplantation.}}",
+  "notes": "{{Liver function deterioration can progress rapidly despite stable cutaneous symptoms, demanding vigilant biochemical monitoring. Differentiation from other porphyrias is crucial to direct appropriate photoprotection advice. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Enzyme Deficiency",
+    "Gene Mutation",
+    "Recessive Inheritance"
+   ],
+   "clinical": [
+    "Cutaneous Burning",
+    "Solar Pain",
+    "Hepatobiliary Complications"
+   ],
+   "diagnosis": [
+    "Erythrocyte Protoporphyrin",
+    "Blood Fluorescence",
+    "Genetic Testing"
+   ],
+   "treatment": [
+    "Photoprotection",
+    "Melanocortin Agonist",
+    "Liver Transplantation"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP8-erythropoietic-protoporphyria-PAEDS",
+  "name": "Erythropoietic protoporphyria",
+  "etiology": [
+   "{{Deficiency of ferrochelatase enzyme activity}}",
+   "{{Mutations in the ferrochelatase gene}}",
+   "{{Inherited autosomal recessive inheritance patterns}}"
+  ],
+  "pathogenesis": "{{Inherited or acquired functional impairment of ferrochelatase leads to an intracellular accumulation of protoporphyrin IX within developing erythroid cells. Excess protoporphyrin enters the plasma and is deposited in cutaneous and subcutaneous tissues. Upon exposure to specific wavelengths of sunlight, these porphyrins absorb photon energy, become excited, and generate reactive oxygen species that inflict cellular damage and severe pain.}}",
+  "morphology": "{{Skin biopsies characteristically reveal hyaline material deposition within the walls of upper dermal capillaries, accompanied by PAS-positive thickening of the basement membrane zone. Bone marrow examination demonstrates a normal overall cellular architecture with a minor population of fluorescent normoblasts containing excess porphyrins. Hepatic pathology in complicated cases shows portal tract fibrosis and dark brown porphyrin pigment deposits within hepatocytes and canaliculi.}}",
+  "clinicalFeatures": "{{Patients typically present in early childhood with acute, intensely painful cutaneous burning, stinging, and itching minutes after sun exposure. Unlike classic cutaneous porphyrias, blistering and scarring are notably absent, though chronic sun-exposed skin may develop a weather-beaten, leathery texture. A subset of affected individuals may develop severe hepatobiliary complications secondary to porphyrin gallstones and progressive hepatic protoporphyria hepatopathy.}}",
+  "diagnosis": "{{Diagnosis is established by demonstrating elevated levels of free erythrocyte protoporphyrin and plasma protoporphyrin fractions. Fluorescence microscopy of peripheral blood smears can rapidly identify circulating protoporphyrin-laden erythrocytes. Genetic testing confirms pathogenic variants in the ferrochelatase gene or rarer gain-of-function variants in other heme synthesis genes.}}",
+  "treatment": "{{Management centers on strict photoprotection through the use of UV-blocking clothing, physical sunscreens, and avoidance of direct sunlight. Pharmacological therapy includes the use of afamelanotide implants to induce eumelanin production and enhance light tolerance. Supportive care for hepatobiliary complications involves ursodeoxycholic acid and, in end-stage liver failure, liver transplantation accompanied by bone marrow transplantation.}}",
+  "management": "{{Regular surveillance of liver function tests and fractionated porphyrin levels is necessary to detect subclinical hepatic involvement early. Patients require lifelong counselling regarding sun avoidance strategies and vitamin supplementation due to restricted outdoor activities. Multidisciplinary coordination between dermatologists, hepatologists, and geneticists ensures comprehensive longitudinal care.}}",
+  "prognosis": "{{The cutaneous disease is chronic and lifelong, significantly impairing quality of life due to the necessity of strict light avoidance. The vast majority of patients maintain a normal life expectancy unless progressive hepatobiliary disease supervenes. Severe hepatic failure carries a guarded prognosis requiring prompt intervention and organ transplantation.}}",
+  "notes": "{{Liver function deterioration can progress rapidly despite stable cutaneous symptoms, demanding vigilant biochemical monitoring. Differentiation from other porphyrias is crucial to direct appropriate photoprotection advice. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Enzyme Deficiency",
+    "Gene Mutation",
+    "Recessive Inheritance"
+   ],
+   "clinical": [
+    "Cutaneous Burning",
+    "Solar Pain",
+    "Hepatobiliary Complications"
+   ],
+   "diagnosis": [
+    "Erythrocyte Protoporphyrin",
+    "Blood Fluorescence",
+    "Genetic Testing"
+   ],
+   "treatment": [
+    "Photoprotection",
+    "Melanocortin Agonist",
+    "Liver Transplantation"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP8-alkaptonuria",
+  "name": "Alkaptonuria",
+  "etiology": [
+   "{{Mutations in the HGD gene}}",
+   "{{Autosomal recessive inheritance pattern}}",
+   "{{Homogentisic acid oxidase deficiency}}"
+  ],
+  "pathogenesis": "{{Deficiency of the enzyme homogentisic acid oxidase blocks the normal breakdown of tyrosine and phenylalanine. This metabolic block leads to a massive accumulation of homogentisic acid in the bloodstream and tissues. The excess acid polymerises into a dark pigment that binds to collagenous tissues, initiating progressive structural damage.}}",
+  "morphology": "{{Affected connective tissues such as cartilage, tendons, and joint capsules exhibit a striking slate-blue to black pigmentation known as ochronosis. Joint cartilage becomes brittle, develops vertical fissures, and eventually undergoes severe degenerative wear with associated osteophytosis. Histological examination reveals dark, ochre-coloured deposits within the extracellular matrix and surrounding collagen fibres.}}",
+  "clinicalFeatures": "{{Patients typically remain asymptomatic for decades until urine turns dark upon standing due to oxidation of homogentisic acid. Later in life, individuals develop severe ochronotic arthropathy predominantly affecting the spine and large peripheral joints, causing debilitating stiffness and pain. Scleral pigmentation and bluish discolouration of the ear cartilage are classic physical findings that serve as important diagnostic red flags.}}",
+  "diagnosis": "{{Diagnosis is established through quantitative measurement of homogentisic acid in urine using gas chromatography-mass spectrometry. Radiographic imaging of the spine and large joints reveals characteristic dense calcification and narrowing of the intervertebral discs with osteopenia. Molecular genetic testing confirming pathogenic mutations in the causative gene provides definitive confirmation.}}",
+  "treatment": "{{Management centres on dietary restriction of phenylalanine and tyrosine intake to reduce precursor production. Pharmacological therapy includes the use of nitisinone to inhibit 4-hydroxyphenylpyruvate dioxygenase and prevent homogentisic acid synthesis. Surgical intervention such as joint arthroplasty may become necessary for advanced degenerative arthropathy.}}",
+  "management": "{{Patients require regular multidisciplinary monitoring involving rheumatologists, orthopaedic surgeons, and dietitians to assess joint function and dietary compliance. Serum tyrosine levels must be monitored periodically to prevent adverse ocular complications from corneal hypertyrosinaemia. Long-term follow-up focuses on pain relief, maintenance of mobility, and supportive physiotherapy.}}",
+  "prognosis": "{{The condition follows a chronic, slowly progressive course that does not typically shorten normal life expectancy. However, the development of severe arthropathy and spinal involvement causes significant long-term morbidity and impairs functional independence. Early dietary and pharmacological intervention can modify disease progression and improve overall quality of life.}}",
+  "notes": "{{Patients presenting with premature multi-joint osteoarthritis and dark urine should be evaluated promptly for this rare inborn error of metabolism. Careful surveillance for secondary complications such as renal stones and cardiovascular valvular calcification is warranted during routine clinical reviews. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Enzyme Deficiency",
+    "Genetic Mutation",
+    "Metabolic Block"
+   ],
+   "clinical": [
+    "Dark Urine",
+    "Joint Pain",
+    "Tissue Pigmentation"
+   ],
+   "diagnosis": [
+    "Genetic Testing",
+    "Metabolic Assay",
+    "Radiographic Imaging"
+   ],
+   "treatment": [
+    "Dietary Restriction",
+    "Enzyme Inhibition",
+    "Joint Surgery"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP8-hartnup-disease",
+  "name": "Hartnup disease",
+  "etiology": [
+   "{{Mutations in the SLC6A19 gene}}",
+   "{{Autosomal recessive inheritance}}",
+   "{{Defective renal and intestinal amino acid transport}}"
+  ],
+  "pathogenesis": "{{Mutations impair the function of a sodium-dependent neutral amino acid transporter located in the proximal renal tubules and intestinal mucosa. This defect results in severe malabsorption of dietary neutral amino acids and excessive urinary wasting of these substrates. Consequently, inadequate availability of tryptophan leads to deficient synthesis of niacin and nicotinamide, precipitating pellagra-like clinical manifestations.}}",
+  "morphology": "{{Pathological examination of cutaneous lesions reveals epidermal hyperkeratosis, parakeratosis, and superficial perivascular lymphocytic infiltration resembling classic pellagra. Neurological and internal organs typically show no specific structural or macroscopic malformations despite profound biochemical derangements. Post-mortem findings in severe systemic crises are generally secondary to malnutrition or intercurrent infection rather than direct tissue destruction.}}",
+  "clinicalFeatures": "{{Affected individuals often present in childhood with intermittent pellagra-like photosensitive skin rashes exposed to sunlight. Patients may experience neurological manifestations ranging from cerebellar ataxia and emotional instability to psychiatric disturbances and severe cognitive slowing. Intercurrent illness, physical stress, or poor nutritional status can precipitate acute exacerbations that require urgent medical evaluation.}}",
+  "diagnosis": "{{Diagnosis is confirmed by demonstrating massive renal aminoaciduria using high-voltage paper or column chromatography while maintaining a normal plasma amino acid profile. Genetic testing to identify pathogenic mutations in the causative transporter gene provides definitive confirmation of the diagnosis. Investigations must exclude other causes of photosensitivity and nutritional deficiency through comprehensive laboratory panels.}}",
+  "treatment": "{{Acute symptomatic episodes are managed with high-dose oral nicotinamide or niacin supplementation to reverse pellagra-like manifestations. Dietary counseling is essential to ensure a high-protein diet that compensates for intestinal malabsorption losses. Photosensitive skin lesions require strict sun protection measures and topical emollients.}}",
+  "management": "{{Patients require regular clinical monitoring by paediatricians, dietitians, and dermatologists to assess nutritional status and cutaneous health. Long-term management focuses on preventing acute attacks through avoidance of known physical triggers and maintaining adequate protein intake. Periodic neurological evaluations ensure timely identification of any cerebellar symptoms or cognitive changes.}}",
+  "prognosis": "{{The overall prognosis is favourable, as most clinical manifestations tend to improve spontaneously with advancing age and improved dietary habits. Untreated acute attacks can cause significant morbidity, but permanent neurological sequelae are rare with appropriate niacin supplementation. Long-term life expectancy is generally normal provided metabolic crises are avoided.}}",
+  "notes": "{{Early recognition of photosensitive rashes combined with cerebellar ataxia is crucial for initiating rapid nicotinamide therapy and preventing severe morbidity. Clinicians must maintain a high index of suspicion in paediatric patients presenting with unexplained pellagra in the absence of dietary deficiency. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Amino Acid Transport Defect",
+    "Genetic Mutation",
+    "Inherited Disorder"
+   ],
+   "clinical": [
+    "Ataxia",
+    "Photosensitive Rash",
+    "Skin Lesions"
+   ],
+   "diagnosis": [
+    "Amino Acid Chromatography",
+    "Genetic Analysis",
+    "Urine Screening"
+   ],
+   "treatment": [
+    "Dietary Supplementation",
+    "High Protein Diet",
+    "Sun Protection"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP8-hartnup-disease-PAEDS",
+  "name": "Hartnup disease",
+  "etiology": [
+   "{{Mutations in the SLC6A19 gene}}",
+   "{{Autosomal recessive inheritance}}",
+   "{{Defective renal and intestinal amino acid transport}}"
+  ],
+  "pathogenesis": "{{Mutations impair the function of a sodium-dependent neutral amino acid transporter located in the proximal renal tubules and intestinal mucosa. This defect results in severe malabsorption of dietary neutral amino acids and excessive urinary wasting of these substrates. Consequently, inadequate availability of tryptophan leads to deficient synthesis of niacin and nicotinamide, precipitating pellagra-like clinical manifestations.}}",
+  "morphology": "{{Pathological examination of cutaneous lesions reveals epidermal hyperkeratosis, parakeratosis, and superficial perivascular lymphocytic infiltration resembling classic pellagra. Neurological and internal organs typically show no specific structural or macroscopic malformations despite profound biochemical derangements. Post-mortem findings in severe systemic crises are generally secondary to malnutrition or intercurrent infection rather than direct tissue destruction.}}",
+  "clinicalFeatures": "{{Affected individuals often present in childhood with intermittent pellagra-like photosensitive skin rashes exposed to sunlight. Patients may experience neurological manifestations ranging from cerebellar ataxia and emotional instability to psychiatric disturbances and severe cognitive slowing. Intercurrent illness, physical stress, or poor nutritional status can precipitate acute exacerbations that require urgent medical evaluation.}}",
+  "diagnosis": "{{Diagnosis is confirmed by demonstrating massive renal aminoaciduria using high-voltage paper or column chromatography while maintaining a normal plasma amino acid profile. Genetic testing to identify pathogenic mutations in the causative transporter gene provides definitive confirmation of the diagnosis. Investigations must exclude other causes of photosensitivity and nutritional deficiency through comprehensive laboratory panels.}}",
+  "treatment": "{{Acute symptomatic episodes are managed with high-dose oral nicotinamide or niacin supplementation to reverse pellagra-like manifestations. Dietary counseling is essential to ensure a high-protein diet that compensates for intestinal malabsorption losses. Photosensitive skin lesions require strict sun protection measures and topical emollients.}}",
+  "management": "{{Patients require regular clinical monitoring by paediatricians, dietitians, and dermatologists to assess nutritional status and cutaneous health. Long-term management focuses on preventing acute attacks through avoidance of known physical triggers and maintaining adequate protein intake. Periodic neurological evaluations ensure timely identification of any cerebellar symptoms or cognitive changes.}}",
+  "prognosis": "{{The overall prognosis is favourable, as most clinical manifestations tend to improve spontaneously with advancing age and improved dietary habits. Untreated acute attacks can cause significant morbidity, but permanent neurological sequelae are rare with appropriate niacin supplementation. Long-term life expectancy is generally normal provided metabolic crises are avoided.}}",
+  "notes": "{{Early recognition of photosensitive rashes combined with cerebellar ataxia is crucial for initiating rapid nicotinamide therapy and preventing severe morbidity. Clinicians must maintain a high index of suspicion in paediatric patients presenting with unexplained pellagra in the absence of dietary deficiency. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Amino Acid Transport Defect",
+    "Genetic Mutation",
+    "Inherited Disorder"
+   ],
+   "clinical": [
+    "Ataxia",
+    "Photosensitive Rash",
+    "Skin Lesions"
+   ],
+   "diagnosis": [
+    "Amino Acid Chromatography",
+    "Genetic Analysis",
+    "Urine Screening"
+   ],
+   "treatment": [
+    "Dietary Supplementation",
+    "High Protein Diet",
+    "Sun Protection"
+   ]
+  },
+  "population": "paediatric"
  }
 ]
