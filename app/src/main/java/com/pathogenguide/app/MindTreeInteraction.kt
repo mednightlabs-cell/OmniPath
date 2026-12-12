@@ -266,6 +266,95 @@ internal class MtAutoFitGate {
     }
 }
 
+// ───────────── pinch zoom (focal-point, transient transform) ─────────────
+
+/**
+ * One pinch gesture (or one button-zoom step) anchored at the fingers' focal point.
+ *
+ * The old zoom re-centred on the viewport, re-measured the whole cell tree on every
+ * move event (MtZoomFrame.onMeasure) and corrected the scroll asynchronously with
+ * post{} — content jumped away from the fingers and lagged a frame behind. Instead
+ * the view layer keeps the committed layout untouched during the gesture and applies
+ * only a scale+translation transform to the canvas (invalidate/render-node update,
+ * no relayout); [update] returns that transient transform, and the same values tell
+ * the commit step (gesture end) which scroll offsets reproduce the identical visual
+ * position once the layout size catches up, so committing does not jump either.
+ *
+ * Coordinates: [startScrollX]/[pan] are the horizontal scroller's offset and the zoom
+ * frame's side margin; focusX is in the scroller's viewport coordinates, focusY in
+ * the scroller's own coordinates (its top is the canvas top; vertical scrolling is
+ * the page ScrollView's, corrected by [MtZoomTransform.pageScrollDeltaY] on commit).
+ * The content point under the focal point at gesture start stays under the (moving)
+ * focal point for the whole gesture — two-finger pan falls out of the same maths.
+ */
+internal data class MtZoomTransform(
+    val zoom: Float,
+    /** Transient canvas translation that keeps the focal content point in place. */
+    val translationX: Float,
+    val translationY: Float,
+    /** Horizontal scroll offset that reproduces this position after layout commit. */
+    val scrollX: Int,
+    /** Amount to add to the page ScrollView's scrollY on commit (vertical focal fix). */
+    val pageScrollDeltaY: Int
+)
+
+internal class MtPinchZoom(
+    startZoom: Float,
+    private val startScrollX: Int,
+    private val pan: Int,
+    focusX: Float,
+    focusY: Float,
+    private val startSpan: Float
+) {
+    private val zoom0 = if (startZoom > 0f) startZoom else 1f
+
+    /** Content (design) point under the focal point when the gesture began. */
+    val contentX: Float = (startScrollX + focusX - pan) / zoom0
+    val contentY: Float = focusY / zoom0
+
+    /**
+     * Transform for the fingers now at ([focusX], [focusY]) with span [span].
+     * Zoom is the start zoom times the cumulative span ratio (no per-event drift),
+     * clamped to [MT_MIN_ZOOM]..[MT_MAX_ZOOM]; at a clamp the focal point still
+     * tracks, so pushing past the limit pans instead of jumping on release.
+     */
+    fun update(focusX: Float, focusY: Float, span: Float): MtZoomTransform {
+        val ratio = if (startSpan > 0f && span > 0f) span / startSpan else 1f
+        val zoom = mtClampZoom(zoom0 * ratio)
+        val tx = focusX + startScrollX - pan - contentX * zoom
+        val ty = focusY - contentY * zoom
+        return MtZoomTransform(
+            zoom = zoom,
+            translationX = tx,
+            translationY = ty,
+            scrollX = Math.max(0, Math.round(pan + contentX * zoom - focusX)),
+            pageScrollDeltaY = Math.round(contentY * zoom - focusY)
+        )
+    }
+}
+
+// ───────────── connector culling ─────────────
+
+/**
+ * Whether the connector segment (x1,y1)-(x2,y2) intersects the clip rect expanded by
+ * [margin]. With many cells opened the canvas is tens of thousands of pixels in each
+ * dimension — far beyond the hardware renderer's max texture/clip size — and wires
+ * recorded for the whole bounds abruptly stop rasterising while the cells (separate
+ * render nodes) keep drawing. The view therefore records only segments near the
+ * visible clip and re-records on scroll; this is the pure intersection test.
+ */
+internal fun mtSegmentVisible(
+    x1: Float, y1: Float, x2: Float, y2: Float,
+    clipLeft: Float, clipTop: Float, clipRight: Float, clipBottom: Float,
+    margin: Float
+): Boolean {
+    val left = minOf(x1, x2) - margin
+    val right = maxOf(x1, x2) + margin
+    val top = minOf(y1, y2) - margin
+    val bottom = maxOf(y1, y2) + margin
+    return right >= clipLeft && left <= clipRight && bottom >= clipTop && top <= clipBottom
+}
+
 // ───────────── clear map ─────────────
 
 /**

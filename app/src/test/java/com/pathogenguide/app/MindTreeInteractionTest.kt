@@ -211,4 +211,57 @@ class MindTreeInteractionTest {
         assertEquals("CON:x", mtStartId(omniId = null, mtFor = null, fallbackId = "CON:x"))
         assertEquals("CON:x", mtStartId(omniId = null, mtFor = "CON:z", fallbackId = "CON:x"))
     }
+
+    // ───────────── pinch zoom (problem 8) ─────────────
+
+    @Test fun `pinch keeps the focal content point under the fingers`() {
+        // Start: zoom 0.5, scrolled 300, pan 200, fingers at viewport x=250, y=900
+        // (scroller coords), span 200. Content point: ((300+250-200)/0.5, 900/0.5).
+        val session = MtPinchZoom(0.5f, startScrollX = 300, pan = 200, 250f, 900f, 200f)
+        assertEquals(700f, session.contentX, 0.001f)
+        assertEquals(1800f, session.contentY, 0.001f)
+        // Fingers spread to span 400 (zoom 1.0) and drift to (270, 940).
+        val t = session.update(270f, 940f, 400f)
+        assertEquals(1.0f, t.zoom, 0.001f)
+        // Transient: pan + tx + cx*zoom - startScrollX == focusX (point under fingers).
+        assertEquals(270f, 200 + t.translationX + session.contentX * t.zoom - 300, 0.001f)
+        assertEquals(940f, t.translationY + session.contentY * t.zoom, 0.001f)
+        // Commit reproduces the same position with layout + scroll only:
+        // pan + cx*zoom - scrollX == focusX, and page scroll absorbs the y shift.
+        assertEquals(270, 200 + Math.round(session.contentX * t.zoom) - t.scrollX)
+        assertEquals(Math.round(session.contentY * t.zoom) - 940, t.pageScrollDeltaY)
+    }
+
+    @Test fun `pinch zoom clamps and still tracks the focal point at the limit`() {
+        val session = MtPinchZoom(1.0f, startScrollX = 0, pan = 100, 300f, 500f, 100f)
+        val t = session.update(300f, 500f, 10_000f)   // far past MT_MAX_ZOOM
+        assertEquals(MT_MAX_ZOOM, t.zoom, 0.001f)
+        assertEquals(300f, 100 + t.translationX + session.contentX * t.zoom, 0.001f)
+        val t2 = session.update(300f, 500f, 1f)       // far below MT_MIN_ZOOM
+        assertEquals(MT_MIN_ZOOM, t2.zoom, 0.001f)
+        assertTrue(t2.scrollX >= 0)
+    }
+
+    @Test fun `button zoom session anchors at the viewport centre with no page shift`() {
+        val session = MtPinchZoom(0.4f, startScrollX = 500, pan = 200, 200f, 0f, 1f)
+        val t = session.update(200f, 0f, 1.25f)       // one +Zoom step
+        assertEquals(0.5f, t.zoom, 0.001f)
+        assertEquals(0, t.pageScrollDeltaY)
+        // Centre content point stays centred after commit.
+        assertEquals(200, 200 + Math.round(session.contentX * t.zoom) - t.scrollX)
+    }
+
+    // ───────────── connector culling (problem 10) ─────────────
+
+    @Test fun `segments cull against the visible clip plus margin`() {
+        // Clip 1000..2000 x 0..1000, margin 100.
+        assertTrue(mtSegmentVisible(1500f, 500f, 1600f, 600f, 1000f, 0f, 2000f, 1000f, 100f))
+        // Just outside but within margin: kept, so a short scroll still has wires.
+        assertTrue(mtSegmentVisible(2050f, 500f, 2100f, 500f, 1000f, 0f, 2000f, 1000f, 100f))
+        // Far away on a huge expanded canvas: culled from the recording.
+        assertFalse(mtSegmentVisible(9000f, 20000f, 9100f, 20100f, 1000f, 0f, 2000f, 1000f, 100f))
+        assertFalse(mtSegmentVisible(1500f, 5000f, 1500f, 5100f, 1000f, 0f, 2000f, 1000f, 100f))
+        // Long segment crossing the clip is kept even with both ends outside.
+        assertTrue(mtSegmentVisible(0f, 500f, 9000f, 500f, 1000f, 0f, 2000f, 1000f, 0f))
+    }
 }

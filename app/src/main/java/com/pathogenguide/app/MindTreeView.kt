@@ -22,7 +22,9 @@ import android.view.MotionEvent
 import android.view.ScaleGestureDetector
 import android.view.View
 import android.view.ViewGroup
+import android.view.ViewTreeObserver
 import android.widget.FrameLayout
+import android.widget.PopupMenu
 import android.widget.HorizontalScrollView
 import android.widget.LinearLayout
 import android.widget.ScrollView
@@ -68,7 +70,30 @@ internal class MtCanvas(ctx: Context) : FrameLayout(ctx) {
     private var anchorsDirty = true
     private val wirePath = Path()
 
+    // Visible-clip culling (problem 10): with many cells opened this canvas is tens of
+    // thousands of px in each dimension, beyond the hardware renderer's max
+    // texture/clip size, and wires recorded for the full bounds abruptly stop
+    // rasterising (cells survive as separate render nodes). Only segments near the
+    // current clip are recorded, and scrolling re-records for the new viewport.
+    private var clipL = 0f
+    private var clipT = 0f
+    private var clipR = 0f
+    private var clipB = 0f
+    private var cullMargin = 0f
+    private val clipRect = Rect()
+    private val scrollListener = ViewTreeObserver.OnScrollChangedListener { invalidate() }
+
     init { clipChildren = false; clipToPadding = false }
+
+    override fun onAttachedToWindow() {
+        super.onAttachedToWindow()
+        viewTreeObserver.addOnScrollChangedListener(scrollListener)
+    }
+
+    override fun onDetachedFromWindow() {
+        viewTreeObserver.removeOnScrollChangedListener(scrollListener)
+        super.onDetachedFromWindow()
+    }
 
     override fun onLayout(changed: Boolean, l: Int, t: Int, r: Int, b: Int) {
         super.onLayout(changed, l, t, r, b)
@@ -119,7 +144,14 @@ internal class MtCanvas(ctx: Context) : FrameLayout(ctx) {
 
     fun invalidateAnchors() { anchorsDirty = true; invalidate() }
 
+    // Cached: effect() runs per segment, and re-recording on scroll must not allocate
+    // a fresh dash/corner effect for every visible wire.
+    private var cachedEffect: PathEffect? = null
+    private var cachedEffectKey = Int.MIN_VALUE
+
     private fun effect(): PathEffect? {
+        val key = (lineShape * 31 + lineStyle) * 100003 + linePx.toBits()
+        if (key == cachedEffectKey) return cachedEffect
         // Only the soft shape rounds its orthogonal corners; curved is a real cubic, not an effect.
         val corner = if (lineShape == 3) CornerPathEffect(linePx * 4f) else null
         val dash = when (lineStyle) {
@@ -127,12 +159,18 @@ internal class MtCanvas(ctx: Context) : FrameLayout(ctx) {
             2 -> DashPathEffect(floatArrayOf(linePx * 0.1f, linePx * 2.6f), 0f)
             else -> null
         }
-        return when {
+        cachedEffect = when {
             corner != null && dash != null -> ComposePathEffect(dash, corner)
             corner != null -> corner
             else -> dash
         }
+        cachedEffectKey = key
+        return cachedEffect
     }
+
+    /** Whether segment (x1,y1)-(x2,y2) is near the clip being recorded for. */
+    private fun visible(x1: Float, y1: Float, x2: Float, y2: Float): Boolean =
+        mtSegmentVisible(x1, y1, x2, y2, clipL, clipT, clipR, clipB, cullMargin)
 
     private fun wire(c: Canvas, path: Path, color: Int, w: Float) {
         p.style = Paint.Style.STROKE
@@ -151,6 +189,7 @@ internal class MtCanvas(ctx: Context) : FrameLayout(ctx) {
     }
 
     private fun seed(c: Canvas, x: Float, y: Float, color: Int) {
+        if (!visible(x, y, x, y)) return
         p.style = Paint.Style.FILL
         p.color = dotFill
         c.drawCircle(x, y, linePx * 1.75f, p)
@@ -160,6 +199,7 @@ internal class MtCanvas(ctx: Context) : FrameLayout(ctx) {
 
     /** One connector from (x1, y1) to (x2, y2) in the current line shape. Reuses [wirePath]. */
     private fun link(c: Canvas, x1: Float, y1: Float, x2: Float, y2: Float, color: Int, w: Float) {
+        if (!visible(x1, y1, x2, y2)) return
         wirePath.reset()
         wirePath.moveTo(x1, y1)
         when (lineShape) {
@@ -184,6 +224,22 @@ internal class MtCanvas(ctx: Context) : FrameLayout(ctx) {
 
     override fun dispatchDraw(canvas: Canvas) {
         ensureAnchors()
+        // Cull wires to the clip being recorded for (viewport-sized when hardware
+        // accelerated, whole canvas when rendering the share bitmap), expanded so a
+        // short scroll still has wires before the scroll re-record lands. An empty
+        // clip means "unknown": fall back to the full bounds rather than no wires.
+        if (canvas.getClipBounds(clipRect) && !clipRect.isEmpty) {
+            clipL = clipRect.left.toFloat()
+            clipT = clipRect.top.toFloat()
+            clipR = clipRect.right.toFloat()
+            clipB = clipRect.bottom.toFloat()
+        } else {
+            clipL = 0f
+            clipT = 0f
+            clipR = width.toFloat()
+            clipB = height.toFloat()
+        }
+        cullMargin = maxOf(192f, (clipR - clipL) * 0.5f, (clipB - clipT) * 0.5f)
         drawWires(canvas)
         super.dispatchDraw(canvas)
     }
@@ -225,22 +281,33 @@ internal class MtCanvas(ctx: Context) : FrameLayout(ctx) {
         if (lineShape == 0 || lineShape == 3) {
             val railTop = toggle?.let { ay(it, 1f) } ?: by
             val railY = (railTop + kidTop) / 2f
-            wirePath.reset()
-            wirePath.moveTo(bx, by)
-            wirePath.lineTo(bx, railY)
-            wire(c, wirePath, col, w)
-            if (kids.size > 1) {
+            if (visible(bx, by, bx, railY)) {
                 wirePath.reset()
-                wirePath.moveTo(ax(kids.first().card, 0.5f), railY)
-                wirePath.lineTo(ax(kids.last().card, 0.5f), railY)
+                wirePath.moveTo(bx, by)
+                wirePath.lineTo(bx, railY)
+                wire(c, wirePath, col, w)
+            }
+            // Rail in per-daughter segments, never one path spanning the whole row:
+            // a single many-thousand-px path is exactly what the hardware renderer
+            // drops/clips on a fully expanded map (problem 10), and segments cull
+            // individually against the visible clip.
+            for (k in 0 until kids.size - 1) {
+                val x1 = ax(kids[k].card, 0.5f)
+                val x2 = ax(kids[k + 1].card, 0.5f)
+                if (!visible(x1, railY, x2, railY)) continue
+                wirePath.reset()
+                wirePath.moveTo(x1, railY)
+                wirePath.lineTo(x2, railY)
                 wire(c, wirePath, col, w)
             }
             for (kid in kids) {
                 val kx = ax(kid.card, 0.5f)
-                wirePath.reset()
-                wirePath.moveTo(kx, railY)
-                wirePath.lineTo(kx, kidTop)
-                wire(c, wirePath, col, w)
+                if (visible(kx, railY, kx, kidTop)) {
+                    wirePath.reset()
+                    wirePath.moveTo(kx, railY)
+                    wirePath.lineTo(kx, kidTop)
+                    wire(c, wirePath, col, w)
+                }
                 seed(c, kx, kidTop, col)
             }
         } else {
@@ -275,37 +342,81 @@ internal class MtCanvas(ctx: Context) : FrameLayout(ctx) {
     }
 }
 
-/** Scales its single child by [zoom] (layout size follows the scale) and keeps a [pan] margin each side. */
+/**
+ * Scales its single child by [zoom] (layout size follows the scale) and keeps a [pan]
+ * margin each side. The child's measured size is cached: a zoom-only change must not
+ * re-measure the whole cell tree (the old per-move-event relayout was the pinch lag,
+ * problem 8). The cache is refreshed whenever the child itself requests layout
+ * (rebuild, design-width change), which is the only way its size can change.
+ */
 internal class MtZoomFrame(ctx: Context) : FrameLayout(ctx) {
     var zoom = 1f
     var pan = 0
+    private var childW = 0
+    private var childH = 0
     init { clipChildren = false; clipToPadding = false }
 
     override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
         val c = getChildAt(0)
         if (c == null) { setMeasuredDimension(0, 0); return }
-        measureChild(c, View.MeasureSpec.UNSPECIFIED, View.MeasureSpec.UNSPECIFIED)
+        if (c.isLayoutRequested || childW == 0) {
+            measureChild(c, View.MeasureSpec.UNSPECIFIED, View.MeasureSpec.UNSPECIFIED)
+            childW = c.measuredWidth
+            childH = c.measuredHeight
+        }
         c.pivotX = 0f
         c.pivotY = 0f
         c.scaleX = zoom
         c.scaleY = zoom
-        setMeasuredDimension((c.measuredWidth * zoom).toInt() + 2 * pan, (c.measuredHeight * zoom).toInt())
+        setMeasuredDimension((childW * zoom).toInt() + 2 * pan, (childH * zoom).toInt())
     }
 
     override fun onLayout(changed: Boolean, l: Int, t: Int, r: Int, b: Int) {
         val c = getChildAt(0) ?: return
-        c.layout(pan, 0, pan + c.measuredWidth, c.measuredHeight)
+        c.layout(pan, 0, pan + childW, childH)
     }
 }
 
-/** Horizontal pan host with pinch-to-zoom. */
-internal class MtScroll(ctx: Context, private val onPinch: (Float) -> Unit) : HorizontalScrollView(ctx) {
+/**
+ * Horizontal pan host with pinch-to-zoom. Reports the gesture's focal point and span
+ * (begin/move/end) so the map can zoom around the fingers with a transient transform
+ * and commit layout once on release (problem 8) instead of relayout per move event.
+ */
+internal class MtScroll(
+    ctx: Context,
+    private val onPinchBegin: (focusX: Float, focusY: Float, span: Float) -> Unit,
+    private val onPinchMove: (focusX: Float, focusY: Float, span: Float) -> Unit,
+    private val onPinchEnd: () -> Unit
+) : HorizontalScrollView(ctx) {
+    private var pinching = false
     private val detector = ScaleGestureDetector(ctx, object : ScaleGestureDetector.SimpleOnScaleGestureListener() {
-        override fun onScale(d: ScaleGestureDetector): Boolean { onPinch(d.scaleFactor); return true }
+        override fun onScaleBegin(d: ScaleGestureDetector): Boolean {
+            pinching = true
+            parent?.requestDisallowInterceptTouchEvent(true)
+            onPinchBegin(d.focusX, d.focusY, d.currentSpan)
+            return true
+        }
+
+        override fun onScale(d: ScaleGestureDetector): Boolean {
+            // Ignore jitter when the fingers are almost together: span ratios explode.
+            if (d.currentSpan >= MIN_SPAN_PX) onPinchMove(d.focusX, d.focusY, d.currentSpan)
+            return true
+        }
+
+        override fun onScaleEnd(d: ScaleGestureDetector) {
+            // Keep consuming until every finger lifts (see onTouchEvent); the commit
+            // itself happens now, while the transient transform is still on screen.
+            onPinchEnd()
+        }
     })
     var onMeasured: (Int) -> Unit = {}
 
-    init { isHorizontalScrollBarEnabled = false; clipChildren = false }
+    init {
+        isHorizontalScrollBarEnabled = false
+        clipChildren = false
+        // Double-tap-and-drag quick scale fights cell taps; pinch only.
+        detector.isQuickScaleEnabled = false
+    }
 
     override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
         onMeasured(View.MeasureSpec.getSize(widthMeasureSpec))
@@ -314,14 +425,41 @@ internal class MtScroll(ctx: Context, private val onPinch: (Float) -> Unit) : Ho
 
     override fun onInterceptTouchEvent(ev: MotionEvent): Boolean {
         detector.onTouchEvent(ev)
-        if (detector.isInProgress || ev.pointerCount > 1) { parent?.requestDisallowInterceptTouchEvent(true); return true }
+        if (pinching || detector.isInProgress || ev.pointerCount > 1) {
+            parent?.requestDisallowInterceptTouchEvent(true)
+            return true
+        }
         return super.onInterceptTouchEvent(ev)
     }
 
     override fun onTouchEvent(ev: MotionEvent): Boolean {
+        val wasPinching = pinching
         detector.onTouchEvent(ev)
-        if (detector.isInProgress || ev.pointerCount > 1) return true
+        if (pinching) {
+            if (!wasPinching) {
+                // Scale just began while this scroller was already dragging: cancel
+                // its own scroll state so it cannot fight the pinch transform.
+                val cancel = MotionEvent.obtain(ev)
+                cancel.action = MotionEvent.ACTION_CANCEL
+                super.onTouchEvent(cancel)
+                cancel.recycle()
+            }
+            if (ev.actionMasked == MotionEvent.ACTION_UP ||
+                ev.actionMasked == MotionEvent.ACTION_CANCEL
+            ) {
+                pinching = false
+            }
+            // Consume the whole gesture, including the one-finger tail after a
+            // finger lifts: handing that finger to the scroller mid-stream (it never
+            // saw the down event) is what made the map jump on release.
+            return true
+        }
+        if (ev.pointerCount > 1) return true
         return super.onTouchEvent(ev)
+    }
+
+    private companion object {
+        const val MIN_SPAN_PX = 48f
     }
 }
 
@@ -469,24 +607,88 @@ internal fun MainActivity.renderMindTree(
 
     // Recursive horizontal levels grow the design width; Fit zooms out to match
     // (MT_MIN_ZOOM is far lower than the old lane-row floor).
-    fun applyZoom(newZ: Float, keepCenter: Boolean) {
-        val oldZ = if (mtZoom <= 0f) 1f else mtZoom
-        val cx = (scroll.scrollX + scroll.width / 2f - frame.pan) / oldZ
-        mtZoom = mtClampZoom(newZ)
-        frame.zoom = mtZoom
+    //
+    // Pinch (problem 8): during the gesture only the canvas scale/translation change
+    // (render-node transform, no relayout, no scroll correction lagging behind in
+    // post{}); the focal content point stays under the fingers via MtPinchZoom.
+    // Layout size + scroll offsets commit once on release, in a pre-draw callback so
+    // the corrected scroll is in place before the first frame at the new size —
+    // committing reproduces the transient position exactly, so nothing jumps.
+    var pinch: MtPinchZoom? = null
+    var pinchTransform: MtZoomTransform? = null
+
+    fun commitZoom(t: MtZoomTransform) {
+        mtZoom = t.zoom
+        frame.zoom = t.zoom
+        canvas.translationX = 0f
+        canvas.translationY = 0f
+        canvas.scaleX = t.zoom
+        canvas.scaleY = t.zoom
         frame.requestLayout()
-        if (keepCenter) scroll.post { scroll.scrollTo(Math.max(0, (frame.pan + cx * mtZoom - scroll.width / 2f).toInt()), 0) }
+        // Zooming out reveals canvas beyond the wires recorded for the old clip;
+        // re-record for the new viewport even if the scroll offsets do not change.
+        canvas.invalidate()
+        val page = scroll.pageScroll()
+        val pageY = (page?.scrollY ?: 0) + t.pageScrollDeltaY
+        if (scroll.isAttachedToWindow) {
+            val observer = scroll.viewTreeObserver
+            observer.addOnPreDrawListener(object : ViewTreeObserver.OnPreDrawListener {
+                override fun onPreDraw(): Boolean {
+                    if (observer.isAlive) observer.removeOnPreDrawListener(this)
+                    scroll.scrollTo(t.scrollX, 0)
+                    if (page != null && t.pageScrollDeltaY != 0) {
+                        page.scrollTo(page.scrollX, Math.max(0, pageY))
+                    }
+                    return true
+                }
+            })
+        } else {
+            scroll.post { scroll.scrollTo(t.scrollX, 0) }
+        }
+    }
+
+    /** Button zoom: same focal maths, anchored at the viewport centre, committed at once. */
+    fun applyZoom(newZ: Float) {
+        val oldZ = if (mtZoom <= 0f) 1f else mtZoom
+        val session = MtPinchZoom(oldZ, scroll.scrollX, frame.pan, scroll.width / 2f, 0f, 1f)
+        commitZoom(session.update(scroll.width / 2f, 0f, mtClampZoom(newZ) / oldZ))
     }
     fun fit() {
         val w = if (scroll.width > 0) scroll.width else viewportW
         if (w <= 0) return
-        mtZoom = mtFitZoom(w, designW[0])
-        frame.zoom = mtZoom
-        frame.requestLayout()
-        scroll.post { scroll.scrollTo(Math.max(0, (frame.pan + (designW[0] * mtZoom - scroll.width) / 2f).toInt()), 0) }
+        val z = mtFitZoom(w, designW[0])
+        val targetX = Math.max(0, Math.round(frame.pan + (designW[0] * z - w) / 2f))
+        commitZoom(MtZoomTransform(z, 0f, 0f, targetX, 0))
     }
 
-    scroll = MtScroll(this) { f -> applyZoom((if (mtZoom <= 0f) 1f else mtZoom) * f, true) }
+    scroll = MtScroll(this,
+        onPinchBegin = { fx, fy, span ->
+            val session = MtPinchZoom(
+                if (mtZoom <= 0f) 1f else mtZoom, scroll.scrollX, frame.pan, fx, fy, span
+            )
+            pinch = session
+            pinchTransform = session.update(fx, fy, span)
+        },
+        onPinchMove = { fx, fy, span ->
+            pinch?.let { session ->
+                val t = session.update(fx, fy, span)
+                pinchTransform = t
+                mtZoom = t.zoom
+                canvas.pivotX = 0f
+                canvas.pivotY = 0f
+                canvas.scaleX = t.zoom
+                canvas.scaleY = t.zoom
+                canvas.translationX = t.translationX
+                canvas.translationY = t.translationY
+            }
+        },
+        onPinchEnd = {
+            val t = pinchTransform
+            pinch = null
+            pinchTransform = null
+            if (t != null) commitZoom(t)
+        }
+    )
     scroll.onMeasured = { w ->
         viewportW = w
         val pan = Math.max(dp(48), (w * 0.6f).toInt())
@@ -775,8 +977,10 @@ internal fun MainActivity.renderMindTree(
 
     // toolbar
     val bar = FlowLayout(this).apply { horizontalGap = dp(7); verticalGap = dp(7) }
-    bar.addView(detailAction("\u2212 Zoom") { applyZoom((if (mtZoom <= 0f) 1f else mtZoom) - 0.1f, true) })
-    bar.addView(detailAction("+ Zoom") { applyZoom((if (mtZoom <= 0f) 1f else mtZoom) + 0.1f, true) })
+    // Multiplicative steps: an absolute 0.1 step doubles a fit-zoomed map but barely
+    // moves a zoomed-in one.
+    bar.addView(detailAction("\u2212 Zoom") { applyZoom((if (mtZoom <= 0f) 1f else mtZoom) / 1.25f) })
+    bar.addView(detailAction("+ Zoom") { applyZoom((if (mtZoom <= 0f) 1f else mtZoom) * 1.25f) })
     bar.addView(detailAction("Fit") { fit() })
     bar.addView(detailAction("Expand all") { mtExpandAll(mtOpen, rootRef); rebuild() })
     bar.addView(detailAction("Collapse all") { mtResetToDefault(mtOpen, rootRef); rebuild() })
