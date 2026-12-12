@@ -171,7 +171,7 @@ internal fun MainActivity.catAccent(): Int = mainCatColor(mainCat)
 
 internal fun MainActivity.onColor(c: Int): Int = if (lum(c) > 0.6f) onPrimaryAlt() else Color.WHITE
 
-internal fun MainActivity.mainCatButton(cat: String, label: String, count: Int): View {
+internal fun MainActivity.mainCatButton(cat: String, label: String, sublabel: String): View {
     val selected = mainCat == cat
     val base = mainCatColor(cat)
     val fill = if (selected) base else blend(base, bg(), 0.38f)
@@ -180,9 +180,9 @@ internal fun MainActivity.mainCatButton(cat: String, label: String, count: Int):
     sb.setSpan(android.text.style.StyleSpan(Typeface.BOLD), 0, label.length, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
     sb.setSpan(android.text.style.RelativeSizeSpan(1.18f), 0, label.length, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
     sb.append("\n")
-    val countStart = sb.length
-    sb.append("$count entries")
-    sb.setSpan(android.text.style.RelativeSizeSpan(0.82f), countStart, sb.length, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+    val subStart = sb.length
+    sb.append(sublabel)
+    sb.setSpan(android.text.style.RelativeSizeSpan(0.82f), subStart, sb.length, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
     return TextView(this).apply {
         text = sb
         textSize = ts(TypeScale.SP_BODY_MD)
@@ -201,13 +201,10 @@ internal fun MainActivity.mainCatButton(cat: String, label: String, count: Int):
 
 internal fun MainActivity.renderMainCategories() {
     mainCatRow.removeAllViews()
-    val counts = knowledge()?.counts() ?: emptyMap()
-    val con = counts["CON"] ?: 0
-    val drg = counts["DRG"] ?: 0
     val buttons = listOf(
-        mainCatButton("CON", "Conditions", con),
-        mainCatButton("ORG", "Organisms", organismCount),
-        mainCatButton("DRG", "Drugs", drg)
+        mainCatButton("CON", "Conditions", "Care paths"),
+        mainCatButton("ORG", "Organisms", "Pathogen profiles"),
+        mainCatButton("DRG", "Drugs", "Dosing & safety")
     )
     val perRow = if (buttonsPerRow in 1..4) buttonsPerRow else 3
     buttons.chunked(perRow).forEach { chunk ->
@@ -230,25 +227,28 @@ internal fun MainActivity.selectMainCategory(cat: String) {
     renderHome(false)
 }
 
+/**
+ * Explore header copy for the selected category: what this catalogue is for and how
+ * to narrow it, instead of entry counts. Switches with Conditions/Organisms/Drugs.
+ */
 internal fun MainActivity.applyCategoryTexts() {
-    val counts = knowledge()?.counts() ?: emptyMap()
     when (mainCat) {
         "DRG" -> {
-            heroEyebrow?.text = "DRUGS · ${counts["DRG"] ?: 0} ENTRIES · BNF / BNFC EXTRACTS"
+            heroEyebrow?.text = "DRUGS · BNF / BNFC EXTRACTS"
             heroTitle?.text = "Browse drugs."
-            heroSub?.text = "Suggested starting points first."
+            heroSub?.text = "Suggested starting points first. Open a drug for dosing, cautions and interactions, or narrow by class with Browse by."
             resultTitle?.text = "Drugs"
         }
         "ORG" -> {
-            heroEyebrow?.text = "ORGANISMS · $organismCount ENTRIES · VIRUSES, BACTERIA, FUNGI, PARASITES"
+            heroEyebrow?.text = "ORGANISMS · VIRUSES, BACTERIA, FUNGI, PARASITES"
             heroTitle?.text = "Browse organisms."
-            heroSub?.text = "Suggested starting points first."
+            heroSub?.text = "Suggested starting points first. Open an organism for transmission, diagnosis and treatment, or narrow by type with Browse by."
             resultTitle?.text = "Organisms"
         }
         else -> {
-            heroEyebrow?.text = "CONDITIONS · ${counts["CON"] ?: 0} ENTRIES · ADULT & PAEDIATRIC"
+            heroEyebrow?.text = "CONDITIONS · ADULT & PAEDIATRIC"
             heroTitle?.text = "Browse conditions."
-            heroSub?.text = "Suggested starting points first."
+            heroSub?.text = "Suggested starting points first. Open a condition for its care path — presentation, investigations and treatment — or narrow by system and age with Browse by."
             resultTitle?.text = "Conditions"
         }
     }
@@ -1080,13 +1080,6 @@ internal fun MainActivity.renderKbActive() {
 }
 
 // ── home list items for the selected category ──
-internal fun MainActivity.resultNoun(): String = when (mainCat) {
-    "CON" -> "conditions"
-    "DRG" -> "drugs"
-    "ORG" -> "organisms"
-    else -> "entries"
-}
-
 internal fun MainActivity.entityCard(r: KnowledgeDb.Row): View {
     val id = r.id
     val d = CardDensity(homeSpan())

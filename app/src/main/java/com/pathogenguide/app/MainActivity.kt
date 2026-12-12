@@ -454,7 +454,6 @@ class MainActivity : AppCompatActivity() {
             setPadding(dp(18), dp(6), dp(18), dp(6))
         }
         val refBlock = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
-        refBlock.addView(eyebrow("YOUR REFERENCE"))
         refBlock.addView(TextView(this).apply {
             text = "Browse pathogens"
             textSize = ts(TypeScale.SP_TITLE)
@@ -463,9 +462,8 @@ class MainActivity : AppCompatActivity() {
             setTextColor(fg())
             setPadding(0, dp(5), 0, dp(2))
         })
-        resultTitle = refBlock.getChildAt(1) as? TextView
+        resultTitle = refBlock.getChildAt(0) as? TextView
         resultHeading.addView(refBlock, LinearLayout.LayoutParams(0, -2, 1f))
-        resultHeading.addView(TextView(this).apply { tag = "resultCount"; textSize = ts(TypeScale.SP_BODY_SM); setTextColor(muted()) }, LinearLayout.LayoutParams(-2, -2))
         content.addView(resultHeading, LinearLayout.LayoutParams(-1, -2).apply {
             topMargin = dp(2)
         })
@@ -517,11 +515,11 @@ class MainActivity : AppCompatActivity() {
             setPadding(0, dp(3), 0, dp(2))
         })
         texts.addView(TextView(this).apply {
+            // Per-category explanation (applyCategoryTexts); wraps instead of clipping.
             text = "Suggested starting points first."
             textSize = ts(TypeScale.SP_BODY_MD)
             setTextColor(muted())
-            maxLines = 1
-            ellipsize = android.text.TextUtils.TruncateAt.END
+            setLineSpacing(0f, 1.25f)
         })
         hero.addView(texts, LinearLayout.LayoutParams(0, -2, 1f))
         heroEyebrow = texts.getChildAt(0) as? TextView
@@ -722,7 +720,6 @@ class MainActivity : AppCompatActivity() {
     }
 
     internal fun showCards(items: List<HomeItem>, total: Int) {
-        findViewWithTag<TextView>(content, "resultCount")?.text = "$total ${resultNoun()}"
         updateCompareBar()
         val spanCount = homeSpan()
         val manager = homeScroll.layoutManager as? GridLayoutManager
