@@ -2211,5 +2211,125 @@
    ]
   },
   "population": "adult"
+ },
+ {
+  "id": "EXP7-circumcision-haemorrhage",
+  "name": "Circumcision haemorrhage",
+  "etiology": [
+   "{{Surgical vessel trauma during circumcision}}",
+   "{{Underlying congenital bleeding disorder}}",
+   "{{Inadequate intraoperative hemostasis}}"
+  ],
+  "pathogenesis": "{{Direct transection of cutaneous and subcutaneous blood vessels of the prepuce and penile shaft leads to bleeding following the surgical procedure. In cases of delayed or persistent bleeding, inherited coagulopathies such as hemophilia or von Willebrand disease impair the normal physiological clotting cascade. Local tissue hyperaemia and premature dissolution of surgical ligatures can also contribute to secondary blood loss.}}",
+  "morphology": "{{Physical inspection reveals active bleeding or hematoma formation along the surgical margin of the penile shaft and glans. Surrounding tissues may exhibit significant local swelling, ecchymosis, and blood-soaked dressings. There is no specific underlying cellular pathology unless an inherited vascular or bleeding diathesis is present.}}",
+  "clinicalFeatures": "{{Infants present with persistent oozing or active arterial bleeding from the circumcision wound shortly after the procedure or hours later. Examination shows a blood-stained diaper, localized swelling of the penile tissue, and signs of acute blood loss if haemorrhage is significant. Red flags include tachycardia, pallor, lethargy, and hemodynamic instability indicating substantial volume depletion.}}",
+  "diagnosis": "{{Diagnosis is primarily clinical, based on direct visualization of active bleeding or hematoma formation at the surgical site following circumcision. Laboratory investigations including a complete blood count and coagulation profile are indicated to assess for underlying bleeding disorders when bleeding is severe or recurrent. Further specialized hematological assays are performed if a congenital coagulopathy is suspected.}}",
+  "treatment": "{{Immediate management involves applying direct local pressure to the bleeding site using sterile gauze to achieve initial hemostasis. Surgical exploration under appropriate anesthesia may be required to identify and ligate bleeding vessels or place figure-of-eight sutures. Administration of specific clotting factor concentrates or blood products is necessary if an underlying coagulopathy is diagnosed.}}",
+  "management": "{{Post-procedure management requires close observation of the infant in a monitored setting to ensure sustained hemostasis and stable vital signs. Pain control and careful wound care are implemented to prevent secondary infection and additional trauma. Pediatric hematology consultation is arranged for patients with confirmed or strongly suspected bleeding disorders.}}",
+  "prognosis": "{{The prognosis is excellent when prompt local hemostasis and appropriate surgical intervention are successfully executed. Delays in recognizing significant blood loss or underlying coagulopathy can lead to severe hypovolemic shock and associated complications. Long-term outlook depends on the management of any newly identified inherited bleeding disorders.}}",
+  "notes": "{{A detailed family history regarding bleeding tendencies should be obtained prior to elective circumcision whenever possible. Clinicians must be prepared to manage acute surgical complications swiftly in the neonatal population. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Surgical Trauma",
+    "Coagulation Defect",
+    "Inadequate Hemostasis"
+   ],
+   "clinical": [
+    "Active Penile Bleeding",
+    "Wound Hematoma",
+    "Hypovolemic Shock"
+   ],
+   "diagnosis": [
+    "Clinical Inspection",
+    "Coagulation Profile",
+    "Complete Blood Count"
+   ],
+   "treatment": [
+    "Direct Pressure",
+    "Surgical Ligation",
+    "Factor Replacement"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP7-circumcision-infection",
+  "name": "Circumcision infection",
+  "etiology": [
+   "{{Bacterial contamination of surgical wound}}",
+   "{{Inadequate postoperative hygiene practices}}",
+   "{{Prolonged exposure to contaminated diapers}}"
+  ],
+  "pathogenesis": "{{Pathogenic bacteria colonise the fresh surgical margins of the glans and shaft skin following the procedure. The organisms proliferate rapidly within the moist local environment, triggering a robust inflammatory response. This host immune reaction leads to localized tissue destruction, purulent exudate formation, and potential systemic dissemination if left unchecked.}}",
+  "morphology": "{{Examination reveals marked periwound erythema, local oedema, and purulent or serosanguinous discharge oozing from the suture lines. Areas of skin necrosis, wound dehiscence, and inflammatory crusting may be visible around the coronal sulcus. The surrounding tissue appears hot to the touch and highly sensitive to light palpation.}}",
+  "clinicalFeatures": "{{Affected infants and children present with escalating local pain, irritability, and increasing swelling around the surgical site. Red flags include spreading cellulitis, persistent fever, purulent drainage from the suture lines, and signs of systemic toxicity such as lethargy. Early recognition is vital to prevent ascending urinary tract involvement or severe tissue loss.}}",
+  "diagnosis": "{{Diagnosis is primarily clinical, established through detailed physical examination of the surgical site and assessment of systemic signs. Swabs of any purulent discharge should be sent for bacterial culture and sensitivity testing to guide antimicrobial therapy. Blood tests including a full blood count and inflammatory markers are reserved for cases showing systemic symptoms.}}",
+  "treatment": "{{Management involves prompt administration of empirical topical or systemic antibiotics targeted against common skin flora like staphylococci and streptococci. Regular cleansing of the wound with sterile saline and gentle removal of crusts help reduce bacterial load. In cases of significant abscess formation, surgical drainage under appropriate analgesia may be required.}}",
+  "management": "{{Provide thorough caregiver education regarding proper hygiene, diaper changes, and the strict schedule for medication administration. Arrange close clinical follow-up within days to monitor wound healing and ensure resolution of inflammatory signs. Instruct families to seek immediate medical attention if fever or spreading redness develops.}}",
+  "prognosis": "{{The prognosis is generally excellent with prompt diagnosis and appropriate antimicrobial therapy, leading to complete resolution without long-term sequelae. Delayed treatment can result in severe scarring, wound dehiscence, poor cosmetic outcomes, and rarely systemic sepsis. Most children heal well and regain normal function rapidly.}}",
+  "notes": "{{Careful inspection of the infant penis during routine post-operative checks ensures early detection of subtle inflammatory changes. Clinicians must differentiate normal post-surgical swelling from true bacterial infection before initiating therapy. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Bacterial Contamination",
+    "Poor Hygiene",
+    "Contaminated Diapers"
+   ],
+   "clinical": [
+    "Wound Erythema",
+    "Purulent Discharge",
+    "Surgical Pain"
+   ],
+   "diagnosis": [
+    "Clinical Examination",
+    "Wound Swab Culture",
+    "Inflammatory Markers"
+   ],
+   "treatment": [
+    "Systemic Antibiotics",
+    "Wound Cleansing",
+    "Surgical Drainage"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP7-meatal-stenosis-after-circumcision",
+  "name": "Meatal stenosis after circumcision",
+  "etiology": [
+   "{{Chronic low-grade meatal inflammation from ammonia irritation}}",
+   "{{Ischaemic damage to the glans tip following surgery}}",
+   "{{Meatal exposure and friction against diaper materials}}"
+  ],
+  "pathogenesis": "{{Exposure of the unprotected external urethral meatus to chronic irritation and mild trauma leads to recurrent superficial ulceration. The subsequent healing process involves fibrous scarring and collagen deposition around the urethral opening. This cicatricial contraction progressively narrows the meatal lumen, obstructing the normal outflow of urine.}}",
+  "morphology": "{{Inspection of the glans reveals a narrowed, pinhole-like external urethral meatus often surrounded by a whitish, thickened fibrous ring. The mucosal edges may appear hyperaemic or crusted due to chronic low-grade friction. A dorsal deflection or spraying of the urinary stream is frequently observed during voiding.}}",
+  "clinicalFeatures": "{{Children often present with a thin, deflected, or spraying urinary stream and prolonged micturition times. Parents may notice dysuria, terminal haematuria, or the child grasping the penis during urination. Red flags include urinary retention, recurrent urinary tract infections, and secondary hydronephrosis from chronic outflow obstruction.}}",
+  "diagnosis": "{{Diagnosis is established through careful visual inspection of the glans penis and direct observation of the urinary stream. Urethral catheterisation is rarely needed unless acute urinary retention occurs. Further imaging like renal ultrasound is indicated only if upper tract complications or significant bladder changes are suspected.}}",
+  "treatment": "{{Mild cases are managed conservatively with regular application of bland emollients and barrier creams to reduce friction. Symptomatic or severe stenosis requires surgical intervention, typically meatotomy, to widen the urethral opening. Topical steroid creams may be trialled under specialist supervision to soften the fibrous tissue before considering procedures.}}",
+  "management": "{{Provide reassurance to families and educate them on gentle meatal hygiene and the application of prescribed topical agents. Monitor urinary symptoms and stream characteristics regularly during routine paediatric visits. Ensure timely referral to a paediatric urologist if conservative measures fail to relieve obstruction.}}",
+  "prognosis": "{{The prognosis is excellent following appropriate medical management or minor surgical correction like meatotomy. Recurrence is uncommon once the fibrous ring is successfully divided and adequate meatal calibre is restored. Long-term urinary function remains completely normal in the vast majority of patients.}}",
+  "notes": "{{Educating parents about applying petroleum jelly to the diaper can help prevent meatal irritation in recently circumcised infants. Clinicians should routinely inspect the external meatus during post-operative reviews to catch early narrowing. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Chronic Irritation",
+    "Surgical Ischaemia",
+    "Diaper Friction"
+   ],
+   "clinical": [
+    "Deflected Urinary Stream",
+    "Dysuria",
+    "Pinhole Meatus"
+   ],
+   "diagnosis": [
+    "Visual Inspection",
+    "Stream Observation",
+    "Renal Ultrasound"
+   ],
+   "treatment": [
+    "Topical Emollients",
+    "Meatotomy Procedure",
+    "Topical Steroids"
+   ]
+  },
+  "population": "paediatric"
  }
 ]

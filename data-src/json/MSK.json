@@ -7234,5 +7234,645 @@
    ]
   },
   "population": "paediatric"
+ },
+ {
+  "id": "EXP7-tuberculous-arthritis",
+  "name": "Tuberculous arthritis",
+  "etiology": [
+   "{{Mycobacterium tuberculosis infection}}",
+   "{{Haematogenous spread from pulmonary focus}}",
+   "{{Direct extension from adjacent osteomyelitis}}"
+  ],
+  "pathogenesis": "{{Infection typically begins in the metaphyseal bone or synovial membrane following haematogenous seeding. Granulomatous inflammation develops with caseating necrosis, leading to progressive destruction of articular cartilage and subchondral bone. Pannus formation and joint effusion eventually result in severe structural damage and fibrous ankylosis if left untreated.}}",
+  "morphology": "{{Synovial biopsy reveals chronic granulomatous inflammation characterised by epithelioid histiocytes, Langhans giant cells, and central caseous necrosis. Gross examination of the joint shows thick hyperaemic synovium, rice bodies, and erosive destruction of the articular surfaces. Bone changes include juxta-articular osteoporosis and well-defined marginal bone erosions without reactive sclerosis.}}",
+  "clinicalFeatures": "{{Patients typically present with insidious, monoarticular pain, swelling, and restricted range of motion, most frequently affecting weight-bearing joints like the hip or knee. Systemic symptoms such as low-grade fever, night sweats, and weight loss may be subtle or absent initially. Delayed diagnosis risks permanent joint destruction, severe deformity, and secondary osteoarthritis.}}",
+  "diagnosis": "{{Diagnosis relies on synovial fluid analysis revealing lymphocytic leukocytosis, alongside tissue biopsy demonstrating acid-fast bacilli and characteristic granulomas on histology. Molecular assays such as nucleic acid amplification tests confirm the presence of mycobacterial DNA, while chest radiography assesses for a primary pulmonary source. Magnetic resonance imaging clearly defines the extent of bone destruction, synovial hypertrophy, and soft tissue abscesses.}}",
+  "treatment": "{{Management requires prolonged multidrug anti-tuberculous chemotherapy utilising rifampicin, isoniazid, pyrazinamide, and ethambutol for an extended duration. Surgical intervention may be necessary for joint debridement, drainage of cold abscesses, or arthrodesis in cases of advanced instability. Nutritional support and physical therapy are crucial to preserve residual joint function and prevent contractures.}}",
+  "management": "{{Regular clinical follow-up is essential to monitor therapeutic response, liver function, and visual acuity due to potential medication toxicities. Serial imaging helps assess bone healing and the resolution of soft tissue collections. Multidisciplinary care involving infectious disease specialists and orthopaedic surgeons ensures optimal functional outcomes.}}",
+  "prognosis": "{{Prognosis depends heavily on the stage of disease at the initiation of treatment and the specific joint involved. Early diagnosis and complete courses of chemotherapy often achieve cure with preserved joint mobility, whereas delayed intervention leads to permanent disability, chronic pain, and joint destruction. Relapse is rare but requires prolonged salvage regimens if resistance emerges. Needs-review.}}",
+  "notes": "{{Mycobacterium tuberculosis infection of the joints typically presents as a slowly progressive, chronic monoarthritis affecting weight bearing structures. Synovial biopsy, acid fast bacilli staining, and mycobacterial cultures are essential to establish a definitive diagnosis and initiate multi-agent antimicrobial therapy. Delayed intervention can lead to extensive cartilage destruction and permanent joint deformity, sometimes necessitating surgical debridement. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Mycobacterial Infection",
+    "Haematogenous Spread",
+    "Bone Extension"
+   ],
+   "clinical": [
+    "Monoarticular Pain",
+    "Insidious Swelling",
+    "Systemic Symptoms"
+   ],
+   "diagnosis": [
+    "Synovial Biopsy",
+    "Acid Fast Bacilli",
+    "Magnetic Resonance Imaging"
+   ],
+   "treatment": [
+    "Antituberculous Chemotherapy",
+    "Surgical Debridement",
+    "Physical Therapy"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP7-tuberculous-arthritis-PAEDS",
+  "name": "Tuberculous arthritis",
+  "etiology": [
+   "{{Mycobacterium tuberculosis infection}}",
+   "{{Haematogenous spread from pulmonary focus}}",
+   "{{Direct extension from adjacent osteomyelitis}}"
+  ],
+  "pathogenesis": "{{Infection typically begins in the metaphyseal bone or synovial membrane following haematogenous seeding. Granulomatous inflammation develops with caseating necrosis, leading to progressive destruction of articular cartilage and subchondral bone. Pannus formation and joint effusion eventually result in severe structural damage and fibrous ankylosis if left untreated.}}",
+  "morphology": "{{Synovial biopsy reveals chronic granulomatous inflammation characterised by epithelioid histiocytes, Langhans giant cells, and central caseous necrosis. Gross examination of the joint shows thick hyperaemic synovium, rice bodies, and erosive destruction of the articular surfaces. Bone changes include juxta-articular osteoporosis and well-defined marginal bone erosions without reactive sclerosis.}}",
+  "clinicalFeatures": "{{Patients typically present with insidious, monoarticular pain, swelling, and restricted range of motion, most frequently affecting weight-bearing joints like the hip or knee. Systemic symptoms such as low-grade fever, night sweats, and weight loss may be subtle or absent initially. Delayed diagnosis risks permanent joint destruction, severe deformity, and secondary osteoarthritis.}}",
+  "diagnosis": "{{Diagnosis relies on synovial fluid analysis revealing lymphocytic leukocytosis, alongside tissue biopsy demonstrating acid-fast bacilli and characteristic granulomas on histology. Molecular assays such as nucleic acid amplification tests confirm the presence of mycobacterial DNA, while chest radiography assesses for a primary pulmonary source. Magnetic resonance imaging clearly defines the extent of bone destruction, synovial hypertrophy, and soft tissue abscesses.}}",
+  "treatment": "{{Management requires prolonged multidrug anti-tuberculous chemotherapy utilising rifampicin, isoniazid, pyrazinamide, and ethambutol for an extended duration. Surgical intervention may be necessary for joint debridement, drainage of cold abscesses, or arthrodesis in cases of advanced instability. Nutritional support and physical therapy are crucial to preserve residual joint function and prevent contractures.}}",
+  "management": "{{Regular clinical follow-up is essential to monitor therapeutic response, liver function, and visual acuity due to potential medication toxicities. Serial imaging helps assess bone healing and the resolution of soft tissue collections. Multidisciplinary care involving infectious disease specialists and orthopaedic surgeons ensures optimal functional outcomes.}}",
+  "prognosis": "{{Prognosis depends heavily on the stage of disease at the initiation of treatment and the specific joint involved. Early diagnosis and complete courses of chemotherapy often achieve cure with preserved joint mobility, whereas delayed intervention leads to permanent disability, chronic pain, and joint destruction. Relapse is rare but requires prolonged salvage regimens if resistance emerges. Needs-review.}}",
+  "notes": "{{Mycobacterium tuberculosis infection of the joints typically presents as a slowly progressive, chronic monoarthritis affecting weight bearing structures. Synovial biopsy, acid fast bacilli staining, and mycobacterial cultures are essential to establish a definitive diagnosis and initiate multi-agent antimicrobial therapy. Delayed intervention can lead to extensive cartilage destruction and permanent joint deformity, sometimes necessitating surgical debridement. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Mycobacterial Infection",
+    "Haematogenous Spread",
+    "Bone Extension"
+   ],
+   "clinical": [
+    "Monoarticular Pain",
+    "Insidious Swelling",
+    "Systemic Symptoms"
+   ],
+   "diagnosis": [
+    "Synovial Biopsy",
+    "Acid Fast Bacilli",
+    "Magnetic Resonance Imaging"
+   ],
+   "treatment": [
+    "Antituberculous Chemotherapy",
+    "Surgical Debridement",
+    "Physical Therapy"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP7-brucellar-arthritis",
+  "name": "Brucellar arthritis",
+  "etiology": [
+   "{{Brucella melitensis infection}}",
+   "{{Ingestion of unpasteurised dairy products}}",
+   "{{Occupational exposure to infected livestock}}"
+  ],
+  "pathogenesis": "{{The bacteria enter through mucosal surfaces or broken skin and are phagocytosed by macrophages, surviving intracellularly to disseminate via the bloodstream. Joint involvement arises from haematogenous seeding of the synovium or adjacent vertebrae, triggering an immune-mediated inflammatory response. Chronic granulomatous tissue formation leads to cartilage damage, enthesopathy, and localized bone resorption.}}",
+  "morphology": "{{Histopathological examination of synovial tissue demonstrates non-caseating granulomas with lymphocytes, plasma cells, and epithelioid macrophages. Grossly, the joint displays mild to moderate inflammatory synovitis with serofibrinoid effusion and hyperaemia. Bone lesions, particularly in spinal vertebrae, show focal osteolysis with minimal surrounding sclerosis and intact disc spaces in early phases.}}",
+  "clinicalFeatures": "{{Individuals typically present with arthralgia, migratory polyarthritis, or monoarthritis alongside undulant fever, profuse sweating, and profound fatigue. The sacroiliac joints and spine are frequently targeted, causing inflammatory back pain and localized tenderness. Untreated infections can progress to chronic focal disease, osteomyelitis, or debilitating spondylodiscitis.}}",
+  "diagnosis": "{{Diagnosis is established through blood cultures or synovial fluid cultures yielding Brucella species, supplemented by positive serological agglutination titres. Inflammatory markers such as C-reactive protein and erythrocyte sedimentation rate are typically elevated. Imaging studies, particularly magnetic resonance imaging, demonstrate characteristic bone marrow oedema, endplate erosions, and sacroiliitis.}}",
+  "treatment": "{{Therapy involves a combination of targeted oral antibiotics administered over an extended period to prevent relapse. Commonly utilized regimens combine tetracyclines or rifampicin with aminoglycosides or alternative agents depending on patient age and infection site. Surgical drainage or stabilization may be required for severe spinal involvement or large joint abscesses.}}",
+  "management": "{{Close clinical monitoring is required to evaluate resolution of systemic symptoms and detect potential treatment failure or relapse. Routine laboratory monitoring assesses for adverse effects related to prolonged multi-agent antimicrobial therapy. Patient education regarding dietary precautions and occupational safety helps prevent reinfection.}}",
+  "prognosis": "{{Prognosis is generally favourable with prompt and appropriate antimicrobial therapy, leading to complete recovery without permanent sequelae. Delayed treatment increases the risk of chronic musculoskeletal complications, persistent pain, and structural joint damage. Mortality is exceedingly low and usually secondary to rare focal complications like endocarditis. Needs-review.}}",
+  "notes": "{{Zoonotic transmission via unpasteurized dairy products or occupational exposure can result in localized skeletal manifestations including peripheral arthritis and sacroiliitis. Prolonged combination antimicrobial regimens are mandatory to eradicate the intracellular pathogen and prevent relapse of infection. Supportive analgesia and physical therapy assist in restoring joint mobility during convalescence. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Brucella Species",
+    "Unpasteurised Dairy",
+    "Livestock Contact"
+   ],
+   "clinical": [
+    "Migratory Polyarthritis",
+    "Undulant Fever",
+    "Sacroiliitis"
+   ],
+   "diagnosis": [
+    "Blood Cultures",
+    "Serological Titres",
+    "Magnetic Resonance Imaging"
+   ],
+   "treatment": [
+    "Combination Antibiotics",
+    "Antimicrobial Therapy",
+    "Surgical Drainage"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP7-brucellar-arthritis-PAEDS",
+  "name": "Brucellar arthritis",
+  "etiology": [
+   "{{Brucella melitensis infection}}",
+   "{{Ingestion of unpasteurised dairy products}}",
+   "{{Occupational exposure to infected livestock}}"
+  ],
+  "pathogenesis": "{{The bacteria enter through mucosal surfaces or broken skin and are phagocytosed by macrophages, surviving intracellularly to disseminate via the bloodstream. Joint involvement arises from haematogenous seeding of the synovium or adjacent vertebrae, triggering an immune-mediated inflammatory response. Chronic granulomatous tissue formation leads to cartilage damage, enthesopathy, and localized bone resorption.}}",
+  "morphology": "{{Histopathological examination of synovial tissue demonstrates non-caseating granulomas with lymphocytes, plasma cells, and epithelioid macrophages. Grossly, the joint displays mild to moderate inflammatory synovitis with serofibrinoid effusion and hyperaemia. Bone lesions, particularly in spinal vertebrae, show focal osteolysis with minimal surrounding sclerosis and intact disc spaces in early phases.}}",
+  "clinicalFeatures": "{{Individuals typically present with arthralgia, migratory polyarthritis, or monoarthritis alongside undulant fever, profuse sweating, and profound fatigue. The sacroiliac joints and spine are frequently targeted, causing inflammatory back pain and localized tenderness. Untreated infections can progress to chronic focal disease, osteomyelitis, or debilitating spondylodiscitis.}}",
+  "diagnosis": "{{Diagnosis is established through blood cultures or synovial fluid cultures yielding Brucella species, supplemented by positive serological agglutination titres. Inflammatory markers such as C-reactive protein and erythrocyte sedimentation rate are typically elevated. Imaging studies, particularly magnetic resonance imaging, demonstrate characteristic bone marrow oedema, endplate erosions, and sacroiliitis.}}",
+  "treatment": "{{Therapy involves a combination of targeted oral antibiotics administered over an extended period to prevent relapse. Commonly utilized regimens combine tetracyclines or rifampicin with aminoglycosides or alternative agents depending on patient age and infection site. Surgical drainage or stabilization may be required for severe spinal involvement or large joint abscesses.}}",
+  "management": "{{Close clinical monitoring is required to evaluate resolution of systemic symptoms and detect potential treatment failure or relapse. Routine laboratory monitoring assesses for adverse effects related to prolonged multi-agent antimicrobial therapy. Patient education regarding dietary precautions and occupational safety helps prevent reinfection.}}",
+  "prognosis": "{{Prognosis is generally favourable with prompt and appropriate antimicrobial therapy, leading to complete recovery without permanent sequelae. Delayed treatment increases the risk of chronic musculoskeletal complications, persistent pain, and structural joint damage. Mortality is exceedingly low and usually secondary to rare focal complications like endocarditis. Needs-review.}}",
+  "notes": "{{Zoonotic transmission via unpasteurized dairy products or occupational exposure can result in localized skeletal manifestations including peripheral arthritis and sacroiliitis. Prolonged combination antimicrobial regimens are mandatory to eradicate the intracellular pathogen and prevent relapse of infection. Supportive analgesia and physical therapy assist in restoring joint mobility during convalescence. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Brucella Species",
+    "Unpasteurised Dairy",
+    "Livestock Contact"
+   ],
+   "clinical": [
+    "Migratory Polyarthritis",
+    "Undulant Fever",
+    "Sacroiliitis"
+   ],
+   "diagnosis": [
+    "Blood Cultures",
+    "Serological Titres",
+    "Magnetic Resonance Imaging"
+   ],
+   "treatment": [
+    "Combination Antibiotics",
+    "Antimicrobial Therapy",
+    "Surgical Drainage"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP7-sickle-cell-dactylitis",
+  "name": "Sickle cell dactylitis",
+  "etiology": [
+   "{{HbS polymerisation}}",
+   "{{Microvascular vaso-occlusion}}",
+   "{{Bone marrow infarction}}"
+  ],
+  "pathogenesis": "{{Deoxygenation of abnormal haemoglobin causes polymerisation within the narrow medullary cavities of infant tubular bones. This rigid polymer formation leads to rigid erythrocyte sludging, capillary blockade, and acute ischaemic necrosis of the bone marrow and trabeculae. The subsequent inflammatory cascade produces severe periosteal irritation and marked soft tissue swelling.}}",
+  "morphology": "{{Biopsy reveals extensive bone marrow necrosis, trabecular destruction, and surrounding inflammatory cell infiltration. Grossly, the affected digits show tense, shiny skin oedema without frank purulence.}}",
+  "clinicalFeatures": "{{Infants present with symmetrical, painful swelling of the hands and feet, often referred to as hand-foot syndrome. Irritability, refusal to bear weight, and low-grade fever frequently accompany the painful episodes. Red flags include high fever suggestive of superimposed osteomyelitis or acute chest syndrome.}}",
+  "diagnosis": "{{Diagnosis is primarily clinical, supported by characteristic radiographic findings that may lag behind the acute presentation. Initial blood tests reveal baseline haemolytic anaemia and leucocytosis, while haemoglobin electrophoresis confirms the sickle cell trait or disease genotype. Imaging demonstrates early soft tissue swelling followed later by periosteal elevation and patchy sclerosis.}}",
+  "treatment": "{{Management centres on aggressive hydration and adequate analgesia using non-steroidal anti-inflammatory drugs and opioids for severe pain. Broad-spectrum antibiotics are initiated promptly if infection or osteomyelitis cannot be ruled out. Blood transfusions are reserved for severe or refractory cases.}}",
+  "management": "{{Patients require close monitoring of vital signs, pain scores, and hydration status in a paediatric day unit or inpatient ward. Multidisciplinary follow-up with haematology ensures appropriate immunisation schedules and initiation of disease-modifying therapy. Parents are educated on recognizing early signs of acute crises and systemic complications.}}",
+  "prognosis": "{{The condition is typically self-limiting, with acute symptoms resolving completely over several weeks without permanent functional impairment. Recurrent episodes may occur during early childhood but generally cease as bone marrow haematopoiesis shifts. Long-term outlook is dictated by the underlying severity of the systemic sickle cell disease. Needs-review.}}",
+  "notes": "{{Also known as hand-foot syndrome, this painful vaso-occlusive crisis frequently represents the earliest skeletal manifestation in affected infants. Clinical presentation involves symmetrical painful swelling of the hands and feet, often accompanied by low grade fever. Management centers on supportive care, adequate hydration, and appropriate analgesia while reassuring parents about spontaneous resolution. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "HbS Polymerisation",
+    "Vaso Occlusion",
+    "Bone Infarction"
+   ],
+   "clinical": [
+    "Hand Foot Syndrome",
+    "Painful Dactylitis",
+    "Soft Tissue Oedema"
+   ],
+   "diagnosis": [
+    "Clinical Examination",
+    "Haemoglobin Electrophoresis",
+    "Plain Radiography"
+   ],
+   "treatment": [
+    "Aggressive Hydration",
+    "Analgesic Therapy",
+    "Antibiotic Coverage"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP7-sickle-cell-avascular-necrosis",
+  "name": "Sickle cell avascular necrosis",
+  "etiology": [
+   "{{Recurrent bone infarction}}",
+   "{{Intraosseous hypertension}}",
+   "{{Endothelial cell damage}}"
+  ],
+  "pathogenesis": "{{Repeated episodes of microvascular occlusion within the subchondral bone compromise terminal arterial blood supply to the femoral or humeral heads. Chronic ischaemia leads to osteocyte death, structural failure of the trabecular architecture, and eventual collapse of the articular surface. The reparative process causes localized bone resorption alongside reactive sclerosis.}}",
+  "morphology": "{{Pathological examination demonstrates necrotic trabeculae, empty osteocyte lacunae, and surrounding fibrotic marrow replacement. Advanced cases show micro-fractures, subchondral bone collapse, and secondary degenerative joint disease.}}",
+  "clinicalFeatures": "{{Patients typically present with insidious, deep-seated joint pain in the groin, hip, or shoulder that worsens with weight-bearing. Decreased range of motion and an antalgic gait develop as joint destruction progresses. Red flags include sudden inability to bear weight or severe mechanical locking indicating structural collapse.}}",
+  "diagnosis": "{{Magnetic resonance imaging is the modality of choice for early detection, displaying characteristic band-like signal alterations in the femoral head. Plain radiographs are useful for advanced staging but fail to capture early ischaemic changes. Routine blood tests confirm baseline anaemia and chronic haemolysis markers.}}",
+  "treatment": "{{Initial conservative management involves restricted weight-bearing, physical therapy, and targeted analgesia. Surgical interventions range from core decompression to relieve intraosseous pressure to total joint arthroplasty for end-stage destruction. Hydroxyurea therapy is optimised to reduce overall sickling events.}}",
+  "management": "{{Regular orthopedic and haematologic follow-up is essential to monitor functional status and disease progression. Patients undergo serial imaging to assess the integrity of the articular surface and plan timely surgical intervention. Lifestyle modification and weight management reduce mechanical stress on compromised joints.}}",
+  "prognosis": "{{Prognosis depends heavily on the stage of diagnosis and the extent of femoral head involvement. Early intervention can preserve joint architecture, whereas advanced collapse frequently leads to chronic pain and disability requiring joint replacement. Overall quality of life is heavily influenced by multi-joint involvement. Needs-review.}}",
+  "notes": "{{Recurrent vaso-occlusion and subsequent bone infarction commonly target the femoral and humeral heads in these patients, causing progressive joint destruction. Magnetic resonance imaging is invaluable for early detection before subchondral collapse becomes radiographically apparent on plain films. Treatment ranges from conservative physical therapy and offloading to joint preserving surgeries or total arthroplasty depending on disease severity. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Vaso Occlusive Ischaemia",
+    "Intraosseous Hypertension",
+    "Endothelial Injury"
+   ],
+   "clinical": [
+    "Deep Joint Pain",
+    "Antalgic Gait",
+    "Reduced Range Of Motion"
+   ],
+   "diagnosis": [
+    "Magnetic Resonance Imaging",
+    "Plain Radiography",
+    "Haematological Assessment"
+   ],
+   "treatment": [
+    "Core Decompression",
+    "Joint Arthroplasty",
+    "Physiotherapy Management"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP7-sickle-cell-avascular-necrosis-PAEDS",
+  "name": "Sickle cell avascular necrosis",
+  "etiology": [
+   "{{Recurrent bone infarction}}",
+   "{{Intraosseous hypertension}}",
+   "{{Endothelial cell damage}}"
+  ],
+  "pathogenesis": "{{Repeated episodes of microvascular occlusion within the subchondral bone compromise terminal arterial blood supply to the femoral or humeral heads. Chronic ischaemia leads to osteocyte death, structural failure of the trabecular architecture, and eventual collapse of the articular surface. The reparative process causes localized bone resorption alongside reactive sclerosis.}}",
+  "morphology": "{{Pathological examination demonstrates necrotic trabeculae, empty osteocyte lacunae, and surrounding fibrotic marrow replacement. Advanced cases show micro-fractures, subchondral bone collapse, and secondary degenerative joint disease.}}",
+  "clinicalFeatures": "{{Patients typically present with insidious, deep-seated joint pain in the groin, hip, or shoulder that worsens with weight-bearing. Decreased range of motion and an antalgic gait develop as joint destruction progresses. Red flags include sudden inability to bear weight or severe mechanical locking indicating structural collapse.}}",
+  "diagnosis": "{{Magnetic resonance imaging is the modality of choice for early detection, displaying characteristic band-like signal alterations in the femoral head. Plain radiographs are useful for advanced staging but fail to capture early ischaemic changes. Routine blood tests confirm baseline anaemia and chronic haemolysis markers.}}",
+  "treatment": "{{Initial conservative management involves restricted weight-bearing, physical therapy, and targeted analgesia. Surgical interventions range from core decompression to relieve intraosseous pressure to total joint arthroplasty for end-stage destruction. Hydroxyurea therapy is optimised to reduce overall sickling events.}}",
+  "management": "{{Regular orthopedic and haematologic follow-up is essential to monitor functional status and disease progression. Patients undergo serial imaging to assess the integrity of the articular surface and plan timely surgical intervention. Lifestyle modification and weight management reduce mechanical stress on compromised joints.}}",
+  "prognosis": "{{Prognosis depends heavily on the stage of diagnosis and the extent of femoral head involvement. Early intervention can preserve joint architecture, whereas advanced collapse frequently leads to chronic pain and disability requiring joint replacement. Overall quality of life is heavily influenced by multi-joint involvement. Needs-review.}}",
+  "notes": "{{Recurrent vaso-occlusion and subsequent bone infarction commonly target the femoral and humeral heads in these patients, causing progressive joint destruction. Magnetic resonance imaging is invaluable for early detection before subchondral collapse becomes radiographically apparent on plain films. Treatment ranges from conservative physical therapy and offloading to joint preserving surgeries or total arthroplasty depending on disease severity. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Vaso Occlusive Ischaemia",
+    "Intraosseous Hypertension",
+    "Endothelial Injury"
+   ],
+   "clinical": [
+    "Deep Joint Pain",
+    "Antalgic Gait",
+    "Reduced Range Of Motion"
+   ],
+   "diagnosis": [
+    "Magnetic Resonance Imaging",
+    "Plain Radiography",
+    "Haematological Assessment"
+   ],
+   "treatment": [
+    "Core Decompression",
+    "Joint Arthroplasty",
+    "Physiotherapy Management"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP7-reactive-arthritis-after-enteric-infection",
+  "name": "Reactive arthritis after enteric infection",
+  "etiology": [
+   "{{Campylobacter jejuni infection}}",
+   "{{Salmonella enterica infection}}",
+   "{{Shigella species infection}}"
+  ],
+  "pathogenesis": "{{Infection of the gastrointestinal tract triggers a systemic immune response in genetically susceptible individuals carrying the human leucocyte antigen allele. Bacterial antigens disseminate to the synovial joints, where they provoke local inflammation and immune complex deposition. Molecular mimicry between microbial epitopes and joint tissue further perpetuates the autoimmune synovitis.}}",
+  "morphology": "{{Synovial biopsy demonstrates acute and chronic inflammatory cell infiltration with marked vascular congestion and mononuclear proliferation. Joint effusion reveals a neutrophilic exudate in early stages transitioning to a mononuclear predominance during chronicity. There is a notable absence of microorganisms within the synovial fluid upon culture.}}",
+  "clinicalFeatures": "{{Patients typically present with an asymmetric, sterile oligoarthritis predominantly affecting the lower limbs within weeks following a bout of diarrhoea. Additional extra-articular manifestations may include enthesitis, dactylitis, sterile urethritis, and characteristic mucocutaneous lesions such as circinate balanitis. Red flags include high fever, severe systemic toxicity, or rapid joint destruction requiring urgent exclusion of septic arthritis.}}",
+  "diagnosis": "{{Diagnosis is primarily clinical, supported by a documented preceding enteric infection and exclusion of other crystal or septic arthritides. Laboratory investigations show elevated inflammatory markers, while synovial fluid aspiration yields sterile cultures with inflammatory cell counts. Imaging such as ultrasound or radiography may demonstrate soft tissue swelling, periostitis, and later erosive changes.}}",
+  "treatment": "{{Initial management relies on non-steroidal anti-inflammatory drugs to control pain and joint swelling during the acute phase. Intra-articular glucocorticoid injections provide effective local relief for persistently inflamed joints unresponsive to systemic therapy. Disease-modifying antirheumatic drugs such as sulfasalazine are reserved for patients with prolonged or chronic disease courses.}}",
+  "management": "{{Clinical monitoring involves regular rheumatology follow-up appointments to assess joint function, disease activity, and medication side effects. Patient education regarding physical therapy helps maintain range of motion and prevent permanent joint contractures. Multidisciplinary input is valuable if extra-articular manifestations such as ocular inflammation or severe enthesitis develop.}}",
+  "prognosis": "{{The overall outlook is generally favourable with most individuals experiencing complete resolution of symptoms within several months. A minority of patients develop chronic, relapsing arthritis or progress towards classic spondyloarthropathies, particularly those with positive genetic markers. Long-term functional impairment is rare unless complicated by severe cartilage damage.}}",
+  "notes": "{{Consider screening for underlying sexually transmitted infections and human immunodeficiency virus when evaluating reactive arthritis presentations to ensure comprehensive diagnostic coverage. Patient reassurance regarding the typically self-limiting nature of the condition is essential during early supportive care phases. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Enteric Pathogens",
+    "Bacterial Antigens",
+    "Genetic Susceptibility"
+   ],
+   "clinical": [
+    "Asymmetric Oligoarthritis",
+    "Enthesitis And Dactylitis",
+    "Mucocutaneous Lesions"
+   ],
+   "diagnosis": [
+    "Sterile Synovial Fluid",
+    "Inflammatory Markers",
+    "Exclusion Of Sepsis"
+   ],
+   "treatment": [
+    "Non-Steroidal Anti-Inflammatories",
+    "Intra-Articular Glucocorticoids",
+    "Disease-Modifying Drugs"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP7-reactive-arthritis-after-enteric-infection-PAEDS",
+  "name": "Reactive arthritis after enteric infection",
+  "etiology": [
+   "{{Campylobacter jejuni infection}}",
+   "{{Salmonella enterica infection}}",
+   "{{Shigella species infection}}"
+  ],
+  "pathogenesis": "{{Infection of the gastrointestinal tract triggers a systemic immune response in genetically susceptible individuals carrying the human leucocyte antigen allele. Bacterial antigens disseminate to the synovial joints, where they provoke local inflammation and immune complex deposition. Molecular mimicry between microbial epitopes and joint tissue further perpetuates the autoimmune synovitis.}}",
+  "morphology": "{{Synovial biopsy demonstrates acute and chronic inflammatory cell infiltration with marked vascular congestion and mononuclear proliferation. Joint effusion reveals a neutrophilic exudate in early stages transitioning to a mononuclear predominance during chronicity. There is a notable absence of microorganisms within the synovial fluid upon culture.}}",
+  "clinicalFeatures": "{{Patients typically present with an asymmetric, sterile oligoarthritis predominantly affecting the lower limbs within weeks following a bout of diarrhoea. Additional extra-articular manifestations may include enthesitis, dactylitis, sterile urethritis, and characteristic mucocutaneous lesions such as circinate balanitis. Red flags include high fever, severe systemic toxicity, or rapid joint destruction requiring urgent exclusion of septic arthritis.}}",
+  "diagnosis": "{{Diagnosis is primarily clinical, supported by a documented preceding enteric infection and exclusion of other crystal or septic arthritides. Laboratory investigations show elevated inflammatory markers, while synovial fluid aspiration yields sterile cultures with inflammatory cell counts. Imaging such as ultrasound or radiography may demonstrate soft tissue swelling, periostitis, and later erosive changes.}}",
+  "treatment": "{{Initial management relies on non-steroidal anti-inflammatory drugs to control pain and joint swelling during the acute phase. Intra-articular glucocorticoid injections provide effective local relief for persistently inflamed joints unresponsive to systemic therapy. Disease-modifying antirheumatic drugs such as sulfasalazine are reserved for patients with prolonged or chronic disease courses.}}",
+  "management": "{{Clinical monitoring involves regular rheumatology follow-up appointments to assess joint function, disease activity, and medication side effects. Patient education regarding physical therapy helps maintain range of motion and prevent permanent joint contractures. Multidisciplinary input is valuable if extra-articular manifestations such as ocular inflammation or severe enthesitis develop.}}",
+  "prognosis": "{{The overall outlook is generally favourable with most individuals experiencing complete resolution of symptoms within several months. A minority of patients develop chronic, relapsing arthritis or progress towards classic spondyloarthropathies, particularly those with positive genetic markers. Long-term functional impairment is rare unless complicated by severe cartilage damage.}}",
+  "notes": "{{Consider screening for underlying sexually transmitted infections and human immunodeficiency virus when evaluating reactive arthritis presentations to ensure comprehensive diagnostic coverage. Patient reassurance regarding the typically self-limiting nature of the condition is essential during early supportive care phases. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Enteric Pathogens",
+    "Bacterial Antigens",
+    "Genetic Susceptibility"
+   ],
+   "clinical": [
+    "Asymmetric Oligoarthritis",
+    "Enthesitis And Dactylitis",
+    "Mucocutaneous Lesions"
+   ],
+   "diagnosis": [
+    "Sterile Synovial Fluid",
+    "Inflammatory Markers",
+    "Exclusion Of Sepsis"
+   ],
+   "treatment": [
+    "Non-Steroidal Anti-Inflammatories",
+    "Intra-Articular Glucocorticoids",
+    "Disease-Modifying Drugs"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP7-post-streptococcal-reactive-arthritis",
+  "name": "Post-streptococcal reactive arthritis",
+  "etiology": [
+   "{{Group A streptococcal pharyngitis}}",
+   "{{Streptococcus pyogenes skin infection}}",
+   "{{Asymptomatic streptococcal carriage}}"
+  ],
+  "pathogenesis": "{{Infection with the bacterium stimulates humoral and cellular immune responses that cross-react with host joint epitopes through molecular mimicry. Circulating immune complexes deposit within the synovial membranes, activating complement cascades and recruiting inflammatory cells. This immunological mechanism drives persistent joint inflammation despite the clearance of the primary bacterial pathogen.}}",
+  "morphology": "{{Histological examination of the affected synovium shows non-specific chronic inflammatory infiltrates with perivascular round cell accumulation. There is a lack of suppurative necrosis and synovial fluid cultures consistently yield no bacterial growth. Joint architecture shows transient oedema and hyperaemia without permanent structural cartilage destruction.}}",
+  "clinicalFeatures": "{{The presentation features an acute non-migratory or slowly progressive polyarthritis or oligoarthritis occurring days to weeks after streptococcal illness. Unlike acute rheumatic fever, joint involvement in this condition often affects both large and small joints and responds poorly to standard anti-inflammatory doses. Red flags include signs of carditis or chorea which necessitate immediate echocardiographic evaluation for rheumatic heart disease.}}",
+  "diagnosis": "{{Diagnosis relies on clinical findings of recent streptococcal infection confirmed by elevated antistreptolysin titers or positive throat swabs. Joint aspiration is performed to rule out septic arthritis by demonstrating sterile fluid with high inflammatory cell counts. Serial electrocardiograms and echocardiography are essential to differentiate the presentation from acute rheumatic fever.}}",
+  "treatment": "{{Eradication of any residual bacterial presence is achieved using appropriate antibiotic therapy such as oral penicillin regimens. Symptomatic relief of joint pain is managed primarily with non-steroidal anti-inflammatory drugs or short courses of systemic corticosteroids. Continuous antibiotic prophylaxis may be considered if there is diagnostic uncertainty regarding acute rheumatic fever involvement.}}",
+  "management": "{{Regular clinical reviews are necessary to monitor symptom resolution and perform serial cardiac evaluations to detect potential late-onset murmurs. Patient education should emphasise the importance of completing full antibiotic courses and reporting any new cardiac symptoms promptly. Close liaison between primary care and rheumatology ensures safe monitoring during the tapering of anti-inflammatory therapies.}}",
+  "prognosis": "{{The prognosis is excellent, with complete resolution of arthritic symptoms usually occurring within weeks to months without permanent deformity. Progression to chronic rheumatic heart disease is exceptionally rare when compared to classic acute rheumatic fever cases. Long-term joint function is fully preserved in the vast majority of affected individuals.}}",
+  "notes": "{{Continuous vigilance for subtle cardiac signs is paramount given the clinical overlap between post-streptococcal reactive arthritis and acute rheumatic fever. Documenting throat infection history helps guide decisions surrounding secondary antibiotic prophylaxis protocols. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Streptococcal Pharyngitis",
+    "Bacterial Cross-Reactivity",
+    "Immune Complex Deposition"
+   ],
+   "clinical": [
+    "Non-Migratory Polyarthritis",
+    "Post-Infectious Latency",
+    "Cardiac Red Flags"
+   ],
+   "diagnosis": [
+    "Antistreptolysin Titers",
+    "Sterile Joint Aspiration",
+    "Echocardiographic Screening"
+   ],
+   "treatment": [
+    "Antibiotic Eradication",
+    "Systemic Corticosteroids",
+    "Prophylactic Antibiotics"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP7-post-streptococcal-reactive-arthritis-PAEDS",
+  "name": "Post-streptococcal reactive arthritis",
+  "etiology": [
+   "{{Group A streptococcal pharyngitis}}",
+   "{{Streptococcus pyogenes skin infection}}",
+   "{{Asymptomatic streptococcal carriage}}"
+  ],
+  "pathogenesis": "{{Infection with the bacterium stimulates humoral and cellular immune responses that cross-react with host joint epitopes through molecular mimicry. Circulating immune complexes deposit within the synovial membranes, activating complement cascades and recruiting inflammatory cells. This immunological mechanism drives persistent joint inflammation despite the clearance of the primary bacterial pathogen.}}",
+  "morphology": "{{Histological examination of the affected synovium shows non-specific chronic inflammatory infiltrates with perivascular round cell accumulation. There is a lack of suppurative necrosis and synovial fluid cultures consistently yield no bacterial growth. Joint architecture shows transient oedema and hyperaemia without permanent structural cartilage destruction.}}",
+  "clinicalFeatures": "{{The presentation features an acute non-migratory or slowly progressive polyarthritis or oligoarthritis occurring days to weeks after streptococcal illness. Unlike acute rheumatic fever, joint involvement in this condition often affects both large and small joints and responds poorly to standard anti-inflammatory doses. Red flags include signs of carditis or chorea which necessitate immediate echocardiographic evaluation for rheumatic heart disease.}}",
+  "diagnosis": "{{Diagnosis relies on clinical findings of recent streptococcal infection confirmed by elevated antistreptolysin titers or positive throat swabs. Joint aspiration is performed to rule out septic arthritis by demonstrating sterile fluid with high inflammatory cell counts. Serial electrocardiograms and echocardiography are essential to differentiate the presentation from acute rheumatic fever.}}",
+  "treatment": "{{Eradication of any residual bacterial presence is achieved using appropriate antibiotic therapy such as oral penicillin regimens. Symptomatic relief of joint pain is managed primarily with non-steroidal anti-inflammatory drugs or short courses of systemic corticosteroids. Continuous antibiotic prophylaxis may be considered if there is diagnostic uncertainty regarding acute rheumatic fever involvement.}}",
+  "management": "{{Regular clinical reviews are necessary to monitor symptom resolution and perform serial cardiac evaluations to detect potential late-onset murmurs. Patient education should emphasise the importance of completing full antibiotic courses and reporting any new cardiac symptoms promptly. Close liaison between primary care and rheumatology ensures safe monitoring during the tapering of anti-inflammatory therapies.}}",
+  "prognosis": "{{The prognosis is excellent, with complete resolution of arthritic symptoms usually occurring within weeks to months without permanent deformity. Progression to chronic rheumatic heart disease is exceptionally rare when compared to classic acute rheumatic fever cases. Long-term joint function is fully preserved in the vast majority of affected individuals.}}",
+  "notes": "{{Continuous vigilance for subtle cardiac signs is paramount given the clinical overlap between post-streptococcal reactive arthritis and acute rheumatic fever. Documenting throat infection history helps guide decisions surrounding secondary antibiotic prophylaxis protocols. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Streptococcal Pharyngitis",
+    "Bacterial Cross-Reactivity",
+    "Immune Complex Deposition"
+   ],
+   "clinical": [
+    "Non-Migratory Polyarthritis",
+    "Post-Infectious Latency",
+    "Cardiac Red Flags"
+   ],
+   "diagnosis": [
+    "Antistreptolysin Titers",
+    "Sterile Joint Aspiration",
+    "Echocardiographic Screening"
+   ],
+   "treatment": [
+    "Antibiotic Eradication",
+    "Systemic Corticosteroids",
+    "Prophylactic Antibiotics"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP7-osteomyelitis-of-the-jaw",
+  "name": "Osteomyelitis of the jaw",
+  "etiology": [
+   "{{Odontogenic infection extension}}",
+   "{{Bone trauma and surgery}}",
+   "{{Bisphosphonate exposure}}"
+  ],
+  "pathogenesis": "{{Microbial invasion or ischaemic bone necrosis compromises the vascular supply of the mandible or maxilla, leading to progressive cortical destruction. Bacterial biofilms frequently establish on necrotic bone fragments, resisting host immune clearance and standard systemic therapies. Chronic inflammation perpetuates local tissue hypoxia, resulting in sequestrum formation and surrounding reactive bone sclerosis.}}",
+  "morphology": "{{Gross examination reveals exposed necrotic bone, purulent exudate, and surrounding mucosal fistulae. Histopathology demonstrates empty osteocytic lacunae, chronic inflammatory cell infiltration, and microbial colonies within Haversian canals. Areas of devitalised bone are often isolated from living bone by granulation tissue.}}",
+  "clinicalFeatures": "{{Patients typically present with persistent deep bone pain, localised swelling, mucosal breakdown, and purulent discharge from sinus tracts. Paraesthesia of the inferior alveolar nerve and pathologic fractures represent severe complications requiring urgent intervention. Systemic symptoms such as fever and malaise are more prominent in acute presentations than in chronic variants.}}",
+  "diagnosis": "{{Diagnosis relies on clinical evaluation supported by advanced imaging modalities like contrast-enhanced computed tomography and magnetic resonance imaging to assess bone destruction. Bone scintigraphy can demonstrate increased uptake in early or occult disease. Definitive confirmation requires microbial culture and histopathological examination of bone biopsy samples to rule out malignancy.}}",
+  "treatment": "{{Management requires targeted antimicrobial therapy guided by deep cultures, alongside surgical debridement of necrotic bone and sequestrectomy. Adjunctive therapies such as hyperbaric oxygen may be considered in refractory cases to improve tissue oxygenation. Surgical reconstruction using vascularised bone grafts may be necessary following extensive resections.}}",
+  "management": "{{Regular clinical follow-up is essential to monitor wound healing, assess resolution of pain, and ensure complete eradication of infection. Long-term surveillance is required for patients with risk factors like medication-related osteonecrosis. Dental hygiene optimisation and prompt treatment of odontogenic infections prevent recurrence.}}",
+  "prognosis": "{{The prognosis varies significantly depending on the underlying aetiology, systemic health status, and timeliness of diagnosis and surgical intervention. Chronic cases can be exceptionally challenging to eradicate, requiring multiple surgical procedures and prolonged antimicrobial courses. Functional and aesthetic outcomes improve significantly with early aggressive management and appropriate reconstruction. Needs-review.}}",
+  "notes": "{{Osteomyelitis of the jaw in adults often involves complex odontogenic or surgical aetiologies requiring thorough microbiological assessment and imaging. Management typically necessitates prolonged antimicrobial therapy combined with surgical debridement of necrotic bone to achieve resolution. Careful coordination between dental and surgical specialists is essential for optimal patient outcomes. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Odontogenic Infection",
+    "Bone Trauma",
+    "Bisphosphonate Exposure"
+   ],
+   "clinical": [
+    "Exposed Bone",
+    "Mandibular Pain",
+    "Purulent Discharge"
+   ],
+   "diagnosis": [
+    "Bone Biopsy",
+    "Computed Tomography",
+    "Microbial Culture"
+   ],
+   "treatment": [
+    "Surgical Debridement",
+    "Antimicrobial Therapy",
+    "Hyperbaric Oxygen"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP7-septic-bursitis",
+  "name": "Septic bursitis",
+  "etiology": [
+   "{{Direct cutaneous inoculation}}",
+   "{{Contiguous soft tissue infection}}",
+   "{{Haematogenous microbial spread}}"
+  ],
+  "pathogenesis": "{{Pathogens breach the cutaneous barrier via trauma or abrasion, seeding the superficial bursa, most commonly the olecranon or prepatellar bursa. The enclosed synovial space promotes rapid bacterial proliferation, triggering an intense neutrophilic inflammatory response and purulent fluid accumulation. Unchecked inflammation can extend into adjacent subcutaneous tissues and potentially cause systemic sepsis.}}",
+  "morphology": "{{Gross inspection shows marked fluctuant swelling, overlying erythema, and localized warmth of the affected bursa. Aspiration yields cloudy, purulent synovial fluid with high leukocyte counts and low glucose levels. Histological examination of the bursal wall reveals acute inflammatory infiltration, fibrin deposition, and hyperaemia.}}",
+  "clinicalFeatures": "{{Affected individuals present with rapid-onset localized joint swelling, severe pain exacerbated by movement, and marked skin erythema over the bursa. Systemic symptoms like fever and chills may accompany the localized findings, particularly in immunocompromised hosts. Range of motion is typically preserved at the adjacent joint despite significant superficial pain and swelling.}}",
+  "diagnosis": "{{Aspiration of bursal fluid for urgent gram staining, crystal analysis, leukocyte count, and aerobic and anaerobic cultures is mandatory. Blood cultures should be obtained if systemic signs of infection are present to rule out bacteraemia. Ultrasonography can confirm the presence of bursal fluid collection and guide diagnostic aspiration.}}",
+  "treatment": "{{Empiric antimicrobial therapy targeting common skin flora is initiated promptly and adjusted according to culture sensitivities. Repeated needle aspiration or surgical bursal lavage is frequently required for large or refractory collections. Immobilisation and elevation of the affected extremity aid in reducing local inflammation and oedema.}}",
+  "management": "{{Patients are monitored closely for clinical improvement, resolution of erythema, and normalization of inflammatory markers. Follow-up examinations ensure no progression to deep tissue infection or osteomyelitis. Patient education regarding skin protection and early reporting of recurrent swelling is emphasized.}}",
+  "prognosis": "{{With prompt diagnosis, appropriate targeted antimicrobial therapy, and drainage, the prognosis is excellent with full recovery of function. Delayed intervention can lead to chronic bursal thickening, recurrent infections, or spread to adjacent bone and joints. Long-term disability is rare when managed according to established protocols. Needs-review.}}",
+  "notes": "{{Septic bursitis commonly affects superficial bursae such as the prepatellar or olecranon spaces following local trauma or skin breakdown. Diagnosis relies on synovial fluid aspiration and analysis to guide targeted antimicrobial treatment and exclude crystal arthropathy. Clinical monitoring is vital to ensure complete resolution and prevent recurrence. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Cutaneous Inoculation",
+    "Soft Tissue Extension",
+    "Haematogenous Spread"
+   ],
+   "clinical": [
+    "Fluctuant Swelling",
+    "Local Erythema",
+    "Bursal Pain"
+   ],
+   "diagnosis": [
+    "Fluid Aspiration",
+    "Synovial Culture",
+    "Ultrasound Imaging"
+   ],
+   "treatment": [
+    "Antimicrobial Therapy",
+    "Bursal Lavage",
+    "Needle Aspiration"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP7-jones-fracture",
+  "name": "Jones fracture",
+  "etiology": [
+   "{{Acute inversion injury}}",
+   "{{Direct trauma to foot}}",
+   "{{Chronic repetitive stress}}"
+  ],
+  "pathogenesis": "{{High tensile forces applied to the proximal diaphysis of the fifth metatarsal cause bone failure in a watershed zone with relatively poor vascularity. This anatomical vulnerability impairs natural osteoblastic healing, predisposing the patient to delayed union or non-union. Repeated mechanical loading during athletic activities further exacerbates microvascular disruption at the fracture site.}}",
+  "morphology": "{{A transverse fracture line extends across the metaphyseal-diaphyseal junction of the fifth metatarsal without extending distally into the interphalangeal or metatarsophalangeal joints. Gross inspection typically reveals localized swelling, ecchymosis, and tenderness directly over the lateral border of the foot. Cortical disruption and periosteal elevation are visible on cross-sectional imaging modalities.}}",
+  "clinicalFeatures": "{{Patients typically present with acute lateral foot pain, localized tenderness, and inability to bear weight following an inversion mechanism. Swelling and bruising over the base of the fifth metatarsal develop rapidly within hours of the injury. Red flags include severe neurovascular compromise, skin tenting, and signs of compartment syndrome requiring immediate surgical evaluation.}}",
+  "diagnosis": "{{Standard weight-bearing and non-weight-bearing radiographs of the foot are essential to identify the precise location and orientation of the fracture line. Computed tomography scans may be utilized in complex or ambiguous cases to evaluate cortical involvement and healing progression. Magnetic resonance imaging helps differentiate an acute fracture from a chronic stress injury when initial radiographs are inconclusive.}}",
+  "treatment": "{{Non-surgical management involves strict non-weight-bearing immobilization in a cast for several weeks to promote bone healing in low-demand patients. Surgical intervention typically entails open reduction and internal fixation utilizing an intramedullary screw or plate fixation to achieve stable anatomical alignment. Pharmacological management relies on analgesics such as paracetamol and non-steroidal anti-inflammatory drugs for pain control.}}",
+  "management": "{{Post-treatment care requires serial clinical evaluations and follow-up radiographs to monitor callus formation and bone consolidation. Physical therapy is gradually introduced to restore range of motion, proprioception, and strength once structural stability is confirmed. Patients are advised to avoid high-impact activities until complete radiographic union is achieved.}}",
+  "prognosis": "{{The outlook for primary healing varies due to the precarious blood supply of the watershed region, with a notable risk of delayed union or non-union. Athletes and active individuals may experience prolonged recovery periods before returning to full pre-injury performance levels. Prompt surgical fixation generally improves overall union rates and shortens time to functional recovery compared to conservative management alone.}}",
+  "notes": "{{Careful differentiation from a tuberosity avulsion fracture is critical because treatment paradigms and prognoses differ significantly between these anatomical variants. Orthopaedic referral is strongly recommended for active individuals and displaced fractures to optimize functional outcomes. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Inversion Injury",
+    "Direct Trauma",
+    "Repetitive Stress"
+   ],
+   "clinical": [
+    "Lateral Foot Pain",
+    "Inability To Weight Bear",
+    "Localized Swelling"
+   ],
+   "diagnosis": [
+    "Plain Radiography",
+    "Computed Tomography",
+    "Magnetic Resonance Imaging"
+   ],
+   "treatment": [
+    "Immobilisation Cast",
+    "Intramedullary Screw Fixation",
+    "Analgesic Medication"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP7-jones-fracture-PAEDS",
+  "name": "Jones fracture",
+  "etiology": [
+   "{{Acute inversion injury}}",
+   "{{Direct trauma to foot}}",
+   "{{Chronic repetitive stress}}"
+  ],
+  "pathogenesis": "{{High tensile forces applied to the proximal diaphysis of the fifth metatarsal cause bone failure in a watershed zone with relatively poor vascularity. This anatomical vulnerability impairs natural osteoblastic healing, predisposing the patient to delayed union or non-union. Repeated mechanical loading during athletic activities further exacerbates microvascular disruption at the fracture site.}}",
+  "morphology": "{{A transverse fracture line extends across the metaphyseal-diaphyseal junction of the fifth metatarsal without extending distally into the interphalangeal or metatarsophalangeal joints. Gross inspection typically reveals localized swelling, ecchymosis, and tenderness directly over the lateral border of the foot. Cortical disruption and periosteal elevation are visible on cross-sectional imaging modalities.}}",
+  "clinicalFeatures": "{{Patients typically present with acute lateral foot pain, localized tenderness, and inability to bear weight following an inversion mechanism. Swelling and bruising over the base of the fifth metatarsal develop rapidly within hours of the injury. Red flags include severe neurovascular compromise, skin tenting, and signs of compartment syndrome requiring immediate surgical evaluation.}}",
+  "diagnosis": "{{Standard weight-bearing and non-weight-bearing radiographs of the foot are essential to identify the precise location and orientation of the fracture line. Computed tomography scans may be utilized in complex or ambiguous cases to evaluate cortical involvement and healing progression. Magnetic resonance imaging helps differentiate an acute fracture from a chronic stress injury when initial radiographs are inconclusive.}}",
+  "treatment": "{{Non-surgical management involves strict non-weight-bearing immobilization in a cast for several weeks to promote bone healing in low-demand patients. Surgical intervention typically entails open reduction and internal fixation utilizing an intramedullary screw or plate fixation to achieve stable anatomical alignment. Pharmacological management relies on analgesics such as paracetamol and non-steroidal anti-inflammatory drugs for pain control.}}",
+  "management": "{{Post-treatment care requires serial clinical evaluations and follow-up radiographs to monitor callus formation and bone consolidation. Physical therapy is gradually introduced to restore range of motion, proprioception, and strength once structural stability is confirmed. Patients are advised to avoid high-impact activities until complete radiographic union is achieved.}}",
+  "prognosis": "{{The outlook for primary healing varies due to the precarious blood supply of the watershed region, with a notable risk of delayed union or non-union. Athletes and active individuals may experience prolonged recovery periods before returning to full pre-injury performance levels. Prompt surgical fixation generally improves overall union rates and shortens time to functional recovery compared to conservative management alone.}}",
+  "notes": "{{Careful differentiation from a tuberosity avulsion fracture is critical because treatment paradigms and prognoses differ significantly between these anatomical variants. Orthopaedic referral is strongly recommended for active individuals and displaced fractures to optimize functional outcomes. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Inversion Injury",
+    "Direct Trauma",
+    "Repetitive Stress"
+   ],
+   "clinical": [
+    "Lateral Foot Pain",
+    "Inability To Weight Bear",
+    "Localized Swelling"
+   ],
+   "diagnosis": [
+    "Plain Radiography",
+    "Computed Tomography",
+    "Magnetic Resonance Imaging"
+   ],
+   "treatment": [
+    "Immobilisation Cast",
+    "Intramedullary Screw Fixation",
+    "Analgesic Medication"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP7-greenstick-fracture",
+  "name": "Greenstick fracture",
+  "etiology": [
+   "{{Low energy fall on hand}}",
+   "{{Direct impact to bone}}",
+   "{{Torsional mechanical force}}"
+  ],
+  "pathogenesis": "{{Immature paediatric bones possess increased elasticity and thick, robust periosteal sleeves that prevent complete structural failure during trauma. When subjected to bending forces, the cortex on the tension side fractures while the cortex on the compression side remains intact and bends. This incomplete structural disruption creates an angulated deformity resembling a freshly broken tree branch.}}",
+  "morphology": "{{Macroscopic examination of the affected limb shows localized angulation, soft tissue swelling, and a palpable cortical bulge on the concave side of the bone. Histological and imaging assessments reveal a discontinuous cortical break on one side with an intact, buckled cortex on the opposite side. The surrounding periosteum remains structurally intact and provides intrinsic stability to the fracture site.}}",
+  "clinicalFeatures": "{{Children typically present with localized pain, tenderness, swelling, and refusal to use the affected upper or lower extremity following a fall. Clinical examination reveals localized bony tenderness without complete segmental instability or abnormal rotational motion. Red flags include neurovascular deficits, open wounds communicating with the fracture site, and severe associated soft tissue injury.}}",
+  "diagnosis": "{{Initial diagnostic evaluation relies on orthogonal plain radiographs demonstrating cortical disruption on only one side of the bone shaft. Additional imaging such as contralateral films may be obtained in paediatric patients to rule out developmental variants or subtle injuries. Clinical correlation with the mechanism of injury confirms the diagnosis of an incomplete fracture pattern.}}",
+  "treatment": "{{Management of this incomplete paediatric fracture typically requires orthopaedic assessment to determine the degree of angulation and stability. Most stable injuries are effectively treated with rigid immobilisation using a well-moulded fibreglass cast to allow proper bone healing. If the bone is significantly bent, a controlled manual reduction under procedural sedation may be necessary to correct the deformity before casting. Analgesia with paracetamol and non-steroidal anti-inflammatory drugs is administered to control acute pain during the initial recovery phase.}}",
+  "management": "{{Treatment typically involves closed reduction of any significant angular deformity followed by application of a well-molded fibreglass or plaster cast. Serial follow-up clinical visits and repeat radiographs are scheduled to ensure the bone heals in proper alignment without secondary displacement. Analgesics such as paracetamol and ibuprofen are prescribed for short-term pain relief during the acute healing phase.}}",
+  "prognosis": "{{Paediatric greenstick fractures possess an exceptional healing capacity and high remodeling potential due to active periosteal osteogenesis. Most minor residual angulations spontaneously correct as the child grows and undergoes normal skeletal development. Long-term functional recovery is universally excellent with minimal risk of permanent deformity when managed appropriately.}}",
+  "notes": "{{Incomplete reduction can occasionally lead to plastic deformation or spontaneous bending within the cast, necessitating careful monitoring. Remodeling potential is greatest in younger children and decreases significantly as skeletal maturity approaches. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Fall On Hand",
+    "Direct Impact",
+    "Torsional Force"
+   ],
+   "clinical": [
+    "Limb Tenderness",
+    "Localised Swelling",
+    "Guarded Movement"
+   ],
+   "diagnosis": [
+    "Plain Radiography",
+    "Orthogonal Views",
+    "Clinical Correlation"
+   ],
+   "treatment": [
+    "Closed Reduction",
+    "Plaster Immobilisation",
+    "Analgesic Therapy"
+   ]
+  },
+  "population": "paediatric"
  }
 ]
