@@ -11953,5 +11953,445 @@
    ]
   },
   "population": "adult"
+ },
+ {
+  "id": "EXP4-neurosyphilis",
+  "name": "Neurosyphilis",
+  "etiology": [
+   "{{Treponema pallidum infection}}",
+   "{{Inadequate primary syphilis treatment}}",
+   "{{Human immunodeficiency virus coinfection}}"
+  ],
+  "pathogenesis": "{{Treponema pallidum spirochaetes invade the central nervous system via haematogenous dissemination during the early stages of systemic infection. Persistent treponemal replication in the meninges and perivascular Virchow-Robin spaces incites an intense chronic mononuclear inflammatory response. Chronic obliterative endarteritis of small and medium arteries causes tissue ischaemia, while direct spirochaetal parenchymal invasion drives progressive neuronal loss and parenchymal demyelination.}}",
+  "morphology": "{{Histopathology demonstrates obliterative endarteritis characterized by endothelial proliferation and dense perivascular cuffing composed of plasma cells and lymphocytes. In late parenchymal disease, severe neuronal loss, microglial rod-cell proliferation, frontotemporal cortical atrophy, and posterior spinal column demyelination with astrocytic gliosis predominate.}}",
+  "clinicalFeatures": "{{Early neurosyphilis manifests as acute aseptic meningitis, cranial neuropathies, or meningovascular stroke-like syndromes in young adults. Late parenchymal forms encompass general paresis with progressive dementia, personality changes, and delusions, alongside tabes dorsalis featuring sensory ataxia, lancinating pains, and Argyll Robertson pupils. Red flags encompass rapid neurocognitive deterioration, acute focal motor deficits, sudden severe visual impairment, and sphincter dysfunction.}}",
+  "diagnosis": "{{Confirmation requires lumbar puncture demonstrating cerebrospinal fluid lymphocytic pleocytosis, elevated protein, and a reactive cerebrospinal fluid venereal disease research laboratory test. In cases with negative non-treponemal cerebrospinal fluid testing but high clinical suspicion, reactive cerebrospinal fluid treponemal antibody testing helps exclude disease due to high sensitivity. Supportive neuroimaging demonstrates meningeal enhancement, cerebral infarctions, or diffuse cortical atrophy with medial temporal lobe hyperintensities.}}",
+  "treatment": "{{The definitive treatment of choice is aqueous crystalline penicillin G administered intravenously around the clock for ten to fourteen days. Alternative regimens, such as intramuscular procaine penicillin G with oral probenecid, may be utilized when continuous intravenous access is unachievable. For penicillin-allergic patients who cannot undergo desensitization, high-dose intravenous ceftriaxone represents the preferred secondary medical alternative.}}",
+  "management": "{{Post-treatment management mandates serial lumbar punctures every six months until cerebrospinal fluid pleocytosis resolves and protein and non-treponemal titres normalize. Failure of cerebrospinal fluid parameters to improve within six to twelve months necessitates immediate consideration of therapeutic re-treatment. Concomitant testing and clinical management for human immunodeficiency virus infection must be routinely executed.}}",
+  "prognosis": "{{Early symptomatic neurosyphilis and meningovascular syndromes generally respond well to appropriate penicillin regimens, with high rates of symptom resolution. Late parenchymal manifestations, particularly established tabes dorsalis and advanced general paresis, often exhibit irreversible structural damage with incomplete neurological recovery. Early diagnosis and prompt initiation of penicillin therapy remain the critical determinants of preventing permanent cognitive and motor disability.}}",
+  "notes": "{{All patients presenting with unexplained progressive dementia, pupil abnormalities, or young stroke syndromes should undergo serological syphilis screening. The Jarisch-Herxheimer reaction may occur shortly after starting penicillin and warrants close clinical observation. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Spirochaetal Treponemal Infection",
+    "Untreated Primary Syphilis",
+    "Immunosuppressive Coinfection"
+   ],
+   "clinical": [
+    "Aseptic Meningitis",
+    "Tabes Dorsalis Ataxia",
+    "Argyll Robertson Pupils"
+   ],
+   "diagnosis": [
+    "Cerebrospinal Fluid Serology",
+    "Lumbar Puncture Pleocytosis",
+    "Contrast Enhanced Neuroimaging"
+   ],
+   "treatment": [
+    "Intravenous Penicillin G",
+    "Intramuscular Procaine Penicillin",
+    "Intravenous Ceftriaxone"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP4-osmotic-demyelination-syndrome",
+  "name": "Osmotic demyelination syndrome",
+  "etiology": [
+   "{{Rapid hyponatraemia correction}}",
+   "{{Chronic alcoholism and malnutrition}}",
+   "{{Severe liver disease}}"
+  ],
+  "pathogenesis": "{{In the setting of chronic hyponatraemia, astrocytes downregulate intracellular organic osmolytes such as taurine, myoinositol, and glutamate to preserve cell volume. When serum tonicity is restored excessively rapidly, brain cells are unable to synthesize or recapture these osmolytes quickly enough, leading to massive intracellular dehydration. This severe osmotic shear stress disrupts the blood-brain barrier, triggers inflammatory cytokine release, and induces widespread apoptotic death of myelinating oligodendrocytes.}}",
+  "morphology": "{{Gross examination reveals a sharply demarcated, symmetrical triangular focus of greyish discoloration within the central basis pontis, with variable extrapontine involvement. Histopathology shows extensive loss of myelin sheaths with relative preservation of neuronal cell bodies and passing axonal cylinders, alongside abundant lipid-laden macrophages and absent inflammatory infiltrates.}}",
+  "clinicalFeatures": "{{A typical biphasic clinical course is seen: initial improvement of encephalopathy following hyponatraemia correction is followed days later by catastrophic neurological decline. Manifestations encompass progressive spastic quadriparesis, pseudobulbar palsy, severe dysarthria, dysphagia, and classical locked-in syndrome. Extrapontine involvement adds prominent movement disorders such as parkinsonism, dystonia, mutism, and choreoathetosis.}}",
+  "diagnosis": "{{Magnetic resonance imaging of the brain is the diagnostic modality of choice, characteristically demonstrating symmetrical hyperintensities on fluid-attenuated inversion recovery sequences in the central pons with classic sparing of ventrolateral tracts. Diffusion-weighted imaging reveals early restricted diffusion in the central pontine or extrapontine nuclei, often preceding classic structural signal changes by days. A definitive history of rapid serum sodium correction in a vulnerable host provides the clinical and biochemical cornerstone of the diagnosis.}}",
+  "treatment": "{{If rapid overcorrection of hyponatraemia is recognized early, prompt therapeutic re-lowering of serum sodium is undertaken using hypotonic dextrose infusions and desmopressin. Once overt demyelination has established, therapeutic options are largely experimental, incorporating high-dose intravenous corticosteroids, plasma exchange, or intravenous immunoglobulin. Comprehensive supportive neuro-intensive care, mechanical ventilation, and prevention of immobility complications form the acute management backbone.}}",
+  "management": "{{Long-term care necessitates intensive multidisciplinary neuro-rehabilitation, encompassing speech therapy for severe dysarthria and occupational therapy for motor impairment. Enteral feeding through a gastrostomy tube is frequently required to bypass persistent dysphagia and prevent aspiration pneumonia. Regular physical therapy and spasticity management with baclofen or physical modalities facilitate gradual functional recovery.}}",
+  "prognosis": "{{Historically considered uniformly fatal, the prognosis has substantially improved with advanced supportive neuro-intensive care, though clinical recovery ranges widely. A notable proportion of patients achieve meaningful neurological improvement over several months, while others remain permanently trapped in locked-in states or quadriplegia. Significant adverse prognostic indicators include severe initial Glasgow Coma Scale depression, secondary infections, and delayed medical intervention.}}",
+  "notes": "{{Prevention remains the single most effective intervention; strict rate limits on serum sodium correction must be enforced in all patients with chronic hyponatraemia. Extrapontine myelinolysis may occur without pontine involvement, affecting the basal ganglia, thalamus, and subcortical white matter. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Rapid Sodium Correction",
+    "Chronic Severe Malnutrition",
+    "End Stage Liver Disease"
+   ],
+   "clinical": [
+    "Spastic Quadriparesis",
+    "Pseudobulbar Dysarthria",
+    "Classic Locked In Syndrome"
+   ],
+   "diagnosis": [
+    "Pontine Magnetic Resonance",
+    "Diffusion Weighted Hyperintensity",
+    "Serial Serum Electrolytes"
+   ],
+   "treatment": [
+    "Serum Sodium Relowering",
+    "Intravenous Dextrose Infusion",
+    "Intravenous Corticosteroid Therapy"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP4-lateral-medullary-syndrome",
+  "name": "Lateral medullary syndrome",
+  "etiology": [
+   "{{Vertebral artery thrombosis}}",
+   "{{Posterior inferior cerebellar artery occlusion}}",
+   "{{Vertebral artery dissection}}"
+  ],
+  "pathogenesis": "{{Atherothrombotic occlusion, arterial thromboembolism, or traumatic mechanical dissection halts arterial blood supply to the lateral territory of the medulla oblongata. The sudden focal arterial hypoperfusion precipitates anoxic cell death and coagulative infarction of closely packed vital neural structures. Compromised pathways include the descending sympathetic tract, spinothalamic tract, spinal trigeminal nucleus, vestibular nuclei, and the nucleus ambiguus.}}",
+  "morphology": "{{Histopathology displays focal ischaemic necrosis of the dorsolateral medulla with eosinophilic neuronal shrinkage, cellular karyorrhexis, and microvascular swelling. Over subsequent days and weeks, tissue liquefaction occurs, accompanied by dense phagocytic microglial infiltration, lipid-laden macrophage accumulation, and reactive peripheral astrocytic gliosis.}}",
+  "clinicalFeatures": "{{Patients present with ipsilateral facial pain and temperature loss alongside contralateral trunk and limb sensory loss, forming a classic crossed sensory deficit. Additional features include ipsilateral Horner syndrome, severe vertigo, rotational nystagmus, ipsilateral cerebellar ataxia, dysarthria, and severe dysphagia. Red flag features include profound aspiration risk, acute neurogenic respiratory arrest due to nucleus tractus solitarius involvement, and intractable autonomic instability.}}",
+  "diagnosis": "{{Magnetic resonance imaging of the brain, particularly diffusion-weighted imaging, confirms acute focal ischaemia in the dorsolateral medulla and adjacent inferior cerebellum. Computed tomography angiography or magnetic resonance angiography of the head and neck is essential to identify the underlying vertebral artery or posterior inferior cerebellar artery pathology, such as luminal narrowing, occlusion, or a dissection flap. Comprehensive stroke workup incorporates electrocardiography, continuous cardiac telemetry, and echocardiography to exclude cardioembolic sources.}}",
+  "treatment": "{{Eligible patients presenting within the appropriate therapeutic time window should immediately be considered for intravenous thrombolysis with tenecteplase or alteplase. Emergent endovascular thrombectomy is evaluated if a tandem large vessel occlusion is identified in the proximal dominant vertebral or basilar artery. Secondary prevention comprises antiplatelet therapy with aspirin and clopidogrel, high-intensity statin therapy, and therapeutic anticoagulation if arterial dissection or cardioembolism is proven.}}",
+  "management": "{{Immediate swallowing assessment is critical to prevent fatal aspiration pneumonia, and early nasogastric or endoscopic gastrostomy feeding is instituted for severe dysphagia. Intensive care or stroke unit monitoring tracks blood pressure, airway competence, and autonomic stability during the acute phase. Specialized vestibulocochlear and motor neuro-rehabilitation aids in overcoming persistent cerebellar ataxia, truncal imbalance, and gaze instability.}}",
+  "prognosis": "{{Functional prognosis is generally more favourable than in many other brainstem stroke syndromes, with most surviving patients regaining ambulatory independence. Persistent dysphagia, intractable neuropathic facial pain, chronic dizziness, and gait ataxia represent the major sources of long-term morbidity. Early mortality is largely governed by aspiration pneumonia, severe autonomic respiratory failure, or secondary basilar artery thrombosis.}}",
+  "notes": "{{Wallenberg syndrome is the classic clinical eponym for this constellation of neurovascular deficits. Dysphagia can be exceptionally severe and prolonged despite minimal limb weakness, demanding careful nutritional and speech therapy planning. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Vertebral Artery Occlusion",
+    "Arterial Dissection Injury",
+    "Posterior Inferior Cerebellar Occlusion"
+   ],
+   "clinical": [
+    "Crossed Sensory Loss",
+    "Ipsilateral Horner Syndrome",
+    "Severe Dysphagia Vertigo"
+   ],
+   "diagnosis": [
+    "Brain Diffusion Magnetic Resonance",
+    "Computed Tomography Angiography",
+    "Vascular Doppler Ultrasound"
+   ],
+   "treatment": [
+    "Intravenous Thrombolysis",
+    "Antiplatelet Secondary Prevention",
+    "Endovascular Vessel Recanalization"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP4-amaurosis-fugax",
+  "name": "Amaurosis fugax",
+  "etiology": [
+   "{{Ipsilateral internal carotid atheroembolism}}",
+   "{{Cardiac valvular thromboembolism}}",
+   "{{Giant cell arteritis}}"
+  ],
+  "pathogenesis": "{{Atherosclerotic plaque rupture or microthrombus formation in the upstream carotid arterial system or cardiac chambers dislodges particulate emboli into the ophthalmic and central retinal arterial circulation. The resulting transient arterial occlusion halts retinal capillary perfusion, starving the metabolically demanding inner retinal layers and phototransduction apparatus of oxygen and glucose. Spontaneous mechanical fragmentation, distal migration, or local fibrinolysis of the transient embolus promptly restores retinal perfusion, leading to rapid symptom resolution.}}",
+  "morphology": "{{Ocular fundoscopy during or immediately following an attack may reveal glistening refractory cholesterol crystals known as Hollenhorst plaques, white calcific plugs, or fibrin-platelet microemboli within retinal arteriolar branch bifurcations. Retinal tissue may exhibit transient focal inner retinal pallor and oedema, though in the majority of episodes the tissue returns to normal appearance without permanent structural cellular disruption.}}",
+  "clinicalFeatures": "{{Patients describe a sudden, painless, monocular loss of vision that is classically described as an opaque curtain, shade, or dark blur descending over the visual field. The episode typically reaches maximal deficit within seconds and spontaneously resolves completely within minutes. Red flag features include concurrent focal hemispheric neurological signs such as contralateral hemiparesis or dysphasia, scalp tenderness, jaw claudication, and persistent incomplete visual field loss.}}",
+  "diagnosis": "{{Urgent colour duplex ultrasound of the carotid arteries is mandatory to detect and quantify ipsilateral internal carotid artery stenosis or plaque ulceration. Contrast-enhanced computed tomography angiography or magnetic resonance angiography provides comprehensive evaluation of the aortic arch, carotid bifurcation, and intracranial circulation. Immediate systemic screening includes erythrocyte sedimentation rate and C-reactive protein to rule out giant cell arteritis, alongside echocardiography and prolonged cardiac rhythm monitoring.}}",
+  "treatment": "{{Immediate emergency management includes antiplatelet therapy, typically dual antiplatelet therapy with aspirin and clopidogrel, combined with high-intensity statin therapy. Patients with high-grade, symptomatic carotid artery stenosis require prompt referral for carotid endarterectomy or carotid artery stenting to prevent catastrophic stroke. In cases secondary to giant cell arteritis, high-dose systemic corticosteroid therapy must be initiated without delay to preserve contralateral vision.}}",
+  "management": "{{Emergency referral to a designated rapid-access transient ischaemic attack or stroke clinic is required for all individuals experiencing transient visual loss. Modifiable vascular risk factor modification is systematically implemented, targeting strict blood pressure control, smoking cessation, and diabetes management. Ongoing outpatient vascular and ophthalmological surveillance ensures compliance with secondary preventative regimens and tracks carotid plaque stability.}}",
+  "prognosis": "{{The visual prognosis for the affected eye is generally excellent, as transient episodes rarely cause permanent retinal infarction. However, amaurosis fugax is an ominous herald of impending major ischemic stroke or permanent retinal artery occlusion if the underlying vascular source is left unaddressed. Timely medical risk factor optimization and surgical carotid revascularization substantially diminish the downstream risk of fatal or disabling cerebral infarction.}}",
+  "notes": "{{Amaurosis fugax must be treated with the same urgency as a hemispheric transient ischaemic attack. Careful fundoscopy to look for Hollenhorst plaques and immediate inflammatory marker testing to exclude giant cell arteritis are non-negotiable steps. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Carotid Atherosclerotic Disease",
+    "Cardioembolic Source Embolism",
+    "Giant Cell Arteritis"
+   ],
+   "clinical": [
+    "Painless Monocular Visual Loss",
+    "Descending Curtain Deficit",
+    "Hollenhorst Retinal Plaques"
+   ],
+   "diagnosis": [
+    "Carotid Duplex Ultrasound",
+    "Computed Tomography Angiography",
+    "Erythrocyte Sedimentation Rate"
+   ],
+   "treatment": [
+    "Dual Antiplatelet Therapy",
+    "Carotid Endarterectomy",
+    "High Intensity Statin"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP4-cerebral-amyloid-angiopathy",
+  "name": "Cerebral amyloid angiopathy",
+  "etiology": [
+   "{{Amyloid beta peptide accumulation}}",
+   "{{Sporadic vascular degenerative changes}}",
+   "{{Apolipoprotein E epsilon four carriage}}"
+  ],
+  "pathogenesis": "{{Progressive accumulation of amyloid beta peptide occurs within the tunica media and adventitia of small to medium-sized cortical and leptomeningeal arteries. This deposition disrupts normal vascular architecture, degrades elastin and smooth muscle components, and weakens the vessel wall. Weakened arterial walls become susceptible to microaneurysm formation, concentric splitting, and rupture, culminating in recurrent lobar intracerebral haemorrhages or microbleeds. Concurrent vessel narrowing and perivascular inflammation foster focal ischaemia and leukoencephalopathy.}}",
+  "morphology": "{{Gross examination demonstrates cortical and subcortical lobar haemorrhages of varying chronicity, frequently sparing the deep basal ganglia. Histologically, Congo red staining reveals circumferential, eosinophilic, amorphous amyloid within vessel walls that exhibits apple-green birefringence under polarised light. Vessel walls may show vessel-in-vessel fragmentation, microaneurysmal dilatation, and extensive fibrinoid necrosis.}}",
+  "clinicalFeatures": "{{Patients typically present in older age with acute focal neurological deficits resulting from spontaneous lobar intracerebral haemorrhage, or with transient focal neurological episodes termed amyloid spells. Progressive cognitive decline, fluctuating confusion, and recurrent unprovoked seizures frequently manifest over months to years. Severe sudden headache, vomiting, and altered consciousness indicate extensive lobar haematoma with raised intracranial pressure.}}",
+  "diagnosis": "{{Neuroimaging using magnetic resonance imaging with susceptibility-weighted imaging or gradient-echo sequences reveals multiple strictly lobar microbleeds, superficial siderosis, and acute lobar haemorrhages. Diagnostic confirmation adheres to the modified Boston criteria, which classify disease certainty based on clinical and radiological findings without deep grey matter involvement. Cerebrospinal fluid analysis and computed tomography provide supportive exclusion of other intracranial pathologies.}}",
+  "treatment": "{{Acute management focuses on immediate airway stabilisation, blood pressure reduction, and prompt reversal of any anticoagulant or antiplatelet agents. Anticonvulsant therapy with agents such as levetiracetam is indicated for associated seizures. Surgical evacuation of large haematomas by craniotomy may be considered in accessible superficial haemorrhages causing life-threatening mass effect.}}",
+  "management": "{{Long-term care involves strict avoidance of unnecessary anticoagulants and antiplatelet drugs due to high recurrent bleeding risk. Rigorous outpatient blood pressure surveillance and control are maintained through multidisciplinary follow-up. Cognitive assessment, physical therapy, and occupational therapy provide essential rehabilitation support.}}",
+  "prognosis": "{{Prognosis is guarded due to the high rate of recurrent lobar haemorrhages and cumulative cognitive impairment. Mortality rises significantly with extensive initial haematoma volume and recurrent bleeds. Many survivors develop persistent neurological disability or vascular dementia.}}",
+  "notes": "{{Differentiation from hypertensive arteriopathy is critical, as hypertensive vasculopathy predominantly targets deep grey nuclei and the brainstem. Antithrombotic regimens must be evaluated with extreme caution in confirmed cases. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Amyloid Deposition",
+    "Genetic Predisposition",
+    "Vascular Degeneration"
+   ],
+   "clinical": [
+    "Lobar Haemorrhage",
+    "Amyloid Spells",
+    "Cognitive Decline"
+   ],
+   "diagnosis": [
+    "Susceptibility Weighted Imaging",
+    "Boston Diagnostic Criteria",
+    "Brain Magnetic Resonance"
+   ],
+   "treatment": [
+    "Haematoma Evacuation",
+    "Anticonvulsant Therapy",
+    "Blood Pressure Lowering"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP4-subacute-sclerosing-panencephalitis",
+  "name": "Subacute sclerosing panencephalitis",
+  "etiology": [
+   "{{Defective measles virus persistence}}",
+   "{{Early childhood measles infection}}",
+   "{{Host immune dysregulation}}"
+  ],
+  "pathogenesis": "{{The condition arises from persistent infection with a mutant, replication-defective strain of the measles virus, typically contracted during early infancy before completion of primary immunisation. Mutation of matrix and fusion proteins permits cell-to-cell spread across neural synapses while avoiding normal humoral host immune destruction. Ongoing viral replication leads to widespread intracellular viral accumulation, profound neuroinflammation, demyelination, and extensive neuronal loss throughout grey and white matter.}}",
+  "morphology": "{{Macroscopic inspection shows diffuse cerebral atrophy with ventricular enlargement and firm white matter consistency. Microscopically, panencephalitis is evident with perivascular lymphocytic cuffing, marked astrogliosis, and extensive loss of myelin and axons. Intranuclear and intracytoplasmic Cowdry type A inclusion bodies are prominently visible within neurons and oligodendrocytes.}}",
+  "clinicalFeatures": "{{The clinical course progresses relentlessly through distinct clinical stages over months to years. Initial manifestations include subtle intellectual deterioration, behavioural alterations, and declining school performance. Progressive disease heralds involuntary myoclonic jerks, choreoathetosis, seizures, visual loss from chorioretinitis, and eventual decerebrate rigidity leading to an akinetic mute state.}}",
+  "diagnosis": "{{Diagnosis rests on finding exceptionally high measles antibody titres in cerebrospinal fluid and serum, typically demonstrating a reduced serum-to-cerebrospinal-fluid ratio indicating intrathecal synthesis. Electroencephalography characteristically demonstrates periodic complexes consisting of high-voltage, stereotyped, generalised slow-wave complexes occurring at regular intervals. Magnetic resonance imaging demonstrates progressive cerebral atrophy and confluent periventricular white matter hyperintensities on T-two-weighted imaging.}}",
+  "treatment": "{{No curative therapy exists, but disease progression may be slowed using oral isoprinosine combined with intrathecal or intraventricular interferon alfa. Anticonvulsants such as sodium valproate or levetiracetam are employed to suppress myoclonus and seizure activity. Supportive medication including muscle relaxants and analgesics provides symptom relief during advanced stages.}}",
+  "management": "{{Care requires a multidisciplinary supportive framework focusing on enteral nutritional support, prevention of contractures, and pressure ulcer care. Surveillance for respiratory complications and recurrent aspiration requires regular chest physiotherapy and airway clearance. Palliative care teams should be engaged early to provide family support and symptom palliation.}}",
+  "prognosis": "{{The disease is universally fatal, usually leading to coma and death within one to three years from symptom onset. A minority of individuals experience a rapidly progressive fulminant course resulting in death within months, while temporary spontaneous remissions are exceedingly rare. Universal childhood measles vaccination remains the primary preventative measure.}}",
+  "notes": "{{A history of wild-type measles infection before the age of two years is the most significant predisposing historical feature. Eradication of wild measles transmission effectively prevents this catastrophic complication. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Measles Virus Persistence",
+    "Infantile Primary Infection",
+    "Altered Immune Response"
+   ],
+   "clinical": [
+    "Myoclonic Jerks",
+    "Cognitive Deterioration",
+    "Akinetic Mutism"
+   ],
+   "diagnosis": [
+    "Intrathecal Measles Antibodies",
+    "Periodic Electroencephalogram Complexes",
+    "Brain Magnetic Resonance"
+   ],
+   "treatment": [
+    "Interferon Alfa",
+    "Isoprinosine Therapy",
+    "Anticonvulsant Management"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP4-neurocysticercosis",
+  "name": "Neurocysticercosis",
+  "etiology": [
+   "{{Taenia solium larval ingestion}}",
+   "{{Faecal-oral autoinfection}}",
+   "{{Poor sanitation exposure}}"
+  ],
+  "pathogenesis": "{{Infection occurs when humans ingest eggs of the pork tapeworm Taenia solium via contaminated food, water, or autoinfection. In the intestine, oncospheres hatch, penetrate the bowel wall, and disseminate haematogenously to the central nervous system where they encyst as larval metacestodes. Intact cysts evade host immunity, but subsequent degeneration releases foreign antigens, inciting vigorous perilesional host inflammation, cerebral oedema, and ultimately granulomatous calcification.}}",
+  "morphology": "{{Cysts vary in appearance across distinct pathological stages: vesicular, colloidal vesicular, granular nodular, and calcified nodular. Histopathology demonstrates a cyst wall surrounded by a collagenous capsule with an invaginated scolex bearing hooks and suckers. Surrounding host brain tissue exhibits intense mononuclear lymphocytic infiltration, reactive astrogliosis, and local microvascular proliferation.}}",
+  "clinicalFeatures": "{{New-onset generalised or focal seizures represent the most frequent presenting feature in both children and adults. Raised intracranial pressure may cause chronic progressive headaches, nausea, papilloedema, and altered sensorium, particularly with intraventricular cysts or subarachnoid racemose involvement. Focal neurological deficits, gait ataxia, and cognitive disturbances occur depending on the number, size, and anatomical localisation of lesions.}}",
+  "diagnosis": "{{Neuroimaging by contrast-enhanced computed tomography or magnetic resonance imaging demonstrates characteristic cystic lesions, with hyperintense scoleces visible within vesicular cysts giving a mural nodule appearance. Serum enzyme-linked immunoelectrotransfer blot provides highly specific confirmation of circulating antibodies to Taenia solium antigens. Stool microscopy may detect tapeworm proglottids or eggs in coexistent intestinal teniasis.}}",
+  "treatment": "{{Antiparasitic therapy with albendazole or praziquantel is administered to destroy viable parenchymal cysts, always under concurrent corticosteroid cover like dexamethasone to prevent worsening cerebral oedema. Anticonvulsants such as carbamazepine or levetiracetam are essential for seizure control and are continued until lesions calcify and electroencephalograms normalise. Surgical intervention including neuroendoscopic cyst removal or ventriculoperitoneal shunting is required for obstructive hydrocephalus.}}",
+  "management": "{{Outpatient monitoring involves serial neuroimaging to evaluate cyst resolution and timely cessation of antiparasitic agents. Close surveillance for side effects from long-term corticosteroids and anti-seizure medication is vital. Household contacts must be screened and treated for tapeworm carriage to eliminate persistent transmission reservoirs.}}",
+  "prognosis": "{{Parenchymal neurocysticercosis typically carries a favourable prognosis with appropriate antiparasitic and anti-seizure therapy. Intraventricular or subarachnoid racemose forms carry significantly higher morbidity and mortality due to recalcitrant arachnoiditis and recurrent hydrocephalus. Residual calcified granulomas can act as lifelong epileptogenic foci requiring prolonged anticonvulsant prophylaxis.}}",
+  "notes": "{{Antiparasitic drugs are contraindicated during acute severe intracranial hypertension or massive encephalitis until brain oedema is actively controlled. Thorough retinal examination must precede therapy to rule out intraocular cysts where drug-induced inflammation could cause irreversible blindness. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Taenia Solium Eggs",
+    "Faecal Oral Transmission",
+    "Contaminated Food Ingestion"
+   ],
+   "clinical": [
+    "New Onset Seizures",
+    "Raised Intracranial Pressure",
+    "Focal Neurological Deficits"
+   ],
+   "diagnosis": [
+    "Neurocysticercosis Neuroimaging",
+    "Immunoelectrotransfer Blot",
+    "Scolex Visualisation"
+   ],
+   "treatment": [
+    "Albendazole Therapy",
+    "Corticosteroid Cover",
+    "Endoscopic Cyst Removal"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP4-neurocysticercosis-PAEDS",
+  "name": "Neurocysticercosis",
+  "etiology": [
+   "{{Taenia solium larval ingestion}}",
+   "{{Faecal-oral autoinfection}}",
+   "{{Poor sanitation exposure}}"
+  ],
+  "pathogenesis": "{{Infection occurs when humans ingest eggs of the pork tapeworm Taenia solium via contaminated food, water, or autoinfection. In the intestine, oncospheres hatch, penetrate the bowel wall, and disseminate haematogenously to the central nervous system where they encyst as larval metacestodes. Intact cysts evade host immunity, but subsequent degeneration releases foreign antigens, inciting vigorous perilesional host inflammation, cerebral oedema, and ultimately granulomatous calcification.}}",
+  "morphology": "{{Cysts vary in appearance across distinct pathological stages: vesicular, colloidal vesicular, granular nodular, and calcified nodular. Histopathology demonstrates a cyst wall surrounded by a collagenous capsule with an invaginated scolex bearing hooks and suckers. Surrounding host brain tissue exhibits intense mononuclear lymphocytic infiltration, reactive astrogliosis, and local microvascular proliferation.}}",
+  "clinicalFeatures": "{{New-onset generalised or focal seizures represent the most frequent presenting feature in both children and adults. Raised intracranial pressure may cause chronic progressive headaches, nausea, papilloedema, and altered sensorium, particularly with intraventricular cysts or subarachnoid racemose involvement. Focal neurological deficits, gait ataxia, and cognitive disturbances occur depending on the number, size, and anatomical localisation of lesions.}}",
+  "diagnosis": "{{Neuroimaging by contrast-enhanced computed tomography or magnetic resonance imaging demonstrates characteristic cystic lesions, with hyperintense scoleces visible within vesicular cysts giving a mural nodule appearance. Serum enzyme-linked immunoelectrotransfer blot provides highly specific confirmation of circulating antibodies to Taenia solium antigens. Stool microscopy may detect tapeworm proglottids or eggs in coexistent intestinal teniasis.}}",
+  "treatment": "{{Antiparasitic therapy with albendazole or praziquantel is administered to destroy viable parenchymal cysts, always under concurrent corticosteroid cover like dexamethasone to prevent worsening cerebral oedema. Anticonvulsants such as carbamazepine or levetiracetam are essential for seizure control and are continued until lesions calcify and electroencephalograms normalise. Surgical intervention including neuroendoscopic cyst removal or ventriculoperitoneal shunting is required for obstructive hydrocephalus.}}",
+  "management": "{{Outpatient monitoring involves serial neuroimaging to evaluate cyst resolution and timely cessation of antiparasitic agents. Close surveillance for side effects from long-term corticosteroids and anti-seizure medication is vital. Household contacts must be screened and treated for tapeworm carriage to eliminate persistent transmission reservoirs.}}",
+  "prognosis": "{{Parenchymal neurocysticercosis typically carries a favourable prognosis with appropriate antiparasitic and anti-seizure therapy. Intraventricular or subarachnoid racemose forms carry significantly higher morbidity and mortality due to recalcitrant arachnoiditis and recurrent hydrocephalus. Residual calcified granulomas can act as lifelong epileptogenic foci requiring prolonged anticonvulsant prophylaxis.}}",
+  "notes": "{{Antiparasitic drugs are contraindicated during acute severe intracranial hypertension or massive encephalitis until brain oedema is actively controlled. Thorough retinal examination must precede therapy to rule out intraocular cysts where drug-induced inflammation could cause irreversible blindness. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Taenia Solium Eggs",
+    "Faecal Oral Transmission",
+    "Contaminated Food Ingestion"
+   ],
+   "clinical": [
+    "New Onset Seizures",
+    "Raised Intracranial Pressure",
+    "Focal Neurological Deficits"
+   ],
+   "diagnosis": [
+    "Neurocysticercosis Neuroimaging",
+    "Immunoelectrotransfer Blot",
+    "Scolex Visualisation"
+   ],
+   "treatment": [
+    "Albendazole Therapy",
+    "Corticosteroid Cover",
+    "Endoscopic Cyst Removal"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP4-facioscapulohumeral-muscular-dystrophy",
+  "name": "Facioscapulohumeral muscular dystrophy",
+  "etiology": [
+   "{{D4Z4 repeat contraction on chromosome four}}",
+   "{{DUX4 aberrant toxic expression}}",
+   "{{SMCHD1 gene mutations}}"
+  ],
+  "pathogenesis": "{{The condition is characterised by epigenetic derepression of the DUX4 retrogene located within the macrosatellite D4Z4 repeat array in the subtelomeric region of chromosome four. Contraction of repeats or mutations in chromatin repressors like SMCHD1 induce hypomethylation on a permissive polyadenylation haplotype. This derepression leads to toxic, ectopic transcription of DUX4 protein in skeletal muscle cells, inducing oxidative stress, apoptosis, impaired myogenesis, and progressive muscle fibre degeneration.}}",
+  "morphology": "{{Muscle biopsy exhibits classical dystrophic features including marked variation in muscle fibre diameter, internal nuclei, and scattered necrotic and regenerating fibres. Interstitial replacement by adipose and connective tissue progresses alongside chronic mononuclear inflammatory infiltrates. Immunostaining highlights myofibre loss with characteristic preservation of deep calf muscle architecture until late in disease.}}",
+  "clinicalFeatures": "{{Onset is characterised by progressive, asymmetric weakness involving facial expression muscles, causing inability to whistle, smile, or completely close the eyelids. Weakness sequentially involves the shoulder girdle and upper arms, leading to prominent scapular winging, horizontal clavicles, and difficulty elevating the arms above head level. Downward progression affects abdominal wall muscles causing protuberant abdomen and foot drop, while high-frequency hearing loss and retinal vasculopathy may coexist.}}",
+  "diagnosis": "{{Molecular genetic testing via southern blot analysis or modern optical genome mapping identifies the pathogenic contraction of D4Z4 repeats on chromosome four in type one, or epigenetic hypomethylation in type two. Serum creatine kinase concentrations are typically normal or mildly to moderately elevated. Electromyography reveals myopathic changes with fibrillations, while targeted muscle magnetic resonance imaging demonstrates selective asymmetric fat infiltration.}}",
+  "treatment": "{{Therapeutic management is primarily supportive as no disease-modifying pharmacotherapy has gained universal approval. Surgical scapulopexy or scapular fixation can be considered for select patients to improve shoulder stability and functional arm elevation. Ankle-foot orthoses are frequently prescribed to manage foot drop and improve gait stability.}}",
+  "management": "{{Care involves regular multidisciplinary evaluations by neurologists, physiotherapists, and occupational therapists to preserve functional independence and minimise joint contractures. Routine screening for restrictive pulmonary disease using spirometry is advised in patients with spinal deformity or severe trunk weakness. Periodic audiometry and dilated fundus examinations are warranted to identify associated sensorineural hearing loss and retinal telangiectasias.}}",
+  "prognosis": "{{Progression is typically slow and insidious, allowing most patients to retain ambulation and normal life expectancy. A minority of individuals with very early childhood onset or large repeat deletions develop wheelchair dependence and restrictive ventilatory failure. Quality of life is primarily constrained by reduced upper limb mobility and chronic fatigue.}}",
+  "notes": "{{Facioscapulohumeral muscular dystrophy exhibits marked clinical variability even within the same family, ranging from asymptomatic gene carriers to severely disabled individuals. Cardiac conduction defects can occasionally occur and warrant periodic electrocardiographic screening. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "D4Z4 Array Contraction",
+    "DUX4 Toxic Expression",
+    "SMCHD1 Epigenetic Mutation"
+   ],
+   "clinical": [
+    "Scapular Winging",
+    "Facial Muscle Weakness",
+    "Foot Drop"
+   ],
+   "diagnosis": [
+    "Genetic Deletion Testing",
+    "Creatine Kinase Level",
+    "Muscle Magnetic Resonance"
+   ],
+   "treatment": [
+    "Orthotic Foot Splints",
+    "Physical Therapy",
+    "Scapulopexy Surgery"
+   ]
+  },
+  "population": "adult"
+ },
+ {
+  "id": "EXP4-facioscapulohumeral-muscular-dystrophy-PAEDS",
+  "name": "Facioscapulohumeral muscular dystrophy",
+  "etiology": [
+   "{{D4Z4 repeat contraction on chromosome four}}",
+   "{{DUX4 aberrant toxic expression}}",
+   "{{SMCHD1 gene mutations}}"
+  ],
+  "pathogenesis": "{{The condition is characterised by epigenetic derepression of the DUX4 retrogene located within the macrosatellite D4Z4 repeat array in the subtelomeric region of chromosome four. Contraction of repeats or mutations in chromatin repressors like SMCHD1 induce hypomethylation on a permissive polyadenylation haplotype. This derepression leads to toxic, ectopic transcription of DUX4 protein in skeletal muscle cells, inducing oxidative stress, apoptosis, impaired myogenesis, and progressive muscle fibre degeneration.}}",
+  "morphology": "{{Muscle biopsy exhibits classical dystrophic features including marked variation in muscle fibre diameter, internal nuclei, and scattered necrotic and regenerating fibres. Interstitial replacement by adipose and connective tissue progresses alongside chronic mononuclear inflammatory infiltrates. Immunostaining highlights myofibre loss with characteristic preservation of deep calf muscle architecture until late in disease.}}",
+  "clinicalFeatures": "{{Onset is characterised by progressive, asymmetric weakness involving facial expression muscles, causing inability to whistle, smile, or completely close the eyelids. Weakness sequentially involves the shoulder girdle and upper arms, leading to prominent scapular winging, horizontal clavicles, and difficulty elevating the arms above head level. Downward progression affects abdominal wall muscles causing protuberant abdomen and foot drop, while high-frequency hearing loss and retinal vasculopathy may coexist.}}",
+  "diagnosis": "{{Molecular genetic testing via southern blot analysis or modern optical genome mapping identifies the pathogenic contraction of D4Z4 repeats on chromosome four in type one, or epigenetic hypomethylation in type two. Serum creatine kinase concentrations are typically normal or mildly to moderately elevated. Electromyography reveals myopathic changes with fibrillations, while targeted muscle magnetic resonance imaging demonstrates selective asymmetric fat infiltration.}}",
+  "treatment": "{{Therapeutic management is primarily supportive as no disease-modifying pharmacotherapy has gained universal approval. Surgical scapulopexy or scapular fixation can be considered for select patients to improve shoulder stability and functional arm elevation. Ankle-foot orthoses are frequently prescribed to manage foot drop and improve gait stability.}}",
+  "management": "{{Care involves regular multidisciplinary evaluations by neurologists, physiotherapists, and occupational therapists to preserve functional independence and minimise joint contractures. Routine screening for restrictive pulmonary disease using spirometry is advised in patients with spinal deformity or severe trunk weakness. Periodic audiometry and dilated fundus examinations are warranted to identify associated sensorineural hearing loss and retinal telangiectasias.}}",
+  "prognosis": "{{Progression is typically slow and insidious, allowing most patients to retain ambulation and normal life expectancy. A minority of individuals with very early childhood onset or large repeat deletions develop wheelchair dependence and restrictive ventilatory failure. Quality of life is primarily constrained by reduced upper limb mobility and chronic fatigue.}}",
+  "notes": "{{Facioscapulohumeral muscular dystrophy exhibits marked clinical variability even within the same family, ranging from asymptomatic gene carriers to severely disabled individuals. Cardiac conduction defects can occasionally occur and warrant periodic electrocardiographic screening. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "D4Z4 Array Contraction",
+    "DUX4 Toxic Expression",
+    "SMCHD1 Epigenetic Mutation"
+   ],
+   "clinical": [
+    "Scapular Winging",
+    "Facial Muscle Weakness",
+    "Foot Drop"
+   ],
+   "diagnosis": [
+    "Genetic Deletion Testing",
+    "Creatine Kinase Level",
+    "Muscle Magnetic Resonance"
+   ],
+   "treatment": [
+    "Orthotic Foot Splints",
+    "Physical Therapy",
+    "Scapulopexy Surgery"
+   ]
+  },
+  "population": "paediatric"
+ },
+ {
+  "id": "EXP4-glioblastoma",
+  "name": "Glioblastoma",
+  "etiology": [
+   "{{Somatic oncogenic mutations}}",
+   "{{Prior ionising radiation exposure}}",
+   "{{Unknown sporadic factors}}"
+  ],
+  "pathogenesis": "{{Glioblastoma arises from glial precursor cells or neural stem cells through the progressive accumulation of genetic and epigenetic alterations, typically remaining IDH-wildtype. Key pathogenetic drivers include amplification or mutation of EGFR, loss of PTEN, promoter mutations in TERT, and inactivation of TP53 or RB1 pathways. These alterations promote dysregulated cellular proliferation, vigorous neoangiogenesis mediated by vascular endothelial growth factor, and diffuse parenchymal infiltration alongside marked resistance to apoptosis.}}",
+  "morphology": "{{Grossly, glioblastoma appears as an ill-defined, variegated, invasive cerebral mass containing central creamy necrosis, yellow lipid-rich degeneration, and surrounding haemorrhage. Microscopic examination demonstrates marked nuclear pleomorphism, brisk mitotic figures, pseudopalisading necrosis around central ischaemic zones, and microvascular endothelial proliferation forming glomeruloid tufts. Glial fibrillary acidic protein positivity confirms astrocytic lineage.}}",
+  "clinicalFeatures": "{{Patients typically present with subacute and rapidly progressive symptoms developing over several weeks. Common manifestations include morning headaches exacerbated by coughing, nausea, and vomiting indicative of raised intracranial pressure. New-onset focal neurological deficits such as hemiparesis, sensory loss, aphasia, visual field cuts, personality changes, and unprovoked seizures are frequent.}}",
+  "diagnosis": "{{Contrast-enhanced magnetic resonance imaging classically demonstrates a thick, irregularly rim-enhancing mass with extensive central necrosis and surrounding vasogenic oedema. Stereotactic biopsy or surgical resection yields tissue for histopathological confirmation and essential molecular profiling including IDH mutation status, TERT promoter mutation, and MGMT promoter methylation. Advanced neuroimaging modalities such as magnetic resonance spectroscopy show elevated choline and reduced N-acetylaspartate.}}",
+  "treatment": "{{Initial management consists of maximal safe surgical resection followed by the Stupp protocol comprising concurrent external beam radiotherapy and oral temozolomide chemotherapy. Adjuvant maintenance temozolomide is continued post-radiation, frequently supplemented by tumour-treating fields. Symptomatic relief of peritumoral vasogenic oedema is achieved with corticosteroids like dexamethasone, while levetiracetam is given for tumour-associated seizures.}}",
+  "management": "{{Post-treatment surveillance involves serial contrast-enhanced magnetic resonance imaging to distinguish between true tumour recurrence and pseudoprogression. Multidisciplinary input involves palliative care, neuro-oncology, physiotherapy, and psychological support services. Early discussion of advance care planning and symptom management ensures dignified end-of-life care.}}",
+  "prognosis": "{{Prognosis remains poor despite aggressive multimodal therapy, with median survival around fifteen months. Favourable prognostic factors include complete surgical resection, younger age, good baseline performance status, and presence of MGMT promoter methylation. Recurrence is virtually universal and secondary treatment options are limited.}}",
+  "notes": "{{Under current classification, diffuse astrocytic tumours in adults that are IDH-wildtype with microvascular proliferation, necrosis, or specific molecular criteria are designated glioblastoma. Corticosteroid tapers must be pursued carefully to avoid steroid-induced myopathy and immunosuppression. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Somatic Gene Alterations",
+    "Ionising Radiation Exposure",
+    "Cell Cycle Deregulation"
+   ],
+   "clinical": [
+    "Rapid Neurological Deficit",
+    "Raised Intracranial Pressure",
+    "Adult Onset Seizures"
+   ],
+   "diagnosis": [
+    "Brain Magnetic Resonance",
+    "Stereotactic Tissue Biopsy",
+    "MGMT Methylation Assay"
+   ],
+   "treatment": [
+    "Maximal Surgical Resection",
+    "Temozolomide Chemotherapy",
+    "External Radiotherapy"
+   ]
+  },
+  "population": "adult"
  }
 ]
