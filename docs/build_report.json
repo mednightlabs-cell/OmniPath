@@ -28,13 +28,13 @@
    }
   },
   "pharma_json": {
-   "records": 1170,
+   "records": 2000,
    "note": "clean JSON source; no recovery step"
   },
   "drug_class_canonicalisation": {
-   "class_names": 225,
-   "subclass_names": 537,
-   "canonical_classes": 691
+   "class_names": 260,
+   "subclass_names": 1030,
+   "canonical_classes": 1179
   }
  },
  "counts": {
@@ -42,20 +42,25 @@
   "adult_records": 2600,
   "paediatric_records": 1576,
   "paediatric_matched_to_adult": 1116,
-  "drugs": 1170,
-  "drug_classes": 691,
-  "structured_paeds_drug_edges": 490,
+  "drugs": 2000,
+  "drug_formulations": {
+   "entries": 3214,
+   "strengths": 4289,
+   "drugs_with_strengths": 1821
+  },
+  "drug_classes": 1179,
+  "structured_paeds_drug_edges": 499,
   "structured_organism_condition_edges": 709,
-  "inline_links": 62746,
-  "ambiguous_aliases_dropped": 85,
+  "inline_links": 77936,
+  "ambiguous_aliases_dropped": 119,
   "paths": {
    "phases": 13744,
-   "attrs": 73777,
-   "summaries": 59942,
-   "steps": 46198,
-   "sources": 60973,
-   "doses": 23894,
-   "child_steps": 12436,
+   "attrs": 82193,
+   "summaries": 63056,
+   "steps": 49312,
+   "sources": 66730,
+   "doses": 28615,
+   "child_steps": 15467,
    "findings": 1156
   }
  },
@@ -8234,12 +8239,12 @@
   "steps": 0,
   "child_steps": 0,
   "findings": 1156,
-  "doses": 23894,
+  "doses": 28615,
   "complications": 5239,
   "notes": 107,
-  "attrs": 13835,
-  "sources": 60973,
-  "summaries": 59942
+  "attrs": 19137,
+  "sources": 66730,
+  "summaries": 63056
  },
  "ambiguous_alias_sample": [
   [
@@ -8462,10 +8467,31 @@
    ]
   ],
   [
+   "normacol",
+   [
+    "DRG:methylcellulose-with-sterculia",
+    "DRG:sterculia"
+   ]
+  ],
+  [
+   "proctosedyl",
+   [
+    "DRG:cinchocaine",
+    "DRG:cinchocaine-with-hydrocortisone"
+   ]
+  ],
+  [
    "lidocaine hydrochloride",
    [
     "DRG:lidocaine-hydrochloride",
     "DRG:lidocaine-hydrochloride-2"
+   ]
+  ],
+  [
+   "advate",
+   [
+    "DRG:factor-viii-fraction-dried",
+    "DRG:octocog-alfa"
    ]
   ],
   [
@@ -8497,76 +8523,55 @@
    ]
   ],
   [
-   "factor xa inhibitor",
+   "efient",
    [
-    "CLS:factor-xa-inhibitor",
-    "CLS:factor-xa-inhibitor-parenteral"
-   ]
-  ],
-  [
-   "factor xa inhibitors",
-   [
-    "CLS:factor-xa-inhibitor",
-    "CLS:factor-xa-inhibitor-parenteral"
-   ]
-  ],
-  [
-   "betaloc",
-   [
-    "DRG:metoprolol",
-    "DRG:metoprolol-tartrate"
-   ]
-  ],
-  [
-   "lopresor",
-   [
-    "DRG:metoprolol",
-    "DRG:metoprolol-tartrate"
+    "DRG:prasugrel",
+    "DRG:prasugrel-with-aspirin"
    ]
   ]
  ],
- "build_id": "s7-92fdb18ed43a792c6ac6e656",
+ "build_id": "s7-919a1d7e62bcb6d7b3c6fd18",
  "validation": {
   "dangling_edges": 0,
   "edges_missing_inverse": 0,
-  "link_rows": 86812,
-  "stored_edge_rows": 43406,
-  "link_rows_expected": 86812,
+  "link_rows": 113274,
+  "stored_edge_rows": 56637,
+  "link_rows_expected": 113274,
   "dangling_inline_links": 0,
   "orphans_no_edges": {
-   "CON": 46
+   "CON": 33
   },
   "entities_without_sections": 0,
   "edges_by_rel_how": {
-   "MENTIONED_IN/mention": 27521,
-   "MENTIONS/mention": 27521,
-   "TREATED_BY/mention": 5736,
-   "TREATS/mention": 5736,
-   "INTERACTS_WITH/mention": 2804,
-   "HAS_MEMBER/structured": 2778,
-   "MEMBER_OF/structured": 2778,
-   "ACTIVE_AGAINST/mention": 1902,
-   "TREATED_WITH/mention": 1902,
+   "MENTIONED_IN/mention": 36007,
+   "MENTIONS/mention": 36007,
+   "TREATED_BY/mention": 6926,
+   "TREATS/mention": 6926,
+   "HAS_MEMBER/structured": 4952,
+   "MEMBER_OF/structured": 4952,
+   "INTERACTS_WITH/mention": 3572,
+   "ACTIVE_AGAINST/mention": 2225,
+   "TREATED_WITH/mention": 2225,
+   "TREATED_BY/indication": 2091,
+   "TREATS/indication": 2091,
    "CAUSED_BY/mention": 1471,
    "CAUSES/mention": 1471,
-   "TREATED_BY/indication": 1427,
-   "TREATS/indication": 1427,
    "CAUSED_BY/structured": 709,
    "CAUSES/structured": 709,
-   "TREATED_BY/structured": 460,
-   "TREATS/structured": 460
+   "TREATED_BY/structured": 470,
+   "TREATS/structured": 470
   },
   "entities_by_type": {
-   "CLS": 691,
+   "CLS": 1179,
    "CON": 3001,
-   "DRG": 1170,
+   "DRG": 2000,
    "ORG": 405
   },
   "fts_rows_without_entity": 0,
   "organisms_without_doc": 0,
   "organisms_without_deep_text": 0,
   "entities_without_fts_row": 0,
-  "path_step_rows": 59942,
+  "path_step_rows": 63056,
   "path_conditions": 3001,
   "path_steps_unknown_entity": 0,
   "path_steps_bad_ref": 0,
@@ -8575,17 +8580,17 @@
   "path_steps_missing_summary": 0,
   "path_child_rows": {
    "finding": 1156,
-   "dose": 23894,
-   "source": 60973,
-   "attr": 73777
+   "dose": 28615,
+   "source": 66730,
+   "attr": 82193
   },
   "path_pack": [
    "paths-v3",
    3,
-   "909c4e9361edbc88cf7a5e6fdda57d02"
+   "9c08bf6f839917c1bad648231f024b72"
   ],
   "path_domain_coverage": {
-   "treatment": 20207,
+   "treatment": 23321,
    "diagnosis": 9121,
    "complication": 5239,
    "etiology": 3884,
@@ -8595,6 +8600,6 @@
    "note": 107
   },
   "scans": {},
-  "db_bytes": 92381184
+  "db_bytes": 102879232
  }
 }

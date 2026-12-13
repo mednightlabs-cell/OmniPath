@@ -368,6 +368,39 @@ def load_conditions():
     REPORT['counts']['paediatric_matched_to_adult'] = matched
 
 # ───────────────────────── drugs ─────────────────────────
+def drug_formulations(d):
+    """Structured formulations of one drug record: [{form, route, strengths:
+    [{amount, unit, per_amount, per_unit, label}], review_status, source}].
+
+    Written by the formulations backfill / curation pass into pharma.json
+    (strengths only where stated verbatim in source data, never invented;
+    empty list = not yet curated). A record that predates the backfill falls
+    back to the distinct form/route pairs of its dosing[] rows, strengths
+    unknown, so the section/facets below never silently disappear.
+    Malformed curated data fails the build rather than shipping."""
+    forms = d.get('formulations')
+    if forms is None:
+        seen, forms = set(), []
+        for x in d['dosing']:
+            key = ((x.get('formulation') or '').strip(), (x.get('route') or '').strip())
+            if key[0] and key not in seen:
+                seen.add(key)
+                forms.append({'form': key[0], 'route': key[1], 'strengths': [],
+                              'review_status': 'needs-review', 'source': 'derived:dosing[]'})
+        return forms
+    for f in forms:
+        ok = (isinstance(f, dict) and isinstance(f.get('form'), str) and f['form'].strip()
+              and isinstance(f.get('route', ''), str) and isinstance(f.get('strengths'), list)
+              and all(isinstance(s, dict) and isinstance(s.get('amount'), (int, float))
+                      and isinstance(s.get('unit'), str) and s['unit']
+                      and isinstance(s.get('label'), str) and s['label']
+                      and (s.get('per_amount') is None or isinstance(s['per_amount'], (int, float)))
+                      and (s.get('per_unit') is None or isinstance(s['per_unit'], str))
+                      for s in f['strengths']))
+        if not ok:
+            raise ValueError(f"malformed formulations entry for {d['generic_name']}: {f!r}")
+    return forms
+
 def load_drugs():
     # Unified drug records, converted once from Combined pharma.sql to pharma.json.
     # Clean JSON source — no recovery step. Order is the file order: it decides
@@ -384,6 +417,7 @@ def load_drugs():
     REPORT['repairs']['pharma_json'] = {'records': len(order), 'note': 'clean JSON source; no recovery step'}
     used = set()
     cls_ids = {}
+    formulation_counts = {'entries': 0, 'strengths': 0, 'drugs_with_strengths': 0}
     # v48: one canonical spelling per class slug (records disagree on case /
     # hyphenation); IDs were already slug-based and do not change.
     cls_canon = fnorm.canonical_by_slug(
@@ -452,6 +486,19 @@ def load_drugs():
             if x['formulation']: head += f' · {x["formulation"]}' + (f' ({x["route"]})' if x.get('route') else '')
             dl.append(f'• {head}: ' + ' · '.join(x['parts']) + (f' — {x["source"]}' if x.get('source') else ''))
         add_section(eid, 'main', 'Dosing (reference)', '\n'.join(dl))
+        # Structured formulations (form + route + stated strengths) for the
+        # calculator dropdowns: one line per form/route, strengths as their
+        # display labels, or an explicit "not stated" — never an invented
+        # strength. The same data is exposed as formulation/strength facets
+        # below for structured lookup without parsing this text.
+        forms = drug_formulations(d)
+        fl = []
+        for f in forms:
+            head = f['form'] + (f' ({f["route"]})' if f.get('route') else '')
+            labels = [s['label'] for s in f['strengths']]
+            fl.append(f'• {head} — strengths: ' + (', '.join(labels) if labels else 'not stated in source data')
+                      + (' [needs review]' if f.get('review_status') == 'needs-review' else ''))
+        add_section(eid, 'main', 'Formulations', '\n'.join(fl))
         add_section(eid, 'main', 'Pharmacokinetics', '\n'.join(f'• {pretty(c)}: {t}' if sure else f'• {t}' for c, t, sure in d['pk']))
         add_section(eid, 'main', 'Adverse effects', '\n'.join(f'• {a["severity"]}: {a["effect"]}' + (f' ({a["mechanism"]})' if a.get('mechanism') else '') for a in d['adverse']))
         add_section(eid, 'main', 'Contraindications', '\n'.join('• ' + c for c in d['contra']))
@@ -463,6 +510,16 @@ def load_drugs():
             if p.get('lactation_category') or p.get('lactation_notes'): pl.append(f'• Breastfeeding {("(" + p["lactation_category"] + ")") if p.get("lactation_category") else ""}: {p.get("lactation_notes") or ""}'.replace('  ', ' '))
         add_section(eid, 'main', 'Pregnancy & breastfeeding', '\n'.join(pl))
         e['drug_raw'] = d
+        # Formulation/strength attributes: generic facets (the filter UI only
+        # offers its fixed drug kinds, so these do not pollute it), readable
+        # by the dose calculator as structured dropdown values.
+        for f in forms:
+            e['facets'].append(('formulation', f['form']))
+            for s in f['strengths']:
+                e['facets'].append(('strength', s['label']))
+        formulation_counts['entries'] += len(forms)
+        formulation_counts['strengths'] += sum(len(f['strengths']) for f in forms)
+        formulation_counts['drugs_with_strengths'] += bool(any(f['strengths'] for f in forms))
         for x in d['dosing']:
             for lab in fnorm.route_labels(x.get('formulation'), x.get('route')):
                 e['facets'].append(('route', lab))
@@ -480,6 +537,7 @@ def load_drugs():
             m = re.match(r'^([A-DX])\b', (p.get('pregnancy_category') or '').strip())
             if m: e['facets'].append(('pregnancy', 'Category ' + m.group(1)))
     REPORT['counts']['drugs'] = len(order)
+    REPORT['counts']['drug_formulations'] = formulation_counts
     REPORT['counts']['drug_classes'] = len(cls_ids)
 
 

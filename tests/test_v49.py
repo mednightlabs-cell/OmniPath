@@ -21,8 +21,8 @@ class DrugCompletenessTests(unittest.TestCase):
         cls.drugs = cls.data['drugs']
 
     def test_count_includes_condition_mentioned_additions(self):
-        self.assertEqual(len(self.drugs), 1170)
-        self.assertEqual(self.data['count'], 1170)
+        self.assertEqual(len(self.drugs), 2000)
+        self.assertEqual(self.data['count'], 2000)
         names = {d['generic_name'] for d in self.drugs}
         for name in ('Prednisone', 'Deflazacort', 'Methimazole', 'Diazoxide',
                      'Tolvaptan', 'Nafcillin', 'Palivizumab', 'Isoprenaline',

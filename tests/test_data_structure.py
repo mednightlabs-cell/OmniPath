@@ -2,7 +2,7 @@
 
 These guard the shape the builders rely on; they deliberately do not assert
 clinical correctness. Counts are the 9.10.0 catalogue (1,556 conditions /
-1,170 drugs / 405 organisms as entities; condition source records are more
+2,000 drugs / 405 organisms as entities; condition source records are more
 numerous because adult and paediatric records merge into one entity).
 """
 import glob
@@ -54,8 +54,8 @@ class DrugSourceTests(unittest.TestCase):
         cls.drugs = cls.data['drugs']
 
     def test_counts_and_class_coverage(self):
-        self.assertEqual(len(self.drugs), 1170)
-        self.assertEqual(self.data['count'], 1170)
+        self.assertEqual(len(self.drugs), 2000)
+        self.assertEqual(self.data['count'], 2000)
         self.assertTrue(all(d['generic_name'] and d['class'] for d in self.drugs))
 
     def test_subfield_shapes(self):
@@ -64,6 +64,28 @@ class DrugSourceTests(unittest.TestCase):
                 self.assertTrue(item['condition'] and item['population'], d['generic_name'])
             for item in d['dosing']:
                 self.assertTrue(item['population'] and item['parts'], d['generic_name'])
+            # Structured formulations: every drug carries the field, routes
+            # cover its dosing routes, strengths are well-formed when present
+            # (empty = not yet curated, never an invented value).
+            self.assertTrue(d['formulations'], d['generic_name'])
+            # (superset: curation may add available forms not in dosing[])
+            self.assertLessEqual({item['route'] for item in d['dosing']},
+                                 {f['route'] for f in d['formulations']},
+                                 d['generic_name'])
+            for f in d['formulations']:
+                self.assertTrue(f['form'].strip(), d['generic_name'])
+                self.assertIn(f['review_status'], {'needs-review', 'reviewed'},
+                              d['generic_name'])
+                for s in f['strengths']:
+                    self.assertIsInstance(s['amount'], (int, float), d['generic_name'])
+                    self.assertGreater(s['amount'], 0, d['generic_name'])
+                    self.assertTrue(s['unit'] and s['label'], d['generic_name'])
+                    self.assertTrue(s['per_amount'] is None
+                                    or isinstance(s['per_amount'], (int, float)),
+                                    d['generic_name'])
+                    self.assertTrue(s['per_unit'] is None
+                                    or isinstance(s['per_unit'], str),
+                                    d['generic_name'])
             for col, _text, _sure in d['pk']:
                 self.assertIn(col, {'absorption', 'distribution', 'metabolism', 'excretion',
                                     'half_life', 'bioavailability'}, d['generic_name'])
