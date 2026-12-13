@@ -219,13 +219,14 @@ internal fun doseUnitsPresent(present: Collection<String>): List<String> =
 // ── Special populations: stored text only, never an invented adjustment (iteration #14) ───
 
 /** Short explainer shown inside the age-group box for each population choice. */
-internal fun populationExplainer(population: String): String = when (population) {
-    "Adult" -> "Stored adult dose lines for this drug. Weight-based (per-kg) lines still need the patient's weight."
-    "Child" -> "Stored child dose lines. Most are per-kg: enter the child's weight so the amount is calculated, and check the stated maximum."
-    "Neonate" -> "Stored neonatal dose lines. Check gestational and postnatal age against the drug page — neonatal doses change quickly with age."
-    "Pregnancy / lactation" -> "No separate pregnancy dose is stored for most drugs. The age-group lines below are NOT adjusted for pregnancy; stored pregnancy/breastfeeding text is shown underneath."
-    "Renal impairment" -> "No renal dose adjustment is stored in the dosing lines. The age-group lines below are NOT renal-adjusted; stored renal cautions are shown underneath — check eGFR/CrCl and the local formulary before prescribing."
-    else -> "Stored dose lines for this drug."
+internal fun populationExplainer(population: String): String = when {
+    population.startsWith("Renal impairment") -> "No renal dose adjustment is stored in the dosing lines. The age-group lines below are NOT renal-adjusted; stored renal cautions are shown underneath — check eGFR/CrCl and the local formulary before prescribing."
+    population.startsWith("Pregnancy") -> "No separate pregnancy dose is stored for most drugs. The age-group lines below are NOT adjusted for pregnancy; stored pregnancy/breastfeeding text is shown underneath."
+    population.startsWith("Neonate") || population.startsWith("Neonatal") -> "Stored neonatal dose lines. Check gestational and postnatal age against the drug page — neonatal doses change quickly with age."
+    population.startsWith("Child") || population.startsWith("Adolescent") || population.startsWith("Infant") ->
+        "Stored child dose lines for $population. Most are per-kg: enter the child's weight so the amount is calculated, and check the stated maximum."
+    population.startsWith("Adult") -> "Stored adult dose lines for $population. Weight-based (per-kg) lines still need the patient's weight."
+    else -> "Stored dose lines for $population."
 }
 
 private val RENAL_DOSING_KEYWORDS = listOf(
@@ -274,3 +275,295 @@ private fun specialPopulationLines(
     }
     return out.distinctBy { it.second }.take(12)
 }
+
+// ── v56: drug-DB-driven dose calculator (problems 2–4, 7–8) ──────────────────────────────
+// Stored dosing section lines are built as
+//   "• Adult · Tablet (Oral): 500-1000mg every 4-6 hours · Maximum 4g daily — BNF 80"
+// i.e. population, formulation and route are in the line prefix. The calculator parses that
+// prefix instead of asking the user to re-type it: selecting a drug auto-fills population,
+// formulation and dosage, and every dropdown is limited to values present in that drug's
+// stored lines. Strengths/concentrations are almost never stored (2 of 2,030 dosing rows carry
+// a mg/mL concentration), so a syrup/injection mL conversion uses a concentration parsed from
+// the stored text when present and otherwise one the user reads off the bottle/vial label —
+// a concentration is never invented.
+
+/** One stored dosing line, split into population / formulation / route / dose text. */
+internal data class DrugDoseLine(
+    val population: String,
+    val formulation: String,
+    val route: String,
+    /** Formulation as offered in the dropdown, e.g. "Tablet · Oral"; never blank. */
+    val formulationLabel: String,
+    val label: String,
+    val text: String,
+    val parsed: StoredDose
+) {
+    val computable: Boolean get() = parsed.kind != StoredDoseKind.NOT_PARSED && parsed.low != null
+    /** Dose unit as offered in the unit dropdown, e.g. "mg" or "mg/kg"; blank if not parsed. */
+    val unitLabel: String
+        get() = if (!computable || parsed.unit.isBlank()) "" else parsed.unit + if (parsed.perKg) "/kg" else ""
+}
+
+private val ROUTE_WORDS = listOf(
+    "oral", "intravenous", "intramuscular", "subcutaneous", "inhal", "topical", "rectal",
+    "ophthalmic", "intranasal", "vaginal", "sublingual", "injection", "transfusion", "spinal",
+    "epidural", "intratracheal", "nebulis", "nebuliz"
+)
+
+/** Splits "Tablet (Oral)" into formulation "Tablet" and route "Oral"; keeps other parentheses. */
+internal fun splitFormulationRoute(raw: String): Pair<String, String> {
+    val text = raw.trim()
+    val m = Regex("""^(.*)\s\(([^()]*)\)$""").find(text) ?: return text to ""
+    val inside = m.groupValues[2].trim()
+    return if (ROUTE_WORDS.any { inside.lowercase().contains(it) }) {
+        m.groupValues[1].trim() to inside
+    } else {
+        text to ""
+    }
+}
+
+/**
+ * Parses a drug's sections into dose lines. [sections] are (heading, body) pairs; only
+ * "Dosing…" headings are read. Semicolon-separated alternatives/age bands become separate
+ * lines sharing the same population/formulation prefix.
+ */
+internal fun parseDrugDoseLines(sections: List<Pair<String, String>>): List<DrugDoseLine> {
+    val out = ArrayList<DrugDoseLine>()
+    sections.filter { it.first.startsWith("Dosing", ignoreCase = true) }.forEach { (_, body) ->
+        body.lines().map { it.trim().trimStart('•').trim() }.filter { it.isNotEmpty() }.forEach { rawLine ->
+            val line = rawLine.substringBefore(" — ").trim()
+            val prefix = line.substringBefore(":", "").trim()
+            val rest = if (line.contains(":")) line.substringAfter(":").trim() else line
+            val prefixParts = prefix.split(" · ").map { it.trim() }.filter { it.isNotEmpty() }
+            val population = prefixParts.firstOrNull().orEmpty().ifBlank { "Population not stated" }
+            val (formulation, route) = splitFormulationRoute(prefixParts.drop(1).joinToString(" · "))
+            val formulationLabel = when {
+                formulation.isBlank() -> "Formulation not stated"
+                route.isBlank() -> formulation
+                else -> "$formulation · $route"
+            }
+            rest.split(";").map { it.trim() }.filter { it.isNotEmpty() }.forEach { piece ->
+                out.add(
+                    DrugDoseLine(
+                        population = population,
+                        formulation = formulation,
+                        route = route,
+                        formulationLabel = formulationLabel,
+                        label = if (prefix.isBlank()) piece else "$prefix: $piece",
+                        text = piece,
+                        parsed = parseStoredDoseLine(piece)
+                    )
+                )
+            }
+        }
+    }
+    return out.distinctBy { it.label }
+}
+
+/** Populations present in [lines], Adult first, then Child, Neonate, then the rest as stored. */
+internal fun populationsPresent(lines: List<DrugDoseLine>): List<String> {
+    fun rank(p: String): Int = when {
+        p.equals("Adult", true) -> 0
+        p.startsWith("Adult", true) -> 1
+        p.equals("Child", true) -> 2
+        p.startsWith("Child", true) || p.startsWith("Adolescent", true) || p.startsWith("Infant", true) -> 3
+        p.startsWith("Neonate", true) || p.startsWith("Neonatal", true) -> 4
+        else -> 5
+    }
+    return lines.map { it.population }.filter { it.isNotBlank() }.distinct()
+        .sortedWith(compareBy({ rank(it) }, { it.lowercase() }))
+}
+
+/** Formulation labels present for [population] (all formulations when population is null). */
+internal fun formulationsPresent(lines: List<DrugDoseLine>, population: String?): List<String> =
+    lines.filter { population == null || it.population == population }
+        .map { it.formulationLabel }.distinct()
+
+/** Dose units present in [lines] only — the unit dropdown offers nothing the drug does not use. */
+internal fun unitsPresent(lines: List<DrugDoseLine>): List<String> =
+    doseUnitsPresent(lines.map { it.unitLabel }.filter { it.isNotBlank() })
+
+/** Lines for a population/formulation pair; null means "any" (renal/pregnancy cautions view). */
+internal fun doseLinesFor(
+    lines: List<DrugDoseLine>, population: String?, formulationLabel: String?
+): List<DrugDoseLine> = lines.filter {
+    (population == null || it.population == population) &&
+        (formulationLabel == null || it.formulationLabel == formulationLabel)
+}
+
+/**
+ * The line auto-filled when a drug (or a population/formulation) is selected: the first
+ * computable line, preferring Adult over Child over Neonate so the auto-filled population is
+ * the usual one, while a child-only drug auto-fills Child. Falls back to the first stored
+ * line (shown verbatim) when nothing is computable.
+ */
+internal fun defaultDoseLine(lines: List<DrugDoseLine>): DrugDoseLine? {
+    if (lines.isEmpty()) return null
+    val pops = populationsPresent(lines)
+    for (pop in pops) {
+        val inPop = lines.filter { it.population == pop }
+        inPop.firstOrNull { it.computable }?.let { return it }
+    }
+    return lines.firstOrNull { it.computable } ?: lines.first()
+}
+
+/** What kind of formulation a stored label describes; drives the conversion box. */
+internal enum class FormulationKind { TABLET, CAPSULE, LIQUID, INJECTION, OTHER }
+
+internal fun formulationKind(formulation: String, route: String): FormulationKind {
+    val f = formulation.lowercase()
+    val r = route.lowercase()
+    return when {
+        f.contains("tablet") || f.contains("caplet") -> FormulationKind.TABLET
+        f.contains("capsule") -> FormulationKind.CAPSULE
+        // Injection/infusion before liquid: "solution for injection" is not a syrup.
+        f.contains("injection") || f.contains("infusion") ||
+            r.contains("intravenous") || r.contains("intramuscular") ||
+            r.contains("subcutaneous") || r == "injection" -> FormulationKind.INJECTION
+        r.contains("ophthalmic") || r.contains("intranasal") || r.contains("topical") ||
+            r.contains("vaginal") || f.contains("eye drops") || f.contains("nasal") ||
+            f.contains("cream") || f.contains("ointment") || f.contains("inhaler") ||
+            f.contains("nebulis") || f.contains("nebuliz") || f.contains("patch") ||
+            f.contains("suppositor") || f.contains("pessary") || f.contains("gel") ->
+            FormulationKind.OTHER
+        f.contains("syrup") || f.contains("oral solution") || f.contains("oral suspension") ||
+            f.contains("suspension") || f.contains("solution") || f.contains("liquid") ||
+            f.contains("linctus") || f.contains("elixir") || f.contains("mixture") ||
+            f.contains("oral drops") || f == "drops" -> FormulationKind.LIQUID
+        else -> FormulationKind.OTHER
+    }
+}
+
+/** A concentration stated in stored text, normalised to amount per 1 mL. */
+internal data class StoredConcentration(val amountPerMl: Double, val unit: String)
+
+private val CONCENTRATION_RX = Regex(
+    """(\d+(?:\.\d+)?)\s*(milligrams?|micrograms?|nanograms?|grams?|mg|mcg|µg|ug|ng|g|units?|iu)\s*(?:/|in)\s*(\d+(?:\.\d+)?)?\s*mL\b""",
+    RegexOption.IGNORE_CASE
+)
+
+/**
+ * Parses "40mcg/mL" or "250mg/5mL" (= 50 mg/mL) from stored text, or null. A per-kg or
+ * per-m² dose never matches: the denominator must be a volume in mL.
+ */
+internal fun parseStoredConcentration(text: String): StoredConcentration? {
+    val m = CONCENTRATION_RX.find(text.replace("{{", "").replace("}}", "")) ?: return null
+    val amount = m.groupValues[1].toDoubleOrNull() ?: return null
+    val perMl = m.groupValues[3].toDoubleOrNull() ?: 1.0
+    if (amount <= 0 || perMl <= 0) return null
+    val unit = when (m.groupValues[2].lowercase()) {
+        "milligram", "milligrams", "mg" -> "mg"
+        "microgram", "micrograms", "mcg", "µg", "ug" -> "mcg"
+        "nanogram", "nanograms", "ng" -> "ng"
+        "gram", "grams", "g" -> "g"
+        "iu" -> "IU"
+        else -> "units"
+    }
+    return StoredConcentration(amount / perMl, unit)
+}
+
+/** An amount range, lower and (when the stored dose is a range) upper. */
+internal data class AmountRange(val low: Double, val high: Double? = null)
+
+/**
+ * Final volume in mL for a dose amount at a stated concentration (syrup/injection):
+ * mL = dose ÷ concentration-per-mL, for both ends of a range. Null when the concentration
+ * is missing/non-positive or its unit cannot convert to the dose unit — no mL is invented.
+ */
+internal fun volumeMlForDose(
+    dose: AmountRange, doseUnit: String, concentrationPerMl: Double?, concentrationUnit: String
+): AmountRange? {
+    if (concentrationPerMl == null || concentrationPerMl <= 0) return null
+    val lowInConcUnit = convertAmountUnit(dose.low, doseUnit, concentrationUnit) ?: return null
+    val highInConcUnit = dose.high?.let { convertAmountUnit(it, doseUnit, concentrationUnit) ?: return null }
+    return AmountRange(lowInConcUnit / concentrationPerMl, highInConcUnit?.div(concentrationPerMl))
+}
+
+/** Number of tablets/capsules for a dose amount at a stated strength per tablet/capsule. */
+internal fun countForDose(
+    dose: AmountRange, doseUnit: String, strengthPerUnit: Double?, strengthUnit: String
+): AmountRange? {
+    if (strengthPerUnit == null || strengthPerUnit <= 0) return null
+    val low = convertAmountUnit(dose.low, doseUnit, strengthUnit) ?: return null
+    val high = dose.high?.let { convertAmountUnit(it, doseUnit, strengthUnit) ?: return null }
+    return AmountRange(low / strengthPerUnit, high?.div(strengthPerUnit))
+}
+
+/**
+ * Converts a measured value between the units offered inside an input bar, so switching the
+ * unit selector re-expresses the entered number instead of silently changing its meaning
+ * (20 kg → 20,000 g; 500 mg → 500,000 mcg; 1 L → 1,000 mL). Null for incompatible pairs.
+ */
+internal fun convertMeasuredUnit(value: Double, fromUnit: String, toUnit: String): Double? {
+    if (fromUnit == toUnit) return value
+    // Weight: g here is grams of body weight, not a dose mass.
+    if (fromUnit == "kg" && toUnit == "g") return value * 1000.0
+    if (fromUnit == "g" && toUnit == "kg") return value / 1000.0
+    val volume = mapOf("mL" to 1.0, "dL" to 100.0, "L" to 1000.0)
+    if (fromUnit in volume && toUnit in volume) return value * volume.getValue(fromUnit) / volume.getValue(toUnit)
+    val time = mapOf("minutes" to 1.0, "minute" to 1.0, "hours" to 60.0, "hour" to 60.0)
+    if (fromUnit in time && toUnit in time) return value * time.getValue(fromUnit) / time.getValue(toUnit)
+    // Dose mass, plain or per-kg: convert the mass part, keep the /kg.
+    val fromPerKg = fromUnit.endsWith("/kg")
+    val toPerKg = toUnit.endsWith("/kg")
+    if (fromPerKg != toPerKg) return null
+    return convertAmountUnit(value, fromUnit.removeSuffix("/kg"), toUnit.removeSuffix("/kg"))
+}
+
+/** Patient weight in kg from the weight bar's value and its kg/g selector. */
+internal fun weightInKg(value: Double?, unit: String): Double? = when {
+    value == null || value <= 0 -> null
+    unit == "g" -> value / 1000.0
+    else -> value
+}
+
+/**
+ * The fields auto-filled from a stored dose line. [EMPTY] is the cleared state: clearing the
+ * drug search returns exactly this, so no stale dosage survives under an empty search (v56 #7).
+ */
+internal data class DoseAutoFill(
+    val population: String = "",
+    val formulationLabel: String = "",
+    val lowText: String = "",
+    val highText: String = "",
+    val unit: String = "",
+    val basisLabel: String = "",
+    val frequencyLabel: String = "",
+    val concentrationText: String = "",
+    val concentrationUnit: String = "",
+    val computable: Boolean = false
+) {
+    companion object { val EMPTY = DoseAutoFill() }
+}
+
+internal fun doseAutoFillFor(line: DrugDoseLine): DoseAutoFill {
+    val p = line.parsed
+    val concentration = parseStoredConcentration(line.label)
+    return DoseAutoFill(
+        population = line.population,
+        formulationLabel = line.formulationLabel,
+        lowText = if (line.computable) fmtFieldVal(p.low!!) else "",
+        highText = if (line.computable) p.high?.let { fmtFieldVal(it) }.orEmpty() else "",
+        unit = line.unitLabel,
+        basisLabel = when (p.basis) {
+            DoseBasis.PER_DAY -> "/day (daily total)"
+            DoseBasis.PER_HOUR -> "/hour"
+            DoseBasis.PER_MIN -> "/min"
+            DoseBasis.PER_DOSE -> "per dose"
+        },
+        frequencyLabel = p.frequency?.label.orEmpty(),
+        concentrationText = concentration?.let { fmtFieldVal(it.amountPerMl) }.orEmpty(),
+        concentrationUnit = concentration?.unit.orEmpty(),
+        computable = line.computable
+    )
+}
+
+/** Clearing the drug search clears every auto-filled field (v56 #7). */
+internal fun clearedDoseAutoFill(): DoseAutoFill = DoseAutoFill.EMPTY
+
+/**
+ * A number as editable field text: like [fmtVal] but without thousands separators, which
+ * `toDoubleOrNull` cannot parse back (auto-filled "1,000" would silently lose the upper
+ * end of a range, and 20 kg switched to grams would become unparseable "20,000").
+ */
+internal fun fmtFieldVal(v: Double): String = fmtVal(v).replace(",", "")

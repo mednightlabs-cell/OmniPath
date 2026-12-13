@@ -41,7 +41,13 @@ internal data class DoseCalc(
     /** Labelled result rows (per dose / frequency / daily total / per hour / maximum / stored). */
     val rows: List<Pair<String, String>> = emptyList(),
     /** Warnings shown separately from the numbers: cap applied, needs-review, missing frequency. */
-    val warnings: List<String> = emptyList()
+    val warnings: List<String> = emptyList(),
+    /** Calculated per-dose amount range in [unit] (weight/frequency applied, cap applied). */
+    val perDose: AmountRange? = null,
+    /** Calculated daily-total amount range in [unit], when a frequency allows deriving it. */
+    val perDay: AmountRange? = null,
+    /** Unit of [perDose]/[perDay] (the stored dose unit, e.g. "mg"). */
+    val unit: String = ""
 )
 
 private val DOSE_RX = Regex(
@@ -211,6 +217,9 @@ internal fun calculateStoredDose(dose: StoredDose, weightKg: Double?): DoseCalc 
         formula = formula,
         needsReview = dose.needsReview,
         rows = rows,
-        warnings = warnings
+        warnings = warnings,
+        perDose = schedule.perDoseLow?.let { AmountRange(it, schedule.perDoseHigh?.takeIf { h -> h != it }) },
+        perDay = schedule.perDayLow?.let { AmountRange(it, schedule.perDayHigh?.takeIf { h -> h != it }) },
+        unit = dose.unit
     )
 }

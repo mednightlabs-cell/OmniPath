@@ -116,4 +116,38 @@ class ClinicalDoseParserTest {
         assertTrue(c.rows.none { it.first == "Daily total" })
         assertTrue(c.warnings.any { it.contains("Frequency is not stated") })
     }
+
+    @Test fun rangePerKgCalculatesLowerAndUpperFromWeight() {
+        val p = parseStoredDoseLine("10-15mg/kg every 6 hours")
+        val c = calculateStoredDose(p, 20.0)
+        // Both ends calculated from weight: 200–300 mg per dose, 800–1,200 mg/day.
+        assertEquals("200 mg – 300 mg per dose", c.headline)
+        assertEquals(200.0, c.perDose!!.low, 0.001)
+        assertEquals(300.0, c.perDose!!.high!!, 0.001)
+        assertEquals(800.0, c.perDay!!.low, 0.001)
+        assertEquals(1200.0, c.perDay!!.high!!, 0.001)
+        assertEquals("mg", c.unit)
+    }
+
+    @Test fun perKgWithoutWeightIsNotEchoedAsDose() {
+        val c = calculateStoredDose(parseStoredDoseLine("15mg/kg every 6 hours"), null)
+        assertEquals("Enter weight", c.headline)
+        assertNull(c.perDose)
+    }
+
+    @Test fun changedFrequencyRecalculatesDailyTotal() {
+        val stored = parseStoredDoseLine("250mg every 6 hours")
+        assertTrue(calculateStoredDose(stored, null).rows.any { it.second == "1 g/day" })
+        val twiceDaily = stored.copy(frequency = DoseFrequency(2.0, 2.0, false, "twice daily (2 doses/day)"))
+        val c = calculateStoredDose(twiceDaily, null)
+        assertEquals("250 mg per dose", c.headline)
+        assertTrue(c.rows.any { it.first == "Daily total" && it.second == "500 mg/day" })
+    }
+
+    @Test fun syrupFinalMlFromCalculatedDose() {
+        // 15 mg/kg for a 20 kg child = 300 mg; at 50 mg/mL that is 6 mL per dose.
+        val c = calculateStoredDose(parseStoredDoseLine("15mg/kg every 6 hours"), 20.0)
+        val volume = volumeMlForDose(c.perDose!!, c.unit, 50.0, "mg")!!
+        assertEquals(6.0, volume.low, 0.001)
+    }
 }

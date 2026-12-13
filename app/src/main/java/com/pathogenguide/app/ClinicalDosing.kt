@@ -7,9 +7,9 @@ import android.view.View
 import android.widget.LinearLayout
 import android.widget.TextView
 
-// Dosing tab (v43): Drug dose, Infusion and Drip rate behind one segmented control.
-// Drug dose and Infusion reuse the existing fillDoseTool / fillInfusionTool code unchanged;
-// only the container around them is new. Arithmetic only — nothing here prescribes.
+// Dosing tab (v43, v56): Drug dose, Infusion and Drip rate behind one segmented control.
+// v56: every selection is painted in the theme accent and every measured input carries its
+// unit selector inside the right end of its bar. Arithmetic only — nothing here prescribes.
 
 private const val DOSING_SEG_DOSE = 0
 private const val DOSING_SEG_INFUSION = 1
@@ -87,16 +87,15 @@ internal fun MainActivity.fillDripRateTool(body: LinearLayout) {
         setPadding(0, 0, 0, dp(8))
     })
 
-    val volume = numField("Volume to infuse (mL)")
+    val volume = numField("Volume to infuse")
+    val volumeUnit = accentSpinnerOf(listOf("mL", "L"))
     val time = numField("Time")
-    val timeUnit = spinnerOf(listOf("hours", "minutes"))
-    val factor = spinnerOf(DROP_FACTORS.map { "$it drops/mL" }, 2)
+    val timeUnit = accentSpinnerOf(listOf("hours", "minutes"))
+    val factor = accentSpinnerOf(DROP_FACTORS.map { "$it drops/mL" }, 2)
     body.addView(labelledBox("VOLUME · TIME · DROP FACTOR") {
-        addView(volume, LinearLayout.LayoutParams(-1, dp(50)))
-        val timeRow = LinearLayout(this@fillDripRateTool).apply { orientation = LinearLayout.HORIZONTAL }
-        timeRow.addView(time, LinearLayout.LayoutParams(0, dp(50), 1f))
-        timeRow.addView(timeUnit, LinearLayout.LayoutParams(0, dp(50), 1f).apply { marginStart = dp(6) })
-        addView(timeRow, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(7) })
+        addView(measuredInputBar(volume, volumeUnit, unitWidthDp = 76), LinearLayout.LayoutParams(-1, dp(50)))
+        addView(measuredInputBar(time, timeUnit, unitWidthDp = 104),
+            LinearLayout.LayoutParams(-1, dp(50)).apply { topMargin = dp(7) })
         addView(TextView(this@fillDripRateTool).apply {
             text = "Drop factor (drops per mL, printed on the giving set)"
             textSize = ts(TypeScale.SP_CAPTION_LG)
@@ -110,10 +109,17 @@ internal fun MainActivity.fillDripRateTool(body: LinearLayout) {
     val panel = resultPanel()
     body.addView(panel.view, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(12) })
 
+    // Switching a unit selector re-expresses the entered number (1 L → 1,000 mL).
+    var lastVolumeUnit = "mL"
+    var lastTimeUnit = "hours"
+    volumeUnit.onItemSelectedListener = unitSwitchListener(volume, { lastVolumeUnit }, { lastVolumeUnit = it })
+    timeUnit.onItemSelectedListener = unitSwitchListener(time, { lastTimeUnit }, { lastTimeUnit = it })
+
     fun calculate() {
         val v = volume.text.toString().toDoubleOrNull()
+            ?.let { convertMeasuredUnit(it, lastVolumeUnit, "mL") }
         val t = time.text.toString().toDoubleOrNull()
-        val minutes = if (t == null) null else if (timeUnit.selectedItemPosition == 0) t * 60.0 else t
+        val minutes = t?.let { convertMeasuredUnit(it, lastTimeUnit, "minutes") }
         val df = DROP_FACTORS[factor.selectedItemPosition]
         val (result, error) = dripRate(v, minutes, df)
         if (result == null) {
@@ -125,6 +131,7 @@ internal fun MainActivity.fillDripRateTool(body: LinearLayout) {
             listOf(
                 "Drip rate" to "${fmtVal(result.dropsPerMinute)} drops/min",
                 "Pump equivalent" to "${fmtVal(result.mlPerHour)} mL/hour",
+                "Volume" to "${fmtVal(v!!)} mL over ${fmtVal(minutes!!)} minutes",
                 "Drop factor" to "$df drops/mL",
                 "Reverse check" to "${fmtVal(result.dropsPerMinute)} drops/min delivers " +
                     "${fmtVal(dropsPerMinuteToMlPerHour(result.dropsPerMinute, df))} mL/hour"
@@ -173,22 +180,21 @@ internal fun MainActivity.fillInfusionTool(body: LinearLayout) {
     })
 
     val dose = numField("Dose rate")
-    val unit = spinnerOf(InfusionUnit.values().map { it.label })
+    val unit = accentSpinnerOf(InfusionUnit.values().map { it.label })
     body.addView(labelledBox("DOSE RATE — PER HOUR / MINUTE") {
-        val row = LinearLayout(this@fillInfusionTool).apply { orientation = LinearLayout.HORIZONTAL }
-        row.addView(dose, LinearLayout.LayoutParams(0, dp(50), 1f))
-        row.addView(unit, LinearLayout.LayoutParams(0, dp(50), 1f).apply { marginStart = dp(6) })
-        addView(row, LinearLayout.LayoutParams(-1, -2))
+        addView(measuredInputBar(dose, unit, unitWidthDp = 148), LinearLayout.LayoutParams(-1, dp(50)))
     }, LinearLayout.LayoutParams(-1, -2))
 
-    val weight = numField("Weight (kg, required for per-kg units)")
+    val weight = numField("Weight (required for per-kg units)")
+    val weightUnit = accentSpinnerOf(listOf("kg", "g"))
     body.addView(labelledBox("PATIENT WEIGHT") {
-        addView(weight, LinearLayout.LayoutParams(-1, dp(50)))
+        addView(measuredInputBar(weight, weightUnit, unitWidthDp = 76), LinearLayout.LayoutParams(-1, dp(50)))
     }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8) })
 
     val amount = numField("Amount in bag/syringe")
-    val amountUnit = spinnerOf(CONCENTRATION_UNITS)
-    val volume = numField("Volume (mL)")
+    val amountUnit = accentSpinnerOf(CONCENTRATION_UNITS)
+    val volume = numField("Volume")
+    val volumeUnit = accentSpinnerOf(listOf("mL", "L"))
     val concentrationText = TextView(this).apply {
         text = "Concentration will be shown here in the dose unit."
         textSize = ts(TypeScale.SP_BODY_SM)
@@ -198,22 +204,26 @@ internal fun MainActivity.fillInfusionTool(body: LinearLayout) {
         setPadding(0, dp(8), 0, 0)
     }
     body.addView(labelledBox("CONCENTRATION — AMOUNT (mg / mcg) IN VOLUME") {
-        val amountRow = LinearLayout(this@fillInfusionTool).apply { orientation = LinearLayout.HORIZONTAL }
-        amountRow.addView(amount, LinearLayout.LayoutParams(0, dp(50), 1.4f))
-        amountRow.addView(amountUnit, LinearLayout.LayoutParams(0, dp(50), 1f).apply { marginStart = dp(6) })
-        addView(amountRow, LinearLayout.LayoutParams(-1, -2))
-        addView(volume, LinearLayout.LayoutParams(-1, dp(50)).apply { topMargin = dp(7) })
+        addView(measuredInputBar(amount, amountUnit, unitWidthDp = 96), LinearLayout.LayoutParams(-1, dp(50)))
+        addView(measuredInputBar(volume, volumeUnit, unitWidthDp = 76),
+            LinearLayout.LayoutParams(-1, dp(50)).apply { topMargin = dp(7) })
         addView(concentrationText)
     }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8) })
 
     val panel = resultPanel()
     body.addView(panel.view, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(12) })
 
+    var lastAmountUnit = CONCENTRATION_UNITS[0]
+    var lastVolumeUnit = "mL"
+    var lastWeightUnit = "kg"
+    fun volumeMl(): Double? = volume.text.toString().toDoubleOrNull()
+        ?.let { convertMeasuredUnit(it, lastVolumeUnit, "mL") }
+
     fun refreshConcentration() {
         val doseUnit = InfusionUnit.values()[unit.selectedItemPosition.coerceIn(InfusionUnit.values().indices)]
         val numerator = doseNumeratorUnit(doseUnit)
         val a = amount.text.toString().toDoubleOrNull()
-        val v = volume.text.toString().toDoubleOrNull()
+        val v = volumeMl()
         val enteredUnit = CONCENTRATION_UNITS[amountUnit.selectedItemPosition.coerceIn(CONCENTRATION_UNITS.indices)]
         val converted = a?.let { convertAmountUnit(it, enteredUnit, numerator) }
         concentrationText.text = when {
@@ -232,10 +242,17 @@ internal fun MainActivity.fillInfusionTool(body: LinearLayout) {
         }
         override fun onNothingSelected(parent: android.widget.AdapterView<*>?) {}
     }
-    amountUnit.onItemSelectedListener = object : android.widget.AdapterView.OnItemSelectedListener {
-        override fun onItemSelected(parent: android.widget.AdapterView<*>?, view: View?, position: Int, id: Long) = refreshConcentration()
-        override fun onNothingSelected(parent: android.widget.AdapterView<*>?) {}
-    }
+    // Switching the amount unit re-expresses the entered amount (50 mg → 50,000 mcg),
+    // including when the dose-rate unit above moves it to match.
+    amountUnit.onItemSelectedListener = unitSwitchListener(
+        amount, { lastAmountUnit }, { lastAmountUnit = it }
+    ) { refreshConcentration() }
+    volumeUnit.onItemSelectedListener = unitSwitchListener(
+        volume, { lastVolumeUnit }, { lastVolumeUnit = it }
+    ) { refreshConcentration() }
+    weightUnit.onItemSelectedListener = unitSwitchListener(
+        weight, { lastWeightUnit }, { lastWeightUnit = it }
+    )
     amount.addTextChangedListener(SimpleTextWatcher { refreshConcentration() })
     volume.addTextChangedListener(SimpleTextWatcher { refreshConcentration() })
     refreshConcentration()
@@ -258,9 +275,9 @@ internal fun MainActivity.fillInfusionTool(body: LinearLayout) {
         val r = infusionPumpRate(
             dose.text.toString().toDoubleOrNull() ?: Double.NaN,
             doseUnit,
-            weight.text.toString().toDoubleOrNull(),
+            weightInKg(weight.text.toString().toDoubleOrNull(), lastWeightUnit),
             convertedAmount ?: Double.NaN,
-            volume.text.toString().toDoubleOrNull() ?: Double.NaN
+            volumeMl() ?: Double.NaN
         )
         when (r) {
             is ToolResult.Ok -> panel.showRows(
@@ -280,3 +297,29 @@ internal fun MainActivity.fillInfusionTool(body: LinearLayout) {
 
     body.addView(primaryButton("Calculate") { calculate() }, LinearLayout.LayoutParams(-2, dp(42)).apply { topMargin = dp(12) })
 }
+
+/**
+ * Listener for a unit selector inside a measured input bar: switching the unit re-expresses
+ * the entered number in the new unit (20 kg → 20,000 g; 1 L → 1,000 mL; 50 mg → 50,000 mcg)
+ * instead of silently changing what the number means. Incompatible units (units → mg) keep
+ * the number, and the calculation then refuses the mismatch explicitly.
+ */
+internal fun MainActivity.unitSwitchListener(
+    field: android.widget.EditText,
+    getLastUnit: () -> String,
+    setLastUnit: (String) -> Unit,
+    afterChange: () -> Unit = {}
+): android.widget.AdapterView.OnItemSelectedListener =
+    object : android.widget.AdapterView.OnItemSelectedListener {
+        override fun onItemSelected(parent: android.widget.AdapterView<*>?, view: View?, position: Int, id: Long) {
+            val sel = parent?.getItemAtPosition(position)?.toString() ?: return
+            val previous = getLastUnit()
+            if (sel == previous) return
+            setLastUnit(sel)
+            val value = field.text.toString().toDoubleOrNull()
+            val converted = value?.let { convertMeasuredUnit(it, previous, sel) }
+            if (converted != null) field.setText(fmtFieldVal(converted))
+            afterChange()
+        }
+        override fun onNothingSelected(parent: android.widget.AdapterView<*>?) {}
+    }
