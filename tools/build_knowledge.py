@@ -405,8 +405,11 @@ def load_drugs():
     # Unified drug records, converted once from Combined pharma.sql to pharma.json.
     # Clean JSON source — no recovery step. Order is the file order: it decides
     # drug entity ids (DRG:slug, -2 on collision), so it must not change silently.
-    pdata = json.load(open(os.path.join(SRC, 'pharma.json'), encoding='utf-8'))
-    plist = pdata['drugs']
+    plist = []
+    for _pf in ['pharma.json', 'pharma_2.json', 'pharma_3.json', 'pharma_4.json']:
+        _pp = os.path.join(SRC, _pf)
+        if os.path.exists(_pp):
+            plist.extend(json.load(open(_pp, encoding='utf-8'))['drugs'])
     assert len({d['generic_name'] for d in plist}) == len(plist), 'duplicate generic_name in pharma.json'
     for d in plist:
         # JSON has no tuples: restore the (column, text, sure) triples the old

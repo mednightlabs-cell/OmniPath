@@ -105,23 +105,29 @@ def assert_timeline_keys_exist(timeline, condition_ids, report):
 def _pharma_dosing(timeline_path):
     """Map canonical drug name -> structured pharma dosing rows (v49 backfill)."""
     root = os.path.dirname(os.path.dirname(os.path.abspath(timeline_path)))
-    path = os.path.join(root, 'data-src', 'pharma.json')
-    if not os.path.exists(path):
-        return {}
-    try:
-        data = json.load(open(path, encoding='utf-8'))
-    except Exception:
-        return {}
-    return {d.get('generic_name', '').strip().lower(): d.get('dosing') or []
-            for d in data.get('drugs') or []}
+    out = {}
+    for _pf in ('pharma.json', 'pharma_2.json', 'pharma_3.json', 'pharma_4.json'):
+        path = os.path.join(root, 'data-src', _pf)
+        if not os.path.exists(path):
+            continue
+        try:
+            data = json.load(open(path, encoding='utf-8'))
+        except Exception:
+            continue
+        out.update({d.get('generic_name', '').strip().lower(): d.get('dosing') or []
+                    for d in data.get('drugs') or []})
+    return out
 
 def _pharma_records(timeline_path):
     root = os.path.dirname(os.path.dirname(os.path.abspath(timeline_path)))
-    path = os.path.join(root, 'data-src', 'pharma.json')
-    if not os.path.exists(path): return {}
-    try: data = json.load(open(path, encoding='utf-8'))
-    except Exception: return {}
-    return {d.get('generic_name','').strip().lower(): d for d in data.get('drugs') or []}
+    out = {}
+    for _pf in ('pharma.json', 'pharma_2.json', 'pharma_3.json', 'pharma_4.json'):
+        path = os.path.join(root, 'data-src', _pf)
+        if not os.path.exists(path): continue
+        try: data = json.load(open(path, encoding='utf-8'))
+        except Exception: continue
+        out.update({d.get('generic_name','').strip().lower(): d for d in data.get('drugs') or []})
+    return out
 
 def _backfill_drug_doses(d, w, pharma):
     """Every rendered specific-drug treatment gets structured dose rows.

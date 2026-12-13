@@ -13,7 +13,10 @@ class V45ManifestTests(unittest.TestCase):
             self.assertEqual('|'.join(profile[c['entity_id']]),c['profile'])
     def test_manifest_sources_present(self):
         m=json.load(open(os.path.join(ROOT,'data-src','v45_manifest.json'),encoding='utf-8'))
-        drugs=json.load(open(os.path.join(ROOT,'data-src','pharma.json'),encoding='utf-8'))
+        drugs={'drugs':[],'count':0}
+        for _pf in ('pharma.json','pharma_2.json','pharma_3.json','pharma_4.json'):
+            _d=json.load(open(os.path.join(ROOT,'data-src',_pf),encoding='utf-8'))
+            drugs['drugs'].extend(_d['drugs']); drugs['count']+=_d['count']
         self.assertEqual(drugs['count'],len(drugs['drugs']))
         self.assertTrue({x['name'] for x in m['drugs']} <= {d['generic_name'] for d in drugs['drugs']})
         orgs=json.load(open(os.path.join(ROOT,'data-src','organisms.json'),encoding='utf-8'))

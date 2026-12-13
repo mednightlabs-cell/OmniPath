@@ -17,8 +17,10 @@ def load(*parts):
 class DrugCompletenessTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.data = load('data-src', 'pharma.json')
-        cls.drugs = cls.data['drugs']
+        cls.drugs = []
+        for _pf in ('pharma.json', 'pharma_2.json', 'pharma_3.json', 'pharma_4.json'):
+            cls.drugs.extend(load('data-src', _pf)['drugs'])
+        cls.data = {'count': len(cls.drugs)}
 
     def test_count_includes_condition_mentioned_additions(self):
         self.assertEqual(len(self.drugs), 2000)
