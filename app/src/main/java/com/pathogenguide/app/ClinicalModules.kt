@@ -8,9 +8,10 @@ import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
 
-/** Builds the Tools tab: Scores, Calculators, Dosing, Interactions and Emergency quick-reference. */
+/** Builds the Tools tab: Scores, Calculators, Dosing, Interactions and Bedside (v43). */
 internal fun MainActivity.buildClinicalModules(): View {
-    hideKeyboard()
+    // No hideKeyboard() here: selectTab already hides it, and the idle pre-warm
+    // (Tabs.prewarmTabPanels) builds this panel while the user may be typing.
     val shell = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setBackgroundColor(bg()) }
     val header = LinearLayout(this).apply { gravity = Gravity.CENTER_VERTICAL; setPadding(dp(18), dp(18), dp(14), dp(12)) }
     val title = TextView(this).apply {
@@ -70,7 +71,7 @@ internal fun MainActivity.buildClinicalModules(): View {
     tab("Calculators") { showCalculators() }
     tab("Dosing") { showDosing() }
     tab("Interactions") { showInteractions() }
-    tab("Emergency") { showBedside() }
+    tab("Bedside") { showBedside() }
 
     paint(0)
     showScores()

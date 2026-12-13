@@ -87,6 +87,13 @@ class MainActivity : AppCompatActivity() {
     internal var emergencyAge = "Adult"
     internal var emergencySystem: String? = null
     internal var searchPanel: View? = null
+    // v56 problem 12: Tools/Settings panels are cached like Search instead of being
+    // rebuilt on every tab switch; Settings is marked dirty by persist() (its
+    // saved-data counts), both are cleared by buildUi() on theme changes.
+    internal var toolsPanel: View? = null
+    internal var optionsPanel: View? = null
+    internal var optionsPanelDirty = true
+    internal var navSignature: String? = null
     internal var searchModeHolder: LinearLayout? = null
     internal var searchBody: LinearLayout? = null
     internal var searchResults: LinearLayout? = null
@@ -317,6 +324,10 @@ class MainActivity : AppCompatActivity() {
         refreshPalette()
         currentTab = TAB_EXPLORE
         searchPanel = null
+        toolsPanel = null
+        optionsPanel = null
+        optionsPanelDirty = true
+        navSignature = null
         searchResults = null
         searchList = null
         searchItems = emptyList()
@@ -454,6 +465,7 @@ class MainActivity : AppCompatActivity() {
             setPadding(dp(18), dp(6), dp(18), dp(6))
         }
         val refBlock = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        refBlock.addView(eyebrow("YOUR REFERENCE"))
         refBlock.addView(TextView(this).apply {
             text = "Browse pathogens"
             textSize = ts(TypeScale.SP_TITLE)
@@ -462,8 +474,9 @@ class MainActivity : AppCompatActivity() {
             setTextColor(fg())
             setPadding(0, dp(5), 0, dp(2))
         })
-        resultTitle = refBlock.getChildAt(0) as? TextView
+        resultTitle = refBlock.getChildAt(1) as? TextView
         resultHeading.addView(refBlock, LinearLayout.LayoutParams(0, -2, 1f))
+        resultHeading.addView(TextView(this).apply { tag = "resultCount"; textSize = ts(TypeScale.SP_BODY_SM); setTextColor(muted()) }, LinearLayout.LayoutParams(-2, -2))
         content.addView(resultHeading, LinearLayout.LayoutParams(-1, -2).apply {
             topMargin = dp(2)
         })
@@ -495,6 +508,8 @@ class MainActivity : AppCompatActivity() {
         // organism cards are lazy items after it. This avoids rendering all 293 cards up front.
         list = homeScroll
         homeScroll.adapter = HomeAdapter(content) { loadMoreCards() }
+        // Build Tools/Settings during idle time so even the first switch is fast.
+        prewarmTabPanels()
 
     }
 
@@ -515,13 +530,16 @@ class MainActivity : AppCompatActivity() {
             setPadding(0, dp(3), 0, dp(2))
         })
         texts.addView(TextView(this).apply {
-            // Per-category explanation (applyCategoryTexts); wraps instead of clipping.
             text = "Suggested starting points first."
             textSize = ts(TypeScale.SP_BODY_MD)
             setTextColor(muted())
-            setLineSpacing(0f, 1.25f)
+            maxLines = 1
+            ellipsize = android.text.TextUtils.TruncateAt.END
         })
         hero.addView(texts, LinearLayout.LayoutParams(0, -2, 1f))
+        hero.addView(smallButton("⌕ Search") { selectTab(TAB_SEARCH) }.apply {
+            contentDescription = "Search by name or symptom"
+        })
         heroEyebrow = texts.getChildAt(0) as? TextView
         heroTitle = texts.getChildAt(1) as? TextView
         heroSub = texts.getChildAt(2) as? TextView
@@ -558,8 +576,8 @@ class MainActivity : AppCompatActivity() {
 
     /** Selected Browse-by path label; hierarchy grids stay collapsed until opened (remembered). */
     internal fun browseByPath(): String {
-        if (emergencyMode) return "Emergencies · $emergencyAge" +
-            (emergencySystem?.let { " · ${systemName(it)}" } ?: "")
+        if (emergencyMode) return "$EMERGENCY_FIELD_LABEL · $emergencyAge" +
+            (emergencySystem?.takeIf { it != EMERGENCY_SYSTEM_ID }?.let { " · ${systemName(it)}" } ?: "")
         val age = kbFilters[mainCat]?.get("age")?.firstOrNull()
         val parts = when (mainCat) {
             "DRG" -> listOfNotNull(kbClassName, kbSubclassName)
@@ -578,8 +596,7 @@ class MainActivity : AppCompatActivity() {
 
     internal fun updateBrowseBy() {
         val expanded = browseByExpanded
-        // Same pattern as the Filters row below: arrow first, then the label.
-        browseByRow?.text = "${if (expanded) "▾" else "▸"}  Browse by: ${browseByPath()}"
+        browseByRow?.text = "Browse by: ${browseByPath()}  ${if (expanded) "▾" else "▸"}"
         browseByRow?.contentDescription =
             "Browse by, ${browseByPath()}. Tap to ${if (expanded) "collapse" else "expand"}."
         if (::categoryRow.isInitialized) categoryRow.visibility = if (expanded) View.VISIBLE else View.GONE
@@ -613,7 +630,7 @@ class MainActivity : AppCompatActivity() {
             }, LinearLayout.LayoutParams(-2, -2).apply { marginEnd = dp(7) })
         }
         if (emergencyMode) row.addView(TextView(this).apply {
-            text = "Emergencies keep their own order"
+            text = "$EMERGENCY_FIELD_LABEL keeps its own order"
             textSize = ts(TypeScale.SP_CAPTION)
             setTextColor(muted())
             gravity = Gravity.CENTER_VERTICAL
@@ -720,6 +737,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     internal fun showCards(items: List<HomeItem>, total: Int) {
+        findViewWithTag<TextView>(content, "resultCount")?.text = "$total ${resultNoun()}"
         updateCompareBar()
         val spanCount = homeSpan()
         val manager = homeScroll.layoutManager as? GridLayoutManager
@@ -744,7 +762,12 @@ class MainActivity : AppCompatActivity() {
     internal fun browseSpec(): KnowledgeDb.BrowseSpec {
         fun picked(type: String) = kbFilters[type].orEmpty().mapValues { it.value.toSet() }
         return when (mainCat) {
-            "CON" -> if (emergencyMode) KnowledgeDb.BrowseSpec(listOf("CON"), "", filters = picked("CON") + ("age" to setOf(emergencyAge)), entityIds = emergencyConditionIds(emergencyAge, emergencySystem)) else KnowledgeDb.BrowseSpec(listOf("CON"), "", system = kbSystem, filters = picked("CON"), sortIds = exploreSortIds())
+            // v56 problem 10: the merged field lists the deduplicated union of the
+            // curated emergencies and every emergency-system condition (subsystem
+            // drilldown narrows to one side / one body system; see
+            // mergedEmergencyConditionIds). systemEntityIds is cached and warmed
+            // by the chip-count pass, so this main-thread build does not re-query.
+            "CON" -> if (emergencyMode) KnowledgeDb.BrowseSpec(listOf("CON"), "", filters = picked("CON") + ("age" to setOf(emergencyAge)), entityIds = mergedEmergencyConditionIds(emergencyAge, knowledge()?.systemEntityIds(EMERGENCY_SYSTEM_ID).orEmpty(), emergencySystem)) else KnowledgeDb.BrowseSpec(listOf("CON"), "", system = kbSystem, filters = picked("CON"), sortIds = exploreSortIds())
             "DRG" -> KnowledgeDb.BrowseSpec(listOf("DRG"), "", classId = kbSubclass ?: kbClass, filters = picked("DRG"), sortIds = exploreSortIds())
             else -> KnowledgeDb.BrowseSpec(listOf("ORG"), "", filters = organismFilters(), sortIds = exploreSortIds())
         }
@@ -909,6 +932,8 @@ class MainActivity : AppCompatActivity() {
     }
 
     internal fun persist() {
+        // Saved-data counts on the Settings panel are now stale (v56 problem 12).
+        optionsPanelDirty = true
         getPreferences(0).edit()
             .putOrderedList("bookmarks", bookmarks)
             .putOrderedList("history", history)

@@ -94,6 +94,11 @@ internal fun MainActivity.buildNavBar(): LinearLayout {
 
 internal fun MainActivity.renderNav() {
     if (!navReady) return
+    // v56 problem 12: skip the rebuild (and its animation) when nothing the nav
+    // shows has changed — tab switches and selection changes call this often.
+    val signature = navSignature(currentTab, selectedCompare.size, dark, palette)
+    if (signature == navSignature && navBar.childCount > 0) return
+    navSignature = signature
     navBar.removeAllViews()
     TAB_DEFS.forEach { (key, icon, label) ->
         val selected = key == currentTab
@@ -144,8 +149,8 @@ internal fun MainActivity.renderNav() {
 internal fun MainActivity.selectTab(tab: String) {
     hideKeyboard()
     currentTab = tab
-    panelHolder.removeAllViews()
     if (tab == TAB_EXPLORE) {
+        panelHolder.removeAllViews()
         panelHolder.visibility = View.GONE
         homeScroll.visibility = View.VISIBLE
         // The home fast-scroll rail belongs to the Explore list only (v33).
@@ -153,7 +158,13 @@ internal fun MainActivity.selectTab(tab: String) {
     } else {
         homeScroll.visibility = View.GONE
         homeRail?.visibility = View.GONE
-        panelHolder.addView(panelFor(tab), FrameLayout.LayoutParams(-1, -1))
+        val panel = panelFor(tab)
+        // Cached panel already on screen (re-tapping the current tab): leave the
+        // view tree attached instead of detaching/reattaching a huge hierarchy.
+        if (panel.parent !== panelHolder) {
+            panelHolder.removeAllViews()
+            panelHolder.addView(panel, FrameLayout.LayoutParams(-1, -1))
+        }
         panelHolder.visibility = View.VISIBLE
     }
     renderNav()
@@ -168,8 +179,52 @@ private fun MainActivity.panelFor(tab: String): View = when (tab) {
         panel
     }
     TAB_COMPARE -> buildOmniPathPanel()
-    TAB_TOOLS -> buildClinicalModules()
-    else -> buildOptionsPanel()
+    // v56 problem 12: Tools/Settings were rebuilt on every switch (Tools
+    // re-inflates the entire scores list; Settings re-draws five page guides),
+    // which is what made transitions to/from them lag. Cache them like Search:
+    // reuse preserves scroll position and entered values; Settings rebuilds
+    // only when persist() marked its saved-data counts dirty, and buildUi()
+    // clears both caches on theme changes.
+    TAB_TOOLS -> {
+        val panel = if (tabPanelAction(toolsPanel != null, dirty = false) == TabPanelAction.REUSE) {
+            toolsPanel!!
+        } else {
+            buildClinicalModules().also { toolsPanel = it }
+        }
+        if (panel.parent !== panelHolder) (panel.parent as? ViewGroup)?.removeView(panel)
+        panel
+    }
+    else -> {
+        val panel = if (tabPanelAction(optionsPanel != null, optionsPanelDirty) == TabPanelAction.REUSE) {
+            optionsPanel!!
+        } else {
+            buildOptionsPanel().also { optionsPanel = it; optionsPanelDirty = false }
+        }
+        if (panel.parent !== panelHolder) (panel.parent as? ViewGroup)?.removeView(panel)
+        panel
+    }
+}
+
+/**
+ * Builds the Tools then Settings panels one per idle slot after the UI is up, so
+ * even the first switch to them reuses a cached panel instead of paying the full
+ * build inside the tap. Idle-only: it never competes with scrolling or typing,
+ * and each panel is built at most once per buildUi() (theme change re-arms it).
+ */
+internal fun MainActivity.prewarmTabPanels() {
+    val queue = android.os.Looper.myQueue()
+    queue.addIdleHandler {
+        if (toolsPanel == null) {
+            toolsPanel = buildClinicalModules()
+            prewarmTabPanels()
+        } else if (optionsPanel == null) {
+            // First build only: a dirty (stale-counts) panel rebuilds lazily on
+            // entry, so bookmarking repeatedly does not rebuild Settings at idle.
+            optionsPanel = buildOptionsPanel()
+            optionsPanelDirty = false
+        }
+        false
+    }
 }
 
 private const val COMPARE_SEARCH_DEBOUNCE = 220L
