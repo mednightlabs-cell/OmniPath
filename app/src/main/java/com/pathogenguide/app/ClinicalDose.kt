@@ -226,6 +226,28 @@ internal fun MainActivity.labelledBox(
     return box
 }
 
+/** Compact one-screen variant of [labelledBox] (Variant F): tighter padding, accent label. */
+internal fun MainActivity.compactBox(
+    label: String,
+    build: LinearLayout.() -> Unit
+): LinearLayout {
+    val box = LinearLayout(this).apply {
+        orientation = LinearLayout.VERTICAL
+        background = rounded(blend(surfaceSoft(), accent(), 0.06f), blend(lineColor(), accent(), 0.35f), 14)
+        setPadding(dp(11), dp(8), dp(11), dp(10))
+    }
+    box.addView(TextView(this).apply {
+        text = label
+        textSize = ts(TypeScale.SP_LABEL)
+        setTypeface(typeface, Typeface.BOLD)
+        letterSpacing = 0.09f
+        setTextColor(dosingSelectionColor())
+        setPadding(0, 0, 0, dp(6))
+    })
+    box.build()
+    return box
+}
+
 internal fun MainActivity.numField(hintText: String): EditText = EditText(this).apply {
     hint = hintText
     isSingleLine = true
@@ -416,6 +438,8 @@ private val FREQUENCY_CHOICES: List<Pair<String, DoseFrequency?>> = listOf(
     "3 times daily (every 8 hours)" to DoseFrequency(3.0, 3.0, false, "3 doses/day (every 8 hours)"),
     "4 times daily (every 6 hours)" to DoseFrequency(4.0, 4.0, false, "4 doses/day (every 6 hours)"),
     "Every 4 hours (6 doses/day)" to DoseFrequency(6.0, 6.0, false, "6 doses/day (every 4 hours)"),
+    "Every 4-6 hours PRN (when required)" to DoseFrequency(4.0, 6.0, false, "4–6 doses/day (every 4-6 hours)"),
+    "Every 6 hours PRN (when required)" to DoseFrequency(4.0, 4.0, false, "4 doses/day (every 6 hours)"),
     "Every 12 hours (2 doses/day)" to DoseFrequency(2.0, 2.0, false, "2 doses/day (every 12 hours)"),
     "Alternate days" to DoseFrequency(0.5, 0.5, false, "on alternate days (0.5 doses/day)"),
     "Once weekly" to DoseFrequency(1.0 / 7.0, 1.0 / 7.0, false, "once weekly"),
@@ -449,39 +473,49 @@ private fun manualDoseFromFields(
 }
 
 /**
- * v56 dose calculator (problems 1–8). Structure, top to bottom:
- *  1. Drug search bar at the top. Selecting a drug auto-fills population, formulation and
- *     dosage from its stored dosing lines — the only thing left to enter is weight (plus a
- *     syrup/injection concentration read off the label when none is stored).
- *  2. Population + formulation dropdowns, limited to values present in the drug's data,
- *     painted in the theme accent. Changing either auto-fills that combination's dose.
- *  3. Stored dose lines for the chosen combination (tap another to use it).
- *  4. Dosage bar: lower – upper range with a narrow unit dropdown inside its right end;
- *     units limited to those the chosen lines use. Basis + frequency recalculate.
- *  5. Weight bar with kg/g selector inside. Per-kg doses are calculated from weight and
- *     frequency — the entered mg/kg is never echoed back as the answer.
- *  6. Formulation conversion: syrup/liquid/injection → final mL; tablet/capsule → count
- *     when a strength is entered. No concentration/strength is invented.
- * Clearing the search clears every auto-filled field.
+ * Variant F — compact clinician dose calculator, one screen. Structure, top to bottom:
+ *  1. Drug search. Selecting a drug auto-fills indication, regimen, population, formulation
+ *     and dosage from its stored data; every dropdown is limited to that drug's stored values
+ *     and painted in the theme accent.
+ *  2. Indication + regimen (stored dose line) dropdowns. Stored data does not link an
+ *     indication to one regimen, so indication auto-fill works by stated population and the
+ *     screen says so.
+ *  3. Population | formulation side by side.
+ *  4. Patient: weight and/or OPTIONAL age (years/months) side by side. Weight is preferred;
+ *     age alone selects a stored age-band regimen when one exists, otherwise a per-kg dose
+ *     is calculated across an estimated weight range labelled needs-review.
+ *  5. Dosage lower–upper with unit inside the bar; basis (per dose vs per-day total) and
+ *     frequency explicit, recalculating the schedule. Typed maximums (per dose / per day /
+ *     per kg per day) are applied after the schedule is derived; uncapped vs capped and
+ *     PRN ceilings are shown in the result.
+ *  6. Formulation strength in label form ("250 mg per 5 mL", not mg/mL alone), dropdown
+ *     limited to strengths stored for the drug plus entering the label by hand. Final volume
+ *     shows exact mL and the practical measured mL (nearest 0.1 mL below 5 mL, 0.5 mL above).
+ * Clearing the search clears every auto-filled field; patient weight/age stay for the next drug.
  */
 internal fun MainActivity.fillDoseTool(body: LinearLayout) {
     body.addView(TextView(this).apply {
-        text = "Drug dose calculator"
+        text = "Dose calculator"
         textSize = ts(TypeScale.SP_ITEM_LG)
         setTypeface(typeface, Typeface.BOLD)
         setTextColor(fg())
-        setPadding(0, 0, 0, dp(4))
+        setPadding(0, 0, 0, dp(2))
     })
     body.addView(TextView(this).apply {
-        text = "Search a drug: population, formulation and dosage fill in from its stored data. " +
-            "You only add the patient's weight."
-        textSize = ts(TypeScale.SP_BODY_SM)
+        text = "Search a drug — indication, regimen and dosage fill in. Add weight and/or age."
+        textSize = ts(TypeScale.SP_CAPTION_LG)
         setTextColor(muted())
-        setLineSpacing(0f, 1.25f)
-        setPadding(0, 0, 0, dp(10))
+        setPadding(0, 0, 0, dp(8))
     })
 
-    // ── 1 · Search bar (top) with a clear button inside its right end ──
+    fun twoColumns(left: View, right: View, leftWeight: Float = 1f, rightWeight: Float = 1f): LinearLayout =
+        LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            addView(left, LinearLayout.LayoutParams(0, -2, leftWeight))
+            addView(right, LinearLayout.LayoutParams(0, -2, rightWeight).apply { marginStart = dp(7) })
+        }
+
+    // ── 1 · Search bar with a clear button inside its right end ──
     val search = EditText(this).apply {
         hint = "Search drug name…"
         isSingleLine = true
@@ -505,154 +539,199 @@ internal fun MainActivity.fillDoseTool(body: LinearLayout) {
         orientation = LinearLayout.HORIZONTAL
         gravity = Gravity.CENTER_VERTICAL
         background = roundedBtn(surfaceSoft(), blend(lineColor(), accent(), 0.45f), 12)
-        setPadding(0, dp(4), dp(4), dp(4))
-        addView(search, LinearLayout.LayoutParams(0, dp(44), 1f))
-        addView(clearSearch, LinearLayout.LayoutParams(dp(44), dp(44)))
+        setPadding(0, dp(3), dp(3), dp(3))
+        addView(search, LinearLayout.LayoutParams(0, dp(42), 1f))
+        addView(clearSearch, LinearLayout.LayoutParams(dp(42), dp(42)))
     }
-    body.addView(labelledBox("1 · SEARCH DRUG") {
-        addView(searchBar, LinearLayout.LayoutParams(-1, dp(52)))
-    }, LinearLayout.LayoutParams(-1, -2))
+    body.addView(searchBar, LinearLayout.LayoutParams(-1, dp(48)))
 
     val suggestions = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
     body.addView(suggestions, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(6) })
 
     val selected = TextView(this).apply {
         text = "No drug selected yet"
-        textSize = ts(TypeScale.SP_BODY_SM)
+        textSize = ts(TypeScale.SP_CAPTION_LG)
         setTypeface(typeface, Typeface.BOLD)
-        setTextColor(primary())
-        setPadding(0, dp(8), 0, dp(4))
+        setTextColor(dosingSelectionColor())
+        setPadding(0, dp(7), 0, dp(2))
     }
     body.addView(selected)
 
-    // ── 2 · Population + formulation, from the drug's stored lines only ──
-    val population = accentSpinnerOf(listOf("Select a drug first")).apply { isEnabled = false }
-    val formulation = accentSpinnerOf(listOf("Select a drug first")).apply { isEnabled = false }
-    val populationExplainerView = TextView(this).apply {
-        text = "Population and formulation appear here from the selected drug's stored dosing lines."
-        textSize = ts(TypeScale.SP_CAPTION_LG)
-        setTextColor(muted())
-        setLineSpacing(0f, 1.25f)
-        setPadding(0, dp(8), 0, 0)
-    }
-    body.addView(labelledBox("2 · POPULATION · FORMULATION") {
-        addView(population, LinearLayout.LayoutParams(-1, dp(50)))
-        addView(formulation, LinearLayout.LayoutParams(-1, dp(50)).apply { topMargin = dp(7) })
-        addView(populationExplainerView)
-    }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8) })
-
-    // Stored dose lines for the chosen population/formulation + special-population cautions.
-    val optionBox = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
-    body.addView(optionBox)
-    val specialBox = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
-    body.addView(specialBox)
-
-    // ── 3 · Dosage: lower – upper in one bar, narrow unit dropdown inside its right end ──
-    val low = numField("Dose").apply { isEnabled = false }
-    val high = numField("Up to").apply { isEnabled = false }
-    val unit = accentSpinnerOf(listOf("—")).apply { isEnabled = false }
-    val unitLabel = TextView(this).apply {
-        text = "Select a drug and only its stored units are offered."
+    // ── 2 · Indication + regimen, from the drug's stored data only ──
+    val indication = accentSpinnerOf(listOf("Indication — select a drug first")).apply { isEnabled = false }
+    val regimen = accentSpinnerOf(listOf("Regimen — select a drug first")).apply { isEnabled = false }
+    val indicationNote = TextView(this).apply {
+        text = "Indication and regimen appear here from the selected drug's stored data."
         textSize = ts(TypeScale.SP_CAPTION_LG)
         setTextColor(muted())
         setLineSpacing(0f, 1.22f)
-        setPadding(0, dp(8), 0, 0)
+        setPadding(0, dp(6), 0, 0)
     }
-    val basis = accentSpinnerOf(DOSE_TIMES)
-    val frequencySpinner = accentSpinnerOf(FREQUENCY_CHOICES.map { it.first })
-    body.addView(labelledBox("3 · DOSAGE (AUTO-FILLED)") {
-        addView(doseRangeInputBar(low, high, unit), LinearLayout.LayoutParams(-1, dp(50)))
-        val basisRow = LinearLayout(this@fillDoseTool).apply { orientation = LinearLayout.HORIZONTAL }
-        basisRow.addView(basis, LinearLayout.LayoutParams(0, dp(50), 0.85f))
-        basisRow.addView(frequencySpinner, LinearLayout.LayoutParams(0, dp(50), 1.6f).apply {
-            marginStart = dp(6)
-        })
-        addView(basisRow, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(7) })
-        addView(unitLabel)
+    body.addView(compactBox("INDICATION · REGIMEN (AUTO-FILLED)") {
+        addView(indication, LinearLayout.LayoutParams(-1, dp(46)))
+        addView(regimen, LinearLayout.LayoutParams(-1, dp(46)).apply { topMargin = dp(6) })
+        addView(indicationNote)
+    }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(6) })
+
+    // ── 3 · Population | formulation ──
+    val population = accentSpinnerOf(listOf("Population")).apply { isEnabled = false }
+    val formulation = accentSpinnerOf(listOf("Formulation")).apply { isEnabled = false }
+    val populationExplainerView = TextView(this).apply {
+        text = "Population and formulation come from the drug's stored dosing lines."
+        textSize = ts(TypeScale.SP_CAPTION_LG)
+        setTextColor(muted())
+        setLineSpacing(0f, 1.22f)
+        setPadding(0, dp(6), 0, 0)
+    }
+    body.addView(compactBox("POPULATION · FORMULATION") {
+        addView(twoColumns(population, formulation))
+        population.layoutParams = LinearLayout.LayoutParams(0, dp(46), 1f)
+        formulation.layoutParams = LinearLayout.LayoutParams(0, dp(46), 1f).apply { marginStart = dp(7) }
+        addView(populationExplainerView)
+    }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(7) })
+
+    // ── 4 · Patient: weight and/or optional age ──
+    val weight = numField("Weight")
+    val weightUnit = accentSpinnerOf(listOf("kg", "g"))
+    val age = numField("Age (optional)")
+    val ageUnit = accentSpinnerOf(listOf("years", "months"))
+    body.addView(compactBox("PATIENT — WEIGHT AND/OR AGE") {
+        addView(
+            twoColumns(
+                measuredInputBar(weight, weightUnit, unitWidthDp = 66),
+                measuredInputBar(age, ageUnit, unitWidthDp = 92)
+            )
+        )
         addView(TextView(this@fillDoseTool).apply {
-            text = "A stored range calculates both its lower and upper amount. Changing the " +
-                "frequency recalculates per-dose, daily-total and per-hour amounts."
+            text = "Weight is preferred. Age alone uses a stored age-band dose when the drug " +
+                "has one; otherwise a per-kg dose uses an estimated weight range, labelled needs-review."
             textSize = ts(TypeScale.SP_CAPTION_LG)
-            setTextColor(primary())
+            setTextColor(muted())
             setLineSpacing(0f, 1.22f)
             setPadding(0, dp(6), 0, 0)
         })
-    }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(10) })
+    }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(7) })
 
-    // ── 4 · Weight: the one input left after selecting a drug ──
-    val weight = numField("Patient weight")
-    val weightUnit = accentSpinnerOf(listOf("kg", "g"))
-    body.addView(labelledBox("4 · PATIENT WEIGHT", "Needed for per-kg doses; the amount is calculated from it.") {
-        addView(measuredInputBar(weight, weightUnit, unitWidthDp = 76), LinearLayout.LayoutParams(-1, dp(50)))
-    }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8) })
+    // ── 5 · Dosage lower–upper, explicit basis + frequency ──
+    val low = numField("Dose").apply { isEnabled = false }
+    val high = numField("Up to").apply { isEnabled = false }
+    val unit = accentSpinnerOf(listOf("—")).apply { isEnabled = false }
+    val basis = accentSpinnerOf(DOSE_TIMES)
+    val frequencySpinner = accentSpinnerOf(FREQUENCY_CHOICES.map { it.first })
+    body.addView(compactBox("DOSAGE — LOWER–UPPER (AUTO-FILLED)") {
+        addView(doseRangeInputBar(low, high, unit), LinearLayout.LayoutParams(-1, dp(48)))
+        val basisRow = LinearLayout(this@fillDoseTool).apply { orientation = LinearLayout.HORIZONTAL }
+        basisRow.addView(basis, LinearLayout.LayoutParams(0, dp(46), 0.9f))
+        basisRow.addView(frequencySpinner, LinearLayout.LayoutParams(0, dp(46), 1.7f).apply {
+            marginStart = dp(6)
+        })
+        addView(basisRow, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(6) })
+    }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(7) })
 
-    // ── 5 · Formulation conversion: final mL for liquids/injections, count for solids ──
-    val concentration = numField("Concentration").apply { isEnabled = false }
-    val concentrationUnit = accentSpinnerOf(listOf("mg/mL")).apply { isEnabled = false }
-    val concentrationBar = measuredInputBar(concentration, concentrationUnit, unitWidthDp = 104)
-    val strength = numField("Strength per tablet/capsule (optional)").apply { isEnabled = false }
+    // ── 6 · Formulation strength in label form ──
+    val strengthChoice = accentSpinnerOf(listOf("Strength — select a drug first")).apply { isEnabled = false }
+    val concentration = numField("Amount").apply { isEnabled = false }
+    val concentrationUnit = accentSpinnerOf(listOf("mg")).apply { isEnabled = false }
+    val concentrationPerVolume = numField("per mL").apply { isEnabled = false }
+    val concentrationRow = LinearLayout(this).apply {
+        orientation = LinearLayout.HORIZONTAL
+        gravity = Gravity.CENTER_VERTICAL
+        background = roundedBtn(surfaceSoft(), lineColor(), 12)
+        setPadding(0, dp(3), dp(3), dp(3))
+        concentration.background = transparentBackground()
+        concentration.setPadding(dp(12), 0, dp(4), 0)
+        concentrationPerVolume.background = transparentBackground()
+        concentrationPerVolume.setPadding(dp(4), 0, dp(4), 0)
+        addView(concentration, LinearLayout.LayoutParams(0, dp(42), 1f))
+        addView(concentrationUnit, LinearLayout.LayoutParams(dp(76), dp(42)))
+        addView(TextView(this@fillDoseTool).apply {
+            text = "per"
+            textSize = ts(TypeScale.SP_BODY_SM)
+            setTypeface(typeface, Typeface.BOLD)
+            setTextColor(dosingSelectionColor())
+            gravity = Gravity.CENTER
+        }, LinearLayout.LayoutParams(dp(36), dp(42)))
+        addView(concentrationPerVolume, LinearLayout.LayoutParams(0, dp(42), 0.7f))
+        addView(TextView(this@fillDoseTool).apply {
+            text = "mL"
+            textSize = ts(TypeScale.SP_BODY_SM)
+            setTypeface(typeface, Typeface.BOLD)
+            setTextColor(dosingSelectionColor())
+            gravity = Gravity.CENTER
+        }, LinearLayout.LayoutParams(dp(34), dp(42)))
+    }
+    val strength = numField("Strength per tablet/capsule").apply { isEnabled = false }
     val strengthUnit = accentSpinnerOf(listOf("mg")).apply { isEnabled = false }
     val strengthBar = measuredInputBar(strength, strengthUnit, unitWidthDp = 76)
     val conversionNote = TextView(this).apply {
-        text = "Select a drug: its formulation and conversion appear here."
+        text = "Select a drug: its formulation strength appears here, in label form."
         textSize = ts(TypeScale.SP_CAPTION_LG)
         setTextColor(muted())
-        setLineSpacing(0f, 1.25f)
-        setPadding(0, dp(8), 0, 0)
+        setLineSpacing(0f, 1.22f)
+        setPadding(0, dp(6), 0, 0)
     }
-    body.addView(labelledBox("5 · FORMULATION — FINAL AMOUNT") {
-        addView(concentrationBar, LinearLayout.LayoutParams(-1, dp(50)))
-        addView(strengthBar, LinearLayout.LayoutParams(-1, dp(50)))
+    body.addView(compactBox("FORMULATION STRENGTH — AS ON THE LABEL") {
+        addView(strengthChoice, LinearLayout.LayoutParams(-1, dp(46)))
+        addView(concentrationRow, LinearLayout.LayoutParams(-1, dp(48)).apply { topMargin = dp(6) })
+        addView(strengthBar, LinearLayout.LayoutParams(-1, dp(48)).apply { topMargin = dp(6) })
         addView(conversionNote)
-    }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8) })
-    concentrationBar.visibility = View.GONE
+    }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(7) })
+    concentrationRow.visibility = View.GONE
     strengthBar.visibility = View.GONE
 
     val panel = resultPanel()
-    body.addView(panel.view, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(12) })
+    body.addView(panel.view, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(10) })
+
+    // Special-population stored cautions sit under the result, keeping the inputs one screen.
+    val specialBox = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+    body.addView(specialBox)
 
     // ── State ──
     var chosenDrug: KnowledgeDb.Row? = null
     var chosenSections: List<KnowledgeDb.Section> = emptyList()
     var doseLines: List<DrugDoseLine> = emptyList()
+    var indications: List<DrugIndication> = emptyList()
     var picked: DrugDoseLine? = null
     var searchJob: Job? = null
     var settingText = false
-    // Last values the spinners were set to programmatically, so their listeners only react
-    // to real user changes (Android also fires them for programmatic selections).
     var lastPopulation: String? = null
     var lastFormulation: String? = null
+    var lastIndication: String? = null
+    var lastRegimenLabel: String? = null
     var lastUnit: String? = null
     var lastWeightUnit = "kg"
+    var lastAgeUnit = "years"
     var lastConcentrationUnit = "mg"
     var lastBasis: String? = null
     var lastFrequency: String? = null
+    var strengthOptions: List<LabelStrength> = emptyList()
+    var lastStrengthChoice: String? = null
 
     fun populationSelection(): String? = population.selectedItem?.toString()
     fun formulationSelection(): String? = formulation.selectedItem?.toString()
     fun isSpecialPopulation(sel: String?): Boolean =
         sel != null && (sel.startsWith("Renal impairment") || sel.startsWith("Pregnancy"))
-    /** Stored population to filter by; null in the renal/pregnancy cautions view. */
     fun storedPopulation(): String? =
         populationSelection()?.takeIf { it in populationsPresent(doseLines) }
     fun currentLines(): List<DrugDoseLine> =
         doseLinesFor(doseLines, storedPopulation(), formulationSelection())
+    fun patientWeightKg(): Double? = weightInKg(weight.text.toString().toDoubleOrNull(), lastWeightUnit)
+    fun patientAgeMonths(): Double? = ageInMonths(age.text.toString().toDoubleOrNull(), lastAgeUnit)
 
     fun rangeText(range: AmountRange): String =
         if (range.high == null || range.high == range.low) fmtVal(range.low)
         else "${fmtVal(range.low)} – ${fmtVal(range.high)}"
 
-    fun showDoseResult(calc: DoseCalc) {
-        val warnings = calc.warnings.toMutableList()
+    fun showDoseResult(calc: DoseCalc, extraWarnings: List<String> = emptyList()) {
+        val warnings = (extraWarnings + calc.warnings).distinct().toMutableList()
         when {
             populationSelection()?.startsWith("Renal impairment") == true -> warnings.add(
-                "Renal impairment: this amount is NOT renal-adjusted. No renal dose adjustment is stored for this drug — check eGFR/CrCl, the stored renal cautions above and the local formulary."
+                "Renal impairment: this amount is NOT renal-adjusted. No renal dose adjustment is stored for this drug — check eGFR/CrCl, the stored renal cautions below and the local formulary."
             )
             populationSelection()?.startsWith("Pregnancy") == true -> warnings.add(
-                "Pregnancy / lactation: this amount is NOT adjusted for pregnancy. Check the stored pregnancy text above and local guidance."
+                "Pregnancy / lactation: this amount is NOT adjusted for pregnancy. Check the stored pregnancy text below and local guidance."
             )
         }
-        // Formulation conversion from the CALCULATED amount (weight/frequency applied).
         var headline = calc.headline
         val rows = calc.rows.toMutableList()
         val line = picked
@@ -662,50 +741,75 @@ internal fun MainActivity.fillDoseTool(body: LinearLayout) {
             val insertAt = if (rows.isNotEmpty() && rows.last().first == "Stored") rows.size - 1 else rows.size
             when (formulationKind(line.formulation, line.route)) {
                 FormulationKind.LIQUID, FormulationKind.INJECTION -> {
-                    val conc = concentration.text.toString().toDoubleOrNull()
-                    val volume = volumeMlForDose(amount, calc.unit, conc, lastConcentrationUnit)
-                    if (volume != null) {
-                        rows.add(insertAt, "Final volume" to "${rangeText(volume)} mL $perWhat")
-                        if (calc.perDose != null) headline += "  =  ${rangeText(volume)} mL"
-                    } else if (conc == null) {
+                    val labelAmount = concentration.text.toString().toDoubleOrNull()
+                    val perVolume = concentrationPerVolume.text.toString().toDoubleOrNull()
+                    val concPerMl = if (labelAmount != null && perVolume != null && perVolume > 0) {
+                        labelAmount / perVolume
+                    } else null
+                    val volume = volumeMlForDose(amount, calc.unit, concPerMl, lastConcentrationUnit)
+                    if (volume != null && labelAmount != null && perVolume != null && concPerMl != null) {
+                        val labelStrength = LabelStrength(labelAmount, lastConcentrationUnit, perVolume)
+                        rows.add(insertAt, "Label strength" to labelStrength.label)
+                        val (practicalLow, practicalHigh) = practicalVolumeRange(volume)
+                        val exactText = rangeText(volume)
+                        val practicalText = if (practicalHigh == null) fmtVal(practicalLow.practicalMl)
+                        else "${fmtVal(practicalLow.practicalMl)} – ${fmtVal(practicalHigh.practicalMl)}"
+                        rows.add(
+                            insertAt + 1, "Final volume" to
+                                "exact $exactText mL → measure $practicalText mL $perWhat " +
+                                "(nearest ${fmtVal(practicalLow.stepMl)} mL${if (practicalHigh != null && practicalHigh.stepMl != practicalLow.stepMl) " / ${fmtVal(practicalHigh.stepMl)} mL" else ""})"
+                        )
+                        val deliveredLow = practicalLow.practicalMl * concPerMl
+                        val delivered = convertAmountUnit(deliveredLow, lastConcentrationUnit, calc.unit)
+                        if (delivered != null) {
+                            val deliveredHigh = practicalHigh?.let {
+                                convertAmountUnit(it.practicalMl * concPerMl, lastConcentrationUnit, calc.unit)
+                            }
+                            rows.add(
+                                insertAt + 2, "Measured volume gives" to
+                                    doseAmountText(delivered, calc.unit) +
+                                    (deliveredHigh?.let { " – ${doseAmountText(it, calc.unit)}" } ?: "") + " $perWhat"
+                            )
+                        }
+                        if (calc.perDose != null) headline += "  =  measure $practicalText mL"
+                    } else if (labelAmount == null || perVolume == null) {
                         warnings.add(
-                            "Enter the concentration from the ${if (formulationKind(line.formulation, line.route) == FormulationKind.LIQUID) "bottle" else "vial"} label to get the final mL — no concentration is stored for this drug, so none is assumed."
+                            "Enter the label strength as printed (e.g. 250 mg per 5 mL) to get the final mL — no concentration is stored for this drug, so none is assumed."
                         )
                     } else {
-                        warnings.add("That concentration unit cannot convert to ${calc.unit}; check the concentration against the label.")
+                        warnings.add("That concentration unit cannot convert to ${calc.unit}; check the label strength against the bottle/vial.")
                     }
                 }
                 FormulationKind.TABLET, FormulationKind.CAPSULE -> {
                     val per = strength.text.toString().toDoubleOrNull()
                     val count = countForDose(amount, calc.unit, per, strengthUnit.selectedItem?.toString() ?: calc.unit)
-                    if (count != null) {
+                    if (count != null && per != null) {
                         val noun = if (formulationKind(line.formulation, line.route) == FormulationKind.TABLET) "Tablets" else "Capsules"
-                        rows.add(insertAt, noun to "${rangeText(count)} $perWhat")
+                        rows.add(
+                            insertAt, noun to
+                                "${rangeText(count)} $perWhat at ${fmtVal(per)} ${strengthUnit.selectedItem} each"
+                        )
+                        val fractional = listOfNotNull(count.low, count.high).any { it % 1.0 != 0.0 }
+                        if (fractional) {
+                            warnings.add("Fractional $noun: only split a tablet if it is scored and local guidance allows; otherwise use a strength/formulation that gives a whole number.")
+                        }
                     }
                 }
                 FormulationKind.OTHER -> Unit
             }
         }
+        val note = "Arithmetic only. Confirm indication, age, renal/hepatic function, pregnancy, maximum dose and local formulary before prescribing."
         if (rows.isEmpty()) {
-            panel.show(
-                headline, calc.detail,
-                if (warnings.isEmpty()) "Arithmetic only. Confirm indication, age, renal/hepatic function, pregnancy, maximum dose and local formulary before prescribing."
-                else warnings.joinToString("\n"),
-                calc.formula
-            )
+            panel.show(headline, calc.detail, if (warnings.isEmpty()) note else warnings.joinToString("\n"), calc.formula)
         } else {
-            panel.showRows(
-                headline, rows, warnings,
-                "Arithmetic only. Confirm indication, age, renal/hepatic function, pregnancy, maximum dose and local formulary before prescribing.",
-                calc.formula
-            )
+            panel.showRows(headline, rows, warnings, note, calc.formula)
         }
     }
 
     fun calculate() {
         val line = picked
         if (line == null) {
-            panel.show("Select a drug", "Search at the top and select a drug; its population, formulation and dosage fill in automatically.")
+            panel.show("Select a drug", "Search at the top and select a drug; indication, regimen and dosage fill in automatically.")
             return
         }
         if (!line.computable && low.text.isNullOrBlank()) {
@@ -717,9 +821,8 @@ internal fun MainActivity.fillDoseTool(body: LinearLayout) {
             )
             return
         }
-        val w = weightInKg(weight.text.toString().toDoubleOrNull(), lastWeightUnit)
-        val chosenFrequency = FREQUENCY_CHOICES[frequencySpinner.selectedItemPosition.coerceIn(FREQUENCY_CHOICES.indices)].second
-            ?: line.parsed.frequency
+        val frequencyChoice = FREQUENCY_CHOICES[frequencySpinner.selectedItemPosition.coerceIn(FREQUENCY_CHOICES.indices)]
+        val chosenFrequency = frequencyChoice.second ?: line.parsed.frequency
         val manual = manualDoseFromFields(
             low.text.toString().toDoubleOrNull(),
             high.text.toString().toDoubleOrNull(),
@@ -728,34 +831,39 @@ internal fun MainActivity.fillDoseTool(body: LinearLayout) {
             chosenFrequency
         )
         if (manual == null) {
-            // Mid-typing / cleared dose: hide rather than echoing or erroring.
             panel.hide()
             return
         }
-        // A manually edited amount keeps the picked line's stated maximum and needs-review flag.
+        // A manually edited amount keeps the picked line's typed maximums and PRN flag.
         val parsed = manual.copy(
             max = line.parsed.max, maxUnit = line.parsed.maxUnit,
+            caps = line.parsed.effectiveCaps,
+            prn = line.parsed.prn || frequencyChoice.first.contains("PRN"),
             needsReview = line.parsed.needsReview,
             original = manual.original + "  (stored line: " + line.parsed.original + ")"
         )
-        showDoseResult(calculateStoredDose(parsed, w))
+        val result = calculateWithOptionalAge(
+            parsed, patientWeightKg(), patientAgeMonths(),
+            population = populationSelection().orEmpty(), storedAgeBand = line.ageBand
+        )
+        showDoseResult(result.calc, result.warnings)
     }
 
-    /** Applies an auto-fill (or the cleared state) to the dosage/conversion fields. */
     var lastConversionFormulation: String? = null
 
     fun applyAutoFill(fill: DoseAutoFill, line: DrugDoseLine?) {
-        // A concentration/strength read off the label survives switching dose lines within
-        // the same formulation; clearing the drug (line == null) always clears it.
         val sameFormulation = line != null && fill.formulationLabel == lastConversionFormulation
         val keptConcentration = if (sameFormulation && fill.concentrationText.isBlank())
             concentration.text.toString() else fill.concentrationText
+        val keptPerVolume = if (sameFormulation && fill.concentrationPerVolumeText.isBlank())
+            concentrationPerVolume.text.toString() else fill.concentrationPerVolumeText
         val keptStrength = if (sameFormulation) strength.text.toString() else ""
         lastConversionFormulation = line?.formulationLabel
         settingText = true
         low.setText(fill.lowText)
         high.setText(fill.highText)
         concentration.setText(keptConcentration)
+        concentrationPerVolume.setText(keptPerVolume)
         strength.setText(keptStrength)
         settingText = false
         low.isEnabled = fill.computable
@@ -772,12 +880,6 @@ internal fun MainActivity.fillDoseTool(body: LinearLayout) {
             unit.isEnabled = true
             lastUnit = units[idx]
         }
-        val drugName = chosenDrug?.name
-        unitLabel.text = when {
-            drugName == null -> "Select a drug and only its stored units are offered."
-            units.isEmpty() -> "No computable stored dose for this population/formulation; the stored text is shown verbatim."
-            else -> "Units from $drugName's stored ${fill.formulationLabel} doses only: ${units.joinToString(", ")}."
-        }
 
         val basisIdx = DOSE_TIMES.indexOf(fill.basisLabel).takeIf { it >= 0 } ?: 0
         basis.setSelection(basisIdx)
@@ -788,10 +890,32 @@ internal fun MainActivity.fillDoseTool(body: LinearLayout) {
         setAccentItems(frequencySpinner, freqLabels, 0)
         lastFrequency = freqLabels[0]
 
-        // Conversion box follows the formulation kind; concentration/strength units are
-        // limited to the dose unit (plus a stored concentration unit when one exists).
+        // Strength dropdown: only strengths stored for this drug/formulation, plus the label.
         val kind = line?.let { formulationKind(it.formulation, it.route) } ?: FormulationKind.OTHER
         val doseBaseUnit = fill.unit.substringBefore("/").ifBlank { "mg" }
+        strengthOptions = storedLabelStrengths(doseLines).filter { option ->
+            when (kind) {
+                FormulationKind.LIQUID, FormulationKind.INJECTION -> option.perVolumeMl != null
+                FormulationKind.TABLET, FormulationKind.CAPSULE -> option.perVolumeMl == null
+                FormulationKind.OTHER -> false
+            }
+        }
+        val strengthLabels = strengthOptions.map { it.label } +
+            if (kind == FormulationKind.LIQUID || kind == FormulationKind.INJECTION) {
+                "Enter label strength by hand…"
+            } else {
+                "Enter pack strength by hand…"
+            }
+        val matchingStrength = strengthOptions.indexOfFirst { option ->
+            option.unit == fill.concentrationUnit &&
+                fmtFieldVal(option.amount) == fill.concentrationText &&
+                option.perVolumeMl?.let { fmtFieldVal(it) } == fill.concentrationPerVolumeText
+        }
+        val strengthIdx = if (matchingStrength >= 0) matchingStrength else strengthLabels.lastIndex
+        setAccentItems(strengthChoice, strengthLabels, strengthIdx)
+        strengthChoice.isEnabled = line != null && kind != FormulationKind.OTHER
+        lastStrengthChoice = strengthLabels[strengthIdx]
+
         val concUnits = listOf(
             doseBaseUnit, fill.concentrationUnit,
             if (keptConcentration.isNotBlank()) lastConcentrationUnit else ""
@@ -799,34 +923,33 @@ internal fun MainActivity.fillDoseTool(body: LinearLayout) {
         val concIdx = concUnits.indexOf(
             fill.concentrationUnit.ifBlank { if (keptConcentration.isNotBlank()) lastConcentrationUnit else doseBaseUnit }
         ).takeIf { it >= 0 } ?: 0
-        setAccentItems(concentrationUnit, concUnits.map { "$it/mL" }, concIdx)
+        setAccentItems(concentrationUnit, concUnits, concIdx)
         lastConcentrationUnit = concUnits[concIdx]
         setAccentItems(strengthUnit, listOf(doseBaseUnit), 0)
 
-        concentrationBar.visibility =
+        concentrationRow.visibility =
             if (kind == FormulationKind.LIQUID || kind == FormulationKind.INJECTION) View.VISIBLE else View.GONE
         strengthBar.visibility =
             if (kind == FormulationKind.TABLET || kind == FormulationKind.CAPSULE) View.VISIBLE else View.GONE
-        concentration.isEnabled = concentrationBar.visibility == View.VISIBLE
+        concentration.isEnabled = concentrationRow.visibility == View.VISIBLE
         concentrationUnit.isEnabled = concentration.isEnabled
+        concentrationPerVolume.isEnabled = concentration.isEnabled
         strength.isEnabled = strengthBar.visibility == View.VISIBLE
         strengthUnit.isEnabled = strength.isEnabled
         conversionNote.text = when {
-            line == null -> "Select a drug: its formulation and conversion appear here."
+            line == null -> "Select a drug: its formulation strength appears here, in label form."
             kind == FormulationKind.LIQUID ->
-                "Syrup/liquid (${line.formulationLabel}): final mL = calculated dose ÷ concentration. " +
-                    if (fill.concentrationText.isNotBlank()) "Concentration auto-filled from the stored text."
-                    else "No concentration is stored for this drug — enter it from the bottle label (e.g. 250 mg/5 mL is entered as 50 mg/mL); it is kept while you switch dose lines."
+                "Syrup/liquid (${line.formulationLabel}): enter the strength as printed, e.g. 250 mg per 5 mL. " +
+                    if (fill.concentrationLabel.isNotBlank()) "Stored strength auto-filled: ${fill.concentrationLabel}."
+                    else "No strength is stored for this drug — read it off the bottle; it is kept while you switch regimens."
             kind == FormulationKind.INJECTION ->
-                "Injection (${line.formulationLabel}): final mL = calculated dose ÷ concentration. " +
-                    if (fill.concentrationText.isNotBlank()) "Concentration auto-filled from the stored text."
-                    else "No concentration is stored for this drug — enter it from the vial/ampoule label."
+                "Injection (${line.formulationLabel}): enter the vial strength as printed, e.g. 250 mg per 5 mL. " +
+                    if (fill.concentrationLabel.isNotBlank()) "Stored strength auto-filled: ${fill.concentrationLabel}."
+                    else "No strength is stored for this drug — read it off the vial/ampoule."
             kind == FormulationKind.TABLET ->
-                "Tablets (${line.formulationLabel}): the calculated dose amount is the answer. " +
-                    "Optionally enter the strength per tablet from the pack to also get a tablet count — strength is not stored."
+                "Tablets (${line.formulationLabel}): optionally enter the strength per tablet from the pack for a tablet count — strength is not stored."
             kind == FormulationKind.CAPSULE ->
-                "Capsules (${line.formulationLabel}): the calculated dose amount is the answer. " +
-                    "Optionally enter the strength per capsule from the pack to also get a capsule count — strength is not stored."
+                "Capsules (${line.formulationLabel}): optionally enter the strength per capsule from the pack for a capsule count — strength is not stored."
             else -> "No volume/tablet conversion for ${line.formulationLabel}; the calculated dose amount is shown as stored."
         }
     }
@@ -839,13 +962,13 @@ internal fun MainActivity.fillDoseTool(body: LinearLayout) {
         val pairs = chosenSections.map { it.heading to it.body }
         val lines = if (renal) renalCautionLines(pairs) else pregnancyCautionLines(pairs)
         val title = if (renal) "RENAL IMPAIRMENT — STORED TEXT" else "PREGNANCY / LACTATION — STORED TEXT"
-        specialBox.addView(labelledBox(title) {
+        specialBox.addView(compactBox(title) {
             if (lines.isEmpty()) {
                 addView(TextView(this@fillDoseTool).apply {
                     text = if (renal) {
-                        "No renal dose adjustment or renal caution is stored for this drug. The dose lines above are the age-group doses and are NOT renal-adjusted — check eGFR/CrCl and the local formulary before prescribing."
+                        "No renal dose adjustment or renal caution is stored for this drug. The dose above is the age-group dose and is NOT renal-adjusted — check eGFR/CrCl and the local formulary before prescribing."
                     } else {
-                        "No pregnancy or breastfeeding text is stored for this drug. The dose lines above are NOT adjusted for pregnancy — check local guidance."
+                        "No pregnancy or breastfeeding text is stored for this drug. The dose above is NOT adjusted for pregnancy — check local guidance."
                     }
                     textSize = ts(TypeScale.SP_BODY_SM)
                     setTextColor(dottedColor())
@@ -863,7 +986,7 @@ internal fun MainActivity.fillDoseTool(body: LinearLayout) {
                     })
                 }
                 addView(TextView(this@fillDoseTool).apply {
-                    text = "Stored text only — no adjustment percentage is calculated. The dose lines above are not adjusted for this population."
+                    text = "Stored text only — no adjustment percentage is calculated. The dose above is not adjusted for this population."
                     textSize = ts(TypeScale.SP_CAPTION_LG)
                     setTextColor(dottedColor())
                     setLineSpacing(0f, 1.22f)
@@ -873,78 +996,30 @@ internal fun MainActivity.fillDoseTool(body: LinearLayout) {
         }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(10) })
     }
 
-    // Assigned below, after renderOptions/refreshFormulations: the three call each other.
     lateinit var fillFromLine: (DrugDoseLine, Boolean) -> Unit
 
+    /** Regimen dropdown = stored dose lines for the chosen population/formulation. */
     fun renderOptions() {
-        optionBox.removeAllViews()
-        if (chosenDrug == null) return
         val opts = currentLines()
-        if (opts.isEmpty()) {
-            optionBox.addView(TextView(this).apply {
-                text = "No dosing text is shipped for this drug/population/formulation. Use the entity page and local formulary."
-                textSize = ts(TypeScale.SP_BODY_SM)
-                setTextColor(muted())
-                setPadding(0, dp(8), 0, dp(8))
-            })
-            renderSpecial()
-            return
-        }
-        val sel = populationSelection()
-        optionBox.addView(TextView(this).apply {
-            text = when {
-                sel?.startsWith("Renal impairment") == true ->
-                    "STORED DOSE LINES  (age-group doses — NOT renal-adjusted)"
-                sel?.startsWith("Pregnancy") == true ->
-                    "STORED DOSE LINES  (age-group doses — NOT adjusted for pregnancy)"
-                else -> "STORED DOSE LINES — $sel · ${formulationSelection()}"
+        if (chosenDrug == null || opts.isEmpty()) {
+            setAccentItems(regimen, listOf("Regimen — no stored dosing for this selection"))
+            regimen.isEnabled = false
+            lastRegimenLabel = null
+        } else {
+            val labels = opts.map { opt ->
+                opt.text.replace("{{", "").replace("}}", "") +
+                    (opt.ageBand?.let { "  · age ${it.label}" } ?: "") +
+                    (if (opt.parsed.prn) "  · PRN" else "") +
+                    (if (!opt.computable) "  · stored text only" else "")
             }
-            textSize = ts(TypeScale.SP_LABEL)
-            setTypeface(typeface, Typeface.BOLD)
-            setTextColor(primary())
-            setPadding(0, dp(9), 0, dp(5))
-        })
-        opts.take(12).forEach { opt ->
-            val isPicked = opt == picked
-            optionBox.addView(TextView(this).apply {
-                val freqText = opt.parsed.frequency?.let { "  ·  ${it.label}" }.orEmpty()
-                text = when (opt.parsed.kind) {
-                    StoredDoseKind.PARSED -> opt.label + freqText
-                    StoredDoseKind.RANGE -> opt.label + "  · range" + freqText
-                    StoredDoseKind.NOT_PARSED -> opt.label + "  · stored text only"
-                }
-                textSize = ts(TypeScale.SP_BODY_SM)
-                setTypeface(typeface, if (isPicked) Typeface.BOLD else Typeface.NORMAL)
-                setTextColor(
-                    when {
-                        isPicked -> dosingSelectionColor()
-                        opt.parsed.needsReview -> dottedColor()
-                        else -> fg()
-                    }
-                )
-                background = rounded(
-                    if (isPicked) blend(surfaceSoft(), accent(), if (dark) 0.20f else 0.24f) else cardBg(),
-                    if (isPicked) accent() else lineColor(), 11, if (isPicked) 2 else 1
-                )
-                foreground = selectableOverlay()
-                minHeight = dp(42)
-                gravity = Gravity.CENTER_VERTICAL
-                setPadding(dp(12), dp(8), dp(12), dp(8))
-                setOnClickListener { fillFromLine(opt, false) }
-            }, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(5) })
-        }
-        if (opts.size > 12) {
-            optionBox.addView(TextView(this).apply {
-                text = "+ ${opts.size - 12} more stored lines on the drug page."
-                textSize = ts(TypeScale.SP_CAPTION_LG)
-                setTextColor(muted())
-                setPadding(0, dp(2), 0, dp(6))
-            })
+            val idx = opts.indexOf(picked).takeIf { it >= 0 } ?: 0
+            setAccentItems(regimen, labels, idx)
+            regimen.isEnabled = true
+            lastRegimenLabel = labels[idx]
         }
         renderSpecial()
     }
 
-    /** Formulation options for the current population, limited to the drug's stored lines. */
     fun refreshFormulations(selectFormulation: String? = null) {
         val forms = formulationsPresent(doseLines, storedPopulation())
         if (forms.isEmpty()) {
@@ -959,7 +1034,6 @@ internal fun MainActivity.fillDoseTool(body: LinearLayout) {
         lastFormulation = forms[idx]
     }
 
-    /** Auto-fills every field from [line]; optionally moves the population/formulation spinners. */
     fillFromLine = { line, updateSpinners ->
         picked = line
         if (updateSpinners) {
@@ -971,31 +1045,36 @@ internal fun MainActivity.fillDoseTool(body: LinearLayout) {
             }
             refreshFormulations(selectFormulation = line.formulationLabel)
         }
-        populationExplainerView.text = populationExplainer(populationSelection().orEmpty())
+        populationExplainerView.text = populationExplainer(populationSelection().orEmpty()) +
+            (line.ageBand?.let { " Stored age band: ${it.label}." } ?: "")
         applyAutoFill(doseAutoFillFor(line), line)
         renderOptions()
         calculate()
     }
 
-    /** v56 #7: clearing the search clears the drug and every auto-filled field. */
     fun clearAllAutoFilled() {
         chosenDrug = null
         chosenSections = emptyList()
         doseLines = emptyList()
+        indications = emptyList()
         picked = null
         suggestions.removeAllViews()
-        optionBox.removeAllViews()
         specialBox.removeAllViews()
         selected.text = "No drug selected yet"
-        setAccentItems(population, listOf("Select a drug first"))
+        setAccentItems(indication, listOf("Indication — select a drug first"))
+        indication.isEnabled = false
+        lastIndication = null
+        indicationNote.text = "Indication and regimen appear here from the selected drug's stored data."
+        setAccentItems(population, listOf("Population"))
         population.isEnabled = false
         lastPopulation = null
-        setAccentItems(formulation, listOf("Select a drug first"))
+        setAccentItems(formulation, listOf("Formulation"))
         formulation.isEnabled = false
         lastFormulation = null
         populationExplainerView.text =
-            "Population and formulation appear here from the selected drug's stored dosing lines."
+            "Population and formulation come from the drug's stored dosing lines."
         applyAutoFill(clearedDoseAutoFill(), null)
+        renderOptions()
         panel.hide()
     }
 
@@ -1011,9 +1090,26 @@ internal fun MainActivity.fillDoseTool(body: LinearLayout) {
         hideKeyboard()
         lifecycleScope.launch {
             val sections = withContext(Dispatchers.IO) { knowledge()?.allSections(row.id).orEmpty() }
-            if (chosenDrug?.id != row.id) return@launch // cleared/replaced while loading
+            if (chosenDrug?.id != row.id) return@launch
             chosenSections = sections
-            doseLines = parseDrugDoseLines(sections.map { it.heading to it.body })
+            val pairs = sections.map { it.heading to it.body }
+            doseLines = parseDrugDoseLines(pairs)
+            indications = parseIndications(pairs)
+            if (indications.isEmpty()) {
+                setAccentItems(indication, listOf("Indication — none stored for this drug"))
+                indication.isEnabled = false
+                lastIndication = null
+                indicationNote.text = "No indication is stored for this drug; the regimen below is its stored dosing."
+            } else {
+                val labels = indications.map {
+                    it.label + if (it.population.isNotBlank()) " (${it.population})" else ""
+                }
+                setAccentItems(indication, labels, 0)
+                indication.isEnabled = true
+                lastIndication = labels[0]
+                indicationNote.text =
+                    "Stored data does not link an indication to one regimen, so the regimen auto-fills by the indication's stated population — verify it fits the indication."
+            }
             val pops = populationsPresent(doseLines) + listOf(
                 "Renal impairment — cautions only",
                 "Pregnancy / lactation — cautions only"
@@ -1021,7 +1117,12 @@ internal fun MainActivity.fillDoseTool(body: LinearLayout) {
             setAccentItems(population, pops, 0)
             population.isEnabled = doseLines.isNotEmpty()
             lastPopulation = pops.firstOrNull()
-            val default = defaultDoseLine(doseLines)
+            // Age already entered (no weight): a stored age band wins over the default.
+            val ageMonths = patientAgeMonths()
+            val ageBandLine = if (patientWeightKg() == null && ageMonths != null) {
+                selectAgeBandLine(doseLines, ageMonths)
+            } else null
+            val default = ageBandLine ?: defaultDoseLineForIndication(doseLines, indications.firstOrNull())
             if (default == null) {
                 selected.text = "${row.name} — no dosing text shipped for this drug"
                 refreshFormulations()
@@ -1032,7 +1133,7 @@ internal fun MainActivity.fillDoseTool(body: LinearLayout) {
                     "No dosing lines are shipped for ${row.name}. Use the entity page and local formulary; no dose is invented here."
                 )
             } else {
-                selected.text = "${row.name} — auto-filled from stored data; add weight"
+                selected.text = "${row.name} — auto-filled; add weight and/or age"
                 fillFromLine(default, true)
             }
         }
@@ -1065,6 +1166,25 @@ internal fun MainActivity.fillDoseTool(body: LinearLayout) {
     }
 
     // ── Listeners ──
+    indication.onItemSelectedListener = object : android.widget.AdapterView.OnItemSelectedListener {
+        override fun onItemSelected(parent: android.widget.AdapterView<*>?, view: View?, position: Int, id: Long) {
+            val sel = indication.selectedItem?.toString() ?: return
+            if (sel == lastIndication || chosenDrug == null) return
+            lastIndication = sel
+            val chosen = indications.getOrNull(position)
+            defaultDoseLineForIndication(doseLines, chosen)?.let { fillFromLine(it, true) }
+        }
+        override fun onNothingSelected(parent: android.widget.AdapterView<*>?) {}
+    }
+    regimen.onItemSelectedListener = object : android.widget.AdapterView.OnItemSelectedListener {
+        override fun onItemSelected(parent: android.widget.AdapterView<*>?, view: View?, position: Int, id: Long) {
+            val sel = regimen.selectedItem?.toString() ?: return
+            if (sel == lastRegimenLabel || chosenDrug == null) return
+            lastRegimenLabel = sel
+            currentLines().getOrNull(position)?.let { fillFromLine(it, false) }
+        }
+        override fun onNothingSelected(parent: android.widget.AdapterView<*>?) {}
+    }
     population.onItemSelectedListener = object : android.widget.AdapterView.OnItemSelectedListener {
         override fun onItemSelected(parent: android.widget.AdapterView<*>?, view: View?, position: Int, id: Long) {
             val sel = populationSelection() ?: return
@@ -1087,15 +1207,37 @@ internal fun MainActivity.fillDoseTool(body: LinearLayout) {
         }
         override fun onNothingSelected(parent: android.widget.AdapterView<*>?) {}
     }
+    strengthChoice.onItemSelectedListener = object : android.widget.AdapterView.OnItemSelectedListener {
+        override fun onItemSelected(parent: android.widget.AdapterView<*>?, view: View?, position: Int, id: Long) {
+            val sel = strengthChoice.selectedItem?.toString() ?: return
+            if (sel == lastStrengthChoice) return
+            lastStrengthChoice = sel
+            val option = strengthOptions.getOrNull(position) ?: return // "enter by hand" keeps fields
+            settingText = true
+            if (option.perVolumeMl != null) {
+                concentration.setText(fmtFieldVal(option.amount))
+                concentrationPerVolume.setText(fmtFieldVal(option.perVolumeMl))
+                val units = (0 until concentrationUnit.adapter.count)
+                    .map { concentrationUnit.adapter.getItem(it).toString() }
+                val idx = units.indexOf(option.unit)
+                if (idx >= 0) {
+                    lastConcentrationUnit = option.unit
+                    concentrationUnit.setSelection(idx)
+                }
+            } else {
+                strength.setText(fmtFieldVal(option.amount))
+            }
+            settingText = false
+            if (picked != null) calculate()
+        }
+        override fun onNothingSelected(parent: android.widget.AdapterView<*>?) {}
+    }
     unit.onItemSelectedListener = object : android.widget.AdapterView.OnItemSelectedListener {
         override fun onItemSelected(parent: android.widget.AdapterView<*>?, view: View?, position: Int, id: Long) {
             val sel = unit.selectedItem?.toString() ?: return
             val previous = lastUnit
             if (sel == previous) return
             lastUnit = sel
-            // Re-express the entered amount in the new unit (500 mg → 500,000 mcg) instead
-            // of silently changing its meaning; mg ↔ mg/kg keeps the number and the weight
-            // calculation then applies.
             if (previous != null) {
                 settingText = true
                 listOf(low, high).forEach { field ->
@@ -1125,9 +1267,25 @@ internal fun MainActivity.fillDoseTool(body: LinearLayout) {
         }
         override fun onNothingSelected(parent: android.widget.AdapterView<*>?) {}
     }
+    ageUnit.onItemSelectedListener = object : android.widget.AdapterView.OnItemSelectedListener {
+        override fun onItemSelected(parent: android.widget.AdapterView<*>?, view: View?, position: Int, id: Long) {
+            val sel = ageUnit.selectedItem?.toString() ?: return
+            if (sel == lastAgeUnit) return
+            val v = age.text.toString().toDoubleOrNull()
+            val converted = v?.let { if (sel == "months") it * 12.0 else it / 12.0 }
+            lastAgeUnit = sel
+            if (converted != null) {
+                settingText = true
+                age.setText(fmtFieldVal(converted))
+                settingText = false
+            }
+            if (picked != null) calculate()
+        }
+        override fun onNothingSelected(parent: android.widget.AdapterView<*>?) {}
+    }
     concentrationUnit.onItemSelectedListener = object : android.widget.AdapterView.OnItemSelectedListener {
         override fun onItemSelected(parent: android.widget.AdapterView<*>?, view: View?, position: Int, id: Long) {
-            val sel = concentrationUnit.selectedItem?.toString()?.substringBefore("/") ?: return
+            val sel = concentrationUnit.selectedItem?.toString() ?: return
             if (sel == lastConcentrationUnit) return
             val v = concentration.text.toString().toDoubleOrNull()
             val converted = v?.let { convertMeasuredUnit(it, lastConcentrationUnit, sel) }
@@ -1160,18 +1318,30 @@ internal fun MainActivity.fillDoseTool(body: LinearLayout) {
         override fun onNothingSelected(parent: android.widget.AdapterView<*>?) {}
     }
 
-    // Live recalculation: entering weight (the one remaining input) updates the answer.
-    listOf(low, high, weight, concentration, strength).forEach { field ->
+    // Live recalculation. Age alone (no weight) also moves to the stored age-band regimen.
+    listOf(low, high, weight, concentration, concentrationPerVolume, strength).forEach { field ->
         field.addTextChangedListener(SimpleTextWatcher {
             if (!settingText && picked != null) calculate()
         })
     }
+    age.addTextChangedListener(SimpleTextWatcher {
+        if (settingText || picked == null) return@SimpleTextWatcher
+        val ageMonths = patientAgeMonths()
+        if (patientWeightKg() == null && ageMonths != null) {
+            val bandLine = selectAgeBandLine(doseLines, ageMonths, formulationSelection())
+            if (bandLine != null && bandLine != picked) {
+                fillFromLine(bandLine, true)
+                return@SimpleTextWatcher
+            }
+        }
+        calculate()
+    })
 
     clearSearch.setOnClickListener {
         if (search.text.isNullOrEmpty()) {
             if (chosenDrug != null) clearAllAutoFilled()
         } else {
-            search.setText("") // watcher clears the auto-filled dosage (v56 #7)
+            search.setText("")
         }
     }
     search.addTextChangedListener(SimpleTextWatcher { text ->

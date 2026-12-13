@@ -110,6 +110,12 @@ internal fun parseDoseFrequency(raw: String): DoseFrequency? {
         val hiH = m.groupValues[2].toDoubleOrNull() ?: loH
         if (loH > 0 && hiH > 0) return DoseFrequency(24.0 / hiH, 24.0 / loH, dailyTotal = false, label = freqLabel(24.0 / hiH, 24.0 / loH))
     }
+    // "q4h" / "q4-6h" / "q6 hourly" abbreviations.
+    Regex("""\bq\s*(\d+(?:\.\d+)?)\s*(?:[-–]\s*(\d+(?:\.\d+)?))?\s*h(?:ou)?r(?:ly|s)?\b""").find(lower)?.let { m ->
+        val loH = m.groupValues[1].toDouble()
+        val hiH = m.groupValues[2].toDoubleOrNull() ?: loH
+        if (loH > 0 && hiH > 0) return DoseFrequency(24.0 / hiH, 24.0 / loH, dailyTotal = false, label = freqLabel(24.0 / hiH, 24.0 / loH))
+    }
     // "every 2 days" / "alternate days" / "once weekly" / "weekly"
     Regex("""every\s+(\d+(?:\.\d+)?)\s+days?\b""").find(lower)?.let { m ->
         val days = m.groupValues[1].toDouble()
@@ -296,7 +302,9 @@ internal data class DrugDoseLine(
     val formulationLabel: String,
     val label: String,
     val text: String,
-    val parsed: StoredDose
+    val parsed: StoredDose,
+    /** Stored age band stated in this line ("1-3 months", "6-12 years"), when present. */
+    val ageBand: AgeBand? = null
 ) {
     val computable: Boolean get() = parsed.kind != StoredDoseKind.NOT_PARSED && parsed.low != null
     /** Dose unit as offered in the unit dropdown, e.g. "mg" or "mg/kg"; blank if not parsed. */
@@ -342,7 +350,31 @@ internal fun parseDrugDoseLines(sections: List<Pair<String, String>>): List<Drug
                 route.isBlank() -> formulation
                 else -> "$formulation · $route"
             }
-            rest.split(";").map { it.trim() }.filter { it.isNotEmpty() }.forEach { piece ->
+            val pieces = rest.split(";").map { it.trim() }.filter { it.isNotEmpty() }
+            // A trailing maximum piece ("…; 6-12 years: 240mg every 6 hours; Maximum
+            // 60mg/kg daily") caps every regimen in the same stored line. It must attach to
+            // its sibling age bands, not become a dose line of its own (Variant F cap fix).
+            val capPieces = pieces.filter {
+                val p = parseStoredDoseLine(it)
+                p.kind == StoredDoseKind.NOT_PARSED && p.caps.isNotEmpty()
+            }
+            val dosePieces = pieces.filter { it !in capPieces }.ifEmpty { pieces }
+            // The DB joins dosing parts with " · ", so a line-level maximum often arrives
+            // as a trailing segment of the last age band ("…240mg every 6 hours ·
+            // Maximum 60mg/kg daily"); that cap belongs to every band in the line too.
+            val trailingCaps = pieces.flatMap { piece ->
+                Regex("""[·;]\s*(?:maximum|max|not exceeding)\b.*$""", RegexOption.IGNORE_CASE)
+                    .find(piece)?.let { parseDoseCaps(it.value, basisPerDay = parseStoredDoseLine(piece).basis == DoseBasis.PER_DAY) }.orEmpty()
+            }
+            val siblingCaps = (capPieces.flatMap { parseStoredDoseLine(it).caps } + trailingCaps).distinct()
+            dosePieces.forEach { piece ->
+                val parsed0 = parseStoredDoseLine(piece)
+                val parsed = if (siblingCaps.isEmpty() || piece in capPieces) parsed0 else parsed0.copy(
+                    caps = (parsed0.caps + siblingCaps).distinct(),
+                    max = (parsed0.caps + siblingCaps).firstOrNull()?.value,
+                    maxUnit = (parsed0.caps + siblingCaps).firstOrNull()?.unit.orEmpty(),
+                    original = piece + capPieces.joinToString("") { "; $it" }
+                )
                 out.add(
                     DrugDoseLine(
                         population = population,
@@ -351,7 +383,8 @@ internal fun parseDrugDoseLines(sections: List<Pair<String, String>>): List<Drug
                         formulationLabel = formulationLabel,
                         label = if (prefix.isBlank()) piece else "$prefix: $piece",
                         text = piece,
-                        parsed = parseStoredDoseLine(piece)
+                        parsed = parsed,
+                        ageBand = parseAgeBand(piece)
                     )
                 )
             }
@@ -434,11 +467,24 @@ internal fun formulationKind(formulation: String, route: String): FormulationKin
     }
 }
 
-/** A concentration stated in stored text, normalised to amount per 1 mL. */
-internal data class StoredConcentration(val amountPerMl: Double, val unit: String)
+/**
+ * A concentration stated in stored text, normalised to amount per 1 mL but keeping the
+ * label form it was read in: "250mg per 5mL" stays 250 mg per 5 mL (= 50 mg/mL), because
+ * that is what is printed on the bottle — mg/mL alone invites a 5x error (Variant F).
+ */
+internal data class StoredConcentration(
+    val amountPerMl: Double,
+    val unit: String,
+    val labelAmount: Double = amountPerMl,
+    val labelVolumeMl: Double = 1.0
+) {
+    val labelText: String
+        get() = if (labelVolumeMl == 1.0) "${fmtVal(labelAmount)} $unit/mL"
+        else "${fmtVal(labelAmount)} $unit per ${fmtVal(labelVolumeMl)} mL (= ${fmtVal(amountPerMl)} $unit/mL)"
+}
 
 private val CONCENTRATION_RX = Regex(
-    """(\d+(?:\.\d+)?)\s*(milligrams?|micrograms?|nanograms?|grams?|mg|mcg|µg|ug|ng|g|units?|iu)\s*(?:/|in)\s*(\d+(?:\.\d+)?)?\s*mL\b""",
+    """(\d+(?:\.\d+)?)\s*(milligrams?|micrograms?|nanograms?|grams?|mg|mcg|µg|ug|ng|g|units?|iu)\s*(?:/|in|per)\s*(\d+(?:\.\d+)?)?\s*mL\b""",
     RegexOption.IGNORE_CASE
 )
 
@@ -459,7 +505,7 @@ internal fun parseStoredConcentration(text: String): StoredConcentration? {
         "iu" -> "IU"
         else -> "units"
     }
-    return StoredConcentration(amount / perMl, unit)
+    return StoredConcentration(amount / perMl, unit, labelAmount = amount, labelVolumeMl = perMl)
 }
 
 /** An amount range, lower and (when the stored dose is a range) upper. */
@@ -531,6 +577,12 @@ internal data class DoseAutoFill(
     val frequencyLabel: String = "",
     val concentrationText: String = "",
     val concentrationUnit: String = "",
+    /** Label volume the concentration amount is per ("250 mg per [5] mL"); "" when none stored. */
+    val concentrationPerVolumeText: String = "",
+    /** Concentration in label form, e.g. "250 mg per 5 mL (= 50 mg/mL)". */
+    val concentrationLabel: String = "",
+    /** Stored age band of the auto-filled line, e.g. "6-12 years"; "" when none stated. */
+    val ageBandLabel: String = "",
     val computable: Boolean = false
 ) {
     companion object { val EMPTY = DoseAutoFill() }
@@ -552,8 +604,11 @@ internal fun doseAutoFillFor(line: DrugDoseLine): DoseAutoFill {
             DoseBasis.PER_DOSE -> "per dose"
         },
         frequencyLabel = p.frequency?.label.orEmpty(),
-        concentrationText = concentration?.let { fmtFieldVal(it.amountPerMl) }.orEmpty(),
+        concentrationText = concentration?.let { fmtFieldVal(it.labelAmount) }.orEmpty(),
         concentrationUnit = concentration?.unit.orEmpty(),
+        concentrationPerVolumeText = concentration?.let { fmtFieldVal(it.labelVolumeMl) }.orEmpty(),
+        concentrationLabel = concentration?.labelText.orEmpty(),
+        ageBandLabel = line.ageBand?.label.orEmpty(),
         computable = line.computable
     )
 }
@@ -567,3 +622,368 @@ internal fun clearedDoseAutoFill(): DoseAutoFill = DoseAutoFill.EMPTY
  * end of a range, and 20 kg switched to grams would become unparseable "20,000").
  */
 internal fun fmtFieldVal(v: Double): String = fmtVal(v).replace(",", "")
+
+// ── Variant F: compact clinician — indication, optional age, label strength, practical mL ──
+
+/** A stored indication, e.g. "Fever (Adult/Child)". Population as stored, may be blank. */
+internal data class DrugIndication(val label: String, val population: String = "")
+
+/** Indications stored for a drug, in stored order; the dropdown offers nothing else. */
+internal fun parseIndications(sections: List<Pair<String, String>>): List<DrugIndication> {
+    val out = ArrayList<DrugIndication>()
+    sections.filter { it.first.startsWith("Indications", ignoreCase = true) }.forEach { (_, body) ->
+        body.lines().map { it.trim().trimStart('•').trim() }.filter { it.isNotEmpty() }.forEach { raw ->
+            val clean = raw.substringBefore(" — ").replace("{{", "").replace("}}", "").trim()
+            val m = Regex("""^(.*)\s\(([^()]*)\)$""").find(clean)
+            val (label, population) = if (m != null && m.groupValues[2].contains(Regex("Adult|Child|Neonate|Infant|Adolescent", RegexOption.IGNORE_CASE))) {
+                m.groupValues[1].trim() to m.groupValues[2].trim()
+            } else clean to ""
+            if (label.isNotBlank()) out.add(DrugIndication(label, population))
+        }
+    }
+    return out.distinctBy { it.label.lowercase() }
+}
+
+/**
+ * Regimen auto-filled for an indication. Stored data does not link an indication to one
+ * specific dosing line, so this prefers lines whose population the indication states
+ * (Adult/Child/…) and otherwise the usual default; the UI says so rather than implying
+ * an indication-specific regimen was stored.
+ */
+internal fun defaultDoseLineForIndication(lines: List<DrugDoseLine>, indication: DrugIndication?): DrugDoseLine? {
+    if (lines.isEmpty()) return null
+    val pops = indication?.population?.split("/").orEmpty().map { it.trim() }.filter { it.isNotBlank() }
+    if (pops.isNotEmpty()) {
+        val matching = lines.filter { line -> pops.any { line.population.startsWith(it, ignoreCase = true) } }
+        if (matching.isNotEmpty()) return defaultDoseLine(matching)
+    }
+    return defaultDoseLine(lines)
+}
+
+/** A stored age band, in months. [maxMonthsExclusive] null means no stated upper bound. */
+internal data class AgeBand(val minMonths: Double, val maxMonthsExclusive: Double?, val label: String) {
+    fun contains(ageMonths: Double): Boolean =
+        ageMonths >= minMonths && (maxMonthsExclusive == null || ageMonths < maxMonthsExclusive)
+    val spanMonths: Double get() = (maxMonthsExclusive ?: (minMonths + 1200.0)) - minMonths
+}
+
+private fun ageUnitMonths(unit: String): Double =
+    if (unit.lowercase().startsWith("y")) 12.0 else 1.0
+
+/**
+ * Parses a stored age band: "1-3 months", "3-12 months", "1-5 years", "6 to 12 years",
+ * "1 month-1 year", "over 12 years", "12 years and over", "under 1 year". A whole-year
+ * upper bound runs to the next birthday ("6-12 years" covers a 12-year-old), and a
+ * whole-month upper bound to the next month, matching how the bands are written.
+ */
+internal fun parseAgeBand(text: String): AgeBand? {
+    val clean = text.replace("{{", "").replace("}}", "")
+    Regex("""(\d+(?:\.\d+)?)\s*(months?|years?|yrs?)?\s*(?:[-–]|to)\s*(\d+(?:\.\d+)?)\s*(months?|years?|yrs?)\b""", RegexOption.IGNORE_CASE)
+        .find(clean)?.let { m ->
+            val hiUnit = m.groupValues[4]
+            val loUnit = m.groupValues[2].ifBlank { hiUnit }
+            val lo = m.groupValues[1].toDouble() * ageUnitMonths(loUnit)
+            val hiRaw = m.groupValues[3].toDouble()
+            val hi = (hiRaw + if (hiRaw == floorOf(hiRaw)) 1.0 else 0.0) * ageUnitMonths(hiUnit)
+            if (hi > lo) return AgeBand(lo, hi, m.value.trim())
+        }
+    Regex("""(?:over|above|≥|>=)\s*(\d+(?:\.\d+)?)\s*(months?|years?|yrs?)\b""", RegexOption.IGNORE_CASE)
+        .find(clean)?.let { m ->
+            return AgeBand(m.groupValues[1].toDouble() * ageUnitMonths(m.groupValues[2]), null, m.value.trim())
+        }
+    Regex("""(\d+(?:\.\d+)?)\s*(months?|years?|yrs?)\s*(?:and\s+over|or\s+over|\+)""", RegexOption.IGNORE_CASE)
+        .find(clean)?.let { m ->
+            return AgeBand(m.groupValues[1].toDouble() * ageUnitMonths(m.groupValues[2]), null, m.value.trim())
+        }
+    Regex("""(?:under|below|<)\s*(\d+(?:\.\d+)?)\s*(months?|years?|yrs?)\b""", RegexOption.IGNORE_CASE)
+        .find(clean)?.let { m ->
+            return AgeBand(0.0, m.groupValues[1].toDouble() * ageUnitMonths(m.groupValues[2]), m.value.trim())
+        }
+    return null
+}
+
+private fun floorOf(v: Double): Double = kotlin.math.floor(v)
+
+/** Age in months from the age bar's value and its years/months selector. Null if not entered. */
+internal fun ageInMonths(value: Double?, unit: String): Double? = when {
+    value == null || value < 0 -> null
+    unit.startsWith("year", ignoreCase = true) -> value * 12.0
+    else -> value
+}
+
+/** "5 years", "8 months", "18 months (1.5 years)" for result rows. */
+internal fun ageLabel(ageMonths: Double): String = when {
+    ageMonths < 24 -> "${fmtVal(ageMonths)} months"
+    ageMonths % 12.0 == 0.0 -> "${fmtVal(ageMonths / 12.0)} years"
+    else -> "${fmtVal(ageMonths / 12.0)} years (${fmtVal(ageMonths)} months)"
+}
+
+/**
+ * The stored age-band line covering [ageMonths]: same formulation first, computable first,
+ * narrowest band first (so 12 months picks "3-12 months" over "1-5 years").
+ */
+internal fun selectAgeBandLine(
+    lines: List<DrugDoseLine>, ageMonths: Double, formulationLabel: String? = null
+): DrugDoseLine? = lines
+    .filter { it.ageBand?.contains(ageMonths) == true }
+    .sortedWith(
+        compareBy(
+            { if (formulationLabel != null && it.formulationLabel == formulationLabel) 0 else 1 },
+            { if (it.computable) 0 else 1 },
+            { it.ageBand!!.spanMonths }
+        )
+    )
+    .firstOrNull()
+
+// Median weight-for-age anchors (months to kg), interpolated. Used ONLY to give an
+// estimated weight RANGE when no weight is entered and no stored age band applies;
+// every result from it is labelled needs-review and weight is always preferred.
+private val MEDIAN_WEIGHT_ANCHORS = listOf(
+    0.0 to 3.3, 1.0 to 4.5, 2.0 to 5.6, 3.0 to 6.4, 4.0 to 7.0, 6.0 to 7.9, 9.0 to 8.9,
+    12.0 to 9.6, 15.0 to 10.3, 18.0 to 10.9, 24.0 to 12.2, 36.0 to 14.3, 48.0 to 16.3,
+    60.0 to 18.4, 72.0 to 20.5, 84.0 to 22.9, 96.0 to 25.4, 108.0 to 28.1, 120.0 to 31.2,
+    132.0 to 34.9, 144.0 to 39.0, 156.0 to 43.5, 168.0 to 47.8, 180.0 to 52.0,
+    192.0 to 56.0, 204.0 to 60.0, 216.0 to 64.0
+)
+
+internal fun medianWeightKg(ageMonths: Double): Double? {
+    if (ageMonths < 0 || ageMonths > 216.0) return null
+    val upper = MEDIAN_WEIGHT_ANCHORS.firstOrNull { it.first >= ageMonths } ?: return null
+    val lower = MEDIAN_WEIGHT_ANCHORS.lastOrNull { it.first <= ageMonths } ?: return upper.second
+    if (upper.first == lower.first) return lower.second
+    val t = (ageMonths - lower.first) / (upper.first - lower.first)
+    return lower.second + t * (upper.second - lower.second)
+}
+
+/**
+ * Estimated weight range for an age (±15% around the median), or null for adults —
+ * an adult's weight is not estimated from age; enter the weight.
+ */
+internal fun estimatedWeightRangeKg(ageMonths: Double): AmountRange? {
+    if (ageMonths >= 216.0) return null
+    val median = medianWeightKg(ageMonths) ?: return null
+    return AmountRange(median * 0.85, median * 1.15)
+}
+
+/** Plausibility checks across age, weight and the regimen's population. Warnings only. */
+internal fun plausibilityWarnings(ageMonths: Double?, weightKg: Double?, population: String): List<String> {
+    val out = ArrayList<String>()
+    if (ageMonths != null && (ageMonths < 0 || ageMonths > 1440.0)) {
+        out.add("Age looks implausible (${ageLabel(ageMonths)}) — check the age and its years/months selector.")
+    }
+    if (weightKg != null && weightKg > 0) {
+        if (ageMonths != null && ageMonths < 216.0) {
+            medianWeightKg(ageMonths)?.let { median ->
+                if (weightKg < median * 0.55 || weightKg > median * 2.0) {
+                    out.add(
+                        "Weight ${fmtVal(weightKg)} kg is well outside the usual range for ${ageLabel(ageMonths)} " +
+                            "(median about ${fmtVal(median)} kg) — check the weight, its kg/g selector and the age before using this dose."
+                    )
+                }
+            }
+        }
+        if ((ageMonths == null || ageMonths >= 216.0) && (weightKg < 30.0 || weightKg > 250.0)) {
+            out.add("Weight ${fmtVal(weightKg)} kg is unusual for an adult — check the weight and its kg/g selector.")
+        }
+    }
+    if (ageMonths != null) {
+        when {
+            population.startsWith("Adult", true) && ageMonths < 144.0 ->
+                out.add("Adult regimen selected for a child aged ${ageLabel(ageMonths)} — check the population/regimen; a stored child or age-band dose may apply.")
+            (population.startsWith("Child", true) || population.startsWith("Adolescent", true)) && ageMonths >= 216.0 ->
+                out.add("Child regimen selected at age ${ageLabel(ageMonths)} — check the population/regimen; the adult dose may apply.")
+            (population.startsWith("Neonate", true) || population.startsWith("Neonatal", true)) && ageMonths > 1.0 ->
+                out.add("Neonatal regimen selected at age ${ageLabel(ageMonths)} — neonatal doses are for the first 28 days; check the population/regimen.")
+            population.startsWith("Infant", true) && ageMonths > 12.0 ->
+                out.add("Infant regimen selected at age ${ageLabel(ageMonths)} — check the population/regimen.")
+        }
+    }
+    return out
+}
+
+/** Result of a weight-and/or-age calculation, with how the weight was obtained. */
+internal data class AgeDoseResult(
+    val calc: DoseCalc,
+    /** Actual weight used; null when an estimate or a flat/age-band dose was used. */
+    val weightUsedKg: Double? = null,
+    /** Estimated weight range used (age-only, needs-review); null otherwise. */
+    val estimatedWeightKg: AmountRange? = null,
+    val warnings: List<String> = emptyList()
+)
+
+private fun mergedRange(lowCalc: AmountRange?, highCalc: AmountRange?): AmountRange? {
+    if (lowCalc == null) return highCalc
+    if (highCalc == null) return lowCalc
+    val hi = maxOf(lowCalc.high ?: lowCalc.low, highCalc.high ?: highCalc.low)
+    return AmountRange(lowCalc.low, hi.takeIf { it != lowCalc.low })
+}
+
+private fun rangeTextOf(range: AmountRange?, unit: String): String? {
+    if (range == null) return null
+    val hi = range.high
+    return if (hi == null || hi == range.low) doseAmountText(range.low, unit)
+    else "${doseAmountText(range.low, unit)} – ${doseAmountText(hi, unit)}"
+}
+
+/**
+ * Variant F patient input: weight is preferred; age is optional. With weight, age only
+ * drives plausibility and age-band checks. Without weight, a flat stored age-band dose
+ * calculates as stored; a per-kg dose calculates across an estimated weight range for
+ * the age, labelled needs-review at every step. Adults get no age estimate.
+ */
+internal fun calculateWithOptionalAge(
+    dose: StoredDose,
+    weightKg: Double?,
+    ageMonths: Double?,
+    population: String = "",
+    storedAgeBand: AgeBand? = null
+): AgeDoseResult {
+    val warnings = plausibilityWarnings(ageMonths, weightKg, population).toMutableList()
+    if (storedAgeBand != null && ageMonths != null && !storedAgeBand.contains(ageMonths)) {
+        warnings.add(
+            "Age ${ageLabel(ageMonths)} is outside this regimen's stored age band (${storedAgeBand.label}) — select the regimen for the patient's age."
+        )
+    }
+    if (weightKg != null && weightKg > 0) {
+        if (ageMonths != null) warnings.add("Weight entered, so the dose is calculated from the actual weight; age was used only for plausibility/age-band checks.")
+        return AgeDoseResult(calculateStoredDose(dose, weightKg), weightUsedKg = weightKg, warnings = warnings)
+    }
+    if (!dose.perKg) {
+        if (ageMonths != null && storedAgeBand != null && storedAgeBand.contains(ageMonths)) {
+            warnings.add("Age ${ageLabel(ageMonths)} falls in the stored age band ${storedAgeBand.label}; this is the stored flat dose for that band — no weight needed, but confirm weight-based maximums on the drug page.")
+        }
+        return AgeDoseResult(calculateStoredDose(dose, null), warnings = warnings)
+    }
+    if (ageMonths == null) {
+        return AgeDoseResult(calculateStoredDose(dose, null), warnings = warnings)
+    }
+    val estimate = estimatedWeightRangeKg(ageMonths)
+    if (estimate == null) {
+        warnings.add("No weight entered and an adult weight is not estimated from age — enter the patient's weight for this per-kg dose.")
+        val calc = calculateStoredDose(dose, null)
+        return AgeDoseResult(
+            calc.copy(headline = "Enter weight", detail = "A per-kg dose for an adult needs the actual weight; it is not estimated from age."),
+            warnings = warnings
+        )
+    }
+    val estHigh = estimate.high ?: estimate.low
+    val calcLow = calculateStoredDose(dose, estimate.low)
+    val calcHigh = calculateStoredDose(dose, estHigh)
+    val perDose = mergedRange(calcLow.perDose, calcHigh.perDose)
+    val perDay = mergedRange(calcLow.perDay, calcHigh.perDay)
+    val uncappedPerDose = mergedRange(calcLow.uncappedPerDose, calcHigh.uncappedPerDose)
+    val uncappedPerDay = mergedRange(calcLow.uncappedPerDay, calcHigh.uncappedPerDay)
+    val capped = calcLow.capped || calcHigh.capped
+    val perDoseText = rangeTextOf(perDose, dose.unit)
+    val perDayText = rangeTextOf(perDay, dose.unit)
+    val rows = ArrayList<Pair<String, String>>()
+    rows.add("Age (no weight)" to ageLabel(ageMonths))
+    rows.add(
+        "Estimated weight" to
+            "${fmtVal(estimate.low)} – ${fmtVal(estHigh)} kg (needs-review estimate for age; weigh the patient)"
+    )
+    calcHigh.rows.forEach { (label, value) ->
+        rows.add(
+            label to when (label) {
+                "Per dose" -> (perDoseText ?: value) + if (dose.prn) " PRN (when required)" else ""
+                "Daily total", "Average per day", "Max possible in 24 h (PRN)" ->
+                    (perDayText?.let { "$it/day" } ?: value) + if (capped) " (capped)" else ""
+                "Uncapped per dose" -> rangeTextOf(uncappedPerDose, dose.unit) ?: value
+                "Uncapped daily" -> rangeTextOf(uncappedPerDay, dose.unit)?.let { "$it/day" } ?: value
+                else -> value
+            }
+        )
+    }
+    warnings.add(
+        0,
+        "Needs-review estimate: no weight entered, so this per-kg dose was calculated across an estimated weight range " +
+            "(${fmtVal(estimate.low)} – ${fmtVal(estHigh)} kg) for age ${ageLabel(ageMonths)}. Weigh the patient and recalculate from the actual weight before prescribing."
+    )
+    val headline = (when {
+        perDoseText != null -> "$perDoseText per dose" + if (dose.prn) " PRN" else ""
+        perDayText != null -> "$perDayText/day"
+        else -> calcHigh.headline
+    }) + if (capped) " (capped)" else "" + " · estimated from age"
+    val merged = calcHigh.copy(
+        headline = headline,
+        rows = rows,
+        warnings = (calcLow.warnings + calcHigh.warnings).distinct(),
+        perDose = perDose,
+        perDay = perDay,
+        uncappedPerDose = uncappedPerDose,
+        uncappedPerDay = uncappedPerDay,
+        capped = capped,
+        capsApplied = (calcLow.capsApplied + calcHigh.capsApplied).distinct(),
+        needsReview = true
+    )
+    return AgeDoseResult(merged, estimatedWeightKg = estimate, warnings = warnings)
+}
+
+/** A strength as printed on a label/pack: amount per volume (liquid) or per tablet/capsule. */
+internal data class LabelStrength(
+    val amount: Double,
+    val unit: String,
+    /** Volume the amount is per, in mL; null for a per-tablet/capsule strength. */
+    val perVolumeMl: Double?
+) {
+    val amountPerMl: Double? get() = perVolumeMl?.takeIf { it > 0 }?.let { amount / it }
+    val label: String
+        get() = when {
+            perVolumeMl == null -> "${fmtVal(amount)} $unit per tablet/capsule"
+            perVolumeMl == 1.0 -> "${fmtVal(amount)} $unit/mL"
+            else -> "${fmtVal(amount)} $unit per ${fmtVal(perVolumeMl)} mL (= ${fmtVal(amount / perVolumeMl)} $unit/mL)"
+        }
+}
+
+/**
+ * Strengths actually present in this drug's stored lines — the strength dropdown offers
+ * only these (plus entering the label by hand). Liquids/injections: label concentrations
+ * ("250mg per 5mL"). Tablets/capsules: a strength stated in the formulation itself
+ * ("Tablet (500mg)"); a dose amount is never passed off as a tablet strength.
+ */
+internal fun storedLabelStrengths(lines: List<DrugDoseLine>): List<LabelStrength> {
+    val out = ArrayList<LabelStrength>()
+    lines.forEach { line ->
+        parseStoredConcentration(line.label)?.let { c ->
+            out.add(LabelStrength(c.labelAmount, c.unit, c.labelVolumeMl))
+        }
+        parseStoredConcentration(line.formulation)?.let { c ->
+            out.add(LabelStrength(c.labelAmount, c.unit, c.labelVolumeMl))
+        }
+        if (formulationKind(line.formulation, line.route) == FormulationKind.TABLET ||
+            formulationKind(line.formulation, line.route) == FormulationKind.CAPSULE
+        ) {
+            Regex("""(\d+(?:\.\d+)?)\s*(mg|mcg|g|units?|iu)\b""", RegexOption.IGNORE_CASE)
+                .findAll(line.formulation).forEach { m ->
+                    val amount = m.groupValues[1].toDoubleOrNull() ?: return@forEach
+                    val unit = when (m.groupValues[2].lowercase()) {
+                        "iu" -> "IU"; "unit", "units" -> "units"; else -> m.groupValues[2].lowercase()
+                    }
+                    out.add(LabelStrength(amount, unit, null))
+                }
+        }
+    }
+    return out.distinct()
+}
+
+/** A measurable volume: the exact mL and the practical syringe/spoon amount beside it. */
+internal data class PracticalVolume(val exactMl: Double, val practicalMl: Double, val stepMl: Double) {
+    val text: String
+        get() = "exact ${fmtVal(exactMl)} mL → measure ${fmtVal(practicalMl)} mL (nearest ${fmtVal(stepMl)} mL)"
+}
+
+/**
+ * Practical mL rounding, always shown next to the exact volume: nearest 0.1 mL below
+ * 5 mL, nearest 0.5 mL at/above 5 mL. Never rounds a real dose down to zero.
+ */
+internal fun practicalVolumeMl(exactMl: Double): PracticalVolume {
+    val step = if (exactMl < 5.0) 0.1 else 0.5
+    var practical = kotlin.math.round(exactMl / step) * step
+    if (practical <= 0.0 && exactMl > 0.0) practical = step
+    practical = kotlin.math.round(practical * 100.0) / 100.0
+    return PracticalVolume(exactMl, practical, step)
+}
+
+/** Practical rounding for both ends of a volume range. */
+internal fun practicalVolumeRange(range: AmountRange): Pair<PracticalVolume, PracticalVolume?> =
+    practicalVolumeMl(range.low) to range.high?.let { practicalVolumeMl(it) }

@@ -7,9 +7,11 @@ import android.view.View
 import android.widget.LinearLayout
 import android.widget.TextView
 
-// Dosing tab (v43, v56): Drug dose, Infusion and Drip rate behind one segmented control.
-// v56: every selection is painted in the theme accent and every measured input carries its
-// unit selector inside the right end of its bar. Arithmetic only — nothing here prescribes.
+// Dosing tab (v43, v56, Variant F): Drug dose, Infusion and Drip rate behind one segmented
+// control. The drug-dose segment is the compact one-screen clinician calculator
+// (fillDoseTool): indication/regimen auto-fill, weight and/or optional age, typed maximums
+// applied after schedule derivation, label-form strengths and practical mL. Every selection
+// is painted in the theme accent. Arithmetic only — nothing here prescribes.
 
 private const val DOSING_SEG_DOSE = 0
 private const val DOSING_SEG_INFUSION = 1

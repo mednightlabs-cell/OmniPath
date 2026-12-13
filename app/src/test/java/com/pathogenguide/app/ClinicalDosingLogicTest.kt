@@ -305,4 +305,116 @@ class ClinicalDosingLogicTest {
         assertEquals("Population not stated", lines[0].population)
         assertEquals("Formulation not stated", lines[0].formulationLabel)
     }
+
+    // ── Variant F: indication, optional age, label strength, practical mL ──
+
+    @Test
+    fun indicationsParseWithPopulationAndLimitRegimen() {
+        val sections = paracetamolSections + ("Indications" to
+            "• Mild to moderate pain (Adult/Child) — BNF 80\n• Fever (Adult/Child) — BNF 80")
+        val indications = parseIndications(sections)
+        assertEquals(listOf("Mild to moderate pain", "Fever"), indications.map { it.label })
+        assertEquals("Adult/Child", indications[0].population)
+        val lines = parseDrugDoseLines(sections)
+        assertEquals("Adult", defaultDoseLineForIndication(lines, indications[0])!!.population)
+        val childOnly = DrugIndication("Fever", "Child")
+        assertEquals("Child", defaultDoseLineForIndication(lines, childOnly)!!.population)
+    }
+
+    @Test
+    fun ageBandsParseAndTrailingMaximumAttachesToSiblings() {
+        val lines = parseDrugDoseLines(paracetamolSections)
+        val child = lines.filter { it.population == "Child" }
+        assertEquals(2, child.size)
+        assertEquals("1-3 months", child[0].ageBand!!.label)
+        assertEquals("3-12 months", child[1].ageBand!!.label)
+        // Age-only: 8 months picks the 3-12 months stored flat dose, no weight needed.
+        val picked = selectAgeBandLine(lines, ageInMonths(8.0, "months")!!)!!
+        assertEquals(60.0, picked.parsed.low!!, 0.001)
+        val result = calculateWithOptionalAge(picked.parsed, null, 8.0, picked.population, picked.ageBand)
+        assertEquals(60.0, result.calc.perDose!!.low, 0.001)
+        assertTrue(result.warnings.any { it.contains("stored age band") })
+        // Years selector converts; 6-12 years covers a 12-year-old.
+        assertEquals(72.0, ageInMonths(6.0, "years")!!, 0.001)
+        assertTrue(parseAgeBand("6-12 years: 240mg")!!.contains(150.0))
+    }
+
+    @Test
+    fun trailingPerKgDailyMaximumCapsAgeBandRegimens() {
+        val sections = listOf("Dosing (reference)" to
+            "• Child · Oral solution (Oral): 1-5 years: 120mg every 6 hours; 6-12 years: 240mg every 6 hours · Maximum 60mg/kg daily — BNFC")
+        val lines = parseDrugDoseLines(sections)
+        assertEquals(2, lines.size)
+        lines.forEach { line ->
+            assertEquals(listOf(DoseCap(DoseCapKind.PER_KG_PER_DAY, 60.0, "mg")), line.parsed.caps)
+        }
+        // 240 mg q6h = 960 mg/day; for a 12 kg child the 60 mg/kg/day cap is 720 mg/day.
+        val older = selectAgeBandLine(lines, 96.0)!!
+        val c = calculateStoredDose(older.parsed, 12.0)
+        assertEquals(960.0, c.uncappedPerDay!!.low, 0.001)
+        assertEquals(720.0, c.perDay!!.low, 0.001)
+        assertTrue(c.capped)
+    }
+
+    @Test
+    fun ageOnlyPerKgUsesEstimatedWeightRangeNeedsReview() {
+        // 15 mg/kg q6h at 5 years: median 18.4 kg, estimate 15.64-21.16 kg,
+        // per dose about 235-317 mg, capped by 60 mg/kg/day exactly at q6h (no cap bite).
+        val dose = parseStoredDoseLine("15mg/kg every 6 hours · Maximum 60mg/kg daily")
+        val result = calculateWithOptionalAge(dose, null, ageInMonths(5.0, "years"), "Child")
+        assertNotNull(result.estimatedWeightKg)
+        assertEquals(18.4 * 0.85, result.estimatedWeightKg!!.low, 0.001)
+        assertEquals(15.0 * 18.4 * 0.85, result.calc.perDose!!.low, 0.001)
+        assertEquals(15.0 * 18.4 * 1.15, result.calc.perDose!!.high!!, 0.001)
+        assertTrue(result.calc.needsReview)
+        assertTrue(result.calc.headline.contains("estimated from age"))
+        assertTrue(result.warnings.any { it.contains("Needs-review estimate") })
+        assertTrue(result.calc.rows.any { it.first == "Estimated weight" })
+    }
+
+    @Test
+    fun weightPreferredOverAgeAndPlausibilityWarns() {
+        val dose = parseStoredDoseLine("15mg/kg every 6 hours")
+        val result = calculateWithOptionalAge(dose, 20.0, ageInMonths(5.0, "years"), "Child")
+        assertEquals(300.0, result.calc.perDose!!.low, 0.001)
+        assertNull(result.estimatedWeightKg)
+        assertTrue(result.warnings.any { it.contains("actual weight") })
+        // Implausible pair: 60 kg at 5 years, and an adult regimen for a 5-year-old.
+        assertTrue(plausibilityWarnings(60.0, 60.0, "Child").any { it.contains("well outside") })
+        assertTrue(plausibilityWarnings(60.0, 20.0, "Adult").any { it.contains("Adult regimen") })
+        assertTrue(plausibilityWarnings(60.0, 20.0, "Child").isEmpty())
+        // Adult age-only per-kg: no estimate invented.
+        val adult = calculateWithOptionalAge(dose, null, ageInMonths(40.0, "years"), "Adult")
+        assertEquals("Enter weight", adult.calc.headline)
+        assertNull(adult.estimatedWeightKg)
+    }
+
+    @Test
+    fun labelStrengthKeepsPer5MlForm() {
+        val c = parseStoredConcentration("250mg per 5mL oral suspension")!!
+        assertEquals(50.0, c.amountPerMl, 0.001)
+        assertEquals(250.0, c.labelAmount, 0.001)
+        assertEquals(5.0, c.labelVolumeMl, 0.001)
+        assertEquals("250 mg per 5 mL (= 50 mg/mL)", c.labelText)
+        val lines = parseDrugDoseLines(listOf(
+            "Dosing" to "• Child · Oral suspension 250mg/5mL (Oral): 15mg/kg every 6 hours"
+        ))
+        val strengths = storedLabelStrengths(lines)
+        assertTrue(strengths.any { it.label == "250 mg per 5 mL (= 50 mg/mL)" })
+        val fill = doseAutoFillFor(lines[0])
+        assertEquals("250", fill.concentrationText)
+        assertEquals("5", fill.concentrationPerVolumeText)
+    }
+
+    @Test
+    fun practicalMlRoundingExactStaysVisible() {
+        assertEquals(2.4, practicalVolumeMl(2.37).practicalMl, 0.001)
+        assertEquals(0.1, practicalVolumeMl(2.37).stepMl, 0.001)
+        assertEquals(6.5, practicalVolumeMl(6.37).practicalMl, 0.001)
+        assertEquals(0.5, practicalVolumeMl(6.37).stepMl, 0.001)
+        assertEquals(5.0, practicalVolumeMl(4.96).practicalMl, 0.001)
+        assertEquals(0.1, practicalVolumeMl(0.04).practicalMl, 0.001)
+        assertTrue(practicalVolumeMl(2.37).text.contains("exact 2.37 mL"))
+        assertTrue(practicalVolumeMl(2.37).text.contains("measure 2.4 mL"))
+    }
 }

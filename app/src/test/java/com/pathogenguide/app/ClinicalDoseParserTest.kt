@@ -131,7 +131,7 @@ class ClinicalDoseParserTest {
 
     @Test fun perKgWithoutWeightIsNotEchoedAsDose() {
         val c = calculateStoredDose(parseStoredDoseLine("15mg/kg every 6 hours"), null)
-        assertEquals("Enter weight", c.headline)
+        assertEquals("Enter weight or age", c.headline)
         assertNull(c.perDose)
     }
 
@@ -142,6 +142,77 @@ class ClinicalDoseParserTest {
         val c = calculateStoredDose(twiceDaily, null)
         assertEquals("250 mg per dose", c.headline)
         assertTrue(c.rows.any { it.first == "Daily total" && it.second == "500 mg/day" })
+    }
+
+    // ── Variant F: typed caps applied after schedule derivation ──
+
+    @Test fun paracetamolPerDayCapBitesAfterScheduleDerivation() {
+        // The bug: 1000 mg every 4 hours = 6 g/day under a stated "Maximum 4g daily".
+        val p = parseStoredDoseLine("500-1000mg every 4-6 hours · Maximum 4g daily")
+        assertEquals(listOf(DoseCap(DoseCapKind.PER_DAY, 4.0, "g")), p.caps)
+        val c = calculateStoredDose(p, null)
+        assertEquals(6000.0, c.uncappedPerDay!!.high!!, 0.001)
+        assertEquals(4000.0, c.perDay!!.high!!, 0.001)
+        assertTrue(c.capped)
+        assertTrue(c.rows.any { it.first == "Daily total" && it.second.contains("4 g/day") })
+        assertTrue(c.rows.any { it.first == "Uncapped daily" && it.second.contains("6 g/day") })
+        assertTrue(c.warnings.any { it.contains("Cap applied") && it.contains("per day") })
+        assertTrue(c.warnings.any { it.contains("at most 4 dose") })
+    }
+
+    @Test fun paracetamolFixedQ4hPerDoseFallsToMeetDailyCap() {
+        val c = calculateStoredDose(parseStoredDoseLine("1000mg every 4 hours · Maximum 4g daily"), null)
+        assertEquals(6000.0, c.uncappedPerDay!!.low, 0.001)
+        assertEquals(4000.0, c.perDay!!.low, 0.001)
+        // Holding q4h, the per-dose amount must fall to 4000/6.
+        assertEquals(4000.0 / 6, c.perDose!!.low, 0.001)
+        assertTrue(c.headline.contains("capped"))
+    }
+
+    @Test fun perKgPerDayCapAppliesToDailyTotalNotPerDoseAmount() {
+        // 15 mg/kg q4h = 90 mg/kg/day; cap 60 mg/kg/day. For 20 kg: uncapped 1800 mg/day,
+        // capped 1200 mg/day, per-dose falls 300 -> 200 mg at the same frequency.
+        val p = parseStoredDoseLine("15mg/kg every 4 hours · Maximum 60mg/kg daily")
+        assertEquals(listOf(DoseCap(DoseCapKind.PER_KG_PER_DAY, 60.0, "mg")), p.caps)
+        val c = calculateStoredDose(p, 20.0)
+        assertEquals(1800.0, c.uncappedPerDay!!.low, 0.001)
+        assertEquals(1200.0, c.perDay!!.low, 0.001)
+        assertEquals(200.0, c.perDose!!.low, 0.001)
+        assertTrue(c.capped)
+        assertTrue(c.rows.any { it.first == "Maximum per kg per day" })
+    }
+
+    @Test fun perDoseCapStillCapsPerDoseThenDailyRederives() {
+        val c = calculateStoredDose(parseStoredDoseLine("20mg/kg every 6 hours, maximum 500mg per dose"), 40.0)
+        assertEquals(500.0, c.perDose!!.low, 0.001)
+        assertEquals(2000.0, c.perDay!!.low, 0.001)
+        assertEquals(3200.0, c.uncappedPerDay!!.low, 0.001)
+    }
+
+    @Test fun maximumOnlyLineIsCapNotDose() {
+        val p = parseStoredDoseLine("Maximum 4g daily")
+        assertEquals(StoredDoseKind.NOT_PARSED, p.kind)
+        assertEquals(listOf(DoseCap(DoseCapKind.PER_DAY, 4.0, "g")), p.caps)
+    }
+
+    @Test fun basisIsExplicitPerDoseVersusPerDay() {
+        val perDose = calculateStoredDose(parseStoredDoseLine("250mg every 8 hours"), null)
+        assertTrue(perDose.rows.any { it.first == "Basis" && it.second.contains("per dose") })
+        val perDay = calculateStoredDose(parseStoredDoseLine("40mg/kg in 3 divided doses"), 20.0)
+        assertTrue(perDay.rows.any { it.first == "Basis" && it.second.contains("per-day total") })
+        assertEquals(800.0, perDay.perDay!!.low, 0.001)
+    }
+
+    @Test fun prnDailyFigureIsCeilingNotScheduledTotal() {
+        val p = parseStoredDoseLine("500-1000mg every 4-6 hours when required · Maximum 4g daily")
+        assertTrue(p.prn)
+        val c = calculateStoredDose(p, null)
+        assertTrue(c.prn)
+        assertTrue(c.headline.contains("PRN"))
+        assertTrue(c.rows.any { it.first == "Max possible in 24 h (PRN)" })
+        assertTrue(c.rows.none { it.first == "Daily total" })
+        assertTrue(c.warnings.any { it.contains("not a scheduled regimen") })
+        assertEquals(4000.0, c.perDay!!.high!!, 0.001)
     }
 
     @Test fun syrupFinalMlFromCalculatedDose() {
