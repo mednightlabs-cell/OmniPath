@@ -11,8 +11,8 @@ android {
         applicationId = "com.pathogenguide.app"
         minSdk = 24
         targetSdk = 35
-        versionCode = 119
-        versionName = "9.19.0"
+        versionCode = 120
+        versionName = "9.20.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
