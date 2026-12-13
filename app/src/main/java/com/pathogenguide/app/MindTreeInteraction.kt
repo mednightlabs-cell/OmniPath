@@ -372,6 +372,23 @@ internal fun mtApplyClear(open: MutableSet<String>) {
     open.clear()
 }
 
+// ───────────── map loading placeholder (v56 problem 9) ─────────────
+
+/**
+ * Skeleton shown while a map loads: a root cell, its spine and three block cells,
+ * mirroring the real tree's shape so the layout does not jump when the map lands.
+ * Widths are fractions of the host width (root widest, blocks alternating) and are
+ * pure data so the placeholder shape is JVM-testable; the view layer only draws it.
+ */
+internal val MT_LOADING_BLOCK_FRACTIONS = listOf(0.82f, 0.68f, 0.76f)
+internal const val MT_LOADING_ROOT_FRACTION = 0.92f
+
+/** Accessible loading label; names the condition when it is already known. */
+internal fun mtLoadingLabel(conditionName: String?): String {
+    val name = conditionName?.trim().orEmpty()
+    return if (name.isEmpty()) "Loading the mind map" else "Loading the mind map for $name"
+}
+
 /**
  * Which condition the Omni path tab should load on entry: an explicit selection always
  * wins; after a clear (and no new selection) nothing loads; otherwise the fallback

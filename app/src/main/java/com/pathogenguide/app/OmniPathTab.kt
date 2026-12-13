@@ -135,18 +135,24 @@ internal fun MainActivity.buildOmniPathPanel(): View {
         val seq = ++loadSeq
         bar.removeAllViews()
         host.removeAllViews()
-        host.addView(TextView(this).apply {
-            text = "Loading the care path\u2026"
-            textSize = ts(TypeScale.SP_BODY_SM)
-            setTextColor(muted())
-            setPadding(dp(4), dp(12), 0, 0)
-        })
+        // v56 problem 9: real loading elements (spinner + tree-shaped skeleton)
+        // from the tap until the map lands, not a bare text line on a blank host.
+        host.addView(mapLoadingPlaceholder(entity.name), LinearLayout.LayoutParams(-1, -2))
         lifecycleScope.launch {
-            val model = withContext(Dispatchers.IO) { loadPathModel(k, store, entity) }
+            // Model AND stage derivation off the main thread: buildMindStagesCached
+            // warms the cache here, so renderMindTree's synchronous view build is the
+            // only main-thread work left and the placeholder keeps animating meanwhile.
+            val model = withContext(Dispatchers.IO) {
+                loadPathModel(k, store, entity).also { buildMindStagesCached(it) }
+            }
             if (isFinishing || currentTab != TAB_COMPARE || seq != loadSeq) return@launch
-            bar.removeAllViews()
-            host.removeAllViews()
-            renderMindTree(host, model, bar) { clearMap() }
+            // Post so the placeholder gets its frame before the heavy tree build.
+            host.post {
+                if (isFinishing || currentTab != TAB_COMPARE || seq != loadSeq) return@post
+                bar.removeAllViews()
+                host.removeAllViews()
+                renderMindTree(host, model, bar) { clearMap() }
+            }
         }
     }
 

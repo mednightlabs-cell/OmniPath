@@ -170,9 +170,23 @@ internal fun MainActivity.renderCarePath() {
     val store = paths() ?: return
     val gen = ++pathRenderGen
     hideKeyboard()
+    // v56 problem 9: on first open (no surface yet) show the map loading elements
+    // while the model loads; re-renders after edits keep the current surface, so
+    // there is no placeholder flicker over content the user is already reading.
+    if (pathOverlay == null) {
+        val name = k.entity(id)?.name
+        val surface = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            background = rounded(cardBg(), Color.TRANSPARENT, 24)
+            clipToOutline = true
+            addView(mapLoadingPlaceholder(name), LinearLayout.LayoutParams(-1, -2))
+        }
+        pathOverlay = presentContentOverlay(surface, 760, 92) { closeCarePath() }
+    }
     lifecycleScope.launch {
         val model = withContext(Dispatchers.IO) { k.entity(id)?.let { loadPathModel(k, store, it) } }
-        if (gen != pathRenderGen || isFinishing || model == null) return@launch
+        if (gen != pathRenderGen || isFinishing) return@launch
+        if (model == null) { removePathSurface(); return@launch }
         buildPathWorkbench(model)
     }
 }

@@ -25,6 +25,7 @@ import android.view.ViewGroup
 import android.view.ViewTreeObserver
 import android.widget.FrameLayout
 import android.widget.PopupMenu
+import android.widget.ProgressBar
 import android.widget.HorizontalScrollView
 import android.widget.LinearLayout
 import android.widget.ScrollView
@@ -562,6 +563,74 @@ private fun MainActivity.circle(fill: Int, ring: Int): GradientDrawable = Gradie
     shape = GradientDrawable.OVAL
     setColor(fill)
     setStroke(dp(2), ring)
+}
+
+/**
+ * Loading elements for the map (v56 problem 9): shown from the moment a condition is
+ * picked until its tree is built, instead of a bare text line / blank host. A spinner
+ * plus a pulsing skeleton in the tree's own shape (root cell, spine, block cells —
+ * see MT_LOADING_* in MindTreeInteraction.kt) so the screen reads as "the map is
+ * coming" and the layout barely moves when it lands. The pulse stops as soon as the
+ * placeholder leaves the window (the real map replaces it).
+ */
+internal fun MainActivity.mapLoadingPlaceholder(conditionName: String?): View {
+    val col = LinearLayout(this).apply {
+        orientation = LinearLayout.VERTICAL
+        gravity = Gravity.CENTER_HORIZONTAL
+        tag = "mapLoadingPlaceholder"
+        contentDescription = mtLoadingLabel(conditionName)
+        setPadding(dp(16), dp(18), dp(16), dp(24))
+    }
+    col.addView(ProgressBar(this).apply {
+        isIndeterminate = true
+        indeterminateTintList = android.content.res.ColorStateList.valueOf(primary())
+    }, LinearLayout.LayoutParams(dp(36), dp(36)))
+    col.addView(TextView(this).apply {
+        text = mtLoadingLabel(conditionName) + "\u2026"
+        textSize = ts(TypeScale.SP_BODY_MD)
+        setTypeface(typeface, Typeface.BOLD)
+        setTextColor(fg())
+        gravity = Gravity.CENTER
+        setPadding(0, dp(12), 0, dp(18))
+    }, LinearLayout.LayoutParams(-1, -2))
+
+    fun skeletonCell(fraction: Float, heightDp: Int, fill: Int): View {
+        // Width is a fraction of the host: a weighted row (spacer : cell : spacer)
+        // keeps the fraction exact at any screen width without measuring first.
+        val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+        val side = (1f - fraction) / 2f
+        row.addView(View(this), LinearLayout.LayoutParams(0, 1, side))
+        row.addView(View(this).apply {
+            background = rounded(fill, blend(lineColor(), primary(), 0.35f), 18)
+        }, LinearLayout.LayoutParams(0, dp(heightDp), fraction))
+        row.addView(View(this), LinearLayout.LayoutParams(0, 1, side))
+        return row
+    }
+    fun spine(): View = View(this).apply {
+        setBackgroundColor(blend(lineColor(), primary(), 0.45f))
+        layoutParams = LinearLayout.LayoutParams(dp(3), dp(26)).apply { gravity = Gravity.CENTER_HORIZONTAL }
+    }
+
+    val skeleton = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+    skeleton.addView(skeletonCell(MT_LOADING_ROOT_FRACTION, 64, blend(surfaceSoft(), primary(), 0.22f)),
+        LinearLayout.LayoutParams(-1, -2))
+    MT_LOADING_BLOCK_FRACTIONS.forEach { fraction ->
+        skeleton.addView(spine())
+        skeleton.addView(skeletonCell(fraction, 52, blend(surfaceSoft(), primary(), 0.10f)),
+            LinearLayout.LayoutParams(-1, -2))
+    }
+    col.addView(skeleton, LinearLayout.LayoutParams(-1, -2))
+
+    // Gentle pulse while attached; the loop re-checks attachment each cycle, so
+    // replacing the placeholder with the real map ends it without a handle to cancel.
+    fun pulse(to: Float) {
+        if (!skeleton.isAttachedToWindow) return
+        skeleton.animate().alpha(to).setDuration(650).withEndAction {
+            pulse(if (to < 1f) 1f else 0.45f)
+        }.start()
+    }
+    skeleton.post { pulse(0.45f) }
+    return col
 }
 
 /**

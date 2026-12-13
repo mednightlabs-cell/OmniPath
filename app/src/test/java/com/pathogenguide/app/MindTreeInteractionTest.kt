@@ -319,4 +319,22 @@ class MindTreeInteractionTest {
         assertTrue(12_000.0 * s * 29_000.0 * s <= 12_000_001.0)
         assertEquals(1f, mtBitmapScale(0, 0, 4096, 12_000_000L), 0.001f)
     }
+
+    // ───────────── map loading placeholder (v56 problem 9) ─────────────
+
+    @Test fun `loading skeleton mirrors root and blocks within host width`() {
+        assertTrue(MT_LOADING_ROOT_FRACTION in 0.5f..1f)
+        assertEquals(3, MT_LOADING_BLOCK_FRACTIONS.size)
+        MT_LOADING_BLOCK_FRACTIONS.forEach { fraction ->
+            assertTrue(fraction in 0.3f..1f)
+            assertTrue(fraction < MT_LOADING_ROOT_FRACTION)
+        }
+    }
+
+    @Test fun `loading label names the condition when known`() {
+        assertEquals("Loading the mind map for Asthma", mtLoadingLabel("Asthma"))
+        assertEquals("Loading the mind map for Asthma", mtLoadingLabel("  Asthma  "))
+        assertEquals("Loading the mind map", mtLoadingLabel(null))
+        assertEquals("Loading the mind map", mtLoadingLabel("  "))
+    }
 }
