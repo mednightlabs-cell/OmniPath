@@ -7,18 +7,18 @@
   },
   "condition_facet_canonicalisation": {
    "etiology": {
-    "values_before": 5972,
-    "values_after": 5678,
+    "values_before": 5975,
+    "values_after": 5681,
     "variants_merged": 294
    },
    "clinical": {
-    "values_before": 5978,
-    "values_after": 5611,
+    "values_before": 5979,
+    "values_after": 5612,
     "variants_merged": 367
    },
    "diagnosis": {
-    "values_before": 4705,
-    "values_after": 4405,
+    "values_before": 4706,
+    "values_after": 4406,
     "variants_merged": 300
    },
    "treatment": {
@@ -39,23 +39,23 @@
  },
  "counts": {
   "organisms": 405,
-  "adult_records": 2599,
+  "adult_records": 2600,
   "paediatric_records": 1576,
   "paediatric_matched_to_adult": 1116,
   "drugs": 1170,
   "drug_classes": 691,
   "structured_paeds_drug_edges": 490,
   "structured_organism_condition_edges": 709,
-  "inline_links": 62684,
+  "inline_links": 62746,
   "ambiguous_aliases_dropped": 85,
   "paths": {
-   "phases": 13739,
-   "attrs": 73759,
-   "summaries": 59924,
-   "steps": 46185,
-   "sources": 60956,
+   "phases": 13744,
+   "attrs": 73777,
+   "summaries": 59942,
+   "steps": 46198,
+   "sources": 60973,
    "doses": 23894,
-   "child_steps": 12434,
+   "child_steps": 12436,
    "findings": 1156
   }
  },
@@ -8218,28 +8218,28 @@
  ],
  "paths": {
   "engine": "carepath-2.0 (in-pipeline; facts quote the bundled sources)",
-  "conditions": 3000,
+  "conditions": 3001,
   "coverage": {
-   "complication": 1789,
-   "diagnosis": 3000,
-   "etiology": 2951,
-   "followup": 2901,
+   "complication": 1790,
+   "diagnosis": 3001,
+   "etiology": 2952,
+   "followup": 2902,
    "note": 63,
-   "pathogenesis": 3000,
-   "treatment": 3000
+   "pathogenesis": 3001,
+   "treatment": 3001
   },
   "truncated": [],
   "warnings": [],
-  "phases": 13739,
+  "phases": 13744,
   "steps": 0,
   "child_steps": 0,
   "findings": 1156,
   "doses": 23894,
-  "complications": 5235,
+  "complications": 5239,
   "notes": 107,
   "attrs": 13835,
-  "sources": 60956,
-  "summaries": 59924
+  "sources": 60973,
+  "summaries": 59942
  },
  "ambiguous_alias_sample": [
   [
@@ -8525,21 +8525,21 @@
    ]
   ]
  ],
- "build_id": "s7-f4657973acadd744dd5847c5",
+ "build_id": "s7-92fdb18ed43a792c6ac6e656",
  "validation": {
   "dangling_edges": 0,
   "edges_missing_inverse": 0,
-  "link_rows": 86746,
-  "stored_edge_rows": 43373,
-  "link_rows_expected": 86746,
+  "link_rows": 86812,
+  "stored_edge_rows": 43406,
+  "link_rows_expected": 86812,
   "dangling_inline_links": 0,
   "orphans_no_edges": {
    "CON": 46
   },
   "entities_without_sections": 0,
   "edges_by_rel_how": {
-   "MENTIONED_IN/mention": 27488,
-   "MENTIONS/mention": 27488,
+   "MENTIONED_IN/mention": 27521,
+   "MENTIONS/mention": 27521,
    "TREATED_BY/mention": 5736,
    "TREATS/mention": 5736,
    "INTERACTS_WITH/mention": 2804,
@@ -8558,7 +8558,7 @@
   },
   "entities_by_type": {
    "CLS": 691,
-   "CON": 3000,
+   "CON": 3001,
    "DRG": 1170,
    "ORG": 405
   },
@@ -8566,8 +8566,8 @@
   "organisms_without_doc": 0,
   "organisms_without_deep_text": 0,
   "entities_without_fts_row": 0,
-  "path_step_rows": 59924,
-  "path_conditions": 3000,
+  "path_step_rows": 59942,
+  "path_conditions": 3001,
   "path_steps_unknown_entity": 0,
   "path_steps_bad_ref": 0,
   "path_steps_orphan_parent": 0,
@@ -8576,25 +8576,25 @@
   "path_child_rows": {
    "finding": 1156,
    "dose": 23894,
-   "source": 60956,
-   "attr": 73759
+   "source": 60973,
+   "attr": 73777
   },
   "path_pack": [
    "paths-v3",
    3,
-   "36167a5cf7f039c8fdf54c30947890aa"
+   "909c4e9361edbc88cf7a5e6fdda57d02"
   ],
   "path_domain_coverage": {
-   "treatment": 20205,
-   "diagnosis": 9119,
-   "complication": 5235,
-   "etiology": 3883,
-   "pathogenesis": 3175,
-   "followup": 3044,
-   "management": 1417,
+   "treatment": 20207,
+   "diagnosis": 9121,
+   "complication": 5239,
+   "etiology": 3884,
+   "pathogenesis": 3176,
+   "followup": 3045,
+   "management": 1419,
    "note": 107
   },
   "scans": {},
-  "db_bytes": 92344320
+  "db_bytes": 92381184
  }
 }

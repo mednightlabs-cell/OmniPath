@@ -7757,5 +7757,47 @@
    ]
   },
   "population": "paediatric"
+ },
+ {
+  "id": "V56-kidney-failure",
+  "name": "Kidney failure",
+  "etiology": [
+   "{{Acute Kidney Injury (AKI) — abrupt decline over hours to days}}",
+   "{{Chronic Kidney Disease (CKD) — kidney damage or reduced GFR for at least 3 months}}",
+   "{{Acute kidney injury on chronic kidney disease — acute deterioration superimposed on CKD}}",
+   "{{End-stage kidney disease — advanced, irreversible CKD stage requiring kidney replacement therapy planning; no separate OmniPath topic, see Chronic Kidney Disease (CKD)}}"
+  ],
+  "pathogenesis": "{{Kidney failure is a general term for loss of kidney function severe enough that the kidneys cannot adequately clear waste products and regulate fluid, electrolytes and acid-base balance. It is not a single diagnosis: first classify it by tempo and reversibility as Acute Kidney Injury (AKI), Chronic Kidney Disease (CKD), or Acute kidney injury on chronic kidney disease, then identify the cause. Needs-review.}}",
+  "morphology": "{{Depends on type and cause: AKI may show tubular injury or interstitial inflammation, while advanced CKD typically shows shrunken kidneys with glomerulosclerosis, tubular atrophy and interstitial fibrosis.}}",
+  "clinicalFeatures": "{{Often asymptomatic early. As function falls: fatigue, nausea, reduced appetite, pruritus, dyspnoea, peripheral oedema and fluid overload, oliguria or anuria in acute presentations, hypertension, anaemia, metabolic acidosis, hyperkalaemia and uraemic features such as confusion or pericarditis in severe disease.}}",
+  "diagnosis": "{{Compare current creatinine/eGFR and urine output with previous results to separate AKI from CKD; check urea, electrolytes, bicarbonate, calcium/phosphate, full blood count, urinalysis and albuminuria, medication review, and renal ultrasound for size and obstruction. AKI criteria and CKD staging are detailed in Acute Kidney Injury (AKI) and Chronic Kidney Disease (CKD).}}",
+  "treatment": "{{Treat the underlying cause and complications; stop or review nephrotoxic medicines and adjust renally cleared drugs. AKI: restore perfusion, relieve obstruction and treat intrinsic causes. CKD: slow progression and manage blood pressure, diabetes, anaemia, acidosis and mineral-bone disorder. Kidney replacement therapy (dialysis or transplantation) is considered for refractory fluid overload, hyperkalaemia, acidosis or uraemic complications, and planned in end-stage disease. No doses are given in this general topic — see the linked AKI and CKD topics.}}",
+  "management": "{{Monitor fluid status, weight, urine output, electrolytes and acid-base balance; involve nephrology early in severe, unclear or progressive cases; plan vascular access, dialysis modality or transplant assessment before end-stage disease where appropriate.}}",
+  "prognosis": "{{AKI may recover if the cause is reversed early, but carries high mortality in sepsis and multi-organ failure. CKD is progressive and irreversible; prognosis depends on stage, albuminuria, cause and cardiovascular comorbidity.}}",
+  "notes": "{{General topic linking the types of kidney failure: Acute Kidney Injury (AKI), Chronic Kidney Disease (CKD) and Acute kidney injury on chronic kidney disease. End-stage kidney disease is the advanced stage of CKD rather than a separate OmniPath condition. Needs-review.}}",
+  "filters": {
+   "etiology": [
+    "Acute",
+    "Chronic",
+    "Acute on Chronic"
+   ],
+   "clinical": [
+    "Uraemia",
+    "Fluid Overload",
+    "Oliguria",
+    "Hyperkalaemia"
+   ],
+   "diagnosis": [
+    "Creatinine/eGFR",
+    "Urinalysis",
+    "Renal Ultrasound"
+   ],
+   "treatment": [
+    "Treat Underlying Cause",
+    "Dialysis",
+    "Transplantation"
+   ]
+  },
+  "population": "adult"
  }
 ]

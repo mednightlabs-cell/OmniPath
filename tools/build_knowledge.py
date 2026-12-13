@@ -483,6 +483,17 @@ def load_drugs():
     REPORT['counts']['drug_classes'] = len(cls_ids)
 
 
+
+def load_search_aliases():
+    """Curated common-name search aliases (data-src/search_aliases.json).
+    kind='search': indexed for search but excluded from the auto-linker and
+    structured resolution, so common words cannot create prose links/edges."""
+    path = os.path.join(SRC, 'search_aliases.json')
+    if not os.path.exists(path): return
+    for row in json.load(open(path)):
+        if row['target'] in ENT: add_alias(row['target'], row['alias'], 'search')
+        else: REPORT['warnings'].append(f"search alias target missing: {row}")
+
 # ───────────────────────── auto-linker ─────────────────────────
 TOK = re.compile(r'[A-Za-z0-9]+')
 GAP = re.compile(r'^(?:[ \-–/]{1,2}|\.\s?)$')
@@ -494,6 +505,7 @@ def build_linker():
     amap = collections.defaultdict(set)
     for e in ENT.values():
         for text, kind, cs in e['aliases']:
+            if kind == 'search': continue  # search-only: never auto-link prose
             toks = TOK.findall(text)
             if not toks: continue
             joined = ' '.join(toks)
@@ -606,7 +618,7 @@ def structured_edges():
     for e in ENT.values():
         if e['type'] == 'CON':
             for t, k, cs in e['aliases']:
-                if not cs: cons[norm(t)].add(e['id'])
+                if not cs and k != 'search': cons[norm(t)].add(e['id'])
     m = 0
     for e in ENT.values():
         if e['type'] != 'ORG': continue
@@ -973,7 +985,7 @@ def validate(path):
     return rep
 
 if __name__ == '__main__':
-    load_organisms(); load_conditions(); load_drugs()
+    load_organisms(); load_conditions(); load_drugs(); load_search_aliases()
     build_linker(); structured_edges(); link_everything()
     # Care paths derive in memory from the SAME marked-up entity graph the sections were built
     # from, then compile into the database in write_db — one artifact, no intermediate files.
