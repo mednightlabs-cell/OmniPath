@@ -1,6 +1,19 @@
 package com.pathogenguide.app
 
 /**
+ * v56 problem 10: Explore used to offer two overlapping fields — the curated
+ * "Emergencies" entry (this map) and the "Emergency, toxicology & trauma" body
+ * system (system id [EMERGENCY_SYSTEM_ID] in the database, 173 conditions).
+ * They are now ONE field, [EMERGENCY_FIELD_LABEL], whose contents are the union
+ * of both: every curated emergency plus every condition filed under the system,
+ * deduplicated by entity id, so nothing from either field is lost or doubled.
+ * Inside the field the old curated body-system drilldown remains, and the system
+ * conditions form their own subsystem chip (id [EMERGENCY_SYSTEM_ID]).
+ */
+internal const val EMERGENCY_SYSTEM_ID = "emergency"
+internal const val EMERGENCY_FIELD_LABEL = "Emergency & Toxicology & Trauma"
+
+/**
  * Emergency map is an index into the Conditions database, not a separate emergency article list.
  * Each entry is a real condition entity ID, so tapping a system displays the ordinary condition cards
  * and opens the ordinary condition detail screen. Age filtering is applied from the database facet.
@@ -33,4 +46,21 @@ internal fun emergencySystemIds(age: String): LinkedHashMap<String, Set<String>>
 internal fun emergencyConditionIds(age: String, system: String?): Set<String> {
     val map = emergencySystemIds(age)
     return if (system == null) map.values.flatten().toSet() else map[system].orEmpty()
+}
+
+/**
+ * Entity ids the merged field lists for [age]: [subsystem] null = the whole union
+ * (curated emergencies for the age + every [systemIds] condition filed under the
+ * emergency system); [EMERGENCY_SYSTEM_ID] = only the system conditions; any other
+ * subsystem = only that body system's curated emergencies, as before the merge.
+ * Set union deduplicates, so a condition in both fields appears exactly once.
+ */
+internal fun mergedEmergencyConditionIds(
+    age: String,
+    systemIds: Set<String>,
+    subsystem: String?
+): Set<String> = when (subsystem) {
+    null -> emergencyConditionIds(age, null) + systemIds
+    EMERGENCY_SYSTEM_ID -> systemIds
+    else -> emergencyConditionIds(age, subsystem)
 }

@@ -464,6 +464,24 @@ class KnowledgeDb private constructor(private val db: SQLiteDatabase) {
 
     fun systems(): List<Pair<String, String>> = systemList
 
+    private val systemIdCache = HashMap<String, Set<String>>()
+
+    /**
+     * Every entity id filed under body system [system] (facet kind 'system', the
+     * same membership [systemCounts] counts). Cached for the life of the database:
+     * the merged Emergency & Toxicology & Trauma field (v56) unions these ids with
+     * the curated emergency map on every browse-spec build, including on the main
+     * thread, so it must not re-query. Callers warm it from Dispatchers.IO first.
+     */
+    fun systemEntityIds(system: String): Set<String> = synchronized(systemIdCache) {
+        systemIdCache.getOrPut(system) {
+            query(
+                "SELECT DISTINCT entity_id FROM facet WHERE kind = 'system' AND value = ?",
+                listOf(system)
+            ) { c -> str(c, 0) }.toSet()
+        }
+    }
+
     fun counts(): Map<String, Int> = typeCounts
 
     /** Top-level drug classes with the number of drugs in each (subclasses included), largest first. */

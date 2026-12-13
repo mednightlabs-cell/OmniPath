@@ -137,7 +137,11 @@ internal object FilterHierarchy {
      * empty groups are omitted.
      */
     fun conditionSystemGroups(options: List<FilterOption>): List<FilterGroup> {
-        val byId = options.distinctBy { it.id }.associateBy { it.id }
+        // v56: the database label is "Emergency, toxicology & trauma"; the merged
+        // Explore field is "Emergency & Toxicology & Trauma" everywhere it shows.
+        val byId = options.distinctBy { it.id }
+            .map { if (it.id == EMERGENCY_SYSTEM_ID) it.copy(label = EMERGENCY_FIELD_LABEL) else it }
+            .associateBy { it.id }
         val grouped = conditionSystemGroups.mapNotNull { (label, ids) ->
             val members = ids.mapNotNull { byId[it] }
             if (members.isEmpty()) null else FilterGroup(label, members)

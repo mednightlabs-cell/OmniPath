@@ -84,15 +84,20 @@ private fun MainActivity.resultCardShell(d: CardDensity, fullHeightDp: Int, acce
     }
 
 /**
- * Card header, top to bottom: the compare (+) and bookmark (star) icons on their own
- * row, then the category eyebrow and the title below them — so the title always gets
- * the card's full width and never competes with the icons.
+ * Card header, top to bottom: one top row carrying the paediatric/adult tag on the
+ * left (conditions only, v56 problem 11) with the compare (+) and bookmark (star)
+ * icons on the right, then the category eyebrow and the title below them — so the
+ * title always gets the card's full width and never competes with the icons.
  */
-private fun MainActivity.addCardHeader(card: LinearLayout, d: CardDensity, id: String, eyebrowText: String, name: String, accentC: Int, selected: Boolean) {
+private fun MainActivity.addCardHeader(card: LinearLayout, d: CardDensity, id: String, eyebrowText: String, name: String, accentC: Int, selected: Boolean, ageTag: String? = null) {
     val actions = LinearLayout(this).apply {
         orientation = LinearLayout.HORIZONTAL
-        gravity = Gravity.CENTER_VERTICAL or Gravity.END
+        gravity = Gravity.CENTER_VERTICAL
     }
+    if (!ageTag.isNullOrBlank()) {
+        actions.addView(badge(ageTag, false))
+    }
+    actions.addView(View(this), LinearLayout.LayoutParams(0, 1, 1f))
     actions.addView(iconAction(if (selected) "✓" else "+", accentC, selected, if (selected) "Remove from comparison" else "Add to comparison") {
         if (toggleCompare(id)) onSelectionChanged()
     })
@@ -171,7 +176,7 @@ internal fun MainActivity.catAccent(): Int = mainCatColor(mainCat)
 
 internal fun MainActivity.onColor(c: Int): Int = if (lum(c) > 0.6f) onPrimaryAlt() else Color.WHITE
 
-internal fun MainActivity.mainCatButton(cat: String, label: String, sublabel: String): View {
+internal fun MainActivity.mainCatButton(cat: String, label: String, count: Int): View {
     val selected = mainCat == cat
     val base = mainCatColor(cat)
     val fill = if (selected) base else blend(base, bg(), 0.38f)
@@ -180,9 +185,9 @@ internal fun MainActivity.mainCatButton(cat: String, label: String, sublabel: St
     sb.setSpan(android.text.style.StyleSpan(Typeface.BOLD), 0, label.length, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
     sb.setSpan(android.text.style.RelativeSizeSpan(1.18f), 0, label.length, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
     sb.append("\n")
-    val subStart = sb.length
-    sb.append(sublabel)
-    sb.setSpan(android.text.style.RelativeSizeSpan(0.82f), subStart, sb.length, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+    val countStart = sb.length
+    sb.append("$count entries")
+    sb.setSpan(android.text.style.RelativeSizeSpan(0.82f), countStart, sb.length, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
     return TextView(this).apply {
         text = sb
         textSize = ts(TypeScale.SP_BODY_MD)
@@ -201,10 +206,13 @@ internal fun MainActivity.mainCatButton(cat: String, label: String, sublabel: St
 
 internal fun MainActivity.renderMainCategories() {
     mainCatRow.removeAllViews()
+    val counts = knowledge()?.counts() ?: emptyMap()
+    val con = counts["CON"] ?: 0
+    val drg = counts["DRG"] ?: 0
     val buttons = listOf(
-        mainCatButton("CON", "Conditions", "Care paths"),
-        mainCatButton("ORG", "Organisms", "Pathogen profiles"),
-        mainCatButton("DRG", "Drugs", "Dosing & safety")
+        mainCatButton("CON", "Conditions", con),
+        mainCatButton("ORG", "Organisms", organismCount),
+        mainCatButton("DRG", "Drugs", drg)
     )
     val perRow = if (buttonsPerRow in 1..4) buttonsPerRow else 3
     buttons.chunked(perRow).forEach { chunk ->
@@ -227,28 +235,25 @@ internal fun MainActivity.selectMainCategory(cat: String) {
     renderHome(false)
 }
 
-/**
- * Explore header copy for the selected category: what this catalogue is for and how
- * to narrow it, instead of entry counts. Switches with Conditions/Organisms/Drugs.
- */
 internal fun MainActivity.applyCategoryTexts() {
+    val counts = knowledge()?.counts() ?: emptyMap()
     when (mainCat) {
         "DRG" -> {
-            heroEyebrow?.text = "DRUGS · BNF / BNFC EXTRACTS"
+            heroEyebrow?.text = "DRUGS · ${counts["DRG"] ?: 0} ENTRIES · BNF / BNFC EXTRACTS"
             heroTitle?.text = "Browse drugs."
-            heroSub?.text = "Suggested starting points first. Open a drug for dosing, cautions and interactions, or narrow by class with Browse by."
+            heroSub?.text = "Suggested starting points first."
             resultTitle?.text = "Drugs"
         }
         "ORG" -> {
-            heroEyebrow?.text = "ORGANISMS · VIRUSES, BACTERIA, FUNGI, PARASITES"
+            heroEyebrow?.text = "ORGANISMS · $organismCount ENTRIES · VIRUSES, BACTERIA, FUNGI, PARASITES"
             heroTitle?.text = "Browse organisms."
-            heroSub?.text = "Suggested starting points first. Open an organism for transmission, diagnosis and treatment, or narrow by type with Browse by."
+            heroSub?.text = "Suggested starting points first."
             resultTitle?.text = "Organisms"
         }
         else -> {
-            heroEyebrow?.text = "CONDITIONS · ADULT & PAEDIATRIC"
+            heroEyebrow?.text = "CONDITIONS · ${counts["CON"] ?: 0} ENTRIES · ADULT & PAEDIATRIC"
             heroTitle?.text = "Browse conditions."
-            heroSub?.text = "Suggested starting points first. Open a condition for its care path — presentation, investigations and treatment — or narrow by system and age with Browse by."
+            heroSub?.text = "Suggested starting points first."
             resultTitle?.text = "Conditions"
         }
     }
@@ -490,21 +495,30 @@ internal fun MainActivity.renderConditionSections() {
                 system,
                 system?.let { id -> systemUniverse.firstOrNull { it.id == id }?.label ?: pretty(id) }
             )
-            // Emergency totals per age group, under the refine filters (age itself excluded per chip).
+            // Merged Emergency & Toxicology & Trauma totals per age group (v56
+            // problem 10): curated emergencies UNION every condition filed under
+            // the emergency system, deduplicated, under the refine filters (age
+            // itself excluded per chip). This IO pass also warms the cached
+            // system-id set browseSpec() unions on the main thread.
             val refineFilters = conFilters - "age"
+            val emergencySystemConditionIds = k.systemEntityIds(EMERGENCY_SYSTEM_ID)
             val emergencyAgeCounts = listOf("Adult", "Paediatric").associateWith { age ->
                 k.count(
                     KnowledgeDb.BrowseSpec(
                         listOf("CON"), "",
                         filters = refineFilters + ("age" to setOf(age)),
-                        entityIds = emergencyConditionIds(age, null)
+                        entityIds = mergedEmergencyConditionIds(age, emergencySystemConditionIds, null)
                     )
                 )
             }
             var emergencySystems = emptyList<FilterOption>()
             if (emergency) {
                 val systemLabels = k.systems().toMap()
-                val universe = emergencySystemIds(emergencyAgeSel).map { (systemId, ids) ->
+                // Curated body-system drilldown, plus the system conditions as
+                // their own subsystem so neither old field loses its contents.
+                val subsystemIds = emergencySystemIds(emergencyAgeSel) +
+                    (EMERGENCY_SYSTEM_ID to emergencySystemConditionIds)
+                val universe = subsystemIds.map { (systemId, ids) ->
                     val n = k.count(
                         KnowledgeDb.BrowseSpec(
                             listOf("CON"), "",
@@ -512,7 +526,12 @@ internal fun MainActivity.renderConditionSections() {
                             entityIds = ids
                         )
                     )
-                    FilterOption(systemId, systemLabels[systemId] ?: pretty(systemId), n)
+                    FilterOption(
+                        systemId,
+                        if (systemId == EMERGENCY_SYSTEM_ID) EMERGENCY_FIELD_LABEL
+                        else systemLabels[systemId] ?: pretty(systemId),
+                        n
+                    )
                 }
                 emergencySystems = FilterHierarchy.withSelected(
                     FilterHierarchy.visible(universe, setOfNotNull(emergencySystemSel)),
@@ -550,7 +569,7 @@ private fun MainActivity.buildConditionChips(d: ConditionChipData) {
                     PathSegment("Conditions", false) {
                         emergencyMode = false; emergencySystem = null; renderHome(false)
                     },
-                    PathSegment("Emergencies", emergencySystem == null) {
+                    PathSegment(EMERGENCY_FIELD_LABEL, emergencySystem == null) {
                         emergencySystem = null; renderHome(false)
                     },
                     PathSegment(
@@ -571,9 +590,9 @@ private fun MainActivity.buildConditionChips(d: ConditionChipData) {
             orientation = LinearLayout.VERTICAL
             setPadding(0, dp(12), 0, 0)
         }
-        systemSection.addView(categoryLabelView("1 · EMERGENCY SYSTEM"))
+        systemSection.addView(categoryLabelView("1 · SUBSYSTEM — $EMERGENCY_FIELD_LABEL".uppercase(Locale.US)))
         val emergencySystemChips = ArrayList<View>()
-        emergencySystemChips.add(categoryChip("All emergencies  ${d.emergencyAgeCounts[emergencyAge] ?: 0}", emergencySystem == null) {
+        emergencySystemChips.add(categoryChip("All  ${d.emergencyAgeCounts[emergencyAge] ?: 0}", emergencySystem == null) {
             emergencySystem = null; renderHome(false)
         })
         FilterHierarchy.conditionSystemGroups(d.emergencySystems).flatMap { it.options }.forEach { system ->
@@ -583,7 +602,7 @@ private fun MainActivity.buildConditionChips(d: ConditionChipData) {
         }
         systemSection.addView(slidingOptions(emergencySystemChips))
         categoryRow.addView(systemSection)
-        categoryRow.addView(sectionChips("2 · AGE GROUP — EMERGENCIES", ageChips))
+        categoryRow.addView(sectionChips("2 · AGE GROUP — " + EMERGENCY_FIELD_LABEL.uppercase(Locale.US), ageChips))
         return
     }
 
@@ -619,7 +638,10 @@ private fun MainActivity.buildConditionChips(d: ConditionChipData) {
     systemChips.add(categoryChip("All systems  ${d.allCon}", kbSystem == null) {
         kbSystem = null; renderHome(false)
     })
-    systemChips.add(categoryChip("Emergencies  ${d.emergencyAgeCounts[emergencyEntryAge] ?: 0}", false) {
+    // v56 problem 10: ONE merged field replaces the old "Emergencies" entry and
+    // the "Emergency, toxicology & trauma" system chip below (filtered out of the
+    // system list); its count is the deduplicated union for the entry age.
+    systemChips.add(categoryChip("$EMERGENCY_FIELD_LABEL  ${d.emergencyAgeCounts[emergencyEntryAge] ?: 0}", false) {
         emergencyMode = true
         emergencyAge = emergencyEntryAge
         kbSystem = null
@@ -627,7 +649,8 @@ private fun MainActivity.buildConditionChips(d: ConditionChipData) {
         emergencySystem = null
         renderHome(false)
     })
-    FilterHierarchy.conditionSystemGroups(d.systems).flatMap { it.options }.forEach { system ->
+    FilterHierarchy.conditionSystemGroups(d.systems).flatMap { it.options }
+        .filter { it.id != EMERGENCY_SYSTEM_ID }.forEach { system ->
         systemChips.add(categoryChip("${system.label}  ${system.count}", kbSystem == system.id) {
             kbSystem = system.id; renderHome(false)
         })
@@ -920,7 +943,7 @@ internal fun MainActivity.kbContextLabel(): String = when (mainCat) {
     )
     "CON" -> if (emergencyMode) {
         FilterHierarchy.pathLabel(
-            listOf("Emergencies", emergencyAge, emergencySystem?.let { systemName(it) })
+            listOf(EMERGENCY_FIELD_LABEL, emergencyAge, emergencySystem?.let { if (it == EMERGENCY_SYSTEM_ID) EMERGENCY_FIELD_LABEL else systemName(it) })
         )
     } else {
         FilterHierarchy.pathLabel(
@@ -1080,6 +1103,13 @@ internal fun MainActivity.renderKbActive() {
 }
 
 // ── home list items for the selected category ──
+internal fun MainActivity.resultNoun(): String = when (mainCat) {
+    "CON" -> "conditions"
+    "DRG" -> "drugs"
+    "ORG" -> "organisms"
+    else -> "entries"
+}
+
 internal fun MainActivity.entityCard(r: KnowledgeDb.Row): View {
     val id = r.id
     val d = CardDensity(homeSpan())
@@ -1087,11 +1117,15 @@ internal fun MainActivity.entityCard(r: KnowledgeDb.Row): View {
     val accentC = typeColor(r.type)
     val card = resultCardShell(d, 200, accentC, selected, id)
     val whereText = if (r.type == "CON" && r.system.isNotEmpty()) systemName(r.system) else typeLabel(r.type)
-    addCardHeader(card, d, id, whereText.uppercase(Locale.US), r.name, accentC, selected)
+    addCardHeader(
+        card, d, id, whereText.uppercase(Locale.US), r.name, accentC, selected,
+        ageTag = if (r.type == "CON") r.tags.takeIf { it.isNotBlank() } else null
+    )
 
     val badges = FlowLayout(this).apply { horizontalGap = dp(7); verticalGap = dp(7); setPadding(0, dp(9), 0, 0) }
     if (showSuggestedBadge(id)) badges.addView(badge("Suggested starting point", false))
-    if (r.type == "CON" && r.tags.isNotBlank()) badges.addView(badge(r.tags, false))
+    // The paediatric/adult tag lives in the top row with +/star (v56 problem 11),
+    // not repeated here.
     if (r.type == "DRG" && r.subtitle.isNotBlank()) badges.addView(badge(r.subtitle.substringBefore(" — "), false))
     if (r.type == "ORG" || badges.childCount == 0) badges.addView(badge(typeLabel(r.type), true))
     card.addView(badges)

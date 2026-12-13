@@ -146,4 +146,19 @@ class FilterHierarchyTest {
             FilterHierarchy.organismCategoryShortLabel("Gb-Cocci", "Gram-positive Cocci")
         )
     }
+
+    @Test fun emergencySystemRelabelledToMergedField() {
+        // v56 problem 10: database label "Emergency, toxicology & trauma" shows
+        // as the merged field name wherever condition systems are grouped.
+        val groups = FilterHierarchy.conditionSystemGroups(
+            listOf(
+                opt("infectious", 227, "Infectious diseases"),
+                opt(EMERGENCY_SYSTEM_ID, 173, "Emergency, toxicology & trauma")
+            )
+        )
+        val options = groups.flatMap { it.options }
+        assertEquals(EMERGENCY_FIELD_LABEL, options.first { it.id == EMERGENCY_SYSTEM_ID }.label)
+        assertEquals(173, options.first { it.id == EMERGENCY_SYSTEM_ID }.count)
+        assertEquals("Infectious diseases", options.first { it.id == "infectious" }.label)
+    }
 }

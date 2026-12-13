@@ -58,6 +58,8 @@ import kotlin.math.min
 // Screens are extension functions on MainActivity: state lives in the activity, behaviour is grouped by screen.
 
 internal fun MainActivity.systemName(id: String): String {
+    // v56: one merged Explore field name, not the database's comma label.
+    if (id == EMERGENCY_SYSTEM_ID) return EMERGENCY_FIELD_LABEL
     val cache = systemCache ?: (knowledge()?.systems()?.toMap() ?: emptyMap()).also { systemCache = it }
     return cache[id] ?: id
 }
