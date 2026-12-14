@@ -17,6 +17,18 @@ private const val DOSING_SEG_DOSE = 0
 private const val DOSING_SEG_INFUSION = 1
 private const val DOSING_SEG_DRIP = 2
 
+/**
+ * v59: open the Dosing calculator from a condition's care path with a drug (and
+ * the condition) pre-selected. The Tools panel is cached, so it is dropped and
+ * rebuilt on the Dosing tab; fillDoseTool consumes the pending ids once.
+ */
+internal fun MainActivity.openDosingFor(drugId: String, conditionId: String? = null) {
+    pendingDoseDrugId = drugId
+    pendingDoseConditionId = conditionId
+    toolsPanel = null
+    selectTab(TAB_TOOLS)
+}
+
 internal fun MainActivity.fillDosingTool(body: LinearLayout) {
     body.addView(TextView(this).apply {
         text = "Dosing"

@@ -615,6 +615,27 @@ class KnowledgeDb private constructor(private val db: SQLiteDatabase) {
             .groupBy { it.stepId }
     }
 
+    /**
+     * v59 (demo behaviour): conditions related to a drug — the conditions whose
+     * care path actually prescribes this drug (a path_step_dose row with
+     * agent_ref = the drug, on a step of that condition). Used by the Dosing
+     * calculator so the condition list narrows to the selected drug instead of
+     * showing every unrelated condition. Optional [text] filters by condition
+     * name; empty text lists the drug's conditions A–Z, capped at [limit].
+     */
+    fun conditionsForDrug(drugId: String, text: String = "", limit: Int = 8): List<Row> {
+        // Single string literal: build_v11.py extracts each literal as a query for
+        // its app-query gate, so a concatenated fragment would be gated on its own.
+        val sql = "SELECT DISTINCT e.id, e.name, e.type, e.subtitle, e.system, e.summary, '' FROM entity e JOIN path_step s ON s.entity_id = e.id JOIN path_step_dose d ON d.step_id = s.id WHERE d.agent_ref = ? AND e.type = 'CON' AND e.name LIKE ? ORDER BY e.name LIMIT ?"
+        return query(sql, listOf(drugId, "%$text%", limit.toString())) { c -> row(c) }
+    }
+
+    /** v59: true when a condition's care path prescribes this drug (see [conditionsForDrug]). */
+    fun isConditionRelatedToDrug(drugId: String, conditionId: String): Boolean = query(
+        "SELECT 1 FROM path_step s JOIN path_step_dose d ON d.step_id = s.id WHERE s.entity_id = ? AND d.agent_ref = ? LIMIT 1",
+        listOf(conditionId, drugId)
+    ) { c -> c.getInt(0) }.isNotEmpty()
+
     /** Dosage rows of several treatment steps in one query, in display order. */
     fun pathDoses(stepIds: Collection<Long>): Map<Long, List<PathDose>> {
         if (stepIds.isEmpty() || db.version < PATH_SCHEMA_VERSION) return emptyMap()

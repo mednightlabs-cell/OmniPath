@@ -46,7 +46,10 @@ internal class PathModel(
     val sources: Map<Long, List<KnowledgeDb.PathSource>> = emptyMap(),
     val attrs: Map<Long, List<KnowledgeDb.PathAttr>> = emptyMap(),
     /** Drug id -> class labels, for wrong-context (stop/avoid/precipitant) detection in the tree. */
-    val classNames: Map<String, List<String>> = emptyMap()
+    val classNames: Map<String, List<String>> = emptyMap(),
+    /** v59: drug id -> stored formulations with strengths, shown under each
+     *  treatment dose on the condition page (formulations[] data, not just dosing[]). */
+    val drugFormulations: Map<String, List<DrugFormulation>> = emptyMap()
 )
 
 /**
@@ -66,7 +69,8 @@ internal fun loadPathModel(k: KnowledgeDb, store: PathStore?, e: KnowledgeDb.Ent
     return PathModel(
         e, shipped, local, names, store?.draftCount(e.id) ?: 0,
         k.pathFindings(shippedIds), k.pathDoses(shippedIds), k.pathSources(shippedIds), k.pathAttrs(shippedIds),
-        k.classLabels(drugIds)
+        k.classLabels(drugIds),
+        drugIds.associateWith { parseDrugFormulations(k.allSections(it).map { s -> s.heading to s.body }) }
     )
 }
 
@@ -128,6 +132,13 @@ internal fun MainActivity.pathPhaseCell(model: PathModel, phase: PathStep, full:
                         (d.frequencyText?.takeIf { it.isNotBlank() }?.let { ", ${it.noAdded()}" } ?: "") +
                         (d.durationText?.takeIf { it.isNotBlank() }?.let { " — ${it.noAdded()}" } ?: "") +
                         (d.sourceTag?.takeIf { it.isNotBlank() }?.let { "  ($it)" } ?: ""))
+                }
+                // v59: formulations & strengths for the drugs dosed here.
+                ds.mapNotNull { it.agentRef }.distinct().forEach { id ->
+                    val forms = model.drugFormulations[id].orEmpty()
+                    if (forms.isNotEmpty()) out.add(
+                        "$pad    Formulations — ${model.names[id] ?: id}: " + formulationSummary(forms)
+                    )
                 }
             }
             model.attrs[step.id]?.filter { it.key != "summary" && it.key !in MT_HIDDEN_ATTRS }?.takeIf { it.isNotEmpty() }?.let { at ->
@@ -649,6 +660,31 @@ private fun MainActivity.stepRow(step: PathStep, depth: Int, childCount: Int, mo
             setLineSpacing(0f, 1.2f)
             setPadding(0, dp(5), 0, 0)
         }, LinearLayout.LayoutParams(-1, -2))
+        // v59: every stored formulation + strength for the drugs dosed here
+        // (formulations[], not just the dosing[] lines), with a Calculate
+        // button that opens the Dosing tab with the drug and this condition.
+        val doseDrugIds = doses.mapNotNull { it.agentRef }.distinct()
+        val formLines = doseDrugIds.mapNotNull { id ->
+            val forms = model.drugFormulations[id].orEmpty()
+            if (forms.isEmpty()) null else (model.names[id] ?: id) + " — " + formulationSummary(forms)
+        }
+        if (formLines.isNotEmpty()) {
+            card.addView(TextView(this).apply {
+                text = "Formulations & strengths\n" + formLines.joinToString("\n") { "• $it" }
+                textSize = ts(TypeScale.SP_LABEL)
+                setTextColor(fg())
+                setLineSpacing(0f, 1.2f)
+                setPadding(0, dp(5), 0, 0)
+                setTextIsSelectable(true)
+            }, LinearLayout.LayoutParams(-1, -2))
+            val calcRow = FlowLayout(this).apply { horizontalGap = dp(5); verticalGap = dp(4) }
+            doseDrugIds.forEach { id ->
+                calcRow.addView(detailAction("Calculate: ${model.names[id] ?: id}") {
+                    openDosingFor(id, model.e.id)
+                })
+            }
+            card.addView(calcRow, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(7) })
+        }
     }
     val attrs = model.attrs[step.id]?.filter { it.key != "summary" && it.key !in MT_HIDDEN_ATTRS }
     if (!attrs.isNullOrEmpty()) {

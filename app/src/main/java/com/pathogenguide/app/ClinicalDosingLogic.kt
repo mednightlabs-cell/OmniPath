@@ -927,9 +927,12 @@ internal data class LabelStrength(
     val perVolumeMl: Double?
 ) {
     val amountPerMl: Double? get() = perVolumeMl?.takeIf { it > 0 }?.let { amount / it }
+    // v59: no "per tablet/capsule" suffix — a strength with no volume applies to
+    // tablets, eye drops (%), inhalers and more, and the suffix was wrong for
+    // all but tablets. The count row already names the unit ("Tablets … at 500 mg each").
     val label: String
         get() = when {
-            perVolumeMl == null -> "${fmtVal(amount)} $unit per tablet/capsule"
+            perVolumeMl == null -> "${fmtVal(amount)} $unit"
             perVolumeMl == 1.0 -> "${fmtVal(amount)} $unit/mL"
             else -> "${fmtVal(amount)} $unit per ${fmtVal(perVolumeMl)} mL (= ${fmtVal(amount / perVolumeMl)} $unit/mL)"
         }
@@ -965,6 +968,146 @@ internal fun storedLabelStrengths(lines: List<DrugDoseLine>): List<LabelStrength
     }
     return out.distinct()
 }
+
+// ── v59: formulations[] as the source of formulation/strength dropdowns ─────────────
+// Root cause of "levofloxacin has an infusion but the calculator shows only
+// tablets": the calculator built its formulation list from dosing[] lines only
+// (formulationsPresent), while the v58 formulations[] data — every form with its
+// stated strengths — sits in the drug's "Formulations" section and was never
+// read. 1,531 of 3,793 forms (40.4%) have no dosing[] line and were unreachable.
+// The section is the source to parse: the flat `strength` facets do not link a
+// strength to its form. Section lines look like:
+//   "• Tablet (Oral) — strengths: 250 mg, 500 mg [needs review]"
+//   "• Solution for infusion (Intravenous) — strengths: 5 mg/1 mL [needs review]"
+//   "• Eye drops (Ophthalmic) — strengths: 0.5 % [needs review]"
+//   "• Cream (Topical) — strengths: not stated in source data"
+// Section text carries entity-link markup ("⟦CLS:ophthalmic|Ophthalmic⟧") that
+// must be stripped to the display text before parsing. Nothing is invented:
+// a form with no stated strengths offers none.
+
+/** One stored formulation with the strengths stated for THAT form. */
+internal data class DrugFormulation(
+    val form: String,
+    val route: String,
+    val strengths: List<LabelStrength>,
+    val needsReview: Boolean
+) {
+    /** Dropdown label, e.g. "Solution for infusion · Intravenous". */
+    val label: String get() = if (route.isBlank()) form else "$form · $route"
+}
+
+/** Entity-link markup ("⟦DRG:atropine|atropine⟧") to its display text ("atropine"). */
+internal fun stripLinkMarkup(text: String): String =
+    text.replace(Regex("""⟦[^|]*\|([^⟧]*)⟧"""), "$1")
+        .replace("{{", "").replace("}}", "")
+
+/**
+ * Parses one strength label as printed in the "Formulations" section into a
+ * [LabelStrength]: "250 mg" (per tablet/capsule), "5 mg/1 mL" and "25 mcg per
+ * 5 mL" (per volume), "0.5 %" (per cent, no volume). The amount/unit are read
+ * from the LAST number+unit in the label, so a drug-name prefix ("Diphenoxylate
+ * hydrochloride 2.5 mg") parses as 2.5 mg. Returns null for "not stated".
+ */
+internal fun parseLabelStrength(raw: String): LabelStrength? {
+    val label = stripLinkMarkup(raw).trim()
+    if (label.isBlank() || label.startsWith("not stated", ignoreCase = true)) return null
+    // "5 mg/1 mL" / "25 mcg per 5 mL": the volume the amount is per.
+    val perVolume = Regex("""(?:/|per)\s*(\d+(?:\.\d+)?)\s*mL\b""", RegexOption.IGNORE_CASE)
+        .find(label)?.groupValues?.get(1)?.toDoubleOrNull()
+    // No word boundary after the unit: "%" is not a word character, so "0.5 %"
+    // never matched "\b". Amounts may carry thousands separators ("1,000 units").
+    val amountUnit = Regex(
+        """([\d,]+(?:\.\d+)?)\s*(milligrams?|micrograms?|microg|nanograms?|grams?|mg|mcg|µg|ug|ng|g|million\s+units|units?|iu|mu|%)(?![A-Za-z])""",
+        RegexOption.IGNORE_CASE
+    ).findAll(label).lastOrNull() ?: return null
+    val amount = amountUnit.groupValues[1].replace(",", "").toDoubleOrNull() ?: return null
+    val unit = when (amountUnit.groupValues[2].lowercase()) {
+        "milligram", "milligrams", "mg" -> "mg"
+        "microgram", "micrograms", "microg", "mcg", "µg", "ug" -> "mcg"
+        "nanogram", "nanograms", "ng" -> "ng"
+        "gram", "grams", "g" -> "g"
+        "iu" -> "IU"
+        "mu" -> "MU"
+        "unit", "units" -> "units"
+        "million units" -> "million units"
+        "%" -> "%"
+        else -> amountUnit.groupValues[2].lowercase()
+    }
+    // A bare "1 mg/mL" strength: the amount is per 1 mL.
+    val perMl = perVolume ?: if (Regex("""/\s*mL\b""", RegexOption.IGNORE_CASE).containsMatchIn(label)) 1.0 else null
+    return LabelStrength(amount, unit, perMl)
+}
+
+/** Parses a drug's "Formulations" section into its stored formulations. */
+internal fun parseDrugFormulations(sections: List<Pair<String, String>>): List<DrugFormulation> {
+    val out = ArrayList<DrugFormulation>()
+    sections.filter { it.first.startsWith("Formulations", ignoreCase = true) }.forEach { (_, body) ->
+        body.lines().map { it.trim().trimStart('•').trim() }.filter { it.isNotEmpty() }.forEach { rawLine ->
+            val line = stripLinkMarkup(rawLine)
+            val parts = line.split(" — strengths: ", ignoreCase = true)
+            if (parts.size < 2) return@forEach
+            val (form, route) = splitFormulationRoute(parts[0].trim())
+            if (form.isBlank()) return@forEach
+            val needsReview = parts[1].contains("[needs review]", ignoreCase = true)
+            val strengthsText = parts[1].substringBefore(" [needs review]").trim()
+            val strengths = if (strengthsText.startsWith("not stated", ignoreCase = true)) {
+                emptyList()
+            } else {
+                // Strengths are comma-joined in the section text, but so are
+                // thousands separators ("1,000 units/mL") — protect those commas
+                // first (twice, for "1,000,000"), then split on the joins.
+                var joined = strengthsText
+                repeat(2) { joined = joined.replace(Regex("""(\d),(\d{3})(?!\d)"""), "$1$2") }
+                joined.split(",").mapNotNull { parseLabelStrength(it) }
+            }
+            out.add(DrugFormulation(form, route, strengths, needsReview))
+        }
+    }
+    return out.distinctBy { it.label.lowercase() }
+}
+
+/**
+ * Formulation labels offered for a drug: every stored formulation first (in
+ * stored order), then any formulation that only appears in a dosing[] line
+ * (e.g. a combined "Tablet / Injection" row). [population] narrows the dosing
+ * lines only — formulations[] is not population-specific, so a form is never
+ * hidden because its dosing line is for another population.
+ */
+internal fun allFormulationLabels(
+    doseLines: List<DrugDoseLine>,
+    formulations: List<DrugFormulation>,
+    population: String? = null
+): List<String> {
+    val labels = formulations.map { it.label }.toMutableList()
+    formulationsPresent(doseLines, population).forEach { label ->
+        if (labels.none { it.equals(label, ignoreCase = true) }) labels.add(label)
+    }
+    return labels
+}
+
+/**
+ * The strengths stored for one formulation label: exact form+route match first,
+ * then any entry with the same form (a drug can store "Solution for injection"
+ * under both Intravenous and Intramuscular). Empty when nothing is stated.
+ */
+internal fun strengthsForFormulation(
+    formulations: List<DrugFormulation>,
+    formulationLabel: String?
+): List<LabelStrength> {
+    if (formulationLabel.isNullOrBlank()) return emptyList()
+    val exact = formulations.filter { it.label.equals(formulationLabel, ignoreCase = true) }
+    if (exact.isNotEmpty()) return exact.flatMap { it.strengths }.distinct()
+    val (form, _) = splitFormulationRoute(formulationLabel)
+    return formulations.filter { it.form.equals(form, ignoreCase = true) }
+        .flatMap { it.strengths }.distinct()
+}
+
+/** One-line summary of a drug's formulations for the condition detail page. */
+internal fun formulationSummary(formulations: List<DrugFormulation>): String =
+    formulations.joinToString(" · ") { f ->
+        f.label + ": " + if (f.strengths.isEmpty()) "strength not stated"
+        else f.strengths.joinToString(", ") { it.label }
+    }
 
 /** A measurable volume: the exact mL and the practical syringe/spoon amount beside it. */
 internal data class PracticalVolume(val exactMl: Double, val practicalMl: Double, val stepMl: Double) {

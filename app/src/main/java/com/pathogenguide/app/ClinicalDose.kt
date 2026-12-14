@@ -477,10 +477,17 @@ private fun manualDoseFromFields(
  *  1. Drug search. Selecting a drug auto-fills indication, regimen, population, formulation
  *     and dosage from its stored data; every dropdown is limited to that drug's stored values
  *     and painted in the theme accent.
+ *  1b. Condition (optional). Selecting a condition connects the calculator to the
+ *     condition's care path: the stored treatment duration for this drug in that
+ *     condition is shown automatically (v59). Where no condition-specific duration
+ *     is stored, the screen says so — no duration is invented.
  *  2. Indication + regimen (stored dose line) dropdowns. Stored data does not link an
  *     indication to one regimen, so indication auto-fill works by stated population and the
  *     screen says so.
- *  3. Population | formulation side by side.
+ *  3. Population | formulation side by side. Formulation lists EVERY stored
+ *     formulation (v59: formulations[] as well as dosing[] lines — tablets,
+ *     syrups, injections, infusions, drops, creams and the rest), and the
+ *     strength dropdown lists the strengths stored for that formulation.
  *  4. Patient: weight and/or OPTIONAL age (years/months) side by side. Weight is preferred;
  *     age alone selects a stored age-band regimen when one exists, otherwise a per-kg dose
  *     is calculated across an estimated weight range labelled needs-review.
@@ -491,6 +498,9 @@ private fun manualDoseFromFields(
  *  6. Formulation strength in label form ("250 mg per 5 mL", not mg/mL alone), dropdown
  *     limited to strengths stored for the drug plus entering the label by hand. Final volume
  *     shows exact mL and the practical measured mL (nearest 0.1 mL below 5 mL, 0.5 mL above).
+ *     A formulation with no stored dose line for the chosen population still offers its
+ *     strengths; the dose amount then comes from that population's stored line for another
+ *     formulation and the result says so.
  * Clearing the search clears every auto-filled field; patient weight/age stay for the next drug.
  */
 internal fun MainActivity.fillDoseTool(body: LinearLayout) {
@@ -557,6 +567,38 @@ internal fun MainActivity.fillDoseTool(body: LinearLayout) {
     }
     body.addView(selected)
 
+    // ── 1b · Condition (optional): connects the calculator to the condition's
+    // care path so its stored treatment duration is shown automatically (v59).
+    val conditionSearch = EditText(this).apply {
+        hint = "Condition (optional) — for treatment duration…"
+        isSingleLine = true
+        setTextColor(fg())
+        setHintTextColor(muted())
+        background = transparentBackground()
+        textSize = ts(TypeScale.SP_BODY_MD)
+        setPadding(dp(14), 0, dp(6), 0)
+    }
+    val conditionBar = LinearLayout(this).apply {
+        orientation = LinearLayout.HORIZONTAL
+        gravity = Gravity.CENTER_VERTICAL
+        background = roundedBtn(surfaceSoft(), blend(lineColor(), accent(), 0.45f), 12)
+        setPadding(0, dp(3), dp(3), dp(3))
+        addView(conditionSearch, LinearLayout.LayoutParams(0, dp(42), 1f))
+    }
+    val conditionSuggestions = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+    val conditionText = TextView(this).apply {
+        text = "No condition selected — duration comes from the drug alone."
+        textSize = ts(TypeScale.SP_CAPTION_LG)
+        setTextColor(muted())
+        setLineSpacing(0f, 1.22f)
+        setPadding(0, dp(6), 0, 0)
+    }
+    body.addView(compactBox("CONDITION · TREATMENT DURATION (OPTIONAL)") {
+        addView(conditionBar, LinearLayout.LayoutParams(-1, dp(48)))
+        addView(conditionSuggestions, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(6) })
+        addView(conditionText)
+    }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(6) })
+
     // ── 2 · Indication + regimen, from the drug's stored data only ──
     val indication = accentSpinnerOf(listOf("Indication — select a drug first")).apply { isEnabled = false }
     val regimen = accentSpinnerOf(listOf("Regimen — select a drug first")).apply { isEnabled = false }
@@ -577,7 +619,7 @@ internal fun MainActivity.fillDoseTool(body: LinearLayout) {
     val population = accentSpinnerOf(listOf("Population")).apply { isEnabled = false }
     val formulation = accentSpinnerOf(listOf("Formulation")).apply { isEnabled = false }
     val populationExplainerView = TextView(this).apply {
-        text = "Population and formulation come from the drug's stored dosing lines."
+        text = "Population comes from the drug's stored dosing lines; formulation lists every stored formulation with its strengths."
         textSize = ts(TypeScale.SP_CAPTION_LG)
         setTextColor(muted())
         setLineSpacing(0f, 1.22f)
@@ -706,6 +748,15 @@ internal fun MainActivity.fillDoseTool(body: LinearLayout) {
     var lastFrequency: String? = null
     var strengthOptions: List<LabelStrength> = emptyList()
     var lastStrengthChoice: String? = null
+    // v59: every stored formulation of the chosen drug (formulations[]), the
+    // optional condition and its stored duration for this drug, and whether the
+    // picked dose line is for a different formulation than the one selected.
+    var drugFormulations: List<DrugFormulation> = emptyList()
+    var chosenCondition: KnowledgeDb.Row? = null
+    var conditionSearchJob: Job? = null
+    var conditionDurationText: String? = null
+    var formulationMismatchWarning: String? = null
+    var selectedStrength: LabelStrength? = null
 
     fun populationSelection(): String? = population.selectedItem?.toString()
     fun formulationSelection(): String? = formulation.selectedItem?.toString()
@@ -732,14 +783,31 @@ internal fun MainActivity.fillDoseTool(body: LinearLayout) {
                 "Pregnancy / lactation: this amount is NOT adjusted for pregnancy. Check the stored pregnancy text below and local guidance."
             )
         }
+        // v59: a formulation with no stored dose line for this population borrows
+        // the amount from another formulation's line — say so, never silently.
+        formulationMismatchWarning?.let { warnings.add(it) }
         var headline = calc.headline
         val rows = calc.rows.toMutableList()
+        // v59: treatment duration from the selected condition, when stored for
+        // this drug in that condition; and the selected strength for forms with
+        // no volume/tablet conversion (drops, creams, inhalers, …).
+        conditionDurationText?.let { rows.add("Treatment duration" to it) }
+        if (picked != null && formulationKind(picked.formulation, picked.route) == FormulationKind.OTHER) {
+            selectedStrength?.let { rows.add("Selected strength" to it.label) }
+        }
         val line = picked
         val amount = calc.perDose ?: calc.perDay
         if (line != null && amount != null && calc.unit.isNotBlank()) {
             val perWhat = if (calc.perDose != null) "per dose" else "per day"
             val insertAt = if (rows.isNotEmpty() && rows.last().first == "Stored") rows.size - 1 else rows.size
-            when (formulationKind(line.formulation, line.route)) {
+            // v59: conversion follows the SELECTED formulation, not the borrowed
+            // dose line (a formulation with no stored line borrows another
+            // formulation's amount, but its own strength/conversion still apply).
+            val selectedKind = formulationSelection()?.let { sel ->
+                val (f, r) = splitFormulationRoute(sel)
+                formulationKind(f, r)
+            } ?: formulationKind(line.formulation, line.route)
+            when (selectedKind) {
                 FormulationKind.LIQUID, FormulationKind.INJECTION -> {
                     val labelAmount = concentration.text.toString().toDoubleOrNull()
                     val perVolume = concentrationPerVolume.text.toString().toDoubleOrNull()
@@ -784,7 +852,7 @@ internal fun MainActivity.fillDoseTool(body: LinearLayout) {
                     val per = strength.text.toString().toDoubleOrNull()
                     val count = countForDose(amount, calc.unit, per, strengthUnit.selectedItem?.toString() ?: calc.unit)
                     if (count != null && per != null) {
-                        val noun = if (formulationKind(line.formulation, line.route) == FormulationKind.TABLET) "Tablets" else "Capsules"
+                        val noun = if (selectedKind == FormulationKind.TABLET) "Tablets" else "Capsules"
                         rows.add(
                             insertAt, noun to
                                 "${rangeText(count)} $perWhat at ${fmtVal(per)} ${strengthUnit.selectedItem} each"
@@ -890,16 +958,27 @@ internal fun MainActivity.fillDoseTool(body: LinearLayout) {
         setAccentItems(frequencySpinner, freqLabels, 0)
         lastFrequency = freqLabels[0]
 
-        // Strength dropdown: only strengths stored for this drug/formulation, plus the label.
-        val kind = line?.let { formulationKind(it.formulation, it.route) } ?: FormulationKind.OTHER
+        // v59 — Strength dropdown: the strengths stored for THIS formulation in
+        // formulations[] first (every form: tablets, liquids, injections,
+        // drops, creams, …), plus any concentration parsed from the stored dose
+        // lines, plus entering the label by hand. Previously only dose-line
+        // text was read, so oral tablet strengths and most other forms offered
+        // nothing and the note wrongly said "strength is not stored".
+        // The selected formulation drives kind/strengths, not the dose line:
+        // a formulation with no stored line borrows another line's amount.
+        val selectedFormLabel = formulationSelection() ?: line?.formulationLabel
+        val (selectedForm, selectedRoute) = selectedFormLabel?.let { splitFormulationRoute(it) } ?: ("" to "")
+        val kind = if (selectedFormLabel != null) formulationKind(selectedForm, selectedRoute) else FormulationKind.OTHER
         val doseBaseUnit = fill.unit.substringBefore("/").ifBlank { "mg" }
-        strengthOptions = storedLabelStrengths(doseLines).filter { option ->
+        val fromFormulations = selectedFormLabel?.let { strengthsForFormulation(drugFormulations, it) }.orEmpty()
+        val fromDoseLines = storedLabelStrengths(doseLines).filter { option ->
             when (kind) {
                 FormulationKind.LIQUID, FormulationKind.INJECTION -> option.perVolumeMl != null
                 FormulationKind.TABLET, FormulationKind.CAPSULE -> option.perVolumeMl == null
-                FormulationKind.OTHER -> false
+                FormulationKind.OTHER -> true
             }
         }
+        strengthOptions = (fromFormulations + fromDoseLines).distinct()
         val strengthLabels = strengthOptions.map { it.label } +
             if (kind == FormulationKind.LIQUID || kind == FormulationKind.INJECTION) {
                 "Enter label strength by hand…"
@@ -911,10 +990,15 @@ internal fun MainActivity.fillDoseTool(body: LinearLayout) {
                 fmtFieldVal(option.amount) == fill.concentrationText &&
                 option.perVolumeMl?.let { fmtFieldVal(it) } == fill.concentrationPerVolumeText
         }
-        val strengthIdx = if (matchingStrength >= 0) matchingStrength else strengthLabels.lastIndex
+        // No stored strength auto-filled: select the first stored strength for
+        // this formulation instead of leaving "enter by hand" (v59: pick, don't type).
+        val strengthIdx = if (matchingStrength >= 0) matchingStrength
+            else if (fromFormulations.isNotEmpty()) 0
+            else strengthLabels.lastIndex
         setAccentItems(strengthChoice, strengthLabels, strengthIdx)
-        strengthChoice.isEnabled = line != null && kind != FormulationKind.OTHER
+        strengthChoice.isEnabled = line != null && strengthOptions.isNotEmpty()
         lastStrengthChoice = strengthLabels[strengthIdx]
+        selectedStrength = strengthOptions.getOrNull(strengthIdx)
 
         val concUnits = listOf(
             doseBaseUnit, fill.concentrationUnit,
@@ -936,21 +1020,32 @@ internal fun MainActivity.fillDoseTool(body: LinearLayout) {
         concentrationPerVolume.isEnabled = concentration.isEnabled
         strength.isEnabled = strengthBar.visibility == View.VISIBLE
         strengthUnit.isEnabled = strength.isEnabled
+        val storedStrengthsText = if (fromFormulations.isNotEmpty()) {
+            "Stored strengths: " + fromFormulations.joinToString(", ") { it.label } + "."
+        } else ""
         conversionNote.text = when {
             line == null -> "Select a drug: its formulation strength appears here, in label form."
             kind == FormulationKind.LIQUID ->
-                "Syrup/liquid (${line.formulationLabel}): enter the strength as printed, e.g. 250 mg per 5 mL. " +
+                "Syrup/liquid (${selectedFormLabel}): select the strength as printed, e.g. 250 mg per 5 mL. " +
                     if (fill.concentrationLabel.isNotBlank()) "Stored strength auto-filled: ${fill.concentrationLabel}."
-                    else "No strength is stored for this drug — read it off the bottle; it is kept while you switch regimens."
+                    else if (storedStrengthsText.isNotBlank()) storedStrengthsText
+                    else "No strength is stored for this formulation — read it off the bottle; it is kept while you switch regimens."
             kind == FormulationKind.INJECTION ->
-                "Injection (${line.formulationLabel}): enter the vial strength as printed, e.g. 250 mg per 5 mL. " +
+                "Injection (${selectedFormLabel}): select the vial strength as printed, e.g. 250 mg per 5 mL. " +
                     if (fill.concentrationLabel.isNotBlank()) "Stored strength auto-filled: ${fill.concentrationLabel}."
-                    else "No strength is stored for this drug — read it off the vial/ampoule."
+                    else if (storedStrengthsText.isNotBlank()) storedStrengthsText
+                    else "No strength is stored for this formulation — read it off the vial/ampoule."
             kind == FormulationKind.TABLET ->
-                "Tablets (${line.formulationLabel}): optionally enter the strength per tablet from the pack for a tablet count — strength is not stored."
+                "Tablets (${selectedFormLabel}): select the strength per tablet for a tablet count. " +
+                    if (storedStrengthsText.isNotBlank()) storedStrengthsText
+                    else "No strength is stored for this formulation — read it off the pack."
             kind == FormulationKind.CAPSULE ->
-                "Capsules (${line.formulationLabel}): optionally enter the strength per capsule from the pack for a capsule count — strength is not stored."
-            else -> "No volume/tablet conversion for ${line.formulationLabel}; the calculated dose amount is shown as stored."
+                "Capsules (${selectedFormLabel}): select the strength per capsule for a capsule count. " +
+                    if (storedStrengthsText.isNotBlank()) storedStrengthsText
+                    else "No strength is stored for this formulation — read it off the pack."
+            else -> "(${selectedFormLabel}): select the strength — no volume/tablet conversion for this form; the calculated dose amount is shown as stored. " +
+                if (storedStrengthsText.isNotBlank()) storedStrengthsText
+                else "No strength is stored for this formulation."
         }
     }
 
@@ -1021,7 +1116,10 @@ internal fun MainActivity.fillDoseTool(body: LinearLayout) {
     }
 
     fun refreshFormulations(selectFormulation: String? = null) {
-        val forms = formulationsPresent(doseLines, storedPopulation())
+        // v59: every stored formulation (formulations[]), not only the ones with
+        // a dosing[] line — that is what hid injections, infusions, drops and
+        // creams from this dropdown.
+        val forms = allFormulationLabels(doseLines, drugFormulations, storedPopulation())
         if (forms.isEmpty()) {
             setAccentItems(formulation, listOf("No formulation stored"))
             formulation.isEnabled = false
@@ -1032,6 +1130,33 @@ internal fun MainActivity.fillDoseTool(body: LinearLayout) {
         setAccentItems(formulation, forms, idx)
         formulation.isEnabled = true
         lastFormulation = forms[idx]
+    }
+
+    // v59: fill the dose for the selected formulation. Exact match first; when
+    // the formulation has no stored dose line for this population, borrow the
+    // population's first computable line for the AMOUNT only — the strength and
+    // conversion still come from the selected formulation, and the result says
+    // the amount was borrowed. Never invent a dose line.
+    fun fillForFormulation() {
+        val exact = defaultDoseLine(currentLines())
+        if (exact != null) {
+            formulationMismatchWarning = null
+            fillFromLine(exact, false)
+            return
+        }
+        val fallback = defaultDoseLine(doseLinesFor(doseLines, storedPopulation(), null))
+        if (fallback != null) {
+            formulationMismatchWarning =
+                "No stored dose line for ${formulationSelection()} in ${storedPopulation() ?: "this population"} — " +
+                "the amount shown is from the ${fallback.formulationLabel} line; verify it against the drug page before prescribing."
+            fillFromLine(fallback, false)
+        } else {
+            picked = null
+            formulationMismatchWarning = null
+            applyAutoFill(clearedDoseAutoFill(), null)
+            renderOptions()
+            panel.hide()
+        }
     }
 
     fillFromLine = { line, updateSpinners ->
@@ -1056,6 +1181,10 @@ internal fun MainActivity.fillDoseTool(body: LinearLayout) {
         chosenDrug = null
         chosenSections = emptyList()
         doseLines = emptyList()
+        drugFormulations = emptyList()
+        formulationMismatchWarning = null
+        selectedStrength = null
+        refreshConditionDuration()
         indications = emptyList()
         picked = null
         suggestions.removeAllViews()
@@ -1072,10 +1201,90 @@ internal fun MainActivity.fillDoseTool(body: LinearLayout) {
         formulation.isEnabled = false
         lastFormulation = null
         populationExplainerView.text =
-            "Population and formulation come from the drug's stored dosing lines."
+            "Population comes from the drug's stored dosing lines; formulation lists every stored formulation with its strengths."
         applyAutoFill(clearedDoseAutoFill(), null)
         renderOptions()
         panel.hide()
+    }
+
+    // v59: stored treatment duration for the chosen drug in the chosen
+    // condition, from the condition's care-path doses (path_step_dose). Where
+    // nothing is stored for this drug in this condition, the box says so —
+    // no duration is invented, and the generic "review response" text is
+    // shown as stored, labelled as not a fixed course length.
+    fun refreshConditionDuration() {
+        val cond = chosenCondition
+        val drug = chosenDrug
+        if (cond == null || drug == null) {
+            conditionDurationText = null
+            conditionText.text = if (cond == null) "No condition selected — duration comes from the drug alone."
+            else "${cond.name} — select a drug to see its stored treatment duration."
+            return
+        }
+        lifecycleScope.launch {
+            val durations = withContext(Dispatchers.IO) {
+                val k = knowledge() ?: return@withContext emptyList<String>()
+                val steps = k.pathSteps(cond.id)
+                if (steps.isEmpty()) return@withContext emptyList<String>()
+                k.pathDoses(steps.map { it.id }).values.flatten()
+                    .filter { it.agentRef == drug.id }
+                    .mapNotNull { it.durationText?.takeIf { t -> t.isNotBlank() } }
+                    .distinct()
+            }
+            if (chosenCondition?.id != cond.id || chosenDrug?.id != drug.id) return@launch
+            conditionDurationText = durations.firstOrNull()
+            conditionText.text = when {
+                durations.isEmpty() -> "No condition-specific duration stored for ${drug.name} in ${cond.name} — the care path carries no duration for this drug here."
+                durations.size == 1 && durations[0] == "review response and continue only if benefit outweighs risk" ->
+                    "Treatment duration in ${cond.name}: review response and continue only if benefit outweighs risk — no fixed course length is stored for ${drug.name} here."
+                else -> "Treatment duration in ${cond.name}: " + durations.joinToString("; ")
+            }
+            if (picked != null) calculate()
+        }
+    }
+
+    fun selectCondition(row: KnowledgeDb.Row) {
+        chosenCondition = row
+        conditionSuggestions.removeAllViews()
+        settingText = true
+        conditionSearch.setText(row.name)
+        conditionSearch.setSelection(row.name.length)
+        settingText = false
+        hideKeyboard()
+        refreshConditionDuration()
+    }
+
+    // v59 (demo behaviour): when a drug is selected, the condition list narrows
+    // to only the conditions whose care path prescribes that drug — never every
+    // unrelated condition. With no drug selected the full condition search applies.
+    // An empty query with a drug selected lists that drug's conditions.
+    fun runConditionSearch(q: String) {
+        conditionSearchJob?.cancel()
+        val drug = chosenDrug
+        if (drug == null && q.trim().length < 2) { conditionSuggestions.removeAllViews(); return }
+        conditionSearchJob = lifecycleScope.launch {
+            delay(180)
+            val rows = withContext(Dispatchers.IO) {
+                val k = knowledge() ?: return@withContext emptyList<KnowledgeDb.Row>()
+                if (drug != null) k.conditionsForDrug(drug.id, q.trim(), 8)
+                else k.browse(KnowledgeDb.BrowseSpec(listOf("CON"), q.trim()), 8, 0)
+            }
+            conditionSuggestions.removeAllViews()
+            rows.forEach { row ->
+                conditionSuggestions.addView(TextView(this@fillDoseTool).apply {
+                    text = row.name
+                    textSize = ts(TypeScale.SP_BODY_SM)
+                    setTextColor(fg())
+                    minHeight = dp(42)
+                    gravity = Gravity.CENTER_VERTICAL
+                    setPadding(dp(13), dp(8), dp(13), dp(8))
+                    background = rounded(cardBg(), lineColor(), 11)
+                    foreground = selectableOverlay()
+                    isClickable = true
+                    setOnClickListener { selectCondition(row) }
+                }, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(5) })
+            }
+        }
     }
 
     fun selectDrug(row: KnowledgeDb.Row) {
@@ -1094,6 +1303,28 @@ internal fun MainActivity.fillDoseTool(body: LinearLayout) {
             chosenSections = sections
             val pairs = sections.map { it.heading to it.body }
             doseLines = parseDrugDoseLines(pairs)
+            // v59: every stored formulation + its strengths (formulations[]).
+            drugFormulations = parseDrugFormulations(pairs)
+            // v59 (demo behaviour): a condition picked for a previous drug that
+            // this drug's care paths do not prescribe is cleared, not kept —
+            // its stored duration would be for the wrong drug.
+            val prevCond = chosenCondition
+            if (prevCond != null) {
+                val related = withContext(Dispatchers.IO) {
+                    knowledge()?.isConditionRelatedToDrug(row.id, prevCond.id) ?: false
+                }
+                if (chosenDrug?.id == row.id && !related) {
+                    chosenCondition = null
+                    conditionDurationText = null
+                    settingText = true
+                    conditionSearch.setText("")
+                    settingText = false
+                    conditionSuggestions.removeAllViews()
+                }
+            }
+            refreshConditionDuration()
+            // Offer this drug's related conditions (condition is optional).
+            if (chosenCondition == null) runConditionSearch("")
             indications = parseIndications(pairs)
             if (indications.isEmpty()) {
                 setAccentItems(indication, listOf("Indication — none stored for this drug"))
@@ -1192,8 +1423,7 @@ internal fun MainActivity.fillDoseTool(body: LinearLayout) {
             lastPopulation = sel
             populationExplainerView.text = populationExplainer(sel)
             refreshFormulations()
-            defaultDoseLine(currentLines())?.let { fillFromLine(it, false) }
-                ?: run { picked = null; applyAutoFill(clearedDoseAutoFill(), null); renderOptions(); panel.hide() }
+            fillForFormulation()
         }
         override fun onNothingSelected(parent: android.widget.AdapterView<*>?) {}
     }
@@ -1202,8 +1432,7 @@ internal fun MainActivity.fillDoseTool(body: LinearLayout) {
             val sel = formulationSelection() ?: return
             if (sel == lastFormulation || chosenDrug == null) return
             lastFormulation = sel
-            defaultDoseLine(currentLines())?.let { fillFromLine(it, false) }
-                ?: run { picked = null; applyAutoFill(clearedDoseAutoFill(), null); renderOptions(); panel.hide() }
+            fillForFormulation()
         }
         override fun onNothingSelected(parent: android.widget.AdapterView<*>?) {}
     }
@@ -1213,6 +1442,7 @@ internal fun MainActivity.fillDoseTool(body: LinearLayout) {
             if (sel == lastStrengthChoice) return
             lastStrengthChoice = sel
             val option = strengthOptions.getOrNull(position) ?: return // "enter by hand" keeps fields
+            selectedStrength = option
             settingText = true
             if (option.perVolumeMl != null) {
                 concentration.setText(fmtFieldVal(option.amount))
@@ -1359,7 +1589,37 @@ internal fun MainActivity.fillDoseTool(body: LinearLayout) {
         }
     })
 
+    conditionSearch.addTextChangedListener(SimpleTextWatcher { text ->
+        if (settingText) return@SimpleTextWatcher
+        if (text.isNullOrBlank()) {
+            conditionSearchJob?.cancel()
+            if (chosenCondition != null) {
+                chosenCondition = null
+                refreshConditionDuration()
+                if (picked != null) calculate()
+            }
+            // Condition is optional: with a drug selected, an empty search shows
+            // that drug's related conditions; with no drug, the list clears.
+            if (chosenDrug != null) runConditionSearch("") else conditionSuggestions.removeAllViews()
+        } else {
+            runConditionSearch(text.toString())
+        }
+    })
+
     body.addView(primaryButton("Calculate") { calculate() }, LinearLayout.LayoutParams(-2, dp(42)).apply { topMargin = dp(12) })
+
+    // v59: deep link from a condition's care path — pre-select the condition
+    // and drug once, then clear the pending values so a rebuild does not re-apply them.
+    val pendingDrug = pendingDoseDrugId?.let { knowledge()?.entity(it) }
+    val pendingCondition = pendingDoseConditionId?.let { knowledge()?.entity(it) }
+    pendingDoseDrugId = null
+    pendingDoseConditionId = null
+    if (pendingCondition != null) {
+        selectCondition(KnowledgeDb.Row(pendingCondition.id, pendingCondition.name, pendingCondition.type, pendingCondition.subtitle, pendingCondition.system))
+    }
+    if (pendingDrug != null) {
+        selectDrug(KnowledgeDb.Row(pendingDrug.id, pendingDrug.name, pendingDrug.type, pendingDrug.subtitle, pendingDrug.system))
+    }
 }
 
 

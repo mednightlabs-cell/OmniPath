@@ -417,4 +417,88 @@ class ClinicalDosingLogicTest {
         assertTrue(practicalVolumeMl(2.37).text.contains("exact 2.37 mL"))
         assertTrue(practicalVolumeMl(2.37).text.contains("measure 2.4 mL"))
     }
+
+    // ── v59: formulations[] as the formulation/strength source ──────────────────
+
+    private fun levofloxacinSections(): List<Pair<String, String>> = listOf(
+        "Dosing (reference)" to "• Adult · Tablet (Oral): 250-750mg · every 24 hours — BNF 80\n" +
+            "• Child · Tablet (Oral): 8-10mg/kg · every 24 hours — BNFC 2022-2023\n" +
+            "• Neonate · Solution for injection (Intravenous): 8-10mg/kg · every 24 hours — BNFC 2022-2023",
+        "Formulations" to "• Tablet (Oral) — strengths: 250 mg, 500 mg [needs review]\n" +
+            "• Solution for injection (Intravenous) — strengths: 5 mg/1 mL [needs review]\n" +
+            "• Solution for infusion (Intravenous) — strengths: 5 mg/1 mL [needs review]\n" +
+            "• Eye drops (⟦CLS:ophthalmic|Ophthalmic⟧) — strengths: 0.5 % [needs review]\n" +
+            "• Cream (Topical) — strengths: not stated in source data"
+    )
+
+    @Test
+    fun formulationsParseEveryFormWithItsOwnStrengths() {
+        val forms = parseDrugFormulations(levofloxacinSections())
+        assertEquals(5, forms.size)
+        val tablet = forms[0]
+        assertEquals("Tablet", tablet.form)
+        assertEquals("Oral", tablet.route)
+        assertEquals(listOf("250 mg", "500 mg"), tablet.strengths.map { it.label })
+        assertTrue(tablet.needsReview)
+        val infusion = forms.first { it.form == "Solution for infusion" }
+        assertEquals("Intravenous", infusion.route)
+        assertEquals(listOf("5 mg/mL"), infusion.strengths.map { it.label })
+        assertEquals(5.0, infusion.strengths[0].amount, 0.001)
+        assertEquals(1.0, infusion.strengths[0].perVolumeMl!!, 0.001)
+        val drops = forms.first { it.form == "Eye drops" }
+        assertEquals("Ophthalmic", drops.route) // link markup stripped to display text
+        assertEquals(listOf("0.5 %"), drops.strengths.map { it.label })
+        val cream = forms.first { it.form == "Cream" }
+        assertTrue(cream.strengths.isEmpty()) // not stated, never invented
+    }
+
+    @Test
+    fun labelStrengthParsesPerVolumeAndDrugNamePrefixes() {
+        assertEquals("250 mg", parseLabelStrength("250 mg")!!.label)
+        assertEquals("25 mcg per 5 mL (= 5 mcg/mL)", parseLabelStrength("25 mcg/5 mL")!!.label)
+        assertEquals("0.5 %", parseLabelStrength("0.5 %")!!.label)
+        assertEquals("0.025 %", parseLabelStrength("0.025%")!!.label)
+        assertEquals(2.5, parseLabelStrength("Diphenoxylate hydrochloride 2.5 mg")!!.amount, 0.001)
+        assertEquals("1 mg/mL", parseLabelStrength("1 mg/mL")!!.label)
+        assertEquals(1000.0, parseLabelStrength("1,000 units/mL")!!.amount, 0.001)
+        assertNull(parseLabelStrength("not stated in source data"))
+        // Thousands separators survive the comma join in the section text.
+        val forms = parseDrugFormulations(listOf(
+            "Formulations" to "• Solution for injection (Intravenous) — strengths: 1,000 units/mL, 5,000 units/mL [needs review]"
+        ))
+        assertEquals(listOf("1,000 units/mL", "5,000 units/mL"), forms[0].strengths.map { it.label })
+    }
+
+    @Test
+    fun formulationDropdownUnionsDosingLinesAndFormulations() {
+        val sections = levofloxacinSections()
+        val lines = parseDrugDoseLines(sections)
+        val forms = parseDrugFormulations(sections)
+        // Dosing[] alone offers only Tablet; the union offers all five forms.
+        assertEquals(listOf("Tablet · Oral"), formulationsPresent(lines, "Adult"))
+        val all = allFormulationLabels(lines, forms, "Adult")
+        assertEquals(5, all.size)
+        assertTrue(all.contains("Solution for infusion · Intravenous"))
+        assertTrue(all.contains("Eye drops · Ophthalmic"))
+        assertTrue(all.contains("Cream · Topical"))
+    }
+
+    @Test
+    fun strengthsForFormulationArePerFormNotPerDrug() {
+        val forms = parseDrugFormulations(levofloxacinSections())
+        assertEquals(listOf("250 mg", "500 mg"), strengthsForFormulation(forms, "Tablet · Oral").map { it.label })
+        assertEquals(listOf("5 mg/mL"), strengthsForFormulation(forms, "Solution for infusion · Intravenous").map { it.label })
+        assertEquals(listOf("0.5 %"), strengthsForFormulation(forms, "Eye drops · Ophthalmic").map { it.label })
+        assertTrue(strengthsForFormulation(forms, "Cream · Topical").isEmpty())
+        assertTrue(strengthsForFormulation(forms, null).isEmpty())
+        assertTrue(strengthsForFormulation(forms, "No such form · Oral").isEmpty())
+    }
+
+    @Test
+    fun formulationSummaryListsStrengthsOrSaysNotStated() {
+        val summary = formulationSummary(parseDrugFormulations(levofloxacinSections()))
+        assertTrue(summary.contains("Tablet · Oral: 250 mg, 500 mg"))
+        assertTrue(summary.contains("Solution for infusion · Intravenous: 5 mg/mL"))
+        assertTrue(summary.contains("Cream · Topical: strength not stated"))
+    }
 }

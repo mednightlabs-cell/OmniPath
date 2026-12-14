@@ -73,7 +73,15 @@ internal fun MainActivity.buildClinicalModules(): View {
     tab("Interactions") { showInteractions() }
     tab("Bedside") { showBedside() }
 
-    paint(0)
-    showScores()
+    // v59: opened from a condition's care path — land on Dosing with the drug
+    // and condition pre-selected (pendingDoseDrugId/ConditionId are consumed
+    // by fillDoseTool when it builds).
+    if (pendingDoseDrugId != null || pendingDoseConditionId != null) {
+        paint(2)
+        showDosing()
+    } else {
+        paint(0)
+        showScores()
+    }
     return shell
 }

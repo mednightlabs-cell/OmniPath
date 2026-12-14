@@ -786,6 +786,10 @@ class MainActivity : AppCompatActivity() {
     // and the care-path block embedded on the condition page (v31), so all three stay in step.
     internal var cmpPathView = 0
     internal var omniId: String? = null              // condition shown in the Omni path tab (mind map only)
+    // v59: deep link into the Dosing calculator from a condition's care path.
+    // Set by openDosingFor(), consumed once by the Dosing tab when it is built.
+    internal var pendingDoseDrugId: String? = null
+    internal var pendingDoseConditionId: String? = null
     // MindTree state.
     internal val mtOpen: MutableSet<String> get() = mindTreeVm.open   // clear/add/remove/removeAll/contains
     internal var mtFor: String?
