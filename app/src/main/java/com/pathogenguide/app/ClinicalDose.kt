@@ -792,7 +792,8 @@ internal fun MainActivity.fillDoseTool(body: LinearLayout) {
         // this drug in that condition; and the selected strength for forms with
         // no volume/tablet conversion (drops, creams, inhalers, …).
         conditionDurationText?.let { rows.add("Treatment duration" to it) }
-        if (picked != null && formulationKind(picked.formulation, picked.route) == FormulationKind.OTHER) {
+        val pickedLine = picked
+        if (pickedLine != null && formulationKind(pickedLine.formulation, pickedLine.route) == FormulationKind.OTHER) {
             selectedStrength?.let { rows.add("Selected strength" to it.label) }
         }
         val line = picked
@@ -1177,36 +1178,6 @@ internal fun MainActivity.fillDoseTool(body: LinearLayout) {
         calculate()
     }
 
-    fun clearAllAutoFilled() {
-        chosenDrug = null
-        chosenSections = emptyList()
-        doseLines = emptyList()
-        drugFormulations = emptyList()
-        formulationMismatchWarning = null
-        selectedStrength = null
-        refreshConditionDuration()
-        indications = emptyList()
-        picked = null
-        suggestions.removeAllViews()
-        specialBox.removeAllViews()
-        selected.text = "No drug selected yet"
-        setAccentItems(indication, listOf("Indication — select a drug first"))
-        indication.isEnabled = false
-        lastIndication = null
-        indicationNote.text = "Indication and regimen appear here from the selected drug's stored data."
-        setAccentItems(population, listOf("Population"))
-        population.isEnabled = false
-        lastPopulation = null
-        setAccentItems(formulation, listOf("Formulation"))
-        formulation.isEnabled = false
-        lastFormulation = null
-        populationExplainerView.text =
-            "Population comes from the drug's stored dosing lines; formulation lists every stored formulation with its strengths."
-        applyAutoFill(clearedDoseAutoFill(), null)
-        renderOptions()
-        panel.hide()
-    }
-
     // v59: stored treatment duration for the chosen drug in the chosen
     // condition, from the condition's care-path doses (path_step_dose). Where
     // nothing is stored for this drug in this condition, the box says so —
@@ -1241,6 +1212,36 @@ internal fun MainActivity.fillDoseTool(body: LinearLayout) {
             }
             if (picked != null) calculate()
         }
+    }
+
+    fun clearAllAutoFilled() {
+        chosenDrug = null
+        chosenSections = emptyList()
+        doseLines = emptyList()
+        drugFormulations = emptyList()
+        formulationMismatchWarning = null
+        selectedStrength = null
+        refreshConditionDuration()
+        indications = emptyList()
+        picked = null
+        suggestions.removeAllViews()
+        specialBox.removeAllViews()
+        selected.text = "No drug selected yet"
+        setAccentItems(indication, listOf("Indication — select a drug first"))
+        indication.isEnabled = false
+        lastIndication = null
+        indicationNote.text = "Indication and regimen appear here from the selected drug's stored data."
+        setAccentItems(population, listOf("Population"))
+        population.isEnabled = false
+        lastPopulation = null
+        setAccentItems(formulation, listOf("Formulation"))
+        formulation.isEnabled = false
+        lastFormulation = null
+        populationExplainerView.text =
+            "Population comes from the drug's stored dosing lines; formulation lists every stored formulation with its strengths."
+        applyAutoFill(clearedDoseAutoFill(), null)
+        renderOptions()
+        panel.hide()
     }
 
     fun selectCondition(row: KnowledgeDb.Row) {
