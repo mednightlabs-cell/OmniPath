@@ -4,13 +4,13 @@
   "identities": 6585,
   "aliases": 10196,
   "sections": 61141,
-  "section_text_bytes": 21070512,
-  "section_pack_bytes": 6302294,
+  "section_text_bytes": 21071012,
+  "section_pack_bytes": 6302255,
   "section_dict_bytes": 26574,
   "section_dict_reused": false,
   "perspectives": 7760,
   "organism_docs": 405,
-  "facets": 92371,
+  "facets": 92359,
   "terms": 24859,
   "edges": 56642,
   "assertions": 8222,
@@ -57,7 +57,7 @@
   "compat_view_counts": {
    "entity": 6585,
    "section": 61141,
-   "facet": 104809,
+   "facet": 104797,
    "link": 113284,
    "path_step": 63056,
    "alias": 10196,
@@ -70,13 +70,13 @@
   },
   "compat_view_counts_match": true,
   "hot_plan_scans": {},
-  "db_bytes": 101670912,
+  "db_bytes": 101728256,
   "app_query_suite_gate": {
-   "extracted": 50,
-   "ran": 34,
-   "matched": 34,
+   "extracted": 52,
+   "ran": 35,
+   "matched": 35,
    "mismatched": [],
-   "skipped_nonportable": 16,
+   "skipped_nonportable": 17,
    "fts_count_warnings": []
   }
  },
@@ -145,25 +145,25 @@
   },
   "F_delta": {
    "changed_rows_vs_full_build": 15,
-   "full_pack_bytes": 94326784,
+   "full_pack_bytes": 94355456,
    "note": "the demo edits above are exactly what one delta pack would ship (rows only, no DDL); a full re-ship is ~29.7 MB"
   },
   "no_ddl_during_demos": true,
   "frozen_counts_after_demos": {
    "entity": 6585,
    "section": 61141,
-   "facet": 104809,
+   "facet": 104797,
    "link": 113284,
    "path_step": 82810
   },
   "foreign_key_check_after_demos": 0
  },
  "app_query_suite": {
-  "extracted": 50,
-  "ran": 34,
-  "matched": 34,
+  "extracted": 52,
+  "ran": 35,
+  "matched": 35,
   "mismatched": [],
-  "skipped_nonportable": 16,
+  "skipped_nonportable": 17,
   "fts_count_warnings": []
  },
  "change_log": {
