@@ -44,14 +44,14 @@
   "paediatric_matched_to_adult": 1116,
   "drugs": 2000,
   "drug_formulations": {
-   "entries": 3214,
-   "strengths": 4289,
-   "drugs_with_strengths": 1821
+   "entries": 3793,
+   "strengths": 6545,
+   "drugs_with_strengths": 1931
   },
   "drug_classes": 1179,
   "structured_paeds_drug_edges": 499,
   "structured_organism_condition_edges": 709,
-  "inline_links": 77936,
+  "inline_links": 77900,
   "ambiguous_aliases_dropped": 119,
   "paths": {
    "phases": 13744,
@@ -8530,21 +8530,21 @@
    ]
   ]
  ],
- "build_id": "s7-919a1d7e62bcb6d7b3c6fd18",
+ "build_id": "s7-b90e0e05fd1aec1340635156",
  "validation": {
   "dangling_edges": 0,
   "edges_missing_inverse": 0,
-  "link_rows": 113274,
-  "stored_edge_rows": 56637,
-  "link_rows_expected": 113274,
+  "link_rows": 113284,
+  "stored_edge_rows": 56642,
+  "link_rows_expected": 113284,
   "dangling_inline_links": 0,
   "orphans_no_edges": {
    "CON": 33
   },
   "entities_without_sections": 0,
   "edges_by_rel_how": {
-   "MENTIONED_IN/mention": 36007,
-   "MENTIONS/mention": 36007,
+   "MENTIONED_IN/mention": 36012,
+   "MENTIONS/mention": 36012,
    "TREATED_BY/mention": 6926,
    "TREATS/mention": 6926,
    "HAS_MEMBER/structured": 4952,
@@ -8600,6 +8600,6 @@
    "note": 107
   },
   "scans": {},
-  "db_bytes": 102879232
+  "db_bytes": 103108608
  }
 }
