@@ -1,0 +1,56 @@
+{
+  "entity_id": "V45-female-infertility",
+  "entity_name": "Female infertility",
+  "source_pathway": "CON:infertility-assessment-pathway",
+  "folding": "Pathway 11/12 fold per Yamamoto: scoped assessment blocks on the existing entity; no standalone pathway entry, no entity deleted or merged.",
+  "blocks": [
+    {
+      "block_id": "assessment",
+      "type": "assessment",
+      "scope": "specialty",
+      "body": "Assess as part of the couple, not in isolation: infertility is failure to conceive after 1 year of regular unprotected vaginal intercourse, or after 6 cycles of artificial insemination. Investigate and refer earlier, without waiting the full year, if the woman is aged 36 or over, either partner has a known or suspected cause, or there are predisposing factors. Female causes include ovulatory disorders, tubal damage, and uterine or peritoneal disorders including endometriosis; combined and unexplained infertility also occur. Age is the main predictor of natural conception and assisted-conception success; smoking, weight extremes, alcohol, some medicines and medical conditions also reduce fertility. History: duration trying, cycle pattern, previous pregnancies, pelvic infection or surgery, endometriosis symptoms, medicines, smoking, alcohol, BMI and coital frequency. Offer information and counselling throughout.",
+      "sources": [
+        "NICE Guideline NG257 Fertility problems: assessment and treatment (published 31 March 2026, replaces CG156; content to be rechecked against NG257 at QA)"
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-15"
+    },
+    {
+      "block_id": "investigations",
+      "type": "investigations",
+      "scope": "specialty",
+      "body": "Confirm ovulation with mid-luteal serum progesterone timed to the cycle (regular cycles usually indicate ovulation); if cycles are irregular, measure gonadotrophins and consider prolactin, thyroid function and androgens as indicated. Assess tubal patency where indicated (hysterosalpingography, or laparoscopy with dye test if pelvic disease is suspected), pelvic ultrasound where indicated, and infection screening including chlamydia and rubella susceptibility before treatment. Ovarian reserve tests (AMH or antral follicle count) predict response to stimulation rather than natural conception and should not alone deny treatment. Semen analysis for the male partner is part of the same assessment.",
+      "sources": [
+        "NICE Guideline NG257 Fertility problems: assessment and treatment (published 31 March 2026, replaces CG156; content to be rechecked against NG257 at QA)"
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-15"
+    },
+    {
+      "block_id": "treatment",
+      "type": "treatment",
+      "scope": "specialty",
+      "body": "Treat any identified cause, optimise weight, smoking, alcohol and folic acid before conception, and review medicines. Options by diagnosis include ovulation induction for anovulatory infertility, surgery for selected tubal, uterine or endometriosis disease, and assisted conception (IUI or IVF/ICSI) where indicated, including unexplained infertility after an appropriate period trying. Eligibility, funding and cycle numbers vary by jurisdiction and must be checked locally. No doses are stated; verify prescribing against current guidance and the BNF.",
+      "sources": [
+        "NICE Guideline NG257 Fertility problems: assessment and treatment (published 31 March 2026, replaces CG156; content to be rechecked against NG257 at QA)",
+        "BNF (verify all doses before publication)"
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-15"
+    },
+    {
+      "block_id": "red-flags",
+      "type": "red-flags",
+      "scope": "specialty",
+      "body": "Do not delay referral where age is 36 or over, cycles are absent or very irregular, there is known tubal disease, severe endometriosis, previous pelvic infection or ectopic pregnancy, or either partner has had cancer treatment or another known cause. Severe pelvic pain, suspected pelvic infection, or a positive pregnancy test with pain or bleeding need urgent assessment.",
+      "sources": [
+        "NICE Guideline NG257 Fertility problems: assessment and treatment (published 31 March 2026, replaces CG156; content to be rechecked against NG257 at QA)",
+        "NICE NG126 Ectopic pregnancy and miscarriage: diagnosis and initial management"
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-15"
+    }
+  ],
+  "review": "needs-review",
+  "updated": "2026-12-15"
+}

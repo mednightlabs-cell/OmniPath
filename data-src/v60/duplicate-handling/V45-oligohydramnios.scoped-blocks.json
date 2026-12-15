@@ -1,0 +1,70 @@
+{
+  "entity_id": "V45-oligohydramnios",
+  "entity_name": "Oligohydramnios",
+  "existing_source_file": "data-src/json/Female.json",
+  "source_draft": "CON:oligohydramnios",
+  "handling": "scoped-blocks",
+  "folding": "Duplicate handling per Ahmed/Yamamoto direction: exact-name duplicate draft folds as scoped blocks onto the existing entity; no standalone entry, no entity deleted or merged. Draft disposition: retire CON:oligohydramnios at merge (Yamamoto).",
+  "adds_beyond_existing": "Quantitative thresholds (deepest pocket / fluid index, anhydramnios), deepest-pocket preference rationale, causative medicines, term-induction discussion and intrapartum monitoring advice.",
+  "blocks": [
+    {
+      "block_id": "assessment",
+      "type": "assessment",
+      "scope": "specialty",
+      "body": "Reduced amniotic fluid volume, commonly defined on ultrasound as a single deepest vertical pocket of 2 cm or less (free of cord and fetal parts); an amniotic fluid index of 5 cm or less is an alternative criterion. The deepest pocket method is preferred for diagnosis because the index identifies more cases and prompts more intervention without improving outcomes. Anhydramnios is absent measurable fluid. Causes: preterm prelabour rupture of membranes, placental insufficiency with growth restriction, fetal urinary tract abnormality (renal agenesis, obstructive uropathy), post-term pregnancy, and medicines that impair fetal renal function such as non-steroidal anti-inflammatory drugs and renin-angiotensin system blockers. Early, severe oligohydramnios impairs lung development. May be an incidental scan finding, or suspected from a uterus small for dates, reduced fetal movements or leaking fluid; ask about membrane rupture, bleeding, contractions, fever, medicines and movements, and check blood pressure and urine for pre-eclampsia.",
+      "sources": [
+        "ACOG Practice Bulletin No. 229 Antepartum Fetal Surveillance (2021)",
+        "RCOG Green-top Guideline No. 31 Investigation and Care of a Small-for-Gestational-Age Fetus and a Growth Restricted Fetus (2024)"
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-15"
+    },
+    {
+      "block_id": "investigations",
+      "type": "investigations",
+      "scope": "specialty",
+      "body": "Ultrasound for deepest vertical pocket, fetal growth and anatomy (kidneys, bladder, urinary tract), and umbilical artery Doppler where growth restriction is suspected. Assess for membrane rupture by history and examination, with testing per local pathway. Review medicines; consider infection assessment and genetic counselling where a urinary tract or other anomaly is found.",
+      "sources": [
+        "ACOG Practice Bulletin No. 229 Antepartum Fetal Surveillance (2021)",
+        "RCOG Green-top Guideline No. 31 Investigation and Care of a Small-for-Gestational-Age Fetus and a Growth Restricted Fetus (2024)"
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-15"
+    },
+    {
+      "block_id": "treatment",
+      "type": "treatment",
+      "scope": "specialty",
+      "body": "Manage the cause and the gestation: ruptured membranes, growth restriction and fetal anomaly each follow their own pathway, with fetal medicine and neonatal involvement for urinary tract obstruction. Stop or replace a causative medicine where possible, on specialist advice. There is no proven lasting treatment that restores fluid volume; decisions centre on surveillance versus timing of birth, and isolated oligohydramnios at term generally prompts discussion of induction.",
+      "sources": [
+        "ACOG Practice Bulletin No. 229 Antepartum Fetal Surveillance (2021)"
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-15"
+    },
+    {
+      "block_id": "red-flags",
+      "type": "red-flags",
+      "scope": "specialty",
+      "body": "Absent fluid in the second trimester, a small fetus with abnormal Doppler, ruptured membranes with fever or offensive liquor, vaginal bleeding, regular contractions, or reduced fetal movements need urgent assessment. Cord compression in labour is more likely with low fluid, so continuous fetal monitoring is usually advised.",
+      "sources": [
+        "ACOG Practice Bulletin No. 229 Antepartum Fetal Surveillance (2021)"
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-15"
+    },
+    {
+      "block_id": "follow-up",
+      "type": "follow-up",
+      "scope": "specialty",
+      "body": "Serial ultrasound of fluid volume, growth and Doppler, with frequency by cause and gestation, plus fetal movement safety-netting. Document a birth plan covering timing, place, monitoring in labour and neonatal renal review after birth where a urinary tract abnormality was seen.",
+      "sources": [
+        "ACOG Practice Bulletin No. 229 Antepartum Fetal Surveillance (2021)"
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-15"
+    }
+  ],
+  "review": "needs-review",
+  "updated": "2026-12-15"
+}

@@ -1,0 +1,75 @@
+{
+  "entity_id": "EXP3-ovarian-hyperstimulation-syndrome",
+  "entity_name": "Ovarian hyperstimulation syndrome",
+  "existing_source_file": "data-src/json/Emergency.json",
+  "source_draft": "CON:ovarian-hyperstimulation-syndrome",
+  "handling": "scoped-blocks",
+  "folding": "Duplicate handling per Ahmed/Yamamoto direction: exact-name duplicate draft folds as scoped blocks onto the existing entity; no standalone entry, no entity deleted or merged. Existing entity sits in Emergency.json; these blocks are the reproductive-endocrinology scope (prevention, clinic protocols, follow-up) and should be cross-tagged to that specialty at merge. Draft disposition: retire CON:ovarian-hyperstimulation-syndrome at merge (Yamamoto).",
+  "adds_beyond_existing": "Prevention (protocol individualisation, antagonist/agonist-trigger/freeze-all, cancellation), early vs late disease, risk factors, medicines to avoid, out-of-hours advice and debrief — the existing entry is emergency-management only.",
+  "blocks": [
+    {
+      "block_id": "assessment",
+      "type": "assessment",
+      "scope": "specialty",
+      "body": "Exaggerated systemic response to ovarian stimulation, usually after gonadotrophin treatment for ovulation induction or IVF/ICSI and exposure to human chorionic gonadotrophin: enlarged ovaries, increased vascular permeability, fluid shift into the peritoneal (and sometimes pleural) cavity, haemoconcentration and thrombotic risk. Early disease follows the trigger injection; late disease is driven by pregnancy. Most cases are mild and self-limiting; severe disease is uncommon and potentially life-threatening. Risk is higher with polycystic ovary syndrome, high antral follicle count or anti-Mullerian hormone, previous ovarian hyperstimulation syndrome, high response with many follicles, human chorionic gonadotrophin trigger, and conception in the treatment cycle. Features: abdominal pain and distension, nausea, vomiting, diarrhoea, rapid weight gain, reduced urine output; severe disease adds breathlessness, tense ascites, pleural effusion, oliguria, haemoconcentration and thrombosis. Classify severity per current RCOG guidance; exact thresholds must be checked in that guideline before publication.",
+      "sources": [
+        "RCOG Green-top Guideline No. 5 Ovarian Hyperstimulation Syndrome",
+        "ESHRE Guideline on ovarian stimulation for IVF/ICSI (2019, updated 2025)",
+        "NICE Guideline NG257 Fertility problems: assessment and treatment (published 31 March 2026, replaces CG156; content to be rechecked against NG257 at QA)",
+        "International Evidence-based Guideline for the Assessment and Management of PCOS (2023)"
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-15"
+    },
+    {
+      "block_id": "investigations",
+      "type": "investigations",
+      "scope": "specialty",
+      "body": "Full blood count and haematocrit, urea and electrolytes, liver function, coagulation assessment where indicated, pelvic and abdominal ultrasound for ovarian size and ascites, and chest imaging or other tests if breathless. Pregnancy test, as late disease implies conception and changes course and management. Exclude ovarian torsion, cyst rupture or haemorrhage, pelvic infection and ectopic pregnancy where pain is severe or atypical.",
+      "sources": [
+        "RCOG Green-top Guideline No. 5 Ovarian Hyperstimulation Syndrome",
+        "NICE NG126 Ectopic pregnancy and miscarriage: diagnosis and initial management"
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-15"
+    },
+    {
+      "block_id": "treatment",
+      "type": "treatment",
+      "scope": "specialty",
+      "body": "Prevention is the mainstay: individualise stimulation protocol and dose by predicted response, use antagonist protocol and gonadotrophin-releasing hormone agonist trigger with freeze-all embryo strategy in high responders, and consider cycle cancellation in extreme response, per current ESHRE guidance. Clinics providing gonadotrophin stimulation must have protocols for prevention, diagnosis and management. Established disease: supportive care with careful fluid balance, analgesia and antiemetics, thromboprophylaxis risk assessment, paracentesis for tense ascites or respiratory compromise, and hospital admission with specialist and, where needed, critical-care input for severe disease. Avoid diuretics and non-steroidal anti-inflammatory drugs where current guidance advises against them. No doses are stated; verify against current guidance and the BNF.",
+      "sources": [
+        "ESHRE Guideline on ovarian stimulation for IVF/ICSI (2019, updated 2025)",
+        "RCOG Green-top Guideline No. 5 Ovarian Hyperstimulation Syndrome",
+        "BNF (verify all doses before publication; no doses stated here)"
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-15"
+    },
+    {
+      "block_id": "red-flags",
+      "type": "red-flags",
+      "scope": "specialty",
+      "body": "Breathlessness, chest pain, inability to keep fluids down, markedly reduced urine output, rapid weight gain or increasing abdominal distension, severe abdominal pain (possible torsion), leg swelling or pain, or neurological symptoms need same-day urgent assessment. Advise every person undergoing stimulation how and where to seek help out of hours.",
+      "sources": [
+        "RCOG Green-top Guideline No. 5 Ovarian Hyperstimulation Syndrome"
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-15"
+    },
+    {
+      "block_id": "follow-up",
+      "type": "follow-up",
+      "scope": "specialty",
+      "body": "Daily review until improving, with weight, fluid balance, blood tests and ultrasound as severity dictates; outpatient follow-up only for mild disease with clear safety-netting. Confirm pregnancy status and arrange early pregnancy care if pregnant, as symptoms may worsen before improving. Debrief after recovery and modify any future stimulation protocol to reduce recurrence.",
+      "sources": [
+        "RCOG Green-top Guideline No. 5 Ovarian Hyperstimulation Syndrome",
+        "ESHRE Guideline on ovarian stimulation for IVF/ICSI (2019, updated 2025)"
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-15"
+    }
+  ],
+  "review": "needs-review",
+  "updated": "2026-12-15"
+}

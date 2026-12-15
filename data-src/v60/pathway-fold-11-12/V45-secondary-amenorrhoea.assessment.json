@@ -1,0 +1,62 @@
+{
+  "entity_id": "V45-secondary-amenorrhoea",
+  "entity_name": "Secondary amenorrhoea",
+  "source_pathway": "CON:amenorrhoea-assessment-pathway",
+  "folding": "Pathway 11/12 fold per Yamamoto: scoped assessment blocks on the existing entity; no standalone pathway entry, no entity deleted or merged.",
+  "blocks": [
+    {
+      "block_id": "assessment",
+      "type": "assessment",
+      "scope": "specialty",
+      "body": "Assess periods absent for several months in someone who previously menstruated. Pregnancy first, always; also consider lactation and perimenopause in context. Other causes by level: hypothalamic (functional causes, congenital GnRH deficiency), pituitary (hyperprolactinaemia including prolactinoma, other pituitary disease), ovarian (PCOS, premature ovarian insufficiency), uterine/outflow tract (intrauterine adhesions, congenital anomaly), thyroid disease, and medicines including hormonal contraception and antipsychotics. History: cycle pattern, weight, exercise, stress, galactorrhoea, headache/visual symptoms, androgen excess, hot flushes, previous uterine surgery or infection, medicines and pregnancy risk.",
+      "sources": [
+        "Endocrine Society Clinical Practice Guideline: Diagnosis and Treatment of Hyperprolactinemia (2011)",
+        "International Evidence-based Guideline for the Assessment and Management of PCOS (2023)",
+        "NICE Guideline NG257 Fertility problems: assessment and treatment (published 31 March 2026, replaces CG156; content to be rechecked against NG257 at QA)"
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-15"
+    },
+    {
+      "block_id": "investigations",
+      "type": "investigations",
+      "scope": "specialty",
+      "body": "Pregnancy test in every case. FSH, LH, oestradiol, prolactin, thyroid function and androgens where indicated, interpreted together to localise the level; repeat prolactin and assess macroprolactin where the result does not fit. Pelvic ultrasound where indicated, specialist assessment for suspected premature ovarian insufficiency, and pituitary imaging where hyperprolactinaemia is unexplained or mass symptoms are present. Assess bone health where oestrogen deficiency is prolonged.",
+      "sources": [
+        "Endocrine Society Clinical Practice Guideline: Diagnosis and Treatment of Hyperprolactinemia (2011)",
+        "NICE Guideline NG257 Fertility problems: assessment and treatment (published 31 March 2026, replaces CG156; content to be rechecked against NG257 at QA)",
+        "International Evidence-based Guideline for the Assessment and Management of PCOS (2023)"
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-15"
+    },
+    {
+      "block_id": "treatment",
+      "type": "treatment",
+      "scope": "specialty",
+      "body": "Treat the cause and review any causative medicine with the prescriber; do not stop antipsychotics without psychiatric advice. Manage PCOS, thyroid disease or premature ovarian insufficiency per their own guidance, including hormone replacement where oestrogen-deficient and not contraindicated. Address fertility wishes explicitly and contraception where pregnancy is not desired, since ovulation can resume before the first period. No doses are stated; verify against current guidance and the BNF.",
+      "sources": [
+        "Endocrine Society Clinical Practice Guideline: Diagnosis and Treatment of Hyperprolactinemia (2011)",
+        "International Evidence-based Guideline for the Assessment and Management of PCOS (2023)",
+        "NICE Guideline NG257 Fertility problems: assessment and treatment (published 31 March 2026, replaces CG156; content to be rechecked against NG257 at QA)",
+        "BNF (verify all doses before publication)"
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-15"
+    },
+    {
+      "block_id": "red-flags",
+      "type": "red-flags",
+      "scope": "specialty",
+      "body": "Headache with visual disturbance (possible pituitary mass or apoplexy), rapid virilisation (possible androgen-secreting tumour), severe eating-disorder features or very low BMI, or a positive pregnancy test with pain or bleeding need urgent assessment or referral.",
+      "sources": [
+        "Endocrine Society Clinical Practice Guideline: Diagnosis and Treatment of Hyperprolactinemia (2011)",
+        "NICE NG126 Ectopic pregnancy and miscarriage: diagnosis and initial management"
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-15"
+    }
+  ],
+  "review": "needs-review",
+  "updated": "2026-12-15"
+}

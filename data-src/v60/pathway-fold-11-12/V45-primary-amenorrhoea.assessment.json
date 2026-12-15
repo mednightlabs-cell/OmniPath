@@ -1,0 +1,61 @@
+{
+  "entity_id": "V45-primary-amenorrhoea",
+  "entity_name": "Primary amenorrhoea",
+  "source_pathway": "CON:amenorrhoea-assessment-pathway",
+  "folding": "Pathway 11/12 fold per Yamamoto: scoped assessment blocks on the existing entity; no standalone pathway entry, no entity deleted or merged.",
+  "blocks": [
+    {
+      "block_id": "assessment",
+      "type": "assessment",
+      "scope": "specialty",
+      "body": "Assess absent menstruation by the expected age of puberty, or absent periods with absent breast development, as a presentation rather than a single cause. History: puberty and growth, weight change, exercise, stress, eating pattern, galactorrhoea, headache or visual symptoms, hirsutism or virilisation, cyclical pelvic pain, medicines, contraception and pregnancy risk. Examination: BMI, blood pressure, breast development, signs of androgen excess, thyroid disease or Cushing syndrome, visual fields where pituitary disease is suspected, and genital examination only where indicated and consented.",
+      "sources": [
+        "NICE Guideline NG257 Fertility problems: assessment and treatment (published 31 March 2026, replaces CG156; content to be rechecked against NG257 at QA)",
+        "International Evidence-based Guideline for the Assessment and Management of PCOS (2023)",
+        "Endocrine Society Clinical Practice Guideline: Diagnosis and Treatment of Hyperprolactinemia (2011)"
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-15"
+    },
+    {
+      "block_id": "investigations",
+      "type": "investigations",
+      "scope": "specialty",
+      "body": "Pregnancy test in every case. Measure FSH, LH, oestradiol, prolactin and thyroid function, with androgens where indicated, interpreted together to localise the level: hypothalamic, pituitary, ovarian or uterine/outflow tract. Pelvic ultrasound where indicated; karyotype and specialist endocrine or genetics assessment for primary amenorrhoea; pituitary imaging where hyperprolactinaemia is unexplained or mass symptoms are present. Assess bone health where oestrogen deficiency is prolonged.",
+      "sources": [
+        "Endocrine Society Clinical Practice Guideline: Diagnosis and Treatment of Hyperprolactinemia (2011)",
+        "NICE Guideline NG257 Fertility problems: assessment and treatment (published 31 March 2026, replaces CG156; content to be rechecked against NG257 at QA)",
+        "International Evidence-based Guideline for the Assessment and Management of PCOS (2023)"
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-15"
+    },
+    {
+      "block_id": "red-flags",
+      "type": "red-flags",
+      "scope": "specialty",
+      "body": "Cyclical pain with a pelvic mass suggests outflow obstruction and needs prompt assessment. Headache with visual disturbance, rapid virilisation, severe eating-disorder features or very low BMI, or a positive pregnancy test with pain or bleeding need urgent assessment or referral.",
+      "sources": [
+        "Endocrine Society Clinical Practice Guideline: Diagnosis and Treatment of Hyperprolactinemia (2011)",
+        "NICE NG126 Ectopic pregnancy and miscarriage: diagnosis and initial management"
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-15"
+    },
+    {
+      "block_id": "follow-up",
+      "type": "follow-up",
+      "scope": "specialty",
+      "body": "Explain the level and cause, agree treatment and any fertility or contraception plan, and monitor growth, cycles, weight, bone health and psychological wellbeing. Refer to reproductive endocrinology, general endocrinology, genetics, dietetics or psychological services as indicated. No doses are stated; verify prescribing against current guidance and the BNF.",
+      "sources": [
+        "NICE Guideline NG257 Fertility problems: assessment and treatment (published 31 March 2026, replaces CG156; content to be rechecked against NG257 at QA)",
+        "Endocrine Society Clinical Practice Guideline: Diagnosis and Treatment of Hyperprolactinemia (2011)",
+        "BNF (verify all doses before publication)"
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-15"
+    }
+  ],
+  "review": "needs-review",
+  "updated": "2026-12-15"
+}

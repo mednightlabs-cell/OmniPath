@@ -1,0 +1,75 @@
+{
+  "entity_id": "V45-recurrent-miscarriage",
+  "entity_name": "Recurrent miscarriage",
+  "existing_source_file": "data-src/json/Female.json",
+  "source_draft": "CON:recurrent-miscarriage-assessment",
+  "handling": "scoped-blocks",
+  "folding": "Duplicate handling per Ahmed/Yamamoto direction: near-duplicate assessment draft folds as scoped blocks onto the existing entity; no standalone assessment entry, no entity deleted or merged. Draft disposition: retire CON:recurrent-miscarriage-assessment at merge (Yamamoto).",
+  "adds_beyond_existing": "RCOG/ESHRE definition discrepancy, test-by-test assessment (antibody panel and repeat, thyroid antibodies, 3D ultrasound, tissue cytogenetics timing), tests not to offer, and unexplained-loss supportive-care positioning.",
+  "blocks": [
+    {
+      "block_id": "assessment",
+      "type": "assessment",
+      "scope": "specialty",
+      "body": "Assessment after repeated pregnancy loss; definitions differ: RCOG defines recurrent miscarriage as three or more first-trimester miscarriages and encourages clinical discretion to evaluate after two if losses appear pathological rather than sporadic, while ESHRE considers recurrent pregnancy loss after two or more losses. Causes/associations: embryonic chromosomal abnormality (commonest cause of sporadic loss), parental balanced chromosomal rearrangement, antiphospholipid syndrome, congenital uterine anomaly, thyroid disease and thyroid autoimmunity, and poorly controlled diabetes; inherited thrombophilia has a weak association and is not a routine explanation. In many couples no cause is found and prognosis for a future live birth remains good, depending mainly on age and number of previous losses. Take a detailed history of each loss (gestation, ultrasound and histology findings, management), previous live births, menstrual/medical history, medicines, smoking, alcohol, weight and BMI for both partners, and family history; offer sensitive, unhurried consultation and psychological support, and avoid implying blame.",
+      "sources": [
+        "RCOG Green-top Guideline No. 17 Recurrent Miscarriage (4th edition, 2023)",
+        "ESHRE Guideline on Recurrent Pregnancy Loss (2022 update)"
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-15"
+    },
+    {
+      "block_id": "investigations",
+      "type": "investigations",
+      "scope": "specialty",
+      "body": "Offer antiphospholipid antibody testing (lupus anticoagulant and anticardiolipin antibodies, with anti-beta-2-glycoprotein I per current guidance) before a next pregnancy, repeating a positive result after an interval to confirm persistence. Offer thyroid function tests and thyroid peroxidase antibodies, assessment of the uterine cavity ideally with three-dimensional ultrasound, and cytogenetic analysis of pregnancy tissue from the third and subsequent miscarriage and any second-trimester loss, with parental karyotyping where indicated by tissue results or history. Do not routinely offer inherited thrombophilia screening, natural killer cell or other immune testing outside research.",
+      "sources": [
+        "RCOG Green-top Guideline No. 17 Recurrent Miscarriage (4th edition, 2023)",
+        "ESHRE Guideline on Recurrent Pregnancy Loss (2022 update)"
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-15"
+    },
+    {
+      "block_id": "treatment",
+      "type": "treatment",
+      "scope": "specialty",
+      "body": "Treat identified causes: for antiphospholipid syndrome, aspirin and heparin in pregnancy under specialist supervision, started as current guidance directs; treat thyroid disease and optimise diabetes and lifestyle factors before conception, including folic acid. Surgical correction of a uterine anomaly only in selected cases after specialist discussion of uncertain benefit. For unexplained recurrent miscarriage, supportive care in a dedicated early pregnancy or recurrent miscarriage clinic; aspirin, heparin, steroids and immunotherapy are not recommended without a specific indication. Progesterone for threatened miscarriage with a previous miscarriage follows current early-pregnancy guidance and is a separate indication. No doses are stated; verify against current guidance and the BNF.",
+      "sources": [
+        "RCOG Green-top Guideline No. 17 Recurrent Miscarriage (4th edition, 2023)",
+        "ESHRE Guideline on Recurrent Pregnancy Loss (2022 update)",
+        "NICE NG126 Ectopic pregnancy and miscarriage: diagnosis and initial management",
+        "BNF (verify all doses before publication; no doses stated here)"
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-15"
+    },
+    {
+      "block_id": "red-flags",
+      "type": "red-flags",
+      "scope": "specialty",
+      "body": "In a new pregnancy, seek urgent early-pregnancy assessment for vaginal bleeding, abdominal or pelvic pain, shoulder-tip pain, dizziness or collapse (possible ectopic pregnancy), fever or offensive discharge (infection), or heavy bleeding. After a loss, urgent care for heavy bleeding, severe pain or fever. Escalate psychological distress and offer support services.",
+      "sources": [
+        "NICE NG126 Ectopic pregnancy and miscarriage: diagnosis and initial management",
+        "RCOG Green-top Guideline No. 17 Recurrent Miscarriage (4th edition, 2023)"
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-15"
+    },
+    {
+      "block_id": "follow-up",
+      "type": "follow-up",
+      "scope": "specialty",
+      "body": "Results consultation explaining findings, recurrence risk and plan for a next pregnancy, including early ultrasound and whom to contact with bleeding or pain. Arrange specialist follow-up for antiphospholipid syndrome, thyroid disease or uterine anomaly, preconception optimisation, and counselling or support-group signposting. Reassess if further losses occur.",
+      "sources": [
+        "RCOG Green-top Guideline No. 17 Recurrent Miscarriage (4th edition, 2023)",
+        "ESHRE Guideline on Recurrent Pregnancy Loss (2022 update)"
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-15"
+    }
+  ],
+  "review": "needs-review",
+  "updated": "2026-12-15"
+}
