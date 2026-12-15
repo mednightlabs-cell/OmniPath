@@ -130,9 +130,24 @@ class TaxonomyValidationTests(unittest.TestCase):
 
     def test_real_taxonomy_missing_branches_are_to_build(self):
         tax = st.load_taxonomy()
-        self.assertEqual(len(tax['missing_subspecialties']), 27)
+        # 27 at Phase 1; 5 promoted to live by Phase 3 Batch 2 (2026-12-15).
+        self.assertEqual(len(tax['missing_subspecialties']), 22)
         for m in tax['missing_subspecialties']:
             self.assertEqual(m['status'], 'to-build')
+
+    def test_batch2_branches_are_live(self):
+        tax = st.load_taxonomy()
+        live = {sub['id']: sub for _spec, sub in st._subspecialties(tax)}
+        for bid in ('urogynaecology', 'fetal-medicine',
+                    'reproductive-endocrinology', 'gynae-oncology',
+                    'palliative-medicine'):
+            self.assertIn(bid, live)
+            self.assertEqual(live[bid].get('status', 'live'), 'live')
+        missing = {m['id'] for m in tax['missing_subspecialties']}
+        for bid in ('urogynaecology', 'fetal-medicine',
+                    'reproductive-endocrinology', 'gynae-oncology',
+                    'palliative-medicine'):
+            self.assertNotIn(bid, missing)
 
     def test_unmapped_system_fails(self):
         tax = small_taxonomy()

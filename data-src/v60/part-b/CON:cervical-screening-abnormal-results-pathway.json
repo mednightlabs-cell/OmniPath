@@ -1,0 +1,91 @@
+{
+  "id": "CON:cervical-screening-abnormal-results-pathway",
+  "version": 1,
+  "specialties": [
+    "obstetrics-gynaecology"
+  ],
+  "subspecialty": "gynae-oncology",
+  "age_group": "adult",
+  "blocks": [
+    {
+      "block_id": "definition",
+      "type": "definition",
+      "scope": "core",
+      "body": "Management pathway for abnormal results in the NHS Cervical Screening Programme, which uses primary high-risk human papillomavirus (hrHPV) testing with cytology as the triage test when hrHPV is found. Screening is for asymptomatic people with a cervix and prevents cervical cancer by detecting and treating precancerous change; it is not a diagnostic test for symptoms. Cervical cancer and cervical intraepithelial neoplasia as conditions are separate entities.",
+      "sources": [
+        "NHS Cervical Screening Programme: Cervical screening programme and colposcopy management (GOV.UK)"
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-15"
+    },
+    {
+      "block_id": "aetiology",
+      "type": "aetiology",
+      "scope": "core",
+      "body": "Persistent infection with high-risk HPV types causes almost all cervical precancer and cancer. Most hrHPV infections clear spontaneously; persistence, immunosuppression including untreated HIV, and smoking increase the risk of progression to high-grade cervical intraepithelial neoplasia. A positive hrHPV result indicates active infection at the time of testing and says nothing reliable about when or from whom it was acquired.",
+      "sources": [
+        "NHS Cervical Screening Programme: Cervical screening programme and colposcopy management (GOV.UK)",
+        "UKHSA Immunisation against infectious disease (Green Book), Chapter 18a Human papillomavirus (HPV)"
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-15"
+    },
+    {
+      "block_id": "clinical-features",
+      "type": "clinical-features",
+      "scope": "core",
+      "body": "Usually none: abnormal screening results occur in people who feel well, which is the point of screening. Possible results are hrHPV negative (return to routine recall), hrHPV positive with negative cytology (repeat testing at the programme interval, with colposcopy referral if the result persists to the programme threshold), hrHPV positive with abnormal cytology (referral to colposcopy, urgently for high-grade or glandular changes), and inadequate or unavailable results (repeat sample after the minimum programme interval, with colposcopy referral after repeated inadequate results). Symptoms such as postcoital bleeding or a suspicious cervix bypass screening entirely and follow the suspected cancer pathway.",
+      "sources": [
+        "NHS Cervical Screening Programme: Cervical screening programme and colposcopy management (GOV.UK)",
+        "NICE NG12 Suspected cancer: recognition and referral (gynaecological cancers section; recheck current update, including ovarian CA125 thresholds, at QA)"
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-15"
+    },
+    {
+      "block_id": "investigations",
+      "type": "investigations",
+      "scope": "core",
+      "body": "Colposcopy is the diagnostic step: magnified examination of the cervix with directed biopsy where indicated, interpreted alongside the screening result. Glandular abnormality on cytology needs particular care because it may reflect endocervical or endometrial pathology and may need endometrial assessment as well. Histology, not cytology, grades cervical intraepithelial neoplasia and excludes invasion.",
+      "sources": [
+        "NHS Cervical Screening Programme: Cervical screening programme and colposcopy management (GOV.UK)"
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-15"
+    },
+    {
+      "block_id": "treatment",
+      "type": "treatment",
+      "scope": "core",
+      "body": "Treatment is determined in colposcopy by grade and extent of disease: surveillance for many low-grade changes, and excisional treatment such as large loop excision of the transformation zone for high-grade disease, balancing cancer prevention against obstetric harm from cervical excision. Explain results in plain language, address anxiety and stigma around HPV, advise that partners do not need testing or treatment for the screening result itself, and offer smoking cessation support. No doses are stated here.",
+      "sources": [
+        "NHS Cervical Screening Programme: Cervical screening programme and colposcopy management (GOV.UK)"
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-15"
+    },
+    {
+      "block_id": "red-flags",
+      "type": "red-flags",
+      "scope": "core",
+      "body": "Cytology suggesting invasion or glandular neoplasia, a clinically suspicious cervix at any point, heavy bleeding after biopsy or treatment, fever or offensive discharge suggesting infection, or failure to attend colposcopy after a high-grade result all need urgent action and failsafe follow-up rather than routine recall.",
+      "sources": [
+        "NHS Cervical Screening Programme: Cervical screening programme and colposcopy management (GOV.UK)",
+        "NICE NG12 Suspected cancer: recognition and referral (gynaecological cancers section; recheck current update, including ovarian CA125 thresholds, at QA)"
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-15"
+    },
+    {
+      "block_id": "follow-up",
+      "type": "follow-up",
+      "scope": "core",
+      "body": "Follow the programme post-treatment pathway with hrHPV-based test of cure and the recall intervals the laboratory and colposcopy service advise; do not discharge to routine recall early after treatment for high-grade disease. Ensure failsafe tracking so no abnormal result is lost, and re-invite non-attenders with accessible information and reasonable adjustments.",
+      "sources": [
+        "NHS Cervical Screening Programme: Cervical screening programme and colposcopy management (GOV.UK)"
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-15"
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "age_group": "adult",
+  "blocks": [
+    {
+      "block_id": "definition",
+      "body": "Growth restriction affecting one twin, distinct from singleton fetal growth restriction because management must balance both fetuses. In monochorionic twins consensus criteria include estimated fetal weight below the 3rd centile in one twin, or at least two of estimated weight below the 10th centile, abdominal circumference below the 10th centile, estimated weight discordance of 25 percent or more, and umbilical artery pulsatility index above the 95th centile in the smaller twin. Discordance is calculated from the larger twin's estimated weight.",
+      "review": "needs-review",
+      "scope": "core",
+      "sources": [
+        "NICE NG137 Twin and triplet pregnancy (2019, updated 2024)"
+      ],
+      "type": "definition",
+      "updated": "2026-12-15"
+    },
+    {
+      "block_id": "aetiology",
+      "body": "Unequal placental sharing in monochorionic twins, or placental insufficiency affecting one placenta in dichorionic twins; also fetal anomaly, aneuploidy or infection in the smaller twin, and cord insertion abnormalities. In monochorionic pairs it is classified by umbilical artery Doppler in the smaller twin: type I positive end-diastolic flow, type II persistently absent or reversed flow, type III intermittent absent or reversed flow.",
+      "review": "needs-review",
+      "scope": "core",
+      "sources": [
+        "NICE NG137 Twin and triplet pregnancy (2019, updated 2024)",
+        "Society for Maternal-Fetal Medicine Consult Series No. 72 Twin-twin transfusion syndrome and twin anemia-polycythemia sequence (2024)"
+      ],
+      "type": "aetiology",
+      "updated": "2026-12-15"
+    },
+    {
+      "block_id": "clinical-features",
+      "body": "Usually a scan finding rather than symptoms: one twin below the 10th centile, rising intertwin discordance, or abnormal Doppler or liquor in the smaller twin. Chorionicity, determined in the first trimester, determines surveillance intensity and the risks to the normally grown co-twin if the smaller twin deteriorates or dies.",
+      "review": "needs-review",
+      "scope": "core",
+      "sources": [
+        "NICE NG137 Twin and triplet pregnancy (2019, updated 2024)"
+      ],
+      "type": "clinical-features",
+      "updated": "2026-12-15"
+    },
+    {
+      "block_id": "investigations",
+      "body": "Serial ultrasound biometry for both twins with documented discordance, amniotic fluid deepest pool in each sac, and umbilical artery Doppler for each twin; middle cerebral artery and ductus venosus Doppler and detailed anatomy assessment in fetal medicine care. Increase monitoring to at least weekly where discordance is 20 percent or more and/or any twin is below the 10th centile, and refer to a tertiary fetal medicine centre where discordance is 25 percent or more with a twin below the 10th centile.",
+      "review": "needs-review",
+      "scope": "core",
+      "sources": [
+        "NICE NG137 Twin and triplet pregnancy (2019, updated 2024)"
+      ],
+      "type": "investigations",
+      "updated": "2026-12-15"
+    },
+    {
+      "block_id": "treatment",
+      "body": "No treatment restores placental share; care is surveillance, antenatal corticosteroids where preterm birth is anticipated per current guidance, and planned timing and place of birth balancing prematurity against deterioration of the smaller twin and risk to the co-twin. In severe early monochorionic disease, tertiary counselling may include fetoscopic laser or selective reduction options and their risks to the co-twin; decisions are individualised in a fetal medicine centre.",
+      "review": "needs-review",
+      "scope": "core",
+      "sources": [
+        "NICE NG137 Twin and triplet pregnancy (2019, updated 2024)",
+        "Society for Maternal-Fetal Medicine Consult Series No. 72 Twin-twin transfusion syndrome and twin anemia-polycythemia sequence (2024)"
+      ],
+      "type": "treatment",
+      "updated": "2026-12-15"
+    },
+    {
+      "block_id": "red-flags",
+      "body": "Absent or reversed umbilical artery end-diastolic flow, abnormal ductus venosus Doppler, oligohydramnios in the smaller twin's sac, static growth, reduced movements, hydrops, or coexisting twin-to-twin transfusion features need urgent tertiary fetal medicine review. Death of one monochorionic twin is an emergency for assessment of the survivor.",
+      "review": "needs-review",
+      "scope": "core",
+      "sources": [
+        "NICE NG137 Twin and triplet pregnancy (2019, updated 2024)",
+        "Society for Maternal-Fetal Medicine Consult Series No. 72 Twin-twin transfusion syndrome and twin anemia-polycythemia sequence (2024)"
+      ],
+      "type": "red-flags",
+      "updated": "2026-12-15"
+    },
+    {
+      "block_id": "follow-up",
+      "body": "Weekly or more frequent scans until birth where thresholds above are met, with an agreed birth plan, neonatal cot planning for two infants of differing weights, and placental histology. Counsel about recurrence in future pregnancies according to the cause found.",
+      "review": "needs-review",
+      "scope": "core",
+      "sources": [
+        "NICE NG137 Twin and triplet pregnancy (2019, updated 2024)"
+      ],
+      "type": "follow-up",
+      "updated": "2026-12-15"
+    },
+    {
+      "block_id": "cross-ref",
+      "type": "cross-ref",
+      "scope": "core",
+      "body": "Twin anaemia-polycythaemia sequence is the other monochorionic twin complication to distinguish from selective growth restriction.",
+      "fields": {
+        "ref": "CON:twin-anaemia-polycythaemia-sequence",
+        "relation": "related twin complication"
+      },
+      "review": "needs-review",
+      "updated": "2026-12-15"
+    }
+  ],
+  "id": "CON:selective-fetal-growth-restriction-in-twins",
+  "specialties": [
+    "obstetrics-gynaecology"
+  ],
+  "subspecialty": "fetal-medicine",
+  "version": 1
+}
