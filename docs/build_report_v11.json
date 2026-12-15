@@ -51,6 +51,26 @@
   "node_key_nulls": 0,
   "node_key_dups": 0,
   "overlay_rows_on_base_layer": 0,
+  "specialty_gate_problems": 0,
+  "specialty_gate_detail": [],
+  "specialty_layer_missing": 0,
+  "specialty_bad_facet_kinds": 0,
+  "specialty_layer_rows": 6386,
+  "con_without_specialty": 0,
+  "specialty_coverage": 3001,
+  "specialty_con_total": 3001,
+  "specialty_age_totals": {
+   "adult-only": 1451,
+   "paediatric-only": 439,
+   "shared": 1111
+  },
+  "specialty_age_total_mismatch": 0,
+  "specialty_obstetrics_entities": 32,
+  "specialty_obstetrics_mismatch": 0,
+  "specialty_systems_uncovered": 0,
+  "specialty_block_problems": 0,
+  "specialty_block_detail": [],
+  "specialty_entities_with_blocks": 0,
   "derived_over_limit": 0,
   "derived_worst": [],
   "added_nodes_without_confidence": 0,
@@ -70,14 +90,57 @@
   },
   "compat_view_counts_match": true,
   "hot_plan_scans": {},
-  "db_bytes": 101728256,
+  "db_bytes": 102363136,
   "app_query_suite_gate": {
    "extracted": 52,
    "ran": 35,
    "matched": 35,
    "mismatched": [],
    "skipped_nonportable": 17,
-   "fts_count_warnings": []
+   "fts_count_warnings": [],
+   "specialty_queries": {
+    "specialty_coverage": [
+     [
+      3001
+     ]
+    ],
+    "subspecialty_coverage": [
+     [
+      3001
+     ]
+    ],
+    "specialty_counts": 5,
+    "subspecialty_counts": 23,
+    "obstetrics_subspecialty": [
+     [
+      32
+     ]
+    ],
+    "con_without_specialty": [
+     [
+      0
+     ]
+    ],
+    "age_group_totals": [
+     [
+      "adult-only",
+      1451
+     ],
+     [
+      "paediatric-only",
+      439
+     ],
+     [
+      "shared",
+      1111
+     ]
+    ]
+   },
+   "specialty_query_problems": []
+  },
+  "determinism": {
+   "same_build_id": true,
+   "rows_equal": true
   }
  },
  "sources": {
@@ -145,7 +208,7 @@
   },
   "F_delta": {
    "changed_rows_vs_full_build": 15,
-   "full_pack_bytes": 94355456,
+   "full_pack_bytes": 95313920,
    "note": "the demo edits above are exactly what one delta pack would ship (rows only, no DDL); a full re-ship is ~29.7 MB"
   },
   "no_ddl_during_demos": true,
@@ -164,13 +227,148 @@
   "matched": 35,
   "mismatched": [],
   "skipped_nonportable": 17,
-  "fts_count_warnings": []
+  "fts_count_warnings": [],
+  "specialty_queries": {
+   "specialty_coverage": [
+    [
+     3001
+    ]
+   ],
+   "subspecialty_coverage": [
+    [
+     3001
+    ]
+   ],
+   "specialty_counts": 5,
+   "subspecialty_counts": 23,
+   "obstetrics_subspecialty": [
+    [
+     32
+    ]
+   ],
+   "con_without_specialty": [
+    [
+     0
+    ]
+   ],
+   "age_group_totals": [
+    [
+     "adult-only",
+     1451
+    ],
+    [
+     "paediatric-only",
+     439
+    ],
+    [
+     "shared",
+     1111
+    ]
+   ]
+  },
+  "specialty_query_problems": []
  },
  "change_log": {
   "mode": "full",
   "rows": 0
  },
+ "specialty_tags": {
+  "con_total": 3001,
+  "specialty_counts": {
+   "cross-cutting": 442,
+   "internal-medicine": 1899,
+   "obstetrics-gynaecology": 155,
+   "paediatrics": 63,
+   "surgery": 621
+  },
+  "subspecialty_counts": {
+   "cardiology": 188,
+   "dermatology": 132,
+   "emergency-medicine": 173,
+   "emergency-surgery": 173,
+   "endocrinology": 202,
+   "ent": 70,
+   "gastroenterology": 230,
+   "general-internal-medicine": 107,
+   "general-paediatrics": 63,
+   "gynaecology": 149,
+   "haematology": 196,
+   "immunology": 70,
+   "infectious-diseases": 227,
+   "nephrology": 163,
+   "neurology": 209,
+   "obstetrics": 32,
+   "ophthalmology": 78,
+   "oral-maxillofacial": 51,
+   "orthopaedics": 188,
+   "psychiatry": 137,
+   "respiratory": 192,
+   "rheumatology": 115,
+   "urology": 61
+  },
+  "age_group_totals": {
+   "adult-only": 1451,
+   "paediatric-only": 439,
+   "shared": 1111
+  },
+  "note": "Specialty totals overlap by design (emergency is counted in both Surgery and cross-cutting; obstetrics topics carry two subspecialties) and do not sum to the CON total.",
+  "layer": "specialty-v60",
+  "layer_priority": 5,
+  "o_facet_rows": 6386,
+  "obstetrics_entities": 32,
+  "obstetrics_cross_tagged": 4,
+  "gate_problems": [],
+  "block_registry": {
+   "block_types_registered": 14
+  },
+  "blocks": {
+   "entities_with_blocks": 0,
+   "blocks_checked": 0,
+   "problems": []
+  },
+  "taxonomy_asset": "/home/hatch/workspace/omnipath-current/app/src/main/assets/specialty_taxonomy.json",
+  "specialty_queries": {
+   "specialty_coverage": [
+    [
+     3001
+    ]
+   ],
+   "subspecialty_coverage": [
+    [
+     3001
+    ]
+   ],
+   "specialty_counts": 5,
+   "subspecialty_counts": 23,
+   "obstetrics_subspecialty": [
+    [
+     32
+    ]
+   ],
+   "con_without_specialty": [
+    [
+     0
+    ]
+   ],
+   "age_group_totals": [
+    [
+     "adult-only",
+     1451
+    ],
+    [
+     "paediatric-only",
+     439
+    ],
+    [
+     "shared",
+     1111
+    ]
+   ]
+  },
+  "query_problems": []
+ },
  "warnings": [
+  "Provisional timing profile generated for CON:kidney-failure; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:kidney-failure; replace with condition-specific guidance during clinical review."
  ],
  "enrich": {

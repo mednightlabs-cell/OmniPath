@@ -19,20 +19,34 @@ The build validates itself and refuses to ship on: foreign-key violations, integ
 failures, dangling path parents/references, path nodes without a summary or provenance,
 cycles in the path forest, regression of the frozen hot-query plans, app-query
 incompatibility vs the v7 asset, or failure of any extension proof.
+
+Phase 1 (v60 specialty tagging): after import_base the build writes specialty /
+subspecialty facets into the `specialty-v60` overlay layer (priority 5) from
+data-src/specialty_taxonomy.json and registers the Phase 1b block types in
+k_field_registry. The build also refuses to ship on: an unmapped k_system, a
+CON with zero specialties, age-group totals not summing to the CON total, the
+obstetrics facet covering anything other than the frozen list + cross-tags,
+an o_facet row in the specialty layer with a kind outside the allowlist
+('specialty', 'subspecialty'), an unknown block type, or a scoped (view) block
+identical to its core block. The taxonomy is copied to app/src/main/assets/
+so the UI can render the tree in Phase 2.
 """
 import os, argparse, hashlib, json, os, re, shutil, sqlite3, sys, tempfile, time, zlib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import textpack  # noqa: E402  (shared codec, see tools/textpack.py)
+import specialty_tags as st  # noqa: E402  (v60 specialty tagging + block registry, Phase 1/1b)
 ROOT = os.path.normpath(os.path.join(HERE, '..'))
 SCHEMA_PATH = os.path.join(ROOT, 'docs', 'schema_v11.sql')
 PROFILE_PATH = os.path.join(ROOT, 'data-src', 'condition_profile.txt')
+TAXONOMY_PATH = os.path.join(ROOT, 'data-src', 'specialty_taxonomy.json')
+TAXONOMY_ASSET = os.path.join(ROOT, 'app', 'src', 'main', 'assets', 'specialty_taxonomy.json')
 KB_KT = os.path.join(ROOT, 'app', 'src', 'main', 'java', 'com', 'pathogenguide', 'app', 'KnowledgeDb.kt')
 SCHEMA_VERSION = 11
 
 REPORT = {'counts': {}, 'validation': {}, 'sources': {}, 'extension_proofs': {},
-          'app_query_suite': {}, 'change_log': {}}
+          'app_query_suite': {}, 'change_log': {}, 'specialty_tags': {}}
 
 # Tables hashed into content_hash (volatile: content_pack, meta, k_change_log,
 # schema_migration, FTS shadows, path_meta excluded). Order by these keys.
@@ -647,7 +661,8 @@ def validate(d, out_path, src):
     rep['dangling_links'] = q(d, 'SELECT COUNT(*) FROM link WHERE src NOT IN (SELECT entity_id FROM '
                                  'k_entity) OR dst NOT IN (SELECT entity_id FROM k_entity)')[0][0]
     rep['terms_unlinked'] = q(d, 'SELECT COUNT(*) FROM term t WHERE t.status = "auto" AND NOT EXISTS '
-                                 '(SELECT 1 FROM k_entity_facet f WHERE f.term_id = t.term_id)')[0][0]
+                                 '(SELECT 1 FROM k_entity_facet f WHERE f.term_id = t.term_id) '
+                                 'AND NOT EXISTS (SELECT 1 FROM o_facet f WHERE f.term_id = t.term_id)')[0][0]
     rep['identity_type_mismatches'] = q(d, 'SELECT COUNT(*) FROM k_entity e JOIN k_identity i '
                                            'USING(entity_id) WHERE e.type != i.type_id')[0][0]
     rep['node_key_nulls'] = q(d, 'SELECT COUNT(*) FROM path_node WHERE node_key IS NULL')[0][0]
@@ -657,6 +672,47 @@ def validate(d, out_path, src):
         q(d, f'SELECT COUNT(*) FROM {t} WHERE layer_id = "base"')[0][0]
         for t in ('o_entity', 'o_section', 'o_facet', 'o_edge', 'o_path_node', 'o_organism_doc',
                   'k_document', 'k_entity_order'))
+
+    # ── Phase 1/1b (v60 specialty tagging + block registry) ─────────────────
+    # The tagging step runs before compute_content_hash, so these counts are
+    # read off the built DB and compared against the tagging report in
+    # REPORT['specialty_tags'] (expected values computed from the taxonomy,
+    # never hard-coded here). Every key below is a build gate: see main().
+    st_rep = REPORT.get('specialty_tags') or {}
+    rep['specialty_gate_problems'] = len(st_rep.get('gate_problems') or [])
+    rep['specialty_gate_detail'] = st_rep.get('gate_problems') or []
+    rep['specialty_layer_missing'] = 1 - q(d, "SELECT COUNT(*) FROM k_layer "
+                                              "WHERE layer_id = 'specialty-v60'")[0][0]
+    rep['specialty_bad_facet_kinds'] = q(d, "SELECT COUNT(*) FROM o_facet "
+                                            "WHERE layer_id = 'specialty-v60' AND kind NOT IN "
+                                            "('specialty','subspecialty')")[0][0]
+    rep['specialty_layer_rows'] = q(d, "SELECT COUNT(*) FROM o_facet "
+                                       "WHERE layer_id = 'specialty-v60'")[0][0]
+    rep['con_without_specialty'] = q(d, "SELECT COUNT(*) FROM k_entity e WHERE e.type = 'CON' "
+                                        "AND NOT EXISTS (SELECT 1 FROM v_facet_resolved f "
+                                        "WHERE f.entity_id = e.entity_id AND f.kind = 'specialty')")[0][0]
+    con_total = q(d, "SELECT COUNT(*) FROM k_entity WHERE type = 'CON'")[0][0]
+    rep['specialty_coverage'] = con_total - rep['con_without_specialty']
+    rep['specialty_con_total'] = con_total
+    age = dict(q(d, "SELECT CASE WHEN a.adult = 1 AND a.paed = 1 THEN 'shared' "
+                    "WHEN a.adult = 1 THEN 'adult-only' ELSE 'paediatric-only' END, COUNT(*) "
+                    "FROM (SELECT entity_id, MAX(value = 'Adult') AS adult, "
+                    "MAX(value = 'Paediatric') AS paed FROM k_entity_facet "
+                    "WHERE kind = 'age' GROUP BY entity_id) a GROUP BY 1"))
+    rep['specialty_age_totals'] = age
+    rep['specialty_age_total_mismatch'] = 0 if (sum(age.values()) == con_total
+        and age == (st_rep.get('age_group_totals') or age)) else 1
+    obstetrics = q(d, "SELECT COUNT(DISTINCT entity_id) FROM v_facet_resolved "
+                      "WHERE kind = 'subspecialty' AND value = 'obstetrics'")[0][0]
+    rep['specialty_obstetrics_entities'] = obstetrics
+    rep['specialty_obstetrics_mismatch'] = 0 if st_rep.get('obstetrics_entities') in (None, obstetrics) else 1
+    rep['specialty_systems_uncovered'] = q(d, "SELECT COUNT(*) FROM k_system s WHERE NOT EXISTS "
+        "(SELECT 1 FROM k_entity e JOIN v_facet_resolved f ON f.entity_id = e.entity_id "
+        "WHERE e.type = 'CON' AND e.system_code = s.system_id AND f.kind = 'specialty')")[0][0]
+    blocks = st.validate_blocks_in_db(d)
+    rep['specialty_block_problems'] = len(blocks['problems'])
+    rep['specialty_block_detail'] = blocks['problems'][:20]
+    rep['specialty_entities_with_blocks'] = blocks['entities_with_blocks']
 
     # v40 (item 21): derived content must not dominate any condition's path. 'added'=1 marks every
     # gap-filled node (enrich_paths); the gate fails the build if derived > MAX_DERIVED_PCT of a path.
@@ -779,6 +835,24 @@ def run_app_query_suite(d, src):
         else:
             res['mismatched'].append({'sql': sql[:120], 'v7_rows': len(rows_v7),
                                       'v10_rows': len(rows_v10)})
+    # ── Phase 1 (v60): specialty queries against the built DB's merged facet
+    # surface. These have no v7 counterpart (KnowledgeDb.kt has no specialty
+    # queries yet — Phase 2 adds them); they gate on execution + the counts
+    # computed by the tagging step, and any failure also lands in mismatched
+    # so the app_query_mismatches gate fires.
+    st_rep = REPORT.get('specialty_tags') or {}
+    if st_rep.get('con_total'):
+        sq, sq_problems = st.run_specialty_queries(d, st_rep, fatal=False)
+        res['specialty_queries'] = {k: (len(v) if k.endswith('_counts') else v)
+                                    for k, v in sq.items()}
+        res['specialty_query_problems'] = sq_problems
+        REPORT['specialty_tags']['specialty_queries'] = res['specialty_queries']
+        REPORT['specialty_tags']['query_problems'] = sq_problems
+        for p in sq_problems:
+            res['mismatched'].append({'sql': 'specialty query', 'error': p})
+    else:
+        res['specialty_queries'] = {}
+        res['specialty_query_problems'] = ['specialty tagging did not run: no con_total in report']
     REPORT['app_query_suite'] = res
     return res
 
@@ -953,6 +1027,24 @@ def run_build(src_path, out_path, prev, demos):
                'tools/build_v11.py', 'active'))
 
     disclaimer = import_base(s, d, pack_id, 1, v7_built, prev)
+
+    # ── Phase 1/1b (v60): specialty tagging + block registry. Runs after
+    # import_base (the base is complete) and before compute_content_hash, so
+    # the new layer and registry rows are covered by the content hash and by
+    # determinism_check (o_facet, k_layer, term and k_field_registry are all
+    # in HASHED_TABLES). The base data is untouched: tagging writes only the
+    # specialty-v60 overlay layer. fatal=False: gate failures are recorded
+    # in REPORT['specialty_tags'] and the gates in main() refuse to ship.
+    st_report = st.apply_tagging(d, 1, TAXONOMY_PATH, src_path, fatal=False)
+    st_report['block_registry'] = st.register_block_types(d, 1)
+    st_report['blocks'] = st.validate_blocks_in_db(d)
+    REPORT['specialty_tags'] = st_report
+    # the taxonomy is the single source of truth: copy it into the app assets
+    # on every build so the packaged copy can never go stale silently
+    # (Phase 2 UI reads this file to render the tree).
+    shutil.copyfile(TAXONOMY_PATH, TAXONOMY_ASSET)
+    REPORT['specialty_tags']['taxonomy_asset'] = TAXONOMY_ASSET
+
     content_hash = compute_content_hash(d)
     d.execute('UPDATE content_pack SET content_hash = ? WHERE pack_id = ?',
               (content_hash, pack_id))
@@ -1011,6 +1103,16 @@ def main():
         'v49_filler_nodes': v['v49_filler_nodes'],
         'v49_raw_brace_nodes': v['v49_raw_brace_nodes'],
         'v49_class_treatment_nodes': v['v49_class_treatment_nodes'],
+        # Phase 1/1b (v60): every one of these must be 0 for the build to ship
+        'specialty_gate_problems': v['specialty_gate_problems'],
+        'specialty_block_problems': v['specialty_block_problems'],
+        'specialty_layer_missing': v['specialty_layer_missing'],
+        'specialty_bad_facet_kinds': v['specialty_bad_facet_kinds'],
+        'con_without_specialty': v['con_without_specialty'],
+        'specialty_age_total_mismatch': v['specialty_age_total_mismatch'],
+        'specialty_obstetrics_mismatch': v['specialty_obstetrics_mismatch'],
+        'specialty_systems_uncovered': v['specialty_systems_uncovered'],
+        'specialty_query_problems': len(REPORT['specialty_tags'].get('query_problems') or []),
     }
     if args.determinism:
         det_ok = determinism_check(args.src, args.out)
@@ -1040,10 +1142,15 @@ def main():
                             'conditions_without_profile', 'derived_over_limit',
                             'added_nodes_without_confidence',
                            'compat_view_counts_match', 'hot_plan_scans', 'identity_type_mismatches',
-                           'node_key_nulls', 'node_key_dups', 'overlay_rows_on_base_layer', 'db_bytes')
+                           'node_key_nulls', 'node_key_dups', 'overlay_rows_on_base_layer', 'db_bytes',
+                           'specialty_gate_problems', 'specialty_block_problems',
+                           'specialty_layer_rows', 'con_without_specialty',
+                           'specialty_age_total_mismatch', 'specialty_obstetrics_mismatch',
+                           'specialty_systems_uncovered')
                           if k in v},
+                      'specialty_tags': REPORT['specialty_tags'],
                       'change_log': REPORT['change_log'],
-                      'gate_failures': bad}, indent=1, default=str)[:4000])
+                      'gate_failures': bad}, indent=1, default=str)[:6000])
     if bad:
         sys.exit('VALIDATION FAILED — see docs/build_report_v11.json')
     # the app re-copies the packaged database whenever this build id changes
