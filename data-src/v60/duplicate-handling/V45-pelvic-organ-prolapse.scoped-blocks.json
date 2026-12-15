@@ -1,0 +1,76 @@
+{
+  "entity_id": "V45-pelvic-organ-prolapse",
+  "entity_name": "Pelvic organ prolapse",
+  "existing_source_file": "data-src/json/Female.json",
+  "source_draft": "CON:pelvic-organ-prolapse-assessment-and-management",
+  "handling": "scoped-blocks",
+  "folding": "Duplicate handling per Ahmed/Yamamoto direction: near-duplicate pathway draft folds as scoped blocks onto the existing entity; no standalone pathway entry, no entity deleted or merged. Draft disposition: retire CON:pelvic-organ-prolapse-assessment-and-management at merge (Yamamoto).",
+  "adds_beyond_existing": "NG123/NG210 assessment-and-management pathway: symptom domains, POP-Q/compartment examination, do-nothing option, 16-week pelvic-floor programme for stage 1-2, pessary and mesh/MDT positioning.",
+  "blocks": [
+    {
+      "block_id": "assessment",
+      "type": "assessment",
+      "scope": "specialty",
+      "body": "Descent of one or more vaginal walls, uterus/cervix or vaginal vault, with bothersome symptoms (most characteristically vaginal bulge) or functional compromise; many anatomical prolapses are asymptomatic. Ask across vaginal, urinary, bowel and sexual domains: bulge/heaviness/dragging, seeing or feeling a lump, digitation or splinting to void or defecate, stress/urge incontinence, voiding difficulty, recurrent infection, constipation, incomplete emptying, faecal urgency/incontinence, sexual dysfunction, and ulceration/bleeding of prolapsed tissue. Risk factors: vaginal childbirth (especially assisted birth, large baby, perineal trauma), ageing and menopause, raised intra-abdominal pressure (chronic cough, constipation/straining, heavy lifting, obesity), prior pelvic surgery including hysterectomy, connective-tissue disorders and family history.",
+      "sources": [
+        "NICE NG123 Urinary incontinence and pelvic organ prolapse in women: management (2019, updated)",
+        "NICE NG210 Pelvic floor dysfunction: prevention and non-surgical management (2021)",
+        "RCOG patient information: Pelvic organ prolapse (updated 2022)"
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-15"
+    },
+    {
+      "block_id": "investigations",
+      "type": "investigations",
+      "scope": "specialty",
+      "body": "History including bother and goals, obstetric/medical/surgical history and medicines, and examination: compartment(s) involved (anterior, apical/uterine or vault, posterior), POP-Q staging, pelvic floor muscle activity, vaginal atrophy/ulceration, pelvic mass, and cough stress test where relevant. Urine dipstick and bladder diary if urinary symptoms. Imaging is not routine when prolapse is evident; consider urodynamics or specialist imaging only if diagnosis unclear or surgery planned with complex features, via specialist/MDT assessment.",
+      "sources": [
+        "NICE NG123 Urinary incontinence and pelvic organ prolapse in women: management (2019, updated)",
+        "RCOG/BSUG Green-top Guideline No. 46: Post-hysterectomy vaginal vault prolapse (2015)"
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-15"
+    },
+    {
+      "block_id": "treatment",
+      "type": "treatment",
+      "scope": "specialty",
+      "body": "Discuss options including doing nothing if symptoms are mild. Lifestyle: weight loss if overweight, treat constipation and chronic cough, stop smoking, avoid heavy lifting. Offer supervised pelvic floor muscle training for symptomatic stage 1-2 prolapse (programme of at least 16 weeks per NG123; NG210 non-surgical care). Offer vaginal oestrogen for menopausal genitourinary symptoms/atrophy (no doses stated; verify preparation against the BNF). Offer vaginal pessary alone or with pelvic floor training (see vaginal pessary care). Surgery only after counselling on benefits, risks, recurrence and alternatives, by compartment and uterine-preservation wishes, in specialist care; mesh procedures require specialist/MDT pathways and current regulatory/NICE constraints.",
+      "sources": [
+        "NICE NG123 Urinary incontinence and pelvic organ prolapse in women: management (2019, updated)",
+        "NICE NG210 Pelvic floor dysfunction: prevention and non-surgical management (2021)",
+        "RCOG patient information: Pelvic organ prolapse (updated 2022)",
+        "BNF (verify all doses before publication; no doses stated here)"
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-15"
+    },
+    {
+      "block_id": "red-flags",
+      "type": "red-flags",
+      "scope": "specialty",
+      "body": "Incarcerated/irreducible prolapse, ulceration with bleeding, urinary retention or hydronephrosis/renal impairment, recurrent urinary infection, postmenopausal bleeding, pelvic mass, fistula symptoms (continuous leakage), or severe pain: prompt specialist assessment. Any vaginal bleeding with a pessary in situ needs examination to exclude ulceration and other pathology.",
+      "sources": [
+        "NICE NG123 Urinary incontinence and pelvic organ prolapse in women: management (2019, updated)",
+        "RCOG patient information: Pelvic organ prolapse (updated 2022)"
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-15"
+    },
+    {
+      "block_id": "follow-up",
+      "type": "follow-up",
+      "scope": "specialty",
+      "body": "Review symptom bother, pelvic floor training adherence, pessary tolerance and complications, bladder/bowel/sexual function, and whether goals are met. Pessary users need scheduled removal/cleaning/reinsertion or self-management review (see pessary care). Re-discuss surgery if conservative measures fail or preferences change; long-term follow-up after surgery for recurrence and new compartment prolapse.",
+      "sources": [
+        "NICE NG123 Urinary incontinence and pelvic organ prolapse in women: management (2019, updated)",
+        "UK Clinical Guideline for Best Practice in the Use of Vaginal Pessaries for Pelvic Organ Prolapse (BSUG/RCOG stakeholder guideline, 2025)"
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-15"
+    }
+  ],
+  "review": "needs-review",
+  "updated": "2026-12-15"
+}

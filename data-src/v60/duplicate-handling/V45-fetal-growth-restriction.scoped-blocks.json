@@ -1,0 +1,69 @@
+{
+  "entity_id": "V45-fetal-growth-restriction",
+  "entity_name": "Fetal growth restriction",
+  "existing_source_file": "data-src/json/Female.json",
+  "source_draft": "CON:fetal-growth-restriction-surveillance",
+  "handling": "scoped-blocks",
+  "folding": "Duplicate handling per Ahmed/Yamamoto direction: near-duplicate surveillance draft folds as scoped blocks onto the existing entity; no standalone surveillance entry, no entity deleted or merged. Draft disposition: retire CON:fetal-growth-restriction-surveillance at merge (Yamamoto).",
+  "adds_beyond_existing": "RCOG GTG31 surveillance specifics: centile definitions, early/late split, Doppler modalities and intervals, uterine-artery timing, aspirin timing, and gestation thresholds for birth.",
+  "blocks": [
+    {
+      "block_id": "assessment",
+      "type": "assessment",
+      "scope": "specialty",
+      "body": "Surveillance scope: a fetus is small for gestational age if estimated fetal weight or abdominal circumference is below the 10th centile, and growth restricted if below the 3rd centile, or below the 10th centile with abnormal Doppler studies or reduced growth velocity. Early growth restriction is detected before 32+0 weeks, late from 32+0 weeks; the aim is to distinguish a constitutionally small fetus from placental dysfunction and time birth before stillbirth or neonatal harm. Most often placental insufficiency, associated with pre-eclampsia and maternal vascular disease; other causes include fetal chromosomal/structural abnormality, congenital infection, multiple pregnancy, smoking, substance use, severe anaemia, renal/autoimmune disease and previous growth-restricted pregnancy. Often asymptomatic: symphysis-fundal height plotted from 24+0 weeks in low-risk singleton pregnancy, or serial growth scans at higher risk; reduced movements, hypertension or proteinuria may accompany placental dysfunction.",
+      "sources": [
+        "RCOG Green-top Guideline No. 31 Investigation and Care of a Small-for-Gestational-Age Fetus and a Growth Restricted Fetus (2024)",
+        "NICE NG201 Antenatal care (2021, updated)"
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-15"
+    },
+    {
+      "block_id": "investigations",
+      "type": "investigations",
+      "scope": "specialty",
+      "body": "Serial ultrasound biometry about every 2 weeks once a fetus is small, plotted on the unit reference chart. Umbilical artery Doppler is the primary surveillance tool, at diagnosis and at least every 2 weeks, more often if abnormal. Middle cerebral artery and ductus venosus Doppler and computerised cardiotocography are added in earlier or more severe disease. Uterine artery Doppler at 18+0 to 23+6 weeks stratifies risk in high-risk women. Consider detailed anatomy review, infection and genetic assessment where indicated. A single small measurement does not distinguish constitutional smallness from growth restriction; growth velocity and Doppler findings do.",
+      "sources": [
+        "RCOG Green-top Guideline No. 31 Investigation and Care of a Small-for-Gestational-Age Fetus and a Growth Restricted Fetus (2024)"
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-15"
+    },
+    {
+      "block_id": "treatment",
+      "type": "treatment",
+      "scope": "specialty",
+      "body": "No treatment reverses established placental growth restriction; management is surveillance and planned timing of birth, balancing stillbirth risk against prematurity. Aspirin prophylaxis is offered from 12 weeks where pre-eclampsia or placental dysfunction risk criteria are met, at the dose in current guidance (no dose stated; verify against the BNF). Antenatal corticosteroids and magnesium sulfate for fetal neuroprotection are considered before preterm birth per current guidance. Early growth restriction is managed with a tertiary fetal medicine unit.",
+      "sources": [
+        "RCOG Green-top Guideline No. 31 Investigation and Care of a Small-for-Gestational-Age Fetus and a Growth Restricted Fetus (2024)"
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-15"
+    },
+    {
+      "block_id": "red-flags",
+      "type": "red-flags",
+      "scope": "specialty",
+      "body": "Escalate urgently for reduced or absent fetal movements, absent or reversed umbilical artery end-diastolic flow, abnormal computerised cardiotocography, oligohydramnios, or maternal pre-eclampsia features. Reversed end-diastolic flow and abnormal ductus venosus Doppler or short-term variation are triggers to plan birth in early growth restriction, with thresholds by gestation in the guideline.",
+      "sources": [
+        "RCOG Green-top Guideline No. 31 Investigation and Care of a Small-for-Gestational-Age Fetus and a Growth Restricted Fetus (2024)"
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-15"
+    },
+    {
+      "block_id": "follow-up",
+      "type": "follow-up",
+      "scope": "specialty",
+      "body": "Small fetus with growth restriction excluded: consider birth or induction from 39+0 weeks, with birth by 39+6 weeks. Late growth restriction: initiate birth from 37+0 weeks. Early growth restriction: tertiary surveillance with computerised cardiotocography and ductus venosus Doppler guiding timing. Document a birth plan, place of birth and neonatal involvement, and review placental histology and recurrence risk after birth.",
+      "sources": [
+        "RCOG Green-top Guideline No. 31 Investigation and Care of a Small-for-Gestational-Age Fetus and a Growth Restricted Fetus (2024)"
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-15"
+    }
+  ],
+  "review": "needs-review",
+  "updated": "2026-12-15"
+}

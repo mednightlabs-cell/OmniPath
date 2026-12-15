@@ -1,0 +1,55 @@
+{
+  "entity_id": "V46-male-infertility",
+  "entity_name": "Male infertility",
+  "source_pathway": "CON:infertility-assessment-pathway",
+  "folding": "Pathway 11/12 fold per Yamamoto: scoped assessment blocks on the existing entity; no standalone pathway entry, no entity deleted or merged.",
+  "blocks": [
+    {
+      "block_id": "assessment",
+      "type": "assessment",
+      "scope": "specialty",
+      "body": "Assess as part of the couple, not in isolation: infertility is failure to conceive after 1 year of regular unprotected vaginal intercourse, or after 6 cycles of artificial insemination, and both partners are assessed together where applicable. Male-factor problems involve sperm production, quality or delivery, and may combine with female factors or remain unexplained. History: duration trying, previous fertility, testicular history, ejaculatory problems, medical and surgical history, medicines, smoking, alcohol, weight and BMI, coital frequency and any sexual difficulty. Offer information and counselling throughout, as investigation and treatment can cause psychological stress.",
+      "sources": [
+        "NICE Guideline NG257 Fertility problems: assessment and treatment (published 31 March 2026, replaces CG156; content to be rechecked against NG257 at QA)"
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-15"
+    },
+    {
+      "block_id": "investigations",
+      "type": "investigations",
+      "scope": "specialty",
+      "body": "Semen analysis, repeated to confirm if abnormal. Further male investigation and referral follow the semen result and history, alongside the female partner's ovulation, tubal and pelvic assessment in the same pathway. Screen for infections as required before assisted conception. Ovarian reserve testing in the female partner predicts stimulation response, not natural conception, and should not alone deny treatment.",
+      "sources": [
+        "NICE Guideline NG257 Fertility problems: assessment and treatment (published 31 March 2026, replaces CG156; content to be rechecked against NG257 at QA)"
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-15"
+    },
+    {
+      "block_id": "treatment",
+      "type": "treatment",
+      "scope": "specialty",
+      "body": "Treat any identified cause, optimise weight, smoking and alcohol, and review medicines that may impair fertility. Assisted conception (IUI or IVF/ICSI) is considered by diagnosis and semen parameters, including where infertility remains unexplained after an appropriate period trying. Eligibility, funding criteria and cycle numbers vary by jurisdiction and must be checked locally. No doses are stated; verify prescribing against current guidance and the BNF.",
+      "sources": [
+        "NICE Guideline NG257 Fertility problems: assessment and treatment (published 31 March 2026, replaces CG156; content to be rechecked against NG257 at QA)",
+        "BNF (verify all doses before publication)"
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-15"
+    },
+    {
+      "block_id": "red-flags",
+      "type": "red-flags",
+      "scope": "specialty",
+      "body": "Do not delay referral where semen analysis is markedly abnormal, either partner has had cancer treatment or another known cause, or the female partner is aged 36 or over or has absent/very irregular cycles or known tubal disease. Agree a timed plan: results review, expected chance of natural conception, when to start treatment, and when to escalate or stop, with counselling before, during and after investigation and treatment.",
+      "sources": [
+        "NICE Guideline NG257 Fertility problems: assessment and treatment (published 31 March 2026, replaces CG156; content to be rechecked against NG257 at QA)"
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-15"
+    }
+  ],
+  "review": "needs-review",
+  "updated": "2026-12-15"
+}

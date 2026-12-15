@@ -1,0 +1,73 @@
+{
+  "entity_id": "V45-menopause",
+  "entity_name": "Menopause",
+  "existing_source_file": "data-src/json/Female.json",
+  "source_draft": "CON:menopause",
+  "handling": "scoped-blocks",
+  "folding": "Duplicate handling per Ahmed/Yamamoto direction: exact-name duplicate draft folds as scoped blocks onto the existing entity; no standalone entry, no entity deleted or merged. Draft disposition: retire CON:menopause at merge (Yamamoto).",
+  "adds_beyond_existing": "NG23-anchored specifics the existing entry lacks: clinical identification rules at 45+, tests not to use, FSH indications/contraindications, CBT option, do-not-offer-first-line list, HRT review timing.",
+  "blocks": [
+    {
+      "block_id": "assessment",
+      "type": "assessment",
+      "scope": "specialty",
+      "body": "Menopause is permanent cessation of menstruation from loss of ovarian follicular activity; average age around 51 years in the UK. In people aged 45 or over not using hormonal contraception it is identified clinically after at least 12 months without a period, or on symptoms alone after hysterectomy; laboratory tests are not needed. It may follow bilateral oophorectomy, chemotherapy or radiotherapy; premature ovarian insufficiency before age 40 is a separate topic. Features: vasomotor symptoms, sleep disturbance, mood and cognitive symptoms, musculoskeletal aches, urogenital symptoms (vaginal dryness, dyspareunia, urinary urgency, recurrent urinary tract infection), reduced libido, and menstrual change before the final period. Long-term oestrogen deficiency affects bone and cardiovascular health.",
+      "sources": [
+        "NICE NG23 Menopause: identification and management (updated)",
+        "BNF (verify all doses before publication)"
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-15"
+    },
+    {
+      "block_id": "investigations",
+      "type": "investigations",
+      "scope": "specialty",
+      "body": "Diagnosis is clinical at age 45 or over. Do not use anti-Mullerian hormone, inhibin, oestradiol, antral follicle count or ovarian volume to identify menopause. Consider serum FSH only at age 40-45 with symptoms including cycle change, or under 40 where premature ovarian insufficiency is suspected; do not use FSH in people using combined hormonal contraception or high-dose progestogen. Assess blood pressure, BMI, cardiovascular and bone-health risks, and keep national screening up to date.",
+      "sources": [
+        "NICE NG23 Menopause: identification and management (updated)",
+        "BNF (verify all doses before publication)"
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-15"
+    },
+    {
+      "block_id": "treatment",
+      "type": "treatment",
+      "scope": "specialty",
+      "body": "Individualised discussion of benefits and risks. Offer hormone replacement therapy for vasomotor symptoms: combined oestrogen-progestogen if the person has a uterus, oestrogen-only after total hysterectomy; discuss oral versus transdermal routes. No doses are stated; verify every preparation and dose against the BNF. Consider menopause-specific cognitive behavioural therapy for vasomotor, sleep or depressive symptoms, including when HRT is contraindicated or not wanted. Offer vaginal oestrogen for genitourinary symptoms, including alongside systemic HRT. Do not routinely offer SSRIs, SNRIs or clonidine first-line for vasomotor symptoms alone. HRT is not contraception; advise on contraception need.",
+      "sources": [
+        "NICE NG23 Menopause: identification and management (updated)",
+        "BNF (verify all doses before publication)"
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-15"
+    },
+    {
+      "block_id": "red-flags",
+      "type": "red-flags",
+      "scope": "specialty",
+      "body": "Postmenopausal bleeding (any bleeding after 12 months of amenorrhoea, or unscheduled bleeding on HRT outside expected patterns) needs prompt assessment to exclude endometrial pathology. Also escalate: breast lump, symptoms suggesting venous thromboembolism or stroke on HRT, severe mood symptoms or suicidal thoughts, and fragility fracture.",
+      "sources": [
+        "NICE NG23 Menopause: identification and management (updated)",
+        "BNF (verify all doses before publication)"
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-15"
+    },
+    {
+      "block_id": "follow-up",
+      "type": "follow-up",
+      "scope": "specialty",
+      "body": "Review HRT at 3 months after starting or changing, then annually, or sooner if problems: symptom control, bleeding pattern, blood pressure, BMI, screening participation, bone health and ongoing need. There is no arbitrary age or duration limit; decisions are individualised. Refer to specialist menopause care if symptoms persist despite treatment trials or management is complex.",
+      "sources": [
+        "NICE NG23 Menopause: identification and management (updated)",
+        "BNF (verify all doses before publication)"
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-15"
+    }
+  ],
+  "review": "needs-review",
+  "updated": "2026-12-15"
+}

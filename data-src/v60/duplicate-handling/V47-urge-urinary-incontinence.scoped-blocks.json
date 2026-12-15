@@ -1,0 +1,50 @@
+{
+  "entity_id": "V47-urge-urinary-incontinence",
+  "entity_name": "Urge urinary incontinence",
+  "existing_source_file": "data-src/json/Renal.json",
+  "source_draft": "CON:urge-urinary-incontinence",
+  "handling": "minimal-scoped-blocks",
+  "folding": "Duplicate handling per Ahmed/Yamamoto direction: exact-name duplicate draft folds onto the existing entity; no standalone entry, no entity deleted or merged. Existing entity sits in Renal.json; these blocks are the women/urogynaecology scope (NG123), cross-tag at merge. Draft disposition: retire CON:urge-urinary-incontinence at merge (Yamamoto).",
+  "adds_beyond_existing": "THINNEST of the 10: the existing entry already covers causes, diary/urinalysis/residual, bladder training, drug classes and escalation, and most of the draft repeats the overactive-bladder pathway (see V47-overactive-bladder scoped blocks). Only the NG123-specific points below are genuinely additive, so minimal blocks only; if Yamamoto prefers a single urgency entity, re-tag/cross-link to V47-overactive-bladder instead and drop even these.",
+  "blocks": [
+    {
+      "block_id": "assessment",
+      "type": "assessment",
+      "scope": "specialty",
+      "body": "Women's-health scope: involuntary leakage accompanied by or immediately preceded by urgency, usually part of overactive bladder syndrome. NG123 categorises urgency urinary incontinence/overactive bladder together, and mixed incontinence (stress plus urgency) is managed by treating the predominant/most bothersome component first. Distinguish from stress leakage, overflow from retention, fistula and functional incontinence (mobility/cognition/toilet access); ask about triggers, warning time, pad use, sleep, fluid/caffeine, bowel habit, prolapse, mobility/cognition and impact on daily life.",
+      "sources": [
+        "NICE NG123 Urinary incontinence and pelvic organ prolapse in women: management (2019, updated)",
+        "NICE NG210 Pelvic floor dysfunction: prevention and non-surgical management (2021)"
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-15"
+    },
+    {
+      "block_id": "treatment",
+      "type": "treatment",
+      "scope": "specialty",
+      "body": "Follow the overactive bladder pathway (see V47-overactive-bladder scoped blocks): caffeine reduction trial, fluid modification, weight loss if BMI raised, treat constipation and genitourinary syndrome (vaginal oestrogen where appropriate, no doses stated). Bladder training for a minimum of 6 weeks first-line, with urgency-suppression pelvic floor techniques. Medicines for overactive bladder per NG123/BNF if training insufficient, with counselling and about-4-week review; avoid flavoxate/propantheline/imipramine and immediate-release oxybutynin in older/frail women. Do not offer containment products as treatment; if used long-term, review at least annually. Refractory urgency incontinence: specialist/MDT options as in the overactive bladder blocks.",
+      "sources": [
+        "NICE NG123 Urinary incontinence and pelvic organ prolapse in women: management (2019, updated)",
+        "NICE NG210 Pelvic floor dysfunction: prevention and non-surgical management (2021)",
+        "BNF (verify all doses before publication; no doses stated here)"
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-15"
+    },
+    {
+      "block_id": "follow-up",
+      "type": "follow-up",
+      "scope": "specialty",
+      "body": "Review leakage episodes, bladder diary, training adherence, medicine benefit/tolerability and adverse effects; deprescribe ineffective anticholinergics, especially with cognitive concerns. Monitor skin integrity, falls risk from rushing/nocturia, and containment product need; re-refer if refractory or new red flags (haematuria, recurrent infection, continuous leakage suggesting fistula, retention/overflow, saddle anaesthesia or leg weakness, pelvic mass, rapid onset with pain).",
+      "sources": [
+        "NICE NG123 Urinary incontinence and pelvic organ prolapse in women: management (2019, updated)",
+        "BNF (verify all doses before publication; no doses stated here)"
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-15"
+    }
+  ],
+  "review": "needs-review",
+  "updated": "2026-12-15"
+}
