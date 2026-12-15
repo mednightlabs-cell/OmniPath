@@ -41,3 +41,24 @@ cleanup pass before v60 re-tagging. This should be a Phase 1 gate.
 - Confirm the exact frozen 28-topic list once pushed.
 - Verify in the build whether `{{...}}` markers are stripped before
   the app database is produced.
+
+## Addendum 2026-12-15 (later): `{{...}}` markers verified — not a UI bug
+
+Checked the build and app code on main (head 33196c57):
+
+- `{{...}}` is intentional provenance markup: content added/needs-review
+  (app `MindTreeModel.kt` comment, `MindTreeSpans.kt` renders it with a
+  dotted underline).
+- Care-path text strips it: `tools/carepath.py` `clean_clinical_text`
+  removes `{{`/`}}`; `tools/verify_release.py` gates on zero raw braces
+  in `path_node` and `path_node_dose`, and `docs/build_report_v11.json`
+  reports `v49_raw_brace_nodes: 0`.
+- Section bodies are packed verbatim by `tools/build_v11.py` (no
+  stripping), but the app hides the braces at display time:
+  `cleanDisplayText` in `MindTreeModel.kt` removes `{{`/`}}`, and
+  `EntityScreen.kt` `linked()` runs it before rendering.
+
+Verdict: downgrade the finding. No data cleanup pass is needed for
+marker exposure, and it should not be a Phase 1 gate. Residual risk is
+only a future display/export path that forgets `cleanDisplayText` —
+worth one line in the v60 QA checklist, not a blocker.
