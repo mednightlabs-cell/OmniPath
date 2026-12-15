@@ -1,0 +1,127 @@
+# Batch 2 — Fetal Medicine: proposed topic list (tranche C)
+
+Date: 2026-12-15. Branch size per Yamamoto's updated plan:
+**23 new entries minimum / 33 balanced.**
+
+> **Not final.** Yamamoto's Phase 0b worklists file
+> (`omnipath-specialty-explore-phase0b-worklists.md`, 1,022 rows) is not
+> yet in the GitHub repo, so exact per-branch topic lists are
+> unavailable. This is Aizen's proposed list to start drafting safely.
+> **Yamamoto's worklist must confirm every topic before it counts as
+> final** — any topic already in the 3,001-condition catalogue (in
+> particular under Female reproductive / the existing 28 obstetrics
+> topics) must become a re-tag or a scoped block on the existing
+> entity, not a new entry (one entity per disease).
+
+Marking: **likely-new** = a fetal-medicine surveillance/pathway topic a
+condition catalogue plausibly lacks; **possible-duplicate-check-needed**
+= a condition topic that may already exist under Female reproductive,
+the 28 obstetrics topics, Congenital/Paediatrics, or another system.
+Surveillance/pathway angles are preferred for drafting until the
+worklist lands, precisely to reduce duplicate risk.
+
+## Growth, liquor and fetal wellbeing (6) — drafted in tranche C
+
+1. Fetal growth restriction surveillance — **likely-new** (pathway
+   angle) — SGA/FGR as a condition may already exist; the surveillance
+   pathway (risk stratification, Doppler, timing of birth) is the
+   fetal-medicine entry. Drafted as
+   `CON:fetal-growth-restriction-surveillance`; if an FGR/SGA entity
+   exists, merge into it as scoped blocks. RCOG GTG 31.
+2. Reduced fetal movements — **likely-new** — presentation/pathway,
+   not a disease entity; unlikely catalogued. Drafted as
+   `CON:reduced-fetal-movements`. RCOG GTG 57, NICE NG201.
+3. Polyhydramnios — **possible-duplicate-check-needed** — named
+   condition, may sit under Female/obstetrics already. Drafted as
+   `CON:polyhydramnios` (assessment-led); merge if an entity exists.
+4. Oligohydramnios — **possible-duplicate-check-needed** — as above.
+   Drafted as `CON:oligohydramnios` (assessment-led).
+5. Fetal anaemia assessment — **likely-new** (pathway angle) —
+   alloimmunisation/hydrops entities may exist; MCA Doppler assessment
+   pathway is distinct. Drafted as `CON:fetal-anaemia-assessment`.
+6. Twin pregnancy surveillance — **likely-new** (pathway angle) —
+   multiple pregnancy as a condition may exist in the 28 obstetrics
+   topics; chorionicity-based surveillance is the fetal-medicine
+   entry. Drafted as `CON:twin-pregnancy-surveillance`. NICE NG137.
+
+## Multiple pregnancy complications (3)
+
+7. Monochorionic twin surveillance and twin-to-twin transfusion
+   syndrome assessment — **possible-duplicate-check-needed** — TTTS
+   may exist as a condition; surveillance angle preferred.
+8. Selective fetal growth restriction in twins — **likely-new** —
+   twin-specific pathway, distinct from singleton FGR surveillance.
+9. Twin anaemia–polycythaemia sequence (TAPS) — **likely-new** —
+   niche monochorionic complication, unlikely catalogued.
+
+## Screening and diagnosis (5)
+
+10. Fetal anomaly screening pathway (combined test, quadruple test,
+    cell-free DNA) — **likely-new** — screening pathway, NICE NG201 /
+    NHS Fetal Anomaly Screening Programme.
+11. Increased nuchal translucency assessment — **likely-new** —
+    scan finding pathway (aneuploidy, cardiac, genetic follow-up).
+12. Non-invasive prenatal testing counselling — **likely-new** —
+    test/counselling topic; may merge into topic 10 per worklist.
+13. Invasive prenatal diagnosis counselling (chorionic villus
+    sampling, amniocentesis) — **likely-new** — procedure/counselling
+    pathway.
+14. Fetal echocardiography: indications and referral — **likely-new**
+    — investigation pathway; congenital heart disease entities likely
+    exist under Paediatrics and must not be duplicated.
+
+## Fetal conditions and therapy (6)
+
+15. Hydrops fetalis assessment — **possible-duplicate-check-needed**
+    — named condition, may exist under Congenital/Paediatrics.
+16. Fetal infection assessment (parvovirus B19, cytomegalovirus,
+    toxoplasmosis) — **possible-duplicate-check-needed** — the
+    infections themselves likely exist; fetal assessment angle only.
+17. Red cell alloimmunisation in pregnancy — **possible-duplicate-
+    check-needed** — may exist under Female/Haematology; overlaps
+    topic 5, worklist decides whether both stand.
+18. Large-for-gestational-age / fetal macrosomia surveillance —
+    **possible-duplicate-check-needed** — may overlap diabetes in
+    pregnancy content.
+19. Placenta accreta spectrum: antenatal assessment —
+    **possible-duplicate-check-needed** — may be among the 28
+    obstetrics topics.
+20. Vasa praevia: screening and antenatal management —
+    **possible-duplicate-check-needed** — may be among the 28
+    obstetrics topics.
+
+## Referral and planning (3)
+
+21. Fetal therapy referral pathways (laser therapy, intrauterine
+    transfusion, shunting) — **likely-new** — tertiary referral
+    pathway, no single disease entity.
+22. Congenital anomaly: counselling and perinatal planning —
+    **likely-new** — planning pathway across anomalies; individual
+    anomalies stay with their existing entities.
+23. Abnormal fetal Doppler assessment (umbilical, middle cerebral
+    and ductus venosus) — **likely-new** — investigation pathway;
+    may merge into topic 1 per worklist.
+
+## Balanced pass (+10 to reach 33, if Ahmed chooses balanced)
+
+Triplet pregnancy surveillance; monochorionic monoamniotic twin
+surveillance; twin reversed arterial perfusion (TRAP) sequence; fetal
+lower urinary tract obstruction; congenital diaphragmatic hernia:
+antenatal assessment; gastroschisis: antenatal assessment; fetal
+arrhythmia assessment; fetal thyroid disorders; ultrasound soft
+markers (echogenic bowel, single umbilical artery, choroid plexus
+cysts); amniotic band sequence. Several of these are probably scoped
+blocks on existing congenital/paediatric entities, not entries —
+worklist decides.
+
+## Drafted so far (6 of 23; all needs-review, worklist check pending)
+
+Tranche C (2026-12-15): `CON:fetal-growth-restriction-surveillance`,
+`CON:reduced-fetal-movements`, `CON:polyhydramnios`,
+`CON:oligohydramnios`, `CON:fetal-anaemia-assessment`,
+`CON:twin-pregnancy-surveillance` — in `files/part-b/`, subspecialty
+`fetal-medicine`, all blocks sourced + needs-review, no doses stated.
+Even these need the worklist duplicate check before push; highest
+duplicate risk: polyhydramnios and oligohydramnios (named conditions),
+then twin pregnancy surveillance (possible multiple-pregnancy entity
+among the 28 obstetrics topics).

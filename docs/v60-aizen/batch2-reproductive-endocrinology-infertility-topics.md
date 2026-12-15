@@ -1,0 +1,153 @@
+# Batch 2 — Reproductive Endocrinology & Infertility: proposed topic list
+
+Date: 2026-12-15. Branch size per Yamamoto's updated plan:
+**20 new entries minimum / 30 balanced.**
+
+> **Not final.** Yamamoto's Phase 0b worklists file
+> (`omnipath-specialty-explore-phase0b-worklists.md`, 1,022 rows) is not
+> yet in the GitHub repo, so exact per-branch topic lists are
+> unavailable. This is Aizen's proposed list to start drafting safely.
+> **Yamamoto's worklist must confirm every topic before it counts as
+> final** — any topic already in the 3,001-condition catalogue must
+> become a re-tag or a scoped block on the existing entity, not a new
+> entry (one entity per disease).
+
+Marking: **likely-new** = a pathway topic a condition catalogue
+plausibly lacks; **possible-duplicate-check-needed** = a condition
+topic that may already exist under Female reproductive, Endocrine,
+Male reproductive/Urology or another system. **Duplicate risk HIGH**
+= a classic named condition that almost certainly already exists;
+do not draft as a new entity until the worklist proves otherwise.
+
+Source note (confirmed 2026-12-15): fertility guidance is now
+**NICE NG257** *Fertility problems: assessment and treatment*
+(published 31 March 2026, replaces CG156). Draft citations updated;
+content still to be rechecked against NG257 at QA (NG257 removed
+PCOS ovulation-induction recommendations pending a separate PCOS
+guideline, so do not cite NG257 for letrozole-vs-clomifene). Ectopic pregnancy and miscarriage is **NICE NG126**,
+not NG226. Recurrent miscarriage: RCOG Green-top Guideline No. 17
+(2023) and ESHRE Recurrent Pregnancy Loss guideline (2022). PCOS:
+International Evidence-based Guideline (2023). Ovarian stimulation /
+OHSS prevention: ESHRE ovarian stimulation for IVF/ICSI guideline
+(2019, updated 2025). Hyperprolactinaemia: Endocrine Society
+guideline (2011).
+
+## Minimum pass (20)
+
+### Pathways — safest to draft first
+
+1. Infertility assessment pathway — **likely-new** — couple-based
+   assessment/referral pathway, not a disease. Drafted as
+   `CON:infertility-assessment-pathway`.
+2. Ovulation induction pathway — **likely-new** — treatment pathway
+   by anovulation cause. Drafted as `CON:ovulation-induction-pathway`.
+3. Assisted conception overview (IUI/IVF/ICSI) — **likely-new** —
+   overview pathway. Drafted as `CON:assisted-conception-overview`.
+4. Recurrent miscarriage assessment — **likely-new** as an
+   *assessment pathway*; note the condition "recurrent miscarriage"
+   itself may already exist — worklist must decide entry vs scoped
+   blocks. Drafted as `CON:recurrent-miscarriage-assessment`.
+5. Ovarian hyperstimulation syndrome — **possible-duplicate-check-needed**
+   — named complication, but a stimulation-safety topic a condition
+   catalogue plausibly lacks in this branch. Drafted as
+   `CON:ovarian-hyperstimulation-syndrome` (swap, see below).
+6. Amenorrhoea assessment pathway — **likely-new** as a presentation
+   pathway; causes stay separate entities. Drafted as
+   `CON:amenorrhoea-assessment-pathway` (swap, see below).
+7. Unexplained infertility — **likely-new** — diagnosis of exclusion
+   with its own management timing; may be a block on the assessment
+   pathway instead.
+8. Fertility preservation (cancer treatment, gonadotoxic therapy) —
+   **likely-new** — pathway bridging oncology; check overlap with
+   Internal Medicine/oncology re-tagging.
+9. Donor gametes, donor embryos and surrogacy counselling —
+   **likely-new** — counselling/legal pathway; jurisdiction-dependent.
+10. Intrauterine insemination (IUI) pathway — **likely-new** — may
+    instead be a block on assisted conception overview; worklist decides.
+
+### Conditions — duplicate check before drafting
+
+11. Polycystic ovary syndrome — **duplicate risk HIGH** — classic
+    endocrine/female-reproductive condition; almost certainly in the
+    3,001 catalogue. **Not drafted** (see swap note). If it exists,
+    this branch needs only a re-tag plus any missing scoped blocks
+    (e.g. fertility management), sourced to the 2023 International
+    PCOS Guideline.
+12. Hyperprolactinaemia / prolactinoma — **duplicate risk HIGH** —
+    classic pituitary/endocrine condition. **Not drafted** (see swap
+    note). Likely re-tag + scoped fertility/pregnancy blocks only.
+13. Premature ovarian insufficiency — **possible-duplicate-check-needed**
+    — also listed in the Family Planning & Menopause topic list
+    (item 3); **cross-tranche duplicate risk** — assign to one branch
+    only, re-tag the other.
+14. Anovulation / ovulatory disorders classification —
+    **possible-duplicate-check-needed** — may overlap the ovulation
+    induction pathway; could be a block there.
+15. Functional hypothalamic amenorrhoea / hypogonadotropic
+    hypogonadism — **possible-duplicate-check-needed** — may exist
+    under Endocrine; also overlaps amenorrhoea pathway.
+16. Male-factor infertility assessment — **possible-duplicate-check-needed**
+    — may exist under Male reproductive/Urology; couple-based
+    assessment blocks may be all this branch needs.
+17. Tubal-factor infertility — **possible-duplicate-check-needed** —
+    tubal disease may exist under Female reproductive.
+18. Endometriosis-related infertility — **duplicate risk HIGH** for
+    endometriosis itself; only a scoped fertility block is likely
+    needed, not a new entity.
+19. Hirsutism / hyperandrogenism assessment —
+    **possible-duplicate-check-needed** — presentation may exist;
+    overlaps PCOS entity.
+20. IVF/ICSI pathway in detail — **likely-new** but may duplicate
+    the assisted conception overview; draft only if the worklist
+    separates overview from procedural pathway.
+
+## Balanced pass (+10 to reach 30, if Ahmed chooses balanced)
+
+21. Diminished ovarian reserve / ovarian reserve testing —
+    **possible-duplicate-check-needed**; may be a block on the
+    assessment pathway.
+22. Uterine-factor infertility (fibroids, adhesions, congenital
+    anomaly) — **possible-duplicate-check-needed**; component
+    conditions likely exist.
+23. Cervical-factor infertility — **likely-new**, niche.
+24. Recurrent implantation failure — **likely-new**, contested
+    definition; needs-review caution.
+25. Secondary infertility — **likely-new**; may be a block on the
+    assessment pathway.
+26. Preimplantation genetic testing — **likely-new**; check overlap
+    with Clinical Genetics re-tagging (Batch 5).
+27. Elective egg/sperm freezing — **likely-new**; may merge with
+    fertility preservation.
+28. Thyroid disease and fertility — **possible-duplicate-check-needed**;
+    thyroid conditions likely exist, scoped block probable.
+29. Obesity, weight and fertility optimisation —
+    **possible-duplicate-check-needed**; overlaps preconception care
+    in the Family Planning & Menopause list (item 29).
+30. Late-onset congenital adrenal hyperplasia / androgen-excess
+    differential — **duplicate risk HIGH**; endocrine entity likely
+    exists.
+
+Several balanced items are probably blocks, not entries — worklist
+decides.
+
+## Drafted so far (6 of 20; all needs-review, worklist check pending)
+
+`CON:infertility-assessment-pathway`, `CON:ovulation-induction-pathway`,
+`CON:assisted-conception-overview`, `CON:recurrent-miscarriage-assessment`,
+`CON:ovarian-hyperstimulation-syndrome`,
+`CON:amenorrhoea-assessment-pathway` — in `files/part-b/`, all blocks
+sourced + needs-review, no doses stated, subspecialty
+`reproductive-endocrinology-infertility`.
+
+**Swap note:** the brief suggested PCOS and hyperprolactinaemia as
+two of the six. Both are classic named conditions with HIGH
+duplicate risk in a 3,001-condition catalogue, so drafting them as
+new entities would likely breach one-entity-per-disease. They were
+swapped for OHSS (stimulation-safety complication, core to this
+branch) and the amenorrhoea assessment pathway (covers the
+PCOS/hyperprolactinaemia differential without redefining either
+entity). If the worklist shows PCOS/hyperprolactinaemia are genuinely
+absent, draft them next, sourced to the 2023 International PCOS
+Guideline and the Endocrine Society hyperprolactinemia guideline
+respectively. Even the six drafted entries need the worklist
+duplicate check before push.

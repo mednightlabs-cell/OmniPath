@@ -1,0 +1,131 @@
+# Batch 5 — Palliative Medicine: proposed topic list
+
+Date: 2026-12-15. Branch size per Yamamoto's updated plan:
+**30 new entries minimum / 40 balanced** (Internal Medicine 45/65;
+Palliative Medicine — nothing exists yet, so lowest duplicate risk).
+
+> **Not final.** Yamamoto's Phase 0b worklists file
+> (`omnipath-specialty-explore-phase0b-worklists.md`, 1,022 rows) is not
+> yet in the GitHub repo, so exact per-branch topic lists are
+> unavailable. This is Aizen's proposed list to start drafting safely.
+> **Yamamoto's worklist must confirm every topic before it counts as
+> final** — any topic already in the 3,001-condition catalogue (e.g.
+> under Oncology, Respiratory, Psychiatry, Endocrine or Surgery) must
+> become a re-tag or a scoped block on the existing entity, not a new
+> entry (one entity per disease).
+
+Marking: **likely-new** = a palliative pathway/symptom topic a
+condition catalogue plausibly lacks, given the plan states nothing
+exists in this branch yet; **possible-duplicate-check-needed** = a
+condition topic that may already exist under another system.
+No doses anywhere in this branch: drug classes only, doses verified
+against BNF / Palliative Care Formulary at publication.
+
+## Approach, planning and communication (8)
+
+1. Palliative care approach — **likely-new** — WHO definition, early
+   integration, total pain. Drafted as `CON:palliative-care-approach`.
+2. Advance care planning — **likely-new** — NICE NG142; preferences,
+   preferred place of care, ceilings of treatment.
+3. Recognising approaching end of life / prognostication —
+   **likely-new** — GSF, AMBER, SPICT (NG142).
+4. Holistic needs assessment in advanced disease — **likely-new** —
+   NG142 assessment domains.
+5. Breaking bad news / difficult conversations —
+   **possible-duplicate-check-needed** — may exist as a communication
+   topic elsewhere.
+6. DNACPR and ReSPECT decisions — **possible-duplicate-check-needed**
+   — may sit under critical care/ethics content.
+7. Anticipatory prescribing — **likely-new** — NG31 "just in case"
+   medicines. Drafted as `CON:anticipatory-prescribing`.
+8. Last days of life care — **likely-new** — NG31. Drafted as
+   `CON:last-days-of-life-care`.
+
+## Symptom control (14)
+
+9. Pain control in palliative care — **likely-new** — WHO ladder,
+   CG140 strong opioids. Drafted as
+   `CON:pain-control-in-palliative-care`.
+10. Neuropathic pain in advanced disease —
+    **possible-duplicate-check-needed** — neuropathic pain may exist
+    under Neurology.
+11. Breakthrough / incident pain — **likely-new** — rescue-dose
+    principles (no doses stated).
+12. Opioid toxicity, switching and renal impairment —
+    **likely-new** — safety topic; specialist-advice triggers.
+13. Breathlessness in advanced disease — **likely-new** — fan,
+    positioning, opioid/anxiolytic classes. Drafted as
+    `CON:breathlessness-in-advanced-disease`.
+14. Nausea and vomiting in palliative care — **likely-new** —
+    mechanism-based antiemetic classes. Drafted as
+    `CON:nausea-and-vomiting-in-palliative-care`.
+15. Constipation in palliative care —
+    **possible-duplicate-check-needed** — constipation likely exists;
+    may be a scoped block on it.
+16. Malignant bowel obstruction — **possible-duplicate-check-needed**
+    — may exist under Surgery/Oncology.
+17. Terminal delirium and agitation —
+    **possible-duplicate-check-needed** — delirium likely exists under
+    Psychiatry/Geriatrics; palliative framing may still warrant entry.
+18. Anxiety and depression in advanced disease —
+    **possible-duplicate-check-needed** — may overlap Psychiatry.
+19. Fatigue and cachexia in advanced disease —
+    **possible-duplicate-check-needed** — cachexia may exist under
+    Oncology.
+20. Anorexia and eating/drinking difficulties at end of life —
+    **likely-new** — includes hydration decisions (NG31).
+21. Mouth care and oral symptoms in advanced disease —
+    **likely-new** — dry mouth, candida, sore mouth.
+22. Noisy respiratory secretions — **likely-new** — antisecretory
+    classes, family explanation (NG31).
+
+## Palliative emergencies and specific problems (8)
+
+23. Hypercalcaemia of malignancy —
+    **possible-duplicate-check-needed** — may exist under
+    Endocrine/Oncology.
+24. Malignant spinal cord compression —
+    **possible-duplicate-check-needed** — may exist under
+    Oncology/Neurology.
+25. Superior vena cava obstruction —
+    **possible-duplicate-check-needed** — may exist under
+    Oncology/Respiratory.
+26. Fungating / malignant wounds —
+    **possible-duplicate-check-needed** — may overlap wound care.
+27. Ascites in advanced disease (palliative management) —
+    **possible-duplicate-check-needed** — ascites likely exists;
+    may be a scoped block.
+28. Syringe driver / continuous subcutaneous infusion —
+    **likely-new** — indications, compatibility, monitoring (no doses).
+29. Bereavement support and grief — **possible-duplicate-check-needed**
+    — may overlap Psychiatry; normal vs prolonged grief.
+30. Spiritual and existential distress — **likely-new** — WHO domain,
+    dignity-conserving care.
+
+## Balanced pass (+10 to reach 40, if Ahmed chooses balanced)
+
+Palliative care in heart failure, palliative care in COPD, palliative
+care in dementia, palliative care in advanced kidney disease,
+palliative care in advanced liver disease, palliative care in
+neurodegenerative disease, hospice care and place of death, carer
+support and assessment, palliative sedation for refractory symptoms,
+pruritus / hiccups / cough in advanced disease (may split or merge).
+Disease-specific entries carry the highest duplicate risk (the
+underlying condition almost certainly exists) — worklist decides
+whether these are entries, re-tags or scoped blocks.
+
+## Drafted so far (6 of 30; all needs-review, worklist check pending)
+
+`CON:palliative-care-approach`, `CON:pain-control-in-palliative-care`,
+`CON:breathlessness-in-advanced-disease`,
+`CON:nausea-and-vomiting-in-palliative-care`,
+`CON:anticipatory-prescribing`, `CON:last-days-of-life-care` —
+in `files/part-b/`, specialties `["internal-medicine"]`, subspecialty
+`palliative-medicine`, all blocks sourced + needs-review, drug
+classes only, no dose quantities. Sources verified by web search
+2026-12-15: WHO palliative care fact sheet; NICE NG31 (care of dying
+adults, last 2–3 days, anticipatory prescribing); NICE NG142 (end of
+life care service delivery — the applicable service guideline; NG11
+was not used); NICE CG140 (strong opioids for pain relief); Scottish
+Palliative Care Guidelines. Even these need the worklist duplicate
+check before push. Nothing pushed to GitHub.
