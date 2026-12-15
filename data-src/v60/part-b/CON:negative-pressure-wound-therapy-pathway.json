@@ -1,95 +1,100 @@
 {
-  "id": "CON:negative-pressure-wound-therapy-pathway",
-  "version": 1,
-  "specialties": [
-    "surgery"
-  ],
-  "subspecialty": "plastic-surgery",
-  "age_group": "adult",
-  "blocks": [
-    {
-      "block_id": "definition",
-      "type": "definition",
-      "scope": "core",
-      "body": "Pathway for negative-pressure wound therapy, in which a sealed dressing connected to a suction device removes exudate, reduces oedema and supports granulation or protects a closed incision at high risk of infection. It is used across reconstructive, trauma, diabetic foot, pressure damage and dehisced surgical wounds, and in selected closed incisions. This entry covers selection, safety checks and escalation; the underlying wound condition remains a separate entity requiring its own treatment.",
-      "sources": [
-        "NICE MTG43: PICO negative pressure wound dressings for closed surgical incisions (2019)",
-        "NICE NG125: Surgical site infections: prevention and treatment"
-      ],
-      "review": "needs-review",
-      "updated": "2026-12-15"
-    },
-    {
-      "block_id": "aetiology",
-      "type": "aetiology",
-      "scope": "core",
-      "body": "Negative pressure is considered where exudate, dead space, oedema or infection risk impedes healing and where a seal can be maintained safely. Closed-incision use is targeted at people at higher risk of surgical site infection, including those with diabetes, obesity, smoking or complex surgery. It is unsuitable or hazardous over exposed vessels or nerves, untreated osteomyelitis, malignancy in the wound, unexplored fistula, or necrotic tissue needing debridement first, and specialist advice should precede use in such complex wounds.",
-      "sources": [
-        "NICE MTG43: PICO negative pressure wound dressings for closed surgical incisions (2019)",
-        "NICE NG125: Surgical site infections: prevention and treatment"
-      ],
-      "review": "needs-review",
-      "updated": "2026-12-15"
-    },
-    {
-      "block_id": "clinical-features",
-      "type": "clinical-features",
-      "scope": "core",
-      "body": "Assessment records wound cause, size and depth in descriptive terms, exudate, odour, pain, surrounding skin, perfusion, sensation, infection signs, nutrition, glycaemic control, smoking and ability to manage a device at home. Review whether the goal is granulation, preparation for graft or flap, exudate control, or incision protection, because goals determine duration and stopping rules. Allergies to dressing components and bleeding risk, including anticoagulant use, must be checked before starting and documented clearly in the care plan.",
-      "sources": [
-        "NICE MTG43: PICO negative pressure wound dressings for closed surgical incisions (2019)",
-        "NICE NG125: Surgical site infections: prevention and treatment"
-      ],
-      "review": "needs-review",
-      "updated": "2026-12-15"
-    },
-    {
-      "block_id": "investigations",
-      "type": "investigations",
-      "scope": "core",
-      "body": "Investigations are directed at the wound cause and safety: swabs or tissue samples where infection is suspected, blood tests for systemic infection or optimisation, vascular assessment where perfusion is doubtful, and imaging where deep collection, osteomyelitis or fistula is possible. Baseline photographs and wound measurements support judging progress. Device settings, dressing type and change interval are prescribed by the specialist or tissue viability team according to local protocol and manufacturer instructions.",
-      "sources": [
-        "NICE MTG43: PICO negative pressure wound dressings for closed surgical incisions (2019)",
-        "NICE NG125: Surgical site infections: prevention and treatment"
-      ],
-      "review": "needs-review",
-      "updated": "2026-12-15"
-    },
-    {
-      "block_id": "treatment",
-      "type": "treatment",
-      "scope": "core",
-      "body": "Start only after debridement, haemostasis and treatment of infection as needed, with a secure seal, protected periwound skin and clear instructions on alarms, leaks, canister changes and bathing. Review pain, bleeding, exudate character and wound progress at each dressing change, and stop or change strategy if goals are met, progress stalls, or harm appears. Negative pressure complements, and never replaces, offloading, compression where indicated, revascularisation, nutrition and definitive closure planning.",
-      "sources": [
-        "NICE MTG43: PICO negative pressure wound dressings for closed surgical incisions (2019)",
-        "NICE NG125: Surgical site infections: prevention and treatment"
-      ],
-      "review": "needs-review",
-      "updated": "2026-12-15"
-    },
-    {
-      "block_id": "red-flags",
-      "type": "red-flags",
-      "scope": "core",
-      "body": "Stop and seek urgent specialist advice for active bleeding or blood-filled tubing, sudden severe pain, fever or spreading cellulitis, foul or rapidly increasing exudate, exposed vessels or organs, loss of seal with wound deterioration, or skin blistering and maceration. A device alarming repeatedly, leaking or losing suction needs prompt troubleshooting rather than being left off unnoticed. People at home need a named contact route, including out of hours, before discharge.",
-      "sources": [
-        "NICE MTG43: PICO negative pressure wound dressings for closed surgical incisions (2019)",
-        "NICE NG125: Surgical site infections: prevention and treatment"
-      ],
-      "review": "needs-review",
-      "updated": "2026-12-15"
-    },
-    {
-      "block_id": "follow-up",
-      "type": "follow-up",
-      "scope": "core",
-      "body": "Follow-up is shared between surgical, tissue viability, district nursing and primary care teams, with a written plan for dressing changes, device supply, review dates in descriptive terms, and criteria for stopping. Transition to grafting, flap closure, simpler dressings or long-term wound care should be planned rather than drifting. Outcomes, complications and patient experience should be recorded, and the underlying cause, such as pressure damage or diabetes, needs ongoing prevention after therapy ends.",
-      "sources": [
-        "NICE MTG43: PICO negative pressure wound dressings for closed surgical incisions (2019)",
-        "NICE NG125: Surgical site infections: prevention and treatment"
-      ],
-      "review": "needs-review",
-      "updated": "2026-12-15"
-    }
-  ]
+ "id": "CON:negative-pressure-wound-therapy-pathway",
+ "version": 1,
+ "specialties": [
+  "surgery"
+ ],
+ "subspecialty": "plastic-surgery",
+ "age_group": "adult",
+ "blocks": [
+  {
+   "block_id": "definition",
+   "type": "definition",
+   "scope": "core",
+   "body": "Pathway for negative-pressure wound therapy, in which a sealed dressing connected to a suction device removes exudate, reduces oedema and supports granulation or protects a closed incision at high risk of infection. It is used across reconstructive, trauma, diabetic foot, pressure damage and dehisced surgical wounds, and in selected closed incisions. This entry covers selection, safety checks and escalation; the underlying wound condition remains a separate entity requiring its own treatment.",
+   "sources": [
+    "NICE MTG43: PICO negative pressure wound dressings for closed surgical incisions (2019)",
+    "NICE NG125: Surgical site infections: prevention and treatment"
+   ],
+   "review": "needs-review",
+   "updated": "2026-12-15"
+  },
+  {
+   "block_id": "aetiology",
+   "type": "aetiology",
+   "scope": "core",
+   "body": "Negative pressure is considered where exudate, dead space, oedema or infection risk impedes healing and where a seal can be maintained safely. Closed-incision use is targeted at people at higher risk of surgical site infection, including those with diabetes, obesity, smoking or complex surgery. It is unsuitable or hazardous over exposed vessels or nerves, untreated osteomyelitis, malignancy in the wound, unexplored fistula, or necrotic tissue needing debridement first, and specialist advice should precede use in such complex wounds.",
+   "sources": [
+    "NICE MTG43: PICO negative pressure wound dressings for closed surgical incisions (2019)",
+    "NICE NG125: Surgical site infections: prevention and treatment"
+   ],
+   "review": "needs-review",
+   "updated": "2026-12-15"
+  },
+  {
+   "block_id": "clinical-features",
+   "type": "clinical-features",
+   "scope": "core",
+   "body": "Assessment records wound cause, size and depth in descriptive terms, exudate, odour, pain, surrounding skin, perfusion, sensation, infection signs, nutrition, glycaemic control, smoking and ability to manage a device at home. Review whether the goal is granulation, preparation for graft or flap, exudate control, or incision protection, because goals determine duration and stopping rules. Allergies to dressing components and bleeding risk, including anticoagulant use, must be checked before starting and documented clearly in the care plan.",
+   "sources": [
+    "NICE MTG43: PICO negative pressure wound dressings for closed surgical incisions (2019)",
+    "NICE NG125: Surgical site infections: prevention and treatment"
+   ],
+   "review": "needs-review",
+   "updated": "2026-12-15"
+  },
+  {
+   "block_id": "investigations",
+   "type": "investigations",
+   "scope": "core",
+   "body": "Investigations are directed at the wound cause and safety: swabs or tissue samples where infection is suspected, blood tests for systemic infection or optimisation, vascular assessment where perfusion is doubtful, and imaging where deep collection, osteomyelitis or fistula is possible. Baseline photographs and wound measurements support judging progress. Device settings, dressing type and change interval are prescribed by the specialist or tissue viability team according to local protocol and manufacturer instructions.",
+   "sources": [
+    "NICE MTG43: PICO negative pressure wound dressings for closed surgical incisions (2019)",
+    "NICE NG125: Surgical site infections: prevention and treatment"
+   ],
+   "review": "needs-review",
+   "updated": "2026-12-15"
+  },
+  {
+   "block_id": "treatment",
+   "type": "treatment",
+   "scope": "core",
+   "body": "Start only after debridement, haemostasis and treatment of infection as needed, with a secure seal, protected periwound skin and clear instructions on alarms, leaks, canister changes and bathing. Review pain, bleeding, exudate character and wound progress at each dressing change, and stop or change strategy if goals are met, progress stalls, or harm appears. Negative pressure complements, and never replaces, offloading, compression where indicated, revascularisation, nutrition and definitive closure planning.",
+   "sources": [
+    "NICE MTG43: PICO negative pressure wound dressings for closed surgical incisions (2019)",
+    "NICE NG125: Surgical site infections: prevention and treatment"
+   ],
+   "review": "needs-review",
+   "updated": "2026-12-15"
+  },
+  {
+   "block_id": "red-flags",
+   "type": "red-flags",
+   "scope": "core",
+   "body": "Stop and seek urgent specialist advice for active bleeding or blood-filled tubing, sudden severe pain, fever or spreading cellulitis, foul or rapidly increasing exudate, exposed vessels or organs, loss of seal with wound deterioration, or skin blistering and maceration. A device alarming repeatedly, leaking or losing suction needs prompt troubleshooting rather than being left off unnoticed. People at home need a named contact route, including out of hours, before discharge.",
+   "sources": [
+    "NICE MTG43: PICO negative pressure wound dressings for closed surgical incisions (2019)",
+    "NICE NG125: Surgical site infections: prevention and treatment"
+   ],
+   "review": "needs-review",
+   "updated": "2026-12-15"
+  },
+  {
+   "block_id": "follow-up",
+   "type": "follow-up",
+   "scope": "core",
+   "body": "Follow-up is shared between surgical, tissue viability, district nursing and primary care teams, with a written plan for dressing changes, device supply, review dates in descriptive terms, and criteria for stopping. Transition to grafting, flap closure, simpler dressings or long-term wound care should be planned rather than drifting. Outcomes, complications and patient experience should be recorded, and the underlying cause, such as pressure damage or diabetes, needs ongoing prevention after therapy ends.",
+   "sources": [
+    "NICE MTG43: PICO negative pressure wound dressings for closed surgical incisions (2019)",
+    "NICE NG125: Surgical site infections: prevention and treatment"
+   ],
+   "review": "needs-review",
+   "updated": "2026-12-15"
+  }
+ ],
+ "cross_links": [
+  "CON:pressure-ulcer-reconstructive-referral-pathway",
+  "CON:skin-graft-care-and-donor-site-management",
+  "CON:reconstructive-ladder-and-soft-tissue-coverage-options"
+ ]
 }

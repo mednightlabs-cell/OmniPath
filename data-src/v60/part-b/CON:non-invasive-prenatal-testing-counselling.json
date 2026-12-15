@@ -1,95 +1,100 @@
 {
-  "id": "CON:non-invasive-prenatal-testing-counselling",
-  "version": 1,
-  "specialties": [
-    "obstetrics-gynaecology"
-  ],
-  "subspecialty": "fetal-medicine",
-  "age_group": "adult",
-  "blocks": [
-    {
-      "block_id": "definition",
-      "type": "definition",
-      "scope": "core",
-      "body": "Non-invasive prenatal testing is a screening test using cell-free DNA in maternal blood, offered in the NHS fetal anomaly screening pathway after a higher-chance combined or quadruple test result for Down, Edwards or Patau syndrome. This entry covers counselling about what the test can and cannot show, its place between initial screening and invasive diagnosis, and informed choice. It is a counselling pathway, distinct from the overall fetal anomaly screening pathway, and may merge into that entry if the worklist requires.",
-      "sources": [
-        "NHS Fetal Anomaly Screening Programme programme handbook (GOV.UK)",
-        "NICE NG201 Antenatal care (2021, updated)"
-      ],
-      "review": "needs-review",
-      "updated": "2026-12-15"
-    },
-    {
-      "block_id": "aetiology",
-      "type": "aetiology",
-      "scope": "core",
-      "body": "Cell-free DNA in maternal plasma comes largely from placental trophoblast, so the result reflects the placenta rather than directly sampling the fetus. Discordance can arise from confined placental mosaicism, a vanished twin, maternal chromosomal variation or other biological factors, and a sample may give no result if the fetal fraction is too low. These mechanisms explain why non-invasive prenatal testing remains screening, however accurate, and why a higher-chance result needs diagnostic confirmation before irreversible decisions are made.",
-      "sources": [
-        "NHS Fetal Anomaly Screening Programme programme handbook (GOV.UK)",
-        "NICE NG201 Antenatal care (2021, updated)"
-      ],
-      "review": "needs-review",
-      "updated": "2026-12-15"
-    },
-    {
-      "block_id": "clinical-features",
-      "type": "clinical-features",
-      "scope": "core",
-      "body": "Counselling should explain, in accessible language and with an interpreter if needed, that testing is optional, which conditions are screened for, that other chromosomal or structural conditions are not excluded, and that results are reported as lower or higher chance rather than yes or no. Discuss possible outcomes including no result, the wait for results, implications for the pregnancy and family, and the alternatives of no further testing or invasive diagnosis, supporting the woman's own decision without direction.",
-      "sources": [
-        "NHS Fetal Anomaly Screening Programme programme handbook (GOV.UK)",
-        "NICE NG201 Antenatal care (2021, updated)"
-      ],
-      "review": "needs-review",
-      "updated": "2026-12-15"
-    },
-    {
-      "block_id": "investigations",
-      "type": "investigations",
-      "scope": "core",
-      "body": "Assessment begins with reviewing the initial screening result, ultrasound findings, gestation, plurality and any structural anomaly, because an anomaly or very high chance may make direct diagnostic testing or fetal medicine referral more appropriate. A maternal blood sample is taken if the woman chooses testing, with consent and sample-retention choices documented. Ultrasound assessment continues in parallel, since screening for chromosomal conditions does not replace the detailed anomaly scan or assessment of fetal growth and wellbeing.",
-      "sources": [
-        "NHS Fetal Anomaly Screening Programme programme handbook (GOV.UK)",
-        "NICE NG201 Antenatal care (2021, updated)"
-      ],
-      "review": "needs-review",
-      "updated": "2026-12-15"
-    },
-    {
-      "block_id": "treatment",
-      "type": "treatment",
-      "scope": "core",
-      "body": "There is no treatment arising from the test itself; management is the pathway after the result. A lower-chance result usually returns the woman to routine antenatal care with the anomaly scan still offered. A higher-chance result prompts prompt fetal medicine or screening-team discussion, offer of invasive diagnostic testing for confirmation, and balanced information about the condition and pregnancy options. Decisions about continuing the pregnancy should not rest on a screening result alone.",
-      "sources": [
-        "NHS Fetal Anomaly Screening Programme programme handbook (GOV.UK)",
-        "NICE NG201 Antenatal care (2021, updated)"
-      ],
-      "review": "needs-review",
-      "updated": "2026-12-15"
-    },
-    {
-      "block_id": "red-flags",
-      "type": "red-flags",
-      "scope": "core",
-      "body": "Escalate urgently where screening or scan findings suggest a major structural anomaly, hydrops, severe growth restriction or another condition needing same-day fetal medicine input, rather than waiting for a screening result. Also escalate if the woman is distressed, feels pressured, lacks capacity support or interpreter access, or if results are delayed beyond the expected timeframe, because time-sensitive choices about diagnosis, birth planning and pregnancy options may be materially affected by avoidable delay.",
-      "sources": [
-        "NHS Fetal Anomaly Screening Programme programme handbook (GOV.UK)",
-        "NICE NG201 Antenatal care (2021, updated)"
-      ],
-      "review": "needs-review",
-      "updated": "2026-12-15"
-    },
-    {
-      "block_id": "follow-up",
-      "type": "follow-up",
-      "scope": "core",
-      "body": "Ensure results are communicated by a trained professional in the agreed way, documented in the maternity record, and followed by written information and support contacts. After a higher-chance result, coordinate diagnostic testing, genetics or fetal medicine follow-up and perinatal planning as chosen. After any outcome, offer discussion of implications for future pregnancies, including whether earlier screening or diagnostic testing would be offered, and audit uptake, no-result rates and turnaround for quality assurance.",
-      "sources": [
-        "NHS Fetal Anomaly Screening Programme programme handbook (GOV.UK)",
-        "NICE NG201 Antenatal care (2021, updated)"
-      ],
-      "review": "needs-review",
-      "updated": "2026-12-15"
-    }
-  ]
+ "id": "CON:non-invasive-prenatal-testing-counselling",
+ "version": 1,
+ "specialties": [
+  "obstetrics-gynaecology"
+ ],
+ "subspecialty": "fetal-medicine",
+ "age_group": "adult",
+ "blocks": [
+  {
+   "block_id": "definition",
+   "type": "definition",
+   "scope": "core",
+   "body": "Non-invasive prenatal testing is a screening test using cell-free DNA in maternal blood, offered in the NHS fetal anomaly screening pathway after a higher-chance combined or quadruple test result for Down, Edwards or Patau syndrome. This entry covers counselling about what the test can and cannot show, its place between initial screening and invasive diagnosis, and informed choice. It is a counselling pathway, distinct from the overall fetal anomaly screening pathway.",
+   "sources": [
+    "NHS Fetal Anomaly Screening Programme programme handbook (GOV.UK)",
+    "NICE NG201 Antenatal care (2021, updated)"
+   ],
+   "review": "needs-review",
+   "updated": "2026-12-15"
+  },
+  {
+   "block_id": "aetiology",
+   "type": "aetiology",
+   "scope": "core",
+   "body": "Cell-free DNA in maternal plasma comes largely from placental trophoblast, so the result reflects the placenta rather than directly sampling the fetus. Discordance can arise from confined placental mosaicism, a vanished twin, maternal chromosomal variation or other biological factors, and a sample may give no result if the fetal fraction is too low. These mechanisms explain why non-invasive prenatal testing remains screening, however accurate, and why a higher-chance result needs diagnostic confirmation before irreversible decisions are made.",
+   "sources": [
+    "NHS Fetal Anomaly Screening Programme programme handbook (GOV.UK)",
+    "NICE NG201 Antenatal care (2021, updated)"
+   ],
+   "review": "needs-review",
+   "updated": "2026-12-15"
+  },
+  {
+   "block_id": "clinical-features",
+   "type": "clinical-features",
+   "scope": "core",
+   "body": "Counselling should explain, in accessible language and with an interpreter if needed, that testing is optional, which conditions are screened for, that other chromosomal or structural conditions are not excluded, and that results are reported as lower or higher chance rather than yes or no. Discuss possible outcomes including no result, the wait for results, implications for the pregnancy and family, and the alternatives of no further testing or invasive diagnosis, supporting the woman's own decision without direction.",
+   "sources": [
+    "NHS Fetal Anomaly Screening Programme programme handbook (GOV.UK)",
+    "NICE NG201 Antenatal care (2021, updated)"
+   ],
+   "review": "needs-review",
+   "updated": "2026-12-15"
+  },
+  {
+   "block_id": "investigations",
+   "type": "investigations",
+   "scope": "core",
+   "body": "Assessment begins with reviewing the initial screening result, ultrasound findings, gestation, plurality and any structural anomaly, because an anomaly or very high chance may make direct diagnostic testing or fetal medicine referral more appropriate. A maternal blood sample is taken if the woman chooses testing, with consent and sample-retention choices documented. Ultrasound assessment continues in parallel, since screening for chromosomal conditions does not replace the detailed anomaly scan or assessment of fetal growth and wellbeing.",
+   "sources": [
+    "NHS Fetal Anomaly Screening Programme programme handbook (GOV.UK)",
+    "NICE NG201 Antenatal care (2021, updated)"
+   ],
+   "review": "needs-review",
+   "updated": "2026-12-15"
+  },
+  {
+   "block_id": "treatment",
+   "type": "treatment",
+   "scope": "core",
+   "body": "There is no treatment arising from the test itself; management is the pathway after the result. A lower-chance result usually returns the woman to routine antenatal care with the anomaly scan still offered. A higher-chance result prompts prompt fetal medicine or screening-team discussion, offer of invasive diagnostic testing for confirmation, and balanced information about the condition and pregnancy options. Decisions about continuing the pregnancy should not rest on a screening result alone.",
+   "sources": [
+    "NHS Fetal Anomaly Screening Programme programme handbook (GOV.UK)",
+    "NICE NG201 Antenatal care (2021, updated)"
+   ],
+   "review": "needs-review",
+   "updated": "2026-12-15"
+  },
+  {
+   "block_id": "red-flags",
+   "type": "red-flags",
+   "scope": "core",
+   "body": "Escalate urgently where screening or scan findings suggest a major structural anomaly, hydrops, severe growth restriction or another condition needing same-day fetal medicine input, rather than waiting for a screening result. Also escalate if the woman is distressed, feels pressured, lacks capacity support or interpreter access, or if results are delayed beyond the expected timeframe, because time-sensitive choices about diagnosis, birth planning and pregnancy options may be materially affected by avoidable delay.",
+   "sources": [
+    "NHS Fetal Anomaly Screening Programme programme handbook (GOV.UK)",
+    "NICE NG201 Antenatal care (2021, updated)"
+   ],
+   "review": "needs-review",
+   "updated": "2026-12-15"
+  },
+  {
+   "block_id": "follow-up",
+   "type": "follow-up",
+   "scope": "core",
+   "body": "Ensure results are communicated by a trained professional in the agreed way, documented in the maternity record, and followed by written information and support contacts. After a higher-chance result, coordinate diagnostic testing, genetics or fetal medicine follow-up and perinatal planning as chosen. After any outcome, offer discussion of implications for future pregnancies, including whether earlier screening or diagnostic testing would be offered, and audit uptake, no-result rates and turnaround for quality assurance.",
+   "sources": [
+    "NHS Fetal Anomaly Screening Programme programme handbook (GOV.UK)",
+    "NICE NG201 Antenatal care (2021, updated)"
+   ],
+   "review": "needs-review",
+   "updated": "2026-12-15"
+  }
+ ],
+ "cross_links": [
+  "CON:fetal-anomaly-screening-pathway",
+  "CON:invasive-prenatal-diagnosis-counselling",
+  "CON:increased-nuchal-translucency-assessment"
+ ]
 }

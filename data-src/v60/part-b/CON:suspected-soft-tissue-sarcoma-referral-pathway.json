@@ -1,95 +1,99 @@
 {
-  "id": "CON:suspected-soft-tissue-sarcoma-referral-pathway",
-  "version": 1,
-  "specialties": [
-    "surgery"
-  ],
-  "subspecialty": "plastic-surgery",
-  "age_group": "adult",
-  "blocks": [
-    {
-      "block_id": "definition",
-      "type": "definition",
-      "scope": "core",
-      "body": "Referral pathway for an unexplained soft-tissue lump that could be a sarcoma, designed to secure specialist imaging and biopsy before any excision. Soft-tissue sarcomas are uncommon and often first assumed to be lipomas or haematomas, so delay and unplanned excision are the main hazards. This entry covers recognition, referral and counselling; confirmed sarcoma subtypes and their definitive treatment belong to specialist sarcoma and oncology entities and multidisciplinary care and specialist pathology review.",
-      "sources": [
-        "NICE NG12: Suspected cancer: recognition and referral (sarcoma recommendations)",
-        "Hayes et al. UK guidelines for the management of soft tissue sarcomas, British Journal of Cancer 2025 (British Sarcoma Group)"
-      ],
-      "review": "needs-review",
-      "updated": "2026-12-15"
-    },
-    {
-      "block_id": "aetiology",
-      "type": "aetiology",
-      "scope": "core",
-      "body": "Most soft-tissue lumps are benign, but sarcoma risk rises with enlargement, depth beneath fascia, fixation, pain, recurrence after previous excision, previous radiotherapy, or a lump that feels unlike a simple superficial lipoma. Absence of pain does not exclude sarcoma. Because early specialist management improves the chance of limb-sparing, margin-clear surgery, any unexplained enlarging lump in an adult should enter the urgent imaging and referral route rather than watchful waiting or reassurance based on palpation alone.",
-      "sources": [
-        "NICE NG12: Suspected cancer: recognition and referral (sarcoma recommendations)",
-        "Hayes et al. UK guidelines for the management of soft tissue sarcomas, British Journal of Cancer 2025 (British Sarcoma Group)"
-      ],
-      "review": "needs-review",
-      "updated": "2026-12-15"
-    },
-    {
-      "block_id": "clinical-features",
-      "type": "clinical-features",
-      "scope": "core",
-      "body": "History covers duration, growth, pain, trauma, previous lump excision, radiotherapy, anticoagulant use, neurological symptoms and functional limitation. Examination records site, descriptive size, depth, mobility, fixation, consistency, overlying skin, neurovascular status and regional nodes. Photographs or measurements help show change, but reassurance based on a benign feel alone is unsafe. Explain why urgent assessment is needed without stating that cancer is likely, since most referred lumps prove benign, while still explaining the reason for urgency.",
-      "sources": [
-        "NICE NG12: Suspected cancer: recognition and referral (sarcoma recommendations)",
-        "Hayes et al. UK guidelines for the management of soft tissue sarcomas, British Journal of Cancer 2025 (British Sarcoma Group)"
-      ],
-      "review": "needs-review",
-      "updated": "2026-12-15"
-    },
-    {
-      "block_id": "investigations",
-      "type": "investigations",
-      "scope": "core",
-      "body": "Adults with an unexplained enlarging lump should have urgent direct-access ultrasound, with suspected-cancer pathway referral to a sarcoma service if findings suggest sarcoma or remain uncertain with persisting concern. Specialist assessment usually adds magnetic resonance imaging before biopsy, then planned core needle biopsy so the tract can be excised at definitive surgery. Do not arrange local excision, incisional biopsy or aspiration as a shortcut, because contaminated planes enlarge later surgery.",
-      "sources": [
-        "NICE NG12: Suspected cancer: recognition and referral (sarcoma recommendations)",
-        "Hayes et al. UK guidelines for the management of soft tissue sarcomas, British Journal of Cancer 2025 (British Sarcoma Group)"
-      ],
-      "review": "needs-review",
-      "updated": "2026-12-15"
-    },
-    {
-      "block_id": "treatment",
-      "type": "treatment",
-      "scope": "core",
-      "body": "Definitive treatment is planned by the regional sarcoma multidisciplinary team and may combine wide surgical excision, reconstruction, radiotherapy and systemic therapy according to subtype, grade, site and stage. Plastic surgery involvement covers soft-tissue coverage, limb salvage and functional reconstruction where needed. If a lump has already been excised and histology shows sarcoma, refer immediately for staging and consideration of re-excision rather than observing the scar. Counselling should address uncertainty while results are pending.",
-      "sources": [
-        "NICE NG12: Suspected cancer: recognition and referral (sarcoma recommendations)",
-        "Hayes et al. UK guidelines for the management of soft tissue sarcomas, British Journal of Cancer 2025 (British Sarcoma Group)"
-      ],
-      "review": "needs-review",
-      "updated": "2026-12-15"
-    },
-    {
-      "block_id": "red-flags",
-      "type": "red-flags",
-      "scope": "core",
-      "body": "Escalate promptly for rapid enlargement, new pain, skin ulceration or bleeding, numbness, weakness, vascular compromise, or a lump recurring after previous removal. A presumed haematoma that fails to settle, or a lump enlarging despite reassuring initial imaging, needs renewed specialist referral rather than repeated reassurance. Children and young people follow a faster very-urgent route, so adult pathways must not be applied to them by default in clinic or in primary care settings.",
-      "sources": [
-        "NICE NG12: Suspected cancer: recognition and referral (sarcoma recommendations)",
-        "Hayes et al. UK guidelines for the management of soft tissue sarcomas, British Journal of Cancer 2025 (British Sarcoma Group)"
-      ],
-      "review": "needs-review",
-      "updated": "2026-12-15"
-    },
-    {
-      "block_id": "follow-up",
-      "type": "follow-up",
-      "scope": "core",
-      "body": "Follow-up after benign diagnosis should include clear safety-netting to return if the lump grows, becomes painful or recurs, with the diagnosis and imaging recorded for future clinicians. Confirmed sarcoma follow-up is specialist-led, covering local recurrence, lung surveillance, function, reconstruction, late radiotherapy effects and psychological support. Primary care should receive the multidisciplinary plan, including whom to contact for new lumps or scar changes, so recurrence is not mistaken for scar tissue.",
-      "sources": [
-        "NICE NG12: Suspected cancer: recognition and referral (sarcoma recommendations)",
-        "Hayes et al. UK guidelines for the management of soft tissue sarcomas, British Journal of Cancer 2025 (British Sarcoma Group)"
-      ],
-      "review": "needs-review",
-      "updated": "2026-12-15"
-    }
-  ]
+ "id": "CON:suspected-soft-tissue-sarcoma-referral-pathway",
+ "version": 1,
+ "specialties": [
+  "surgery"
+ ],
+ "subspecialty": "plastic-surgery",
+ "age_group": "adult",
+ "blocks": [
+  {
+   "block_id": "definition",
+   "type": "definition",
+   "scope": "core",
+   "body": "Referral pathway for an unexplained soft-tissue lump that could be a sarcoma, designed to secure specialist imaging and biopsy before any excision. Soft-tissue sarcomas are uncommon and often first assumed to be lipomas or haematomas, so delay and unplanned excision are the main hazards. This entry covers recognition, referral and counselling; confirmed sarcoma subtypes and their definitive treatment belong to specialist sarcoma and oncology entities and multidisciplinary care and specialist pathology review.",
+   "sources": [
+    "NICE NG12: Suspected cancer: recognition and referral (sarcoma recommendations)",
+    "Hayes et al. UK guidelines for the management of soft tissue sarcomas, British Journal of Cancer 2025 (British Sarcoma Group)"
+   ],
+   "review": "needs-review",
+   "updated": "2026-12-15"
+  },
+  {
+   "block_id": "aetiology",
+   "type": "aetiology",
+   "scope": "core",
+   "body": "Most soft-tissue lumps are benign, but sarcoma risk rises with enlargement, depth beneath fascia, fixation, pain, recurrence after previous excision, previous radiotherapy, or a lump that feels unlike a simple superficial lipoma. Absence of pain does not exclude sarcoma. Because early specialist management improves the chance of limb-sparing, margin-clear surgery, any unexplained enlarging lump in an adult should enter the urgent imaging and referral route rather than watchful waiting or reassurance based on palpation alone.",
+   "sources": [
+    "NICE NG12: Suspected cancer: recognition and referral (sarcoma recommendations)",
+    "Hayes et al. UK guidelines for the management of soft tissue sarcomas, British Journal of Cancer 2025 (British Sarcoma Group)"
+   ],
+   "review": "needs-review",
+   "updated": "2026-12-15"
+  },
+  {
+   "block_id": "clinical-features",
+   "type": "clinical-features",
+   "scope": "core",
+   "body": "History covers duration, growth, pain, trauma, previous lump excision, radiotherapy, anticoagulant use, neurological symptoms and functional limitation. Examination records site, descriptive size, depth, mobility, fixation, consistency, overlying skin, neurovascular status and regional nodes. Photographs or measurements help show change, but reassurance based on a benign feel alone is unsafe. Explain why urgent assessment is needed without stating that cancer is likely, since most referred lumps prove benign, while still explaining the reason for urgency.",
+   "sources": [
+    "NICE NG12: Suspected cancer: recognition and referral (sarcoma recommendations)",
+    "Hayes et al. UK guidelines for the management of soft tissue sarcomas, British Journal of Cancer 2025 (British Sarcoma Group)"
+   ],
+   "review": "needs-review",
+   "updated": "2026-12-15"
+  },
+  {
+   "block_id": "investigations",
+   "type": "investigations",
+   "scope": "core",
+   "body": "Adults with an unexplained enlarging lump should have urgent direct-access ultrasound, with suspected-cancer pathway referral to a sarcoma service if findings suggest sarcoma or remain uncertain with persisting concern. Specialist assessment usually adds magnetic resonance imaging before biopsy, then planned core needle biopsy so the tract can be excised at definitive surgery. Do not arrange local excision, incisional biopsy or aspiration as a shortcut, because contaminated planes enlarge later surgery.",
+   "sources": [
+    "NICE NG12: Suspected cancer: recognition and referral (sarcoma recommendations)",
+    "Hayes et al. UK guidelines for the management of soft tissue sarcomas, British Journal of Cancer 2025 (British Sarcoma Group)"
+   ],
+   "review": "needs-review",
+   "updated": "2026-12-15"
+  },
+  {
+   "block_id": "treatment",
+   "type": "treatment",
+   "scope": "core",
+   "body": "Definitive treatment is planned by the regional sarcoma multidisciplinary team and may combine wide surgical excision, reconstruction, radiotherapy and systemic therapy according to subtype, grade, site and stage. Plastic surgery involvement covers soft-tissue coverage, limb salvage and functional reconstruction where needed. If a lump has already been excised and histology shows sarcoma, refer immediately for staging and consideration of re-excision rather than observing the scar. Counselling should address uncertainty while results are pending.",
+   "sources": [
+    "NICE NG12: Suspected cancer: recognition and referral (sarcoma recommendations)",
+    "Hayes et al. UK guidelines for the management of soft tissue sarcomas, British Journal of Cancer 2025 (British Sarcoma Group)"
+   ],
+   "review": "needs-review",
+   "updated": "2026-12-15"
+  },
+  {
+   "block_id": "red-flags",
+   "type": "red-flags",
+   "scope": "core",
+   "body": "Escalate promptly for rapid enlargement, new pain, skin ulceration or bleeding, numbness, weakness, vascular compromise, or a lump recurring after previous removal. A presumed haematoma that fails to settle, or a lump enlarging despite reassuring initial imaging, needs renewed specialist referral rather than repeated reassurance. Children and young people follow a faster very-urgent route, so adult pathways must not be applied to them by default in clinic or in primary care settings.",
+   "sources": [
+    "NICE NG12: Suspected cancer: recognition and referral (sarcoma recommendations)",
+    "Hayes et al. UK guidelines for the management of soft tissue sarcomas, British Journal of Cancer 2025 (British Sarcoma Group)"
+   ],
+   "review": "needs-review",
+   "updated": "2026-12-15"
+  },
+  {
+   "block_id": "follow-up",
+   "type": "follow-up",
+   "scope": "core",
+   "body": "Follow-up after benign diagnosis should include clear safety-netting to return if the lump grows, becomes painful or recurs, with the diagnosis and imaging recorded for future clinicians. Confirmed sarcoma follow-up is specialist-led, covering local recurrence, lung surveillance, function, reconstruction, late radiotherapy effects and psychological support. Primary care should receive the multidisciplinary plan, including whom to contact for new lumps or scar changes, so recurrence is not mistaken for scar tissue.",
+   "sources": [
+    "NICE NG12: Suspected cancer: recognition and referral (sarcoma recommendations)",
+    "Hayes et al. UK guidelines for the management of soft tissue sarcomas, British Journal of Cancer 2025 (British Sarcoma Group)"
+   ],
+   "review": "needs-review",
+   "updated": "2026-12-15"
+  }
+ ],
+ "cross_links": [
+  "CON:suspected-skin-cancer-referral-and-excision-pathway",
+  "CON:head-and-neck-reconstruction-mdt-pathway"
+ ]
 }
