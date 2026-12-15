@@ -56,14 +56,17 @@ guideline (2011).
    `CON:amenorrhoea-assessment-pathway` (swap, see below).
 7. Unexplained infertility — **likely-new** — diagnosis of exclusion
    with its own management timing; may be a block on the assessment
-   pathway instead.
+   pathway instead. Drafted tranche C as `CON:unexplained-infertility`.
 8. Fertility preservation (cancer treatment, gonadotoxic therapy) —
    **likely-new** — pathway bridging oncology; check overlap with
-   Internal Medicine/oncology re-tagging.
+   Internal Medicine/oncology re-tagging. Drafted tranche C as
+   `CON:fertility-preservation`.
 9. Donor gametes, donor embryos and surrogacy counselling —
    **likely-new** — counselling/legal pathway; jurisdiction-dependent.
+   Drafted tranche C as `CON:donor-gametes-and-surrogacy-counselling`.
 10. Intrauterine insemination (IUI) pathway — **likely-new** — may
     instead be a block on assisted conception overview; worklist decides.
+    Drafted tranche C as `CON:intrauterine-insemination-pathway`.
 
 ### Conditions — duplicate check before drafting
 
@@ -111,11 +114,14 @@ guideline (2011).
     conditions likely exist.
 23. Cervical-factor infertility — **likely-new**, niche.
 24. Recurrent implantation failure — **likely-new**, contested
-    definition; needs-review caution.
+    definition; needs-review caution. Drafted tranche C as
+    `CON:recurrent-implantation-failure` (ESHRE 2023 predicted-chance
+    definition).
 25. Secondary infertility — **likely-new**; may be a block on the
     assessment pathway.
 26. Preimplantation genetic testing — **likely-new**; check overlap
-    with Clinical Genetics re-tagging (Batch 5).
+    with Clinical Genetics re-tagging (Batch 5). Drafted tranche C as
+    `CON:preimplantation-genetic-testing`.
 27. Elective egg/sperm freezing — **likely-new**; may merge with
     fertility preservation.
 28. Thyroid disease and fertility — **possible-duplicate-check-needed**;
@@ -130,14 +136,29 @@ guideline (2011).
 Several balanced items are probably blocks, not entries — worklist
 decides.
 
-## Drafted so far (6 of 20; all needs-review, worklist check pending)
+## Drafted so far (12 of 20 minimum; all needs-review, worklist check pending)
 
-`CON:infertility-assessment-pathway`, `CON:ovulation-induction-pathway`,
-`CON:assisted-conception-overview`, `CON:recurrent-miscarriage-assessment`,
+First six: `CON:infertility-assessment-pathway`,
+`CON:ovulation-induction-pathway`, `CON:assisted-conception-overview`,
+`CON:recurrent-miscarriage-assessment`,
 `CON:ovarian-hyperstimulation-syndrome`,
-`CON:amenorrhoea-assessment-pathway` — in `files/part-b/`, all blocks
-sourced + needs-review, no doses stated, subspecialty
-`reproductive-endocrinology-infertility`.
+`CON:amenorrhoea-assessment-pathway`.
+
+Tranche C (2026-12-15, next likely-new six; items 7–10, 24, 26):
+`CON:unexplained-infertility`, `CON:fertility-preservation`,
+`CON:donor-gametes-and-surrogacy-counselling`,
+`CON:intrauterine-insemination-pathway`,
+`CON:preimplantation-genetic-testing`,
+`CON:recurrent-implantation-failure`. PCOS and hyperprolactinaemia
+still not drafted (duplicate risk HIGH). Remaining minimum-pass
+candidates are all possible-duplicate-check-needed or HIGH (items
+11–19) plus item 20 (IVF/ICSI detail, may duplicate the overview) —
+worklist must clear them before further drafting.
+
+All 12 in `files/part-b/`, all blocks sourced + needs-review, no doses
+stated, subspecialty `reproductive-endocrinology` (canonical taxonomy
+ID, verified on main 2026-12-15; label "Reproductive Endocrinology &
+Infertility", 20 min / 30 balanced, status to-build).
 
 **Swap note:** the brief suggested PCOS and hyperprolactinaemia as
 two of the six. Both are classic named conditions with HIGH

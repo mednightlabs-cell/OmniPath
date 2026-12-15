@@ -54,10 +54,10 @@ Renal/Urology, Neurology, Geriatrics or another system.
 11. Mixed urinary incontinence — **possible-duplicate-check-needed** —
     NG123 category; may be a block on 8/10 rather than an entry.
 12. Bladder training for urgency incontinence — **likely-new** —
-    behavioural-therapy pathway (NG123, minimum 6 weeks).
+    behavioural-therapy pathway (NG123, minimum 6 weeks). Drafted 2026-12-15 (tranche A).
 13. Anticholinergic and beta-3 agonist therapy for overactive bladder
     (counselling/review pathway) — **likely-new** — drug-class pathway;
-    individual drugs may exist elsewhere; no doses stated.
+    individual drugs may exist elsewhere; no doses stated. Drafted 2026-12-15 (tranche A).
 14. Nocturia in women: assessment pathway —
     **possible-duplicate-check-needed** — symptom topic, may exist
     under Renal/Urology.
@@ -83,14 +83,14 @@ Renal/Urology, Neurology, Geriatrics or another system.
 
 20. Surgery for stress urinary incontinence: options and counselling —
     **likely-new** — decision pathway (colposuspension, fascial sling,
-    retropubic mesh sling, bulking agents; NICE decision aid).
+    retropubic mesh sling, bulking agents; NICE decision aid). Drafted 2026-12-15 (tranche A).
 21. Vaginal mesh complications and mesh MDT referral —
-    **likely-new** — safety/referral pathway arising from mesh pause.
+    **likely-new** — safety/referral pathway arising from mesh pause. Drafted 2026-12-15 (tranche A).
 22. Prolapse surgery by compartment: options and counselling —
     **likely-new** — decision pathway; individual operations may
-    exist as procedure content elsewhere.
+    exist as procedure content elsewhere. Drafted 2026-12-15 (tranche A).
 23. Urodynamics: indications and interpretation pathway —
-    **likely-new** — investigation pathway; unlikely a catalogue entity.
+    **likely-new** — investigation pathway; unlikely a catalogue entity. Drafted 2026-12-15 (tranche A).
 
 **Minimum total: 23** (likely-new 10, possible-duplicate-check-needed 13).
 
@@ -120,12 +120,19 @@ Renal/Urology, Neurology, Geriatrics or another system.
 
 Several balanced topics are probably blocks, not entries — worklist decides.
 
-## Drafted so far (6 of 23; all needs-review, worklist check pending)
+## Drafted so far (12 of 23; all needs-review, worklist check pending)
 
 `CON:pelvic-organ-prolapse-assessment-and-management`,
 `CON:stress-urinary-incontinence`, `CON:overactive-bladder`,
 `CON:urge-urinary-incontinence`, `CON:vaginal-pessary-care`,
-`CON:pelvic-floor-muscle-training` — in `files/part-b/`, subspecialty
+`CON:pelvic-floor-muscle-training`, plus tranche A 2026-12-15:
+`CON:bladder-training-for-urgency-incontinence`,
+`CON:anticholinergic-and-beta-3-agonist-therapy-for-overactive-bladder`,
+`CON:surgery-for-stress-urinary-incontinence-options-and-counselling`,
+`CON:vaginal-mesh-complications-and-mesh-mdt-referral`,
+`CON:prolapse-surgery-by-compartment-options-and-counselling`,
+`CON:urodynamics-indications-and-interpretation-pathway`
+— in `files/part-b/`, subspecialty
 `urogynaecology`, all blocks sourced + needs-review, no doses stated.
 The three condition-named drafts (stress/urge incontinence,
 overactive bladder) carry the highest duplicate risk: if the worklist

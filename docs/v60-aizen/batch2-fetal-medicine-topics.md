@@ -51,24 +51,30 @@ worklist lands, precisely to reduce duplicate risk.
    may exist as a condition; surveillance angle preferred.
 8. Selective fetal growth restriction in twins — **likely-new** —
    twin-specific pathway, distinct from singleton FGR surveillance.
+   Drafted tranche B as `CON:selective-fetal-growth-restriction-in-twins`.
 9. Twin anaemia–polycythaemia sequence (TAPS) — **likely-new** —
-   niche monochorionic complication, unlikely catalogued.
+   niche monochorionic complication, unlikely catalogued. Drafted
+   tranche B as `CON:twin-anaemia-polycythaemia-sequence`.
 
 ## Screening and diagnosis (5)
 
 10. Fetal anomaly screening pathway (combined test, quadruple test,
     cell-free DNA) — **likely-new** — screening pathway, NICE NG201 /
-    NHS Fetal Anomaly Screening Programme.
+    NHS Fetal Anomaly Screening Programme. Drafted tranche B as
+    `CON:fetal-anomaly-screening-pathway`.
 11. Increased nuchal translucency assessment — **likely-new** —
     scan finding pathway (aneuploidy, cardiac, genetic follow-up).
+    Drafted tranche B as `CON:increased-nuchal-translucency-assessment`.
 12. Non-invasive prenatal testing counselling — **likely-new** —
     test/counselling topic; may merge into topic 10 per worklist.
 13. Invasive prenatal diagnosis counselling (chorionic villus
     sampling, amniocentesis) — **likely-new** — procedure/counselling
-    pathway.
+    pathway. Drafted tranche B as
+    `CON:invasive-prenatal-diagnosis-counselling`.
 14. Fetal echocardiography: indications and referral — **likely-new**
     — investigation pathway; congenital heart disease entities likely
-    exist under Paediatrics and must not be duplicated.
+    exist under Paediatrics and must not be duplicated. Drafted
+    tranche B as `CON:fetal-echocardiography-indications-and-referral`.
 
 ## Fetal conditions and therapy (6)
 
@@ -114,7 +120,7 @@ cysts); amniotic band sequence. Several of these are probably scoped
 blocks on existing congenital/paediatric entities, not entries —
 worklist decides.
 
-## Drafted so far (6 of 23; all needs-review, worklist check pending)
+## Drafted so far (12 of 23; all needs-review, worklist check pending)
 
 Tranche C (2026-12-15): `CON:fetal-growth-restriction-surveillance`,
 `CON:reduced-fetal-movements`, `CON:polyhydramnios`,
@@ -125,3 +131,18 @@ Even these need the worklist duplicate check before push; highest
 duplicate risk: polyhydramnios and oligohydramnios (named conditions),
 then twin pregnancy surveillance (possible multiple-pregnancy entity
 among the 28 obstetrics topics).
+
+Tranche B (2026-12-15, next likely-new, possible-duplicate topics
+skipped): `CON:selective-fetal-growth-restriction-in-twins`,
+`CON:twin-anaemia-polycythaemia-sequence`,
+`CON:fetal-anomaly-screening-pathway`,
+`CON:increased-nuchal-translucency-assessment`,
+`CON:invasive-prenatal-diagnosis-counselling`,
+`CON:fetal-echocardiography-indications-and-referral` — in
+`files/part-b/`, subspecialty `fetal-medicine` (verified in
+`data-src/specialty_taxonomy.json` on main: 23 min / 33 balanced,
+specialty `obstetrics-gynaecology`), all blocks sourced +
+needs-review, no doses stated. Not pushed. Remaining likely-new
+undrafted: topics 12 (NIPT counselling — may merge into 10), 21
+(fetal therapy referral), 22 (congenital anomaly counselling), 23
+(abnormal fetal Doppler — may merge into topic 1).

@@ -26,11 +26,14 @@ against BNF / Palliative Care Formulary at publication.
 1. Palliative care approach — **likely-new** — WHO definition, early
    integration, total pain. Drafted as `CON:palliative-care-approach`.
 2. Advance care planning — **likely-new** — NICE NG142; preferences,
-   preferred place of care, ceilings of treatment.
+   preferred place of care, ceilings of treatment. Drafted as
+   `CON:advance-care-planning`.
 3. Recognising approaching end of life / prognostication —
-   **likely-new** — GSF, AMBER, SPICT (NG142).
+   **likely-new** — GSF, AMBER, SPICT (NG142). Drafted as
+   `CON:recognising-approaching-end-of-life`.
 4. Holistic needs assessment in advanced disease — **likely-new** —
-   NG142 assessment domains.
+   NG142 assessment domains. Drafted as
+   `CON:holistic-needs-assessment-in-advanced-disease`.
 5. Breaking bad news / difficult conversations —
    **possible-duplicate-check-needed** — may exist as a communication
    topic elsewhere.
@@ -50,9 +53,11 @@ against BNF / Palliative Care Formulary at publication.
     **possible-duplicate-check-needed** — neuropathic pain may exist
     under Neurology.
 11. Breakthrough / incident pain — **likely-new** — rescue-dose
-    principles (no doses stated).
+    principles (no doses stated). Drafted as
+    `CON:breakthrough-and-incident-pain`.
 12. Opioid toxicity, switching and renal impairment —
-    **likely-new** — safety topic; specialist-advice triggers.
+    **likely-new** — safety topic; specialist-advice triggers. Drafted
+    as `CON:opioid-toxicity-switching-and-renal-impairment`.
 13. Breathlessness in advanced disease — **likely-new** — fan,
     positioning, opioid/anxiolytic classes. Drafted as
     `CON:breathlessness-in-advanced-disease`.
@@ -73,7 +78,8 @@ against BNF / Palliative Care Formulary at publication.
     **possible-duplicate-check-needed** — cachexia may exist under
     Oncology.
 20. Anorexia and eating/drinking difficulties at end of life —
-    **likely-new** — includes hydration decisions (NG31).
+    **likely-new** — includes hydration decisions (NG31). Drafted as
+    `CON:anorexia-and-eating-drinking-difficulties-at-end-of-life`.
 21. Mouth care and oral symptoms in advanced disease —
     **likely-new** — dry mouth, candida, sore mouth.
 22. Noisy respiratory secretions — **likely-new** — antisecretory
@@ -114,18 +120,33 @@ Disease-specific entries carry the highest duplicate risk (the
 underlying condition almost certainly exists) — worklist decides
 whether these are entries, re-tags or scoped blocks.
 
-## Drafted so far (6 of 30; all needs-review, worklist check pending)
+## Drafted so far (12 of 30; all needs-review, worklist check pending)
 
 `CON:palliative-care-approach`, `CON:pain-control-in-palliative-care`,
 `CON:breathlessness-in-advanced-disease`,
 `CON:nausea-and-vomiting-in-palliative-care`,
-`CON:anticipatory-prescribing`, `CON:last-days-of-life-care` —
+`CON:anticipatory-prescribing`, `CON:last-days-of-life-care`,
+`CON:advance-care-planning`,
+`CON:recognising-approaching-end-of-life`,
+`CON:holistic-needs-assessment-in-advanced-disease`,
+`CON:breakthrough-and-incident-pain`,
+`CON:opioid-toxicity-switching-and-renal-impairment`,
+`CON:anorexia-and-eating-drinking-difficulties-at-end-of-life` —
 in `files/part-b/`, specialties `["internal-medicine"]`, subspecialty
-`palliative-medicine`, all blocks sourced + needs-review, drug
-classes only, no dose quantities. Sources verified by web search
-2026-12-15: WHO palliative care fact sheet; NICE NG31 (care of dying
-adults, last 2–3 days, anticipatory prescribing); NICE NG142 (end of
-life care service delivery — the applicable service guideline; NG11
-was not used); NICE CG140 (strong opioids for pain relief); Scottish
-Palliative Care Guidelines. Even these need the worklist duplicate
-check before push. Nothing pushed to GitHub.
+`palliative-medicine` (verified canonical in
+`data-src/specialty_taxonomy.json` on main 2026-12-15: missing
+subspecialty under internal-medicine, 30 min / 40 balanced, to-build),
+all blocks sourced + needs-review, drug classes only, no dose
+quantities. Sources verified by web search 2026-12-15: WHO
+palliative care fact sheet; NICE NG31 (care of dying adults, last
+2–3 days, anticipatory prescribing, hydration); NICE NG142 (end of
+life care service delivery — identification with GSF/AMBER/SPICT,
+holistic needs assessment, advance care planning; NG11 was not
+used); NICE CG140 (strong opioids for pain relief, rescue doses,
+specialist advice in renal/hepatic impairment); Scottish Palliative
+Care Guidelines (Choosing and changing opioids; Anorexia/cachexia);
+BNF / Palliative Care Formulary (dose verification only). Tranche D
+(2026-12-15) added the last six above — all likely-new
+pathway/symptom topics, no condition-named topics. Even these need
+the worklist duplicate check before push. Nothing pushed to GitHub
+for tranche D.
