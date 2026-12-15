@@ -67,6 +67,8 @@ worklist lands, precisely to reduce duplicate risk.
     Drafted tranche B as `CON:increased-nuchal-translucency-assessment`.
 12. Non-invasive prenatal testing counselling — **likely-new** —
     test/counselling topic; may merge into topic 10 per worklist.
+    Drafted tranche B (balanced-489) as
+    `CON:non-invasive-prenatal-testing-counselling`.
 13. Invasive prenatal diagnosis counselling (chorionic villus
     sampling, amniocentesis) — **likely-new** — procedure/counselling
     pathway. Drafted tranche B as
@@ -108,7 +110,8 @@ worklist lands, precisely to reduce duplicate risk.
     `CON:congenital-anomaly-counselling-and-perinatal-planning`.
 23. Abnormal fetal Doppler assessment (umbilical, middle cerebral
     and ductus venosus) — **likely-new** — investigation pathway;
-    may merge into topic 1 per worklist.
+    may merge into topic 1 per worklist. Drafted tranche B
+    (balanced-489) as `CON:abnormal-fetal-doppler-assessment`.
 
 ## Balanced pass (+10 to reach 33, if Ahmed chooses balanced)
 
@@ -122,7 +125,7 @@ cysts); amniotic band sequence. Several of these are probably scoped
 blocks on existing congenital/paediatric entities, not entries —
 worklist decides.
 
-## Drafted so far (14 of 33 balanced / 23 minimum; all needs-review, worklist check pending)
+## Drafted so far (20 of 33 balanced / 23 minimum; all needs-review, worklist check pending)
 
 Tranche C (2026-12-15): `CON:fetal-growth-restriction-surveillance`,
 `CON:reduced-fetal-movements`, `CON:polyhydramnios`,
@@ -158,3 +161,29 @@ opinion/referral for higher-risk or complicated multiple pregnancy,
 fetoscopic laser for feto-fetal transfusion), RCOG GTG 51
 (monochorionic twins), NICE NG201, NHS Fetal Anomaly Screening
 Programme handbook/standards. Count now 14 of 33 balanced. Not pushed.
+
+
+Tranche B balanced-489 (2026-12-15, next 6 safest likely-new;
+possible-duplicate-flagged topics 7, 15–20 skipped): topics 12 and 23
+above, plus four balanced-pass pathway topics drafted as
+`CON:ultrasound-soft-markers-assessment`,
+`CON:triplet-pregnancy-surveillance`,
+`CON:monochorionic-monoamniotic-twin-surveillance` and
+`CON:fetal-arrhythmia-assessment` — in `files/part-b/`, subspecialty
+`fetal-medicine`, all blocks sourced + needs-review, no doses stated.
+Sources verified by web search 2026-12-15: NHS Fetal Anomaly
+Screening Programme handbook (NIPT after higher-chance combined/
+quadruple result), NICE NG201, NICE NG137 (2019, updated 2024;
+shared-amnion referral, triplet chorionicity), RCOG GTG 31 (2024,
+umbilical/middle cerebral/ductus venosus Doppler), RCOG GTG 51
+(2024 partial update, published 2025), SMFM Consult Series No. 57
+(2021, isolated soft markers), AHA Scientific Statements on fetal
+cardiac disease (2014) and pharmacological management of fetal/
+neonatal arrhythmias (Circulation 2024). Duplicate/merge-risk flags:
+NIPT counselling may merge into topic 10 screening pathway; abnormal
+Doppler may merge into topic 1 FGR surveillance; triplet and
+monoamniotic surveillance must be checked against any multiple-
+pregnancy entity among the 28 obstetrics topics; soft markers and
+fetal arrhythmia are assessment pathways, individual anomalies/
+arrhythmias stay with existing entities. Count now 20 of 33 balanced.
+Not pushed.

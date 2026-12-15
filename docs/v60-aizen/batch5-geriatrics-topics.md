@@ -51,7 +51,8 @@ verified against BNF at publication.
    `CON:polypharmacy-and-deprescribing-in-older-people`.
 5. Anticholinergic burden and sedative load assessment —
    **likely-new** — overlaps no. 4; may merge into it if the
-   worklist prefers fewer medicines topics.
+   worklist prefers fewer medicines topics. **Drafted**
+   `CON:anticholinergic-burden-and-sedative-load-assessment`.
 6. Capacity, consent and best-interests decision-making in
    older people — **duplicate-check** (may exist under
    Psychiatry/ethics; jurisdiction-specific law to be checked).
@@ -137,13 +138,14 @@ verified against BNF at publication.
     Ophthalmology/ENT; functional-impact framing).
 25. Driving, transport and independence assessment in older
     people — **likely-new** — jurisdiction-specific licensing
-    rules to be checked locally; overlaps no. 6.
+    rules to be checked locally; overlaps no. 6. **Drafted**
+    `CON:driving-transport-and-independence-assessment-in-older-people`.
 
 Count: 7 + 8 + 6 + 4 = **25 balanced** (15 minimum would be
 nos. 1–4, 8–11, 13, 16–18, 20, 22–23 as the core set, subject to
 worklist confirmation).
 
-## Drafted so far (12 of 25 balanced; all needs-review)
+## Drafted so far (14 of 25 balanced; all needs-review)
 
 `CON:comprehensive-geriatric-assessment`,
 `CON:frailty-identification-and-assessment-pathway`,
@@ -154,8 +156,11 @@ worklist confirmation).
 `files/part-b/`, specialties `["internal-medicine"]`,
 subspecialty `geriatrics`, age_group `adult`, 7 core blocks
 each, every block sourced + needs-review + updated 2026-12-15,
-drug classes only, no dose quantities. Remaining to balanced
-target: **19**.
+drug classes only, no dose quantities. Tranche E added
+`CON:anticholinergic-burden-and-sedative-load-assessment` and
+`CON:driving-transport-and-independence-assessment-in-older-people`
+(2026-12-15). Remaining to balanced target: **11**, all
+duplicate-check (likely-new topics exhausted).
 
 Duplicate risk in the drafted six: lowest for CGA,
 multimorbidity and polypharmacy/deprescribing (pathway topics);

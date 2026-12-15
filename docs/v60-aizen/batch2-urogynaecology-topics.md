@@ -31,7 +31,7 @@ Renal/Urology, Neurology, Geriatrics or another system.
 3. Pelvic floor muscle training — **likely-new** — therapy pathway
    (NICE NG123/NG210), not a disease entity. Drafted.
 4. Pelvic floor dysfunction: prevention and non-surgical management —
-   **likely-new** — NICE NG210 umbrella pathway; may split into blocks.
+   **likely-new** — NICE NG210 umbrella pathway; may split into blocks. Drafted 2026-12-15 (balanced tranche, next-6) as `CON:pelvic-floor-dysfunction-prevention-and-non-surgical-management`.
 5. Anterior vaginal wall prolapse (cystocele) —
    **possible-duplicate-check-needed** — named condition, may exist.
 6. Posterior vaginal wall prolapse (rectocele) —
@@ -104,25 +104,35 @@ Renal/Urology, Neurology, Geriatrics or another system.
 26. Chronic pelvic pain with pelvic floor dysfunction —
     **possible-duplicate-check-needed** (pain topics likely exist).
 27. Sexual dysfunction associated with prolapse/incontinence —
-    **likely-new** pathway.
+    **likely-new** pathway. Drafted 2026-12-15 (balanced tranche, next-6) as `CON:sexual-dysfunction-associated-with-prolapse-and-incontinence-counselling-pathway`.
 28. Postpartum pelvic floor dysfunction and perineal trauma follow-up —
     **possible-duplicate-check-needed** (may overlap obstetrics 28).
 29. Continence containment products and long-term review —
     **likely-new** pathway (NG123 annual review). Drafted tranche E as
     `CON:continence-containment-products-and-long-term-review`.
 30. Self-catheterisation teaching and follow-up in women —
-    **likely-new** pathway.
+    **likely-new** pathway. Drafted 2026-12-15 (balanced tranche, next-6) as `CON:self-catheterisation-teaching-and-follow-up-in-women`.
 31. Botulinum toxin, sacral neuromodulation and percutaneous tibial
     nerve stimulation for refractory overactive bladder (specialist
     pathway) — **likely-new**; no doses stated. Drafted tranche E as
     `CON:refractory-overactive-bladder-specialist-pathway`.
-32. Recurrent prolapse after surgery — **likely-new** pathway.
+32. Recurrent prolapse after surgery — **likely-new** pathway. Drafted 2026-12-15 (balanced tranche, next-6) as `CON:recurrent-prolapse-after-surgery`.
 33. Urogynaecology in older/frail women and multimorbidity —
-    **likely-new** pathway; may be scoped blocks instead.
+    **likely-new** pathway; may be scoped blocks instead. Drafted 2026-12-15 (balanced tranche, next-6) as `CON:urogynaecology-in-older-and-frail-women-and-multimorbidity`.
 
 Several balanced topics are probably blocks, not entries — worklist decides.
 
-## Drafted so far (14 of 33 balanced / 23 minimum; all needs-review, worklist check pending)
+34. Lifestyle modification counselling for urinary incontinence and
+    prolapse — **likely-new, proposed 2026-12-15** — counselling pathway
+    (weight, fluid/caffeine, constipation, cough, smoking, activity,
+    lifting; NICE NG123/NG210), added because the listed likely-new
+    topics were exhausted after drafting items 4, 27, 30, 32 and 33;
+    intended as a substitute if a duplicate-flagged topic proves to be
+    an existing catalogue entity. Drafted 2026-12-15 (balanced tranche,
+    next-6) as
+    `CON:lifestyle-modification-counselling-for-urinary-incontinence-and-prolapse`.
+
+## Drafted so far (20 of 33 balanced / 23 minimum; all needs-review, worklist check pending)
 
 `CON:pelvic-organ-prolapse-assessment-and-management`,
 `CON:stress-urinary-incontinence`, `CON:overactive-bladder`,
@@ -152,3 +162,18 @@ explored, annual review contents; refractory OAB urodynamics, MDT,
 botulinum toxin type A, sacral nerve stimulation, restricted
 percutaneous tibial nerve stimulation). Count now 14 of 33 balanced.
 Not pushed.
+
+Balanced tranche next-6 (2026-12-15): added
+`CON:pelvic-floor-dysfunction-prevention-and-non-surgical-management`
+(item 4), `CON:sexual-dysfunction-associated-with-prolapse-and-incontinence-counselling-pathway`
+(item 27), `CON:self-catheterisation-teaching-and-follow-up-in-women`
+(item 30), `CON:recurrent-prolapse-after-surgery` (item 32),
+`CON:urogynaecology-in-older-and-frail-women-and-multimorbidity`
+(item 33) and proposed item 34
+`CON:lifestyle-modification-counselling-for-urinary-incontinence-and-prolapse`
+— the five remaining listed likely-new topics plus one proposed
+pathway, no doses stated. Sources verified by web search 2026-12-15:
+NICE NG123, NICE NG210 (pelvic floor dysfunction, 2021), NICE NG113
+(catheter-associated UTI antimicrobial prescribing), EAU non-neurogenic
+female LUTS guideline, EAUN intermittent catheterisation guideline,
+RCOG/BSUG GTG 46 (2015). Count now 20 of 33 balanced. Not pushed.

@@ -95,6 +95,8 @@ Nothing pushed to GitHub; coordinator pushes.
     psychiatry.
 24. School readiness and developmental school-entry assessment —
     **likely-new** — Healthy Child Programme / early-years angle.
+    **Drafted 2026-12-15**
+    (`CON:school-readiness-and-developmental-school-entry-assessment`).
 25. Neurodevelopmental follow-up after preterm birth —
     **duplicate-check** — overlaps Neonatology parallel tranche
     (ex-preterm follow-up); agree primary home before drafting.
@@ -109,6 +111,8 @@ Nothing pushed to GitHub; coordinator pushes.
     **Drafted 2026-12-15** (`CON:early-intervention-and-send-support-pathway`).
 28. Speech and language therapy and augmentative and alternative
     communication (AAC) — **likely-new** — therapy pathway, RCSLT.
+    **Drafted 2026-12-15**
+    (`CON:speech-and-language-therapy-and-augmentative-and-alternative-communication`).
 29. Physiotherapy and occupational therapy in developmental disorders
     (postural management, equipment, orthotics) — **likely-new** —
     therapy pathway; overlaps cerebral palsy blocks.
@@ -137,9 +141,9 @@ Nothing pushed to GitHub; coordinator pushes.
   against worklist).
 - Markings: likely-new 11 (1, 3, 4, 20, 22, 24, 27, 28, 29, 30, 31),
   duplicate-check 23.
-- Drafted so far: 6 (items 1, 3, 4, 20, 22, 27) — all likely-new
-  pathways, no doses. Remaining to balanced: 28, of which 5 likely-new
-  and 23 duplicate-check (several will likely convert to re-tag/scoped
+- Drafted so far: 8 (items 1, 3, 4, 20, 22, 24, 27, 28) — all likely-new
+  pathways, no doses. Remaining to balanced: 26, of which 3 likely-new
+  (29, 30, 31) and 23 duplicate-check (several will likely convert to re-tag/scoped
   blocks, so further likely-new topics will be needed to reach 34
   net new entries).
 - Highest duplicate risks: autism (7, 9), ADHD (10), cerebral palsy

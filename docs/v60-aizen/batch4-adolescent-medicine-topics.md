@@ -44,7 +44,8 @@ Nothing pushed to GitHub; coordinator pushes.
    (`CON:self-management-and-treatment-adherence-in-adolescents`).
 6. Health needs of looked-after children and vulnerable young people
    (incl. youth justice, homelessness) — **likely-new** — systems
-   topic; safeguarding cross-links.
+   topic; safeguarding cross-links. **Drafted 2026-12-15**
+   (`CON:health-needs-of-looked-after-children-and-vulnerable-young-people`).
 7. Adolescent immunisation and catch-up vaccination pathway —
    **duplicate-check** — vaccine entities/programmes may exist
    cross-cutting; schedule must be checked current at drafting.
@@ -108,6 +109,8 @@ Nothing pushed to GitHub; coordinator pushes.
     risk-assessment wording needs careful QA.
 26. School avoidance and emotionally based school non-attendance —
     **likely-new** — process/pathway topic, multi-agency.
+    **Drafted 2026-12-15**
+    (`CON:school-avoidance-and-emotionally-based-school-non-attendance`).
 27. Bullying, online safety and social media harms: health
     professional response — **likely-new** — safeguarding-adjacent
     pathway; source currency risk, draft carefully.
@@ -132,9 +135,9 @@ Nothing pushed to GitHub; coordinator pushes.
   against worklist).
 - Markings: likely-new 10 (1, 2, 3, 4, 5, 6, 8, 20, 26, 27),
   duplicate-check 21.
-- Drafted so far: 6 (items 1, 2, 3, 4, 5, 8) — all likely-new
-  pathways, no doses. Remaining to balanced: 25, of which 4 likely-new
-  and 21 duplicate-check (several will likely convert to re-tag/scoped
+- Drafted so far: 8 (items 1, 2, 3, 4, 5, 6, 8, 26) — all likely-new
+  pathways, no doses. Remaining to balanced: 23, of which 2 likely-new
+  (20, 27) and 21 duplicate-check (several will likely convert to re-tag/scoped
   blocks, so further likely-new topics will be needed to reach 31
   net new entries).
 - Highest duplicate risks: menstrual disorders/PCOS vs gynaecology

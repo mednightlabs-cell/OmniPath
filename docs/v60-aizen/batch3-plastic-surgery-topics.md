@@ -88,10 +88,10 @@ Emergency Medicine, Orthopaedics, Oncology or another system.
     theatre. **Drafted.**
 19. Tissue expansion counselling and pathway — **likely-new** —
     expander placement, inflation visits, complications, staged
-    reconstruction. Not drafted.
+    reconstruction. **Drafted.**
 20. Negative-pressure wound therapy pathway — **likely-new** —
     indications, contraindications, community vs inpatient use.
-    Not drafted.
+    **Drafted.**
 21. Chronic wound assessment and MDT pathway —
     **possible-duplicate-check-needed** — leg ulcer / chronic wound
     entities may exist under Dermatology/Vascular. Not drafted.
@@ -122,7 +122,7 @@ Emergency Medicine, Orthopaedics, Oncology or another system.
     Not drafted.
 30. Soft-tissue lump / suspected sarcoma referral pathway —
     **likely-new** — NICE NG12 sarcoma recognition/referral; sarcoma
-    entities separate, cross-links Oncology. Not drafted.
+    entities separate, cross-links Oncology. **Drafted.**
 31. Post-burn scar contracture and reconstructive follow-up pathway
     — **likely-new** — contracture release, splinting, pressure
     garments, long-term burn follow-up. Not drafted.
@@ -140,11 +140,14 @@ fasciitis as named conditions: assumed already catalogued in a
 Breast reconstruction sits in `breast-surgery`, not here, to avoid
 splitting one entity across two branches.
 
-## Drafted so far (9 of 31 balanced; all needs-review, worklist check pending)
+## Drafted so far (12 of 31 balanced; all needs-review, worklist check pending)
 
 `CON:burns-referral-and-initial-management-pathway` (age_group
 `shared`), `CON:reconstructive-ladder-and-soft-tissue-coverage-options`,
 `CON:suspected-skin-cancer-referral-and-excision-pathway` — in
 `files/part-b/`, subspecialty `plastic-surgery`, specialty `surgery`,
 7 core blocks each, all blocks sourced + needs-review + updated
-2026-12-15, no doses stated.
+2026-12-15, no doses stated. Tranche D added
+`CON:tissue-expansion-counselling-and-pathway`,
+`CON:negative-pressure-wound-therapy-pathway` and
+`CON:suspected-soft-tissue-sarcoma-referral-pathway` (topics 19, 20, 30).

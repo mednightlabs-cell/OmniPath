@@ -60,7 +60,7 @@ Clinical Genetics, Female Reproductive or another system.
     preference (NICE NG101). **Drafted.**
 11. Neoadjuvant therapy and surgical planning pathway —
     **likely-new** — downstaging, clip marking, response assessment,
-    timing of surgery. Not drafted.
+    timing of surgery. **Drafted.**
 12. Ductal carcinoma in situ management counselling pathway —
     **possible-duplicate-check-needed** — named condition, may exist
     under Oncology/Female Reproductive. Not drafted.
@@ -113,7 +113,7 @@ Clinical Genetics, Female Reproductive or another system.
 27. Breast cancer follow-up and survivorship pathway —
     **likely-new** — patient-initiated follow-up, late effects,
     recurrence symptoms (NICE NG101 follow-up principles).
-    Not drafted.
+    **Drafted.**
 28. Local control in metastatic breast cancer pathway —
     **likely-new** — when surgery/radiotherapy to the breast helps
     symptoms; cross-links Oncology/Palliative Medicine. Not drafted.
@@ -122,7 +122,7 @@ Clinical Genetics, Female Reproductive or another system.
     cross-links Obstetrics. Not drafted.
 30. Breast surgery decisions in older and frail adults —
     **likely-new** — primary endocrine therapy vs surgery,
-    comorbidity and preference (NICE NG101). Not drafted.
+    comorbidity and preference (NICE NG101). **Drafted.**
 31. Germline genetic testing in breast cancer pathway —
     **possible-duplicate-check-needed** — NICE NG101/CG164 testing
     eligibility and implications for surgery; overlaps Clinical
@@ -141,11 +141,14 @@ If the worklist shows any of these missing, Yamamoto/Ahmed should
 re-plan the branch arithmetic rather than Aizen drafting them
 unilaterally.
 
-## Drafted so far (9 of 31 balanced; all needs-review, worklist check pending)
+## Drafted so far (12 of 31 balanced; all needs-review, worklist check pending)
 
 `CON:suspected-breast-cancer-referral-pathway`,
 `CON:triple-assessment-in-the-breast-clinic`,
 `CON:breast-reconstruction-options-and-counselling` — in
 `files/part-b/`, subspecialty `breast-surgery`, specialty `surgery`,
 age_group `adult`, 7 core blocks each, all blocks sourced +
-needs-review + updated 2026-12-15, no doses stated.
+needs-review + updated 2026-12-15, no doses stated. Tranche D added
+`CON:neoadjuvant-therapy-and-surgical-planning-pathway`,
+`CON:breast-cancer-follow-up-and-survivorship-pathway` and
+`CON:breast-surgery-decisions-in-older-and-frail-adults` (topics 11, 27, 30).
