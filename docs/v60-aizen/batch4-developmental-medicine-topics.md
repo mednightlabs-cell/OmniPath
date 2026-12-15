@@ -29,6 +29,7 @@ Nothing pushed to GitHub; coordinator pushes.
    genetics referral) if catalogued becomes scoped blocks.
 3. Developmental regression assessment pathway — **likely-new**
    — NICE CG128 routing by age/domain; red-flag pathway, not a disease.
+   **Drafted 2026-12-15** (`CON:developmental-regression-assessment-pathway`).
 4. Speech and language delay assessment pathway — **likely-new**
    — hearing in parallel, receptive vs expressive, bilingualism.
    **Drafted 2026-12-15** (`CON:speech-and-language-delay-assessment-pathway`).
@@ -79,12 +80,16 @@ Nothing pushed to GitHub; coordinator pushes.
 20. Sleep problems in children with neurodevelopmental disorders —
     **likely-new** — management pathway (behavioural first); any
     medicine BNFC verify-only, no doses.
+    **Drafted 2026-12-15**
+    (`CON:sleep-problems-in-children-with-neurodevelopmental-disorders`).
 21. Feeding difficulties and avoidant/restrictive eating in
     developmental disorders — **duplicate-check** — overlaps ARFID /
     eating-disorder entities (child psychiatry) and dietetics.
 22. Toileting development, delayed toilet training and continence in
     developmental disorders — **likely-new** — process topic; overlaps
     enuresis/constipation entities, cross-link not copy.
+    **Drafted 2026-12-15**
+    (`CON:toileting-development-and-continence-in-developmental-disorders`).
 23. Behaviour that challenges in children with learning disability —
     **duplicate-check** — NICE NG11 territory; may exist under
     psychiatry.
@@ -132,9 +137,9 @@ Nothing pushed to GitHub; coordinator pushes.
   against worklist).
 - Markings: likely-new 11 (1, 3, 4, 20, 22, 24, 27, 28, 29, 30, 31),
   duplicate-check 23.
-- Drafted this tranche: 3 (items 1, 4, 27) — all likely-new pathways,
-  no doses. Remaining to balanced: 31, of which 8 likely-new and
-  23 duplicate-check (several will likely convert to re-tag/scoped
+- Drafted so far: 6 (items 1, 3, 4, 20, 22, 27) — all likely-new
+  pathways, no doses. Remaining to balanced: 28, of which 5 likely-new
+  and 23 duplicate-check (several will likely convert to re-tag/scoped
   blocks, so further likely-new topics will be needed to reach 34
   net new entries).
 - Highest duplicate risks: autism (7, 9), ADHD (10), cerebral palsy

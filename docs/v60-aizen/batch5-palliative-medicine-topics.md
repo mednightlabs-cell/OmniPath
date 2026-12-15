@@ -105,10 +105,12 @@ against BNF / Palliative Care Formulary at publication.
     may be a scoped block.
 28. Syringe driver / continuous subcutaneous infusion —
     **likely-new** — indications, compatibility, monitoring (no doses).
+    Drafted as `CON:syringe-driver-and-continuous-subcutaneous-infusion`.
 29. Bereavement support and grief — **possible-duplicate-check-needed**
     — may overlap Psychiatry; normal vs prolonged grief.
 30. Spiritual and existential distress — **likely-new** — WHO domain,
-    dignity-conserving care.
+    dignity-conserving care. Drafted as
+    `CON:spiritual-and-existential-distress`.
 
 ## Balanced pass (+10 to reach 40, if Ahmed chooses balanced)
 
@@ -122,7 +124,7 @@ Disease-specific entries carry the highest duplicate risk (the
 underlying condition almost certainly exists) — worklist decides
 whether these are entries, re-tags or scoped blocks.
 
-## Drafted so far (14 of 40 balanced / 30 minimum; all needs-review, worklist check pending)
+## Drafted so far (20 of 40 balanced / 30 minimum; all needs-review, worklist check pending)
 
 `CON:palliative-care-approach`, `CON:pain-control-in-palliative-care`,
 `CON:breathlessness-in-advanced-disease`,
@@ -164,3 +166,24 @@ Scottish Palliative Care Guidelines (Mouth care; Last days of life);
 NICE CKS Palliative care - oral. Count now 14 of 40 balanced.
 Remaining likely-new undrafted: syringe driver (28), spiritual and
 existential distress (30). Not pushed.
+
+Tranche E continued (2026-12-15, next 6 safest): added
+`CON:syringe-driver-and-continuous-subcutaneous-infusion` (28) and
+`CON:spiritual-and-existential-distress` (30), the last two likely-new
+topics, plus four balanced-pass pathway/symptom topics framed to
+minimise duplicate risk: `CON:carer-support-and-assessment-in-advanced-disease`,
+`CON:hospice-care-and-place-of-death`,
+`CON:palliative-sedation-for-refractory-symptoms`, and
+`CON:cough-in-advanced-disease` (split from the balanced
+pruritus/hiccups/cough grouping). All drug classes only, no doses or
+quantities. Sources verified by web search 2026-12-15: NICE NG31
+(syringe pump, last-days care), NG142 (carers, holistic/spiritual
+needs, preferred place of care/death), NG150 (supporting adult
+carers), WHO palliative care fact sheet (physical/psychosocial/
+spiritual domains), EAPC revised framework on palliative sedation
+(Surges et al. 2024; proportional, refractory suffering), Scottish
+Palliative Care Guidelines (syringe pump/driver; cough), NICE CKS
+Palliative care - cough / general issues. Count now 20 of 40
+balanced. Remaining undrafted topics are all
+possible-duplicate-check-needed or disease-specific balanced topics,
+so worklist check is essential before drafting more. Not pushed.

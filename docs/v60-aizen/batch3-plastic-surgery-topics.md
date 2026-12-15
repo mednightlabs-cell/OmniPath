@@ -37,7 +37,7 @@ Emergency Medicine, Orthopaedics, Oncology or another system.
    melanoma/BCC/SCC entities are separate. **Drafted.**
 4. Hand trauma referral pathway — **likely-new** — BSSH Standards
    for People with Hand Trauma timing for open injury, tendon/nerve
-   injury, bites; individual hand conditions separate. Not drafted.
+   injury, bites; individual hand conditions separate. **Drafted.**
 5. Open lower-limb fracture soft-tissue coverage pathway —
    **possible-duplicate-check-needed** — BOA/BAPRAS (BOAST) joint
    orthoplastic pathway; open fracture entity may exist under
@@ -50,7 +50,7 @@ Emergency Medicine, Orthopaedics, Oncology or another system.
 7. Pressure ulcer reconstructive referral pathway — **likely-new** —
    NICE CG179 prevention/management plus when flap reconstruction is
    considered; pressure ulcer entity itself may exist, hence pathway
-   framing. Not drafted.
+   framing. **Drafted.**
 8. Diabetic foot soft-tissue and limb-salvage MDT referral pathway —
    **possible-duplicate-check-needed** — NICE NG19 diabetic foot
    problems; diabetic foot ulcer entity likely exists. Not drafted.
@@ -63,13 +63,13 @@ Emergency Medicine, Orthopaedics, Oncology or another system.
     may exist under Paediatrics/ENT/Oral-Maxillofacial. Not drafted.
 11. Head and neck reconstruction MDT pathway — **likely-new** —
     free-flap reconstruction after head/neck cancer ablation,
-    cross-links ENT/Oral-Maxillofacial. Not drafted.
+    cross-links ENT/Oral-Maxillofacial. **Drafted.**
 12. Facial soft-tissue trauma assessment pathway —
     **possible-duplicate-check-needed** — facial fracture/laceration
     entities may exist under Emergency/Oral-Maxillofacial. Not drafted.
 13. Fingertip injury management pathway — **likely-new** — nailbed,
     pulp loss, terminalisation vs reconstruction counselling.
-    Not drafted.
+    **Drafted.**
 14. Flexor tendon injury repair and rehabilitation pathway —
     **possible-duplicate-check-needed** — tendon injury entity may
     exist; pathway angle is repair timing and hand therapy.
@@ -82,10 +82,10 @@ Emergency Medicine, Orthopaedics, Oncology or another system.
     catalogued; only draft if worklist shows a gap. Not drafted.
 17. Skin graft care and donor-site management — **likely-new** —
     graft take, immobilisation, donor-site healing, failure signs.
-    Not drafted.
+    **Drafted.**
 18. Free flap monitoring and salvage pathway — **likely-new** —
     flap observations, vascular compromise recognition, return to
-    theatre. Not drafted.
+    theatre. **Drafted.**
 19. Tissue expansion counselling and pathway — **likely-new** —
     expander placement, inflation visits, complications, staged
     reconstruction. Not drafted.
@@ -140,7 +140,7 @@ fasciitis as named conditions: assumed already catalogued in a
 Breast reconstruction sits in `breast-surgery`, not here, to avoid
 splitting one entity across two branches.
 
-## Drafted so far (3 of 31 balanced; all needs-review, worklist check pending)
+## Drafted so far (9 of 31 balanced; all needs-review, worklist check pending)
 
 `CON:burns-referral-and-initial-management-pathway` (age_group
 `shared`), `CON:reconstructive-ladder-and-soft-tissue-coverage-options`,

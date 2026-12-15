@@ -81,7 +81,8 @@ verified against BNF at publication.
     strength-first framing).
 12. Gait, balance and mobility assessment in older people —
     **likely-new** — overlaps no. 8; keep distinct as the
-    examination/assessment topic or fold into falls.
+    examination/assessment topic or fold into falls. **Drafted**
+    `CON:gait-balance-and-mobility-assessment-in-older-people`.
 13. Continence assessment in older people —
     **duplicate-check** (incontinence entities exist in
     urogynaecology drafts and may exist in catalogue; geriatric
@@ -98,23 +99,28 @@ verified against BNF at publication.
 
 16. Acute frailty / front-door geriatric assessment (same-day
     emergency care) — **likely-new** — NICE NG94; BGS Silver
-    Book.
+    Book. **Drafted**
+    `CON:acute-frailty-and-front-door-geriatric-assessment`.
 17. Hospital-associated deconditioning prevention —
     **likely-new** — early mobilisation, "end PJ paralysis"
-    type content; no condition entity expected.
+    type content; no condition entity expected. **Drafted**
+    `CON:hospital-associated-deconditioning-prevention`.
 18. Orthogeriatrics and hip fracture co-management pathway —
     **duplicate-check** (hip fracture may exist under
     Orthopaedics; NICE CG124) — co-management framing only.
 19. Perioperative geriatric assessment (prehabilitation and
     optimisation) — **likely-new** — overlaps anaesthesia
-    must-write blocks; coordinate, do not duplicate.
+    must-write blocks; coordinate, do not duplicate. **Drafted**
+    `CON:perioperative-geriatric-assessment-and-optimisation`.
 20. Discharge planning, intermediate care and reablement —
     **likely-new** — NICE NG74 Intermediate care including
-    reablement.
+    reablement. **Drafted**
+    `CON:discharge-planning-intermediate-care-and-reablement`.
 21. Care-home medicine and enhanced health in care homes —
     **likely-new** — structured medication review, advance care
     planning links to palliative branch (do not duplicate
-    `CON:advance-care-planning`).
+    `CON:advance-care-planning`). **Drafted**
+    `CON:care-home-medicine-and-enhanced-health-in-care-homes`.
 
 ## Longer-term health in older people (4)
 
@@ -137,7 +143,7 @@ Count: 7 + 8 + 6 + 4 = **25 balanced** (15 minimum would be
 nos. 1–4, 8–11, 13, 16–18, 20, 22–23 as the core set, subject to
 worklist confirmation).
 
-## Drafted so far (6 of 25 balanced; all needs-review)
+## Drafted so far (12 of 25 balanced; all needs-review)
 
 `CON:comprehensive-geriatric-assessment`,
 `CON:frailty-identification-and-assessment-pathway`,

@@ -37,7 +37,7 @@ Clinical Genetics, Female Reproductive or another system.
    **Drafted.**
 4. Breast screening recall and assessment pathway — **likely-new** —
    NHS Breast Screening Programme recall, assessment clinics,
-   short-term recall, discharge to routine screening. Not drafted.
+   short-term recall, discharge to routine screening. **Drafted.**
 5. Familial breast cancer risk assessment pathway —
    **possible-duplicate-check-needed** — NICE CG164 risk categories,
    surveillance, chemoprevention and risk-reducing surgery
@@ -45,19 +45,19 @@ Clinical Genetics, Female Reproductive or another system.
    and Clinical Genetics. Not drafted.
 6. Risk-reducing mastectomy counselling pathway — **likely-new** —
    who is offered it, reconstruction choices, residual risk,
-   psychological assessment. Not drafted.
+   psychological assessment. **Drafted.**
 7. Oncoplastic breast-conserving surgery options — **likely-new** —
    therapeutic mammoplasty and partial reconstruction (ABS/BAPRAS
-   oncoplastic good-practice guidance). Not drafted.
+   oncoplastic good-practice guidance). **Drafted.**
 8. Sentinel lymph node biopsy counselling pathway — **likely-new** —
    NICE NG101 axillary staging, benefits, lymphoedema risk.
-   Not drafted.
+   **Drafted.**
 9. Axillary management after a positive sentinel node —
    **likely-new** — clearance vs radiotherapy vs observation
-   decision pathway. Not drafted.
+   decision pathway. **Drafted.**
 10. Breast-conserving surgery versus mastectomy decision counselling
     — **likely-new** — equivalence, margins, radiotherapy, patient
-    preference (NICE NG101). Not drafted.
+    preference (NICE NG101). **Drafted.**
 11. Neoadjuvant therapy and surgical planning pathway —
     **likely-new** — downstaging, clip marking, response assessment,
     timing of surgery. Not drafted.
@@ -141,7 +141,7 @@ If the worklist shows any of these missing, Yamamoto/Ahmed should
 re-plan the branch arithmetic rather than Aizen drafting them
 unilaterally.
 
-## Drafted so far (3 of 31 balanced; all needs-review, worklist check pending)
+## Drafted so far (9 of 31 balanced; all needs-review, worklist check pending)
 
 `CON:suspected-breast-cancer-referral-pathway`,
 `CON:triple-assessment-in-the-breast-clinic`,

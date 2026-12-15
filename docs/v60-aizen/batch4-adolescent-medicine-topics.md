@@ -32,10 +32,16 @@ Nothing pushed to GitHub; coordinator pushes.
 3. Confidentiality, consent and Gillick competence in adolescents —
    **likely-new** — GMC 0–18 guidance; jurisdiction-sensitive
    (England/Wales framing, flag variants).
+   **Drafted 2026-12-15**
+   (`CON:confidentiality-consent-and-gillick-competence-in-adolescents`).
 4. Normal adolescent development and developmental stages —
    **likely-new** — WHO 10–19 years; early/middle/late adolescence.
+   **Drafted 2026-12-15**
+   (`CON:normal-adolescent-development-and-developmental-stages`).
 5. Self-management and treatment adherence in adolescents with
    long-term conditions — **likely-new** — process topic; links item 2.
+   **Drafted 2026-12-15**
+   (`CON:self-management-and-treatment-adherence-in-adolescents`).
 6. Health needs of looked-after children and vulnerable young people
    (incl. youth justice, homelessness) — **likely-new** — systems
    topic; safeguarding cross-links.
@@ -126,9 +132,9 @@ Nothing pushed to GitHub; coordinator pushes.
   against worklist).
 - Markings: likely-new 10 (1, 2, 3, 4, 5, 6, 8, 20, 26, 27),
   duplicate-check 21.
-- Drafted this tranche: 3 (items 1, 2, 8) — all likely-new pathways,
-  no doses. Remaining to balanced: 28, of which 7 likely-new and
-  21 duplicate-check (several will likely convert to re-tag/scoped
+- Drafted so far: 6 (items 1, 2, 3, 4, 5, 8) — all likely-new
+  pathways, no doses. Remaining to balanced: 25, of which 4 likely-new
+  and 21 duplicate-check (several will likely convert to re-tag/scoped
   blocks, so further likely-new topics will be needed to reach 31
   net new entries).
 - Highest duplicate risks: menstrual disorders/PCOS vs gynaecology
