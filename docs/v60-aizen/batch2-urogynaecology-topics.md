@@ -1,0 +1,134 @@
+# Batch 2 — Urogynaecology: proposed topic list
+
+Date: 2026-12-15. Branch size per Yamamoto's updated plan:
+**23 new entries minimum / 33 balanced.**
+
+> **⚠️ NOT FINAL — Yamamoto's Phase 0b worklist must confirm.**
+> Yamamoto's Phase 0b worklists file
+> (`omnipath-specialty-explore-phase0b-worklists.md`, 1,022 rows) is not
+> yet in the GitHub repo, so exact per-branch topic lists are
+> unavailable. This is Aizen's proposed list to start drafting safely.
+> **Yamamoto's worklist must confirm every topic before it counts as
+> final.** Prolapse/incontinence conditions may already exist in the
+> 3,001-condition catalogue: any topic already catalogued must become
+> a **re-tag or a scoped block on the existing entity, not a new
+> entry** (one entity per disease). Pathway/management angles are
+> preferred below precisely to reduce duplicate risk. Nothing pushed
+> to GitHub.
+
+Marking: **likely-new** = a urogynaecology pathway/management topic a
+condition catalogue plausibly lacks; **possible-duplicate-check-needed**
+= a condition topic that may already exist under Female reproductive,
+Renal/Urology, Neurology, Geriatrics or another system.
+
+## Prolapse and pelvic floor support (7)
+
+1. Pelvic organ prolapse assessment and management — **likely-new** —
+   pathway angle (POP-Q, compartments, conservative-first ladder);
+   underlying prolapse condition may exist, hence pathway title. Drafted.
+2. Vaginal pessary care — **likely-new** — device-care pathway
+   (fitting, follow-up intervals, complications), unlikely catalogued. Drafted.
+3. Pelvic floor muscle training — **likely-new** — therapy pathway
+   (NICE NG123/NG210), not a disease entity. Drafted.
+4. Pelvic floor dysfunction: prevention and non-surgical management —
+   **likely-new** — NICE NG210 umbrella pathway; may split into blocks.
+5. Anterior vaginal wall prolapse (cystocele) —
+   **possible-duplicate-check-needed** — named condition, may exist.
+6. Posterior vaginal wall prolapse (rectocele) —
+   **possible-duplicate-check-needed** — named condition, may exist.
+7. Uterine prolapse and post-hysterectomy vaginal vault prolapse —
+   **possible-duplicate-check-needed** — may exist; RCOG/BSUG GTG 46
+   covers vault prolapse.
+
+## Urinary incontinence and overactive bladder (8)
+
+8. Stress urinary incontinence — **possible-duplicate-check-needed** —
+   core NG123 category; may exist under Female/Urology. Drafted
+   (needs-review, worklist check pending; if catalogued, convert to
+   scoped blocks).
+9. Overactive bladder — **possible-duplicate-check-needed** — common
+   condition, may exist. Drafted (same caveat).
+10. Urge urinary incontinence — **possible-duplicate-check-needed** —
+    overlaps overactive bladder; worklist may merge 9+10 into one
+    entity with scoped blocks. Drafted (same caveat).
+11. Mixed urinary incontinence — **possible-duplicate-check-needed** —
+    NG123 category; may be a block on 8/10 rather than an entry.
+12. Bladder training for urgency incontinence — **likely-new** —
+    behavioural-therapy pathway (NG123, minimum 6 weeks).
+13. Anticholinergic and beta-3 agonist therapy for overactive bladder
+    (counselling/review pathway) — **likely-new** — drug-class pathway;
+    individual drugs may exist elsewhere; no doses stated.
+14. Nocturia in women: assessment pathway —
+    **possible-duplicate-check-needed** — symptom topic, may exist
+    under Renal/Urology.
+15. Voiding dysfunction and urinary retention in women —
+    **possible-duplicate-check-needed** — may exist under
+    Urology/Neurology; catheter pathways overlap.
+
+## Bladder pain, infection and fistula (4)
+
+16. Bladder pain syndrome / interstitial cystitis —
+    **possible-duplicate-check-needed** — named condition, may exist.
+17. Recurrent urinary tract infection in women: urogynaecology
+    assessment — **possible-duplicate-check-needed** — UTI almost
+    certainly exists; this may be a scoped block on it.
+18. Urogenital fistula (vesicovaginal/rectovaginal) —
+    **possible-duplicate-check-needed** — named condition, may exist
+    under Female/Surgery.
+19. Urethral diverticulum and urethral prolapse/caruncle —
+    **possible-duplicate-check-needed** — niche conditions; may be
+    absent or single existing entries.
+
+## Surgery, mesh and specialist pathways (4)
+
+20. Surgery for stress urinary incontinence: options and counselling —
+    **likely-new** — decision pathway (colposuspension, fascial sling,
+    retropubic mesh sling, bulking agents; NICE decision aid).
+21. Vaginal mesh complications and mesh MDT referral —
+    **likely-new** — safety/referral pathway arising from mesh pause.
+22. Prolapse surgery by compartment: options and counselling —
+    **likely-new** — decision pathway; individual operations may
+    exist as procedure content elsewhere.
+23. Urodynamics: indications and interpretation pathway —
+    **likely-new** — investigation pathway; unlikely a catalogue entity.
+
+**Minimum total: 23** (likely-new 10, possible-duplicate-check-needed 13).
+
+## Balanced pass (+10 to reach 33, if Ahmed chooses balanced)
+
+24. Faecal incontinence associated with pelvic floor dysfunction —
+    **possible-duplicate-check-needed** (may exist under GI/Colorectal;
+    NG210 covers it).
+25. Obstructed defecation / bowel emptying disorders in women —
+    **possible-duplicate-check-needed**.
+26. Chronic pelvic pain with pelvic floor dysfunction —
+    **possible-duplicate-check-needed** (pain topics likely exist).
+27. Sexual dysfunction associated with prolapse/incontinence —
+    **likely-new** pathway.
+28. Postpartum pelvic floor dysfunction and perineal trauma follow-up —
+    **possible-duplicate-check-needed** (may overlap obstetrics 28).
+29. Continence containment products and long-term review —
+    **likely-new** pathway (NG123 annual review).
+30. Self-catheterisation teaching and follow-up in women —
+    **likely-new** pathway.
+31. Botulinum toxin, sacral neuromodulation and percutaneous tibial
+    nerve stimulation for refractory overactive bladder (specialist
+    pathway) — **likely-new**; no doses stated.
+32. Recurrent prolapse after surgery — **likely-new** pathway.
+33. Urogynaecology in older/frail women and multimorbidity —
+    **likely-new** pathway; may be scoped blocks instead.
+
+Several balanced topics are probably blocks, not entries — worklist decides.
+
+## Drafted so far (6 of 23; all needs-review, worklist check pending)
+
+`CON:pelvic-organ-prolapse-assessment-and-management`,
+`CON:stress-urinary-incontinence`, `CON:overactive-bladder`,
+`CON:urge-urinary-incontinence`, `CON:vaginal-pessary-care`,
+`CON:pelvic-floor-muscle-training` — in `files/part-b/`, subspecialty
+`urogynaecology`, all blocks sourced + needs-review, no doses stated.
+The three condition-named drafts (stress/urge incontinence,
+overactive bladder) carry the highest duplicate risk: if the worklist
+shows existing entities, convert these to scoped blocks on them and
+do not create parallel entries. Even the pathway drafts need the
+worklist duplicate check before any push.
