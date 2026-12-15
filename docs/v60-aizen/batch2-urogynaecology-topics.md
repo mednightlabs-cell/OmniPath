@@ -108,19 +108,21 @@ Renal/Urology, Neurology, Geriatrics or another system.
 28. Postpartum pelvic floor dysfunction and perineal trauma follow-up —
     **possible-duplicate-check-needed** (may overlap obstetrics 28).
 29. Continence containment products and long-term review —
-    **likely-new** pathway (NG123 annual review).
+    **likely-new** pathway (NG123 annual review). Drafted tranche E as
+    `CON:continence-containment-products-and-long-term-review`.
 30. Self-catheterisation teaching and follow-up in women —
     **likely-new** pathway.
 31. Botulinum toxin, sacral neuromodulation and percutaneous tibial
     nerve stimulation for refractory overactive bladder (specialist
-    pathway) — **likely-new**; no doses stated.
+    pathway) — **likely-new**; no doses stated. Drafted tranche E as
+    `CON:refractory-overactive-bladder-specialist-pathway`.
 32. Recurrent prolapse after surgery — **likely-new** pathway.
 33. Urogynaecology in older/frail women and multimorbidity —
     **likely-new** pathway; may be scoped blocks instead.
 
 Several balanced topics are probably blocks, not entries — worklist decides.
 
-## Drafted so far (12 of 23; all needs-review, worklist check pending)
+## Drafted so far (14 of 33 balanced / 23 minimum; all needs-review, worklist check pending)
 
 `CON:pelvic-organ-prolapse-assessment-and-management`,
 `CON:stress-urinary-incontinence`, `CON:overactive-bladder`,
@@ -139,3 +141,14 @@ overactive bladder) carry the highest duplicate risk: if the worklist
 shows existing entities, convert these to scoped blocks on them and
 do not create parallel entries. Even the pathway drafts need the
 worklist duplicate check before any push.
+
+Tranche E (2026-12-15, balanced target chosen by Ahmed): added
+`CON:continence-containment-products-and-long-term-review` and
+`CON:refractory-overactive-bladder-specialist-pathway` — both
+balanced-pass likely-new pathways, no doses stated (botulinum dose
+deliberately omitted). Source verified by web search 2026-12-15:
+NICE NG123 (containment only as coping/adjunct/long-term after options
+explored, annual review contents; refractory OAB urodynamics, MDT,
+botulinum toxin type A, sacral nerve stimulation, restricted
+percutaneous tibial nerve stimulation). Count now 14 of 33 balanced.
+Not pushed.

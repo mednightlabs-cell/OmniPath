@@ -100,10 +100,12 @@ worklist lands, precisely to reduce duplicate risk.
 
 21. Fetal therapy referral pathways (laser therapy, intrauterine
     transfusion, shunting) — **likely-new** — tertiary referral
-    pathway, no single disease entity.
+    pathway, no single disease entity. Drafted tranche E as
+    `CON:fetal-therapy-referral-pathways`.
 22. Congenital anomaly: counselling and perinatal planning —
     **likely-new** — planning pathway across anomalies; individual
-    anomalies stay with their existing entities.
+    anomalies stay with their existing entities. Drafted tranche E as
+    `CON:congenital-anomaly-counselling-and-perinatal-planning`.
 23. Abnormal fetal Doppler assessment (umbilical, middle cerebral
     and ductus venosus) — **likely-new** — investigation pathway;
     may merge into topic 1 per worklist.
@@ -120,7 +122,7 @@ cysts); amniotic band sequence. Several of these are probably scoped
 blocks on existing congenital/paediatric entities, not entries —
 worklist decides.
 
-## Drafted so far (12 of 23; all needs-review, worklist check pending)
+## Drafted so far (14 of 33 balanced / 23 minimum; all needs-review, worklist check pending)
 
 Tranche C (2026-12-15): `CON:fetal-growth-restriction-surveillance`,
 `CON:reduced-fetal-movements`, `CON:polyhydramnios`,
@@ -143,6 +145,16 @@ skipped): `CON:selective-fetal-growth-restriction-in-twins`,
 `data-src/specialty_taxonomy.json` on main: 23 min / 33 balanced,
 specialty `obstetrics-gynaecology`), all blocks sourced +
 needs-review, no doses stated. Not pushed. Remaining likely-new
-undrafted: topics 12 (NIPT counselling — may merge into 10), 21
-(fetal therapy referral), 22 (congenital anomaly counselling), 23
-(abnormal fetal Doppler — may merge into topic 1).
+undrafted after tranche E: topics 12 (NIPT counselling — may merge
+into 10) and 23 (abnormal fetal Doppler — may merge into topic 1).
+
+Tranche E (2026-12-15, balanced target chosen by Ahmed): added
+`CON:fetal-therapy-referral-pathways` and
+`CON:congenital-anomaly-counselling-and-perinatal-planning` — both
+likely-new referral/planning pathways chosen over topics 12/23
+(merge risk into topics 10/1), no doses stated. Sources verified by
+web search 2026-12-15: NICE NG137 (tertiary fetal medicine centre
+opinion/referral for higher-risk or complicated multiple pregnancy,
+fetoscopic laser for feto-fetal transfusion), RCOG GTG 51
+(monochorionic twins), NICE NG201, NHS Fetal Anomaly Screening
+Programme handbook/standards. Count now 14 of 33 balanced. Not pushed.

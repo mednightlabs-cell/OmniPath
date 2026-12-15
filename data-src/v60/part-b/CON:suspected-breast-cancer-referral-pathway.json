@@ -1,0 +1,89 @@
+{
+  "id": "CON:suspected-breast-cancer-referral-pathway",
+  "version": 1,
+  "specialties": [
+    "surgery"
+  ],
+  "subspecialty": "breast-surgery",
+  "age_group": "adult",
+  "blocks": [
+    {
+      "block_id": "definition",
+      "type": "definition",
+      "scope": "core",
+      "body": "Primary-care recognition and urgent referral pathway for possible breast cancer. This is a presentation and referral pathway, not a redefinition of breast cancer, which is a separate entity; its purpose is to get people meeting NG12 criteria to a breast service on a suspected cancer pathway without delay, while safety-netting those who do not meet criteria.",
+      "sources": [
+        "NICE NG12 Suspected cancer: recognition and referral (breast and skin sections; recheck current update at QA)"
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-15"
+    },
+    {
+      "block_id": "aetiology",
+      "type": "aetiology",
+      "scope": "core",
+      "body": "Breast cancer risk rises with age, inherited pathogenic variants in BRCA1, BRCA2 and related genes, strong family history, previous breast cancer or atypia, dense breast tissue, early menarche, late menopause, nulliparity or late first pregnancy, not breastfeeding, combined hormonal contraception and hormone replacement therapy, obesity after menopause, alcohol and previous chest radiotherapy. Most breast lumps are benign, and absence of risk factors never excludes cancer.",
+      "sources": [
+        "NICE NG12 Suspected cancer: recognition and referral (breast and skin sections; recheck current update at QA)"
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-15"
+    },
+    {
+      "block_id": "clinical-features",
+      "type": "clinical-features",
+      "scope": "core",
+      "body": "An unexplained breast lump with or without pain, a lump in the axilla, nipple discharge, retraction or other change of concern in one nipple only, skin changes suggesting cancer such as dimpling, tethering, peau d'orange, ulceration or a red swollen breast that does not behave like infection, and change in breast size or contour. Examine both breasts and axillae, and in men do not label a hard, eccentric or fixed lump as gynaecomastia without assessment.",
+      "sources": [
+        "NICE NG12 Suspected cancer: recognition and referral (breast and skin sections; recheck current update at QA)"
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-15"
+    },
+    {
+      "block_id": "investigations",
+      "type": "investigations",
+      "scope": "core",
+      "body": "Do not arrange imaging in primary care to decide whether to refer when NG12 criteria are met; referral comes first and triple assessment happens in the breast clinic. Record lump characteristics, nipple and skin changes, family history including paternal relatives and ages at diagnosis, hormonal history and previous breast disease in the referral. A normal screening mammogram does not exclude cancer in a symptomatic person.",
+      "sources": [
+        "NICE NG12 Suspected cancer: recognition and referral (breast and skin sections; recheck current update at QA)",
+        "Association of Breast Surgery: Best practice diagnostic guidelines for patients presenting with breast symptoms (triple assessment)"
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-15"
+    },
+    {
+      "block_id": "treatment",
+      "type": "treatment",
+      "scope": "core",
+      "body": "Treatment here is timely referral and communication: suspected cancer pathway referral for people aged thirty and over with an unexplained breast lump, and for people aged fifty and over with discharge, retraction or other changes of concern in one nipple only; consider suspected cancer pathway referral for skin changes suggesting breast cancer or an unexplained axillary lump aged thirty and over; consider non-urgent referral for an unexplained lump under thirty. Explain why urgent referral is being made, that most referred people do not turn out to have cancer, and what triple assessment involves. Definitive treatment is decided by the breast multidisciplinary team and belongs to the breast cancer entity.",
+      "sources": [
+        "NICE NG12 Suspected cancer: recognition and referral (breast and skin sections; recheck current update at QA)"
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-15"
+    },
+    {
+      "block_id": "red-flags",
+      "type": "red-flags",
+      "scope": "core",
+      "body": "A rapidly enlarging lump, skin ulceration or peau d'orange, bloodstained nipple discharge, a hot painful breast with systemic illness suggesting abscess or sepsis, or new back pain with leg weakness or sphincter change in known breast cancer need urgent same-day assessment. Persistent symptoms after a benign assessment are a red flag for re-referral, not reassurance.",
+      "sources": [
+        "NICE NG12 Suspected cancer: recognition and referral (breast and skin sections; recheck current update at QA)"
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-15"
+    },
+    {
+      "block_id": "follow-up",
+      "type": "follow-up",
+      "scope": "core",
+      "body": "Track that the referral was received and acted on, review the breast clinic outcome promptly, and safety-net with explicit return advice if a lump persists, grows or new changes develop. After exclusion of cancer, agree management of the benign cause; after a cancer diagnosis, follow-up moves to the breast team.",
+      "sources": [
+        "NICE NG12 Suspected cancer: recognition and referral (breast and skin sections; recheck current update at QA)"
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-15"
+    }
+  ]
+}

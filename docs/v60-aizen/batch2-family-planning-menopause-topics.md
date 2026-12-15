@@ -80,16 +80,25 @@ reproductive, Endocrine, Psychiatry or another system.
 29. Preconception care — **possible-duplicate-check-needed** — may
     overlap antenatal care (Batch 1) or exist already.
 
-## Balanced pass (+10 to reach 39, if Ahmed chooses balanced)
+## Balanced pass (+10 to reach 39; Ahmed chose balanced, 2026-12-15)
 
-Copper IUD as separate entry, LNG-IUD as separate entry, combined
-patch, vaginal ring, HRT risks and benefits counselling, non-hormonal
-treatment of vasomotor symptoms, menopause and cardiovascular health,
-menopause and cognition/mood, contraception and breast cancer history,
-contraception and venous thromboembolism risk. Several of these are
-probably blocks, not entries — worklist decides.
+Drafted 2026-12-15 (balanced tranche D, 6 safest pathway-new topics,
+all needs-review, worklist check pending):
+`CON:hrt-risks-and-benefits-counselling`,
+`CON:non-hormonal-treatment-of-vasomotor-symptoms`,
+`CON:menopause-and-cardiovascular-health`,
+`CON:menopause-and-cognition-and-mood`,
+`CON:contraception-and-breast-cancer-history`,
+`CON:contraception-and-venous-thromboembolism-risk`.
 
-## Drafted so far (18 of 29; all needs-review, worklist check pending)
+Not drafted: copper IUD as separate entry, LNG-IUD as separate entry,
+combined patch, vaginal ring — these split already-drafted
+`CON:intrauterine-contraception` and
+`CON:combined-hormonal-contraception` (one entity per disease);
+worklist decides whether they are blocks, not entries. Several
+balanced topics may still prove to be blocks, not entries.
+
+## Drafted so far (24: 18 minimum-pass + 6 balanced; all needs-review, worklist check pending)
 
 This completes all 18 likely-new topics on this list; the remaining 11
 are possible-duplicate-check-needed and await Yamamoto's Phase 0b worklist.
@@ -109,4 +118,8 @@ Third tranche (2026-12-15):
 `CON:contraception-and-enzyme-inducing-drugs`,
 `CON:unscheduled-bleeding-on-hormonal-contraception`,
 `CON:testosterone-therapy-for-low-sexual-desire-in-menopause`.
+Balanced tranche D (2026-12-15): the 6 IDs listed in the balanced
+pass section above. Family-planning count now 24 of 39 balanced
+target (remaining: 11 possible-duplicate-check-needed minimum topics
++ 4 balanced method-split topics, all awaiting worklist).
 Even these need the worklist duplicate check before push.

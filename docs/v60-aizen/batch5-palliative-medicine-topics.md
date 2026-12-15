@@ -81,9 +81,11 @@ against BNF / Palliative Care Formulary at publication.
     **likely-new** — includes hydration decisions (NG31). Drafted as
     `CON:anorexia-and-eating-drinking-difficulties-at-end-of-life`.
 21. Mouth care and oral symptoms in advanced disease —
-    **likely-new** — dry mouth, candida, sore mouth.
+    **likely-new** — dry mouth, candida, sore mouth. Drafted tranche E as
+    `CON:mouth-care-and-oral-symptoms-in-advanced-disease`.
 22. Noisy respiratory secretions — **likely-new** — antisecretory
-    classes, family explanation (NG31).
+    classes, family explanation (NG31). Drafted tranche E as
+    `CON:noisy-respiratory-secretions`.
 
 ## Palliative emergencies and specific problems (8)
 
@@ -120,7 +122,7 @@ Disease-specific entries carry the highest duplicate risk (the
 underlying condition almost certainly exists) — worklist decides
 whether these are entries, re-tags or scoped blocks.
 
-## Drafted so far (12 of 30; all needs-review, worklist check pending)
+## Drafted so far (14 of 40 balanced / 30 minimum; all needs-review, worklist check pending)
 
 `CON:palliative-care-approach`, `CON:pain-control-in-palliative-care`,
 `CON:breathlessness-in-advanced-disease`,
@@ -150,3 +152,15 @@ BNF / Palliative Care Formulary (dose verification only). Tranche D
 pathway/symptom topics, no condition-named topics. Even these need
 the worklist duplicate check before push. Nothing pushed to GitHub
 for tranche D.
+
+Tranche E (2026-12-15, balanced target chosen by Ahmed): added
+`CON:mouth-care-and-oral-symptoms-in-advanced-disease` and
+`CON:noisy-respiratory-secretions` — both likely-new symptom/pathway
+topics, drug classes only, no doses. Sources verified by web search
+2026-12-15: NICE NG31 (frequent mouth/lip care, dry-mouth care plan;
+noisy secretions assessment, reassurance, non-drug measures, trial of
+antisecretory medicine only if distressing, monitoring/side effects);
+Scottish Palliative Care Guidelines (Mouth care; Last days of life);
+NICE CKS Palliative care - oral. Count now 14 of 40 balanced.
+Remaining likely-new undrafted: syringe driver (28), spiritual and
+existential distress (30). Not pushed.
