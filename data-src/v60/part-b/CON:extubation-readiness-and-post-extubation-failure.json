@@ -87,12 +87,15 @@
   }
  ],
  "cross_links": [
-  "CON:airway-obstruction",
-  "CON:acute-respiratory-failure",
-  "CON:hypercapnic-respiratory-failure",
-  "CON:ventilator-associated-pneumonia-prevention-bundle",
-  "CON:post-intensive-care-syndrome-and-rehabilitation-pathway"
- ],
+    "V44-airway-obstruction",
+    "V44-airway-obstruction-PAEDS",
+    "V44-acute-respiratory-failure",
+    "V44-acute-respiratory-failure-PAEDS",
+    "EXP1-hypercapnic-respiratory-failure",
+    "EXP1-hypercapnic-respiratory-failure-PAEDS",
+    "CON:ventilator-associated-pneumonia-prevention-bundle",
+    "CON:post-intensive-care-syndrome-and-rehabilitation-pathway"
+  ],
  "id": "CON:extubation-readiness-and-post-extubation-failure",
  "specialties": [
   "surgery"
