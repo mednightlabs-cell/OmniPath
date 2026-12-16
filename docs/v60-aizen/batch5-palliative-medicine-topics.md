@@ -194,6 +194,6 @@ pruritus/hiccups/cough grouping (cough already drafted;
 hiccups remains undrafted) as the safest remaining
 symptom/pathway topic, drug classes only, no doses.
 Sources verified by web search 2026-12-16: Scottish
-Palliative Care Guidelines: Pruritis (fully revised 2019);
+Palliative Care Guidelines: Pruritus (fully revised 2019);
 Watson et al. Oxford Handbook of Palliative Care (2019).
 Count now 21 of 40 balanced. Not pushed.
