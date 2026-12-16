@@ -72,3 +72,18 @@ Each drafted entry uses specialty `surgery`, subspecialty
 `colorectal-surgery`, age_group `adult`, seven core blocks, sourced blocks
 marked needs-review and updated 2026-12-16, with no dose quantities stated.
 Nothing pushed; nothing sent to Telegram.
+
+## Drafted in final tranche (6 of 6; 24 of 24 total, all needs-review)
+
+- `CON:rectal-prolapse-surgical-options-counselling-pathway` — Drafted. Pathway framing; cross-links CON:rectal-prolapse.
+- `CON:anal-fistula-surgical-options-and-sphincter-preservation-counselling-pathway` — Drafted. Pathway framing; cross-links CON:anal-fistula and CON:perianal-crohn-disease.
+- `CON:haemorrhoid-procedural-options-counselling-pathway` — Drafted. Pathway framing; cross-links CON:haemorrhoids.
+- `CON:ileal-pouch-dysfunction-and-pouchitis-pathway` — Drafted. Cross-links CON:ulcerative-colitis-colectomy-and-ileal-pouch-counselling-pathway.
+- `CON:hereditary-colorectal-cancer-surveillance-and-risk-counselling-pathway` — Drafted. Cross-links CON:familial-adenomatous-polyposis and CON:colorectal-carcinoma.
+- `CON:anal-cancer-referral-and-chemoradiotherapy-pathway` — Drafted. Referral and chemoradiotherapy pathway framing.
+
+Each drafted entry uses specialty `surgery`, subspecialty
+`colorectal-surgery`, age_group `adult`, seven core blocks, sourced blocks
+marked needs-review and updated 2026-12-16, with no dose quantities stated.
+Colorectal balanced list now drafted 24 of 24. Nothing pushed; nothing sent
+to Telegram.

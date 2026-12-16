@@ -128,3 +128,33 @@ Sepsis family note: cite the NG253, NG254 and NG255 successors, not NG51,
 when those blocks are written. The 2 anaesthesia re-tag entities
 (`CON:post-intubation-tracheal-stenosis` and
 `CON:sepsis-associated-acute-kidney-injury`) likewise need no new entry.
+
+## Drafted — pathway tranche 3 (18/21 to 21/21), 2026-12-16
+
+The final three topics were drafted as new entries, completing the
+21-topic anaesthesia and critical care list:
+
+- Regional anaesthesia safety and complications pathway — **Drafted**
+  `CON:regional-anaesthesia-safety-and-complications-pathway`
+  (cross-links `CON:local-anaesthetic-systemic-toxicity`, which was not
+  re-drafted). Sources: Royal College of Anaesthetists Guidelines for
+  the Provision of Anaesthesia Services Chapter 8 (2025); American
+  Society of Regional Anesthesia and Pain Medicine antithrombotic
+  therapy guidelines, fifth edition (2025).
+- Non-invasive ventilation and high-flow oxygen pathway — **Drafted**
+  `CON:non-invasive-ventilation-and-high-flow-oxygen-pathway`
+  (cross-links `CON:hypercapnic-respiratory-failure` and
+  `CON:acute-respiratory-failure`). Sources: British Thoracic Society
+  and Intensive Care Society acute hypercapnic respiratory failure
+  guideline (2016); European Respiratory Society high-flow nasal
+  cannula guideline (2022).
+- Brain death testing and organ donation pathway — **Drafted**
+  `CON:brain-death-testing-and-organ-donation-pathway`. Sources:
+  Academy of Medical Royal Colleges Code of Practice for the diagnosis
+  and confirmation of death, 2025 update; NICE Clinical Guideline
+  CG135 (2011, updated 2016). United Kingdom framing with an explicit
+  jurisdiction caveat in the definition block.
+
+Drafted so far: 21 of 21. All blocks scope `core`, review
+`needs-review`, no dose quantities. Catalogue duplicate confirmation
+for the possible-duplicate topics remains for Soi Fon QA.

@@ -1,0 +1,100 @@
+{
+ "age_group": "paediatric",
+ "blocks": [
+  {
+   "block_id": "definition",
+   "body": "Routine newborn care is the structured assessment, preventive care and parent education offered to every baby in the first days and weeks of life. It includes a complete examination within seventy-two hours of birth, repeated at six to eight weeks, alongside feeding support, weight and head circumference measurement, vitamin K offer, screening arrangements and clear advice on recognising illness. This pathway covers the well or apparently well newborn; babies who are unwell, preterm or needing neonatal unit care follow specialist pathways in parallel.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "NICE NG194 Postnatal care (2021)",
+    "NHS Newborn and Infant Physical Examination (NIPE) screening programme standards"
+   ],
+   "type": "definition",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "aetiology",
+   "body": "The purpose of routine examination is early detection of congenital and acquired conditions that may not be apparent at birth, including cardiac, hip, eye and testicular abnormalities, as well as feeding difficulty, jaundice, infection and poor weight gain. Risk is higher after preterm birth, complicated delivery, maternal diabetes or infection, and where there is a family history of congenital disease, but most babies examined are healthy and most examinations are normal.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "NICE NG194 Postnatal care (2021)",
+    "NHS Newborn and Infant Physical Examination (NIPE) screening programme standards"
+   ],
+   "type": "aetiology",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "clinical-features",
+   "body": "Assess appearance, colour, breathing, behaviour, activity and posture, then examine head and fontanelles, face, mouth and palate, eyes including red reflex, ears, neck, chest, heart sounds and femoral pulses, abdomen and cord, genitalia and anus, hips, spine, limbs, tone and reflexes. Ask about feeding, urine and stool, sleep position, temperature concerns and parental worries, and review birth history, screening offers and vitamin K given or declined.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "NICE NG194 Postnatal care (2021)",
+    "NHS Newborn and Infant Physical Examination (NIPE) screening programme standards"
+   ],
+   "type": "clinical-features",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "investigations",
+   "body": "Routine care needs few investigations beyond measured weight and head circumference plotted appropriately, documented examination findings, and arrangement of newborn blood spot, hearing and physical examination screening. Pulse oximetry, bilirubin measurement, glucose testing, hip ultrasound or echocardiography are used when examination, risk factors or local programme standards indicate them, rather than for every well baby. Abnormal or uncertain findings need timely repeat examination or referral, not watchful filing.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "NICE NG194 Postnatal care (2021)",
+    "NHS Newborn and Infant Physical Examination (NIPE) screening programme standards",
+    "NHS Newborn Blood Spot Screening Programme standards"
+   ],
+   "type": "investigations",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "treatment",
+   "body": "Support parents with feeding, safe sleep, skin and cord care, bathing, temperature awareness and immunisation planning, and document a clear plan for review and whom to contact with concerns. Offer vitamin K prophylaxis with informed consent and record the route and any refusal or incomplete course for follow-up. Treat or refer specific findings through the relevant pathway; a normal examination does not exclude later illness, so safety-netting advice is part of treatment.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "NICE NG194 Postnatal care (2021)"
+   ],
+   "type": "treatment",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "red-flags",
+   "body": "Seek urgent assessment for poor feeding or lethargy, breathing difficulty or grunting, pale, mottled or blue colour, temperature instability, non-blanching rash, bulging fontanelle, seizures, bilious or projectile vomiting, abdominal distension, no meconium in the first day, markedly reduced urine or stool, worsening jaundice, bleeding or bruising, or parental concern that the baby is seriously unwell. Absence of fever does not exclude serious illness in a newborn.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "NICE NG194 Postnatal care (2021)"
+   ],
+   "type": "red-flags",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "follow-up",
+   "body": "Confirm the six to eight week examination, screening results, weight trajectory, feeding progress and immunisations are completed and recorded, and that referrals for hip, eye, cardiac, hearing or testicular findings have been acted on. Hand over unresolved concerns, vitamin K refusal, safeguarding or social support needs and parental mental health concerns to the general practitioner, health visitor and midwifery team as appropriate, with parents knowing the next contact and route back.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "NICE NG194 Postnatal care (2021)",
+    "NHS Newborn and Infant Physical Examination (NIPE) screening programme standards"
+   ],
+   "type": "follow-up",
+   "updated": "2026-12-16"
+  }
+ ],
+ "cross_links": [
+  "CON:antenatal-care",
+  "CON:vitamin-k-deficiency-bleeding-of-the-newborn",
+  "CON:neonatal-jaundice",
+  "CON:undescended-testis-referral-and-orchidopexy-pathway"
+ ],
+ "id": "CON:routine-newborn-care-and-newborn-examination-pathway",
+ "specialties": [
+  "paediatrics"
+ ],
+ "subspecialty": "neonatology",
+ "version": 1
+}

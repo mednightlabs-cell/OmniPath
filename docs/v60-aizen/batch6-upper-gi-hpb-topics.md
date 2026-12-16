@@ -104,3 +104,32 @@ background, agreement to long term follow-up); BOMSS
 post-bariatric nutritional guidance (annual monitoring and
 lifelong supplementation). Nothing pushed; coordinator pushes
 after approval in Goti 13.
+
+## Tranche update 2026-12-16 (5/10 → 7/10)
+
+Drafted nos. 6–7:
+`CON:oesophagogastric-cancer-staging-and-surgical-decision-pathway`
+(cross-links `CON:esophageal-adenocarcinoma`,
+`CON:esophageal-squamous-cell-carcinoma`,
+`CON:gastric-adenocarcinoma`) and
+`CON:pancreatic-cancer-resectability-and-surgical-pathway`
+(cross-links `CON:pancreatic-ductal-adenocarcinoma`,
+`CON:ampullary-carcinoma`,
+`CON:acute-cholangitis-recognition-and-biliary-drainage-pathway`)
+— in `files/part-b/`, specialties `["surgery"]`, subspecialty
+`upper-gi-hpb-surgery`, age_group `adult`, 7 core blocks each,
+every block sourced + needs-review + updated 2026-12-16, no dose
+quantities.
+
+Sources verified by web search 2026-12-16: NICE NG83
+Oesophago-gastric cancer: assessment and management in adults
+(2018, updated 2023 — PET-CT for radical oesophageal/junctional
+tumours, staging laparoscopy in potentially curable gastric
+cancer, selective endoscopic ultrasound, specialist surgical
+units); NICE NG85 Pancreatic cancer in adults: diagnosis and
+management (2018 — pancreatic protocol CT before biliary
+drainage, specialist MDT, resection rather than routine
+preoperative drainage in fit resectable disease). **Correction:**
+the pancreatic guideline is NG85, not NG104 as listed under
+no. 7 above. Nothing pushed; coordinator pushes after approval
+in Goti 13.

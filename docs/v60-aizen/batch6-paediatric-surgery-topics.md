@@ -124,3 +124,30 @@ care, home parenteral nutrition, lengthening surgery for dilated
 segments); ESPGHAN/ESPEN/ESPR/CSPEN paediatric parenteral
 nutrition guidelines (2018). Nothing pushed; coordinator pushes
 after approval in Goti 13.
+
+## Tranche update 2026-12-16 (5/11 → 7/11)
+
+Drafted nos. 5–6:
+`CON:ovarian-torsion-in-children-and-adolescents-pathway`
+(cross-links `CON:appendicitis`, `CON:acute-abdomen`) and
+`CON:hydrocele-in-children-assessment-pathway`
+(cross-links `CON:inguinal-hernia`,
+`CON:acute-scrotum-in-children-assessment-pathway`,
+`CON:undescended-testis-referral-and-orchidopexy-pathway`)
+— in `files/part-b/`, specialties `["surgery"]`, subspecialty
+`paediatric-surgery`, age_group `paediatric`, 7 core blocks
+each, every block sourced + needs-review + updated 2026-12-16,
+no dose quantities.
+
+Sources verified by web search 2026-12-16: ACOG Committee
+Opinion No. 783 Adnexal torsion in adolescents (2019,
+reaffirmed 2021, endorsed by NASPAG — no clinical or imaging
+criterion confirms torsion, Doppler flow alone must not guide
+decisions, timely laparoscopy with detorsion and ovarian
+preservation regardless of appearance); EAU Guidelines on
+Paediatric Urology (2025 update), Hydrocele chapter (observe
+most infants for twelve months before considering surgery,
+early surgery if concomitant inguinal hernia or testicular
+pathology suspected, inguinal ligation of patent processus
+vaginalis, no sclerosing agents). Nothing pushed; coordinator
+pushes after approval in Goti 13.

@@ -1,0 +1,109 @@
+{
+ "age_group": "paediatric",
+ "blocks": [
+  {
+   "block_id": "definition",
+   "body": "Newborn screening is the offer of three separate programmes to every eligible baby: blood spot screening for rare serious conditions, hearing screening, and physical examination screening of eyes, heart, hips and, in boys, testes. The programmes run on different timetables, so completing one does not complete the others. Screening identifies babies at higher chance of a condition for diagnostic testing; it is not itself a diagnosis, and informed parental choice applies throughout.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "NICE NG194 Postnatal care (2021)",
+    "NHS Newborn Blood Spot Screening Programme standards",
+    "NHS Newborn Hearing Screening Programme standards",
+    "NHS Newborn and Infant Physical Examination (NIPE) screening programme standards"
+   ],
+   "type": "definition",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "aetiology",
+   "body": "Blood spot screening covers conditions where early treatment improves outcome, including sickle cell disease, cystic fibrosis, congenital hypothyroidism and inherited metabolic diseases on the current programme panel. Hearing screening detects permanent childhood hearing impairment early enough to support language development. Physical examination screening targets congenital cataract, important congenital heart disease, developmental dysplasia of the hip and undescended testes. Panel content and eligibility follow current national programme standards.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "NHS Newborn Blood Spot Screening Programme standards",
+    "NHS Newborn Hearing Screening Programme standards",
+    "NHS Newborn and Infant Physical Examination (NIPE) screening programme standards"
+   ],
+   "type": "aetiology",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "clinical-features",
+   "body": "Most screened babies are well, so the pathway depends on offer, consent discussion, correct timing, accurate identification and failsafe tracking rather than symptoms. Blood spot sampling is usually on day five, hearing screening in the first weeks, and physical examination within seventy-two hours and again at six to eight weeks. Record declines, missed appointments, transfers between services and babies in neonatal units, who may need adapted timing.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "NICE NG194 Postnatal care (2021)",
+    "NHS Newborn Blood Spot Screening Programme standards",
+    "NHS Newborn Hearing Screening Programme standards",
+    "NHS Newborn and Infant Physical Examination (NIPE) screening programme standards"
+   ],
+   "type": "clinical-features",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "investigations",
+   "body": "A screen-positive or incomplete result leads to programme-specific diagnostic assessment: repeat or confirmatory laboratory testing and specialist referral for blood spot conditions, audiology assessment after no clear hearing response, and ophthalmology, cardiology, hip imaging or surgical referral after physical examination findings. Use correct baby identification, sample quality and contact details at every step, because an inadequate sample or wrong address can delay treatment as surely as a missed test.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "NHS Newborn Blood Spot Screening Programme standards",
+    "NHS Newborn Hearing Screening Programme standards",
+    "NHS Newborn and Infant Physical Examination (NIPE) screening programme standards"
+   ],
+   "type": "investigations",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "treatment",
+   "body": "Treatment follows confirmed diagnosis through the relevant specialist service, such as metabolic, endocrine, respiratory, haematology, audiology or surgical care, with parents given a named contact and written information. While results are awaited, explain what screening can and cannot exclude, avoid false reassurance, and give clear advice on symptoms needing urgent care. Declined screening should be documented respectfully, with the offer revisited where programme standards allow.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "NICE NG194 Postnatal care (2021)",
+    "NHS Newborn Blood Spot Screening Programme standards",
+    "NHS Newborn Hearing Screening Programme standards"
+   ],
+   "type": "treatment",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "red-flags",
+   "body": "Escalate promptly any baby with symptoms suggesting a screened condition before results return, including poor feeding, lethargy, vomiting, breathing difficulty, cyanosis, poor perfusion, seizures, prolonged jaundice or failure to pass meconium. A screen-negative result must not delay assessment of an unwell baby. Urgent programme failsafe action is also needed for missing results, inadequate samples without repeat, uncontactable families after a positive screen, or referrals not received.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "NICE NG194 Postnatal care (2021)",
+    "NHS Newborn Blood Spot Screening Programme standards"
+   ],
+   "type": "red-flags",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "follow-up",
+   "body": "Close the loop for every baby: confirm each programme was offered, completed or declined, results were received and communicated, and diagnostic referrals were attended. Record outcomes in the child health record and summary care information shared with the general practitioner and health visitor. Audit missed, late and incomplete screens locally, especially after transfer, discharge from neonatal care, home birth or movement between areas, so no baby depends on parental chasing alone.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "NHS Newborn Blood Spot Screening Programme standards",
+    "NHS Newborn Hearing Screening Programme standards",
+    "NHS Newborn and Infant Physical Examination (NIPE) screening programme standards"
+   ],
+   "type": "follow-up",
+   "updated": "2026-12-16"
+  }
+ ],
+ "cross_links": [
+  "CON:cystic-fibrosis",
+  "CON:sickle-cell-disease",
+  "CON:phenylketonuria",
+  "CON:undescended-testis-referral-and-orchidopexy-pathway"
+ ],
+ "id": "CON:newborn-screening-pathway",
+ "specialties": [
+  "paediatrics"
+ ],
+ "subspecialty": "neonatology",
+ "version": 1
+}
