@@ -1,9 +1,13 @@
 # Batch 8 catalogue cross-link mapping (Soi Fon QA condition, 78caa8db7c)
 
-Batch 8 (30 entries, 254 total) carries 108 cross_links: 54 resolve inside part-b,
-54 point at 42 unique existing catalogue entities (listed below). Every slug was
+Batch 8 (30 entries, 254 total) carries 108 cross_links: as merged to main
+(4c966992) 53 resolve inside part-b and 55 point at 43 unique existing
+catalogue entities (listed below; the 43rd, CON:pelvic-organ-prolapse, was
+retargeted at merge from a part-b slug — post-merge QA condition, soifon
+3bc0df4). Every slug was
 verified 2026-12-16 against main (42e445f) catalogue: 4,176 entities across
-data-src/json/*.json, matched by slugified entity name. All 42 exist; no slug
+data-src/json/*.json, matched by slugified entity name (pelvic-organ-prolapse
+re-verified 2026-12-16 against main 4c966992 Female.json). All 43 exist; no slug
 changes needed. Five catalogue names carry a parenthetical suffix
 (acute-lymphoblastic-leukemia, cholelithiasis, intracranial-hypertension,
 subarachnoid-hemorrhage, arteriovenous-malformation) — slug is the base name.
@@ -46,6 +50,7 @@ batch9 neonatology list added (docs/v60-aizen/).
 | CON:meningioma | V47-meningioma | Meningioma | CNS.json | postoperative-cerebrospinal-fluid-leak-assessment-pathway |
 | CON:obstetric-anal-sphincter-injury | EXP7-obstetric-anal-sphincter-injury | Obstetric anal sphincter injury | Female.json | faecal-incontinence-assessment-and-stepped-management-pathway |
 | CON:pancreatic-ductal-adenocarcinoma | gastro63 | Pancreatic Ductal Adenocarcinoma | GIT.json | pancreatic-cyst-and-intraductal-papillary-mucinous-neoplasm-surveillance-and-surgical-referral-pathway |
+| CON:pelvic-organ-prolapse | V45-pelvic-organ-prolapse | Pelvic organ prolapse | Female.json | obstructed-defecation-and-pelvic-floor-dyssynergia-pathway (retargeted at merge 4c966992 from CON:pelvic-organ-prolapse-assessment-and-management) |
 | CON:perianal-crohn-disease | EXP8-perianal-crohn-disease, EXP8-perianal-crohn-disease-PAEDS | Perianal Crohn disease | GIT.json | crohn-disease-surgical-decision-and-optimisation-pathway |
 | CON:peripheral-arterial-disease | V45-peripheral-arterial-disease | Peripheral arterial disease | Cardio.json | major-lower-limb-amputation-decision-and-rehabilitation-pathway |
 | CON:post-intubation-tracheal-stenosis | EXP8-post-intubation-tracheal-stenosis, EXP8-post-intubation-tracheal-stenosis-PAEDS | Post-intubation tracheal stenosis | ENT.json | tracheostomy-care-and-weaning-in-critical-care |

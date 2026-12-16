@@ -1,0 +1,32 @@
+{
+  "entity_id": "CON:menopause",
+  "entity_name": "Menopause",
+  "folded_topic": "vasomotor-symptoms-of-menopause",
+  "handling": "scoped-blocks",
+  "folding": "Soi Fon slug check 2026-12-16: vasomotor-symptoms-of-menopause folds as scoped blocks inside CON:menopause, not a standalone entry; cross-link CON:non-hormonal-treatment-of-vasomotor-symptoms and CON:hormone-replacement-therapy. QA f0e678fc: was a mention only, now scoped blocks. No entry created/deleted/merged; needs-review retained.",
+  "blocks": [
+    {
+      "block_id": "vasomotor-symptoms-assessment",
+      "type": "clinical-features",
+      "scope": "specialty",
+      "body": "Vasomotor symptoms are hot flushes and night sweats arising from oestrogen withdrawal narrowing the hypothalamic thermoregulatory zone. Assess frequency, severity, triggers, sleep and mood impact, and effect on work and daily life; diagnosis is clinical in the menopause transition or after menopause and hormone tests are not used to grade severity. Consider other causes of flushing or sweating (for example thyroid disease, infection, malignancy or medicines) where the pattern is atypical, and review cardiovascular and bone health alongside symptom control.",
+      "sources": [
+        "NICE NG23 Menopause: identification and management (published 2015, updated 2026)"
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-16"
+    },
+    {
+      "block_id": "vasomotor-symptoms-treatment",
+      "type": "treatment",
+      "scope": "specialty",
+      "body": "Offer hormone replacement therapy for vasomotor symptoms after individualised discussion of benefits and risks (combined oestrogen-progestogen with a uterus, oestrogen-only after total hysterectomy; oral versus transdermal route by risk and preference), and offer menopause-specific cognitive behavioural therapy alongside or instead. Where HRT is declined or contraindicated, use the non-hormonal options in the cross-linked entry. No doses are stated here; verify preparations against current guidance and the BNF, and review response and bleeding pattern after starting or changing therapy.",
+      "sources": [
+        "NICE NG23 Menopause: identification and management (published 2015, updated 2026)",
+        "BNF: hormone replacement therapy monographs (accessed December 2026; verify preparation, eligibility and duration before publication)"
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-16"
+    }
+  ]
+}
