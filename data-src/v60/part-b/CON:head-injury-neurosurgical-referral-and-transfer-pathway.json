@@ -1,102 +1,102 @@
 {
-  "age_group": "adult",
-  "blocks": [
-    {
-      "block_id": "definition",
-      "body": "This pathway covers adults with head injury whose assessment, imaging or course raises the question of neurosurgical referral, admission or transfer. It sits alongside resuscitation and the existing traumatic brain injury entry and does not replace emergency department assessment. Children have separate imaging thresholds in NICE NG232 and need age-specific assessment.",
-      "review": "needs-review",
-      "scope": "core",
-      "sources": [
-        "NICE NG232 Head injury: assessment and early management (2023)",
-        "SBNS guidance on head injury referral and transfer"
-      ],
-      "type": "definition",
-      "updated": "2026-12-16"
-    },
-    {
-      "block_id": "aetiology",
-      "body": "Injury may be closed or penetrating and may cause intracranial bleeding, contusion, skull fracture or raised intracranial pressure. Risk is higher with reduced consciousness, focal neurology, seizure, vomiting, suspected skull fracture, dangerous mechanism, older age, and anticoagulant or antiplatelet treatment other than aspirin alone.",
-      "review": "needs-review",
-      "scope": "core",
-      "sources": [
-        "NICE NG232 Head injury: assessment and early management (2023)",
-        "SBNS guidance on head injury referral and transfer"
-      ],
-      "type": "aetiology",
-      "updated": "2026-12-16"
-    },
-    {
-      "block_id": "clinical-features",
-      "body": "Assess airway, breathing and circulation first, then Glasgow Coma Scale, pupils, focal neurology, seizure activity, vomiting, signs of basal skull fracture such as bruising around the eyes or behind the ear or clear fluid from the ear or nose, and associated cervical spine or other injuries. Record mechanism, loss of consciousness, amnesia, medicines affecting clotting, and change over time.",
-      "review": "needs-review",
-      "scope": "core",
-      "sources": [
-        "NICE NG232 Head injury: assessment and early management (2023)",
-        "SBNS guidance on head injury referral and transfer"
-      ],
-      "type": "clinical-features",
-      "updated": "2026-12-16"
-    },
-    {
-      "block_id": "investigations",
-      "body": "CT head is the primary investigation for suspected clinically important traumatic brain injury and should be done within one hour where NICE NG232 high-risk features are present, and within eight hours for the defined lower-risk and anticoagulant or antiplatelet groups. Consider CT cervical spine where guideline criteria are met. MRI is not the primary acute investigation. Discuss abnormal imaging or clinical concern directly with the neurosurgical service and share images promptly.",
-      "review": "needs-review",
-      "scope": "core",
-      "sources": [
-        "NICE NG232 Head injury: assessment and early management (2023)",
-        "SBNS guidance on head injury referral and transfer"
-      ],
-      "type": "investigations",
-      "updated": "2026-12-16"
-    },
-    {
-      "block_id": "treatment",
-      "body": "Stabilise before and during transfer, protect the airway where consciousness is impaired, treat seizures and correct reversible contributors to secondary brain injury, and follow specialist advice on reversal of anticoagulation, tranexamic acid where guideline criteria are met, admission, observation and repeat imaging. Operative options such as evacuation of a haematoma or decompressive surgery are decided by the neurosurgical team with critical care. No drug doses are stated here.",
-      "review": "needs-review",
-      "scope": "core",
-      "sources": [
-        "NICE NG232 Head injury: assessment and early management (2023)",
-        "SBNS guidance on head injury referral and transfer"
-      ],
-      "type": "treatment",
-      "updated": "2026-12-16"
-    },
-    {
-      "block_id": "red-flags",
-      "body": "Escalate immediately for falling Glasgow Coma Scale, unequal or unreactive pupils, new focal weakness, post-traumatic seizure, repeated vomiting, severe or worsening headache, clear fluid leak, open or depressed skull fracture, or deterioration during observation or transfer.",
-      "review": "needs-review",
-      "scope": "core",
-      "sources": [
-        "NICE NG232 Head injury: assessment and early management (2023)",
-        "SBNS guidance on head injury referral and transfer"
-      ],
-      "type": "red-flags",
-      "updated": "2026-12-16"
-    },
-    {
-      "block_id": "follow-up",
-      "body": "Before discharge give written head injury advice, arrange follow-up where imaging was abnormal or symptoms persist, and consider later pituitary dysfunction after head injury where symptoms suggest it. Rehabilitation, neuropsychology and return to work, driving and sport advice should be arranged according to recovery and local rules.",
-      "review": "needs-review",
-      "scope": "core",
-      "sources": [
-        "NICE NG232 Head injury: assessment and early management (2023)",
-        "SBNS guidance on head injury referral and transfer"
-      ],
-      "type": "follow-up",
-      "updated": "2026-12-16"
-    }
-  ],
-  "cross_links": [
-    "CON:traumatic-brain-injury",
-    "CON:chronic-subdural-haematoma",
-    "CON:subdural-hematoma",
-    "CON:depressed-skull-fracture",
-    "CON:basal-skull-fracture"
-  ],
-  "id": "CON:head-injury-neurosurgical-referral-and-transfer-pathway",
-  "specialties": [
-    "surgery"
-  ],
-  "subspecialty": "neurosurgery",
-  "version": 1
+ "age_group": "adult",
+ "blocks": [
+  {
+   "block_id": "definition",
+   "body": "This pathway covers adults with head injury whose assessment, imaging or course raises the question of neurosurgical referral, admission or transfer. It sits alongside resuscitation and the existing traumatic brain injury entry and does not replace emergency department assessment. Children have separate imaging thresholds in NICE NG232 and need age-specific assessment.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "NICE NG232 Head injury: assessment and early management (2023)",
+    "Society of British Neurological Surgeons Care Quality Statement (2015); Association of Anaesthetists (2019) Guidelines for safe transfer of the brain-injured patient"
+   ],
+   "type": "definition",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "aetiology",
+   "body": "Injury may be closed or penetrating and may cause intracranial bleeding, contusion, skull fracture or raised intracranial pressure. Risk is higher with reduced consciousness, focal neurology, seizure, vomiting, suspected skull fracture, dangerous mechanism, older age, and anticoagulant or antiplatelet treatment other than aspirin alone.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "NICE NG232 Head injury: assessment and early management (2023)",
+    "Society of British Neurological Surgeons Care Quality Statement (2015); Association of Anaesthetists (2019) Guidelines for safe transfer of the brain-injured patient"
+   ],
+   "type": "aetiology",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "clinical-features",
+   "body": "Assess airway, breathing and circulation first, then Glasgow Coma Scale, pupils, focal neurology, seizure activity, vomiting, signs of basal skull fracture such as bruising around the eyes or behind the ear or clear fluid from the ear or nose, and associated cervical spine or other injuries. Record mechanism, loss of consciousness, amnesia, medicines affecting clotting, and change over time.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "NICE NG232 Head injury: assessment and early management (2023)",
+    "Society of British Neurological Surgeons Care Quality Statement (2015); Association of Anaesthetists (2019) Guidelines for safe transfer of the brain-injured patient"
+   ],
+   "type": "clinical-features",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "investigations",
+   "body": "CT head is the primary investigation for suspected clinically important traumatic brain injury and should be done within one hour where NICE NG232 high-risk features are present, and within eight hours for the defined lower-risk and anticoagulant or antiplatelet groups. Consider CT cervical spine where guideline criteria are met. MRI is not the primary acute investigation. Discuss abnormal imaging or clinical concern directly with the neurosurgical service and share images promptly.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "NICE NG232 Head injury: assessment and early management (2023)",
+    "Society of British Neurological Surgeons Care Quality Statement (2015); Association of Anaesthetists (2019) Guidelines for safe transfer of the brain-injured patient"
+   ],
+   "type": "investigations",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "treatment",
+   "body": "Stabilise before and during transfer, protect the airway where consciousness is impaired, treat seizures and correct reversible contributors to secondary brain injury, and follow specialist advice on reversal of anticoagulation, tranexamic acid where guideline criteria are met, admission, observation and repeat imaging. Operative options such as evacuation of a haematoma or decompressive surgery are decided by the neurosurgical team with critical care. No drug doses are stated here.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "NICE NG232 Head injury: assessment and early management (2023)",
+    "Society of British Neurological Surgeons Care Quality Statement (2015); Association of Anaesthetists (2019) Guidelines for safe transfer of the brain-injured patient"
+   ],
+   "type": "treatment",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "red-flags",
+   "body": "Escalate immediately for falling Glasgow Coma Scale, unequal or unreactive pupils, new focal weakness, post-traumatic seizure, repeated vomiting, severe or worsening headache, clear fluid leak, open or depressed skull fracture, or deterioration during observation or transfer.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "NICE NG232 Head injury: assessment and early management (2023)",
+    "Society of British Neurological Surgeons Care Quality Statement (2015); Association of Anaesthetists (2019) Guidelines for safe transfer of the brain-injured patient"
+   ],
+   "type": "red-flags",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "follow-up",
+   "body": "Before discharge give written head injury advice, arrange follow-up where imaging was abnormal or symptoms persist, and consider later pituitary dysfunction after head injury where symptoms suggest it. Rehabilitation, neuropsychology and return to work, driving and sport advice should be arranged according to recovery and local rules.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "NICE NG232 Head injury: assessment and early management (2023)",
+    "Society of British Neurological Surgeons Care Quality Statement (2015); Association of Anaesthetists (2019) Guidelines for safe transfer of the brain-injured patient"
+   ],
+   "type": "follow-up",
+   "updated": "2026-12-16"
+  }
+ ],
+ "cross_links": [
+  "CON:traumatic-brain-injury",
+  "CON:chronic-subdural-haematoma",
+  "CON:subdural-hematoma",
+  "CON:depressed-skull-fracture",
+  "CON:basal-skull-fracture"
+ ],
+ "id": "CON:head-injury-neurosurgical-referral-and-transfer-pathway",
+ "specialties": [
+  "surgery"
+ ],
+ "subspecialty": "neurosurgery",
+ "version": 1
 }

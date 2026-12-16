@@ -1,1 +1,102 @@
-{"age_group": "adult", "blocks": [{"block_id": "definition", "body": "Ventilator-associated pneumonia is pneumonia that develops in a patient receiving invasive mechanical ventilation, typically more than forty-eight hours after tracheal intubation. The prevention bundle is the set of daily practices that reduce aspiration of colonised secretions and shorten the duration of ventilation.", "review": "needs-review", "scope": "core", "sources": ["Intensive Care Society recommended bundle of interventions for the prevention of ventilator-associated pneumonia, Journal of the Intensive Care Society (2016)", "SHEA, IDSA and APIC practice recommendations for prevention of ventilator-associated pneumonia update (2022)"], "type": "definition", "updated": "2026-12-16"}, {"block_id": "aetiology", "body": "The endotracheal tube bypasses airway defences, secretions pool above the cuff and leak into the lower airway, and oral and gastric colonisation, supine positioning, deep sedation and prolonged ventilation all increase risk. Reintubation and transport out of intensive care add further risk.", "review": "needs-review", "scope": "core", "sources": ["Intensive Care Society recommended bundle of interventions for the prevention of ventilator-associated pneumonia, Journal of the Intensive Care Society (2016)", "SHEA, IDSA and APIC practice recommendations for prevention of ventilator-associated pneumonia update (2022)"], "type": "aetiology", "updated": "2026-12-16"}, {"block_id": "clinical-features", "body": "Suspect ventilator-associated pneumonia with new or worsening fever, purulent secretions, rising oxygen or ventilator requirements, new infiltrates on chest imaging and rising inflammatory markers. These features overlap with other causes of deterioration in critical illness, so assessment must also consider atelectasis, pulmonary oedema, effusion and extrapulmonary infection.", "review": "needs-review", "scope": "core", "sources": ["Intensive Care Society recommended bundle of interventions for the prevention of ventilator-associated pneumonia, Journal of the Intensive Care Society (2016)", "SHEA, IDSA and APIC practice recommendations for prevention of ventilator-associated pneumonia update (2022)"], "type": "clinical-features", "updated": "2026-12-16"}, {"block_id": "investigations", "body": "Obtain respiratory tract samples for culture before starting or changing antibiotics where this does not delay treatment, together with blood cultures, chest imaging and blood gas analysis. Review ventilator settings, fluid balance and sedation level, and audit daily compliance with each bundle element.", "review": "needs-review", "scope": "core", "sources": ["Intensive Care Society recommended bundle of interventions for the prevention of ventilator-associated pneumonia, Journal of the Intensive Care Society (2016)", "SHEA, IDSA and APIC practice recommendations for prevention of ventilator-associated pneumonia update (2022)"], "type": "investigations", "updated": "2026-12-16"}, {"block_id": "treatment", "body": "Apply the bundle every day: elevate the head of the bed to between thirty and forty-five degrees unless contraindicated, use daily sedation interruption paired with a spontaneous breathing trial, provide oral care with toothbrushing, drain subglottic secretions where the tube allows, maintain cuff pressure in the recommended range, change ventilator circuits only when soiled or malfunctioning, and mobilise early. Avoid intubation where non-invasive respiratory support is safe, prefer agents and protocols that minimise sedation, and start enteral nutrition early where the gut can be used. Treat established pneumonia with antimicrobial therapy guided by local policy and culture results, with review and de-escalation.", "review": "needs-review", "scope": "core", "sources": ["Intensive Care Society recommended bundle of interventions for the prevention of ventilator-associated pneumonia, Journal of the Intensive Care Society (2016)", "SHEA, IDSA and APIC practice recommendations for prevention of ventilator-associated pneumonia update (2022)"], "type": "treatment", "updated": "2026-12-16"}, {"block_id": "red-flags", "body": "Escalate urgently for worsening hypoxaemia despite increased inspired oxygen, new hypotension or rising vasopressor requirement, copious purulent secretions with airway obstruction, or failure to improve after treatment has begun. These features suggest severe pneumonia, sepsis or an alternative diagnosis requiring senior critical care review.", "review": "needs-review", "scope": "core", "sources": ["Intensive Care Society recommended bundle of interventions for the prevention of ventilator-associated pneumonia, Journal of the Intensive Care Society (2016)", "SHEA, IDSA and APIC practice recommendations for prevention of ventilator-associated pneumonia update (2022)"], "type": "red-flags", "updated": "2026-12-16"}, {"block_id": "follow-up", "body": "Review bundle compliance, sedation targets, readiness for extubation and antimicrobial therapy on every ward round, and record ventilator days and pneumonia episodes for unit surveillance. After extubation, monitor for post-extubation stridor and respiratory failure, and include the episode in rehabilitation and follow-up planning.", "review": "needs-review", "scope": "core", "sources": ["Intensive Care Society recommended bundle of interventions for the prevention of ventilator-associated pneumonia, Journal of the Intensive Care Society (2016)", "SHEA, IDSA and APIC practice recommendations for prevention of ventilator-associated pneumonia update (2022)"], "type": "follow-up", "updated": "2026-12-16"}], "cross_links": ["CON:acute-respiratory-failure", "CON:acute-respiratory-distress-syndrome", "CON:sepsis", "CON:post-intubation-tracheal-stenosis"], "id": "CON:ventilator-associated-pneumonia-prevention-bundle", "specialties": ["surgery"], "subspecialty": "anaesthesia", "version": 1}
+{
+ "age_group": "adult",
+ "blocks": [
+  {
+   "block_id": "definition",
+   "body": "Ventilator-associated pneumonia is pneumonia that develops in a patient receiving invasive mechanical ventilation, typically more than forty-eight hours after tracheal intubation. The prevention bundle is the set of daily practices that reduce aspiration of colonised secretions and shorten the duration of ventilation.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "Intensive Care Society recommended bundle of interventions for the prevention of ventilator-associated pneumonia, Journal of the Intensive Care Society (2016)",
+    "SHEA, IDSA and APIC practice recommendations for prevention of ventilator-associated pneumonia update (2022)"
+   ],
+   "type": "definition",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "aetiology",
+   "body": "The endotracheal tube bypasses airway defences, secretions pool above the cuff and leak into the lower airway, and oral and gastric colonisation, supine positioning, deep sedation and prolonged ventilation all increase risk. Reintubation and transport out of intensive care add further risk.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "Intensive Care Society recommended bundle of interventions for the prevention of ventilator-associated pneumonia, Journal of the Intensive Care Society (2016)",
+    "SHEA, IDSA and APIC practice recommendations for prevention of ventilator-associated pneumonia update (2022)"
+   ],
+   "type": "aetiology",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "clinical-features",
+   "body": "Suspect ventilator-associated pneumonia with new or worsening fever, purulent secretions, rising oxygen or ventilator requirements, new infiltrates on chest imaging and rising inflammatory markers. These features overlap with other causes of deterioration in critical illness, so assessment must also consider atelectasis, pulmonary oedema, effusion and extrapulmonary infection.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "Intensive Care Society recommended bundle of interventions for the prevention of ventilator-associated pneumonia, Journal of the Intensive Care Society (2016)",
+    "SHEA, IDSA and APIC practice recommendations for prevention of ventilator-associated pneumonia update (2022)"
+   ],
+   "type": "clinical-features",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "investigations",
+   "body": "Obtain respiratory tract samples for culture before starting or changing antibiotics where this does not delay treatment, together with blood cultures, chest imaging and blood gas analysis. Review ventilator settings, fluid balance and sedation level, and audit daily compliance with each bundle element.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "Intensive Care Society recommended bundle of interventions for the prevention of ventilator-associated pneumonia, Journal of the Intensive Care Society (2016)",
+    "SHEA, IDSA and APIC practice recommendations for prevention of ventilator-associated pneumonia update (2022)"
+   ],
+   "type": "investigations",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "treatment",
+   "body": "Apply the bundle every day: elevate the head of the bed to between thirty and forty-five degrees unless contraindicated, use daily sedation interruption paired with a spontaneous breathing trial, provide oral care with toothbrushing, drain subglottic secretions where the tube allows, maintain cuff pressure in the recommended range, change ventilator circuits only when soiled or malfunctioning, and mobilise early. Avoid intubation where non-invasive respiratory support is safe, prefer agents and protocols that minimise sedation, and start enteral nutrition early where the gut can be used. Treat established pneumonia with antimicrobial therapy guided by local policy and culture results, with review and de-escalation.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "Intensive Care Society recommended bundle of interventions for the prevention of ventilator-associated pneumonia, Journal of the Intensive Care Society (2016)",
+    "SHEA, IDSA and APIC practice recommendations for prevention of ventilator-associated pneumonia update (2022)"
+   ],
+   "type": "treatment",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "red-flags",
+   "body": "Escalate urgently for worsening hypoxaemia despite increased inspired oxygen, new hypotension or rising vasopressor requirement, copious purulent secretions with airway obstruction, or failure to improve after treatment has begun. These features suggest severe pneumonia, sepsis or an alternative diagnosis requiring senior critical care review.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "Intensive Care Society recommended bundle of interventions for the prevention of ventilator-associated pneumonia, Journal of the Intensive Care Society (2016)",
+    "SHEA, IDSA and APIC practice recommendations for prevention of ventilator-associated pneumonia update (2022)"
+   ],
+   "type": "red-flags",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "follow-up",
+   "body": "Review bundle compliance, sedation targets, readiness for extubation and antimicrobial therapy on every ward round, and record ventilator days and pneumonia episodes for unit surveillance. After extubation, monitor for post-extubation stridor and respiratory failure, and include the episode in rehabilitation and follow-up planning.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "Intensive Care Society recommended bundle of interventions for the prevention of ventilator-associated pneumonia, Journal of the Intensive Care Society (2016)",
+    "SHEA, IDSA and APIC practice recommendations for prevention of ventilator-associated pneumonia update (2022)"
+   ],
+   "type": "follow-up",
+   "updated": "2026-12-16"
+  }
+ ],
+ "cross_links": [
+  "CON:acute-respiratory-failure",
+  "CON:acute-respiratory-distress-syndrome",
+  "CON:sepsis",
+  "CON:post-intubation-tracheal-stenosis",
+  "CON:post-intensive-care-syndrome-and-rehabilitation-pathway"
+ ],
+ "id": "CON:ventilator-associated-pneumonia-prevention-bundle",
+ "specialties": [
+  "surgery"
+ ],
+ "subspecialty": "anaesthesia",
+ "version": 1
+}
