@@ -1,6 +1,6 @@
 # QA — Aizen final 47 fix (7080c9cd)
 
-**Verdict: PASS WITH CONDITIONS** — both source-dating conditions from 1af73a91 QA are closed; merge after CI verify succeeds.
+**Verdict: PASS** — both source-dating conditions from 1af73a91 QA are closed and CI verify succeeded; ready for Yamamoto merge.
 
 - Commit 7080c9cd (parent 1af73a91), branch head aizen/v60-drafts confirmed; main still 56c84bd3 (part-b 394).
 - Compare vs parent: exactly 2 files modified, source lines only (7+7 per file), no body changes, no new entries. Branch part-b remains 478.
@@ -9,5 +9,5 @@
 - Both files: 7 blocks each, all needs-review, no doses introduced.
 
 Conditions:
-1. CI verify on 7080c9cd still in_progress at QA time — must complete success before merge.
+1. CI verify on 7080c9cd: completed, success (re-checked 2026-12-16 21:57 CAT).
 2. Merge sequence unchanged: Batch 48 (b3fb9d0f) then final 47 (7080c9cd) → 394 + 48 + 47 = 489; preserve needs-review, confirm 489 count at integration.
