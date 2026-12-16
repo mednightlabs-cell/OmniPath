@@ -151,3 +151,47 @@ resuscitation and support of transition guidelines
 Newborn and Infant Physical Examination screening
 programme standards. Nothing pushed; coordinator
 pushes after approval in Goti 13.
+
+## Tranche update 2026-12-16 (6/11 → 11/11, Batch 10 tranche D)
+
+Drafted nos. 7–11, completing neonatology:
+`CON:newborn-transition-and-life-support-at-birth-pathway`
+(cross-links `CON:birth-asphyxia`,
+`CON:respiratory-distress-syndrome-of-the-newborn`,
+`CON:thermoregulation-and-hypothermia-in-the-newborn-pathway`,
+`CON:routine-newborn-care-and-newborn-examination-pathway`),
+`CON:preterm-neonatal-unit-admission-family-integrated-care-and-discharge-planning-pathway`
+(cross-links `CON:preterm-labour`,
+`CON:neonatal-feeding-growth-and-parenteral-nutrition-pathway`,
+`CON:routine-newborn-care-and-newborn-examination-pathway`),
+`CON:retinopathy-of-prematurity-screening-and-referral-pathway`
+(cross-links `CON:retinopathy-of-prematurity`,
+`CON:newborn-screening-pathway`),
+`CON:patent-ductus-arteriosus-assessment-pathway-in-the-preterm-infant`
+(cross-links `CON:patent-ductus-arteriosus`,
+`CON:respiratory-distress-syndrome-of-the-newborn`),
+`CON:neonatal-pain-procedural-comfort-and-developmental-care-pathway`
+(cross-links `CON:routine-newborn-care-and-newborn-examination-pathway`,
+`CON:neonatal-feeding-growth-and-parenteral-nutrition-pathway`)
+— in `files/part-b/`, specialties `["paediatrics"]`,
+subspecialty `neonatology`, age_group `paediatric`,
+version 1, 7 core blocks each, every block sourced +
+needs-review + scope core + updated 2026-12-16,
+60–90 words per block, no dose quantities, no editorial
+comment. No sepsis content in this tranche, so
+NG253/NG254/NG255 not cited; NG51 not used.
+
+Sources verified by web search 2026-12-16: Resuscitation
+Council UK newborn resuscitation and support of
+transition guidelines (2025); BAPM Family Integrated
+Care Framework for Practice (2021); RCPCH UK Screening
+of Retinopathy of Prematurity Guideline (2022, revised
+October 2024, with Royal College of Ophthalmologists
+and BAPM — screening before 31 weeks or below 1501 g,
+consider at 31 weeks); AAP Committee on Fetus and
+Newborn, Patent Ductus Arteriosus in Preterm Infants,
+Pediatrics (2025, conservative/selective management);
+BAPM Management of Neonatal Pain Framework for
+Practice (2025); NICE NG194 (2021); NICE NG72 (2017).
+Nothing pushed; coordinator pushes after approval in
+Goti 13.

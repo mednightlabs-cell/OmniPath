@@ -151,3 +151,63 @@ early surgery if concomitant inguinal hernia or testicular
 pathology suspected, inguinal ligation of patent processus
 vaginalis, no sclerosing agents). Nothing pushed; coordinator
 pushes after approval in Goti 13.
+
+## Tranche update 2026-12-16 (Batch 10 tranche D, no. 11)
+
+Drafted no. 11, the last topic in list order (tranche C
+takes the earlier remaining topics):
+`CON:paediatric-solid-organ-injury-non-operative-management-pathway`
+(cross-links `CON:abdominal-trauma`, `CON:splenic-rupture`)
+— in `files/part-b/`, specialties `["surgery"]`,
+subspecialty `paediatric-surgery`, age_group
+`paediatric`, version 1, 7 core blocks, every block
+sourced + needs-review + scope core + updated
+2026-12-16, 60–90 words per block, no dose quantities.
+
+Sources verified by web search 2026-12-16: APSA
+Updated guidelines for the management of blunt liver
+and spleen injuries, Journal of Pediatric Surgery
+(2023 — non-operative management guided by haemodynamic
+status rather than grade, transfusion/angioembolisation/
+operation for ongoing bleeding, discharge on clinical
+condition, follow-up imaging only if symptomatic);
+NICE NG39 Major trauma (2016, updated 2022). Nothing
+pushed; coordinator pushes after approval in Goti 13.
+
+## Tranche update 2026-12-16 — Batch 10 tranche C (nos. 7, 9, 10)
+
+Drafted nos. 7, 9 and 10:
+`CON:thyroglossal-duct-cyst-assessment-and-excision-pathway`
+(cross-links `CON:branchial-cleft-cyst`,
+`CON:thyroid-carcinoma`),
+`CON:necrotising-enterocolitis-surgical-pathway`
+(cross-links
+`CON:short-bowel-syndrome-and-intestinal-failure-in-children-pathway`,
+`CON:neonatal-sepsis`) and
+`CON:anorectal-malformation-and-hirschsprung-disease-bowel-management-and-follow-up-pathway`
+(cross-links `CON:anorectal-malformations`,
+`CON:hirschsprung-disease`,
+`CON:hirschsprung-associated-enterocolitis`) — in
+`files/part-b/`, specialties `["surgery"]`, subspecialty
+`paediatric-surgery`, age_group `paediatric`, version 1, 7
+core blocks each, every block sourced + needs-review + scope
+core + updated 2026-12-16, 60–90 words per block, no dose
+quantities. With no. 11 drafted in parallel (see above), this
+branch reaches **11/11, complete**. Pathway framing only; the
+bowel-management entry is scoped follow-up and does not
+duplicate the anorectal malformation, Hirschsprung disease or
+Hirschsprung-associated enterocolitis entities.
+
+Sources verified by web search 2026-12-16: Amos & Sutton,
+Thyroglossal Duct Cyst, StatPearls updated 2025 (Sistrunk
+procedure, confirm orthotopic thyroid before excision);
+Downard et al., APSA Outcomes and Clinical Trials Committee
+systematic review of necrotizing enterocolitis treatment,
+J Pediatr Surg 2012 (pneumoperitoneum/deterioration as
+operative indications, drainage versus laparotomy); State of
+the Art Bowel Management for Pediatric Colorectal Problems:
+Anorectal Malformations, Children 2023, and ERNICA guidelines
+for rectosigmoid Hirschsprung's disease, Orphanet J Rare Dis
+2020 (anatomical evaluation, stepwise bowel management,
+enterocolitis vigilance). Nothing pushed; coordinator pushes
+after approval in Goti 13.

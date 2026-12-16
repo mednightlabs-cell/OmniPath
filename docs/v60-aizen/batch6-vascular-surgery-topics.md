@@ -66,7 +66,8 @@ for current edition at QA.
    `CON:endovascular-aneurysm-repair-surveillance-and-endoleak-pathway`.
 5. Iliac artery aneurysm assessment and repair decision pathway —
    **possible-duplicate** (may sit inside an aortic aneurysm
-   entity) — ESVS 2024.
+   entity) — ESVS 2024. **Drafted**
+   `CON:iliac-artery-aneurysm-assessment-and-repair-decision-pathway`.
 
 ## Limb arterial disease (6)
 
@@ -93,10 +94,13 @@ for current edition at QA.
    2019; NICE CG147.
 10. Popliteal artery aneurysm assessment and surveillance —
     **possible-duplicate** (peripheral aneurysm entity may exist
-    elsewhere) — ESVS peripheral arterial guidance.
+    elsewhere) — ESVS peripheral arterial guidance. **Drafted**
+    `CON:popliteal-artery-aneurysm-assessment-and-surveillance-pathway`.
 11. Major lower-limb amputation decision and rehabilitation
     pathway — **likely-new** — Vascular Society service guidance;
-    Global Vascular Guidelines 2019.
+    Global Vascular Guidelines 2019. **Drafted**
+    `CON:major-lower-limb-amputation-decision-and-rehabilitation-pathway`
+    (already in part-b before Batch 10 tranche B; mark reconciled).
 
 ## Venous and lymphatic disease (6)
 
@@ -118,25 +122,31 @@ for current edition at QA.
     `CON:thrombophlebitis-deep-vein-thrombosis`; do not draft until
     that duplicate flag is resolved) — ESVS 2021; NICE NG158.
 16. Hospital-acquired venous thromboembolism prevention pathway —
-    **likely-new** — NICE NG89.
+    **likely-new** — NICE NG89. **Drafted**
+    `CON:hospital-acquired-venous-thromboembolism-prevention-pathway`
+    (already in part-b before Batch 10 tranche B; mark reconciled).
 17. Lymphoedema assessment and management pathway —
     **possible-duplicate** (may exist under oncology or general
     medicine) — ESVS 2022 chronic venous disease context;
-    specialist lymphoedema guidance to confirm at QA.
+    specialist lymphoedema guidance to confirm at QA. **Drafted**
+    `CON:lymphoedema-assessment-and-management-pathway`.
 
 ## Access, graft, trauma and thoracic outlet (3)
 
 18. Dialysis vascular access assessment and surveillance pathway —
     **likely-new** (check renal catalogue for an access entity) —
-    vascular access guidance to confirm at QA.
+    vascular access guidance to confirm at QA. **Drafted**
+    `CON:dialysis-vascular-access-assessment-and-surveillance-pathway`.
 19. Vascular graft and endograft infection recognition pathway —
     **possible-duplicate** (adjacent to re-tag
     `CON:mycotic-aortic-aneurysm`) — ESVS 2024; ESVS vascular graft
-    infection guidance.
+    infection guidance. **Drafted**
+    `CON:vascular-graft-and-endograft-infection-recognition-pathway`.
 20. Thoracic outlet syndrome vascular assessment pathway —
     **possible-duplicate** (may exist under neurology or
     orthopaedics; arterial and venous forms only here) — vascular
-    thoracic outlet guidance to confirm at QA.
+    thoracic outlet guidance to confirm at QA. **Drafted**
+    `CON:thoracic-outlet-syndrome-vascular-assessment-pathway`.
 
 Reserve topics if QA removes any of the 20 as duplicates: vascular
 trauma recognition and damage-control pathway, fibromuscular
@@ -183,3 +193,43 @@ investigations, treatment, red-flags, follow-up), sourced,
 
 Vascular progress after this tranche: 13 of the 20 balanced topics
 drafted, subject to duplicate checks. No doses in any entry.
+
+## Drafted in Batch 10 tranche B (6) — 13/20 to 19/20
+
+Nos. 18 (likely-new, safest first), 5, 10, 17, 19 and 20 above
+(possible-duplicates kept in pathway framing), as JSON in
+`files/part-b/`, each with 7 core blocks (definition, aetiology,
+clinical-features, investigations, treatment, red-flags, follow-up),
+sourced, `needs-review`, updated 2026-12-16:
+
+- No. 18 **Drafted**
+  `CON:dialysis-vascular-access-assessment-and-surveillance-pathway`
+  — ESVS 2018 vascular access; KDOQI 2019 vascular access.
+- No. 5 **Drafted**
+  `CON:iliac-artery-aneurysm-assessment-and-repair-decision-pathway`
+  — ESVS 2024 abdominal aorto-iliac aneurysms; NICE NG156.
+- No. 10 **Drafted**
+  `CON:popliteal-artery-aneurysm-assessment-and-surveillance-pathway`
+  — Society for Vascular Surgery 2022 popliteal artery aneurysms;
+  ESVS 2024 asymptomatic peripheral arterial disease and
+  intermittent claudication.
+- No. 17 **Drafted**
+  `CON:lymphoedema-assessment-and-management-pathway`
+  — International Society of Lymphology 2023 consensus; ESVS 2022
+  chronic venous disease.
+- No. 19 **Drafted**
+  `CON:vascular-graft-and-endograft-infection-recognition-pathway`
+  — ESVS 2020 vascular graft and endograft infections; ESVS 2024
+  abdominal aorto-iliac aneurysms.
+- No. 20 **Drafted**
+  `CON:thoracic-outlet-syndrome-vascular-assessment-pathway`
+  — Society for Vascular Surgery 2016 thoracic outlet syndrome
+  reporting standards; ESVS 2021 venous thrombosis.
+
+Vascular progress after this tranche: 19 of the 20 balanced topics
+drafted, subject to duplicate checks. Remaining: No. 15 superficial
+vein thrombosis only, held until the
+`CON:thrombophlebitis-deep-vein-thrombosis` duplicate flag is
+resolved. Nos. 11 and 16 were already present in part-b (counted in
+the 13/20) and their drafted marks were reconciled in this update.
+No doses in any entry.

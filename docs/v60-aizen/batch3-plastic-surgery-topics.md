@@ -101,10 +101,14 @@ Emergency Medicine, Orthopaedics, Oncology or another system.
     counselling angle. Not drafted.
 23. Aesthetic surgery consent and body dysmorphic disorder screening
     pathway — **likely-new** — RCS/BAPRAS/BAAPS consent standards,
-    psychological screening, cooling-off. Not drafted.
+    psychological screening, cooling-off. **Drafted 2026-12-16**
+    (Batch 10 tranche E) as
+    `CON:aesthetic-surgery-consent-and-body-dysmorphic-disorder-screening-pathway`.
 24. Body contouring after major weight loss counselling —
     **likely-new** — abdominoplasty/body lift eligibility, risks,
-    NHS vs self-funded boundaries. Not drafted.
+    NHS vs self-funded boundaries. **Drafted 2026-12-16**
+    (Batch 10 tranche E) as
+    `CON:body-contouring-after-major-weight-loss-counselling-pathway`.
 25. Gender-affirming chest surgery pathway — **likely-new** —
     referral, assessment, techniques, follow-up; cross-links
     Endocrinology/Psychiatry. Needs placement confirmation.
@@ -125,7 +129,10 @@ Emergency Medicine, Orthopaedics, Oncology or another system.
     entities separate, cross-links Oncology. **Drafted.**
 31. Post-burn scar contracture and reconstructive follow-up pathway
     — **likely-new** — contracture release, splinting, pressure
-    garments, long-term burn follow-up. Not drafted.
+    garments, long-term burn follow-up. **Drafted 2026-12-16**
+    (Batch 10 tranche E) as
+    `CON:post-burn-scar-contracture-and-reconstructive-follow-up-pathway`
+    (age_group `shared`).
 
 **Balanced total: 31** (likely-new 19, possible-duplicate-check-needed 12).
 
@@ -140,7 +147,7 @@ fasciitis as named conditions: assumed already catalogued in a
 Breast reconstruction sits in `breast-surgery`, not here, to avoid
 splitting one entity across two branches.
 
-## Drafted so far (12 of 31 balanced; all needs-review, worklist check pending)
+## Drafted so far (15 of 31 balanced; all needs-review, worklist check pending)
 
 `CON:burns-referral-and-initial-management-pathway` (age_group
 `shared`), `CON:reconstructive-ladder-and-soft-tissue-coverage-options`,
@@ -151,3 +158,18 @@ splitting one entity across two branches.
 `CON:tissue-expansion-counselling-and-pathway`,
 `CON:negative-pressure-wound-therapy-pathway` and
 `CON:suspected-soft-tissue-sarcoma-referral-pathway` (topics 19, 20, 30).
+
+Batch 10 tranche E (2026-12-16): added items 23, 24 and 31 above
+(`CON:aesthetic-surgery-consent-and-body-dysmorphic-disorder-screening-pathway`,
+`CON:body-contouring-after-major-weight-loss-counselling-pathway`,
+`CON:post-burn-scar-contracture-and-reconstructive-follow-up-pathway`)
+— undrafted likely-new topics only, no doses or invented thresholds
+(local body-contouring eligibility left to current local policy).
+Sources verified by web search 2026-12-16: RCS Professional
+Standards for Cosmetic Surgery (2016, two-week cooling-off,
+psychological vulnerability), GMC cosmetic interventions guidance
+(2016, updated 2024), JCCP psychological safety guidance (2023),
+BAPRAS body contouring guide/commissioning guidance (2017), ISBI
+Practice Guidelines for Burn Care (2016) and updated international
+scar management recommendations (2020). Plastic-surgery count now
+15 of 31 balanced. Not pushed.

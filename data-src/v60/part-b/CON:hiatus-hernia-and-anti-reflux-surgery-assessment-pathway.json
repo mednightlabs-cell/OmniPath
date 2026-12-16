@@ -1,0 +1,100 @@
+{
+ "age_group": "adult",
+ "blocks": [
+  {
+   "block_id": "definition",
+   "body": "This pathway covers surgical assessment of hiatus hernia and gastro-oesophageal reflux, rather than the hiatus hernia entity itself. It distinguishes sliding hernia with reflux from para-oesophageal hernia, confirms reflux objectively, excludes motility disorders that surgery could worsen, and matches operation to anatomy, symptoms and patient preference. Decisions are shared between upper gastrointestinal surgery, gastroenterology, physiology, radiology and specialist nursing teams together.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "Daly S et al. SAGES guidelines for the surgical treatment of hiatal hernias. Surg Endosc 2024",
+    "NICE CG184 Gastro-oesophageal reflux disease and dyspepsia in adults (2014, updated 2019)"
+   ],
+   "type": "definition",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "aetiology",
+   "body": "Hiatus hernia develops where the diaphragmatic hiatus widens and stomach moves into the chest, weakening the anti-reflux barrier. Age, obesity, raised intra-abdominal pressure and connective tissue weakness contribute. In sliding hernia the gastro-oesophageal junction migrates upwards; in para-oesophageal hernia fundus herniates beside the oesophagus while the junction may stay in place. Large hernias may contain much of the stomach or other viscera.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "Daly S et al. SAGES guidelines for the surgical treatment of hiatal hernias. Surg Endosc 2024",
+    "NICE CG184 Gastro-oesophageal reflux disease and dyspepsia in adults (2014, updated 2019)"
+   ],
+   "type": "aetiology",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "clinical-features",
+   "body": "Typical reflux symptoms are heartburn and regurgitation, sometimes with dysphagia, chest pain, chronic cough, hoarseness, dental erosion or iron deficiency anaemia. Para-oesophageal hernia may cause postprandial fullness, breathlessness, vomiting, anaemia from gastric erosions, or acute obstruction. Assessment records response to acid suppression, weight, smoking, alcohol, comorbidity, previous surgery and which symptoms the person most wants improved, because atypical symptoms respond less predictably.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "Daly S et al. SAGES guidelines for the surgical treatment of hiatal hernias. Surg Endosc 2024",
+    "NICE CG184 Gastro-oesophageal reflux disease and dyspepsia in adults (2014, updated 2019)"
+   ],
+   "type": "clinical-features",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "investigations",
+   "body": "Endoscopy assesses oesophagitis, Barrett oesophagus, stricture, hernia size and other pathology. Ambulatory pH or pH-impedance monitoring confirms pathological reflux and symptom correlation where diagnosis is uncertain or surgery is planned. High-resolution manometry excludes achalasia and major motility disorders and informs wrap choice. Barium study or cross-sectional imaging maps large or para-oesophageal hernias, gastric volvulus and overall anatomy before any planned operation.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "Daly S et al. SAGES guidelines for the surgical treatment of hiatal hernias. Surg Endosc 2024",
+    "NICE CG184 Gastro-oesophageal reflux disease and dyspepsia in adults (2014, updated 2019)"
+   ],
+   "type": "investigations",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "treatment",
+   "body": "Optimised medical therapy, weight management and lifestyle measures remain appropriate for many people, and asymptomatic sliding hernia does not itself require repair. Surgery is considered for objectively confirmed reflux with troublesome symptoms despite treatment, patient preference to avoid long-term medication, complications, or symptomatic para-oesophageal hernia. Repair usually reduces the hernia, closes the crura and adds fundoplication, tailored to motility; selected recurrent or obesity cases need specialist alternatives.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "Daly S et al. SAGES guidelines for the surgical treatment of hiatal hernias. Surg Endosc 2024",
+    "NICE CG184 Gastro-oesophageal reflux disease and dyspepsia in adults (2014, updated 2019)"
+   ],
+   "type": "treatment",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "red-flags",
+   "body": "Sudden severe chest or epigastric pain, persistent vomiting, inability to swallow saliva, haematemesis, melaena or breathlessness may indicate gastric volvulus, obstruction, ischaemia or bleeding and needs emergency assessment. Progressive dysphagia, weight loss or anaemia requires exclusion of malignancy or stricture. After fundoplication, inability to swallow, vomiting, severe bloating or recurrent reflux needs prompt surgical review rather than repeated reassurance alone in clinic.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "Daly S et al. SAGES guidelines for the surgical treatment of hiatal hernias. Surg Endosc 2024",
+    "NICE CG184 Gastro-oesophageal reflux disease and dyspepsia in adults (2014, updated 2019)"
+   ],
+   "type": "red-flags",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "follow-up",
+   "body": "Follow-up reviews reflux control, dysphagia, gas bloat, ability to belch or vomit, weight, medication use and satisfaction with the decision. Acid suppression is restarted only for a clear indication, and recurrent symptoms are investigated physiologically before redo surgery is considered. Barrett oesophagus surveillance continues where indicated. People need advice that hernia recurrence can occur, and a route back for dysphagia, vomiting, anaemia or recurrent reflux.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "Daly S et al. SAGES guidelines for the surgical treatment of hiatal hernias. Surg Endosc 2024",
+    "NICE CG184 Gastro-oesophageal reflux disease and dyspepsia in adults (2014, updated 2019)"
+   ],
+   "type": "follow-up",
+   "updated": "2026-12-16"
+  }
+ ],
+ "cross_links": [
+  "CON:hiatus-hernia",
+  "CON:achalasia",
+  "CON:bariatric-and-metabolic-surgery-assessment-pathway"
+ ],
+ "id": "CON:hiatus-hernia-and-anti-reflux-surgery-assessment-pathway",
+ "specialties": [
+  "surgery"
+ ],
+ "subspecialty": "upper-gi-hpb-surgery",
+ "version": 1
+}

@@ -102,7 +102,8 @@ Clinical Genetics, Female Reproductive or another system.
     **likely-new** — MHRA/ABS/BAPRAS guidance: late seroma, referral
     to NHS breast service, MDT discussion, reporting; BIA-ALCL as a
     named lymphoma needs duplicate check against Haematology.
-    Not drafted.
+    **Drafted 2026-12-16** (Batch 10 tranche E) as
+    `CON:breast-implant-complications-and-bia-alcl-pathway`.
 25. Capsular contracture and implant rupture counselling —
     **possible-duplicate-check-needed** — named complications, may
     exist; overlaps topic 24. Not drafted.
@@ -116,10 +117,13 @@ Clinical Genetics, Female Reproductive or another system.
     **Drafted.**
 28. Local control in metastatic breast cancer pathway —
     **likely-new** — when surgery/radiotherapy to the breast helps
-    symptoms; cross-links Oncology/Palliative Medicine. Not drafted.
+    symptoms; cross-links Oncology/Palliative Medicine.
+    **Drafted 2026-12-16** (Batch 10 tranche E) as
+    `CON:local-control-in-metastatic-breast-cancer-pathway`.
 29. Pregnancy-associated breast cancer pathway — **likely-new** —
     diagnosis in pregnancy/lactation, imaging choices, MDT timing;
-    cross-links Obstetrics. Not drafted.
+    cross-links Obstetrics. **Drafted 2026-12-16** (Batch 10
+    tranche E) as `CON:pregnancy-associated-breast-cancer-pathway`.
 30. Breast surgery decisions in older and frail adults —
     **likely-new** — primary endocrine therapy vs surgery,
     comorbidity and preference (NICE NG101). **Drafted.**
@@ -141,7 +145,7 @@ If the worklist shows any of these missing, Yamamoto/Ahmed should
 re-plan the branch arithmetic rather than Aizen drafting them
 unilaterally.
 
-## Drafted so far (12 of 31 balanced; all needs-review, worklist check pending)
+## Drafted so far (15 of 31 balanced; all needs-review, worklist check pending)
 
 `CON:suspected-breast-cancer-referral-pathway`,
 `CON:triple-assessment-in-the-breast-clinic`,
@@ -152,3 +156,17 @@ needs-review + updated 2026-12-15, no doses stated. Tranche D added
 `CON:neoadjuvant-therapy-and-surgical-planning-pathway`,
 `CON:breast-cancer-follow-up-and-survivorship-pathway` and
 `CON:breast-surgery-decisions-in-older-and-frail-adults` (topics 11, 27, 30).
+
+Batch 10 tranche E (2026-12-16): added items 24, 28 and 29 above
+(`CON:breast-implant-complications-and-bia-alcl-pathway`,
+`CON:local-control-in-metastatic-breast-cancer-pathway`,
+`CON:pregnancy-associated-breast-cancer-pathway`) — undrafted
+likely-new topics only, no doses stated; BIA-ALCL duplicate check
+against Haematology still required. Sources verified by web search
+2026-12-16: MHRA BIA-ALCL guidance (updated 2022; late seroma,
+specialist referral, no routine removal when asymptomatic),
+ABS/BAAPS/BAPRAS joint statement (2023), NICE NG101 (2018, updated
+2025), NICE CG81 advanced breast cancer (2009, updated 2026), and
+Loibl et al. ESMO expert consensus on breast cancer during
+pregnancy, Annals of Oncology (2023). Breast-surgery count now 15
+of 31 balanced. Not pushed.
