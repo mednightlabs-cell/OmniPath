@@ -187,3 +187,13 @@ Palliative care - cough / general issues. Count now 20 of 40
 balanced. Remaining undrafted topics are all
 possible-duplicate-check-needed or disease-specific balanced topics,
 so worklist check is essential before drafting more. Not pushed.
+
+Batch10 tranche A (2026-12-16): added
+`CON:pruritus-in-advanced-disease`, split from the balanced
+pruritus/hiccups/cough grouping (cough already drafted;
+hiccups remains undrafted) as the safest remaining
+symptom/pathway topic, drug classes only, no doses.
+Sources verified by web search 2026-12-16: Scottish
+Palliative Care Guidelines: Pruritis (fully revised 2019);
+Watson et al. Oxford Handbook of Palliative Care (2019).
+Count now 21 of 40 balanced. Not pushed.

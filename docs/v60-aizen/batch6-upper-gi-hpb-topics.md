@@ -133,3 +133,35 @@ preoperative drainage in fit resectable disease). **Correction:**
 the pancreatic guideline is NG85, not NG104 as listed under
 no. 7 above. Nothing pushed; coordinator pushes after approval
 in Goti 13.
+
+## Tranche update 2026-12-16 — Batch 10 tranche C (7/10 → 10/10, complete)
+
+Drafted nos. 8–10:
+`CON:incidental-gallbladder-cancer-after-cholecystectomy-pathway`
+(cross-links `CON:gallbladder-carcinoma`, `CON:cholelithiasis`,
+`CON:acute-cholecystitis`),
+`CON:hiatus-hernia-and-anti-reflux-surgery-assessment-pathway`
+(cross-links `CON:hiatus-hernia`, `CON:achalasia`,
+`CON:bariatric-and-metabolic-surgery-assessment-pathway`) and
+`CON:liver-metastases-resection-and-hepatobiliary-mdt-pathway`
+(cross-links `CON:colorectal-carcinoma`,
+`CON:colorectal-cancer-multidisciplinary-team-staging-and-treatment-planning-pathway`,
+`CON:cirrhosis`) — in `files/part-b/`, specialties
+`["surgery"]`, subspecialty `upper-gi-hpb-surgery`, age_group
+`adult`, version 1, 7 core blocks each, every block sourced +
+needs-review + scope core + updated 2026-12-16, 60–90 words per
+block, no dose quantities. Pathway framing only; no same-entity
+duplicate of the gallbladder carcinoma, hiatus hernia or primary
+cancer entities.
+
+Sources verified by web search 2026-12-16: Vogel et al.,
+Biliary tract cancer ESMO Clinical Practice Guideline, Ann
+Oncol 2023 (completion surgery for incidental gallbladder
+cancer stage T1b or deeper; T1a with clear margins observed);
+Daly et al., SAGES guidelines for the surgical treatment of
+hiatal hernias, Surg Endosc 2024, and NICE CG184 (2014,
+updated 2019); Cervantes et al., Metastatic colorectal cancer
+ESMO Clinical Practice Guideline, Ann Oncol 2023 (MDT
+resectability, future liver remnant, perioperative/conversion
+therapy sequencing). Nothing pushed; coordinator pushes after
+approval in Goti 13.

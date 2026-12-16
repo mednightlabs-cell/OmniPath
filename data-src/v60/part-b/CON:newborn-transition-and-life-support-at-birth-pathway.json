@@ -1,0 +1,96 @@
+{
+ "age_group": "paediatric",
+ "blocks": [
+  {
+   "block_id": "definition",
+   "body": "This pathway covers support of transition and newborn life support in the delivery room and immediately after birth, from preparation before delivery to stabilisation, admission or skin-to-skin care. Most babies transition without intervention; a minority need airway support and ventilation, and few need chest compressions or drugs. It complements, and does not replace, disease entities such as birth asphyxia and respiratory distress syndrome.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "Resuscitation Council UK Newborn resuscitation and support of transition of infants at birth guidelines (2025)"
+   ],
+   "type": "definition",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "aetiology",
+   "body": "Need for support is more likely with prematurity, fetal compromise, maternal illness or medication, infection, meconium, abnormal presentation, multiple pregnancy, congenital anomalies affecting airway, breathing or circulation, and emergency delivery. Failed transition usually reflects inadequate lung aeration rather than primary cardiac failure, so effective ventilation is the central intervention. Anticipating risk allows appropriately trained staff, checked equipment and a warm resuscitation area to be ready.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "Resuscitation Council UK Newborn resuscitation and support of transition of infants at birth guidelines (2025)"
+   ],
+   "type": "aetiology",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "clinical-features",
+   "body": "Assess breathing, heart rate, tone and response to stimulation promptly and repeatedly; skin colour alone should not judge oxygenation. A baby who is breathing effectively with a good heart rate needs warmth, drying where appropriate, delayed cord clamping where feasible and close observation. Gasping, apnoea, poor tone or a slow heart rate indicate need for airway opening and ventilation support without delay.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "Resuscitation Council UK Newborn resuscitation and support of transition of infants at birth guidelines (2025)"
+   ],
+   "type": "clinical-features",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "investigations",
+   "body": "Monitoring during support includes heart rate assessment, pulse oximetry where indicated, temperature measurement and documentation of interventions and response, including Apgar scores where used. After significant resuscitation, investigations are directed by the clinical course and may include blood gas, glucose, infection assessment and evaluation for hypoxic-ischaemic encephalopathy. Cord gases, placental findings and the intrapartum history help explain the transition and guide subsequent care.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "Resuscitation Council UK Newborn resuscitation and support of transition of infants at birth guidelines (2025)",
+    "NICE NG194 Postnatal care (2021)"
+   ],
+   "type": "investigations",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "treatment",
+   "body": "Follow current newborn life support guidance: maintain warmth, open the airway, give inflation and ventilation breaths where breathing is inadequate, and reassess chest movement and heart rate. Escalate to continuous positive airway pressure, an advanced airway, chest compressions, vascular access and drugs only as the algorithm and senior assessment indicate. This pathway states no drug doses; prescribing follows current guidance, gestation and weight, with parents kept informed.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "Resuscitation Council UK Newborn resuscitation and support of transition of infants at birth guidelines (2025)"
+   ],
+   "type": "treatment",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "red-flags",
+   "body": "Escalate urgently where ventilation does not raise the heart rate, chest movement remains poor, oxygenation stays low despite support, or the baby remains floppy, apnoeic or shocked. Consider airway obstruction, pneumothorax, congenital anomalies, severe infection, blood loss and duct-dependent cardiac disease where response is atypical. Decisions about continuing or stopping resuscitation involve senior clinicians, gestation, response and parental wishes, with palliative care offered where appropriate.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "Resuscitation Council UK Newborn resuscitation and support of transition of infants at birth guidelines (2025)"
+   ],
+   "type": "red-flags",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "follow-up",
+   "body": "After stabilisation, confirm temperature, breathing, glucose and feeding plans, decide between postnatal ward, transitional care and neonatal unit admission, and communicate clearly with parents and the receiving team. Babies needing significant resuscitation need observation for encephalopathy, respiratory, metabolic and feeding problems, and structured developmental follow-up where indicated. Debrief the team, complete documentation and review equipment, training and any system lessons.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "Resuscitation Council UK Newborn resuscitation and support of transition of infants at birth guidelines (2025)",
+    "NICE NG72 Developmental follow-up of children and young people born preterm (2017)"
+   ],
+   "type": "follow-up",
+   "updated": "2026-12-16"
+  }
+ ],
+ "cross_links": [
+  "CON:birth-asphyxia",
+  "CON:respiratory-distress-syndrome-of-the-newborn",
+  "CON:thermoregulation-and-hypothermia-in-the-newborn-pathway",
+  "CON:routine-newborn-care-and-newborn-examination-pathway"
+ ],
+ "id": "CON:newborn-transition-and-life-support-at-birth-pathway",
+ "specialties": [
+  "paediatrics"
+ ],
+ "subspecialty": "neonatology",
+ "version": 1
+}

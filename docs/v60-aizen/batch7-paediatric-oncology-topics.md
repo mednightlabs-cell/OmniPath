@@ -231,3 +231,32 @@ jirovecii pneumonia prophylaxis guidelines in children with
 solid tumors (Journal of Pediatric Hematology/Oncology,
 2017). Nothing pushed; coordinator pushes after approval in
 Goti 13.
+
+## Tranche update 2026-12-16 — 18/23 to 23/23 (complete)
+
+Drafted in `files/part-b/` (Batch10 tranche A), specialties
+`["paediatrics"]`, subspecialty `paediatric-oncology`,
+age_group `paediatric`, 7 core blocks each, every block
+sourced + needs-review + updated 2026-12-16, no dose
+quantities or invented thresholds, pathway framing for
+possible-duplicates:
+
+- `CON:blood-product-transfusion-support-and-family-counselling-pathway-in-childhood-cancer` (proposed no. 15) — **Drafted**
+- `CON:varicella-and-measles-exposure-management-in-the-immunocompromised-child-with-cancer` (proposed no. 17) — **Drafted**
+- `CON:palliative-and-end-of-life-care-pathway-in-children-with-cancer` (proposed no. 18) — **Drafted**
+- `CON:transition-from-childrens-cancer-services-to-teenage-and-young-adult-and-adult-late-effects-services` (proposed no. 20) — **Drafted**
+- `CON:relapsed-or-refractory-childhood-cancer-discussion-second-opinion-and-early-phase-trial-referral-pathway` (proposed no. 23) — **Drafted**
+
+Drafted so far: **23 of 23**. Remaining: **0**.
+
+Sources verified by web search 2026-12-16: Kruimer et al.
+prophylactic red blood cell transfusion guideline
+(Supportive Care in Cancer, 2024), NICE NG24 (2015) and
+SaBTO transfusion consent guidelines (2025); UKHSA
+varicella/shingles post-exposure prophylaxis guidelines
+(2025) and National measles guidelines (2024); NICE NG61
+(2016, updated 2019) and QS55 (2014); NHS England TYA
+Designated Hospitals service specification (2023), NICE
+QS55 (2014) and NG43 (2016); NICE QS55 (2014) and
+Psychosocial Standards (Pediatric Blood & Cancer, 2015).
+Nothing pushed; coordinator pushes after approval in Goti 13.
