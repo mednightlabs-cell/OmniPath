@@ -108,9 +108,10 @@ class TestPartBData(unittest.TestCase):
     def test_all_non_cross_ref_blocks_have_sources(self):
         # Every wired block carries its sources, so care-path provenance
         # can cite the block instead of the generic notes. The only
-        # sourceless blocks are the 12 cross-ref blocks (documented in the
-        # Phase 1 report: 6 fold-pointers + 6 others, sources for Soi Fon
-        # to confirm — never invented).
+        # sourceless blocks are the 6 Batch 1 fold-pointer cross-ref
+        # blocks (sourceless by design: they point at retired folded
+        # slugs). The other 6 sourceless cross-ref blocks from Phase 1
+        # gained verified NICE sources in Phase 3 (item 3).
         sourceless_cross_ref = 0
         for eid, doc in part_b_docs().items():
             for b in doc.get('blocks', []):
@@ -120,7 +121,7 @@ class TestPartBData(unittest.TestCase):
                     continue
                 self.assertIsInstance(b.get('sources'), list, eid)
                 self.assertTrue(b['sources'], f'{eid} {b["block_id"]}: no sources')
-        self.assertEqual(sourceless_cross_ref, 12)
+        self.assertEqual(sourceless_cross_ref, 6)
 
     def test_subspecialties_are_live_taxonomy_branches(self):
         tax = st.load_taxonomy(TAXONOMY)
@@ -132,9 +133,12 @@ class TestPartBData(unittest.TestCase):
 
 class TestCrossLinkResolution(unittest.TestCase):
     def test_record_id_targets_resolve_to_single_entities(self):
-        # The 73 record-id cross-link targets each map to exactly one
+        # The record-id cross-link targets each map to exactly one
         # source record in exactly one population (checked here against
-        # the raw json files, the same rule the loader applies).
+        # the raw json files, the same rule the loader applies). Phase 3
+        # item 2 rewrote 259 slug-form instances to record ids (multi-record
+        # entities expand one slug to several ids), so the distinct target
+        # count grew from 39 (Phase 1) to 198.
         docs = part_b_docs()
         record_ids = {}
         for name in sorted(os.listdir(os.path.join(ROOT, 'data-src', 'json'))):
@@ -150,18 +154,22 @@ class TestCrossLinkResolution(unittest.TestCase):
             for t in doc.get('cross_links') or []:
                 if not t.startswith('CON:'):
                     targets.add(t)
-        self.assertEqual(len(targets), 39)
+        self.assertEqual(len(targets), 198)
         for t in sorted(targets):
             self.assertEqual(len(record_ids.get(t, [])), 1, t)
             self.assertEqual(len({p for p, _f in record_ids[t]}), 1, t)
 
     def test_con_targets_count(self):
-        # Instance counts (verified 2026-12-16): 1,309 cross-links total =
-        # 970 to part-b ids (including 3 to the collision id
-        # CON:premature-ovarian-insufficiency, which resolves to the OLD
-        # entity) + 266 to old catalogue ids + 73 record-id instances.
-        # Existence of every target in the built DB is gated by the
-        # Phase 1 gate script, not here.
+        # Instance counts (verified 2026-12-16, updated Phase 3 item 2):
+        # 1,404 cross-links total = 970 to part-b ids (including 3 to the
+        # collision id CON:premature-ovarian-insufficiency, which resolves
+        # to the OLD entity) + 7 to old catalogue ids (the 3 held ambiguous
+        # slugs: abdominal-aortic-aneurysm x5, patent-ductus-arteriosus,
+        # aortic-dissection) + 427 record-id instances. The 259 rewritten
+        # slug instances expanded to 354 record-id instances because
+        # multi-record entities write one id per record. Existence of
+        # every target in the built DB is gated by the Phase 1 gate script,
+        # not here.
         docs = part_b_docs()
         total = to_pb = to_old = rec = 0
         for doc in docs.values():
@@ -174,10 +182,10 @@ class TestCrossLinkResolution(unittest.TestCase):
                         to_old += 1
                 else:
                     rec += 1
-        self.assertEqual(total, 1309)
+        self.assertEqual(total, 1404)
         self.assertEqual(to_pb, 970)
-        self.assertEqual(to_old, 266)
-        self.assertEqual(rec, 73)
+        self.assertEqual(to_old, 7)
+        self.assertEqual(rec, 427)
 
 
 class TestCarepathConversion(unittest.TestCase):
@@ -258,6 +266,25 @@ class TestCarepathConversion(unittest.TestCase):
             ent, carepath.perspective_segments(ent), False)
         self.assertIsNotNone(ph)
         self.assertEqual(ph['steps'][0]['title'], 'Follow-up')
+
+    def test_diagnosis_cap_10_for_v60_7_for_old(self):
+        # Phase 2: v60 Investigations blocks are one-sentence-per-test
+        # lists (max 9 segments in part-b); cap 7 drops material sentences
+        # in 2 entries, so v60 entries get cap 10. The old catalogue keeps
+        # its long-standing cap 7 (75 old entries also exceed 7; raising
+        # theirs is a separate decision).
+        body = ' '.join(f'Investigation {i} is performed.' for i in range(1, 10))
+        ent = self._v60_ent([('Investigations', body, ['NICE NG88'])])
+        steps = carepath.diagnosis_steps(
+            ent, carepath.perspective_segments(ent), False)
+        self.assertEqual(len(steps), 9)
+        old = {'id': 'CON:old-entry', 'type': 'CON', 'name': 'Old Entry',
+               'persp': {'adult': 'Adult'}, 'sections': [], 'aliases': [],
+               'facets': [], 'systems': ['female']}
+        old['sections'].append(['adult', 'Diagnosis', body])
+        old_steps = carepath.diagnosis_steps(
+            old, carepath.perspective_segments(old), False)
+        self.assertEqual(len(old_steps), 7)
 
 
 class TestLinkerOverlap(unittest.TestCase):
@@ -392,6 +419,261 @@ class TestAttrsStorage(unittest.TestCase):
 
     def test_obstetrics_gate_counts_v60(self):
         self.assertEqual(len(st.v60_obstetrics_ids(TAXONOMY)), 12)
+
+
+class TestPhase3AetiologyExpansions(unittest.TestCase):
+    def test_14_expansions_applied_to_base_records(self):
+        # Phase 3 item 1: each expansion file's expanded_text replaced the
+        # base record's etiology list with a single {{...}}-wrapped item;
+        # original_text matched the old list verbatim; 0 doses; all
+        # needs-review. The base record is found by the entity's name
+        # (build_knowledge derivation, same as the apply script).
+        exp_dir = os.path.join(ROOT, 'data-src', 'v60', 'aetiology-expansions')
+        files = sorted(n for n in os.listdir(exp_dir) if n.endswith('.json'))
+        self.assertEqual(len(files), 14)
+        ent, _rmap = _built_entities()
+        dose_re = re.compile(r'\d+\s*(mg|mcg|\u00b5g|g|ml|mL|units|IU)\b')
+        base = {}
+        for name in sorted(os.listdir(os.path.join(ROOT, 'data-src', 'json'))):
+            if not name.endswith('.json'):
+                continue
+            with open(os.path.join(ROOT, 'data-src', 'json', name),
+                      encoding='utf-8') as f:
+                for r in json.load(f):
+                    base[r['id']] = r
+        for fname in files:
+            with open(os.path.join(exp_dir, fname), encoding='utf-8') as f:
+                exp = json.load(f)
+            self.assertEqual(exp['block_type'], 'aetiology', fname)
+            self.assertEqual(exp['review'], 'needs-review', fname)
+            self.assertTrue(exp.get('sources'), fname)
+            self.assertEqual(dose_re.findall(exp['expanded_text']), [], fname)
+            eid = exp['entity_id']
+            self.assertIn(eid, ent, fname)
+            recs = [r for r in base.values()
+                    if st.mnorm(st.strip_paren(r.get('name') or ''))
+                    == st.mnorm(st.strip_paren(ent[eid]['name']))]
+            self.assertEqual(len(recs), 1, fname)
+            self.assertEqual(recs[0].get('etiology'),
+                             ['{{' + exp['expanded_text'] + '}}'], fname)
+
+
+class TestPhase3CrossLinkRewrite(unittest.TestCase):
+    def test_only_held_slugs_remain(self):
+        # Phase 3 item 2: 123 slugs rewritten (259 instances -> 354
+        # record-id instances). The only catalogue slugs left are the 3
+        # held ones whose record ids are ambiguous across populations
+        # (Cardio29/Cardio3/Cardio19/Cardio31), so the CON: form — which
+        # resolves directly — is kept.
+        docs = part_b_docs()
+        slugs = sorted({t for doc in docs.values()
+                        for t in doc.get('cross_links') or []
+                        if t.startswith('CON:') and t not in docs})
+        self.assertEqual(slugs, ['CON:abdominal-aortic-aneurysm',
+                                 'CON:aortic-dissection',
+                                 'CON:patent-ductus-arteriosus'])
+
+    def test_female_infertility_rewritten_to_record_id(self):
+        docs = part_b_docs()
+        self.assertIn('V45-female-infertility',
+                      docs['CON:cervical-factor-infertility']['cross_links'])
+        self.assertNotIn('CON:female-infertility',
+                         docs['CON:cervical-factor-infertility']['cross_links'])
+
+    def test_multi_record_slug_expands_to_all_records(self):
+        docs = part_b_docs()
+        links = docs['CON:choledocholithiasis-and-bile-duct-clearance-pathway']['cross_links']
+        for rid in ('gastro58', 'gastro61', 'GIT29'):
+            self.assertIn(rid, links)
+
+
+class TestPhase3ScopedBlocks(unittest.TestCase):
+    def test_registry_has_scoped_types(self):
+        for btype in ('specialty-scoped', 'assessment'):
+            self.assertIn(btype, st.BLOCK_TYPES)
+            self.assertEqual(st.BLOCK_TYPES[btype]['fields'],
+                             {'subspecialty': 'text'})
+
+    def test_scope_normalization(self):
+        tax = st.load_taxonomy(TAXONOMY)
+        # Live branch -> parent specialty.
+        self.assertEqual(st._scoped_parent_specialty(tax, 'vascular-surgery'),
+                         'surgery')
+        self.assertEqual(st._scoped_parent_specialty(tax, 'urogynaecology'),
+                         'obstetrics-gynaecology')
+        self.assertEqual(st._scoped_parent_specialty(tax, 'anaesthesia'),
+                         'surgery')
+        # To-build branches -> parent specialty (wire now, promote later).
+        self.assertEqual(st._scoped_parent_specialty(tax, 'general-surgery'),
+                         'surgery')
+        self.assertEqual(st._scoped_parent_specialty(tax, 'cardiothoracic-surgery'),
+                         'surgery')
+        self.assertIsNone(st._scoped_parent_specialty(tax, 'no-such-branch'))
+
+    def test_labial_adhesions_override(self):
+        # must-write-34 README: Paediatric & Adolescent Gynaecology primary
+        # / Paediatric Surgery secondary; general-surgery is the worklist
+        # bucket only. PAG has no branch id yet, so the block scopes to
+        # obstetrics-gynaecology with the live secondary branch in fields.
+        self.assertEqual(st._LABIAL_ADHESIONS_SCOPE,
+                         ('obstetrics-gynaecology', 'paediatric-surgery'))
+
+    def test_import_v60_scoped_blocks(self):
+        # Synthetic v11-shaped DB with every built entity present
+        # (canonical_name = entity name, as the v11 build stores it).
+        ent, rmap = _built_entities()
+        d = sqlite3.connect(':memory:')
+        d.execute('CREATE TABLE k_entity(entity_id TEXT PRIMARY KEY, '
+                  'type TEXT, system_code TEXT, canonical_name TEXT, attrs TEXT)')
+        for eid, e in ent.items():
+            d.execute('INSERT INTO k_entity VALUES (?, ?, ?, ?, ?)',
+                      (eid, 'CON', '', e['name'], '{}'))
+        # A drug-class row shares the overactive-bladder name: host
+        # resolution must ignore non-CON rows (the v11 failure this guards).
+        d.execute('INSERT INTO k_entity VALUES (?, ?, ?, ?, ?)',
+                  ('CLS:overactive-bladder', 'CLS', '', 'Overactive bladder', '{}'))
+        rep = st.import_v60_scoped_blocks(d, 1, TAXONOMY)
+        self.assertEqual(rep['problems'], [])
+        self.assertEqual(rep['skipped'], [])
+        self.assertEqual(rep['entities_with_blocks'], 51)
+        self.assertEqual(rep['blocks_stored'], 106)
+
+        def attrs(eid):
+            return json.loads(d.execute(
+                'SELECT attrs FROM k_entity WHERE entity_id = ?',
+                (eid,)).fetchone()[0])
+
+        # Must-write host: vascular block + canonical-pair cross-ref.
+        buerger = attrs('CON:thromboangiitis-obliterans')
+        self.assertEqual(len(buerger['blocks']), 2)
+        scoped = [b for b in buerger['blocks']
+                  if b['type'] == 'specialty-scoped'][0]
+        self.assertEqual(scoped['scope'], 'surgery')
+        self.assertEqual(scoped['fields']['subspecialty'], 'vascular-surgery')
+        xref = [b for b in buerger['blocks'] if b['type'] == 'cross-ref'][0]
+        self.assertEqual(xref['fields']['ref'], 'CON:buerger-disease')
+        self.assertEqual(xref['scope'], 'core')
+        self.assertEqual(xref['sources'], [])
+        # Labial adhesions override.
+        labial = attrs(next(iter(rmap['EXP9-labial-adhesions'])))
+        self.assertEqual(len(labial['blocks']), 1)
+        self.assertEqual(labial['blocks'][0]['scope'], 'obstetrics-gynaecology')
+        self.assertEqual(labial['blocks'][0]['fields']['subspecialty'],
+                         'paediatric-surgery')
+        # Duplicate-handling host: 5 blocks, urogynaecology branch.
+        overactive = attrs(next(iter(rmap['V47-overactive-bladder'])))
+        self.assertEqual(len(overactive['blocks']), 5)
+        self.assertTrue(all(b['scope'] == 'obstetrics-gynaecology'
+                            and b['fields']['subspecialty'] == 'urogynaecology'
+                            for b in overactive['blocks']))
+        # Pathway-fold host: 4 blocks, reproductive-endocrinology branch.
+        feminf = attrs(next(iter(rmap['V45-female-infertility'])))
+        self.assertEqual(len(feminf['blocks']), 4)
+        self.assertTrue(all(b['fields']['subspecialty']
+                            == 'reproductive-endocrinology'
+                            for b in feminf['blocks']))
+        # Acute pancreatitis: the gastro61 must-write block wires to the
+        # single merged entity (no cross-ref block needed for this pair).
+        pancreatitis = attrs('CON:acute-pancreatitis')
+        self.assertEqual(len(pancreatitis['blocks']), 1)
+        self.assertEqual(pancreatitis['blocks'][0]['type'], 'specialty-scoped')
+        self.assertEqual(pancreatitis['blocks'][0]['fields']['subspecialty'],
+                         'upper-gi-hpb-surgery')
+        # Deterministic: re-import rewrites byte-identical attrs.
+        before = d.execute('SELECT attrs FROM k_entity WHERE entity_id = ?',
+                           ('CON:thromboangiitis-obliterans',)).fetchone()[0]
+        rep2 = st.import_v60_scoped_blocks(d, 1, TAXONOMY)
+        after = d.execute('SELECT attrs FROM k_entity WHERE entity_id = ?',
+                          ('CON:thromboangiitis-obliterans',)).fetchone()[0]
+        self.assertEqual(before, after)
+        self.assertEqual(rep2['entities_with_blocks'], 51)
+        self.assertEqual(rep2['blocks_stored'], 106)
+        # validate_blocks_in_db gates the stored blocks.
+        d.execute('CREATE TABLE k_field_registry(a TEXT, b TEXT, c TEXT, '
+                  'd TEXT, e INT)')
+        blocks = st.validate_blocks_in_db(d)
+        self.assertEqual(blocks['problems'], [])
+
+
+class TestPhase3CanonicalPairsAndTaxonomy(unittest.TestCase):
+    def test_canonical_pairs_file(self):
+        ent, _rmap = _built_entities()
+        with open(os.path.join(ROOT, 'data-src', 'v60',
+                               'canonical-pairs-cross-refs.json'),
+                  encoding='utf-8') as f:
+            doc = json.load(f)
+        self.assertEqual(len(doc['blocks']), 4)
+        seen = set()
+        for item in doc['blocks']:
+            self.assertIn(item['entity_id'], ent)
+            b = item['block']
+            self.assertEqual(b['type'], 'cross-ref')
+            self.assertEqual(b['scope'], 'core')
+            self.assertEqual(b['sources'], [])
+            self.assertEqual(b['review'], 'needs-review')
+            self.assertIn(b['fields']['ref'], ent)
+            self.assertNotIn((item['entity_id'], b['block_id']), seen)
+            seen.add((item['entity_id'], b['block_id']))
+        # Mutual pointers: each pair links both ways.
+        refs = {(i['entity_id'], i['block']['fields']['ref'])
+                for i in doc['blocks']}
+        self.assertIn(('CON:thromboangiitis-obliterans', 'CON:buerger-disease'), refs)
+        self.assertIn(('CON:buerger-disease', 'CON:thromboangiitis-obliterans'), refs)
+        self.assertIn(('CON:thrombophlebitis-deep-vein-thrombosis',
+                       'CON:deep-vein-thrombosis'), refs)
+        self.assertIn(('CON:deep-vein-thrombosis',
+                       'CON:thrombophlebitis-deep-vein-thrombosis'), refs)
+
+    def test_taxonomy_phase3_entries(self):
+        ent, _rmap = _built_entities()
+        tax = st.load_taxonomy(TAXONOMY)
+        self.assertEqual(len(tax['cross_links']), 3)
+        self.assertEqual(len(tax['cross_tags']), 7)
+        # The appendicitis DEFAULT entry is untouched.
+        self.assertIn({'action': 'keep both entries; author cross-ref blocks '
+                                 'linking them in Phase 3',
+                       'entities': ['CON:appendicitis', 'CON:acute-appendicitis'],
+                       'note': "DEFAULT (pending Ahmed's confirmation): do NOT "
+                               'merge. Merging deletes an entity and needs his '
+                               'explicit decision.',
+                       'relation': 'same disease, split by age (paediatric-only '
+                                   'vs adult-only)'},
+                      tax['cross_links'])
+        for entry in tax['cross_links']:
+            for eid in entry['entities']:
+                self.assertIn(eid, ent, eid)
+        new_tags = [t for t in tax['cross_tags']
+                    if t['entity_id'] in ('CON:ovarian-hyperstimulation-syndrome',
+                                          'CON:overactive-bladder',
+                                          'CON:urge-urinary-incontinence')]
+        self.assertEqual(len(new_tags), 3)
+        for t in new_tags:
+            self.assertIn(t['entity_id'], ent, t['entity_id'])
+            self.assertEqual(t['specialty'], 'obstetrics-gynaecology')
+        # Both taxonomy copies stay byte-identical.
+        with open(TAXONOMY, 'rb') as f:
+            data = f.read()
+        with open(os.path.join(ROOT, 'app', 'src', 'main', 'assets',
+                               'specialty_taxonomy.json'), 'rb') as f:
+            asset = f.read()
+        self.assertEqual(data, asset)
+
+
+_BUILT = None
+
+
+def _built_entities():
+    """The built v7 entity map (bk.load_conditions, cached): ENT plus
+    RECORD_ID_MAP. Used by the Phase 3 tests to resolve source record ids
+    to entities exactly as the build does."""
+    global _BUILT
+    if _BUILT is None:
+        # build_knowledge takes SRC from sys.argv[1] when present, which
+        # under unittest is the test module name — point it at data-src.
+        bk.SRC = os.path.join(ROOT, 'data-src')
+        bk.load_conditions()
+        _BUILT = (dict(bk.ENT), {k: set(v) for k, v in bk.RECORD_ID_MAP.items()})
+    return _BUILT
 
 
 if __name__ == '__main__':

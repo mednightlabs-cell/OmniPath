@@ -491,7 +491,15 @@ def diagnosis_steps(ent, secs, is_multi):
     gold, rest = [], []
     # 'Diagnosis' for the old catalogue; 'Investigations' for v60 blocks (the
     # old catalogue has no Investigations sections, so this is behaviour-
-    # neutral for the existing 3,001). Gold-standard first, cap 7 as before.
+    # neutral for the existing 3,001). Gold-standard first. Cap 7 as before
+    # for the old catalogue; v60 Investigations blocks are one-sentence-per-
+    # test lists (max 9 segments observed in part-b), so v60 entries get cap
+    # 10 — cap 7 drops material sentences in 2 entries (Phase 2: bladder-
+    # outlet-obstruction loses its MRI/urethrocystoscopy indication;
+    # chronic-pelvic-pain loses its bimanual-examination sentence and its
+    # MRI indication). The old cap is untouched: 75 old entries also exceed
+    # 7, and raising theirs is a separate decision (their Diagnosis prose
+    # has carried the 7-cap since v6).
     for heading in ('Diagnosis', 'Investigations'):
         for persp, seg in secs.get(heading, []):
             paeds = persp.startswith('paeds')
@@ -529,7 +537,8 @@ def diagnosis_steps(ent, secs, is_multi):
     for st in ordered:
         st['category'] = 'gold_standard' if st in gold else ''
         st['provenance'] = [st.pop('_prov')]
-    return ordered[:7]
+    cap = 10 if ent.get('_v60') else 7
+    return ordered[:cap]
 
 _CLASS_MEMBERS = None
 def ranked_class_members(cls_id, condition_name, context_text, cap=3):

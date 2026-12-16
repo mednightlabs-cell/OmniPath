@@ -70,7 +70,7 @@ internal fun MainActivity.showSuggestedBadge(entityId: String): Boolean =
 private data class TourCard(val title: String, val body: String, val hint: String = "")
 
 private val DEMO_CARDS = listOf(
-    TourCard("Start here", "Browse Conditions, Organisms and Drugs. Suggested starting points come first; use Browse by to narrow by system, class or age.", "Emergency & Toxicology & Trauma stays one tap away under Conditions."),
+    TourCard("Start here", "Browse Conditions, Organisms and Drugs. Suggested starting points come first; use Browse by to narrow by specialty and branch, class or pathogen group.", "Emergency & Toxicology & Trauma stays one tap away under Conditions."),
     TourCard("Find it by name or symptom", "Search by name, switch to Symptoms to enter findings like fever + rash, or use Compare to view entries side by side."),
     TourCard("See the whole path", "Search a condition to draw its map — cause, presentation, diagnosis and treatment as branches. Tap a branch to expand it, tap again to collapse."),
     TourCard("Bedside tools, offline", "Scores, Calculators, Dosing, Interactions and Bedside references, all available without a connection."),
@@ -80,7 +80,7 @@ private val DEMO_CARDS = listOf(
 private val WALKTHROUGHS: Map<String, List<TourCard>> = mapOf(
     TAB_EXPLORE to listOf(
         TourCard("Pick a type", "Conditions, Organisms and Drugs switch the catalogue. Suggested starting points are listed first."),
-        TourCard("Browse by", "Tap Browse by to narrow by system, class or age. The row always shows the path you picked, and it remembers if you left it open."),
+        TourCard("Browse by", "Tap Browse by to narrow by specialty and branch, class or pathogen group. The row always shows the path you picked, and it remembers if you left it open."),
         TourCard("Filters and sort", "Active filters appear as chips you can clear. Switch sort between Suggested, A–Z and Recently viewed. Emergency & Toxicology & Trauma keeps its own order.")
     ),
     TAB_SEARCH to listOf(
@@ -259,7 +259,7 @@ private fun MainActivity.mockScreenshot(guide: PageGuide): View {
     when (guide.tab) {
         TAB_EXPLORE -> {
             frame.addView(mockChipRow(listOf("Conditions" to true, "Organisms" to false, "Drugs" to false)))
-            frame.addView(mockRow("▸  Browse by: All systems"))
+            frame.addView(mockRow("▸  Browse by: All conditions"))
             frame.addView(mockRow("▸  Filters"))
             frame.addView(mockCard("＋  ☆", "Suggested starting point", "Tap a card to open it"))
             frame.addView(mockCard("＋  ☆", "Next entry", "＋ compares · ☆ bookmarks"))

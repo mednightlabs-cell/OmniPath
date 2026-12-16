@@ -107,6 +107,7 @@ def extract_app_queries(path):
         sql = lit.replace('\\"', '"').replace('\\n', ' ').replace('\\$', '$').strip()
         sql = re.sub(r'\$\{placeholders\([^)]*\)\}', "'ORG:BACT053','ORG:VIRUS001'", sql)
         sql = sql.replace('$ftsTable', 'entity_fts')
+        sql = sql.replace('$facetTable', 'facet')
         sql = re.sub(r'\$\{where\.sql\(\)\}', "e.type = 'DRG'", sql)
         sql = re.sub(r'\$\{[^}]*\}', "1", sql)
         if '$' in sql:
@@ -490,6 +491,28 @@ def import_base(s, d, pack_id, pack_seq, v7_built, prev_path=None):
                             path_sources=n_psrc, path_conditions=len(conds),
                             locators_relative=loc_rel[0], locators_absolute=loc_rel[1])
 
+    # v60 Phase 2: carry the v7 per-step 'group' attr into path_node_attr.
+    # The mind tree groups Presentation steps by this attr (MindTreeStages
+    # stageClinicalAssessment reads model.attrs key 'group'; isRedFlag
+    # matches group 'Red flags'). The pack never copied path_attr, so the
+    # shipped DB had 0 group attrs on the 2,450 v60 Presentation steps and
+    # every red-flag step fell into the 'Clinical features' lane — the
+    # caution lane never existed. Only 'group' is copied: 'summary' is
+    # derived by the app, and 'rank' / 'expanded_from_class' / 'accuracy'
+    # are a separate packaging gap (restoring them would reorder old
+    # Management lanes; needs its own decision). All 2,450 v7 'group' rows
+    # sit on v60 Presentation steps (0 on old entities), so old trees are
+    # unaffected. Deterministic (ORDER BY step_id, key); 'group' is already
+    # an allowed key in the compat gate below. Runs before enrich, which
+    # only writes group attrs for curated-timeline steps (old entities).
+    n_group = 0
+    for r in s.execute("SELECT step_id, key, value FROM path_attr "
+                       "WHERE key='group' ORDER BY step_id, key"):
+        d.execute('INSERT INTO path_node_attr VALUES (?,?,?)',
+                  (r['step_id'], r['key'], r['value']))
+        n_group += 1
+    REPORT['counts']['path_group_attrs'] = n_group
+
     # FTS shadows (base rows only — governance G6)
     for r in s.execute('SELECT e.rowid, e.name, e.id FROM entity e ORDER BY e.rowid'):
         terms = {t for t in re.split(r'[^a-z0-9]+', r['name'].lower()) if t}
@@ -721,6 +744,12 @@ def validate(d, out_path, src):
     rep['v60_blocks_skipped'] = len((st_rep.get('v60_blocks') or {}).get('skipped') or [])
     rep['v60_blocks_skipped_detail'] = (st_rep.get('v60_blocks') or {}).get('skipped') or []
     rep['v60_blocks_stored'] = (st_rep.get('v60_blocks') or {}).get('blocks_stored', 0)
+    # Phase 3 (v60 scoped blocks): zero skips expected — every scoped file
+    # must resolve to a live host entity (see import_v60_scoped_blocks).
+    rep['v60_scoped_blocks_skipped'] = len((st_rep.get('v60_scoped_blocks') or {}).get('skipped') or [])
+    rep['v60_scoped_blocks_skipped_detail'] = (st_rep.get('v60_scoped_blocks') or {}).get('skipped') or []
+    rep['v60_scoped_blocks_stored'] = (st_rep.get('v60_scoped_blocks') or {}).get('blocks_stored', 0)
+    rep['v60_scoped_blocks_entities'] = (st_rep.get('v60_scoped_blocks') or {}).get('entities_with_blocks', 0)
 
     # v40 (item 21): derived content must not dominate any condition's path. 'added'=1 marks every
     # gap-filled node (enrich_paths); the gate fails the build if derived > MAX_DERIVED_PCT of a path.
@@ -1051,6 +1080,13 @@ def run_build(src_path, out_path, prev, demos):
     # determinism_check; validate_blocks_in_db below then gates the stored
     # blocks. The id-collision draft is skipped here (see import_v60_blocks).
     st_report['v60_blocks'] = st.import_v60_blocks(d, 1, TAXONOMY_PATH)
+    # Phase 3 (v60): store the scoped blocks on existing catalogue entities
+    # (must-write-34, duplicate-handling, pathway-fold-11-12, canonical-pair
+    # cross-refs) in k_entity.attrs. Same position as import_v60_blocks:
+    # before compute_content_hash, so attrs are covered by the content hash
+    # and by determinism_check; validate_blocks_in_db below gates them.
+    # The build gate requires zero skips here (see validate()).
+    st_report['v60_scoped_blocks'] = st.import_v60_scoped_blocks(d, 1, TAXONOMY_PATH)
     st_report['blocks'] = st.validate_blocks_in_db(d)
     REPORT['specialty_tags'] = st_report
     # the taxonomy is the single source of truth: copy it into the app assets
@@ -1121,6 +1157,7 @@ def main():
         'specialty_gate_problems': v['specialty_gate_problems'],
         'specialty_block_problems': v['specialty_block_problems'],
         'v60_blocks_unexpected_skips': abs(v['v60_blocks_skipped'] - 1),
+        'v60_scoped_blocks_unexpected_skips': v['v60_scoped_blocks_skipped'],
         'specialty_layer_missing': v['specialty_layer_missing'],
         'specialty_bad_facet_kinds': v['specialty_bad_facet_kinds'],
         'con_without_specialty': v['con_without_specialty'],
@@ -1160,6 +1197,8 @@ def main():
                            'node_key_nulls', 'node_key_dups', 'overlay_rows_on_base_layer', 'db_bytes',
                            'specialty_gate_problems', 'specialty_block_problems',
                            'v60_blocks_skipped', 'v60_blocks_stored',
+                           'v60_scoped_blocks_skipped', 'v60_scoped_blocks_stored',
+                           'v60_scoped_blocks_entities',
                            'specialty_layer_rows', 'con_without_specialty',
                            'specialty_age_total_mismatch', 'specialty_obstetrics_mismatch',
                            'specialty_systems_uncovered')

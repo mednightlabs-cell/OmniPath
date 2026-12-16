@@ -221,7 +221,9 @@ V60_BLOCK_HEADINGS = {'definition': 'Definition', 'aetiology': 'Aetiology',
                       'treatment': 'Treatment', 'dosing': 'Dosing',
                       'procedure': 'Procedure', 'monitoring': 'Monitoring',
                       'staging': 'Staging', 'red-flags': 'Red flags',
-                      'follow-up': 'Follow-up', 'cross-ref': 'Cross-reference'}
+                      'follow-up': 'Follow-up', 'cross-ref': 'Cross-reference',
+                      'specialty-scoped': 'Specialty view',
+                      'assessment': 'Assessment'}
 # Acronym tokens that actually occur in part-b slugs (verified 2026-12-16):
 # ivf, icsi, hrt, mdt, cfs, me, dna, fit, bia, alcl, pcos, adhd, heeadsss,
 # ttts, copd, pots. Nothing else is upper-cased: a token not in this map is
