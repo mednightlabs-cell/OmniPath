@@ -1,0 +1,26 @@
+{
+  "entity_id": "EXP9-labial-adhesions",
+  "entity_name": "Labial adhesions",
+  "existing_source_file": "data-src/json/GeneralPaediatrics.json",
+  "worklist_id": "CON:labial-adhesions",
+  "handling": "must-write-scoped-block",
+  "scope_specialty": "general-surgery",
+  "adds_beyond_existing": "Surgical angle beyond the existing paediatric entry: when adhesions do and do not need procedural separation, and avoiding unnecessary surgery in children.",
+  "blocks": [
+    {
+      "block_id": "general-surgery",
+      "type": "specialty-scoped",
+      "scope": "specialty",
+      "body": "General-surgery scope: labial adhesions in prepubertal girls are usually a benign, self-limiting finding and only rarely require any procedure. The surgical role is mainly to avoid unnecessary intervention: asymptomatic adhesions need reassurance, simple hygiene and emollient measures, and explanation that spontaneous separation commonly occurs as oestrogen levels rise. Referral is appropriate where there is urinary obstruction or retention, recurrent urinary infection, significant vulval symptoms, diagnostic uncertainty, or concern about another vulval condition. Where treatment is needed, topical therapy under specialist guidance is generally tried before any separation procedure, and forced separation in clinic should be avoided because of pain, bleeding, recurrence and distress. Procedural separation, when genuinely indicated, belongs in a specialist paediatric setting with appropriate anaesthesia, consent, chaperoning and safeguarding awareness, followed by measures to prevent re-adhesion.",
+      "sources": [
+        "British Society for Paediatric and Adolescent Gynaecology (BritSPAG). Labial Fusion. Patient information leaflet, January 2025 (patient leaflet, not a formal guideline; primary URL to capture before release).",
+        "NHS Lothian RefHelp (paediatric surgery): Labial adhesions pathway (accessed 2026-12-16). (No BAPS national labial adhesions guideline exists; verified 2026-12-16.)"
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-16"
+    }
+  ],
+  "review": "needs-review",
+  "updated": "2026-12-16",
+  "scope_note": "Scope confirmed 2026-12-16: clinical ownership is Paediatric and Adolescent Gynaecology (primary) with Paediatric Surgery secondary (rare operative separation); 'general-surgery' retained only as the Phase 0b worklist bucket/block_id for wiring, not adult general surgery ownership."
+}

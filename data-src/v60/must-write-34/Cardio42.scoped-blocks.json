@@ -1,0 +1,27 @@
+{
+  "entity_id": "Cardio42",
+  "entity_name": "Thrombophlebitis & Deep Vein Thrombosis (DVT)",
+  "existing_source_file": "data-src/json/Cardio.json",
+  "worklist_id": "CON:thrombophlebitis-deep-vein-thrombosis",
+  "handling": "must-write-scoped-block",
+  "scope_specialty": "vascular-surgery",
+  "adds_beyond_existing": "Vascular angle beyond the existing entry: superficial thrombosis near the deep system, phlegmasia cerulea dolens as a vascular emergency, selective catheter-directed intervention, and post-thrombotic follow-up.",
+  "blocks": [
+    {
+      "block_id": "vascular-surgery",
+      "type": "specialty-scoped",
+      "scope": "specialty",
+      "body": "Vascular involvement in thrombophlebitis and deep vein thrombosis focuses on confirming the diagnosis, identifying provoking factors, preventing extension and embolisation, and recognising limb-threatening complications. Superficial vein thrombosis close to the deep system, or extensive superficial thrombosis, behaves more like deep vein thrombosis and needs anticoagulation assessment rather than simple analgesia and compression. Proximal deep vein thrombosis requires prompt anticoagulation unless bleeding risk prohibits it, with investigation for underlying causes guided by history rather than blanket thrombophilia testing. Phlegmasia cerulea dolens, with a painful swollen blue limb and threatened tissue viability, is a vascular emergency needing urgent specialist assessment for thrombus removal strategies. Selected iliofemoral thrombosis with severe symptoms may be considered for catheter-directed intervention in specialist centres. Long-term care includes compression where appropriate, mobilisation, recurrence counselling and vigilance for post-thrombotic syndrome.",
+      "sources": [
+        "NICE NG158 Venous thromboembolic diseases: diagnosis, management and thrombophilia testing"
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-16"
+    }
+  ],
+  "review": "needs-review",
+  "updated": "2026-12-16",
+  "flags": [
+    "Overlap with EXP2-deep-vein-thrombosis (CON:deep-vein-thrombosis re-tag): cross-link rather than duplicate DVT content — canonical entity / split is a Yamamoto decision."
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "entity_id": "EXP8-local-anaesthetic-systemic-toxicity",
+  "entity_name": "Local anaesthetic systemic toxicity",
+  "existing_source_file": "data-src/json/Emergency.json",
+  "worklist_id": "CON:local-anaesthetic-systemic-toxicity",
+  "handling": "must-write-scoped-block",
+  "scope_specialty": "anaesthesia",
+  "adds_beyond_existing": "Recognition during regional anaesthesia, resuscitation priorities, and prevention in block practice.",
+  "blocks": [
+    {
+      "block_id": "anaesthesia-critical-care",
+      "type": "specialty-scoped",
+      "scope": "specialty",
+      "body": "Local anaesthetic systemic toxicity is a core anaesthetic emergency arising during regional techniques, infiltration, or inadvertent intravascular injection. Early features may include perioral tingling, tinnitus, agitation, seizures, arrhythmia, conduction disturbance, or cardiovascular collapse, and presentation can be delayed or atypical. Immediate priorities are stopping further local anaesthetic administration, calling for help, securing oxygenation and ventilation, controlling seizures, and supporting circulation according to resuscitation guidance, including lipid emulsion therapy where indicated by local protocol. Prevention depends on dose calculation, incremental injection, aspiration where appropriate, ultrasound guidance, awareness of patient susceptibility, and immediate availability of treatment wherever blocks are performed. Post-event monitoring, documentation, and review of technique complete safe management. Team familiarity with the location of the treatment kit and cognitive aids is as important as individual knowledge when deterioration is abrupt.",
+      "sources": [
+        "Association of Anaesthetists. Management of severe local anaesthetic toxicity 2023 (Quick Reference Handbook card 3-10, version 2, June 2023; 2010 laminate withdrawn)."
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-16"
+    }
+  ],
+  "review": "needs-review",
+  "updated": "2026-12-16"
+}

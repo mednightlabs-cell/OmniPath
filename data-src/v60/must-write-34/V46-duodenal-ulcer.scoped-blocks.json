@@ -1,0 +1,26 @@
+{
+  "entity_id": "V46-duodenal-ulcer",
+  "entity_name": "Duodenal Ulcer",
+  "existing_source_file": "data-src/json/GIT.json",
+  "worklist_id": "CON:duodenal-ulcer",
+  "handling": "must-write-scoped-block",
+  "scope_specialty": "upper-gi-hpb-surgery",
+  "adds_beyond_existing": "Upper GI surgical angle beyond the existing entry: perforation repair, gastroduodenal artery bleeding escalation to embolisation or underrunning, outlet obstruction options, and rarity of definitive acid-reducing surgery.",
+  "blocks": [
+    {
+      "block_id": "upper-gi-hpb-surgery",
+      "type": "specialty-scoped",
+      "scope": "specialty",
+      "body": "Duodenal ulcer is usually a medical and endoscopic condition, but upper gastrointestinal surgery is involved when complications arise. Perforation typically presents with abrupt severe pain and peritonism; after resuscitation and antimicrobial cover per local policy, prompt operative repair with an omental patch is the standard approach, and delay worsens outcomes. Bleeding from a posterior duodenal ulcer can be brisk because of the gastroduodenal artery; endoscopic therapy is first line, with interventional radiology embolisation or surgical underrunning of the bleeding vessel when endoscopy fails or bleeding recurs. Gastric outlet obstruction from chronic scarring may respond to endoscopic dilatation, but refractory cases need surgical drainage or resection. Definitive acid-reducing surgery is now rare because Helicobacter pylori eradication and acid suppression address the underlying cause; ongoing ulcerogenic medicines, especially non-steroidal anti-inflammatory drugs, should be reviewed and stopped where possible.",
+      "sources": [
+        "NICE NG184 Gastro-oesophageal reflux disease and dyspepsia in adults: investigation and management",
+        "Black CJ et al. British Society of Gastroenterology guidelines on the management of functional dyspepsia. Gut 2022;71(9):1697-1723.",
+        "Siau K et al. BSG-led multisociety consensus care bundle for the early clinical management of acute upper gastrointestinal bleeding. Frontline Gastroenterol 2020;11:311-323."
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-16"
+    }
+  ],
+  "review": "needs-review",
+  "updated": "2026-12-16"
+}

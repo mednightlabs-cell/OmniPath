@@ -1,0 +1,24 @@
+{
+  "entity_id": "V44-cardiogenic-shock",
+  "entity_name": "Cardiogenic shock",
+  "existing_source_file": "data-src/json/Cardio.json",
+  "worklist_id": "CON:cardiogenic-shock",
+  "handling": "must-write-scoped-block",
+  "scope_specialty": "anaesthesia",
+  "adds_beyond_existing": "Perioperative haemodynamic support, mechanical support liaison, and critical-care escalation.",
+  "blocks": [
+    {
+      "block_id": "anaesthesia-critical-care",
+      "type": "specialty-scoped",
+      "scope": "specialty",
+      "body": "In anaesthesia and critical care, cardiogenic shock requires simultaneous restoration of perfusion, identification of the cardiac cause, and protection of vulnerable organs. Assessment integrates blood pressure, mentation, urine output, skin perfusion, lactate trend, electrocardiography, bedside echocardiography, and evidence of congestion, because vasodilation or hypovolaemia may coexist. Management balances cautious fluid decisions, vasoactive and inotropic support, rhythm control, ventilation strategy, and urgent treatment of ischaemia, valve catastrophe, tamponade, or arrhythmia. Positive-pressure ventilation and anaesthetic induction can precipitate collapse, so preparation, senior presence, and invasive monitoring are often warranted. Early referral to cardiology, cardiac surgery, or mechanical circulatory support services, together with explicit goals-of-care discussion, shapes timely escalation. Serial reassessment of perfusion and congestion guides de-escalation as well as escalation, avoiding prolonged support that no longer serves recovery or comfort.",
+      "sources": [
+        "European Society of Cardiology. Guidelines for the diagnosis and treatment of acute and chronic heart failure. 2021, focused update 2023."
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-16"
+    }
+  ],
+  "review": "needs-review",
+  "updated": "2026-12-16"
+}

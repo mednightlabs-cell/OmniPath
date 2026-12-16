@@ -1,0 +1,25 @@
+{
+  "entity_id": "V44-sepsis",
+  "entity_name": "Sepsis",
+  "existing_source_file": "data-src/json/Infectious.json",
+  "worklist_id": "CON:sepsis",
+  "handling": "must-write-scoped-block",
+  "scope_specialty": "anaesthesia",
+  "adds_beyond_existing": "Adds anaesthesia and critical-care recognition, perioperative escalation, organ-support principles, monitoring, and source-control liaison beyond the existing sepsis entry.",
+  "blocks": [
+    {
+      "block_id": "anaesthesia-critical-care",
+      "type": "specialty-scoped",
+      "scope": "specialty",
+      "body": "In perioperative and critical care practice, sepsis may present subtly in anaesthetised, sedated, or recently operated patients, where fever, tachycardia, and hypotension can be masked or attributed to anaesthesia and surgery. Maintain a low threshold for reassessment when vasopressor needs rise, urine output falls, mentation changes, lactate trends worsen, or ventilation requirements increase. Escalate early to critical care and the parent surgical or medical team, ensuring timely antimicrobial review, cultures where this does not delay treatment, and identification of a source requiring drainage, debridement, device removal, or reoperation. Support airway, breathing, and circulation with careful monitoring of perfusion, fluid responsiveness, and evolving organ dysfunction, while avoiding both under-resuscitation and fluid overload. Reassess frequently, document trajectory, and involve microbiology, interventional radiology, and theatre teams promptly when source control is uncertain.",
+      "sources": [
+        "NICE NG253 Sepsis: recognition, diagnosis and early management in people aged 16 or over",
+        "Surviving Sepsis Campaign: International Guidelines for Management of Sepsis and Septic Shock 2026 (Crit Care Med 2026;54(4):725-812)"
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-16"
+    }
+  ],
+  "review": "needs-review",
+  "updated": "2026-12-16"
+}

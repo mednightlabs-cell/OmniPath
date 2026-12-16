@@ -1,0 +1,24 @@
+{
+  "entity_id": "EXP1-prostatic-abscess",
+  "entity_name": "Prostatic abscess",
+  "existing_source_file": "data-src/json/Male.json",
+  "worklist_id": "CON:prostatic-abscess",
+  "handling": "must-write-scoped-block",
+  "scope_specialty": "general-surgery",
+  "adds_beyond_existing": "General-surgery angle beyond the existing male-health entry: drainage options, urinary retention and escalation for sepsis or rupture.",
+  "blocks": [
+    {
+      "block_id": "general-surgery",
+      "type": "specialty-scoped",
+      "scope": "specialty",
+      "body": "General-surgery scope: prostatic abscess requires joint care with urology and microbiology, combining antimicrobial therapy with assessment for drainage and relief of urinary retention. Cross-sectional or transrectal imaging helps confirm the collection, its extent and any extension beyond the prostate. Smaller, clinically settling collections may be managed without drainage under close observation, whereas larger collections, persistent sepsis, retention or failure to improve generally need a drainage procedure. Options include image-guided transperineal or transrectal aspiration or drainage and transurethral deroofing or resection in selected cases, chosen by anatomy, local expertise and patient factors; material should be sent for culture. Catheterisation, where needed for retention, should be planned with urology given the risk of false passage or rupture. Deterioration, perineal pain or swelling, or signs of rupture into adjacent structures warrant urgent reassessment and escalation.",
+      "sources": [
+        "EAU Guidelines on Urological Infections (2025)"
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-16"
+    }
+  ],
+  "review": "needs-review",
+  "updated": "2026-12-16"
+}

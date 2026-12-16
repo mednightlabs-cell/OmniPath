@@ -1,0 +1,24 @@
+{
+  "entity_id": "V47-perinephric-abscess",
+  "entity_name": "Perinephric abscess",
+  "existing_source_file": "data-src/json/Renal.json",
+  "worklist_id": "CON:perinephric-abscess",
+  "handling": "must-write-scoped-block",
+  "scope_specialty": "general-surgery",
+  "adds_beyond_existing": "General-surgery angle beyond the existing renal entry: drainage route, source control and escalation when antimicrobial therapy alone is insufficient.",
+  "blocks": [
+    {
+      "block_id": "general-surgery",
+      "type": "specialty-scoped",
+      "scope": "specialty",
+      "body": "General-surgery scope: management centres on timely source control alongside antimicrobial therapy and urology or nephrology input. Imaging should define the collection, any obstructing stone or urinary tract abnormality, and the safest drainage route. Image-guided percutaneous drainage is generally preferred where a suitable window exists, with aspirate sent for culture to guide therapy; open or laparoscopic drainage is reserved for inaccessible, multiloculated or necrotic collections, associated surgical pathology, or failure of percutaneous control. Relief of urinary obstruction, where present, is an essential parallel step and should not be overlooked once a drain is placed. Failure to settle, enlarging collection, persistent bacteraemia or new organ dysfunction should prompt repeat imaging and reconsideration of drain position, undrained locules and alternative sources. Drain removal and follow-up imaging are guided by clinical response and output character, agreed with the treating teams.",
+      "sources": [
+        "EAU Guidelines on Urological Infections (2025)"
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-16"
+    }
+  ],
+  "review": "needs-review",
+  "updated": "2026-12-16"
+}

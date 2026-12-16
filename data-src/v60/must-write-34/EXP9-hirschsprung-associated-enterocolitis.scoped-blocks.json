@@ -1,0 +1,26 @@
+{
+  "entity_id": "EXP9-hirschsprung-associated-enterocolitis",
+  "entity_name": "Hirschsprung-associated enterocolitis",
+  "existing_source_file": "data-src/json/GIT.json",
+  "worklist_id": "CON:hirschsprung-associated-enterocolitis",
+  "handling": "must-write-scoped-block",
+  "scope_specialty": "paediatric-surgery",
+  "adds_beyond_existing": "Paediatric-surgery angle beyond the existing gastrointestinal entry: recognition before and after pull-through, washouts, decompression and operative escalation.",
+  "blocks": [
+    {
+      "block_id": "paediatric-surgery",
+      "type": "specialty-scoped",
+      "scope": "specialty",
+      "body": "Paediatric-surgery scope: Hirschsprung-associated enterocolitis is a potentially life-threatening complication that can occur before definitive pull-through surgery or at any stage afterwards, and it remains a leading cause of morbidity in Hirschsprung disease. Explosive or bloody diarrhoea, abdominal distension, fever, vomiting, lethargy or poor feeding in an affected infant or child should prompt urgent specialist assessment, resuscitation and treatment for sepsis without delay. Core surgical management includes rectal washouts or decompression under specialist direction, withholding enteral feeds where indicated, and close observation for perforation or toxic dilatation. Failure to improve, peritonism, pneumoperitoneum or clinical deterioration warrants escalation to critical care and consideration of operative intervention, including stoma formation where decompression cannot be achieved. Families of children with Hirschsprung disease need explicit safety-netting, because enterocolitis can develop rapidly even after apparently successful surgery.",
+      "sources": [
+        "Gosain A et al.; American Pediatric Surgical Association Hirschsprung Disease Interest Group. Guidelines for the diagnosis and management of Hirschsprung-associated enterocolitis. Pediatr Surg Int 2017;33(5):517-521.",
+        "Rossi D et al. Updated ERNICA guidelines for the management of rectosigmoid Hirschsprung's disease 2025. J Pediatr Gastroenterol Nutr 2026;83(1):185-207 (targeted update; non-prioritised 2020 recommendations remain valid).",
+        "Kyrklund K et al. ERNICA guidelines for the management of rectosigmoid Hirschsprung's disease. Orphanet J Rare Dis 2020;15(1):164."
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-16"
+    }
+  ],
+  "review": "needs-review",
+  "updated": "2026-12-16"
+}

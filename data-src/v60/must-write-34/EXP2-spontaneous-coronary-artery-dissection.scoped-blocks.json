@@ -1,0 +1,25 @@
+{
+  "entity_id": "EXP2-spontaneous-coronary-artery-dissection",
+  "entity_name": "Spontaneous Coronary Artery Dissection",
+  "existing_source_file": "data-src/json/Cardio.json",
+  "worklist_id": "CON:spontaneous-coronary-artery-dissection",
+  "handling": "must-write-scoped-block",
+  "scope_specialty": "cardiothoracic-surgery",
+  "adds_beyond_existing": "Cardiothoracic liaison angle beyond the existing entry: conservative-first management, why stenting/bypass can propagate dissection, high-risk exceptions needing joint surgical discussion, and arteriopathy screening.",
+  "blocks": [
+    {
+      "block_id": "cardiothoracic-surgery",
+      "type": "specialty-scoped",
+      "scope": "specialty",
+      "body": "Spontaneous coronary artery dissection is a non-atherosclerotic cause of acute coronary syndrome, most often affecting younger women and associated with fibromuscular dysplasia, pregnancy, hormonal factors and intense physical or emotional stress. From a cardiothoracic perspective, the key point is that conservative management is preferred in stable patients because the dissected vessel usually heals spontaneously, whereas stenting or bypass grafting can propagate the intramural haematoma and carries higher failure rates than in atherosclerotic disease. Revascularisation is reserved for ongoing ischaemia, haemodynamic instability, malignant arrhythmia or high-risk anatomy such as left main involvement, and decisions need joint interventional cardiology and cardiothoracic surgical discussion. Thrombolysis is generally avoided. Subsequent care includes screening for extracoronary arteriopathy, cautious antiplatelet and beta-blocker therapy per specialist advice, cardiac rehabilitation adapted to dissection, and counselling about recurrence and future pregnancy.",
+      "sources": [
+        "European Society of Cardiology guidelines for the management of acute coronary syndromes (2023)",
+        "Hayes SN et al. Spontaneous Coronary Artery Dissection: Current State of the Science: A Scientific Statement From the American Heart Association. Circulation 2018;137(19):e523-e557."
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-16"
+    }
+  ],
+  "review": "needs-review",
+  "updated": "2026-12-16"
+}
