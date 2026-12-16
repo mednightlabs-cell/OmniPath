@@ -734,7 +734,12 @@ internal fun MtBuildCtx.stageClinicalAssessment(out: MutableList<MtStage>) {
                 .thenByDescending { it.severity == "severe" }
                 .thenBy { it.timingSort }.thenBy { it.id }
         )
-        groupBranch(name, ordered, withTiming = true, cap = 24)
+        groupBranch(name, ordered, withTiming = true, cap = 24)?.let {
+            // Red flags is the caution lane: warning tint + ⚠ header (the
+            // same warn mechanism as the Management Cautions lane). Only the
+            // lane is flagged; its steps keep warn = isCaution.
+            if (name == "Red flags") it.copy(warn = true) else it
+        }
     }
     if (branches.isNotEmpty()) {
         val title = if (model.e.system == "psychiatry" && steps.any { isRiskStep(it) }) {

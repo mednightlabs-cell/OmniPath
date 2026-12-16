@@ -490,6 +490,28 @@ def import_base(s, d, pack_id, pack_seq, v7_built, prev_path=None):
                             path_sources=n_psrc, path_conditions=len(conds),
                             locators_relative=loc_rel[0], locators_absolute=loc_rel[1])
 
+    # v60 Phase 2: carry the v7 per-step 'group' attr into path_node_attr.
+    # The mind tree groups Presentation steps by this attr (MindTreeStages
+    # stageClinicalAssessment reads model.attrs key 'group'; isRedFlag
+    # matches group 'Red flags'). The pack never copied path_attr, so the
+    # shipped DB had 0 group attrs on the 2,450 v60 Presentation steps and
+    # every red-flag step fell into the 'Clinical features' lane — the
+    # caution lane never existed. Only 'group' is copied: 'summary' is
+    # derived by the app, and 'rank' / 'expanded_from_class' / 'accuracy'
+    # are a separate packaging gap (restoring them would reorder old
+    # Management lanes; needs its own decision). All 2,450 v7 'group' rows
+    # sit on v60 Presentation steps (0 on old entities), so old trees are
+    # unaffected. Deterministic (ORDER BY step_id, key); 'group' is already
+    # an allowed key in the compat gate below. Runs before enrich, which
+    # only writes group attrs for curated-timeline steps (old entities).
+    n_group = 0
+    for r in s.execute("SELECT step_id, key, value FROM path_attr "
+                       "WHERE key='group' ORDER BY step_id, key"):
+        d.execute('INSERT INTO path_node_attr VALUES (?,?,?)',
+                  (r['step_id'], r['key'], r['value']))
+        n_group += 1
+    REPORT['counts']['path_group_attrs'] = n_group
+
     # FTS shadows (base rows only — governance G6)
     for r in s.execute('SELECT e.rowid, e.name, e.id FROM entity e ORDER BY e.rowid'):
         terms = {t for t in re.split(r'[^a-z0-9]+', r['name'].lower()) if t}

@@ -259,6 +259,25 @@ class TestCarepathConversion(unittest.TestCase):
         self.assertIsNotNone(ph)
         self.assertEqual(ph['steps'][0]['title'], 'Follow-up')
 
+    def test_diagnosis_cap_10_for_v60_7_for_old(self):
+        # Phase 2: v60 Investigations blocks are one-sentence-per-test
+        # lists (max 9 segments in part-b); cap 7 drops material sentences
+        # in 2 entries, so v60 entries get cap 10. The old catalogue keeps
+        # its long-standing cap 7 (75 old entries also exceed 7; raising
+        # theirs is a separate decision).
+        body = ' '.join(f'Investigation {i} is performed.' for i in range(1, 10))
+        ent = self._v60_ent([('Investigations', body, ['NICE NG88'])])
+        steps = carepath.diagnosis_steps(
+            ent, carepath.perspective_segments(ent), False)
+        self.assertEqual(len(steps), 9)
+        old = {'id': 'CON:old-entry', 'type': 'CON', 'name': 'Old Entry',
+               'persp': {'adult': 'Adult'}, 'sections': [], 'aliases': [],
+               'facets': [], 'systems': ['female']}
+        old['sections'].append(['adult', 'Diagnosis', body])
+        old_steps = carepath.diagnosis_steps(
+            old, carepath.perspective_segments(old), False)
+        self.assertEqual(len(old_steps), 7)
+
 
 class TestLinkerOverlap(unittest.TestCase):
     def test_drug_alias_beats_longer_condition_alias(self):
