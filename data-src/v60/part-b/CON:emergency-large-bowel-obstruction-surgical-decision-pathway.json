@@ -1,0 +1,101 @@
+{
+ "id": "CON:emergency-large-bowel-obstruction-surgical-decision-pathway",
+ "version": 1,
+ "specialties": [
+  "surgery"
+ ],
+ "subspecialty": "colorectal-surgery",
+ "age_group": "adult",
+ "cross_links": [
+  "CON:bowel-obstruction",
+  "CON:colorectal-carcinoma",
+  "CON:diverticulitis",
+  "CON:volvulus"
+ ],
+ "blocks": [
+  {
+   "block_id": "definition",
+   "type": "definition",
+   "scope": "core",
+   "body": "This pathway covers emergency surgical decision making for adults with large bowel obstruction, where the colon is blocked and gas and stool cannot pass onwards. The immediate priorities are resuscitation, confirming the level and cause of obstruction, and identifying ischaemia or perforation. Decisions balance the cause, the condition of the bowel, cancer staging where relevant, frailty, comorbidity and the person's goals of care.",
+   "sources": [
+    "World Society of Emergency Surgery: 2017 WSES guidelines on colon and rectal cancer emergencies, obstruction and perforation (World Journal of Emergency Surgery, 2018)",
+    "NICE NG151 (2020, updated 2021) Colorectal cancer: diagnosis and management"
+   ],
+   "review": "needs-review",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "aetiology",
+   "type": "aetiology",
+   "scope": "core",
+   "body": "Common causes include colorectal cancer, a diverticular stricture, sigmoid or caecal volvulus, inflammatory bowel disease, adhesions and a hernia. A competent ileocaecal valve can create a closed loop, so colonic pressure rises and the caecum may perforate even when vomiting is modest. Ischaemia can develop from distension, twisting of the bowel or its blood supply, or pressure at a tight stricture.",
+   "sources": [
+    "World Society of Emergency Surgery: 2017 WSES guidelines on colon and rectal cancer emergencies, obstruction and perforation (World Journal of Emergency Surgery, 2018)",
+    "NICE NG151 (2020, updated 2021) Colorectal cancer: diagnosis and management"
+   ],
+   "review": "needs-review",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "clinical-features",
+   "type": "clinical-features",
+   "scope": "core",
+   "body": "Features include progressive abdominal distension, colicky then constant pain, absolute constipation with no stool or flatus, nausea and vomiting, and reduced urine output from dehydration. Examination should look for tenderness, peritonism, a palpable mass, herniae, scars and signs of sepsis or shock. A digital rectal examination may find blood, a low rectal tumour or an empty rectum, and should not be omitted without reason.",
+   "sources": [
+    "World Society of Emergency Surgery: 2017 WSES guidelines on colon and rectal cancer emergencies, obstruction and perforation (World Journal of Emergency Surgery, 2018)",
+    "NICE NG151 (2020, updated 2021) Colorectal cancer: diagnosis and management"
+   ],
+   "review": "needs-review",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "investigations",
+   "type": "investigations",
+   "scope": "core",
+   "body": "Contrast enhanced computed tomography of the abdomen and pelvis is the key investigation to confirm obstruction, locate the transition point and look for ischaemia, perforation, volvulus and metastatic disease. Blood tests, venous gas and lactate, group and save, and electrocardiography where indicated support resuscitation and operative planning. Plain radiographs should not delay computed tomography or senior surgical review when obstruction is strongly suspected clinically.",
+   "sources": [
+    "World Society of Emergency Surgery: 2017 WSES guidelines on colon and rectal cancer emergencies, obstruction and perforation (World Journal of Emergency Surgery, 2018)",
+    "NICE NG151 (2020, updated 2021) Colorectal cancer: diagnosis and management"
+   ],
+   "review": "needs-review",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "treatment",
+   "type": "treatment",
+   "scope": "core",
+   "body": "Treatment starts with nil by mouth, intravenous fluids, electrolyte correction, a nasogastric tube if vomiting, analgesia, antiemetics, thromboprophylaxis assessment and antibiotics when sepsis, ischaemia or perforation is suspected. Options then include endoscopic detorsion for sigmoid volvulus, a self expanding metal stent in selected malignant obstruction, or surgery such as resection with a join, resection with a stoma, or a defunctioning stoma, chosen by cause and physiology.",
+   "sources": [
+    "World Society of Emergency Surgery: 2017 WSES guidelines on colon and rectal cancer emergencies, obstruction and perforation (World Journal of Emergency Surgery, 2018)",
+    "NICE NG151 (2020, updated 2021) Colorectal cancer: diagnosis and management"
+   ],
+   "review": "needs-review",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "red-flags",
+   "type": "red-flags",
+   "scope": "core",
+   "body": "Peritonitis, free perforation, bowel ischaemia, uncontrolled sepsis, rapidly worsening pain or tenderness, and a markedly distended tender caecum need immediate senior surgical and critical care involvement. Rising lactate, persistent tachycardia or hypotension despite fluids, and new organ dysfunction suggest threatened bowel or sepsis. Delay for repeated imaging or prolonged conservative treatment is unsafe when these features are present or evolving.",
+   "sources": [
+    "World Society of Emergency Surgery: 2017 WSES guidelines on colon and rectal cancer emergencies, obstruction and perforation (World Journal of Emergency Surgery, 2018)",
+    "NICE NG151 (2020, updated 2021) Colorectal cancer: diagnosis and management"
+   ],
+   "review": "needs-review",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "follow-up",
+   "type": "follow-up",
+   "scope": "core",
+   "body": "Follow-up should confirm the final cause with histology where tissue was removed, complete cancer staging and multidisciplinary team referral when malignancy is found, and plan stoma education and possible reversal. Nutrition, mobility, wound and hernia review, and management of the underlying cause such as diverticular disease or volvulus recurrence risk should be addressed. Advance care planning should be revisited after a life threatening emergency admission.",
+   "sources": [
+    "World Society of Emergency Surgery: 2017 WSES guidelines on colon and rectal cancer emergencies, obstruction and perforation (World Journal of Emergency Surgery, 2018)",
+    "NICE NG151 (2020, updated 2021) Colorectal cancer: diagnosis and management"
+   ],
+   "review": "needs-review",
+   "updated": "2026-12-16"
+  }
+ ]
+}

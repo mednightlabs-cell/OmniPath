@@ -1,0 +1,101 @@
+{
+ "age_group": "adult",
+ "blocks": [
+  {
+   "block_id": "definition",
+   "body": "Perioperative hypothermia prevention is the planned measurement of temperature and active warming of adults before, during and after surgery to maintain normothermia. Inadvertent hypothermia is a core temperature below 36 degrees Celsius in a person having surgery, and prevention spans the preoperative ward, operating theatre and recovery areas, with responsibility shared by ward, anaesthetic, surgical and recovery teams throughout the perioperative journey.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "NICE CG65 Hypothermia: prevention and management in adults having surgery (2008, updated 2016)",
+    "NICE NG180 Perioperative care in adults (2020)"
+   ],
+   "type": "definition",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "aetiology",
+   "body": "Heat is lost through exposure of skin and body cavities, cold theatre environments, unwarmed intravenous and irrigation fluids, and redistribution of heat from core to periphery after induction of general or regional anaesthesia, which impairs normal thermoregulation. Risk is higher in older and frailer people, those with low body mass, long or major operations, large fluid shifts, and combined general and regional techniques.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "NICE CG65 Hypothermia: prevention and management in adults having surgery (2008, updated 2016)",
+    "NICE NG180 Perioperative care in adults (2020)"
+   ],
+   "type": "aetiology",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "clinical-features",
+   "body": "Assess risk before surgery, ask whether the person feels cold, and measure and document temperature in the hour before they leave the ward or emergency department. Encourage patients to report feeling cold, keep them comfortably warm with blankets, and give particular attention to people at higher risk, while also counselling that shivering, discomfort and feeling cold after surgery should be reported promptly to staff.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "NICE CG65 Hypothermia: prevention and management in adults having surgery (2008, updated 2016)",
+    "NICE NG180 Perioperative care in adults (2020)"
+   ],
+   "type": "clinical-features",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "investigations",
+   "body": "Measure temperature with a device that gives a direct estimate of core temperature, avoiding indirect estimates, and record it before induction and at regular intervals during surgery and recovery. Do not start induction of anaesthesia in a person whose temperature is below 36 degrees Celsius unless the urgency of surgery requires proceeding, and document the measurement site and warming measures used.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "NICE CG65 Hypothermia: prevention and management in adults having surgery (2008, updated 2016)",
+    "NICE NG180 Perioperative care in adults (2020)"
+   ],
+   "type": "investigations",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "treatment",
+   "body": "Start active warming before induction where possible and continue it during surgery for longer anaesthetics and for higher-risk patients having shorter procedures, using forced-air warming or a resistive heating mattress or blanket when forced air is unsuitable. Warm intravenous fluids and blood products, keep ambient theatre temperature adequate while the patient is exposed, cover exposed areas, and adjust warming to maintain normothermia without overheating.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "NICE CG65 Hypothermia: prevention and management in adults having surgery (2008, updated 2016)",
+    "NICE NG180 Perioperative care in adults (2020)"
+   ],
+   "type": "treatment",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "red-flags",
+   "body": "Escalate for a falling or persistently low temperature despite active warming, vigorous shivering, cardiovascular instability, increased bleeding or concern about wound infection, since hypothermia is associated with cardiac events, coagulopathy, transfusion need and surgical site infection. Do not transfer a person from recovery to the ward until their temperature is at least 36 degrees Celsius and they are comfortably warm.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "NICE CG65 Hypothermia: prevention and management in adults having surgery (2008, updated 2016)",
+    "NICE NG180 Perioperative care in adults (2020)"
+   ],
+   "type": "red-flags",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "follow-up",
+   "body": "Continue temperature measurement and active warming in recovery until normothermia is restored, then document temperatures, warming devices and any hypothermic episode in the anaesthetic and recovery records. Audit compliance with measurement and warming standards, review cases where hypothermia occurred despite prevention, and ensure ward teams know to recheck temperature and rewarm patients who again feel cold or begin shivering again overnight.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "NICE CG65 Hypothermia: prevention and management in adults having surgery (2008, updated 2016)",
+    "NICE NG180 Perioperative care in adults (2020)"
+   ],
+   "type": "follow-up",
+   "updated": "2026-12-16"
+  }
+ ],
+ "cross_links": [
+  "CON:hypothermia",
+  "CON:preoperative-assessment-and-optimisation-pathway",
+  "CON:enhanced-recovery-after-surgery-pathway",
+  "CON:postoperative-pain-and-multimodal-analgesia-pathway"
+ ],
+ "id": "CON:perioperative-hypothermia-prevention",
+ "specialties": [
+  "surgery"
+ ],
+ "subspecialty": "anaesthesia",
+ "version": 1
+}
