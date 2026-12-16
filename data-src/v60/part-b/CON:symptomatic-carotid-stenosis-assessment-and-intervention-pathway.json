@@ -1,0 +1,101 @@
+{
+ "id": "CON:symptomatic-carotid-stenosis-assessment-and-intervention-pathway",
+ "version": 1,
+ "specialties": [
+  "surgery"
+ ],
+ "subspecialty": "vascular-surgery",
+ "age_group": "adult",
+ "blocks": [
+  {
+   "block_id": "definition",
+   "type": "definition",
+   "scope": "core",
+   "body": "Pathway for a person with a recent transient ischaemic attack, amaurosis fugax or non-disabling stroke thought to arise from ipsilateral carotid artery stenosis. It covers urgent confirmation of the event and stenosis severity, best medical therapy, and timely multidisciplinary decision-making about carotid endarterectomy or stenting.",
+   "sources": [
+    "ESVS 2023 Clinical Practice Guidelines on the Management of Atherosclerotic Carotid and Vertebral Artery Disease",
+    "Vascular Society of Great Britain and Ireland (2018) The Provision of Services for Patients with Vascular Disease"
+   ],
+   "review": "needs-review",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "aetiology",
+   "type": "aetiology",
+   "scope": "core",
+   "body": "Symptomatic carotid stenosis is usually atherosclerotic plaque at the carotid bifurcation or internal carotid origin, promoted by smoking, hypertension, dyslipidaemia, diabetes and ageing. Plaque disruption with artery-to-artery embolism is the dominant mechanism, so the timing and territory of symptoms matter as much as the percentage stenosis.",
+   "sources": [
+    "ESVS 2023 Clinical Practice Guidelines on the Management of Atherosclerotic Carotid and Vertebral Artery Disease",
+    "Vascular Society of Great Britain and Ireland (2018) The Provision of Services for Patients with Vascular Disease"
+   ],
+   "review": "needs-review",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "clinical-features",
+   "type": "clinical-features",
+   "scope": "core",
+   "body": "Presentations include transient monocular visual loss, transient weakness or speech disturbance in the ipsilateral carotid territory, or a completed stroke with recovery sufficient to consider prevention of recurrence. A carotid bruit may be present or absent and does not grade severity. Record symptom date, duration, territory, residual deficit and competing causes such as atrial fibrillation.",
+   "sources": [
+    "ESVS 2023 Clinical Practice Guidelines on the Management of Atherosclerotic Carotid and Vertebral Artery Disease",
+    "Vascular Society of Great Britain and Ireland (2018) The Provision of Services for Patients with Vascular Disease"
+   ],
+   "review": "needs-review",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "investigations",
+   "type": "investigations",
+   "scope": "core",
+   "body": "Urgent brain imaging and carotid imaging are required, usually duplex ultrasound with computed tomography or magnetic resonance angiography to confirm severity, plaque and arch anatomy before intervention. Assessment includes electrocardiography and rhythm evaluation, blood pressure, lipids, diabetes status, kidney function, medication review and anaesthetic and cardiac risk, coordinated with stroke services.",
+   "sources": [
+    "ESVS 2023 Clinical Practice Guidelines on the Management of Atherosclerotic Carotid and Vertebral Artery Disease",
+    "Vascular Society of Great Britain and Ireland (2018) The Provision of Services for Patients with Vascular Disease"
+   ],
+   "review": "needs-review",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "treatment",
+   "type": "treatment",
+   "scope": "core",
+   "body": "Start guideline-based antiplatelet, lipid-lowering and antihypertensive therapy and smoking cessation support without delay, using drug classes and doses verified against current prescribing guidance. For eligible recently symptomatic severe stenosis, revascularisation is time-sensitive and should proceed as soon as safely possible within the guideline window, with endarterectomy generally favoured where suitable and stenting reserved for selected anatomy or risk profiles after multidisciplinary discussion.",
+   "sources": [
+    "ESVS 2023 Clinical Practice Guidelines on the Management of Atherosclerotic Carotid and Vertebral Artery Disease",
+    "Vascular Society of Great Britain and Ireland (2018) The Provision of Services for Patients with Vascular Disease"
+   ],
+   "review": "needs-review",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "red-flags",
+   "type": "red-flags",
+   "scope": "core",
+   "body": "Recurrent transient symptoms, crescendo attacks, a new neurological deficit, or symptoms with a near-occluded or unstable plaque need same-day stroke and vascular review. Neck haematoma, airway compromise, hyperperfusion headache, seizure or new deficit after intervention is an emergency.",
+   "sources": [
+    "ESVS 2023 Clinical Practice Guidelines on the Management of Atherosclerotic Carotid and Vertebral Artery Disease",
+    "Vascular Society of Great Britain and Ireland (2018) The Provision of Services for Patients with Vascular Disease"
+   ],
+   "review": "needs-review",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "follow-up",
+   "type": "follow-up",
+   "scope": "core",
+   "body": "Follow-up confirms wound and neurological recovery, blood pressure and lipid control, antiplatelet and statin adherence, smoking status and driving or activity advice after stroke or transient ischaemic attack. Duplex surveillance and review of the contralateral carotid follow local vascular protocol, with rapid re-access for new focal symptoms.",
+   "sources": [
+    "ESVS 2023 Clinical Practice Guidelines on the Management of Atherosclerotic Carotid and Vertebral Artery Disease",
+    "Vascular Society of Great Britain and Ireland (2018) The Provision of Services for Patients with Vascular Disease"
+   ],
+   "review": "needs-review",
+   "updated": "2026-12-16"
+  }
+ ],
+ "cross_links": [
+  "CON:aortic-dissection",
+  "CON:unruptured-cerebral-aneurysm",
+  "CON:acute-limb-ischaemia-recognition-and-revascularisation-pathway",
+  "CON:chronic-limb-threatening-ischaemia-assessment-and-limb-salvage-pathway"
+ ]
+}

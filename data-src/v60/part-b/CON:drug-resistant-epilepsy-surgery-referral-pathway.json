@@ -1,0 +1,93 @@
+{
+  "age_group": "adult",
+  "blocks": [
+    {
+      "block_id": "definition",
+      "body": "This pathway covers adults whose seizures continue despite appropriate antiseizure medication and who should be referred to a tertiary epilepsy service for consideration of resective epilepsy surgery and other non-pharmacological treatments. Referral is for assessment and does not commit the person to surgery.",
+      "review": "needs-review",
+      "scope": "core",
+      "sources": [
+        "NICE NG217 Epilepsies in children, young people and adults (2022, updated since publication)"
+      ],
+      "type": "definition",
+      "updated": "2026-12-16"
+    },
+    {
+      "block_id": "aetiology",
+      "body": "Drug resistance may reflect a structural cause such as hippocampal sclerosis, cortical dysplasia, tumour, vascular malformation or previous injury, but some people have no MRI abnormality. Genetic causes and learning disability do not by themselves exclude referral where surgery might help.",
+      "review": "needs-review",
+      "scope": "core",
+      "sources": [
+        "NICE NG217 Epilepsies in children, young people and adults (2022, updated since publication)"
+      ],
+      "type": "aetiology",
+      "updated": "2026-12-16"
+    },
+    {
+      "block_id": "clinical-features",
+      "body": "Document seizure types and frequency, triggers, injuries, current and previous medicines and adverse effects, adherence, mood and cognition, driving and employment effects, and risks including sudden unexpected death in epilepsy. Clarify the person's goals for seizure control, medication burden and quality of life.",
+      "review": "needs-review",
+      "scope": "core",
+      "sources": [
+        "NICE NG217 Epilepsies in children, young people and adults (2022, updated since publication)"
+      ],
+      "type": "clinical-features",
+      "updated": "2026-12-16"
+    },
+    {
+      "block_id": "investigations",
+      "body": "Tertiary assessment typically combines epilepsy-protocol MRI, video electroencephalography telemetry, neuropsychology, neuropsychiatry and multidisciplinary discussion, with further functional imaging or invasive monitoring only where the team judges it necessary. Review previous imaging and recordings rather than repeating tests without purpose, and assess fitness for anaesthesia and surgery where resection is contemplated.",
+      "review": "needs-review",
+      "scope": "core",
+      "sources": [
+        "NICE NG217 Epilepsies in children, young people and adults (2022, updated since publication)"
+      ],
+      "type": "investigations",
+      "updated": "2026-12-16"
+    },
+    {
+      "block_id": "treatment",
+      "body": "NICE NG217 supports referral of people with drug-resistant epilepsy for consideration of resective surgery, including where MRI shows no abnormality, and earlier referral where an MRI lesion suggests likely drug resistance. Options after assessment may include resective surgery, vagus nerve stimulation, dietary treatment in selected cases, medication optimisation or no operation where risks outweigh likely benefit. Counsel on chances of seizure freedom, cognitive and visual risks, and the need to continue medication after surgery unless the specialist team advises otherwise. No drug doses are stated here.",
+      "review": "needs-review",
+      "scope": "core",
+      "sources": [
+        "NICE NG217 Epilepsies in children, young people and adults (2022, updated since publication)"
+      ],
+      "type": "treatment",
+      "updated": "2026-12-16"
+    },
+    {
+      "block_id": "red-flags",
+      "body": "Escalate for status epilepticus, seizure-related injury, rapid increase in seizure frequency, new focal neurology, severe medication adverse effects, pregnancy planning on antiseizure medication, or significant mood or safety concerns.",
+      "review": "needs-review",
+      "scope": "core",
+      "sources": [
+        "NICE NG217 Epilepsies in children, young people and adults (2022, updated since publication)"
+      ],
+      "type": "red-flags",
+      "updated": "2026-12-16"
+    },
+    {
+      "block_id": "follow-up",
+      "body": "After assessment or surgery, follow-up covers seizure diary review, medication changes only under specialist advice, driving notification rules, neuropsychology and rehabilitation where needed, and long-term tertiary or local epilepsy review. People not offered surgery should still receive a clear ongoing treatment and safety plan.",
+      "review": "needs-review",
+      "scope": "core",
+      "sources": [
+        "NICE NG217 Epilepsies in children, young people and adults (2022, updated since publication)"
+      ],
+      "type": "follow-up",
+      "updated": "2026-12-16"
+    }
+  ],
+  "cross_links": [
+    "CON:focal-epilepsy",
+    "CON:gliomas",
+    "CON:arteriovenous-malformation"
+  ],
+  "id": "CON:drug-resistant-epilepsy-surgery-referral-pathway",
+  "specialties": [
+    "surgery"
+  ],
+  "subspecialty": "neurosurgery",
+  "version": 1
+}

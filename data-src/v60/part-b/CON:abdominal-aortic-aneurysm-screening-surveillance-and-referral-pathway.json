@@ -1,0 +1,107 @@
+{
+ "id": "CON:abdominal-aortic-aneurysm-screening-surveillance-and-referral-pathway",
+ "version": 1,
+ "specialties": [
+  "surgery"
+ ],
+ "subspecialty": "vascular-surgery",
+ "age_group": "adult",
+ "blocks": [
+  {
+   "block_id": "definition",
+   "type": "definition",
+   "scope": "core",
+   "body": "Pathway for detecting, measuring, surveilling and referring an unruptured abdominal aortic aneurysm, usually found through screening or incidental imaging. It covers size-based surveillance, cardiovascular risk reduction and timely referral to a regional vascular service, and it supports rather than replaces the abdominal aortic aneurysm entity.",
+   "sources": [
+    "NICE NG156 Abdominal aortic aneurysm: diagnosis and management (2020)",
+    "ESVS 2024 Clinical Practice Guidelines on the Management of Abdominal Aorto-Iliac Artery Aneurysms",
+    "Vascular Society of Great Britain and Ireland (2018) The Provision of Services for Patients with Vascular Disease"
+   ],
+   "review": "needs-review",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "aetiology",
+   "type": "aetiology",
+   "scope": "core",
+   "body": "Most abdominal aortic aneurysms reflect degenerative weakening of the aortic wall associated with ageing, smoking, hypertension, dyslipidaemia, atherosclerosis and family history. Less common contributors include inherited connective tissue disorders, inflammatory aortitis and infection, which need specialist assessment rather than routine surveillance alone.",
+   "sources": [
+    "NICE NG156 Abdominal aortic aneurysm: diagnosis and management (2020)",
+    "ESVS 2024 Clinical Practice Guidelines on the Management of Abdominal Aorto-Iliac Artery Aneurysms",
+    "Vascular Society of Great Britain and Ireland (2018) The Provision of Services for Patients with Vascular Disease"
+   ],
+   "review": "needs-review",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "clinical-features",
+   "type": "clinical-features",
+   "scope": "core",
+   "body": "Most people have no symptoms. A pulsatile abdominal mass may be palpable, but examination neither excludes nor reliably sizes an aneurysm. New abdominal, back or flank pain, tenderness over a known aneurysm, collapse or hypotension suggests symptoms or rupture and leaves this elective pathway immediately.",
+   "sources": [
+    "NICE NG156 Abdominal aortic aneurysm: diagnosis and management (2020)",
+    "ESVS 2024 Clinical Practice Guidelines on the Management of Abdominal Aorto-Iliac Artery Aneurysms",
+    "Vascular Society of Great Britain and Ireland (2018) The Provision of Services for Patients with Vascular Disease"
+   ],
+   "review": "needs-review",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "investigations",
+   "type": "investigations",
+   "scope": "core",
+   "body": "Ultrasound confirms the diagnosis and measures maximum aortic diameter for screening and surveillance, using a consistent measurement technique so growth can be judged. Computed tomography angiography is reserved mainly for repair planning and complex anatomy. Assessment also records smoking status, blood pressure, lipid and diabetes status, kidney function, cardiac and respiratory comorbidity, frailty and patient preference.",
+   "sources": [
+    "NICE NG156 Abdominal aortic aneurysm: diagnosis and management (2020)",
+    "ESVS 2024 Clinical Practice Guidelines on the Management of Abdominal Aorto-Iliac Artery Aneurysms",
+    "Vascular Society of Great Britain and Ireland (2018) The Provision of Services for Patients with Vascular Disease"
+   ],
+   "review": "needs-review",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "treatment",
+   "type": "treatment",
+   "scope": "core",
+   "body": "Offer smoking cessation support and guideline-based cardiovascular risk reduction, and explain that no medicine substitutes for surveillance or indicated repair. Referral urgency and surveillance interval follow current NICE and screening-programme thresholds based on diameter and growth. When repair criteria are met, the vascular team discusses conservative management, open repair and endovascular repair, balancing anatomy, operative risk, durability, reintervention and the person's priorities.",
+   "sources": [
+    "NICE NG156 Abdominal aortic aneurysm: diagnosis and management (2020)",
+    "ESVS 2024 Clinical Practice Guidelines on the Management of Abdominal Aorto-Iliac Artery Aneurysms",
+    "Vascular Society of Great Britain and Ireland (2018) The Provision of Services for Patients with Vascular Disease"
+   ],
+   "review": "needs-review",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "red-flags",
+   "type": "red-flags",
+   "scope": "core",
+   "body": "Sudden severe abdominal or back pain, a tender aneurysm, syncope, pallor, tachycardia or hypotension requires emergency resuscitation and immediate vascular centre contact for suspected rupture. Rapid growth, new symptoms or a diameter reaching the repair threshold needs expedited specialist review even without rupture.",
+   "sources": [
+    "NICE NG156 Abdominal aortic aneurysm: diagnosis and management (2020)",
+    "ESVS 2024 Clinical Practice Guidelines on the Management of Abdominal Aorto-Iliac Artery Aneurysms",
+    "Vascular Society of Great Britain and Ireland (2018) The Provision of Services for Patients with Vascular Disease"
+   ],
+   "review": "needs-review",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "follow-up",
+   "type": "follow-up",
+   "scope": "core",
+   "body": "People below the repair threshold remain in structured ultrasound surveillance with clear recall, risk-factor review and safety-net advice to seek urgent care for new severe pain or collapse. After repair, follow-up follows the open or endovascular pathway, including imaging surveillance after endovascular repair and long-term cardiovascular prevention.",
+   "sources": [
+    "NICE NG156 Abdominal aortic aneurysm: diagnosis and management (2020)",
+    "ESVS 2024 Clinical Practice Guidelines on the Management of Abdominal Aorto-Iliac Artery Aneurysms",
+    "Vascular Society of Great Britain and Ireland (2018) The Provision of Services for Patients with Vascular Disease"
+   ],
+   "review": "needs-review",
+   "updated": "2026-12-16"
+  }
+ ],
+ "cross_links": [
+  "CON:abdominal-aortic-aneurysm",
+  "CON:ruptured-abdominal-aortic-aneurysm",
+  "CON:endovascular-aneurysm-repair-surveillance-and-endoleak-pathway"
+ ]
+}

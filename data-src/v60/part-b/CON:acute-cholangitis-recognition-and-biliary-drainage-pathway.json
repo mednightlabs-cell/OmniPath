@@ -1,0 +1,99 @@
+{
+ "age_group": "adult",
+ "blocks": [
+  {
+   "block_id": "definition",
+   "body": "Acute cholangitis is bacterial infection of an obstructed biliary system and is a surgical and endoscopic emergency. The pathway covers recognition, severity grading, resuscitation, antimicrobial therapy and timely biliary drainage in adults. Definite diagnosis under the Tokyo Guidelines requires one item from each of systemic inflammation, cholestasis and imaging. Suspected diagnosis requires systemic inflammation plus either cholestasis or imaging evidence. Drainage of the obstructed duct is source control and is not an optional addition to antibiotics in moderate or severe disease.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "Tokyo Guidelines 2018: diagnostic criteria and severity grading of acute cholangitis",
+    "NICE CG188 (2014) Gallstone disease: diagnosis and management"
+   ],
+   "type": "definition",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "aetiology",
+   "body": "Obstruction is most often caused by common bile duct stones. Other causes include benign strictures, malignant obstruction from pancreatic, biliary or ampullary tumours, blocked biliary stents and post-procedure obstruction. Infected bile under pressure allows bacteria and endotoxin to enter the circulation, which explains rapid progression to sepsis and organ dysfunction. Risk is higher with older age, diabetes, immunosuppression, previous biliary intervention and incomplete drainage. The underlying cause must be identified because drainage without a plan for the cause invites recurrence.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "Tokyo Guidelines 2018: diagnostic criteria and severity grading of acute cholangitis",
+    "NICE CG188 (2014) Gallstone disease: diagnosis and management"
+   ],
+   "type": "aetiology",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "clinical-features",
+   "body": "Fever with rigors, jaundice and right upper quadrant pain form the classic Charcot triad, but the full triad is present in a minority and its absence does not exclude cholangitis. Older and immunosuppressed patients may present with confusion, falls or sepsis without prominent pain or fever. Hypotension and altered consciousness with the triad indicate severe disease. Dark urine, pale stools and pruritus suggest cholestasis. Examination should assess perfusion, conscious level, abdominal tenderness and signs of an alternative source of sepsis.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "Tokyo Guidelines 2018: diagnostic criteria and severity grading of acute cholangitis"
+   ],
+   "type": "clinical-features",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "investigations",
+   "body": "Blood tests should include full blood count, inflammatory markers, liver function, renal function, coagulation, lactate and blood cultures taken before antibiotics where this does not delay treatment. Ultrasound is the usual first imaging test and can show duct dilatation and gallstones. Magnetic resonance cholangiopancreatography defines stones and strictures when the patient is stable and the diagnosis or anatomy remains uncertain. Contrast computed tomography helps when malignancy, liver abscess or an alternative diagnosis is suspected. Severity grading uses organ dysfunction for severe disease and a combination of fever, white cell count, age, bilirubin and albumin for moderate disease.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "Tokyo Guidelines 2018: diagnostic criteria and severity grading of acute cholangitis",
+    "NICE CG188 (2014) Gallstone disease: diagnosis and management"
+   ],
+   "type": "investigations",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "treatment",
+   "body": "Treatment starts with resuscitation, oxygen where needed, intravenous fluids, analgesia and early broad spectrum antibiotics chosen with local antimicrobial policy and allergy history. Severe cholangitis needs urgent biliary drainage as soon as initial resuscitation allows. Moderate cholangitis needs early drainage. Mild cholangitis may settle with antibiotics, with drainage if there is no improvement or the obstructing cause still needs treatment. Endoscopic drainage by endoscopic retrograde cholangiopancreatography is usually preferred, with percutaneous transhepatic drainage or surgery when endoscopy fails or is not feasible. Definitive treatment of stones, strictures or tumours is planned once sepsis is controlled, and cholecystectomy is considered after duct clearance where gallbladder stones remain.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "Tokyo Guidelines 2018: diagnostic criteria and severity grading of acute cholangitis",
+    "Tokyo Guidelines 2018: antimicrobial therapy for acute cholangitis and cholecystitis",
+    "NICE CG188 (2014) Gallstone disease: diagnosis and management"
+   ],
+   "type": "treatment",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "red-flags",
+   "body": "Red flags are hypotension, confusion, oliguria, respiratory distress, coagulopathy and rising lactate, each indicating organ dysfunction and severe disease. Failure to improve after antibiotics suggests undrained obstruction, liver abscess or a resistant organism and needs urgent senior and specialist review. Recurrent fever after drainage suggests stent blockage or an undrained liver segment. Jaundice without pain or fever still needs prompt assessment because malignant obstruction can become infected without warning. Transfer to a centre with endoscopic and hepatobiliary support should not be delayed when local drainage is unavailable.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "Tokyo Guidelines 2018: diagnostic criteria and severity grading of acute cholangitis"
+   ],
+   "type": "red-flags",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "follow-up",
+   "body": "Follow-up confirms that sepsis has resolved, liver function is improving and the obstructing cause has a definitive plan. Patients with stents need a documented date and route for exchange or removal. Those with malignant obstruction need staging and hepatobiliary multidisciplinary discussion. Gallbladder stone disease should be addressed to reduce recurrence where the patient is fit for surgery. Discharge advice should cover return of fever, rigors, jaundice or dark urine as reasons to seek urgent care.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "Tokyo Guidelines 2018: diagnostic criteria and severity grading of acute cholangitis",
+    "NICE CG188 (2014) Gallstone disease: diagnosis and management"
+   ],
+   "type": "follow-up",
+   "updated": "2026-12-16"
+  }
+ ],
+ "cross_links": [
+  "CON:cholelithiasis",
+  "CON:acute-cholecystitis",
+  "CON:cholangiocarcinoma"
+ ],
+ "id": "CON:acute-cholangitis-recognition-and-biliary-drainage-pathway",
+ "specialties": [
+  "surgery"
+ ],
+ "subspecialty": "upper-gi-hpb-surgery",
+ "version": 1
+}
