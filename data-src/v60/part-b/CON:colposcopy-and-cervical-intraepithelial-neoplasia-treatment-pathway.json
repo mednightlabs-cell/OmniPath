@@ -1,0 +1,100 @@
+{
+ "id": "CON:colposcopy-and-cervical-intraepithelial-neoplasia-treatment-pathway",
+ "version": 1,
+ "specialties": [
+  "obstetrics-gynaecology"
+ ],
+ "subspecialty": "gynae-oncology",
+ "age_group": "adult",
+ "blocks": [
+  {
+   "block_id": "definition",
+   "type": "definition",
+   "scope": "core",
+   "body": "Pathway for colposcopic assessment and treatment of cervical intraepithelial neoplasia (CIN) and cervical glandular intraepithelial neoplasia following abnormal screening or clinical referral, balancing cancer prevention against overtreatment and future obstetric harm.",
+   "sources": [
+    "NHS Cervical Screening Programme: Cervical screening programme and colposcopy management (GOV.UK, accessed December 2026)",
+    "BSCCP colposcopy standards (accessed December 2026)"
+   ],
+   "review": "needs-review",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "aetiology",
+   "type": "aetiology",
+   "scope": "core",
+   "body": "Persistent high-risk human papillomavirus infection causes CIN; most low-grade change regresses, while high-grade CIN, if untreated, may progress to invasive cancer over years. Smoking and immunosuppression increase persistence and progression risk. CIN is precancer, not cancer, and this distinction should be explained clearly.",
+   "sources": [
+    "NHS Cervical Screening Programme: Cervical screening programme and colposcopy management (GOV.UK, accessed December 2026)",
+    "BSCCP colposcopy standards (accessed December 2026)"
+   ],
+   "review": "needs-review",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "clinical-features",
+   "type": "clinical-features",
+   "scope": "core",
+   "body": "Usually asymptomatic and detected through screening. Take a history including screening and vaccination status, symptoms such as postcoital or intermenstrual bleeding, contraception, pregnancy plans, smoking, immune status and anxiety about the procedure or result; examine the cervix and vulva, and do not let a screening pathway delay assessment of a clinically suspicious cervix.",
+   "sources": [
+    "NHS Cervical Screening Programme: Cervical screening programme and colposcopy management (GOV.UK, accessed December 2026)",
+    "BSCCP colposcopy standards (accessed December 2026)"
+   ],
+   "review": "needs-review",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "investigations",
+   "type": "investigations",
+   "scope": "core",
+   "body": "Colposcopy with acetic acid and iodine assessment of the transformation zone, directed biopsies where indicated, and endocervical assessment where the transformation zone is not fully visible or glandular abnormality is suspected. Histology grades CIN and excludes invasion; discordance between cytology, colposcopy and histology needs multidisciplinary review.",
+   "sources": [
+    "NHS Cervical Screening Programme: Cervical screening programme and colposcopy management (GOV.UK, accessed December 2026)",
+    "BSCCP colposcopy standards (accessed December 2026)"
+   ],
+   "review": "needs-review",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "treatment",
+   "type": "treatment",
+   "scope": "core",
+   "body": "Options by grade, extent, age and pregnancy plans include surveillance for many low-grade changes and for selected CIN2, and excisional treatment such as large loop excision of the transformation zone for high-grade disease, with ablative methods only where criteria are met and invasion is excluded. Counsel on bleeding, discharge, infection, cervical stenosis and increased preterm birth risk after excision, advise smoking cessation, and state no doses here. Treatment in pregnancy is generally deferred unless invasion is suspected, with specialist surveillance.",
+   "sources": [
+    "NHS Cervical Screening Programme: Cervical screening programme and colposcopy management (GOV.UK, accessed December 2026)",
+    "BSCCP colposcopy standards (accessed December 2026)"
+   ],
+   "review": "needs-review",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "red-flags",
+   "type": "red-flags",
+   "scope": "core",
+   "body": "Cytology or colposcopy suggesting invasion or glandular neoplasia, a suspicious cervix, heavy bleeding after biopsy or treatment, fever or offensive discharge, or non-attendance after a high-grade result need urgent action and failsafe tracking rather than routine recall.",
+   "sources": [
+    "NHS Cervical Screening Programme: Cervical screening programme and colposcopy management (GOV.UK, accessed December 2026)",
+    "BSCCP colposcopy standards (accessed December 2026)"
+   ],
+   "review": "needs-review",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "follow-up",
+   "type": "follow-up",
+   "scope": "core",
+   "body": "Follow-up with high-risk HPV test-of-cure and cytology per current programme guidance, clear written results, return to routine recall only when criteria are met, and failsafe systems for non-attendance. Discuss HPV vaccination where eligible and document treatment depth and histology for future pregnancy care.",
+   "sources": [
+    "NHS Cervical Screening Programme: Cervical screening programme and colposcopy management (GOV.UK, accessed December 2026)",
+    "BSCCP colposcopy standards (accessed December 2026)"
+   ],
+   "review": "needs-review",
+   "updated": "2026-12-16"
+  }
+ ],
+ "cross_links": [
+  "CON:cervical-screening-abnormal-results-pathway",
+  "CON:suspected-gynaecological-cancer-referral-pathway",
+  "CON:hereditary-gynaecological-cancer-risk"
+ ]
+}

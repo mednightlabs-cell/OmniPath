@@ -1,0 +1,101 @@
+{
+  "id": "CON:postnatal-care-and-six-week-review-pathway",
+  "version": 1,
+  "specialties": [
+    "obstetrics-gynaecology"
+  ],
+  "subspecialty": "obstetrics",
+  "age_group": "adult",
+  "blocks": [
+    {
+      "block_id": "definition",
+      "type": "definition",
+      "scope": "core",
+      "body": "Structured care for mother and baby in the weeks after birth, from immediate postnatal checks through community midwifery and health visiting to the GP postnatal review at around six to eight weeks, covering physical recovery, feeding, mental health, contraception and newborn care.",
+      "sources": [
+        "NICE NG194 Postnatal care (2021, updated 2026)",
+        "WHO guideline on maternal and newborn care for a positive postnatal experience (2022)"
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-16"
+    },
+    {
+      "block_id": "aetiology",
+      "type": "aetiology",
+      "scope": "core",
+      "body": "Not a disease: a recovery and surveillance pathway. Risks addressed include haemorrhage, infection, venous thromboembolism, hypertension and pre-eclampsia presenting postnatally, perineal or wound problems, urinary or bowel dysfunction, anaemia, feeding difficulties, and depression, anxiety or post-traumatic symptoms.",
+      "sources": [
+        "NICE NG194 Postnatal care (2021, updated 2026)",
+        "WHO guideline on maternal and newborn care for a positive postnatal experience (2022)"
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-16"
+    },
+    {
+      "block_id": "clinical-features",
+      "type": "clinical-features",
+      "scope": "core",
+      "body": "At each contact ask about bleeding, pain, wound or perineum, passing urine and stool, fever, headache or visual symptoms, leg pain or breathlessness, mood, sleep, support at home, and how feeding is going. Examine as indicated, including blood pressure, wound or perineum, uterus and lochia, and the baby's feeding, weight, jaundice and general wellbeing.",
+      "sources": [
+        "NICE NG194 Postnatal care (2021, updated 2026)",
+        "WHO guideline on maternal and newborn care for a positive postnatal experience (2022)"
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-16"
+    },
+    {
+      "block_id": "investigations",
+      "type": "investigations",
+      "scope": "core",
+      "body": "Blood tests, cultures, imaging or wound swabs only where clinically indicated, for example suspected infection, anaemia, retained products or hypertension. Confirm newborn screening, hearing screening and immunisations are arranged, and review any antenatal or intrapartum results still outstanding.",
+      "sources": [
+        "NICE NG194 Postnatal care (2021, updated 2026)",
+        "WHO guideline on maternal and newborn care for a positive postnatal experience (2022)"
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-16"
+    },
+    {
+      "block_id": "treatment",
+      "type": "treatment",
+      "scope": "core",
+      "body": "Support the woman's feeding choice with skilled help, provide analgesia and laxatives where needed per BNF (no doses stated here), thromboprophylaxis by risk assessment, perineal and pelvic-floor care, contraception counselling before fertility returns, and clear written safety-netting. At the six-to-eight-week review cover recovery, mood, contraception, cervical screening if due, long-term conditions such as diabetes or hypertension needing follow-up, and the baby's examination and immunisations.",
+      "sources": [
+        "NICE NG194 Postnatal care (2021, updated 2026)",
+        "WHO guideline on maternal and newborn care for a positive postnatal experience (2022)"
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-16"
+    },
+    {
+      "block_id": "red-flags",
+      "type": "red-flags",
+      "scope": "core",
+      "body": "Heavy or offensive bleeding, fever, severe abdominal or perineal pain, wound breakdown, chest pain or breathlessness, unilateral leg swelling, severe headache or visual disturbance, inability to pass urine, thoughts of harming herself or the baby, or a baby who is floppy, not feeding, jaundiced or has a fever need urgent assessment.",
+      "sources": [
+        "NICE NG194 Postnatal care (2021, updated 2026)",
+        "WHO guideline on maternal and newborn care for a positive postnatal experience (2022)"
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-16"
+    },
+    {
+      "block_id": "follow-up",
+      "type": "follow-up",
+      "scope": "core",
+      "body": "Hand over clearly between midwifery, health visiting and GP, with named routes back to maternity or perinatal mental-health services. Arrange longer-term follow-up for hypertension, diabetes, thyroid disease, anaemia, continence or mental-health problems identified, and a birth debrief if wanted.",
+      "sources": [
+        "NICE NG194 Postnatal care (2021, updated 2026)",
+        "WHO guideline on maternal and newborn care for a positive postnatal experience (2022)"
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-16"
+    }
+  ],
+  "cross_links": [
+    "CON:postpartum-contraception",
+    "CON:contraceptive-counselling-and-method-choice",
+    "CON:routine-newborn-care-and-newborn-examination-pathway",
+    "CON:newborn-screening-pathway"
+  ]
+}
