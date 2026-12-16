@@ -1,0 +1,101 @@
+{
+ "id": "CON:suspected-colorectal-cancer-referral-and-fit-triage-pathway",
+ "version": 1,
+ "specialties": [
+  "surgery"
+ ],
+ "subspecialty": "colorectal-surgery",
+ "age_group": "adult",
+ "cross_links": [
+  "CON:colorectal-carcinoma",
+  "CON:adenomatous-colorectal-polyp",
+  "CON:haemorrhoids",
+  "CON:diverticular-disease"
+ ],
+ "blocks": [
+  {
+   "block_id": "definition",
+   "type": "definition",
+   "scope": "core",
+   "body": "This pathway covers adults with lower gastrointestinal symptoms that could indicate colorectal or anal cancer and who need timely triage, investigation and safety netting. It links symptom assessment, abdominal and rectal examination, quantitative faecal immunochemical testing where guidance directs, and referral on a suspected cancer pathway when criteria are met. The pathway supports early diagnosis while avoiding delay for people whose presentation already requires direct specialist referral.",
+   "sources": [
+    "NICE NG12: Suspected cancer: recognition and referral, lower gastrointestinal tract cancers",
+    "NICE HealthTech guidance: Quantitative faecal immunochemical testing to guide colorectal cancer pathway referral in primary care"
+   ],
+   "review": "needs-review",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "aetiology",
+   "type": "aetiology",
+   "scope": "core",
+   "body": "Symptoms that prompt assessment include rectal bleeding, a persistent change in bowel habit, unexplained abdominal pain, unexplained weight loss, an abdominal mass and iron deficiency anaemia. Benign conditions such as haemorrhoids, diverticular disease, inflammatory bowel disease and infection can cause similar symptoms, so a benign explanation should not be assumed without appropriate assessment. Age, family history, previous polyps or cancer, inflammatory bowel disease and inherited risk all influence how urgently symptoms should be investigated.",
+   "sources": [
+    "NICE NG12: Suspected cancer: recognition and referral, lower gastrointestinal tract cancers",
+    "NICE HealthTech guidance: Quantitative faecal immunochemical testing to guide colorectal cancer pathway referral in primary care"
+   ],
+   "review": "needs-review",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "clinical-features",
+   "type": "clinical-features",
+   "scope": "core",
+   "body": "Assessment should record the nature and duration of bleeding, bowel habit change, pain, appetite and weight change, fatigue and symptoms of anaemia. Examination should include the abdomen, the perineum and a digital rectal examination when consent is given and examination is appropriate. An unexplained anal mass, anal ulceration or rectal mass should prompt consideration of direct suspected cancer referral without waiting for stool testing.",
+   "sources": [
+    "NICE NG12: Suspected cancer: recognition and referral, lower gastrointestinal tract cancers",
+    "NICE HealthTech guidance: Quantitative faecal immunochemical testing to guide colorectal cancer pathway referral in primary care"
+   ],
+   "review": "needs-review",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "investigations",
+   "type": "investigations",
+   "scope": "core",
+   "body": "Quantitative faecal immunochemical testing detects human haemoglobin in stool and helps guide referral for adults with specified unexplained symptoms. Blood tests may include a full blood count and iron studies where anaemia or iron deficiency is suspected. Specialist investigation usually involves colonoscopy or other colonic imaging chosen according to fitness, comorbidity, patient preference and the likely site of disease.",
+   "sources": [
+    "NICE NG12: Suspected cancer: recognition and referral, lower gastrointestinal tract cancers",
+    "NICE HealthTech guidance: Quantitative faecal immunochemical testing to guide colorectal cancer pathway referral in primary care"
+   ],
+   "review": "needs-review",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "treatment",
+   "type": "treatment",
+   "scope": "core",
+   "body": "People who meet referral criteria should be referred promptly on the suspected cancer pathway with examination findings, test results, medicines, allergies, comorbidity and communication needs clearly recorded. People who do not meet referral criteria still need explanation, treatment of any identified benign cause and explicit safety netting. A negative stool test does not exclude cancer, so persistent, worsening or unexplained symptoms should lead to reconsideration and referral where clinical concern remains.",
+   "sources": [
+    "NICE NG12: Suspected cancer: recognition and referral, lower gastrointestinal tract cancers",
+    "NICE HealthTech guidance: Quantitative faecal immunochemical testing to guide colorectal cancer pathway referral in primary care"
+   ],
+   "review": "needs-review",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "red-flags",
+   "type": "red-flags",
+   "scope": "core",
+   "body": "Urgent assessment is needed for heavy or continuing rectal bleeding, severe abdominal pain, vomiting with abdominal distension, fever with perineal pain, fainting or signs of significant anaemia. A rapidly enlarging anal or rectal mass, inability to pass stool or wind, and black stool also need prompt medical attention. People should be told exactly whom to contact and how quickly to seek help if symptoms change while investigations are awaited.",
+   "sources": [
+    "NICE NG12: Suspected cancer: recognition and referral, lower gastrointestinal tract cancers",
+    "NICE HealthTech guidance: Quantitative faecal immunochemical testing to guide colorectal cancer pathway referral in primary care"
+   ],
+   "review": "needs-review",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "follow-up",
+   "type": "follow-up",
+   "scope": "core",
+   "body": "Follow up should confirm that stool samples were returned, results were reviewed and referrals were received and acted upon. The outcome of specialist investigation and any surveillance plan should be recorded and shared with the person and their primary care team. If symptoms persist after a negative investigation, the diagnosis should be revisited rather than reassurance being repeated without a new plan.",
+   "sources": [
+    "NICE NG12: Suspected cancer: recognition and referral, lower gastrointestinal tract cancers",
+    "NICE HealthTech guidance: Quantitative faecal immunochemical testing to guide colorectal cancer pathway referral in primary care"
+   ],
+   "review": "needs-review",
+   "updated": "2026-12-16"
+  }
+ ]
+}

@@ -1,0 +1,117 @@
+# Batch 6 — Anaesthesia & Critical Care: balanced topic list
+
+Date: 2026-12-16. Balanced target: 21 new entries (19 existing usable:
+2 re-tag + 17 needs-block, per Phase 0b worklist). Canonical taxonomy:
+specialties `["surgery"]`, subspecialty `anaesthesia`. No doses anywhere.
+Marking: **likely-new** = pathway or complication topic absent from the
+worklist re-tag and needs-block lists and from the 164 local part-b drafts;
+**possible-duplicate** = may exist in the wider catalogue under another
+system or name, so Soi Fon catalogue check must confirm before it counts
+(one entity per disease). Six safest likely-new topics are drafted this
+tranche and marked **Drafted**.
+
+## Perioperative pathway topics (11)
+
+1. Preoperative assessment and optimisation pathway — **likely-new** —
+   NICE NG45; NICE NG180. **Drafted**
+   `CON:preoperative-assessment-and-optimisation-pathway`.
+2. Postoperative nausea and vomiting prevention and treatment —
+   **likely-new** — Fifth Consensus Guidelines for the Management of
+   Postoperative Nausea and Vomiting (2025, superseding the 2020 fourth
+   consensus). **Drafted**
+   `CON:postoperative-nausea-and-vomiting-prevention-and-treatment`.
+3. Post-dural puncture headache — **likely-new** — multi-society
+   post-dural puncture headache guidelines (2023, with Obstetric
+   Anaesthetists' Association); Obstetric Anaesthetists' Association
+   patient information (2025). **Drafted**
+   `CON:post-dural-puncture-headache`.
+4. Accidental awareness during general anaesthesia — **likely-new** —
+   Royal College of Anaesthetists and Association of Anaesthetists NAP5
+   Handbook (2019). **Drafted**
+   `CON:accidental-awareness-during-general-anaesthesia`.
+5. Enhanced recovery after surgery pathway — **likely-new** — NICE NG180
+   enhanced recovery programmes.
+6. Perioperative hypothermia prevention — **possible-duplicate**
+   (`CON:hypothermia` exists in the catalogue; this is the perioperative
+   prevention pathway, cross-link rather than merge without a decision).
+7. Difficult airway assessment and planning — **possible-duplicate**
+   (adjacent to the existing `CON:airway-obstruction` and
+   `CON:foreign-body-airway-obstruction` block targets; assessment and
+   planning framing only).
+8. Postoperative pain and multimodal analgesia pathway — **likely-new** —
+   NICE NG180 managing pain.
+9. Regional anaesthesia safety and complications — **possible-duplicate**
+   (adjacent to the existing `CON:local-anaesthetic-systemic-toxicity`
+   block target, which must not be re-drafted as a new entry).
+10. Perioperative fluid management — **likely-new** — NICE NG180;
+    NICE intravenous fluid therapy guidance to be confirmed at drafting.
+11. Patient blood management and perioperative anaemia —
+    **possible-duplicate** (anaemia entities may exist under haematology;
+    perioperative pathway framing only).
+
+## Perioperative medicines and comorbidity (2)
+
+12. Perioperative anticoagulant and antiplatelet management —
+    **likely-new**.
+13. Perioperative management of obstructive sleep apnoea —
+    **possible-duplicate** (a sleep apnoea entity may exist under
+    respiratory medicine; perioperative framing only).
+
+## Critical care pathway topics (8)
+
+14. Ventilator-associated pneumonia prevention bundle — **likely-new** —
+    Intensive Care Society recommended bundle (2016); SHEA, IDSA and APIC
+    practice recommendations update (2022). **Drafted**
+    `CON:ventilator-associated-pneumonia-prevention-bundle`.
+15. Post-intensive care syndrome and rehabilitation pathway —
+    **likely-new** — NICE CG83 Rehabilitation after critical illness in
+    adults. **Drafted**
+    `CON:post-intensive-care-syndrome-and-rehabilitation-pathway`.
+16. Intensive care sedation, analgesia and delirium pathway —
+    **possible-duplicate** (`CON:delirium` exists in the catalogue; this
+    is the critical care pathway, cross-link to it).
+17. Non-invasive ventilation and high-flow oxygen pathway —
+    **possible-duplicate** (adjacent to the existing
+    `CON:hypercapnic-respiratory-failure` and
+    `CON:acute-respiratory-failure` block targets).
+18. Tracheostomy care and weaning in critical care —
+    **possible-duplicate** (adjacent to the re-tag
+    `CON:post-intubation-tracheal-stenosis`).
+19. Extubation readiness and post-extubation failure — **likely-new**.
+20. Central venous catheter infection prevention — **likely-new**.
+21. Brain death testing and organ donation pathway —
+    **possible-duplicate** (may exist under neurology or ethics;
+    jurisdiction-specific testing criteria to be confirmed at drafting).
+
+Count check: 21 topics = 12 likely-new + 9 possible-duplicate.
+Drafted this tranche: 6. Remaining to draft after this tranche: 15,
+subject to catalogue confirmation of the 9 possible-duplicates.
+
+## Separate note: 17 must-write blocks (not drafted this tranche)
+
+These are existing entities needing one anaesthesia and critical care
+scoped block each. They are not new entries and must not be drafted as
+new entries in this or any later new-entry tranche:
+
+- `CON:acute-respiratory-distress-syndrome`
+- `CON:acute-respiratory-failure`
+- `CON:airway-obstruction`
+- `CON:anaphylaxis`
+- `CON:biphasic-anaphylaxis`
+- `CON:cardiogenic-shock`
+- `CON:foreign-body-airway-obstruction`
+- `CON:hypercapnic-respiratory-failure`
+- `CON:local-anaesthetic-systemic-toxicity`
+- `CON:malignant-hyperthermia`
+- `CON:neonatal-sepsis`
+- `CON:neutropenic-sepsis`
+- `CON:puerperal-sepsis`
+- `CON:respiratory-distress-syndrome-of-the-newborn`
+- `CON:sepsis`
+- `CON:sepsis-induced-cardiomyopathy`
+- `CON:septic-shock`
+
+Sepsis family note: cite the NG253, NG254 and NG255 successors, not NG51,
+when those blocks are written. The 2 anaesthesia re-tag entities
+(`CON:post-intubation-tracheal-stenosis` and
+`CON:sepsis-associated-acute-kidney-injury`) likewise need no new entry.

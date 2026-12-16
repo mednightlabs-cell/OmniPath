@@ -1,0 +1,107 @@
+{
+  "age_group": "adult",
+  "blocks": [
+    {
+      "block_id": "definition",
+      "body": "This pathway covers adults with back or leg pain plus new or deteriorating sacral symptoms suggesting compression of the cauda equina nerve roots, where the priority is emergency imaging and, if compression is confirmed, urgent surgical decompression. Suspicion alone triggers the pathway because examination and bladder scanning cannot exclude the diagnosis.",
+      "review": "needs-review",
+      "scope": "core",
+      "sources": [
+        "GIRFT National Suspected Cauda Equina Syndrome Pathway (2023, updated March 2026)",
+        "SBNS and BASS Standards of Care for Investigation and Management of Cauda Equina Syndrome (2018)",
+        "NICE NG59 Low back pain and sciatica in over 16s"
+      ],
+      "type": "definition",
+      "updated": "2026-12-16"
+    },
+    {
+      "block_id": "aetiology",
+      "body": "A large central lumbar disc prolapse is the commonest cause. Other causes include spinal tumour or metastases, epidural haematoma or abscess, trauma, and complications of spinal or epidural anaesthesia, so the history must look beyond disc disease.",
+      "review": "needs-review",
+      "scope": "core",
+      "sources": [
+        "GIRFT National Suspected Cauda Equina Syndrome Pathway (2023, updated March 2026)",
+        "SBNS and BASS Standards of Care for Investigation and Management of Cauda Equina Syndrome (2018)",
+        "NICE NG59 Low back pain and sciatica in over 16s"
+      ],
+      "type": "aetiology",
+      "updated": "2026-12-16"
+    },
+    {
+      "block_id": "clinical-features",
+      "body": "Ask directly about difficulty starting urination, altered sensation of urinary flow, loss of rectal fullness sensation, altered perianal, perineal or genital sensation, sexual dysfunction, and severe or progressive weakness in both legs, recording onset and progression for each. Examine leg power and sensation and perianal sensation, and note that normal findings do not exclude compression.",
+      "review": "needs-review",
+      "scope": "core",
+      "sources": [
+        "GIRFT National Suspected Cauda Equina Syndrome Pathway (2023, updated March 2026)",
+        "SBNS and BASS Standards of Care for Investigation and Management of Cauda Equina Syndrome (2018)",
+        "NICE NG59 Low back pain and sciatica in over 16s"
+      ],
+      "type": "clinical-features",
+      "updated": "2026-12-16"
+    },
+    {
+      "block_id": "investigations",
+      "body": "Arrange emergency MRI of the lumbar spine as soon as possible and within four hours of the request to radiology, at the presenting hospital where possible, without waiting for discussion with the on-call spinal service. A sagittal T2 sequence screens for compression, with further sequences added if compression is seen and cervicothoracic imaging considered if it is not. Use CT or CT myelography only where MRI is contraindicated.",
+      "review": "needs-review",
+      "scope": "core",
+      "sources": [
+        "GIRFT National Suspected Cauda Equina Syndrome Pathway (2023, updated March 2026)",
+        "SBNS and BASS Standards of Care for Investigation and Management of Cauda Equina Syndrome (2018)",
+        "NICE NG59 Low back pain and sciatica in over 16s"
+      ],
+      "type": "investigations",
+      "updated": "2026-12-16"
+    },
+    {
+      "block_id": "treatment",
+      "body": "If MRI confirms cauda equina compression, refer immediately to the spinal surgical service, keep the person nil by mouth, and arrange urgent transfer where needed. Decompression is undertaken as quickly as possible for incomplete symptoms, and timing for painless retention with overflow incontinence is set by the operating surgeon within the pathway timeframe. If MRI shows no compression, safety-net about worsening sacral symptoms and arrange appropriate musculoskeletal, continence or other specialty follow-up.",
+      "review": "needs-review",
+      "scope": "core",
+      "sources": [
+        "GIRFT National Suspected Cauda Equina Syndrome Pathway (2023, updated March 2026)",
+        "SBNS and BASS Standards of Care for Investigation and Management of Cauda Equina Syndrome (2018)",
+        "NICE NG59 Low back pain and sciatica in over 16s"
+      ],
+      "type": "treatment",
+      "updated": "2026-12-16"
+    },
+    {
+      "block_id": "red-flags",
+      "body": "Escalate immediately for new urinary retention or incontinence, saddle sensory change, bilateral leg weakness, rapidly progressive neurology, fever or other features suggesting spinal infection, known cancer with new sacral symptoms, or any delay to emergency MRI. Do not discharge a person with suspected cauda equina syndrome to await routine imaging.",
+      "review": "needs-review",
+      "scope": "core",
+      "sources": [
+        "GIRFT National Suspected Cauda Equina Syndrome Pathway (2023, updated March 2026)",
+        "SBNS and BASS Standards of Care for Investigation and Management of Cauda Equina Syndrome (2018)",
+        "NICE NG59 Low back pain and sciatica in over 16s"
+      ],
+      "type": "red-flags",
+      "updated": "2026-12-16"
+    },
+    {
+      "block_id": "follow-up",
+      "body": "After decompression, review bladder, bowel, sexual and leg function, wound healing and pain, with referral to continence, rehabilitation or spinal cord injury services where deficits persist. Document the timeline of symptoms, imaging and referral, and give clear advice to return immediately if sacral symptoms recur or worsen.",
+      "review": "needs-review",
+      "scope": "core",
+      "sources": [
+        "GIRFT National Suspected Cauda Equina Syndrome Pathway (2023, updated March 2026)",
+        "SBNS and BASS Standards of Care for Investigation and Management of Cauda Equina Syndrome (2018)",
+        "NICE NG59 Low back pain and sciatica in over 16s"
+      ],
+      "type": "follow-up",
+      "updated": "2026-12-16"
+    }
+  ],
+  "cross_links": [
+    "CON:intervertebral-disc-herniation",
+    "CON:malignant-spinal-cord-compression",
+    "CON:spinal-epidural-abscess"
+  ],
+  "id": "CON:suspected-cauda-equina-syndrome-pathway",
+  "specialties": [
+    "surgery"
+  ],
+  "subspecialty": "neurosurgery",
+  "version": 1
+}

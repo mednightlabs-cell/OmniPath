@@ -1,0 +1,100 @@
+{
+  "age_group": "adult",
+  "blocks": [
+    {
+      "block_id": "definition",
+      "body": "This pathway covers adults with known or suspected brain metastases being assessed for neurosurgical input as part of neuro-oncology multidisciplinary care. It addresses referral, imaging, tissue diagnosis and surgical decision-making rather than the management of any single primary cancer.",
+      "review": "needs-review",
+      "scope": "core",
+      "sources": [
+        "NICE NG99 Brain tumours (primary) and brain metastases in over 16s (2018, last reviewed 2021)",
+        "NICE QS203 Brain tumours (primary) and brain metastases in over 16s"
+      ],
+      "type": "definition",
+      "updated": "2026-12-16"
+    },
+    {
+      "block_id": "aetiology",
+      "body": "Metastases spread to the brain from a primary cancer elsewhere, commonly lung, breast, melanoma, kidney or colorectal cancer, and may be single or multiple. Symptoms arise from the lesion itself, surrounding oedema, bleeding, seizures or raised intracranial pressure, and a lesion may instead be a primary brain tumour, abscess or other pathology.",
+      "review": "needs-review",
+      "scope": "core",
+      "sources": [
+        "NICE NG99 Brain tumours (primary) and brain metastases in over 16s (2018, last reviewed 2021)",
+        "NICE QS203 Brain tumours (primary) and brain metastases in over 16s"
+      ],
+      "type": "aetiology",
+      "updated": "2026-12-16"
+    },
+    {
+      "block_id": "clinical-features",
+      "body": "Ask about headache, seizures, focal weakness or sensory change, speech or visual disturbance, cognitive or personality change, vomiting, known cancer and its treatment, performance status, and medicines including anticoagulants and corticosteroids. Examine neurology, visual fields where relevant, and general fitness for surgery or anaesthesia.",
+      "review": "needs-review",
+      "scope": "core",
+      "sources": [
+        "NICE NG99 Brain tumours (primary) and brain metastases in over 16s (2018, last reviewed 2021)",
+        "NICE QS203 Brain tumours (primary) and brain metastases in over 16s"
+      ],
+      "type": "clinical-features",
+      "updated": "2026-12-16"
+    },
+    {
+      "block_id": "investigations",
+      "body": "Contrast-enhanced MRI is the key investigation for number, size and site of lesions and surgical planning, with CT used where MRI is contraindicated or in an emergency. Where the primary cancer is unknown or the diagnosis is uncertain, arrange staging imaging and discuss tissue diagnosis with the multidisciplinary team. Histology and molecular testing of resected or biopsied tissue should follow current classification and oncology requirements.",
+      "review": "needs-review",
+      "scope": "core",
+      "sources": [
+        "NICE NG99 Brain tumours (primary) and brain metastases in over 16s (2018, last reviewed 2021)",
+        "NICE QS203 Brain tumours (primary) and brain metastases in over 16s"
+      ],
+      "type": "investigations",
+      "updated": "2026-12-16"
+    },
+    {
+      "block_id": "treatment",
+      "body": "Refer to the neuro-oncology multidisciplinary team at first suspicion. Options include corticosteroids for symptomatic oedema, antiseizure treatment after seizures, surgical resection for a large or symptomatic lesion, diagnostic uncertainty or need for tissue, stereotactic radiosurgery or radiotherapy, and systemic anticancer treatment chosen by oncology. Decisions balance lesion site and number, extracranial disease, performance status and the person's priorities. No drug doses are stated here.",
+      "review": "needs-review",
+      "scope": "core",
+      "sources": [
+        "NICE NG99 Brain tumours (primary) and brain metastases in over 16s (2018, last reviewed 2021)",
+        "NICE QS203 Brain tumours (primary) and brain metastases in over 16s"
+      ],
+      "type": "treatment",
+      "updated": "2026-12-16"
+    },
+    {
+      "block_id": "red-flags",
+      "body": "Escalate urgently for reduced consciousness, new or worsening focal deficit, status epilepticus or repeated seizures, severe headache with vomiting, visual loss, or imaging showing hydrocephalus, major midline shift or haemorrhage.",
+      "review": "needs-review",
+      "scope": "core",
+      "sources": [
+        "NICE NG99 Brain tumours (primary) and brain metastases in over 16s (2018, last reviewed 2021)",
+        "NICE QS203 Brain tumours (primary) and brain metastases in over 16s"
+      ],
+      "type": "red-flags",
+      "updated": "2026-12-16"
+    },
+    {
+      "block_id": "follow-up",
+      "body": "Follow-up is coordinated by a named healthcare professional with interval MRI, oncology and neurosurgical review, seizure and driving advice, corticosteroid tapering plans, rehabilitation and supportive or palliative care where appropriate. Discuss late effects of treatment and whom to contact between appointments.",
+      "review": "needs-review",
+      "scope": "core",
+      "sources": [
+        "NICE NG99 Brain tumours (primary) and brain metastases in over 16s (2018, last reviewed 2021)",
+        "NICE QS203 Brain tumours (primary) and brain metastases in over 16s"
+      ],
+      "type": "follow-up",
+      "updated": "2026-12-16"
+    }
+  ],
+  "cross_links": [
+    "CON:gliomas",
+    "CON:glioblastoma",
+    "CON:meningioma"
+  ],
+  "id": "CON:brain-metastases-neurosurgical-assessment-pathway",
+  "specialties": [
+    "surgery"
+  ],
+  "subspecialty": "neurosurgery",
+  "version": 1
+}
