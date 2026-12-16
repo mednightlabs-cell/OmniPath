@@ -1,91 +1,91 @@
 {
-  "id": "CON:stress-urinary-incontinence",
-  "version": 1,
-  "specialties": [
-    "obstetrics-gynaecology"
-  ],
-  "subspecialty": "urogynaecology",
-  "age_group": "adult",
-  "blocks": [
-    {
-      "block_id": "definition",
-      "type": "definition",
-      "scope": "core",
-      "body": "Involuntary leakage of urine on effort, exertion, sneezing or coughing, due to urethral sphincter/pelvic floor weakness or urethral hypermobility. One of the three NG123 categories (stress, urgency/overactive bladder, mixed); categorise at initial assessment because management differs. Duplicate risk: this condition may already exist in the catalogue;",
-      "sources": [
-        "NICE NG123 Urinary incontinence and pelvic organ prolapse in women: management (2019, updated)",
-        "NICE NG210 Pelvic floor dysfunction: prevention and non-surgical management (2021)"
-      ],
-      "review": "needs-review",
-      "updated": "2026-12-15"
-    },
-    {
-      "block_id": "aetiology",
-      "type": "aetiology",
-      "scope": "core",
-      "body": "Pelvic floor and urethral support weakness after childbirth, ageing/menopause, obesity, chronic cough/constipation/heavy lifting, prior pelvic surgery, connective-tissue weakness, and intrinsic sphincter deficiency. Distinguish from urgency incontinence (detrusor overactivity) and mixed incontinence.",
-      "sources": [
-        "NICE NG123 Urinary incontinence and pelvic organ prolapse in women: management (2019, updated)",
-        "NICE NG210 Pelvic floor dysfunction: prevention and non-surgical management (2021)"
-      ],
-      "review": "needs-review",
-      "updated": "2026-12-15"
-    },
-    {
-      "block_id": "clinical-features",
-      "type": "clinical-features",
-      "scope": "core",
-      "body": "Leakage coincident with cough, sneeze, laughing, exercise or lifting, without preceding urgency; amount and bother vary. Ask about pad use, fluid/caffeine intake, voiding pattern, prolapse symptoms, bowel/sexual symptoms, medicines, and impact on quality of life.",
-      "sources": [
-        "NICE NG123 Urinary incontinence and pelvic organ prolapse in women: management (2019, updated)"
-      ],
-      "review": "needs-review",
-      "updated": "2026-12-15"
-    },
-    {
-      "block_id": "investigations",
-      "type": "investigations",
-      "scope": "core",
-      "body": "History and categorisation, bladder diary (at least 3 days covering usual activities), urine dipstick for blood/glucose/protein/leucocytes/nitrites, examination including prolapse assessment, pelvic floor contraction and cough stress test, and post-void residual if voiding difficulty suspected. Urodynamics is not routine before conservative treatment; consider before surgery if diagnosis unclear, mixed symptoms, prior surgery, voiding dysfunction or neurological disease, via specialist care.",
-      "sources": [
-        "NICE NG123 Urinary incontinence and pelvic organ prolapse in women: management (2019, updated)"
-      ],
-      "review": "needs-review",
-      "updated": "2026-12-15"
-    },
-    {
-      "block_id": "treatment",
-      "type": "treatment",
-      "scope": "core",
-      "body": "Lifestyle: weight loss if BMI is raised, modify fluid intake, treat cough/constipation. First-line: trial of supervised pelvic floor muscle training for at least 3 months (programmes of at least 8 contractions 3 times daily, continued if beneficial). Do not use intravaginal/intraurethral devices routinely, and do not offer containment products as treatment. Duloxetine is not first- or second-line; it may be offered second-line only if surgery is declined/unsuitable and after counselling (verify against BNF; no doses stated). If conservative measures fail, discuss surgical options with the NICE patient decision aid: colposuspension, autologous rectus fascial sling, retropubic mid-urethral mesh sling (subject to current mesh constraints/MDT), and urethral bulking agents with lower success but different risk profile; do not offer anterior colporrhaphy, needle suspension, paravaginal repair or porcine dermis sling for stress incontinence.",
-      "sources": [
-        "NICE NG123 Urinary incontinence and pelvic organ prolapse in women: management (2019, updated)",
-        "BNF (verify all doses before publication; no doses stated here)"
-      ],
-      "review": "needs-review",
-      "updated": "2026-12-15"
-    },
-    {
-      "block_id": "red-flags",
-      "type": "red-flags",
-      "scope": "core",
-      "body": "Visible haematuria, recurrent urinary infection, voiding difficulty/retention, suspected fistula (continuous leakage), pelvic mass, neurological symptoms, or leakage after pelvic surgery/radiotherapy: prompt specialist assessment and exclusion of other pathology.",
-      "sources": [
-        "NICE NG123 Urinary incontinence and pelvic organ prolapse in women: management (2019, updated)"
-      ],
-      "review": "needs-review",
-      "updated": "2026-12-15"
-    },
-    {
-      "block_id": "follow-up",
-      "type": "follow-up",
-      "scope": "core",
-      "body": "Review pelvic floor training technique/adherence and symptom change after the initial programme; continue training if beneficial. Review containment product use at least annually if used long-term. If surgery chosen, specialist follow-up for voiding function, pain, mesh-related symptoms where relevant, and recurrence; re-refer if new urgency, retention or pain develops.",
-      "sources": [
-        "NICE NG123 Urinary incontinence and pelvic organ prolapse in women: management (2019, updated)"
-      ],
-      "review": "needs-review",
-      "updated": "2026-12-15"
-    }
-  ]
+ "id": "CON:stress-urinary-incontinence",
+ "version": 1,
+ "specialties": [
+  "obstetrics-gynaecology"
+ ],
+ "subspecialty": "urogynaecology",
+ "age_group": "adult",
+ "blocks": [
+  {
+   "block_id": "definition",
+   "type": "definition",
+   "scope": "core",
+   "body": "Involuntary leakage of urine on effort, exertion, sneezing or coughing, due to urethral sphincter/pelvic floor weakness or urethral hypermobility. One of the three NG123 categories (stress, urgency/overactive bladder, mixed); categorise at initial assessment because management differs.",
+   "sources": [
+    "NICE NG123 Urinary incontinence and pelvic organ prolapse in women: management (2019, updated)",
+    "NICE NG210 Pelvic floor dysfunction: prevention and non-surgical management (2021)"
+   ],
+   "review": "needs-review",
+   "updated": "2026-12-15"
+  },
+  {
+   "block_id": "aetiology",
+   "type": "aetiology",
+   "scope": "core",
+   "body": "Pelvic floor and urethral support weakness after childbirth, ageing/menopause, obesity, chronic cough/constipation/heavy lifting, prior pelvic surgery, connective-tissue weakness, and intrinsic sphincter deficiency. Distinguish from urgency incontinence (detrusor overactivity) and mixed incontinence.",
+   "sources": [
+    "NICE NG123 Urinary incontinence and pelvic organ prolapse in women: management (2019, updated)",
+    "NICE NG210 Pelvic floor dysfunction: prevention and non-surgical management (2021)"
+   ],
+   "review": "needs-review",
+   "updated": "2026-12-15"
+  },
+  {
+   "block_id": "clinical-features",
+   "type": "clinical-features",
+   "scope": "core",
+   "body": "Leakage coincident with cough, sneeze, laughing, exercise or lifting, without preceding urgency; amount and bother vary. Ask about pad use, fluid/caffeine intake, voiding pattern, prolapse symptoms, bowel/sexual symptoms, medicines, and impact on quality of life.",
+   "sources": [
+    "NICE NG123 Urinary incontinence and pelvic organ prolapse in women: management (2019, updated)"
+   ],
+   "review": "needs-review",
+   "updated": "2026-12-15"
+  },
+  {
+   "block_id": "investigations",
+   "type": "investigations",
+   "scope": "core",
+   "body": "History and categorisation, bladder diary (at least 3 days covering usual activities), urine dipstick for blood/glucose/protein/leucocytes/nitrites, examination including prolapse assessment, pelvic floor contraction and cough stress test, and post-void residual if voiding difficulty suspected. Urodynamics is not routine before conservative treatment; consider before surgery if diagnosis unclear, mixed symptoms, prior surgery, voiding dysfunction or neurological disease, via specialist care.",
+   "sources": [
+    "NICE NG123 Urinary incontinence and pelvic organ prolapse in women: management (2019, updated)"
+   ],
+   "review": "needs-review",
+   "updated": "2026-12-15"
+  },
+  {
+   "block_id": "treatment",
+   "type": "treatment",
+   "scope": "core",
+   "body": "Lifestyle: weight loss if BMI is raised, modify fluid intake, treat cough/constipation. First-line: trial of supervised pelvic floor muscle training for at least 3 months (programmes of at least 8 contractions 3 times daily, continued if beneficial). Do not use intravaginal/intraurethral devices routinely, and do not offer containment products as treatment. Duloxetine is not first- or second-line; it may be offered second-line only if surgery is declined/unsuitable and after counselling (verify against BNF; no doses stated). If conservative measures fail, discuss surgical options with the NICE patient decision aid: colposuspension, autologous rectus fascial sling, retropubic mid-urethral mesh sling (subject to current mesh constraints/MDT), and urethral bulking agents with lower success but different risk profile; do not offer anterior colporrhaphy, needle suspension, paravaginal repair or porcine dermis sling for stress incontinence.",
+   "sources": [
+    "NICE NG123 Urinary incontinence and pelvic organ prolapse in women: management (2019, updated)",
+    "BNF (verify all doses before publication; no doses stated here)"
+   ],
+   "review": "needs-review",
+   "updated": "2026-12-15"
+  },
+  {
+   "block_id": "red-flags",
+   "type": "red-flags",
+   "scope": "core",
+   "body": "Visible haematuria, recurrent urinary infection, voiding difficulty/retention, suspected fistula (continuous leakage), pelvic mass, neurological symptoms, or leakage after pelvic surgery/radiotherapy: prompt specialist assessment and exclusion of other pathology.",
+   "sources": [
+    "NICE NG123 Urinary incontinence and pelvic organ prolapse in women: management (2019, updated)"
+   ],
+   "review": "needs-review",
+   "updated": "2026-12-15"
+  },
+  {
+   "block_id": "follow-up",
+   "type": "follow-up",
+   "scope": "core",
+   "body": "Review pelvic floor training technique/adherence and symptom change after the initial programme; continue training if beneficial. Review containment product use at least annually if used long-term. If surgery chosen, specialist follow-up for voiding function, pain, mesh-related symptoms where relevant, and recurrence; re-refer if new urgency, retention or pain develops.",
+   "sources": [
+    "NICE NG123 Urinary incontinence and pelvic organ prolapse in women: management (2019, updated)"
+   ],
+   "review": "needs-review",
+   "updated": "2026-12-15"
+  }
+ ]
 }
