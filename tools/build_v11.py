@@ -107,6 +107,7 @@ def extract_app_queries(path):
         sql = lit.replace('\\"', '"').replace('\\n', ' ').replace('\\$', '$').strip()
         sql = re.sub(r'\$\{placeholders\([^)]*\)\}', "'ORG:BACT053','ORG:VIRUS001'", sql)
         sql = sql.replace('$ftsTable', 'entity_fts')
+        sql = sql.replace('$facetTable', 'facet')
         sql = re.sub(r'\$\{where\.sql\(\)\}', "e.type = 'DRG'", sql)
         sql = re.sub(r'\$\{[^}]*\}', "1", sql)
         if '$' in sql:

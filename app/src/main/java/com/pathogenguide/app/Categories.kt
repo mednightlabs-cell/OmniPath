@@ -459,42 +459,28 @@ internal fun MainActivity.setKbSingle(type: String, kind: String, value: String?
     if (value == null) map.remove(kind) else map[kind] = linkedSetOf(value)
 }
 
-/** Chip counts for the Conditions section, fetched in one background pass (see renderConditionSections). */
-private class ConditionChipData(
-    val allCon: Int,
-    val systems: List<FilterOption>,
+/** Chip counts for the merged Emergency field, fetched in one background pass (see renderConditionSections). */
+private class EmergencyChipData(
     val emergencyAgeCounts: Map<String, Int>,
-    val emergencySystems: List<FilterOption>,
-    val ages: List<FilterOption>,
-    val ageSel: String?,
-    val allAges: Int
+    val emergencySystems: List<FilterOption>
 )
 
 internal fun MainActivity.renderConditionSections() {
     categoryRow.removeAllViews()
     val k = knowledge() ?: return
+    // The merged Emergency & Toxicology & Trauma field (v56 problem 10) keeps its own UI.
+    // Everything else is the v60 specialty tree, which needs no database counts: its buttons
+    // carry no counts (Ahmed), so it builds synchronously from the taxonomy asset.
+    if (!emergencyMode) {
+        buildSpecialtyChips()
+        return
+    }
     val gen = chipGen
     val conFilters = kbFilters["CON"].orEmpty().mapValues { it.value.toSet() }.filterValues { it.isNotEmpty() }
-    val system = kbSystem
-    val emergency = emergencyMode
     val emergencyAgeSel = emergencyAge
     val emergencySystemSel = emergencySystem
     chipDataJob = lifecycleScope.launch {
         val data = withContext(Dispatchers.IO) {
-            // Every count is contextual: system counts include the selected age + refine filters,
-            // age counts include the selected system + refine filters (own level excluded), so a
-            // chip always shows exactly what tapping it would list. Zero options are hidden,
-            // except the selected one, which stays visible in its group and in the path bar.
-            val allCon = k.count(KnowledgeDb.BrowseSpec(listOf("CON"), "", filters = conFilters))
-            val systemUniverse = k.systemCounts("CON").map { FilterOption(it.id, it.name, it.n) }
-            val liveSystems = systemUniverse.associate { sys ->
-                sys.id to k.count(KnowledgeDb.BrowseSpec(listOf("CON"), "", system = sys.id, filters = conFilters))
-            }
-            val systems = FilterHierarchy.withSelected(
-                FilterHierarchy.contextual(systemUniverse, liveSystems, setOfNotNull(system)),
-                system,
-                system?.let { id -> systemUniverse.firstOrNull { it.id == id }?.label ?: pretty(id) }
-            )
             // Merged Emergency & Toxicology & Trauma totals per age group (v56
             // problem 10): curated emergencies UNION every condition filed under
             // the emergency system, deduplicated, under the refine filters (age
@@ -511,63 +497,46 @@ internal fun MainActivity.renderConditionSections() {
                     )
                 )
             }
-            var emergencySystems = emptyList<FilterOption>()
-            if (emergency) {
-                val systemLabels = k.systems().toMap()
-                // Curated body-system drilldown, plus the system conditions as
-                // their own subsystem so neither old field loses its contents.
-                val subsystemIds = emergencySystemIds(emergencyAgeSel) +
-                    (EMERGENCY_SYSTEM_ID to emergencySystemConditionIds)
-                val universe = subsystemIds.map { (systemId, ids) ->
-                    val n = k.count(
-                        KnowledgeDb.BrowseSpec(
-                            listOf("CON"), "",
-                            filters = refineFilters + ("age" to setOf(emergencyAgeSel)),
-                            entityIds = ids
-                        )
+            val systemLabels = k.systems().toMap()
+            // Curated body-system drilldown, plus the system conditions as
+            // their own subsystem so neither old field loses its contents.
+            val subsystemIds = emergencySystemIds(emergencyAgeSel) +
+                (EMERGENCY_SYSTEM_ID to emergencySystemConditionIds)
+            val universe = subsystemIds.map { (systemId, ids) ->
+                val n = k.count(
+                    KnowledgeDb.BrowseSpec(
+                        listOf("CON"), "",
+                        filters = refineFilters + ("age" to setOf(emergencyAgeSel)),
+                        entityIds = ids
                     )
-                    FilterOption(
-                        systemId,
-                        if (systemId == EMERGENCY_SYSTEM_ID) EMERGENCY_FIELD_LABEL
-                        else systemLabels[systemId] ?: pretty(systemId),
-                        n
-                    )
-                }
-                emergencySystems = FilterHierarchy.withSelected(
-                    FilterHierarchy.visible(universe, setOfNotNull(emergencySystemSel)),
-                    emergencySystemSel,
-                    emergencySystemSel?.let { id -> systemLabels[id] ?: pretty(id) }
+                )
+                FilterOption(
+                    systemId,
+                    if (systemId == EMERGENCY_SYSTEM_ID) EMERGENCY_FIELD_LABEL
+                    else systemLabels[systemId] ?: pretty(systemId),
+                    n
                 )
             }
-            val ageSel = conFilters["age"]?.firstOrNull()
-            val liveAges = k.facetCounts(
-                KnowledgeDb.BrowseSpec(listOf("CON"), "", system = system, filters = conFilters), "age"
+            val emergencySystems = FilterHierarchy.withSelected(
+                FilterHierarchy.visible(universe, setOfNotNull(emergencySystemSel)),
+                emergencySystemSel,
+                emergencySystemSel?.let { id -> systemLabels[id] ?: pretty(id) }
             )
-            val ageUniverse = k.facetValues("CON", "age").map { FilterOption(it.id, it.name, it.n) }
-            val ages = FilterHierarchy.withSelected(
-                FilterHierarchy.contextual(ageUniverse, liveAges, setOfNotNull(ageSel)),
-                ageSel, ageSel
-            )
-            val allAges = k.count(
-                KnowledgeDb.BrowseSpec(listOf("CON"), "", system = system, filters = conFilters - "age")
-            )
-            ConditionChipData(allCon, systems, emergencyAgeCounts, emergencySystems, ages, ageSel, allAges)
+            EmergencyChipData(emergencyAgeCounts, emergencySystems)
         }
         if (gen != chipGen || mainCat != "CON") return@launch
-        buildConditionChips(data)
+        buildEmergencyChips(data)
     }
 }
 
-private fun MainActivity.buildConditionChips(d: ConditionChipData) {
-    val selectedSystem = d.systems.firstOrNull { it.id == kbSystem }
-    val selectedAge = d.ages.firstOrNull { it.id == d.ageSel }
-    if (emergencyMode) {
+private fun MainActivity.buildEmergencyChips(d: EmergencyChipData) {
         val selectedEmergencySystem = d.emergencySystems.firstOrNull { it.id == emergencySystem }
         categoryRow.addView(
             pathBar(
                 listOf(
                     PathSegment("Conditions", false) {
-                        emergencyMode = false; emergencySystem = null; renderHome(false)
+                        emergencyMode = false; emergencySystem = null
+                        kbSpecialty = null; kbSubspecialty = null; renderHome(false)
                     },
                     PathSegment(EMERGENCY_FIELD_LABEL, emergencySystem == null) {
                         emergencySystem = null; renderHome(false)
@@ -578,7 +547,7 @@ private fun MainActivity.buildConditionChips(d: ConditionChipData) {
                     ) { emergencySystem = null; renderHome(false) },
                     PathSegment("$emergencyAge  ${d.emergencyAgeCounts[emergencyAge] ?: 0}", true) { }
                 ),
-                clearAction = { emergencyMode = false; emergencySystem = null; renderHome(false) }
+                clearAction = { emergencyMode = false; emergencySystem = null; kbSpecialty = null; kbSubspecialty = null; renderHome(false) }
             )
         )
         val ageChips = listOf("Adult", "Paediatric").map { age ->
@@ -603,72 +572,305 @@ private fun MainActivity.buildConditionChips(d: ConditionChipData) {
         systemSection.addView(slidingOptions(emergencySystemChips))
         categoryRow.addView(systemSection)
         categoryRow.addView(sectionChips("2 · AGE GROUP — " + EMERGENCY_FIELD_LABEL.uppercase(Locale.US), ageChips))
+}
+
+// ── v60 specialty Explore ──────────────────────────────────────────────────────────
+// The Conditions browse is the specialty tree from the approved demo: four specialties +
+// standalone Dermatology / Psychiatry / Emergency cards on the home level, branches inside
+// a specialty, then topics split into three age lists (Adult only / Paediatric only /
+// Shared) from the actual age facets. Buttons carry no counts (Ahmed); the age split is
+// three lists, not a filter — the old Adult/Paediatric/All filter is gone, topics carry
+// their small age tag instead (the result card header already shows it). To-build branches
+// show as "coming in a later update", never as empty lists. The taxonomy asset drives the
+// tree (order, labels, to-build branches, the frozen obstetrics list); the database
+// supplies only the topic membership, through BrowseSpec specialty/subspecialty/ageGroup.
+
+/** A 2-per-row icon+name button, mirroring mainCatButton but with no counts (Ahmed). */
+internal fun MainActivity.specialtyButton(label: String, glyph: String, action: () -> Unit): View {
+    val base = primary()
+    val fill = blend(base, bg(), 0.38f)
+    val sb = android.text.SpannableStringBuilder()
+    val glyphStart = sb.length
+    sb.append(glyph)
+    sb.setSpan(android.text.style.RelativeSizeSpan(1.9f), glyphStart, sb.length, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+    sb.append("\n")
+    val labelStart = sb.length
+    sb.append(label)
+    sb.setSpan(android.text.style.StyleSpan(Typeface.BOLD), labelStart, sb.length, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+    sb.setSpan(android.text.style.RelativeSizeSpan(1.18f), labelStart, sb.length, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+    return TextView(this).apply {
+        text = sb
+        textSize = ts(TypeScale.SP_BODY_MD)
+        gravity = Gravity.CENTER
+        setTextColor(onColor(fill))
+        setLineSpacing(0f, 1.1f)
+        setPadding(dp(9), dp(12), dp(9), dp(12))
+        minHeight = dp(104)
+        background = roundedBtn(fill, blend(lineColor(), base, 0.35f), 17, 1)
+        elevation = dp(1).toFloat()
+        isClickable = true
+        isFocusable = true
+        foreground = selectableOverlay()
+        contentDescription = label
+        setOnClickListener { action() }
+    }
+}
+
+/** A to-build branch button: dashed, muted, "Coming later" — never a dead tap, never an empty list. */
+internal fun MainActivity.comingBranchButton(label: String, action: () -> Unit): View {
+    val sb = android.text.SpannableStringBuilder()
+    val labelStart = sb.length
+    sb.append(label)
+    sb.setSpan(android.text.style.StyleSpan(Typeface.BOLD), labelStart, sb.length, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+    sb.setSpan(android.text.style.RelativeSizeSpan(1.05f), labelStart, sb.length, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+    sb.append("\n")
+    val tagStart = sb.length
+    sb.append("Coming later")
+    sb.setSpan(android.text.style.RelativeSizeSpan(0.82f), tagStart, sb.length, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+    return TextView(this).apply {
+        text = sb
+        textSize = ts(TypeScale.SP_BODY_MD)
+        gravity = Gravity.CENTER
+        setTextColor(muted())
+        setLineSpacing(0f, 1.15f)
+        setPadding(dp(9), dp(12), dp(9), dp(12))
+        minHeight = dp(88)
+        background = dashedRounded(blend(lineColor(), primary(), 0.35f), 17)
+        isClickable = true
+        isFocusable = true
+        foreground = selectableOverlay()
+        contentDescription = "$label, coming in a later update"
+        setOnClickListener { action() }
+    }
+}
+
+/** Two buttons per row, as in the approved demo (and like the main category buttons). */
+internal fun MainActivity.specialtyButtonGrid(buttons: List<View>): View {
+    val grid = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+    buttons.chunked(2).forEach { chunk ->
+        val row = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            isBaselineAligned = false
+        }
+        chunk.forEachIndexed { i, b ->
+            row.addView(b, LinearLayout.LayoutParams(0, -1, 1f).apply { if (i > 0) marginStart = dp(8) })
+        }
+        for (x in chunk.size until 2) {
+            row.addView(View(this), LinearLayout.LayoutParams(0, 1, 1f).apply { marginStart = dp(8) })
+        }
+        grid.addView(row, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(8) })
+    }
+    return grid
+}
+
+/** A short explanatory card under a heading, in the app's panel style. */
+internal fun MainActivity.specialtyNote(text: String): View = LinearLayout(this).apply {
+    orientation = LinearLayout.VERTICAL
+    setPadding(dp(14), dp(12), dp(14), dp(12))
+    background = rounded(surfaceSoft(), lineColor(), 14)
+    addView(TextView(this@specialtyNote).apply {
+        this.text = text
+        textSize = ts(TypeScale.SP_BODY_MD)
+        setTextColor(fg())
+        setLineSpacing(0f, 1.25f)
+    })
+}
+
+private fun MainActivity.clearSpecialtyPath() {
+    kbSpecialty = null
+    kbSubspecialty = null
+}
+
+/** The old age filter is gone for Conditions; drop any stale "age" selection when navigating the tree. */
+private fun MainActivity.clearStaleAgeFilter() {
+    kbFilters["CON"]?.remove("age")
+}
+
+private fun MainActivity.selectSpecialtyBranch(specialtyId: String, subspecialtyId: String) {
+    // Emergency is one set of topics with two doors (demo note): both the Emergency
+    // Medicine card and the Emergency & Trauma Surgery branch open the merged field.
+    if (subspecialtyId == SpecialtyTaxonomy.EMERGENCY_MEDICINE_ID ||
+        subspecialtyId == SpecialtyTaxonomy.EMERGENCY_SURGERY_ID
+    ) {
+        enterEmergencyField()
         return
     }
+    kbSpecialty = specialtyId
+    kbSubspecialty = subspecialtyId
+    clearStaleAgeFilter()
+    renderHome(false)
+}
 
+private fun MainActivity.enterEmergencyField() {
+    emergencyMode = true
+    setKbSingle("CON", "age", null)
+    emergencySystem = null
+    clearSpecialtyPath()
+    renderHome(false)
+}
+
+private fun MainActivity.specialtyPathLabel(specialty: Specialty): String =
+    if (specialty.id == SpecialtyTaxonomy.CROSS_CUTTING_ID) "Also on Explore" else specialty.label
+
+private fun MainActivity.buildSpecialtyChips() {
+    val taxonomy = specialtyTaxonomy()
+    if (taxonomy.specialties.isEmpty()) {
+        categoryRow.addView(
+            noTags("Specialty navigation is unavailable — the specialty taxonomy did not load. The full condition list is still below.")
+        )
+        return
+    }
+    val specialty = kbSpecialty?.let { taxonomy.specialty(it) }
+    val branch = kbSubspecialty?.let { taxonomy.subspecialty(it) }
+        ?: kbSubspecialty?.let { id -> taxonomy.toBuildBySpecialty.values.flatten().firstOrNull { it.id == id } }
     categoryRow.addView(
         pathBar(
             listOfNotNull(
-                PathSegment("All systems  ${d.allCon}", kbSystem == null) {
-                    kbSystem = null; renderHome(false)
+                PathSegment("All conditions", kbSpecialty == null) {
+                    clearSpecialtyPath(); renderHome(false)
                 },
-                selectedSystem?.let { system ->
-                    PathSegment("${system.label}  ${system.count}", true) {
-                        kbSystem = null; renderHome(false)
+                specialty?.let { spec ->
+                    PathSegment(specialtyPathLabel(spec), kbSubspecialty == null) {
+                        kbSubspecialty = null; renderHome(false)
                     }
                 },
-                PathSegment(
-                    selectedAge?.let { "${it.label}  ${it.count}" } ?: "All ages  ${d.allAges}",
-                    d.ageSel != null
-                ) { setKbSingle("CON", "age", null); renderHome(false) }
+                branch?.let { sub ->
+                    PathSegment(sub.label, true) { }
+                }
             ),
-            clearAction = if (kbSystem != null || d.ageSel != null) {
-                { kbSystem = null; setKbSingle("CON", "age", null); renderHome(false) }
+            clearAction = if (kbSpecialty != null) {
+                { clearSpecialtyPath(); renderHome(false) }
             } else null
         )
     )
+    when {
+        branch != null && specialty != null -> buildSpecialtyBranchLevel(branch)
+        specialty != null -> buildSpecialtyLevel(taxonomy, specialty)
+        else -> buildSpecialtyHome(taxonomy)
+    }
+}
 
-    val systemSection = LinearLayout(this).apply {
+private fun MainActivity.buildSpecialtyHome(taxonomy: SpecialtyTaxonomy) {
+    val homeSection = LinearLayout(this).apply {
         orientation = LinearLayout.VERTICAL
         setPadding(0, dp(12), 0, 0)
     }
-    systemSection.addView(categoryLabelView("1 · BODY SYSTEM"))
-    val emergencyEntryAge = d.ageSel ?: emergencyAge
-    val systemChips = ArrayList<View>()
-    systemChips.add(categoryChip("All systems  ${d.allCon}", kbSystem == null) {
-        kbSystem = null; renderHome(false)
-    })
-    // v56 problem 10: ONE merged field replaces the old "Emergencies" entry and
-    // the "Emergency, toxicology & trauma" system chip below (filtered out of the
-    // system list); its count is the deduplicated union for the entry age.
-    systemChips.add(categoryChip("$EMERGENCY_FIELD_LABEL  ${d.emergencyAgeCounts[emergencyEntryAge] ?: 0}", false) {
-        emergencyMode = true
-        emergencyAge = emergencyEntryAge
-        kbSystem = null
-        setKbSingle("CON", "age", null)
-        emergencySystem = null
+    homeSection.addView(categoryLabelView("EXPLORE BY SPECIALTY"))
+    homeSection.addView(
+        specialtyButtonGrid(
+            taxonomy.mainSpecialties.map { spec ->
+                specialtyButton(spec.label, specialtyGlyph(spec.id)) {
+                    kbSpecialty = spec.id
+                    kbSubspecialty = null
+                    clearStaleAgeFilter()
+                    renderHome(false)
+                }
+            }
+        )
+    )
+    categoryRow.addView(homeSection)
+
+    val alsoSection = LinearLayout(this).apply {
+        orientation = LinearLayout.VERTICAL
+        setPadding(0, dp(12), 0, 0)
+    }
+    alsoSection.addView(categoryLabelView("ALSO ON EXPLORE"))
+    val standaloneButtons = ArrayList<View>()
+    taxonomy.standalone.forEach { sub ->
+        standaloneButtons.add(
+            specialtyButton(sub.label, specialtyGlyph(sub.id)) {
+                selectSpecialtyBranch(SpecialtyTaxonomy.CROSS_CUTTING_ID, sub.id)
+            }
+        )
+    }
+    taxonomy.toBuildFor(SpecialtyTaxonomy.CROSS_CUTTING_ID).forEach { sub ->
+        standaloneButtons.add(
+            comingBranchButton(sub.label) {
+                selectSpecialtyBranch(SpecialtyTaxonomy.CROSS_CUTTING_ID, sub.id)
+            }
+        )
+    }
+    alsoSection.addView(specialtyButtonGrid(standaloneButtons))
+    categoryRow.addView(alsoSection)
+}
+
+private fun MainActivity.buildSpecialtyLevel(taxonomy: SpecialtyTaxonomy, specialty: Specialty) {
+    if (specialty.id == SpecialtyTaxonomy.PAEDIATRICS_ID) {
+        categoryRow.addView(
+            specialtyNote("Paediatric topics also live inside Internal Medicine and Surgery branches.")
+        )
+    }
+    val branchSection = LinearLayout(this).apply {
+        orientation = LinearLayout.VERTICAL
+        setPadding(0, dp(12), 0, 0)
+    }
+    branchSection.addView(categoryLabelView("BRANCHES — ${specialtyPathLabel(specialty).uppercase(Locale.US)}"))
+    branchSection.addView(
+        specialtyButtonGrid(
+            taxonomy.branchesOf(specialty.id).map { sub ->
+                specialtyButton(sub.label, branchGlyph(taxonomy, sub.id)) {
+                    selectSpecialtyBranch(specialty.id, sub.id)
+                }
+            }
+        )
+    )
+    categoryRow.addView(branchSection)
+
+    val coming = taxonomy.toBuildFor(specialty.id)
+    if (coming.isNotEmpty()) {
+        val comingSection = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(0, dp(12), 0, 0)
+        }
+        comingSection.addView(categoryLabelView("COMING IN A LATER UPDATE"))
+        comingSection.addView(
+            specialtyButtonGrid(
+                coming.map { sub ->
+                    comingBranchButton(sub.label) {
+                        selectSpecialtyBranch(specialty.id, sub.id)
+                    }
+                }
+            )
+        )
+        categoryRow.addView(comingSection)
+    }
+}
+
+private fun MainActivity.buildSpecialtyBranchLevel(branch: Subspecialty) {
+    // The Obstetrics branch lists the frozen 28 core topics (plus the cross-tagged and new
+    // obstetrics entries the facets carry); the frozen list itself is never edited here —
+    // no adds, removes or moves without a new decision from Ahmed.
+    if (branch.id == SpecialtyTaxonomy.OBSTETRICS_ID) {
+        categoryRow.addView(
+            specialtyNote(
+                "This list is frozen — approved as the fixed list of core obstetrics topics. " +
+                    "Postpartum mental-health topics live in Psychiatry, cross-tagged here."
+            )
+        )
+    }
+    if (branch.id == SpecialtyTaxonomy.EMERGENCY_MEDICINE_ID ||
+        branch.id == SpecialtyTaxonomy.EMERGENCY_SURGERY_ID
+    ) {
+        categoryRow.addView(
+            specialtyNote(
+                "The same emergency topics appear under both Emergency Medicine and " +
+                    "Emergency & Trauma Surgery — one set of topics, two doors into it."
+            )
+        )
+    }
+    val changeRow = LinearLayout(this).apply {
+        gravity = Gravity.CENTER_VERTICAL
+        setPadding(0, dp(8), 0, 0)
+    }
+    changeRow.addView(textButton("Change branch") {
+        kbSubspecialty = null
         renderHome(false)
     })
-    FilterHierarchy.conditionSystemGroups(d.systems).flatMap { it.options }
-        .filter { it.id != EMERGENCY_SYSTEM_ID }.forEach { system ->
-        systemChips.add(categoryChip("${system.label}  ${system.count}", kbSystem == system.id) {
-            kbSystem = system.id; renderHome(false)
-        })
-    }
-    systemSection.addView(slidingOptions(systemChips))
-    categoryRow.addView(systemSection)
-
-    val ageScope = selectedSystem?.label?.uppercase(Locale.US) ?: "ALL SYSTEMS"
-    val ageChips = ArrayList<View>()
-    ageChips.add(categoryChip("All ages  ${d.allAges}", d.ageSel == null) {
-        setKbSingle("CON", "age", null); renderHome(false)
-    })
-    d.ages.forEach { age ->
-        ageChips.add(categoryChip("${age.label}  ${age.count}", d.ageSel == age.id) {
-            setKbSingle("CON", "age", age.id); renderHome(false)
-        })
-    }
-    categoryRow.addView(sectionChips("2 · AGE GROUP — $ageScope", ageChips))
+    categoryRow.addView(changeRow)
+    // The topics themselves load below as three age lists (see loadSpecialtyBranchItems):
+    // Adult only, Paediatric only, Shared — each topic once, with its age tag on the card.
+    // A to-build branch has no topics: the list below carries the "coming in a later
+    // update" message instead of an empty list (see reloadCards).
 }
 
 /** Chip counts for the Drugs section, fetched in one background pass (see renderDrugSections). */
@@ -927,7 +1129,8 @@ internal fun MainActivity.kbKinds(type: String): List<Pair<String, String>> =
 
 internal fun MainActivity.clearKbSelections() {
     kbFilters[mainCat]?.clear()
-    kbSystem = null
+    kbSpecialty = null
+    kbSubspecialty = null
     emergencyMode = false
     emergencySystem = null
     clearDrugClassPath()
@@ -946,8 +1149,16 @@ internal fun MainActivity.kbContextLabel(): String = when (mainCat) {
             listOf(EMERGENCY_FIELD_LABEL, emergencyAge, emergencySystem?.let { if (it == EMERGENCY_SYSTEM_ID) EMERGENCY_FIELD_LABEL else systemName(it) })
         )
     } else {
+        // v60 specialty Explore: the refine facets are scoped to the specialty path.
         FilterHierarchy.pathLabel(
-            listOf(kbSystem?.let { systemName(it) }, kbFilters["CON"]?.get("age")?.firstOrNull())
+            listOf(
+                kbSpecialty?.let { specialtyTaxonomy().specialty(it)?.label ?: pretty(it) },
+                kbSubspecialty?.let {
+                    specialtyTaxonomy().subspecialty(it)?.label
+                        ?: specialtyTaxonomy().toBuildBySpecialty.values.flatten().firstOrNull { sub -> sub.id == it }?.label
+                        ?: pretty(it)
+                }
+            )
         )
     }
     else -> ""
@@ -1161,6 +1372,9 @@ internal fun MainActivity.pruneSelections() {
         return
     }
     val sel = kbFilters[mainCat] ?: return
+    // A to-build branch has no topics, so every refine count is zero there; pruning would
+    // wipe the user's refine selections for nothing. Leave them alone until they navigate back.
+    if (mainCat == "CON" && isSpecialtyComingBranch()) return
     var changed = true
     var guard = 0
     while (changed && guard++ < 5) {

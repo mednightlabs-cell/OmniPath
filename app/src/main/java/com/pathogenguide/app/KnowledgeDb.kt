@@ -57,7 +57,21 @@ class KnowledgeDb private constructor(private val db: SQLiteDatabase) {
         val entityIds: Set<String> = emptySet(),
         /** Exact entity IDs to rank first, in order (Suggested-first / Recently viewed).
          *  Applied in the query ORDER BY, before LIMIT/OFFSET paging. Empty = A–Z. */
-        val sortIds: List<String> = emptyList()
+        val sortIds: List<String> = emptyList(),
+        /**
+         * v60 specialty Explore: facet kind='specialty' / 'subspecialty' membership. These
+         * facets live in the `specialty-v60` overlay layer, so they are read through
+         * `v_facet_resolved` (the merged facet surface), not the plain `facet` view, which
+         * only exposes the base `k_entity_facet` rows.
+         */
+        val specialty: String? = null,
+        val subspecialty: String? = null,
+        /**
+         * v60 age split, derived from the kind='age' facets: ADULT_ONLY = has Adult and not
+         * Paediatric; PAEDIATRIC_ONLY = the reverse; SHARED = has both. One entity is in
+         * exactly one group, so the three branch lists never overlap.
+         */
+        val ageGroup: AgeGroup? = null
     )
 
     private fun <T> query(sql: String, args: List<String> = emptyList(), read: (Cursor) -> T): List<T> {
@@ -270,6 +284,7 @@ class KnowledgeDb private constructor(private val db: SQLiteDatabase) {
     // whole entity table; short-circuit to an empty result so the UI falls back to bookmarks/history.
     private fun BrowseSpec.isEmptyQuery(): Boolean =
         text.isBlank() && types.isEmpty() && system == null && classId == null &&
+            specialty == null && subspecialty == null && ageGroup == null &&
             filters.all { it.value.isEmpty() } && entityIds.isEmpty()
 
     // v40: some Android builds ship SQLite without FTS5. Probe once; if MATCH is unavailable, the app
@@ -319,11 +334,13 @@ class KnowledgeDb private constructor(private val db: SQLiteDatabase) {
     /**
      * How many results of [spec] carry each value of facet [kind], ignoring any filter on that same kind
      * (so the options of one filter show what choosing them would add to the others).
+     * Specialty/subspecialty counts read `v_facet_resolved`: those facets live in the overlay layer.
      */
     fun facetCounts(spec: BrowseSpec, kind: String): Map<String, Int> {
         val where = Where().also { addFilters(it, spec.copy(filters = spec.filters - kind)) }
+        val facetTable = if (kind == "specialty" || kind == "subspecialty") "v_facet_resolved" else "facet"
         return query(
-            "SELECT f.value, COUNT(DISTINCT e.id) FROM entity e JOIN facet f ON f.entity_id = e.id AND f.kind = ? " +
+            "SELECT f.value, COUNT(DISTINCT e.id) FROM entity e JOIN $facetTable f ON f.entity_id = e.id AND f.kind = ? " +
                 "WHERE ${where.sql()} GROUP BY f.value",
             listOf(kind) + where.args
         ) { c -> str(c, 0) to c.getInt(1) }.toMap()
@@ -349,6 +366,30 @@ class KnowledgeDb private constructor(private val db: SQLiteDatabase) {
         addTextFilter(where, normalize(spec.text), if (spec.deep) "organism_fts" else "entity_fts")
         spec.system?.let {
             where.add("(e.system = ? OR e.id IN (SELECT entity_id FROM facet WHERE kind = 'system' AND value = ?))", it, it)
+        }
+        // v60 specialty Explore: specialty/subspecialty facets live in the overlay layer
+        // (v_facet_resolved); the age split is derived from the base kind='age' facets.
+        spec.specialty?.let {
+            where.add("EXISTS (SELECT 1 FROM v_facet_resolved f WHERE f.entity_id = e.id AND f.kind = 'specialty' AND f.value = ?)", it)
+        }
+        spec.subspecialty?.let {
+            where.add("EXISTS (SELECT 1 FROM v_facet_resolved f WHERE f.entity_id = e.id AND f.kind = 'subspecialty' AND f.value = ?)", it)
+        }
+        spec.ageGroup?.let { group ->
+            when (group) {
+                AgeGroup.ADULT_ONLY -> where.add(
+                    "EXISTS (SELECT 1 FROM facet f WHERE f.entity_id = e.id AND f.kind = 'age' AND f.value = 'Adult') " +
+                        "AND NOT EXISTS (SELECT 1 FROM facet f WHERE f.entity_id = e.id AND f.kind = 'age' AND f.value = 'Paediatric')"
+                )
+                AgeGroup.PAEDIATRIC_ONLY -> where.add(
+                    "EXISTS (SELECT 1 FROM facet f WHERE f.entity_id = e.id AND f.kind = 'age' AND f.value = 'Paediatric') " +
+                        "AND NOT EXISTS (SELECT 1 FROM facet f WHERE f.entity_id = e.id AND f.kind = 'age' AND f.value = 'Adult')"
+                )
+                AgeGroup.SHARED -> where.add(
+                    "EXISTS (SELECT 1 FROM facet f WHERE f.entity_id = e.id AND f.kind = 'age' AND f.value = 'Adult') " +
+                        "AND EXISTS (SELECT 1 FROM facet f WHERE f.entity_id = e.id AND f.kind = 'age' AND f.value = 'Paediatric')"
+                )
+            }
         }
         spec.classId?.let { classId ->
             // A class contains its subclasses' drugs too: membership is the descendant closure
