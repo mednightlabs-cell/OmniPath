@@ -1,107 +1,107 @@
 {
- "id": "CON:fetal-infection-assessment-pathway",
- "version": 1,
- "specialties": [
-  "obstetrics-gynaecology"
- ],
- "subspecialty": "fetal-medicine",
- "age_group": "adult",
- "blocks": [
-  {
-   "block_id": "definition",
-   "type": "definition",
-   "scope": "core",
-   "body": "Fetal infection assessment is the antenatal pathway for evaluating possible fetal infection after maternal infection, exposure, seroconversion or ultrasound findings suggesting infection. It covers organisms such as cytomegalovirus, parvovirus, toxoplasmosis, syphilis and varicella, while the infections themselves remain with their existing entities. The focus is timing, fetal effects, diagnostic testing, surveillance, counselling and birth and neonatal planning with fetal medicine and microbiology input.",
-   "sources": [
-    "NICE NG201 Antenatal care",
-    "NHS Fetal Anomaly Screening Programme handbook and standards",
-    "RCOG Green-top Guidelines (current editions, fetal medicine topics)"
-   ],
-   "review": "needs-review",
-   "updated": "2026-12-16"
-  },
-  {
-   "block_id": "aetiology",
-   "type": "aetiology",
-   "scope": "core",
-   "body": "Fetal harm depends on the organism, gestation at infection, maternal immunity and whether infection is primary or recurrent. Mechanisms include placental inflammation, fetal anaemia from red-cell aplasia or haemolysis, myocarditis and hydrops, brain injury and calcification, growth restriction, hepatitis, thrombocytopenia and congenital malformation patterns for some organisms. Many maternal infections cause no fetal infection, and many infected fetuses have no detectable abnormality, so counselling must avoid both false reassurance and alarm.",
-   "sources": [
-    "NICE NG201 Antenatal care",
-    "NHS Fetal Anomaly Screening Programme handbook and standards",
-    "RCOG Green-top Guidelines (current editions, fetal medicine topics)"
-   ],
-   "review": "needs-review",
-   "updated": "2026-12-16"
-  },
-  {
-   "block_id": "clinical-features",
-   "type": "clinical-features",
-   "scope": "core",
-   "body": "Ask about rash, fever, flu-like illness, glandular-fever-like symptoms, contacts with young children or ill people, food and animal exposures, travel, sexual history, previous immunity and vaccination, and timing relative to pregnancy. Explain why infection is suspected, what ultrasound can and cannot show, possible amniocentesis, and that results may still leave uncertainty about severity. Explore parental values, language needs and support before discussing options, including continuation planning.",
-   "sources": [
-    "NICE NG201 Antenatal care",
-    "NHS Fetal Anomaly Screening Programme handbook and standards",
-    "RCOG Green-top Guidelines (current editions, fetal medicine topics)"
-   ],
-   "review": "needs-review",
-   "updated": "2026-12-16"
-  },
-  {
-   "block_id": "investigations",
-   "type": "investigations",
-   "scope": "core",
-   "body": "Confirm maternal infection with appropriately timed serology, avidity or molecular testing interpreted with microbiology or virology, and review booking bloods and immunity. Detailed ultrasound assesses growth, liquor, brain, liver, spleen, bowel echogenicity, calcification, cardiac function, anaemia markers and hydrops. Amniocentesis for organism testing may be offered where results would change management, with counselling about procedure-related loss, timing and false reassurance. Consider genetics where findings could instead reflect chromosomal or structural causes.",
-   "sources": [
-    "NICE NG201 Antenatal care",
-    "NHS Fetal Anomaly Screening Programme handbook and standards",
-    "RCOG Green-top Guidelines (current editions, fetal medicine topics)"
-   ],
-   "review": "needs-review",
-   "updated": "2026-12-16"
-  },
-  {
-   "block_id": "treatment",
-   "type": "treatment",
-   "scope": "core",
-   "body": "Management is organism-specific and directed by fetal medicine with microbiology, neonatal and sometimes infectious-diseases input. Options include serial ultrasound surveillance, treatment of maternal infection where indicated, intrauterine transfusion referral for severe fetal anaemia, planned birth in a centre with neonatal support, and neonatal testing and treatment planning. Discuss lawful pregnancy options non-directively where severe fetal effects are confirmed or strongly suspected. No antimicrobial doses are stated in this pathway entry.",
-   "sources": [
-    "NICE NG201 Antenatal care",
-    "NHS Fetal Anomaly Screening Programme handbook and standards",
-    "RCOG Green-top Guidelines (current editions, fetal medicine topics)"
-   ],
-   "review": "needs-review",
-   "updated": "2026-12-16"
-  },
-  {
-   "block_id": "red-flags",
-   "type": "red-flags",
-   "scope": "core",
-   "body": "Seek urgent fetal medicine review for hydrops, suspected severe anaemia, reduced fetal movements, abnormal Doppler findings, rapidly progressive ultrasound changes, preterm labour or maternal illness that is severe or deteriorating. New neurological ultrasound signs, growth faltering or oligohydramnios should escalate surveillance. Parents need a clear contact route between scans, because waiting for results and repeat imaging is often the most distressing part of this pathway.",
-   "sources": [
-    "NICE NG201 Antenatal care",
-    "NHS Fetal Anomaly Screening Programme handbook and standards",
-    "RCOG Green-top Guidelines (current editions, fetal medicine topics)"
-   ],
-   "review": "needs-review",
-   "updated": "2026-12-16"
-  },
-  {
-   "block_id": "follow-up",
-   "type": "follow-up",
-   "scope": "core",
-   "body": "Follow-up includes a documented scan and testing plan, birth place and mode planning based on fetal condition rather than infection label alone, neonatal investigations, hearing and developmental surveillance where relevant, and maternal treatment completion. Discuss immunity, vaccination where appropriate, and implications for future pregnancies, including early referral and any preconception testing. Provide written summaries, because parents are asked to absorb complex, uncertain information over repeated appointments.",
-   "sources": [
-    "NICE NG201 Antenatal care",
-    "NHS Fetal Anomaly Screening Programme handbook and standards",
-    "RCOG Green-top Guidelines (current editions, fetal medicine topics)"
-   ],
-   "review": "needs-review",
-   "updated": "2026-12-16"
-  }
- ],
- "cross_links": [
-  "CON:fetal-anaemia-assessment",
-  "CON:congenital-anomaly-counselling-and-perinatal-planning",
-  "CON:antenatal-care"
- ]
+  "id": "CON:fetal-infection-assessment-pathway",
+  "version": 1,
+  "specialties": [
+    "obstetrics-gynaecology"
+  ],
+  "subspecialty": "fetal-medicine",
+  "age_group": "adult",
+  "blocks": [
+    {
+      "block_id": "definition",
+      "type": "definition",
+      "scope": "core",
+      "body": "Fetal infection assessment is the antenatal pathway for evaluating possible fetal infection after maternal infection, exposure, seroconversion or ultrasound findings suggesting infection. It covers organisms such as cytomegalovirus, parvovirus, toxoplasmosis, syphilis and varicella, while the infections themselves remain with their existing entities. The focus is timing, fetal effects, diagnostic testing, surveillance, counselling and birth and neonatal planning with fetal medicine and microbiology input.",
+      "sources": [
+        "NICE NG201 Antenatal care (2021)",
+        "NHS Fetal Anomaly Screening Programme handbook and standards (handbook updated September 2026; standards updated April 2026)",
+        "RCOG Green-top Guidelines (current editions, fetal medicine topics) (accessed December 2026)"
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-16"
+    },
+    {
+      "block_id": "aetiology",
+      "type": "aetiology",
+      "scope": "core",
+      "body": "Fetal harm depends on the organism, gestation at infection, maternal immunity and whether infection is primary or recurrent. Mechanisms include placental inflammation, fetal anaemia from red-cell aplasia or haemolysis, myocarditis and hydrops, brain injury and calcification, growth restriction, hepatitis, thrombocytopenia and congenital malformation patterns for some organisms. Many maternal infections cause no fetal infection, and many infected fetuses have no detectable abnormality, so counselling must avoid both false reassurance and alarm.",
+      "sources": [
+        "NICE NG201 Antenatal care (2021)",
+        "NHS Fetal Anomaly Screening Programme handbook and standards (handbook updated September 2026; standards updated April 2026)",
+        "RCOG Green-top Guidelines (current editions, fetal medicine topics) (accessed December 2026)"
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-16"
+    },
+    {
+      "block_id": "clinical-features",
+      "type": "clinical-features",
+      "scope": "core",
+      "body": "Ask about rash, fever, flu-like illness, glandular-fever-like symptoms, contacts with young children or ill people, food and animal exposures, travel, sexual history, previous immunity and vaccination, and timing relative to pregnancy. Explain why infection is suspected, what ultrasound can and cannot show, possible amniocentesis, and that results may still leave uncertainty about severity. Explore parental values, language needs and support before discussing options, including continuation planning.",
+      "sources": [
+        "NICE NG201 Antenatal care (2021)",
+        "NHS Fetal Anomaly Screening Programme handbook and standards (handbook updated September 2026; standards updated April 2026)",
+        "RCOG Green-top Guidelines (current editions, fetal medicine topics) (accessed December 2026)"
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-16"
+    },
+    {
+      "block_id": "investigations",
+      "type": "investigations",
+      "scope": "core",
+      "body": "Confirm maternal infection with appropriately timed serology, avidity or molecular testing interpreted with microbiology or virology, and review booking bloods and immunity. Detailed ultrasound assesses growth, liquor, brain, liver, spleen, bowel echogenicity, calcification, cardiac function, anaemia markers and hydrops. Amniocentesis for organism testing may be offered where results would change management, with counselling about procedure-related loss, timing and false reassurance. Consider genetics where findings could instead reflect chromosomal or structural causes.",
+      "sources": [
+        "NICE NG201 Antenatal care (2021)",
+        "NHS Fetal Anomaly Screening Programme handbook and standards (handbook updated September 2026; standards updated April 2026)",
+        "RCOG Green-top Guidelines (current editions, fetal medicine topics) (accessed December 2026)"
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-16"
+    },
+    {
+      "block_id": "treatment",
+      "type": "treatment",
+      "scope": "core",
+      "body": "Management is organism-specific and directed by fetal medicine with microbiology, neonatal and sometimes infectious-diseases input. Options include serial ultrasound surveillance, treatment of maternal infection where indicated, intrauterine transfusion referral for severe fetal anaemia, planned birth in a centre with neonatal support, and neonatal testing and treatment planning. Discuss lawful pregnancy options non-directively where severe fetal effects are confirmed or strongly suspected. No antimicrobial doses are stated in this pathway entry.",
+      "sources": [
+        "NICE NG201 Antenatal care (2021)",
+        "NHS Fetal Anomaly Screening Programme handbook and standards (handbook updated September 2026; standards updated April 2026)",
+        "RCOG Green-top Guidelines (current editions, fetal medicine topics) (accessed December 2026)"
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-16"
+    },
+    {
+      "block_id": "red-flags",
+      "type": "red-flags",
+      "scope": "core",
+      "body": "Seek urgent fetal medicine review for hydrops, suspected severe anaemia, reduced fetal movements, abnormal Doppler findings, rapidly progressive ultrasound changes, preterm labour or maternal illness that is severe or deteriorating. New neurological ultrasound signs, growth faltering or oligohydramnios should escalate surveillance. Parents need a clear contact route between scans, because waiting for results and repeat imaging is often the most distressing part of this pathway.",
+      "sources": [
+        "NICE NG201 Antenatal care (2021)",
+        "NHS Fetal Anomaly Screening Programme handbook and standards (handbook updated September 2026; standards updated April 2026)",
+        "RCOG Green-top Guidelines (current editions, fetal medicine topics) (accessed December 2026)"
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-16"
+    },
+    {
+      "block_id": "follow-up",
+      "type": "follow-up",
+      "scope": "core",
+      "body": "Follow-up includes a documented scan and testing plan, birth place and mode planning based on fetal condition rather than infection label alone, neonatal investigations, hearing and developmental surveillance where relevant, and maternal treatment completion. Discuss immunity, vaccination where appropriate, and implications for future pregnancies, including early referral and any preconception testing. Provide written summaries, because parents are asked to absorb complex, uncertain information over repeated appointments.",
+      "sources": [
+        "NICE NG201 Antenatal care (2021)",
+        "NHS Fetal Anomaly Screening Programme handbook and standards (handbook updated September 2026; standards updated April 2026)",
+        "RCOG Green-top Guidelines (current editions, fetal medicine topics) (accessed December 2026)"
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-16"
+    }
+  ],
+  "cross_links": [
+    "CON:fetal-anaemia-assessment",
+    "CON:congenital-anomaly-counselling-and-perinatal-planning",
+    "CON:antenatal-care"
+  ]
 }
