@@ -1,0 +1,103 @@
+{
+ "age_group": "paediatric",
+ "blocks": [
+  {
+   "block_id": "definition",
+   "body": "Developmental regression is loss of a skill a child had previously acquired and used consistently, in language, social interaction, play, cognition, self-care or motor function. It differs from developmental delay, where a skill has not yet been achieved, and from a plateau or temporary dip during illness, stress or family change. True regression at any age is never assumed to be normal variation and always requires prompt referral rather than watchful waiting, with the route determined by the domain lost and the child's age.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "NICE CG128 Autism spectrum disorder in under 19s: recognition, referral and diagnosis",
+    "NICE NG127 Suspected neurological conditions: recognition and referral"
+   ],
+   "type": "definition",
+   "updated": "2026-12-15"
+  },
+  {
+   "block_id": "aetiology",
+   "body": "Regression is a presentation, not a single diagnosis. Causes and associations include autism with early language or social regression, epileptic encephalopathies and acquired epileptic aphasia, genetic and metabolic or neurodegenerative disorders, neuromuscular disease, sensory impairment, acquired brain injury or infection, and severe psychosocial deprivation or neglect. Pattern matters: which domains are lost, age and tempo of loss, associated seizures, movement disorder, head-growth change or systemic features help distinguish these groups and direct investigation.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "NICE CG128 Autism spectrum disorder in under 19s: recognition, referral and diagnosis",
+    "NICE NG127 Suspected neurological conditions: recognition and referral",
+    "NICE NG62 Cerebral palsy in under 25s: assessment and management"
+   ],
+   "type": "aetiology",
+   "updated": "2026-12-15"
+  },
+  {
+   "block_id": "clinical-features",
+   "body": "Document precisely what the child could do before, what is lost now, when change began, and whether loss is complete, partial or fluctuating, corroborating with records, nursery or school reports and home video where available. Review pregnancy, birth, early milestones, hearing and vision, seizures or staring episodes, sleep, behaviour, growth and head circumference, illnesses, medicines and family history. Examine interaction, communication, play, tone, power, reflexes, gait and coordination, and look for dysmorphic, skin or systemic signs.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "NICE CG128 Autism spectrum disorder in under 19s: recognition, referral and diagnosis",
+    "NICE NG127 Suspected neurological conditions: recognition and referral"
+   ],
+   "type": "clinical-features",
+   "updated": "2026-12-15"
+  },
+  {
+   "block_id": "investigations",
+   "body": "Investigations are directed by the assessing paediatric, neurodevelopmental or neurology service, not a blanket panel. Arrange formal hearing and vision assessment in parallel. In a boy with motor regression, consider measuring creatine kinase before specialist review to help exclude Duchenne muscular dystrophy, without delaying referral. Depending on pattern, specialists may consider EEG where seizures or language regression suggest epileptic encephalopathy, neuroimaging, genetic or metabolic testing, and safeguarding information where neglect is a concern.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "NICE NG127 Suspected neurological conditions: recognition and referral",
+    "NICE CG128 Autism spectrum disorder in under 19s: recognition, referral and diagnosis"
+   ],
+   "type": "investigations",
+   "updated": "2026-12-15"
+  },
+  {
+   "block_id": "treatment",
+   "body": "Treatment has two parallel aims: identify and treat any underlying cause, and support function without waiting for a final diagnosis. Referral routing is central: language or social regression under 3 years goes to the autism team; language regression over 3 years, or motor regression at any age, goes first to a paediatrician or paediatric neurologist, who can involve the autism team. Start speech and language, physiotherapy, occupational therapy and early-years or SEND support as domains require.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "NICE CG128 Autism spectrum disorder in under 19s: recognition, referral and diagnosis",
+    "NICE NG127 Suspected neurological conditions: recognition and referral"
+   ],
+   "type": "treatment",
+   "updated": "2026-12-15"
+  },
+  {
+   "block_id": "red-flags",
+   "body": "Seek same-day acute paediatric assessment for rapid or ongoing loss of skills with altered consciousness, new or frequent seizures, focal neurology, new gait abnormality, severe headache or vomiting, fever with encephalopathy, or loss of motor skills over days to weeks. Regression in a child already labelled with cerebral palsy is a red flag against that diagnosis and needs paediatric neurology referral. Any safeguarding concern, including possible neglect, follows local child-protection procedures immediately.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "NICE NG127 Suspected neurological conditions: recognition and referral",
+    "NICE NG62 Cerebral palsy in under 25s: assessment and management",
+    "NICE CG128 Autism spectrum disorder in under 19s: recognition, referral and diagnosis"
+   ],
+   "type": "red-flags",
+   "updated": "2026-12-15"
+  },
+  {
+   "block_id": "follow-up",
+   "body": "Follow-up should be active and tracked: confirm the referral was received and attended, chase missing hearing, vision or therapy appointments, and agree with parents what change should prompt earlier review. Re-assess all developmental domains over time, because further loss, recovery or emergence of new features refines the diagnosis. Share information, with consent, between general practice, health visiting, nursery or school and specialist services, and support parents through diagnostic uncertainty with a named contact where possible.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "NICE CG128 Autism spectrum disorder in under 19s: recognition, referral and diagnosis",
+    "NICE NG127 Suspected neurological conditions: recognition and referral"
+   ],
+   "type": "follow-up",
+   "updated": "2026-12-15"
+  }
+ ],
+ "id": "CON:developmental-regression-assessment-pathway",
+ "specialties": [
+  "paediatrics"
+ ],
+ "subspecialty": "developmental-medicine",
+ "version": 1,
+ "cross_links": [
+  "CON:developmental-surveillance-and-milestones-assessment",
+  "CON:speech-and-language-delay-assessment-pathway",
+  "CON:early-intervention-and-send-support-pathway",
+  "V47-developmental-regression-PAEDS"
+ ]
+}
