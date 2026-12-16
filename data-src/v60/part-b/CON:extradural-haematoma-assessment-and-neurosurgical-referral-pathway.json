@@ -1,0 +1,101 @@
+{
+ "age_group": "adult",
+ "blocks": [
+  {
+   "block_id": "definition",
+   "body": "This pathway covers adults with suspected or confirmed extradural haematoma after head injury, where blood collects between the skull and dura and may rapidly compress the brain. It supports recognition, imaging, urgent neurosurgical referral and transfer, and sits alongside the traumatic brain injury and head injury referral entries rather than replacing resuscitation. Care is coordinated with emergency, critical care, anaesthetic and rehabilitation colleagues, with decisions documented and shared with the person and family.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "NICE NG232 Head injury: assessment and early management (2023)",
+    "Brain Trauma Foundation Guidelines for the Management of Severe Traumatic Brain Injury, fourth edition (2017)"
+   ],
+   "type": "definition",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "aetiology",
+   "body": "Bleeding usually follows a skull fracture tearing a meningeal artery, most often in the temporal region, though venous bleeding and posterior fossa collections also occur. Risk rises with high-energy mechanism, temporal impact, skull fracture, loss of consciousness and medicines affecting clotting, and expansion can be delayed after initial presentation. Individual risk is modified by age, comorbidity, frailty, medicines and physiological reserve, so assessment should not rely on a single factor alone.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "NICE NG232 Head injury: assessment and early management (2023)",
+    "Brain Trauma Foundation Guidelines for the Management of Severe Traumatic Brain Injury, fourth edition (2017)"
+   ],
+   "type": "aetiology",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "clinical-features",
+   "body": "Presentation varies from headache, vomiting and brief loss of consciousness to a lucid interval followed by rapid deterioration, although that pattern is often absent. Assess consciousness, pupils, focal neurology, seizure, signs of skull fracture and associated injuries, and repeat observations because decline may be abrupt once compensation fails. Document baseline function, allergies, medicines, last oral intake where relevant, and the person's priorities, communication needs and next of kin contact details.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "NICE NG232 Head injury: assessment and early management (2023)",
+    "Brain Trauma Foundation Guidelines for the Management of Severe Traumatic Brain Injury, fourth edition (2017)"
+   ],
+   "type": "clinical-features",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "investigations",
+   "body": "Urgent CT head confirms the collection, its size and mass effect, midline shift and associated fractures or contusions, following NICE NG232 timing for high-risk head injury. Share images immediately with the neurosurgical service, check clotting and blood group, and consider repeat imaging if neurology changes or transfer is delayed. Results should be reviewed promptly by a senior decision maker, acted on without waiting for routine rounds, and communicated clearly to the receiving team.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "NICE NG232 Head injury: assessment and early management (2023)",
+    "Brain Trauma Foundation Guidelines for the Management of Severe Traumatic Brain Injury, fourth edition (2017)"
+   ],
+   "type": "investigations",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "treatment",
+   "body": "Stabilise airway, breathing and circulation, treat seizures, correct coagulopathy on specialist advice and transfer promptly where surgery may be needed. Large, symptomatic or expanding haematomas usually need urgent surgical evacuation; small collections in neurologically intact people may be observed in a neurosurgical setting with serial imaging and clear escalation criteria. Explain benefits, burdens and alternatives, obtain consent where possible, and agree escalation limits and review points before the clinical situation changes further.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "NICE NG232 Head injury: assessment and early management (2023)",
+    "Brain Trauma Foundation Guidelines for the Management of Severe Traumatic Brain Injury, fourth edition (2017)"
+   ],
+   "type": "treatment",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "red-flags",
+   "body": "Escalate immediately for falling consciousness, unequal or unreactive pupils, new weakness, seizure, repeated vomiting, worsening headache, bradycardia with hypertension, or any deterioration during observation or transfer, as these suggest expanding haematoma and impending herniation requiring emergency neurosurgical intervention. Do not delay escalation while awaiting repeat investigations where the clinical picture is deteriorating; senior help and resuscitation take priority over diagnostic completeness.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "NICE NG232 Head injury: assessment and early management (2023)",
+    "Brain Trauma Foundation Guidelines for the Management of Severe Traumatic Brain Injury, fourth edition (2017)"
+   ],
+   "type": "red-flags",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "follow-up",
+   "body": "After evacuation or conservative management, monitor neurology and repeat imaging as advised, arrange rehabilitation and neuropsychology where deficits persist, and give head injury advice on return to work, driving and sport. Review anticoagulant or antiplatelet restart, seizure risk and later pituitary symptoms with the treating teams. Provide written information in an accessible format, confirm who to contact out of hours, and copy the plan to primary care and relevant specialists.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "NICE NG232 Head injury: assessment and early management (2023)",
+    "Brain Trauma Foundation Guidelines for the Management of Severe Traumatic Brain Injury, fourth edition (2017)"
+   ],
+   "type": "follow-up",
+   "updated": "2026-12-16"
+  }
+ ],
+ "cross_links": [
+  "CON:traumatic-brain-injury",
+  "CON:head-injury-neurosurgical-referral-and-transfer-pathway",
+  "CON:subdural-hematoma",
+  "CON:depressed-skull-fracture"
+ ],
+ "id": "CON:extradural-haematoma-assessment-and-neurosurgical-referral-pathway",
+ "specialties": [
+  "surgery"
+ ],
+ "subspecialty": "neurosurgery",
+ "version": 1
+}

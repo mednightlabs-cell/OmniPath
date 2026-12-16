@@ -1,0 +1,101 @@
+{
+ "age_group": "paediatric",
+ "blocks": [
+  {
+   "block_id": "definition",
+   "body": "A minority of childhood cancers arise in children with an inherited cancer predisposition syndrome, and recognising this changes treatment choices, surveillance, and risks for siblings and parents. This pathway covers systematic assessment at diagnosis, referral to clinical genetics, germline testing with counselling, and family cascade testing where indicated. It applies to every child with cancer, not only those with an obvious family history, because predisposition is often first suspected from the tumour type itself.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "Jongmans et al. Recognition of genetic predisposition in pediatric cancer patients (Pediatric Blood & Cancer, 2016)",
+    "Goudie et al. McGill Interactive Pediatric OncoGenetic Guidelines (MIPOGG) (JAMA Oncology, 2021)"
+   ],
+   "type": "definition",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "aetiology",
+   "body": "Clues include tumour types strongly associated with predisposition, such as retinoblastoma, adrenocortical carcinoma, choroid plexus carcinoma and certain medulloblastoma subtypes, bilateral or multifocal disease, more than one primary cancer, and cancers at an unusually young age. Congenital anomalies, growth or developmental differences, skin signs, immune deficiency and a family history of early or multiple cancers add to suspicion. Tumour sequencing may also suggest a germline variant, for example through mismatch repair deficiency.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "Jongmans et al. Recognition of genetic predisposition in pediatric cancer patients (Pediatric Blood & Cancer, 2016)",
+    "Goudie et al. McGill Interactive Pediatric OncoGenetic Guidelines (MIPOGG) (JAMA Oncology, 2021)"
+   ],
+   "type": "aetiology",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "clinical-features",
+   "body": "Assessment records a three generation family history, parental consanguinity, the child's growth, development and congenital features, and any previous cancers or benign tumours. Examination looks for dysmorphic features, skin pigmentation changes, overgrowth or undergrowth and other syndrome clues. Structured tools such as the Jongmans criteria and the McGill Interactive Pediatric OncoGenetic Guidelines help decide who needs referral, including direct referral tumour types where evaluation is warranted regardless of other features.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "Jongmans et al. Recognition of genetic predisposition in pediatric cancer patients (Pediatric Blood & Cancer, 2016)",
+    "Goudie et al. McGill Interactive Pediatric OncoGenetic Guidelines (MIPOGG) (JAMA Oncology, 2021)"
+   ],
+   "type": "clinical-features",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "investigations",
+   "body": "Referral to clinical genetics should not delay urgent cancer treatment, but early discussion matters where a result could change therapy, radiotherapy decisions, donor choice for transplantation or surveillance. Pre-test counselling covers possible results, variants of uncertain significance, incidental findings, implications for relatives and insurance, and the child's assent alongside parental consent. Germline testing uses an appropriate sample and panel, interpreted jointly by genetics and oncology, with tumour results compared where available.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "Jongmans et al. Recognition of genetic predisposition in pediatric cancer patients (Pediatric Blood & Cancer, 2016)",
+    "Goudie et al. McGill Interactive Pediatric OncoGenetic Guidelines (MIPOGG) (JAMA Oncology, 2021)"
+   ],
+   "type": "investigations",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "treatment",
+   "body": "Where a predisposition syndrome is confirmed, care includes syndrome specific surveillance for the child, treatment modification where guidance supports it, avoidance of unnecessary radiation in some conditions, and written information for the family. Parents and siblings are offered cascade testing with counselling, and at-risk relatives are referred for surveillance or risk reducing advice. A negative test does not exclude predisposition, particularly where clinical suspicion remains high, and families should understand this limitation clearly.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "Jongmans et al. Recognition of genetic predisposition in pediatric cancer patients (Pediatric Blood & Cancer, 2016)",
+    "Goudie et al. McGill Interactive Pediatric OncoGenetic Guidelines (MIPOGG) (JAMA Oncology, 2021)"
+   ],
+   "type": "treatment",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "red-flags",
+   "body": "Red flags are a suggestive tumour treated without genetics referral, germline testing sent without counselling or consent, a variant of uncertain significance acted on as if pathogenic, and results filed without being shared with the family or general practitioner. Excessive treatment toxicity, a second malignancy or a sibling developing cancer should prompt reconsideration. Families may experience guilt about inherited risk, and counselling should address this directly and without blame.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "Jongmans et al. Recognition of genetic predisposition in pediatric cancer patients (Pediatric Blood & Cancer, 2016)",
+    "Goudie et al. McGill Interactive Pediatric OncoGenetic Guidelines (MIPOGG) (JAMA Oncology, 2021)"
+   ],
+   "type": "red-flags",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "follow-up",
+   "body": "Follow-up includes review of results as variant interpretation and surveillance guidance evolve, recontact arrangements, and transition of surveillance into adult services. The predisposition, surveillance plan and family implications are recorded in the end of treatment summary and shared, with consent, with relevant clinicians. Siblings found to carry a predisposition need their own surveillance plan from childhood where indicated, rather than waiting for symptoms or adult services.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "Jongmans et al. Recognition of genetic predisposition in pediatric cancer patients (Pediatric Blood & Cancer, 2016)",
+    "Goudie et al. McGill Interactive Pediatric OncoGenetic Guidelines (MIPOGG) (JAMA Oncology, 2021)"
+   ],
+   "type": "follow-up",
+   "updated": "2026-12-16"
+  }
+ ],
+ "cross_links": [
+  "CON:retinoblastoma",
+  "CON:medulloblastoma",
+  "CON:hepatoblastoma",
+  "CON:suspected-childhood-cancer-recognition-and-referral-pathway"
+ ],
+ "id": "CON:cancer-predisposition-assessment-and-family-genetic-counselling-pathway-in-children",
+ "specialties": [
+  "paediatrics"
+ ],
+ "subspecialty": "paediatric-oncology",
+ "version": 1
+}

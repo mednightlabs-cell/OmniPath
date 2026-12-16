@@ -1,0 +1,101 @@
+{
+ "age_group": "adult",
+ "blocks": [
+  {
+   "block_id": "definition",
+   "body": "Patient blood management is a multidisciplinary perioperative pathway that detects and treats anaemia and iron deficiency before surgery, minimises blood loss during and after surgery, and supports tolerance of anaemia so that transfusion is used only when it is likely to benefit the patient. It involves surgeons, anaesthetists, haematology and transfusion teams, and the patient, whose preferences about transfusion must be explored.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "NICE NG24 Blood transfusion (2015)",
+    "Association of Anaesthetists guidelines: the use of blood components and their alternatives (2016)"
+   ],
+   "type": "definition",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "aetiology",
+   "body": "Perioperative anaemia commonly reflects iron deficiency, inflammation, chronic kidney disease, malignancy, nutritional deficiency or ongoing blood loss, and it reduces physiological reserve before an operation that may itself cause further loss. Blood loss is increased by the magnitude and site of surgery, coagulopathy, anticoagulant or antiplatelet therapy, hypothermia and uncontrolled hypertension, while transfusion itself carries risks that patient blood management aims to avoid.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "NICE NG24 Blood transfusion (2015)",
+    "Association of Anaesthetists guidelines: the use of blood components and their alternatives (2016)"
+   ],
+   "type": "aetiology",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "clinical-features",
+   "body": "Ask about fatigue, breathlessness, chest pain, previous anaemia or transfusion, bleeding, diet, and medicines affecting haemostasis, and ask directly about acceptability of transfusion and its alternatives. Examine for pallor, tachycardia and signs of heart failure, estimate expected surgical blood loss, and counsel the patient that treating anaemia before elective surgery may require postponing an operation that is not urgent at all.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "NICE NG24 Blood transfusion (2015)",
+    "Association of Anaesthetists guidelines: the use of blood components and their alternatives (2016)"
+   ],
+   "type": "clinical-features",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "investigations",
+   "body": "Measure haemoglobin before listing for major elective surgery and investigate anaemia, including iron studies and other haematinics guided by the clinical picture, rather than accepting a low result without explanation. Check group and save or crossmatch according to expected loss, review anticoagulant and antiplatelet therapy, and use point-of-care and laboratory coagulation testing during significant bleeding to guide component therapy safely.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "NICE NG24 Blood transfusion (2015)",
+    "Association of Anaesthetists guidelines: the use of blood components and their alternatives (2016)"
+   ],
+   "type": "investigations",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "treatment",
+   "body": "Treat iron deficiency with oral iron where time and tolerance allow, and consider intravenous iron when oral iron cannot be tolerated or absorbed, when functional iron deficiency is present, or when the interval before surgery is too short for oral iron to work. Minimise loss with meticulous surgical technique, tranexamic acid and cell salvage where indicated, normothermia, and restrictive single-unit transfusion with reassessment for patients who are not actively bleeding.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "NICE NG24 Blood transfusion (2015)",
+    "Association of Anaesthetists guidelines: the use of blood components and their alternatives (2016)"
+   ],
+   "type": "treatment",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "red-flags",
+   "body": "Escalate for symptomatic anaemia with chest pain, breathlessness at rest or heart failure, active major haemorrhage with haemodynamic instability, or unexpected bleeding with coagulopathy. Activate the major haemorrhage protocol early, obtain senior anaesthetic, surgical and haematology help, keep the patient warm, correct calcium and acidosis alongside component therapy, and do not delay transfusion in life-threatening bleeding while awaiting laboratory results.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "NICE NG24 Blood transfusion (2015)",
+    "Association of Anaesthetists guidelines: the use of blood components and their alternatives (2016)"
+   ],
+   "type": "red-flags",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "follow-up",
+   "body": "Recheck haemoglobin after surgery and after each transfused unit in patients who are not bleeding, treat ongoing iron deficiency, and arrange investigation of unexplained anaemia after discharge. Document transfusion decisions, consent discussions, alternatives offered and any transfusion reaction, inform the patient that they received blood components, and audit anaemia treatment, transfusion thresholds and wastage against local patient blood management standards.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "NICE NG24 Blood transfusion (2015)",
+    "Association of Anaesthetists guidelines: the use of blood components and their alternatives (2016)"
+   ],
+   "type": "follow-up",
+   "updated": "2026-12-16"
+  }
+ ],
+ "cross_links": [
+  "CON:preoperative-assessment-and-optimisation-pathway",
+  "CON:perioperative-anticoagulant-and-antiplatelet-management",
+  "CON:enhanced-recovery-after-surgery-pathway",
+  "CON:perioperative-fluid-management"
+ ],
+ "id": "CON:patient-blood-management-and-perioperative-anaemia",
+ "specialties": [
+  "surgery"
+ ],
+ "subspecialty": "anaesthesia",
+ "version": 1
+}
