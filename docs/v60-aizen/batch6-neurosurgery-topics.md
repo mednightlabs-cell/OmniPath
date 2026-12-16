@@ -61,48 +61,56 @@ Source note: brain tumours guidance is **NICE NG99** (verified
    **likely-new** — NICE NG217. Cross-links focal-epilepsy.
    **Drafted** `CON:drug-resistant-epilepsy-surgery-referral-pathway`.
 
-## Remaining topics to draft (12)
+## Drafted in tranche C (next 6 safest likely-new)
 
-7. Extradural haematoma — **possible-duplicate** (condition-named;
-   no worklist hit, catalogue check required) — NICE NG232.
-8. Intracerebral haemorrhage neurosurgical assessment —
-   **possible-duplicate** (may exist under stroke/neurology;
-   pathway framing only) — national stroke guidance to verify
-   at drafting.
-9. Lumbar spinal stenosis and neurogenic claudication —
-   **likely-new** — NICE NG59 context; spinal pathway guidance
-   to verify at drafting.
-10. Cervical spondylotic myelopathy — **likely-new** —
-    degenerative cervical myelopathy guidance to verify at
-    drafting.
-11. Cervical radiculopathy surgical assessment — **likely-new** —
-    NICE NG59 context (cervical hits in worklist are gynaecology
-    entities only).
-12. Spinal metastases without cord compression pathway —
+7. Lumbar spinal stenosis and neurogenic claudication —
+   **likely-new** — NICE NG59; NASS degenerative lumbar spinal
+   stenosis guideline. **Drafted**
+   `CON:lumbar-spinal-stenosis-and-neurogenic-claudication-pathway`.
+8. Cervical spondylotic myelopathy — **likely-new** — AO Spine /
+   Cervical Spine Research Society degenerative cervical
+   myelopathy guideline (2017). **Drafted**
+   `CON:cervical-spondylotic-myelopathy-pathway`.
+9. Cervical radiculopathy surgical assessment — **likely-new** —
+   NASS cervical radiculopathy guideline (2010). **Drafted**
+   `CON:cervical-radiculopathy-surgical-assessment-pathway`.
+10. Primary spinal tumour assessment pathway — **likely-new** —
+    AO Foundation Surgery Reference primary spine tumour
+    assessment; NICE NG234 for metastatic distinction.
+    **Drafted** `CON:primary-spinal-tumour-assessment-pathway`.
+11. Deep brain stimulation referral pathway — **likely-new** —
+    NICE NG71; Parkinson Study Group DBS referral consensus
+    (2025). **Drafted** `CON:deep-brain-stimulation-referral-pathway`.
+12. Stereotactic radiosurgery referral pathway — **likely-new** —
+    NHS England SRS/SRT service specification; NICE NG99.
+    Cross-links vestibular schwannoma and brain metastases
+    pathways above. **Drafted**
+    `CON:stereotactic-radiosurgery-referral-pathway`.
+
+## Remaining topics to draft (6)
+
+13. Extradural haematoma — **possible-duplicate** (condition-named;
+    no worklist hit, catalogue check required) — NICE NG232.
+14. Intracerebral haemorrhage neurosurgical assessment —
+    **possible-duplicate** (may exist under stroke/neurology;
+    pathway framing only) — national stroke guidance to verify
+    at drafting.
+15. Spinal metastases without cord compression pathway —
     **possible-duplicate** (adjacent to existing
     malignant-spinal-cord-compression; cross-link) — NICE NG234.
-13. Primary spinal tumour assessment pathway — **likely-new** —
-    neuro-oncology multidisciplinary guidance to verify at
-    drafting.
-14. Decompressive craniectomy decision and aftercare pathway —
+16. Decompressive craniectomy decision and aftercare pathway —
     **likely-new** — NICE NG232 context; critical care guidance
     to verify at drafting.
-15. External ventricular drain care and complications —
+17. External ventricular drain care and complications —
     **likely-new** — neurosurgical nursing and infection
     prevention guidance to verify at drafting. Cross-links
     hydrocephalus and acute-hydrocephalus.
-16. Postoperative cerebrospinal fluid leak assessment pathway —
+18. Postoperative cerebrospinal fluid leak assessment pathway —
     **likely-new** — skull base and spinal surgery guidance to
     verify at drafting.
-17. Deep brain stimulation referral pathway — **likely-new** —
-    movement disorder guidance to verify at drafting; cross-link
-    the underlying condition entity.
-18. Stereotactic radiosurgery referral pathway — **likely-new** —
-    NHS England commissioning policy context via NICE NG99;
-    cross-links vestibular schwannoma and brain metastases
-    pathways above.
 
-Count check: 6 drafted + 12 remaining = 18 balanced new entries.
-If any possible-duplicate topic (2, 7, 8, 12) proves to be an
-existing entity, it becomes a re-tag or scoped block and a
-replacement topic is needed to hold the balanced total.
+Count check: 12 drafted (6 + 6 tranche C) + 6 remaining = 18
+balanced new entries. If any possible-duplicate topic
+(2, 13, 14, 15) proves to be an existing entity, it becomes a
+re-tag or scoped block and a replacement topic is needed to hold
+the balanced total.

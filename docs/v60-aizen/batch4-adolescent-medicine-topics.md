@@ -49,6 +49,9 @@ Nothing pushed to GitHub; coordinator pushes.
 7. Adolescent immunisation and catch-up vaccination pathway —
    **duplicate-check** — vaccine entities/programmes may exist
    cross-cutting; schedule must be checked current at drafting.
+   **Drafted 2026-12-16** as a pathway (no schedule/doses stated;
+   current algorithm to be checked at use)
+   (`CON:adolescent-immunisation-and-catch-up-vaccination-pathway`).
 
 ## B. Puberty, growth and endocrine presentations (8)
 
@@ -88,6 +91,8 @@ Nothing pushed to GitHub; coordinator pushes.
     may exist under general paediatrics/internal medicine; NICE NG206.
 20. Chronic pain in adolescents (incl. amplified musculoskeletal
     pain) — **likely-new** — pathway topic; overlaps pain entities.
+    **Drafted 2026-12-16**
+    (`CON:chronic-pain-in-adolescents-assessment-and-management-pathway`).
 21. Headache in adolescents: assessment and red flags —
     **duplicate-check** — headache/migraine entities likely exist;
     adolescent scoped block likely.
@@ -114,6 +119,8 @@ Nothing pushed to GitHub; coordinator pushes.
 27. Bullying, online safety and social media harms: health
     professional response — **likely-new** — safeguarding-adjacent
     pathway; source currency risk, draft carefully.
+    **Drafted 2026-12-16**
+    (`CON:bullying-and-online-safety-in-adolescents-health-professional-response`).
 28. Sleep problems and delayed sleep phase in adolescents —
     **duplicate-check** — sleep entities may exist; adolescent
     circadian angle.
@@ -135,11 +142,12 @@ Nothing pushed to GitHub; coordinator pushes.
   against worklist).
 - Markings: likely-new 10 (1, 2, 3, 4, 5, 6, 8, 20, 26, 27),
   duplicate-check 21.
-- Drafted so far: 8 (items 1, 2, 3, 4, 5, 6, 8, 26) — all likely-new
-  pathways, no doses. Remaining to balanced: 23, of which 2 likely-new
-  (20, 27) and 21 duplicate-check (several will likely convert to re-tag/scoped
-  blocks, so further likely-new topics will be needed to reach 31
-  net new entries).
+- Drafted so far: 11 (items 1, 2, 3, 4, 5, 6, 7, 8, 20, 26, 27) —
+  pathways, no doses (7, 20, 27 drafted 2026-12-16; item 7 is the
+  safest remaining duplicate-check, drafted as a process pathway).
+  Remaining to balanced: 20, all duplicate-check (several will likely
+  convert to re-tag/scoped blocks, so further likely-new topics will be
+  needed to reach 31 net new entries).
 - Highest duplicate risks: menstrual disorders/PCOS vs gynaecology
   (14, 15), sexual health/contraception vs family-planning tranche
   (30), teenage pregnancy vs obstetrics (31), eating disorders/

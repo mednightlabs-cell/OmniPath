@@ -32,13 +32,13 @@ Related re-tags in other branches checked for overlap include
 4. Colorectal cancer follow-up and survivorship pathway — **likely-new** — Drafted. Distinct from CON:colorectal-carcinoma; cross-link it.
 5. Post-polypectomy and post-resection surveillance pathway — **likely-new** — Drafted. Distinct from CON:adenomatous-colorectal-polyp and CON:colorectal-carcinoma; cross-link both.
 6. Elective diverticular resection decision counselling pathway — **likely-new** — Drafted. Decision counselling distinct from CON:diverticular-disease and CON:diverticulitis; cross-link both.
-7. Colorectal cancer multidisciplinary team staging and treatment planning pathway — **likely-new** — Not drafted. Pathway angle on CON:colorectal-carcinoma; confirm it is not folded into that entity.
-8. Rectal cancer neoadjuvant treatment and organ preservation counselling pathway — **likely-new** — Not drafted. Counselling pathway; check oncology overlap before drafting.
-9. Low anterior resection syndrome assessment and management pathway — **likely-new** — Not drafted. Functional survivorship pathway; check whether a named syndrome entity already exists elsewhere.
-10. Stoma reversal assessment and counselling pathway — **likely-new** — Not drafted. Distinct from stoma formation counselling.
-11. Anastomotic leak recognition and escalation pathway — **possible-duplicate** — Not drafted. Complication topic that may already exist under emergency or general surgery.
+7. Colorectal cancer multidisciplinary team staging and treatment planning pathway — **likely-new** — Drafted. Pathway angle on CON:colorectal-carcinoma; confirm it is not folded into that entity.
+8. Rectal cancer neoadjuvant treatment and organ preservation counselling pathway — **likely-new** — Drafted. Counselling pathway; check oncology overlap before drafting.
+9. Low anterior resection syndrome assessment and management pathway — **likely-new** — Drafted. Functional survivorship pathway; check whether a named syndrome entity already exists elsewhere.
+10. Stoma reversal assessment and counselling pathway — **likely-new** — Drafted. Distinct from stoma formation counselling.
+11. Anastomotic leak recognition and escalation pathway — **possible-duplicate** — Drafted as a recognition and escalation pathway; duplicate check against emergency or general surgery still needed at QA.
 12. Emergency large bowel obstruction surgical decision pathway — **possible-duplicate** — Not drafted. Overlaps CON:bowel-obstruction in the general surgery re-tag list.
-13. High-output stoma assessment and management pathway — **possible-duplicate** — Not drafted. Named complication that may already be catalogued.
+13. High-output stoma assessment and management pathway — **possible-duplicate** — Drafted as an assessment and management pathway; duplicate check still needed at QA.
 14. Parastomal hernia assessment and counselling pathway — **possible-duplicate** — Not drafted. Named hernia topic that may already be catalogued.
 15. Faecal incontinence assessment and stepped management pathway — **possible-duplicate** — Not drafted. Symptom topic absent from colorectal re-tags but plausibly catalogued elsewhere; adult entity must be checked.
 16. Obstructed defecation and pelvic floor dyssynergia pathway — **possible-duplicate** — Not drafted. Functional topic that may overlap pelvic floor entities.
@@ -53,7 +53,7 @@ Related re-tags in other branches checked for overlap include
 
 **Balanced total: 24** (likely-new 10, possible-duplicate 14).
 
-## Drafted in this tranche (6, all needs-review)
+## Drafted in tranche A (12 of 24, all needs-review)
 
 - `CON:suspected-colorectal-cancer-referral-and-fit-triage-pathway`
 - `CON:stoma-formation-counselling-and-site-marking-pathway`
@@ -61,6 +61,12 @@ Related re-tags in other branches checked for overlap include
 - `CON:colorectal-cancer-follow-up-and-survivorship-pathway`
 - `CON:post-polypectomy-and-post-resection-surveillance-pathway`
 - `CON:elective-diverticular-resection-decision-counselling-pathway`
+- `CON:colorectal-cancer-multidisciplinary-team-staging-and-treatment-planning-pathway`
+- `CON:rectal-cancer-neoadjuvant-treatment-and-organ-preservation-counselling-pathway`
+- `CON:low-anterior-resection-syndrome-assessment-and-management-pathway`
+- `CON:stoma-reversal-assessment-and-counselling-pathway`
+- `CON:anastomotic-leak-recognition-and-escalation-pathway`
+- `CON:high-output-stoma-assessment-and-management-pathway`
 
 Each drafted entry uses specialty `surgery`, subspecialty
 `colorectal-surgery`, age_group `adult`, seven core blocks, sourced blocks

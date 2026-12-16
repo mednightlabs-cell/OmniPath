@@ -1,0 +1,102 @@
+{
+ "age_group": "paediatric",
+ "blocks": [
+  {
+   "block_id": "definition",
+   "body": "Children with cancer in England are cared for through a children's cancer network led by a principal treatment centre, working with paediatric oncology shared care units closer to home. The principal treatment centre makes or confirms the diagnosis, directs treatment through the multidisciplinary team and holds responsibility for the overall plan, while shared care units deliver agreed supportive care and some chemotherapy locally. This pathway describes that division of responsibility so families and non-specialist clinicians know who does what. Care should be age appropriate, safe and delivered as locally as possible without compromising specialist oversight.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "NHS England Children's Cancer Network - Principal Treatment Centres Service Specification (2021)",
+    "NICE QS55 Cancer services for children and young people (2014)"
+   ],
+   "type": "definition",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "aetiology",
+   "body": "Childhood cancers are rare and heterogeneous, so outcomes depend on concentrated expertise in diagnosis, protocol treatment, supportive care and clinical trials. Centralising diagnosis and treatment planning avoids delays, inconsistent staging and treatment outside recognised protocols. Shared care exists because much of the burden of care, including fever assessment, blood tests, transfusions and family support, is better delivered near home. The model therefore balances specialisation against travel, schooling and family life.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "NHS England Children's Cancer Network - Principal Treatment Centres Service Specification (2021)",
+    "NICE QS55 Cancer services for children and young people (2014)"
+   ],
+   "type": "aetiology",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "clinical-features",
+   "body": "At presentation the child is referred to the principal treatment centre for diagnostic work-up, staging and multidisciplinary discussion, with a named consultant and a key worker, usually a specialist nurse, as the family's main contact. The treatment plan, trial options, fertility implications and supportive care needs are discussed before treatment starts wherever the clinical situation allows. Families receive written information, a treatment roadmap and clear instructions for seeking help at any hour. Psychological, social, educational and financial needs are assessed from diagnosis, not only when problems arise.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "NHS England Children's Cancer Network - Principal Treatment Centres Service Specification (2021)",
+    "NICE QS55 Cancer services for children and young people (2014)"
+   ],
+   "type": "clinical-features",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "investigations",
+   "body": "Investigations for diagnosis and risk stratification, including pathology, cytogenetics and molecular testing, imaging and staging, are coordinated by the principal treatment centre so that samples and results are not duplicated or lost between sites. Shared care units perform agreed monitoring bloods, cultures and imaging with results visible to the treating team. Electronic prescribing and protocol based checking are used for chemotherapy. Any investigation whose result could change treatment is reviewed by the principal treatment centre team, not acted on in isolation locally.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "NHS England Children's Cancer Network - Principal Treatment Centres Service Specification (2021)",
+    "NICE QS55 Cancer services for children and young people (2014)"
+   ],
+   "type": "investigations",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "treatment",
+   "body": "Treatment is delivered according to national or international protocols, usually within clinical trials where an appropriate trial is open and the family consents. The principal treatment centre delivers intensive blocks, surgery and radiotherapy planning or refers onward for supra-network services such as proton beam therapy or transplant. Shared care units deliver the parts of the protocol agreed for their level of care, with twenty-four hour access for unwell children and immediate transfer arrangements. Deviations from protocol, dose modifications and treatment delays are decisions for the treating consultant, documented and communicated to every site involved.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "NHS England Children's Cancer Network - Principal Treatment Centres Service Specification (2021)",
+    "NICE QS55 Cancer services for children and young people (2014)"
+   ],
+   "type": "treatment",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "red-flags",
+   "body": "Red flags in shared care are any fever or unwell child on treatment, suspected neutropenic sepsis, line infection, uncontrolled pain or vomiting, bleeding, or a family unable to contact the team. Uncertainty about which site should see the child must never delay assessment: the nearest appropriate unit assesses and stabilises, then discusses transfer. Breakdowns in communication between sites, missing results and unclear responsibility for a pending test are safety incidents, not administrative inconveniences. Families should never be left to relay clinical information between teams themselves.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "NHS England Children's Cancer Network - Principal Treatment Centres Service Specification (2021)",
+    "NICE QS55 Cancer services for children and young people (2014)"
+   ],
+   "type": "red-flags",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "follow-up",
+   "body": "Follow-up is directed by the principal treatment centre and shared locally, moving over time from relapse surveillance to late effects monitoring and survivorship care. Every child should have an end of treatment summary and care plan shared with the family, general practitioner and shared care consultant. Transition to teenage and young adult or adult services is planned in advance so no young person is lost between services. Long-term follow-up arrangements, including who to contact with new symptoms, are stated explicitly rather than assumed.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "NHS England Children's Cancer Network - Principal Treatment Centres Service Specification (2021)",
+    "NICE QS55 Cancer services for children and young people (2014)"
+   ],
+   "type": "follow-up",
+   "updated": "2026-12-16"
+  }
+ ],
+ "cross_links": [
+  "CON:leukemia",
+  "CON:lymphoma",
+  "CON:gliomas",
+  "CON:medulloblastoma",
+  "CON:transition-from-childrens-to-adults-services-pathway"
+ ],
+ "id": "CON:principal-treatment-centre-and-shared-care-pathway-for-children-with-cancer",
+ "specialties": [
+  "paediatrics"
+ ],
+ "subspecialty": "paediatric-oncology",
+ "version": 1
+}

@@ -1,0 +1,96 @@
+{
+ "age_group": "paediatric",
+ "blocks": [
+  {
+   "block_id": "definition",
+   "body": "Childhood cancer is uncommon and its early symptoms overlap with common childhood illness, so recognition depends on pattern, persistence and progression rather than any single feature. This pathway covers how primary and general paediatric care should identify children who need immediate or very urgent specialist assessment for possible cancer. It is a referral pathway, not a diagnostic or treatment entry for any individual tumour type. Parental concern that is persistent, and repeated attendance for the same unexplained problem, are themselves reasons to escalate.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "NICE NG12 Suspected cancer: recognition and referral (children and young people recommendations)"
+   ],
+   "type": "definition",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "aetiology",
+   "body": "Most childhood cancers arise from developmental and genetic events in growing tissues rather than from lifestyle exposures, and most children have no identifiable risk factor. A minority occur with cancer predisposition syndromes, congenital anomalies or immune deficiency, so family history and associated features matter. Leukaemias, brain and central nervous system tumours and lymphomas are the commonest groups, with embryonal tumours such as neuroblastoma and Wilms tumour mainly in younger children. Absence of a risk factor never excludes cancer.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "NICE NG12 Suspected cancer: recognition and referral (children and young people recommendations)"
+   ],
+   "type": "aetiology",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "clinical-features",
+   "body": "Features that should prompt urgent consideration include unexplained pallor, persistent fatigue, recurrent or persistent fever, unexplained bruising or bleeding, petechiae, persistent bone pain, generalised lymphadenopathy and enlargement of liver or spleen. Neurological presentations include persistent or early morning headache with vomiting, abnormal balance or gait, visual change and new squint. An abdominal mass, visible haematuria, an enlarging lump, unexplained bone swelling or pain waking the child at night, and a white pupillary reflex or absent red reflex each need urgent action. Symptoms that are persistent, progressive, unexplained or recurrent carry more weight than a single transient symptom.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "NICE NG12 Suspected cancer: recognition and referral (children and young people recommendations)"
+   ],
+   "type": "clinical-features",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "investigations",
+   "body": "Investigation in primary care must not delay referral where the presentation meets immediate or very urgent criteria. Unexplained petechiae or hepatosplenomegaly needs immediate specialist assessment for possible leukaemia, while other suspected leukaemia presentations need a very urgent full blood count within forty-eight hours. Suspected bone sarcoma needs very urgent direct access imaging and suspected soft tissue sarcoma very urgent ultrasound, arranged so results are acted on the same day they return. Basic observations, growth, examination of lymph nodes, abdomen, neurology and eyes, and a clear record of duration and previous attendances support the referral.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "NICE NG12 Suspected cancer: recognition and referral (children and young people recommendations)"
+   ],
+   "type": "investigations",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "treatment",
+   "body": "Treatment at this stage is timely referral, honest explanation and safety netting, not empirical therapy that could mask disease. Families should be told why cancer is being considered, that most referred children do not have cancer, where and how quickly they will be seen, and whom to contact if no appointment arrives. The referral should be made the same day the decision is taken, with direct discussion with the specialist team where urgency is uncertain. Corticosteroids should not be started for undiagnosed lymphadenopathy or a mediastinal mass without specialist advice, as they can obscure diagnosis.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "NICE NG12 Suspected cancer: recognition and referral (children and young people recommendations)"
+   ],
+   "type": "treatment",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "red-flags",
+   "body": "Red flags needing emergency rather than outpatient assessment include a toxic or shocked child, airway compromise or breathlessness suggesting a mediastinal mass, reduced consciousness, seizure or signs of raised intracranial pressure, uncontrolled bleeding and severe pain with haemodynamic or neurological compromise. Rapidly progressive rash with fever, spinal pain with weakness or sphincter change, and an acutely unwell child with petechiae are emergencies. A normal initial blood count does not end the matter if symptoms persist or progress. Failure to attend an urgent appointment needs active follow-up, not passive filing.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "NICE NG12 Suspected cancer: recognition and referral (children and young people recommendations)"
+   ],
+   "type": "red-flags",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "follow-up",
+   "body": "Follow-up means closing the loop: confirming the appointment happened, acting on results, and reviewing the child again if symptoms persist despite an initially reassuring assessment. Safety netting should state in plain language what changes should prompt immediate return and over what timescale review will occur if things do not settle. Where cancer is confirmed, care transfers to the principal treatment centre with shared care locally, and the referring clinician remains a point of continuity for the family. Where cancer is excluded, the underlying symptoms still need a diagnosis or a planned review.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "NICE NG12 Suspected cancer: recognition and referral (children and young people recommendations)"
+   ],
+   "type": "follow-up",
+   "updated": "2026-12-16"
+  }
+ ],
+ "cross_links": [
+  "CON:leukemia",
+  "CON:acute-lymphoblastic-leukemia",
+  "CON:lymphoma",
+  "CON:retinoblastoma",
+  "CON:wilms-tumor",
+  "CON:neuroblastoma"
+ ],
+ "id": "CON:suspected-childhood-cancer-recognition-and-referral-pathway",
+ "specialties": [
+  "paediatrics"
+ ],
+ "subspecialty": "paediatric-oncology",
+ "version": 1
+}

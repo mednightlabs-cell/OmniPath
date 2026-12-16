@@ -1,0 +1,101 @@
+{
+ "age_group": "adult",
+ "blocks": [
+  {
+   "block_id": "definition",
+   "body": "Perioperative fluid management is the assessment and prescription of oral and intravenous fluids before, during and after surgery. Its aim is to maintain tissue perfusion and electrolyte balance while avoiding both hypovolaemia, which threatens kidney and gut perfusion, and fluid overload, which impairs breathing, wound healing and gut function.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "NICE NG180 Perioperative care in adults (2020)",
+    "NICE CG174 Intravenous fluid therapy in adults in hospital (2013, updated 2017)"
+   ],
+   "type": "definition",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "aetiology",
+   "body": "Fluid needs change with fasting, blood loss, evaporative and drain losses, vomiting, ileus, fever and the redistribution of fluid into injured tissues. Vasodilatation from anaesthesia and sepsis, cardiac and kidney disease, and medicines such as diuretics and renin-angiotensin system blockers further alter fluid requirements.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "NICE NG180 Perioperative care in adults (2020)",
+    "NICE CG174 Intravenous fluid therapy in adults in hospital (2013, updated 2017)"
+   ],
+   "type": "aetiology",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "clinical-features",
+   "body": "Assess thirst, mucous membranes, capillary refill, pulse, blood pressure, respiratory rate, temperature, conscious level, urine output, oedema and lung bases, together with the history of intake, losses and comorbidities. Tell people having surgery that they may drink clear fluids until shortly before their operation, as advised by the perioperative team, since this can reduce headache, nausea and vomiting afterwards.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "NICE NG180 Perioperative care in adults (2020)",
+    "NICE CG174 Intravenous fluid therapy in adults in hospital (2013, updated 2017)"
+   ],
+   "type": "clinical-features",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "investigations",
+   "body": "Record a strict fluid balance chart and daily weights, and measure urea, creatinine and electrolytes in people receiving intravenous fluids or with ongoing losses, abnormal distribution or kidney impairment. Use cardiac output monitoring to guide fluid therapy during major, complex or high-risk surgery where indicated, and interpret lactate and acid-base status alongside the clinical assessment.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "NICE NG180 Perioperative care in adults (2020)",
+    "NICE CG174 Intravenous fluid therapy in adults in hospital (2013, updated 2017)"
+   ],
+   "type": "investigations",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "treatment",
+   "body": "Give intravenous fluids only when needs cannot be met by the oral or enteral route, and stop as soon as possible. Consider intravenous crystalloid for intraoperative fluid maintenance, prescribe resuscitation, routine maintenance, replacement of deficits and ongoing losses as separate components, and reassess after every intervention. Adjust the prescription for older or frail people and those with cardiac or kidney impairment, and restart oral fluids and diet early as part of enhanced recovery.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "NICE NG180 Perioperative care in adults (2020)",
+    "NICE CG174 Intravenous fluid therapy in adults in hospital (2013, updated 2017)"
+   ],
+   "type": "treatment",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "red-flags",
+   "body": "Escalate urgently for hypotension, tachycardia, prolonged capillary refill, oliguria, rising lactate or acute kidney injury suggesting hypovolaemia, and for breathlessness, hypoxaemia, crackles or rapidly increasing oedema suggesting overload. Either state can develop quickly after surgery and requires senior review and a revised fluid plan.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "NICE NG180 Perioperative care in adults (2020)",
+    "NICE CG174 Intravenous fluid therapy in adults in hospital (2013, updated 2017)"
+   ],
+   "type": "red-flags",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "follow-up",
+   "body": "Review the fluid prescription, balance, weight, electrolytes and kidney function daily while intravenous fluids continue, with a documented plan for the next period of care. Document total fluids given, blood loss and urine output in the operation and anaesthetic records so ward teams can continue management without interruption.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "NICE NG180 Perioperative care in adults (2020)",
+    "NICE CG174 Intravenous fluid therapy in adults in hospital (2013, updated 2017)"
+   ],
+   "type": "follow-up",
+   "updated": "2026-12-16"
+  }
+ ],
+ "cross_links": [
+  "CON:preoperative-assessment-and-optimisation-pathway",
+  "CON:sepsis",
+  "CON:sepsis-associated-acute-kidney-injury",
+  "CON:postoperative-nausea-and-vomiting-prevention-and-treatment"
+ ],
+ "id": "CON:perioperative-fluid-management",
+ "specialties": [
+  "surgery"
+ ],
+ "subspecialty": "anaesthesia",
+ "version": 1
+}

@@ -1,0 +1,101 @@
+{
+ "id": "CON:colorectal-cancer-multidisciplinary-team-staging-and-treatment-planning-pathway",
+ "version": 1,
+ "specialties": [
+  "surgery"
+ ],
+ "subspecialty": "colorectal-surgery",
+ "age_group": "adult",
+ "cross_links": [
+  "CON:suspected-colorectal-cancer-referral-and-fit-triage-pathway",
+  "CON:colorectal-cancer-follow-up-and-survivorship-pathway",
+  "CON:stoma-formation-counselling-and-site-marking-pathway",
+  "CON:enhanced-recovery-after-elective-colorectal-surgery-pathway"
+ ],
+ "blocks": [
+  {
+   "block_id": "definition",
+   "type": "definition",
+   "scope": "core",
+   "body": "This pathway covers staging and treatment planning for adults with a new diagnosis of colorectal cancer after referral to the colorectal multidisciplinary team. The team brings together colorectal surgery, oncology, radiology, pathology, specialist nursing and other disciplines as needed to agree a recommended plan. The person should be told the stage of the cancer, the treatment options available and the benefits, risks and side effects of each option.",
+   "sources": [
+    "NICE NG151 (2020, updated 2021) Colorectal cancer: diagnosis and management",
+    "British Society of Gastroenterology, Association of Coloproctology of Great Britain and Ireland and Public Health England: Post-polypectomy and post-colorectal cancer resection surveillance guidelines (Gut, 2020)"
+   ],
+   "review": "needs-review",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "aetiology",
+   "type": "aetiology",
+   "scope": "core",
+   "body": "Treatment planning depends on where the cancer sits in the colon or rectum, how deeply it has grown, whether lymph nodes or distant organs are involved and whether the tumour can be removed with clear margins. Fitness, frailty, other medical conditions, medicines and the wishes of the person all shape which options are realistic. Emergency presentation with obstruction, perforation or bleeding changes the sequence and urgency of decisions.",
+   "sources": [
+    "NICE NG151 (2020, updated 2021) Colorectal cancer: diagnosis and management",
+    "British Society of Gastroenterology, Association of Coloproctology of Great Britain and Ireland and Public Health England: Post-polypectomy and post-colorectal cancer resection surveillance guidelines (Gut, 2020)"
+   ],
+   "review": "needs-review",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "clinical-features",
+   "type": "clinical-features",
+   "scope": "core",
+   "body": "Assessment should record bowel symptoms, bleeding, weight loss, appetite, pain, performance status and the effect of symptoms on daily life. Examination, nutritional state, anaemia, smoking and alcohol use, social circumstances and support at home should be reviewed before major treatment. Concerns about a possible stoma, fertility, sexual and urinary function and long-term bowel function should be raised early rather than after treatment has started.",
+   "sources": [
+    "NICE NG151 (2020, updated 2021) Colorectal cancer: diagnosis and management",
+    "British Society of Gastroenterology, Association of Coloproctology of Great Britain and Ireland and Public Health England: Post-polypectomy and post-colorectal cancer resection surveillance guidelines (Gut, 2020)"
+   ],
+   "review": "needs-review",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "investigations",
+   "type": "investigations",
+   "scope": "core",
+   "body": "Staging usually includes colonoscopy with biopsy where feasible and contrast-enhanced computed tomography of the chest, abdomen and pelvis. Rectal cancers also need high-resolution magnetic resonance imaging of the pelvis to assess the tumour, nodes and the likely resection margin. Blood tests, carcinoembryonic antigen, mismatch repair testing of the tumour and, in metastatic disease, molecular testing to guide systemic therapy should be arranged through the multidisciplinary team.",
+   "sources": [
+    "NICE NG151 (2020, updated 2021) Colorectal cancer: diagnosis and management",
+    "British Society of Gastroenterology, Association of Coloproctology of Great Britain and Ireland and Public Health England: Post-polypectomy and post-colorectal cancer resection surveillance guidelines (Gut, 2020)"
+   ],
+   "review": "needs-review",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "treatment",
+   "type": "treatment",
+   "scope": "core",
+   "body": "The multidisciplinary team should agree whether surgery, preoperative treatment, systemic anticancer therapy, radiotherapy, local excision, stenting, symptom control or a combination is recommended, and in what order. The likelihood of a stoma, why it might be needed and for how long should be explained before surgery whenever possible. Entry into a suitable clinical trial should be considered and discussed, and the agreed plan should be shared promptly with the person and their general practitioner.",
+   "sources": [
+    "NICE NG151 (2020, updated 2021) Colorectal cancer: diagnosis and management",
+    "British Society of Gastroenterology, Association of Coloproctology of Great Britain and Ireland and Public Health England: Post-polypectomy and post-colorectal cancer resection surveillance guidelines (Gut, 2020)"
+   ],
+   "review": "needs-review",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "red-flags",
+   "type": "red-flags",
+   "scope": "core",
+   "body": "New vomiting with abdominal distension and failure to pass stool or wind may indicate obstruction and needs urgent surgical assessment. Heavy rectal bleeding, severe or worsening abdominal pain, fever or feeling acutely unwell should prompt same-day contact with the treating team or emergency services. Rapid weight loss, inability to eat or drink and uncontrolled pain during staging should not wait for the next routine appointment.",
+   "sources": [
+    "NICE NG151 (2020, updated 2021) Colorectal cancer: diagnosis and management",
+    "British Society of Gastroenterology, Association of Coloproctology of Great Britain and Ireland and Public Health England: Post-polypectomy and post-colorectal cancer resection surveillance guidelines (Gut, 2020)"
+   ],
+   "review": "needs-review",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "follow-up",
+   "type": "follow-up",
+   "scope": "core",
+   "body": "Follow-up begins with a named specialist nurse contact, a written summary of the diagnosis and plan and clear routes for advice between appointments. Restaging after preoperative treatment, pathology results after surgery and decisions about further therapy should each return to the multidisciplinary team. Longer-term surveillance, late effects and survivorship support should be planned once primary treatment is complete.",
+   "sources": [
+    "NICE NG151 (2020, updated 2021) Colorectal cancer: diagnosis and management",
+    "British Society of Gastroenterology, Association of Coloproctology of Great Britain and Ireland and Public Health England: Post-polypectomy and post-colorectal cancer resection surveillance guidelines (Gut, 2020)"
+   ],
+   "review": "needs-review",
+   "updated": "2026-12-16"
+  }
+ ]
+}

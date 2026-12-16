@@ -1,0 +1,101 @@
+{
+ "id": "CON:rectal-cancer-neoadjuvant-treatment-and-organ-preservation-counselling-pathway",
+ "version": 1,
+ "specialties": [
+  "surgery"
+ ],
+ "subspecialty": "colorectal-surgery",
+ "age_group": "adult",
+ "cross_links": [
+  "CON:suspected-colorectal-cancer-referral-and-fit-triage-pathway",
+  "CON:stoma-formation-counselling-and-site-marking-pathway",
+  "CON:colorectal-cancer-follow-up-and-survivorship-pathway",
+  "CON:neoadjuvant-therapy-and-surgical-planning-pathway"
+ ],
+ "blocks": [
+  {
+   "block_id": "definition",
+   "type": "definition",
+   "scope": "core",
+   "body": "This pathway covers counselling for adults with rectal cancer who are offered treatment before surgery, and for the smaller group whose tumour appears to disappear completely after that treatment. Preoperative radiotherapy or chemoradiotherapy aims to shrink the tumour and reduce the risk of the cancer returning in the pelvis. Organ preservation means deferring or avoiding major rectal surgery when examination, endoscopy and imaging show a complete clinical response, with close surveillance instead.",
+   "sources": [
+    "NICE NG151 (2020, updated 2021) Colorectal cancer: diagnosis and management",
+    "International Watch and Wait Database: outcome of watch and wait after a clinical complete response in rectal cancer (The Lancet Gastroenterology and Hepatology, 2018)"
+   ],
+   "review": "needs-review",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "aetiology",
+   "type": "aetiology",
+   "scope": "core",
+   "body": "Whether preoperative treatment is recommended depends on the magnetic resonance imaging stage, nodal involvement, the threatened resection margin and the height of the tumour in the rectum. Early rectal cancers without nodal spread are not usually offered preoperative radiotherapy outside a clinical trial. A complete response is more likely in some tumours than others, and there are no reliable factors that identify who can safely defer surgery.",
+   "sources": [
+    "NICE NG151 (2020, updated 2021) Colorectal cancer: diagnosis and management",
+    "International Watch and Wait Database: outcome of watch and wait after a clinical complete response in rectal cancer (The Lancet Gastroenterology and Hepatology, 2018)"
+   ],
+   "review": "needs-review",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "clinical-features",
+   "type": "clinical-features",
+   "scope": "core",
+   "body": "Counselling should cover expected bowel, urinary and sexual effects of both preoperative treatment and surgery, the possibility of a temporary or permanent stoma and the impact on work and daily life. Baseline bowel function, continence, urinary symptoms, sexual function, fertility wishes and other medical conditions should be recorded before treatment. The person should understand that choosing surveillance after a complete response is a commitment to frequent examination and scans rather than an end to treatment.",
+   "sources": [
+    "NICE NG151 (2020, updated 2021) Colorectal cancer: diagnosis and management",
+    "International Watch and Wait Database: outcome of watch and wait after a clinical complete response in rectal cancer (The Lancet Gastroenterology and Hepatology, 2018)"
+   ],
+   "review": "needs-review",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "investigations",
+   "type": "investigations",
+   "scope": "core",
+   "body": "Staging before treatment includes pelvic magnetic resonance imaging, computed tomography of the chest, abdomen and pelvis, endoscopy with biopsy and digital rectal examination by an experienced clinician. Response assessment after treatment combines digital rectal examination, endoscopy and repeat pelvic magnetic resonance imaging reviewed by the multidisciplinary team. Mismatch repair testing of the tumour should be available, as it can affect treatment choices and family advice.",
+   "sources": [
+    "NICE NG151 (2020, updated 2021) Colorectal cancer: diagnosis and management",
+    "International Watch and Wait Database: outcome of watch and wait after a clinical complete response in rectal cancer (The Lancet Gastroenterology and Hepatology, 2018)"
+   ],
+   "review": "needs-review",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "treatment",
+   "type": "treatment",
+   "scope": "core",
+   "body": "Options to discuss include surgery after preoperative treatment, local excision in selected early disease and, after a complete clinical and radiological response, deferring surgery within a clinical trial or national registry where possible. People who defer surgery must be told that the cancer can regrow in the rectum, that salvage surgery may then be needed and that outcomes are less certain than with immediate surgery. The decision, the surveillance schedule and the route back to the team should be documented and shared.",
+   "sources": [
+    "NICE NG151 (2020, updated 2021) Colorectal cancer: diagnosis and management",
+    "International Watch and Wait Database: outcome of watch and wait after a clinical complete response in rectal cancer (The Lancet Gastroenterology and Hepatology, 2018)"
+   ],
+   "review": "needs-review",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "red-flags",
+   "type": "red-flags",
+   "scope": "core",
+   "body": "New rectal bleeding, pelvic pain, a change in bowel habit, discharge or a feeling of a lump after a complete response should be reported promptly rather than waiting for the next surveillance visit. Severe diarrhoea, dehydration, urinary retention, fever or uncontrolled pain during chemoradiotherapy needs urgent advice from the treating team. Missing surveillance appointments after deferring surgery removes the safety net that makes organ preservation reasonable.",
+   "sources": [
+    "NICE NG151 (2020, updated 2021) Colorectal cancer: diagnosis and management",
+    "International Watch and Wait Database: outcome of watch and wait after a clinical complete response in rectal cancer (The Lancet Gastroenterology and Hepatology, 2018)"
+   ],
+   "review": "needs-review",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "follow-up",
+   "type": "follow-up",
+   "scope": "core",
+   "body": "Surveillance after organ preservation involves repeated clinical examination, endoscopy and pelvic imaging, most intensively in the early years when regrowth is most likely. People who have surgery need pathology review, discussion of further treatment and planned follow-up for recurrence and late effects. Bowel, urinary and sexual function, mood and fear of recurrence should be reviewed at follow-up whichever route was chosen.",
+   "sources": [
+    "NICE NG151 (2020, updated 2021) Colorectal cancer: diagnosis and management",
+    "International Watch and Wait Database: outcome of watch and wait after a clinical complete response in rectal cancer (The Lancet Gastroenterology and Hepatology, 2018)"
+   ],
+   "review": "needs-review",
+   "updated": "2026-12-16"
+  }
+ ]
+}

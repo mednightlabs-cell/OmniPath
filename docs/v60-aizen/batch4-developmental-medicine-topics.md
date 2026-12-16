@@ -116,12 +116,17 @@ Nothing pushed to GitHub; coordinator pushes.
 29. Physiotherapy and occupational therapy in developmental disorders
     (postural management, equipment, orthotics) — **likely-new** —
     therapy pathway; overlaps cerebral palsy blocks.
+    **Drafted 2026-12-16**
+    (`CON:physiotherapy-and-occupational-therapy-in-developmental-disorders`).
 30. Parent-mediated early intervention and parent support programmes —
     **likely-new** — process topic; evidence varies by programme,
-    source carefully.
+    source carefully. **Drafted 2026-12-16**
+    (`CON:parent-mediated-early-intervention-and-parent-support-programmes`).
 31. Developmental paediatric annual review for children with complex
     disability (health action planning) — **likely-new** — clinic
     process topic; overlaps item 11/15/16 reviews.
+    **Drafted 2026-12-16**
+    (`CON:developmental-paediatric-annual-review-for-children-with-complex-disability`).
 32. Safeguarding, neglect and developmental delay: recognition pathway
     — **duplicate-check** — safeguarding entities/topics may exist
     cross-cutting; developmental angle only.
@@ -141,11 +146,11 @@ Nothing pushed to GitHub; coordinator pushes.
   against worklist).
 - Markings: likely-new 11 (1, 3, 4, 20, 22, 24, 27, 28, 29, 30, 31),
   duplicate-check 23.
-- Drafted so far: 8 (items 1, 3, 4, 20, 22, 24, 27, 28) — all likely-new
-  pathways, no doses. Remaining to balanced: 26, of which 3 likely-new
-  (29, 30, 31) and 23 duplicate-check (several will likely convert to re-tag/scoped
-  blocks, so further likely-new topics will be needed to reach 34
-  net new entries).
+- Drafted so far: 11 (items 1, 3, 4, 20, 22, 24, 27, 28, 29, 30, 31) —
+  all likely-new pathways, no doses (29–31 drafted 2026-12-16).
+  Remaining to balanced: 23, all duplicate-check (several will likely
+  convert to re-tag/scoped blocks, so further likely-new topics will be
+  needed to reach 34 net new entries).
 - Highest duplicate risks: autism (7, 9), ADHD (10), cerebral palsy
   (15), epilepsy developmental impact (26), preterm follow-up vs
   Neonatology tranche (25), transition vs Adolescent Medicine (33),

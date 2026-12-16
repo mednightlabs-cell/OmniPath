@@ -1,0 +1,100 @@
+{
+ "age_group": "paediatric",
+ "blocks": [
+  {
+   "block_id": "definition",
+   "body": "Cancer treatment suppresses immunity and can erase protection from earlier vaccines, leaving children vulnerable to vaccine preventable infections during treatment and for a period afterwards. This pathway covers which vaccines are avoided, which are offered, how household contacts are protected and how re-immunisation is planned after standard dose chemotherapy or stem cell transplantation. Schedules differ by treatment intensity and are set by the treating consultant using national guidance. This entry states principles and timing windows, not a patient specific schedule.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "CCLG Vaccinations for paediatric patients treated with standard-dose chemotherapy and haematopoietic stem cell transplantation recipients (Patel, Skinner and Heath, April 2023)",
+    "UK Health Security Agency Immunisation against infectious disease (Green Book), chapter on immunisation of individuals with underlying medical conditions"
+   ],
+   "type": "definition",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "aetiology",
+   "body": "Chemotherapy, radiotherapy, high dose corticosteroids, B cell depleting antibodies and transplantation each impair immune responses to different degrees and for different durations. Antibody levels to previously given vaccines fall, and responses to vaccines given during treatment are often poor. Live vaccines carry a risk of vaccine strain disease in an immunosuppressed child. Household contacts matter because they can introduce infections such as measles, varicella and influenza into the home.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "CCLG Vaccinations for paediatric patients treated with standard-dose chemotherapy and haematopoietic stem cell transplantation recipients (Patel, Skinner and Heath, April 2023)",
+    "UK Health Security Agency Immunisation against infectious disease (Green Book), chapter on immunisation of individuals with underlying medical conditions"
+   ],
+   "type": "aetiology",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "clinical-features",
+   "body": "At diagnosis the immunisation history of the child and siblings should be recorded, including any vaccines due or overdue. Families need clear advice that live vaccines, including measles mumps rubella, varicella, live attenuated influenza and rotavirus where relevant, are avoided during treatment and for a period afterwards set by the treating team. Exposure to chickenpox or measles during treatment is an urgent same day discussion with the treatment centre, not a wait and see event. Inactivated influenza vaccine is offered seasonally to the child where advised and to household contacts.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "CCLG Vaccinations for paediatric patients treated with standard-dose chemotherapy and haematopoietic stem cell transplantation recipients (Patel, Skinner and Heath, April 2023)",
+    "UK Health Security Agency Immunisation against infectious disease (Green Book), chapter on immunisation of individuals with underlying medical conditions"
+   ],
+   "type": "clinical-features",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "investigations",
+   "body": "Assessment is clinical and documentary: treatment type and intensity, time since treatment ended, ongoing immunosuppression or graft versus host disease, immunoglobulin replacement and previous vaccine history determine the plan. Routine antibody testing is not a substitute for following the recommended re-immunisation schedule. Records must be shared between hospital, general practice and the child health record so doses are neither missed nor duplicated. Where transplantation or cellular therapy has been given, the transplant centre directs the schedule.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "CCLG Vaccinations for paediatric patients treated with standard-dose chemotherapy and haematopoietic stem cell transplantation recipients (Patel, Skinner and Heath, April 2023)",
+    "UK Health Security Agency Immunisation against infectious disease (Green Book), chapter on immunisation of individuals with underlying medical conditions"
+   ],
+   "type": "investigations",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "treatment",
+   "body": "After standard dose chemotherapy, booster doses of the routine childhood vaccines are generally offered from around six months after treatment ends, with live vaccines reintroduced only when the treating team advises immune recovery is sufficient. After stem cell transplantation a fuller re-vaccination programme is used, starting later, with live vaccines deferred much longer and only in the absence of ongoing immunosuppression or active chronic graft versus host disease. Siblings and household contacts should be fully immunised according to the routine schedule, with specific advice about live vaccines in contacts. Exact products and intervals follow current national and treatment centre guidance.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "CCLG Vaccinations for paediatric patients treated with standard-dose chemotherapy and haematopoietic stem cell transplantation recipients (Patel, Skinner and Heath, April 2023)",
+    "UK Health Security Agency Immunisation against infectious disease (Green Book), chapter on immunisation of individuals with underlying medical conditions"
+   ],
+   "type": "treatment",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "red-flags",
+   "body": "Red flags are a live vaccine given in error to an immunosuppressed child, significant measles or varicella exposure, fever after vaccination in a neutropenic child, and a family declining re-immunisation because they believe earlier doses still protect. Each needs prompt discussion with the treating team. Vaccination should not delay cancer treatment, and cancer treatment should not be delayed to vaccinate. Uncertainty about a due vaccine is resolved by asking the treatment centre, not by defaulting to the routine schedule.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "CCLG Vaccinations for paediatric patients treated with standard-dose chemotherapy and haematopoietic stem cell transplantation recipients (Patel, Skinner and Heath, April 2023)",
+    "UK Health Security Agency Immunisation against infectious disease (Green Book), chapter on immunisation of individuals with underlying medical conditions"
+   ],
+   "type": "red-flags",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "follow-up",
+   "body": "Follow-up means a written re-immunisation plan in the end of treatment summary, with dates, responsibility for giving each dose and confirmation recorded back to the hospital and general practitioner. Outstanding doses are chased actively rather than left to opportunistic attendance. As the child moves to survivorship and adult care, vaccine history travels with the summary. Families should understand that protection is rebuilt over time and that seeking advice after exposures remains important until the team says otherwise.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "CCLG Vaccinations for paediatric patients treated with standard-dose chemotherapy and haematopoietic stem cell transplantation recipients (Patel, Skinner and Heath, April 2023)",
+    "UK Health Security Agency Immunisation against infectious disease (Green Book), chapter on immunisation of individuals with underlying medical conditions"
+   ],
+   "type": "follow-up",
+   "updated": "2026-12-16"
+  }
+ ],
+ "cross_links": [
+  "CON:acute-lymphoblastic-leukemia",
+  "CON:leukemia",
+  "CON:lymphoma"
+ ],
+ "id": "CON:immunisation-during-and-after-childhood-cancer-treatment-pathway",
+ "specialties": [
+  "paediatrics"
+ ],
+ "subspecialty": "paediatric-oncology",
+ "version": 1
+}
