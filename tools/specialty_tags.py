@@ -52,6 +52,7 @@ Imported by tools/build_v11.py: apply_tagging(), register_block_types(),
 run_specialty_queries(), validate_blocks_in_db(), SPECIALTY_QUERIES.
 """
 import argparse
+import glob
 import json
 import os
 import sqlite3
@@ -188,6 +189,33 @@ SPECIALTY_QUERIES = [
 def load_taxonomy(path=TAXONOMY_PATH):
     with open(path, encoding='utf-8') as f:
         return json.load(f)
+
+
+def v60_part_b_dir(taxonomy_path=TAXONOMY_PATH):
+    """data-src/v60/part-b/, located as a sibling of the taxonomy file so a
+    relocated data-src still resolves. Missing dir -> None (the v60 helpers
+    then report zero, and the build fails loudly elsewhere if it expected
+    part-b to exist)."""
+    pdir = os.path.join(os.path.dirname(os.path.abspath(taxonomy_path)),
+                        'v60', 'part-b')
+    return pdir if os.path.isdir(pdir) else None
+
+
+def v60_obstetrics_ids(taxonomy_path=TAXONOMY_PATH):
+    """Part-b ids whose subspecialty is 'obstetrics': the new conditions
+    that must carry the obstetrics subspecialty facet (their system is the
+    obstetrics subspecialty id). Tolerates a missing part-b dir (empty set)
+    so taxonomy checks against a pre-v60 tree keep working."""
+    pdir = v60_part_b_dir(taxonomy_path)
+    if pdir is None:
+        return set()
+    out = set()
+    for p in glob.glob(os.path.join(pdir, '*.json')):
+        with open(p, encoding='utf-8') as f:
+            doc = json.load(f)
+        if doc.get('subspecialty') == 'obstetrics':
+            out.add(doc['id'])
+    return out
 
 
 def _subspecialties(tax):
@@ -392,20 +420,32 @@ def apply_tagging(d, pack_seq, taxonomy_path=TAXONOMY_PATH, v7_path=DEFAULT_V7,
         if not fatal:
             return {'gate_problems': [msg]}
         return None  # unreachable (fail exits), keeps linters honest
-    # obstetrics gate: the frozen list + cross-tags must tag exactly the
-    # entities the taxonomy names (28 frozen + 4 cross-tags = 32)
+    # obstetrics gate: the frozen list + cross-tags + the v60 obstetrics
+    # entries (new conditions whose system is the obstetrics subspecialty)
+    # must tag exactly the entities the taxonomy + part-b name. The frozen
+    # list itself is never extended: v60 entries are counted separately so
+    # the 28 stays the 28.
     frozen = [x for s in tax['specialties'] for sub in s['subspecialties']
               if sub['id'] == 'obstetrics' for x in sub.get('entities', [])]
     cross_n = len([t for t in tax.get('cross_tags', [])
                    if t['subspecialty'] == 'obstetrics'])
+    v60_ob = v60_obstetrics_ids(taxonomy_path)
     obstetrics = [e for e, t in tags.items() if 'obstetrics' in t['subspecialties']]
-    cross_tagged = [e for e in obstetrics if e not in set(frozen)]
-    if len(obstetrics) != len(frozen) + cross_n or len(cross_tagged) != cross_n:
+    # Cross-tagged means "obstetrics facet from a cross-tag, not from the
+    # frozen list and not from a v60 system" — the v60 obstetrics entries
+    # are not frozen, so they must be excluded here or the count is 16.
+    cross_tagged = [e for e in obstetrics
+                    if e not in set(frozen) and e not in v60_ob]
+    v60_tagged = [e for e in obstetrics if e in v60_ob]
+    if (len(obstetrics) != len(frozen) + cross_n + len(v60_ob)
+            or len(cross_tagged) != cross_n or len(v60_tagged) != len(v60_ob)):
         msg = fail('obstetrics gate failed: %d entities carry the '
-                   'obstetrics facet (expected %d = %d frozen + %d cross-tags), '
-                   '%d of them cross-tagged (expected %d)'
-                   % (len(obstetrics), len(frozen) + cross_n, len(frozen), cross_n,
-                      len(cross_tagged), cross_n))
+                   'obstetrics facet (expected %d = %d frozen + %d cross-tags '
+                   '+ %d v60), %d of them cross-tagged (expected %d), '
+                   '%d of them v60 (expected %d)'
+                   % (len(obstetrics), len(frozen) + cross_n + len(v60_ob),
+                      len(frozen), cross_n, len(v60_ob),
+                      len(cross_tagged), cross_n, len(v60_tagged), len(v60_ob)))
         if not fatal:
             report['gate_problems'] = [msg]
             return report
@@ -443,6 +483,7 @@ def apply_tagging(d, pack_seq, taxonomy_path=TAXONOMY_PATH, v7_path=DEFAULT_V7,
     report['o_facet_rows'] = rows
     report['obstetrics_entities'] = len(obstetrics)
     report['obstetrics_cross_tagged'] = len(cross_tagged)
+    report['obstetrics_v60'] = len(v60_tagged)
     report['gate_problems'] = []
     return report
 
@@ -590,6 +631,62 @@ def validate_blocks_in_db(d):
             'problems': problems}
 
 
+def import_v60_blocks(d, pack_seq, taxonomy_path=TAXONOMY_PATH):
+    """Store each wired v60 entity's blocks in k_entity.attrs (final plan
+    §4.2: blocks in stored order, rendered by type). Reads the part-b files,
+    validates them with validate_blocks (any problem fails the build with
+    ValueError), and writes canonical JSON {"blocks": [...]} (sort_keys,
+    compact separators, ensure_ascii=False) — deterministic, so the content
+    hash is stable across runs. An entity counts as wired only when its
+    k_entity.system_code equals the part-b file's subspecialty: the
+    id-collision draft (old entity, old system) is therefore never given the
+    draft's blocks, and a part-b id missing from k_entity is skipped with a
+    reason recorded. Idempotent: re-running a build rewrites identical attrs
+    (existing attrs keys are preserved; only 'blocks' is set)."""
+    pdir = v60_part_b_dir(taxonomy_path)
+    if pdir is None:
+        return {'entities_with_blocks': 0, 'blocks_stored': 0, 'skipped': [],
+                'problems': ['part-b directory missing']}
+    docs = {}
+    for p in sorted(glob.glob(os.path.join(pdir, '*.json'))):
+        with open(p, encoding='utf-8') as f:
+            doc = json.load(f)
+        docs[doc['id']] = doc
+    problems = validate_blocks({eid: doc.get('blocks', [])
+                                for eid, doc in docs.items()})
+    if problems:
+        raise ValueError('v60 part-b blocks failed validation:\n  '
+                         + '\n  '.join(problems[:40]))
+    wired, skipped, stored = 0, [], 0
+    for eid in sorted(docs):
+        doc = docs[eid]
+        row = d.execute('SELECT system_code, attrs FROM k_entity '
+                        'WHERE entity_id = ?', (eid,)).fetchone()
+        if row is None:
+            skipped.append({'id': eid, 'reason': 'not in k_entity'})
+            continue
+        if row[0] != doc.get('subspecialty'):
+            skipped.append({'id': eid,
+                            'reason': 'k_entity.system_code %r != part-b '
+                                      'subspecialty %r (id collision: draft '
+                                      'excluded)' % (row[0], doc.get('subspecialty'))})
+            continue
+        try:
+            existing = json.loads(row[1]) if row[1] not in (None, '', '{}') else {}
+        except ValueError:
+            existing = {}
+        if not isinstance(existing, dict):
+            existing = {}
+        existing['blocks'] = doc.get('blocks', [])
+        d.execute('UPDATE k_entity SET attrs = ? WHERE entity_id = ?',
+                  (json.dumps(existing, sort_keys=True, separators=(',', ':'),
+                              ensure_ascii=False), eid))
+        wired += 1
+        stored += len(doc.get('blocks', []))
+    return {'entities_with_blocks': wired, 'blocks_stored': stored,
+            'skipped': skipped, 'problems': []}
+
+
 def run_specialty_queries(d, report, fatal=True):
     """Run the Phase 1 app-query-suite additions against the built v11 DB.
     Returns (results, problems): results maps query name -> rows, problems is
@@ -608,13 +705,23 @@ def run_specialty_queries(d, report, fatal=True):
     if out['con_without_specialty'][0][0] != 0:
         problems.append('%d CON have zero specialties'
                         % out['con_without_specialty'][0][0])
-    if out['obstetrics_subspecialty'][0][0] != report['obstetrics_entities']:
+    # The tagging report may lack obstetrics_entities when apply_tagging
+    # returned early on a gate failure; report that cleanly instead of
+    # crashing on the missing key (the gates in build_v11 refuse to ship).
+    expected_ob = report.get('obstetrics_entities')
+    if expected_ob is None:
+        problems.append('specialty tagging report has no obstetrics_entities '
+                        '(tagging gate failed upstream)')
+    elif out['obstetrics_subspecialty'][0][0] != expected_ob:
         problems.append('obstetrics subspecialty covers %s entities, expected %s '
-                        '(%s frozen + %s cross-tags)'
+                        '(%s frozen + %s cross-tags + %s v60)'
                         % (out['obstetrics_subspecialty'][0][0],
-                           report['obstetrics_entities'],
-                           report['obstetrics_entities'] - report['obstetrics_cross_tagged'],
-                           report['obstetrics_cross_tagged']))
+                           expected_ob,
+                           expected_ob
+                           - report.get('obstetrics_cross_tagged', 0)
+                           - report.get('obstetrics_v60', 0),
+                           report.get('obstetrics_cross_tagged', 0),
+                           report.get('obstetrics_v60', 0)))
     age = dict(out['age_group_totals'])
     expected_age = report['age_group_totals']
     if age != expected_age:

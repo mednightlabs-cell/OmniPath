@@ -18,11 +18,21 @@ import specialty_tags as st  # noqa: E402
 
 # The 22 k_system ids in the v59 database (data-src ADULT_FILES in
 # tools/build_knowledge.py). The taxonomy must cover exactly these.
+# v60 Phase 1: the 22 v59 systems + one new system per wired v60
+# sub-specialty (20), whose system id is the sub-specialty id.
 V59_SYSTEMS = {
     'cardio', 'nervous', 'endocrine', 'female', 'general', 'gi', 'haem',
     'immune', 'male', 'msk', 'renal', 'resp', 'skin', 'paed-general',
     'infectious', 'nutrition', 'rheum', 'psychiatry', 'ent', 'eye',
     'dental', 'emergency',
+}
+V60_SYSTEMS = V59_SYSTEMS | {
+    'palliative-medicine', 'geriatrics', 'developmental-medicine',
+    'adolescent-medicine', 'paediatric-oncology', 'neonatology',
+    'plastic-surgery', 'breast-surgery', 'neurosurgery', 'vascular-surgery',
+    'anaesthesia', 'colorectal-surgery', 'upper-gi-hpb-surgery',
+    'paediatric-surgery', 'obstetrics', 'urogynaecology', 'fetal-medicine',
+    'reproductive-endocrinology', 'gynae-oncology', 'family-planning',
 }
 
 
@@ -112,7 +122,8 @@ class TaxonomyValidationTests(unittest.TestCase):
         for _spec, sub in st._subspecialties(tax):
             for sys_id in sub.get('systems', []):
                 mapped.setdefault(sys_id, []).append(sub['id'])
-        self.assertEqual(set(mapped), V59_SYSTEMS)
+        # Phase 1 wires the 20 v60 sub-specialty systems on top of the v59 set.
+        self.assertEqual(set(mapped), V60_SYSTEMS)
         for sys_id, subs in mapped.items():
             if sys_id == 'emergency':
                 self.assertEqual(len(subs), 2, 'emergency must map twice by design')
