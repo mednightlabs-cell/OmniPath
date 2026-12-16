@@ -1,0 +1,25 @@
+{
+  "entity_id": "V44-septic-shock",
+  "entity_name": "Septic shock",
+  "existing_source_file": "data-src/json/Infectious.json",
+  "worklist_id": "CON:septic-shock",
+  "handling": "must-write-scoped-block",
+  "scope_specialty": "anaesthesia",
+  "adds_beyond_existing": "Adds perioperative and critical-care recognition of refractory shock, differential diagnosis, haemodynamic monitoring, organ support, and urgent source-control escalation.",
+  "blocks": [
+    {
+      "block_id": "anaesthesia-critical-care",
+      "type": "specialty-scoped",
+      "scope": "specialty",
+      "body": "Septic shock in theatre, recovery, or critical care demands immediate senior anaesthetic and intensivist involvement, particularly when hypotension persists despite initial resuscitation or perfusion remains poor. Do not anchor on anaesthetic vasodilation, bleeding, cardiogenic causes, or anaphylaxis without actively excluding infection, and reassess for concurrent causes of shock. Secure reliable vascular access, institute continuous haemodynamic and urine-output monitoring, and support oxygenation and ventilation as organ dysfunction evolves. Escalate for vasoactive therapy and advanced monitoring according to local critical-care protocols, with frequent review of fluid responsiveness and signs of overload. In parallel, pursue urgent source identification and control with surgical, interventional, and microbiology colleagues, because organ support alone will not reverse an uncontrolled focus. Communicate severity, trajectory, and ceiling-of-care considerations clearly with the patient where possible and with family and referring teams.",
+      "sources": [
+        "NICE NG253 Sepsis: recognition, diagnosis and early management in people aged 16 or over",
+        "Surviving Sepsis Campaign international guidelines for management of sepsis and septic shock"
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-16"
+    }
+  ],
+  "review": "needs-review",
+  "updated": "2026-12-16"
+}

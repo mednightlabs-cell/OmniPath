@@ -1,0 +1,25 @@
+{
+  "entity_id": "EXP9-overwhelming-post-splenectomy-infection",
+  "entity_name": "Overwhelming post-splenectomy infection",
+  "existing_source_file": "data-src/json/Immune.json",
+  "worklist_id": "CON:overwhelming-post-splenectomy-infection",
+  "handling": "must-write-scoped-block",
+  "scope_specialty": "general-surgery",
+  "adds_beyond_existing": "General-surgery angle beyond the existing immune entry: the splenectomised surgical patient, prevention after splenectomy, and recognising fulminant sepsis in follow-up.",
+  "blocks": [
+    {
+      "block_id": "general-surgery",
+      "type": "specialty-scoped",
+      "scope": "specialty",
+      "body": "General-surgery scope: overwhelming post-splenectomy infection is the fulminant sepsis syndrome to which asplenic and hyposplenic patients are predisposed, particularly from encapsulated organisms, and it can progress rapidly to shock, disseminated intravascular coagulation and death. The surgical contribution is largely preventive and recognitional: ensuring that every patient undergoing splenectomy, whether elective or emergency, leaves hospital with immunisation addressed, antimicrobial prophylaxis considered, education about fever as an emergency, and clear documentation and alert information that survives transfer between teams. In acute care, fever or rigors in a patient without a spleen should trigger immediate sepsis assessment and early empirical therapy without waiting for confirmatory results, alongside critical-care involvement where there is instability. Surgeons reviewing such patients should also consider intra-abdominal sources, including collections after the original operation, rather than attributing deterioration solely to the asplenic state.",
+      "sources": [
+        "BSH guidance on splenectomy / prevention of infection in asplenia",
+        "UK Green Book immunisation guidance (asplenia chapter)"
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-16"
+    }
+  ],
+  "review": "needs-review",
+  "updated": "2026-12-16"
+}

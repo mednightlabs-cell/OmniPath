@@ -1,0 +1,25 @@
+{
+  "entity_id": "EXP9-biphasic-anaphylaxis",
+  "entity_name": "Biphasic anaphylaxis",
+  "existing_source_file": "data-src/json/Emergency.json",
+  "worklist_id": "CON:biphasic-anaphylaxis",
+  "handling": "must-write-scoped-block",
+  "scope_specialty": "anaesthesia",
+  "adds_beyond_existing": "Post-event observation, discharge planning, and anaesthetic follow-up after apparent recovery.",
+  "blocks": [
+    {
+      "block_id": "anaesthesia-critical-care",
+      "type": "specialty-scoped",
+      "scope": "specialty",
+      "body": "For anaesthesia and critical-care teams, biphasic anaphylaxis matters because apparent recovery after initial treatment does not guarantee sustained stability. Recurrence may threaten the airway through swelling or bronchospasm and may again cause profound circulatory collapse, especially in patients with asthma, cardiovascular disease, or ongoing exposure to a trigger. Care therefore emphasises risk-based observation in a monitored setting, repeated airway and breathing assessment, readiness to re-escalate treatment, and avoidance of premature transfer to unmonitored areas. Discharge planning should include education about recurrence symptoms, an emergency action plan, allergy follow-up, documentation of suspected triggers, and communication to future anaesthetic teams so that subsequent procedures can be planned with appropriate precautions and senior input. Written safety-netting, access to emergency medication where prescribed, and informing primary and hospital teams reduce the risk that recurrence is recognised too late after discharge.",
+      "sources": [
+        "Resuscitation Council UK. Emergency treatment of anaphylactic reactions: Guidelines for healthcare providers. 2021.",
+        "National Institute for Health and Care Excellence. Anaphylaxis: assessment and referral after emergency treatment. NICE guideline CG134."
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-16"
+    }
+  ],
+  "review": "needs-review",
+  "updated": "2026-12-16"
+}

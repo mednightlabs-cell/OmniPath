@@ -1,0 +1,26 @@
+{
+  "entity_id": "V44-neonatal-sepsis",
+  "entity_name": "Neonatal sepsis",
+  "existing_source_file": "data-src/json/Infectious.json",
+  "worklist_id": "CON:neonatal-sepsis",
+  "handling": "must-write-scoped-block",
+  "scope_specialty": "anaesthesia",
+  "adds_beyond_existing": "Adds neonatal anaesthesia/critical-care recognition, stabilisation and monitoring principles, device/source review, and parent and neonatal-team escalation.",
+  "blocks": [
+    {
+      "block_id": "anaesthesia-critical-care",
+      "type": "specialty-scoped",
+      "scope": "specialty",
+      "body": "For anaesthesia and critical care teams caring for neonates, sepsis may present non-specifically with apnoea, increased work of breathing, poor perfusion, temperature instability, hypoglycaemia, feeding intolerance, lethargy, or seizures, and deterioration can be rapid. Escalate immediately to senior neonatal and paediatric critical-care colleagues, with early microbiology input, when infection is suspected, particularly after prematurity, prolonged rupture of membranes, maternal infection, invasive devices, or recent surgery. Support airway, breathing, thermoregulation, glucose control, and circulation with meticulous monitoring, vascular access, and fluid and vasoactive therapy guided by neonatal protocols and frequent reassessment. Review lines, wounds, abdomen, chest, urinary tract, and central nervous system as potential sources, and coordinate imaging, lumbar puncture timing, or surgical source control according to stability. Communicate uncertainty, trajectory, and escalation plans sensitively with parents and the neonatal team.",
+      "sources": [
+        "NICE NG254 Sepsis: recognition, diagnosis and early management in people under 16",
+        "NICE NG195 Neonatal infection: antibiotics for prevention and treatment",
+        "Surviving Sepsis Campaign international guidelines for management of sepsis and septic shock"
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-16"
+    }
+  ],
+  "review": "needs-review",
+  "updated": "2026-12-16"
+}

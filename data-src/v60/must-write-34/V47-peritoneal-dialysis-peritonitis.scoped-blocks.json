@@ -1,0 +1,24 @@
+{
+  "entity_id": "V47-peritoneal-dialysis-peritonitis",
+  "entity_name": "Peritoneal dialysis peritonitis",
+  "existing_source_file": "data-src/json/Renal.json",
+  "worklist_id": "CON:peritoneal-dialysis-peritonitis",
+  "handling": "must-write-scoped-block",
+  "scope_specialty": "general-surgery",
+  "adds_beyond_existing": "General-surgery angle beyond the existing renal entry: catheter removal, source control and surgical referral when peritonitis is refractory, relapsing or due to a surgical cause.",
+  "blocks": [
+    {
+      "block_id": "general-surgery",
+      "type": "specialty-scoped",
+      "scope": "specialty",
+      "body": "General-surgery scope: most peritoneal dialysis peritonitis is managed by the renal team with intraperitoneal therapy, and surgery is reserved for defined complications rather than routine care. Surgical referral is warranted where there is suspected bowel perforation or another intra-abdominal source, refractory or relapsing infection, fungal peritonitis, tunnel or exit-site infection that cannot be cleared, or clinical deterioration despite appropriate treatment. In such circumstances catheter removal is often the key source-control step, and delay in removing an infected catheter risks ongoing sepsis, membrane injury and loss of future dialysis options. Decisions should be made jointly with nephrology, microbiology and the patient, considering temporary haemodialysis access, future catheter reinsertion, transplantation candidacy and overall prognosis. Operative exploration is directed at a suspected surgical source, not at uncomplicated dialysis-related infection, and findings should be communicated promptly to the renal team.",
+      "sources": [
+        "ISPD peritonitis guideline (2022)"
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-16"
+    }
+  ],
+  "review": "needs-review",
+  "updated": "2026-12-16"
+}

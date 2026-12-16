@@ -1,0 +1,25 @@
+{
+  "entity_id": "V46-gastric-ulcer",
+  "entity_name": "Gastric Ulcer",
+  "existing_source_file": "data-src/json/GIT.json",
+  "worklist_id": "CON:gastric-ulcer",
+  "handling": "must-write-scoped-block",
+  "scope_specialty": "upper-gi-hpb-surgery",
+  "adds_beyond_existing": "Upper GI surgical angle beyond the existing entry: perforation repair with ulcer-edge biopsy, escalation for uncontrolled bleeding, gastric outlet obstruction options, and mandatory healing/malignancy exclusion.",
+  "blocks": [
+    {
+      "block_id": "upper-gi-hpb-surgery",
+      "type": "specialty-scoped",
+      "scope": "specialty",
+      "body": "Surgically, gastric ulcer matters chiefly when it perforates, bleeds uncontrollably, obstructs the gastric outlet or raises concern for malignancy. Sudden severe epigastric pain with peritonism suggests perforation and needs resuscitation, urgent imaging where the patient is stable enough, broad antimicrobial cover per local policy and immediate upper gastrointestinal surgical referral; repair usually involves omental patch closure, with biopsy of the ulcer edge because a perforated gastric ulcer may be malignant. Bleeding that persists despite resuscitation and endoscopic therapy, or recurrent bleeding after endoscopy, warrants escalation to interventional radiology or surgery rather than repeated delay. Gastric outlet obstruction from scarring may need endoscopic dilatation or surgical bypass or resection after malignancy is excluded. All gastric ulcers need follow-up endoscopy to confirm healing and exclude cancer, alongside Helicobacter pylori eradication and review of ulcerogenic medicines.",
+      "sources": [
+        "NICE NG184 Gastro-oesophageal reflux disease and dyspepsia in adults: investigation and management",
+        "British Society of Gastroenterology guidance on dyspepsia and upper gastrointestinal bleeding"
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-16"
+    }
+  ],
+  "review": "needs-review",
+  "updated": "2026-12-16"
+}

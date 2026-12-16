@@ -1,0 +1,25 @@
+{
+  "entity_id": "V44-anaphylaxis",
+  "entity_name": "Anaphylaxis",
+  "existing_source_file": "data-src/json/Immune.json",
+  "worklist_id": "CON:anaphylaxis",
+  "handling": "must-write-scoped-block",
+  "scope_specialty": "anaesthesia",
+  "adds_beyond_existing": "Perioperative recognition, airway and circulation support, trigger control, and escalation planning beyond the general entry.",
+  "blocks": [
+    {
+      "block_id": "anaesthesia-critical-care",
+      "type": "specialty-scoped",
+      "scope": "specialty",
+      "body": "In anaesthesia and critical care, anaphylaxis is approached as a time-critical airway, breathing, and circulation emergency, with particular attention to perioperative triggers such as drugs, latex, antiseptics, and blood products. Early clues may be masked by drapes, positioning, anaesthetic vasodilation, or ventilation changes, so unexplained hypotension, bronchospasm, rising airway pressures, desaturation, flushing, or angioedema should prompt immediate escalation. Priorities include stopping suspected triggers, calling for senior and critical-care help, securing oxygenation and ventilation, supporting circulation, and preparing for difficult airway management if swelling progresses. Structured communication, documentation of exposures and timing, post-event monitoring for recurrence, allergy referral, and clear handover for future anaesthetic planning are essential parts of safe care. Simulation, accessible emergency drugs and equipment, and debriefing after the event help teams respond faster and more reliably during subsequent crises in theatre or critical care.",
+      "sources": [
+        "Resuscitation Council UK. Emergency treatment of anaphylactic reactions: Guidelines for healthcare providers. 2021.",
+        "National Institute for Health and Care Excellence. Anaphylaxis: assessment and referral after emergency treatment. NICE guideline CG134."
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-16"
+    }
+  ],
+  "review": "needs-review",
+  "updated": "2026-12-16"
+}

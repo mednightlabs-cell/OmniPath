@@ -1,0 +1,25 @@
+{
+  "entity_id": "EXP6-sepsis-induced-cardiomyopathy",
+  "entity_name": "Sepsis-induced cardiomyopathy",
+  "existing_source_file": "data-src/json/Cardio.json",
+  "worklist_id": "CON:sepsis-induced-cardiomyopathy",
+  "handling": "must-write-scoped-block",
+  "scope_specialty": "anaesthesia",
+  "adds_beyond_existing": "Adds critical-care recognition, echocardiography-guided haemodynamic assessment, fluid/vasoactive caution, differential diagnosis, and reversibility follow-up.",
+  "blocks": [
+    {
+      "block_id": "anaesthesia-critical-care",
+      "type": "specialty-scoped",
+      "scope": "specialty",
+      "body": "In critical care and perioperative practice, sepsis-induced cardiomyopathy should be considered when hypotension, poor perfusion, pulmonary oedema, or escalating vasoactive requirements are disproportionate, or when echocardiography shows new ventricular dysfunction during severe infection. Distinguish it from acute coronary syndrome, stress cardiomyopathy, pulmonary embolism, valvular disease, and pre-existing heart failure, while recognising that these may coexist. Escalate to senior intensivist and cardiology colleagues, institute continuous haemodynamic monitoring, and use bedside echocardiography and perfusion trends to guide fluids, vasoactive therapy, ventilation, and decongestion according to local protocols. Avoid indiscriminate fluid loading when filling pressures or lung water are rising, and reassess rhythm, electrolytes, acid-base status, and myocardial oxygen supply and demand. Source control and antimicrobial review remain central, with repeat cardiac assessment as sepsis resolves to establish reversibility and follow-up needs.",
+      "sources": [
+        "NICE NG253 Sepsis: recognition, diagnosis and early management in people aged 16 or over",
+        "Surviving Sepsis Campaign international guidelines for management of sepsis and septic shock"
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-16"
+    }
+  ],
+  "review": "needs-review",
+  "updated": "2026-12-16"
+}

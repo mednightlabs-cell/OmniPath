@@ -1,0 +1,25 @@
+{
+  "entity_id": "EXP1-hypercapnic-respiratory-failure",
+  "entity_name": "Hypercapnic respiratory failure",
+  "existing_source_file": "data-src/json/Respa.json",
+  "worklist_id": "CON:hypercapnic-respiratory-failure",
+  "handling": "must-write-scoped-block",
+  "scope_specialty": "anaesthesia",
+  "adds_beyond_existing": "Controlled oxygen, non-invasive ventilation, and critical-care monitoring of ventilatory failure.",
+  "blocks": [
+    {
+      "block_id": "anaesthesia-critical-care",
+      "type": "specialty-scoped",
+      "scope": "specialty",
+      "body": "Hypercapnic respiratory failure presents a particular anaesthetic and critical-care challenge because excess oxygen can worsen carbon dioxide retention in susceptible patients, while untreated hypoxaemia remains dangerous. Care therefore uses controlled, titrated oxygen with close monitoring of consciousness, respiratory effort, and acid-base status, alongside treatment of precipitants such as infection, bronchospasm, sedation, or neuromuscular weakness. Non-invasive ventilation may support alveolar ventilation and unload respiratory muscles when the airway is protected and the patient can cooperate, but failure should be recognised promptly. Decisions about intubation consider reversibility, comorbidity, patient preference, and likely trajectory. Sedation, positioning, secretion management, and careful weaning plans all influence outcome and require coordinated multidisciplinary review. Longer-term planning may include home ventilation assessment, smoking cessation support, vaccination, and advance discussion of preferences for future episodes of ventilatory failure.",
+      "sources": [
+        "British Thoracic Society. Guideline for oxygen use in adults in healthcare and emergency settings.",
+        "British Thoracic Society and Intensive Care Society guidance on ventilatory management of acute hypercapnic respiratory failure."
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-16"
+    }
+  ],
+  "review": "needs-review",
+  "updated": "2026-12-16"
+}

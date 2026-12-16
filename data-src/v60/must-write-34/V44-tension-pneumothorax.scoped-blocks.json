@@ -1,0 +1,25 @@
+{
+  "entity_id": "V44-tension-pneumothorax",
+  "entity_name": "Tension Pneumothorax",
+  "existing_source_file": "data-src/json/Respa.json",
+  "worklist_id": "CON:tension-pneumothorax",
+  "handling": "must-write-scoped-block",
+  "scope_specialty": "cardiothoracic-surgery",
+  "adds_beyond_existing": "Cardiothoracic angle beyond the existing entry: clinical diagnosis without waiting for imaging, immediate decompression followed by tube thoracostomy, and surgical referral triggers after stabilisation.",
+  "blocks": [
+    {
+      "block_id": "cardiothoracic-surgery",
+      "type": "specialty-scoped",
+      "scope": "specialty",
+      "body": "Tension pneumothorax is a clinical diagnosis and a cardiothoracic emergency: air enters the pleural space and cannot escape, progressively collapsing the lung, shifting the mediastinum and obstructing venous return, causing hypoxia and obstructive shock. It should be suspected with respiratory distress, hypotension, reduced breath sounds and hyperresonance on the affected side, distended neck veins and tracheal deviation, although signs may be subtle in ventilated patients. Treatment must not wait for imaging. Immediate decompression by needle thoracostomy or finger thoracostomy, according to training and setting, is followed by definitive tube thoracostomy with an underwater seal drain. Reassess ventilation, oxygenation and circulation after decompression, confirm drain position and function, and obtain imaging once the patient is stabilised. Ongoing air leak, failure of lung re-expansion or associated haemothorax warrants early cardiothoracic surgical referral.",
+      "sources": [
+        "British Thoracic Society guideline for pleural disease (2023)",
+        "Advanced Trauma Life Support (ATLS), American College of Surgeons"
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-16"
+    }
+  ],
+  "review": "needs-review",
+  "updated": "2026-12-16"
+}

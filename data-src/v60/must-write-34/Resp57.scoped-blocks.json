@@ -1,0 +1,25 @@
+{
+  "entity_id": "Resp57",
+  "entity_name": "Respiratory Distress Syndrome of the Newborn (RDS)",
+  "existing_source_file": "data-src/json/Respa.json",
+  "worklist_id": "CON:respiratory-distress-syndrome-of-the-newborn",
+  "handling": "must-write-scoped-block",
+  "scope_specialty": "anaesthesia",
+  "adds_beyond_existing": "Neonatal airway, surfactant-era respiratory support, and anaesthetic considerations for preterm infants.",
+  "blocks": [
+    {
+      "block_id": "anaesthesia-critical-care",
+      "type": "specialty-scoped",
+      "scope": "specialty",
+      "body": "Anaesthesia and critical-care involvement in newborn respiratory distress syndrome centres on supporting the preterm lung while minimising injury and systemic instability. Care emphasises thermal protection, gentle respiratory support, early continuous positive airway pressure where appropriate, timely surfactant therapy according to neonatal guidance, and careful titration of oxygen to avoid both hypoxaemia and hyperoxia. Airway interventions require meticulous preparation because preterm infants desaturate rapidly and are vulnerable to apnoea, bradycardia, hypothermia, and intraventricular haemorrhage. Ventilation strategy, blood gas interpretation, glucose and fluid management, infection assessment, and parental communication proceed in parallel. Transfer to specialist neonatal care, when needed, should preserve temperature, monitoring, vascular access, and respiratory support throughout the journey. Close liaison among neonatal, anaesthetic, obstetric, and transport teams supports anticipatory planning before delivery whenever preterm birth is expected.",
+      "sources": [
+        "European Consensus Guidelines on the Management of Respiratory Distress Syndrome. 2022 update.",
+        "National Institute for Health and Care Excellence. Specialist neonatal respiratory care for babies born preterm. NICE guideline NG124."
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-16"
+    }
+  ],
+  "review": "needs-review",
+  "updated": "2026-12-16"
+}

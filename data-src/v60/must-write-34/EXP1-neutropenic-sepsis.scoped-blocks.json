@@ -1,0 +1,26 @@
+{
+  "entity_id": "EXP1-neutropenic-sepsis",
+  "entity_name": "Neutropenic sepsis",
+  "existing_source_file": "data-src/json/Emergency.json",
+  "worklist_id": "CON:neutropenic-sepsis",
+  "handling": "must-write-scoped-block",
+  "scope_specialty": "anaesthesia",
+  "adds_beyond_existing": "Adds critical-care escalation, haematology/oncology and microbiology liaison, line/source assessment, and procedural risk planning in neutropenic sepsis.",
+  "blocks": [
+    {
+      "block_id": "anaesthesia-critical-care",
+      "type": "specialty-scoped",
+      "scope": "specialty",
+      "body": "For anaesthesia and critical care teams, neutropenic sepsis is a high-risk presentation in which fever or hypothermia, rigors, hypotension, or rapid deterioration after chemotherapy or other immunosuppression should trigger immediate escalation, even when localising signs are absent. Liaise urgently with haematology or oncology, microbiology, and the parent team to confirm treatment history, likely organisms, antimicrobial allergies, and any indwelling lines or mucosal, perianal, pulmonary, or abdominal source. Avoid delaying resuscitation, cultures, and empiric antimicrobial therapy while awaiting confirmatory results, and assess early for critical-care admission when perfusion, breathing, mentation, or urine output deteriorates. Use meticulous line care and infection-control precautions, review nephrotoxic and interacting medicines, and plan procedures or theatre only with senior multidisciplinary input balancing source control against bleeding, thrombocytopenia, and physiological instability.",
+      "sources": [
+        "NICE NG253 Sepsis: recognition, diagnosis and early management in people aged 16 or over",
+        "NICE NG151 Neutropenic sepsis: prevention and management in people with cancer",
+        "Surviving Sepsis Campaign international guidelines for management of sepsis and septic shock"
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-16"
+    }
+  ],
+  "review": "needs-review",
+  "updated": "2026-12-16"
+}

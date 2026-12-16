@@ -1,0 +1,28 @@
+{
+  "entity_id": "gastro61",
+  "entity_name": "Acute Pancreatitis",
+  "existing_source_file": "data-src/json/GIT.json",
+  "worklist_id": "CON:acute-pancreatitis",
+  "handling": "must-write-scoped-block",
+  "scope_specialty": "upper-gi-hpb-surgery",
+  "adds_beyond_existing": "HPB surgical angle beyond the existing entry: step-up management of infected necrosis, timing of intervention, definitive gallstone treatment with cholecystectomy, and specialist-centre referral triggers.",
+  "blocks": [
+    {
+      "block_id": "upper-gi-hpb-surgery",
+      "type": "specialty-scoped",
+      "scope": "specialty",
+      "body": "From an upper gastrointestinal and hepatopancreatobiliary surgical perspective, acute pancreatitis is managed expectantly in most cases, with surgery reserved for complications rather than the inflamed gland itself. Early care is supportive, with severity assessment, organ support where needed, nutrition planning and identification of the underlying cause. Infected pancreatic or peripancreatic necrosis, and symptomatic sterile collections that fail to settle, are approached by a step-up strategy: image-guided or endoscopic drainage first, escalating to minimally invasive necrosectomy, and open necrosectomy only when less invasive measures fail. Intervention for necrosis is delayed where possible to allow collections to wall off, improving safety. Gallstone pancreatitis needs definitive biliary treatment, usually cholecystectomy during the index admission in mild disease once settled, or interval surgery after severe disease, with duct clearance where stones persist. Refer early to a specialist pancreatic centre when necrosis, organ failure or diagnostic uncertainty develops.",
+      "sources": [
+        "NICE NG104 Pancreatitis in over 16s: diagnosis and management",
+        "International Association of Pancreatology / American Pancreatic Association evidence-based guidelines for acute pancreatitis"
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-16"
+    }
+  ],
+  "review": "needs-review",
+  "updated": "2026-12-16",
+  "flags": [
+    "Duplicate: GIT29 carries the same name (Acute Pancreatitis); this block attaches to gastro61 only — Yamamoto to confirm canonical entity and cross-link or retire the duplicate, do not duplicate content."
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "entity_id": "V45-peripheral-arterial-disease",
+  "entity_name": "Peripheral Arterial Disease",
+  "existing_source_file": "data-src/json/Cardio.json",
+  "worklist_id": "CON:peripheral-arterial-disease",
+  "handling": "must-write-scoped-block",
+  "scope_specialty": "vascular-surgery",
+  "adds_beyond_existing": "Vascular surgical angle beyond the existing entry: conservative-first claudication care, urgent limb-threatening ischaemia pathway, endovascular versus bypass choice, and multidisciplinary foot/amputation decisions.",
+  "blocks": [
+    {
+      "block_id": "vascular-surgery",
+      "type": "specialty-scoped",
+      "scope": "specialty",
+      "body": "Vascular surgical input in peripheral arterial disease centres on limb threat, function-limiting claudication and cardiovascular risk reduction. Most intermittent claudication is managed conservatively with smoking cessation, supervised exercise, antiplatelet and lipid-lowering therapy per local policy, and diabetes and blood pressure optimisation; revascularisation is considered when symptoms remain disabling despite this. Chronic limb-threatening ischaemia, with rest pain, ulceration or gangrene, needs urgent vascular referral, imaging of the arterial tree and timely revascularisation by endovascular angioplasty or stenting, surgical bypass, or a hybrid approach, chosen by anatomy, conduit availability and patient fitness. Acute limb ischaemia is an emergency requiring immediate vascular assessment and revascularisation where the limb is salvageable. Foot infection, tissue loss and diabetes require joint care with podiatry and diabetology, and amputation decisions should involve the multidisciplinary team and the patient's goals.",
+      "sources": [
+        "NICE NG147 Peripheral arterial disease: diagnosis and management",
+        "European Society of Cardiology guidelines on peripheral arterial and aortic diseases"
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-16"
+    }
+  ],
+  "review": "needs-review",
+  "updated": "2026-12-16"
+}

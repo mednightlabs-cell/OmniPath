@@ -1,0 +1,24 @@
+{
+  "entity_id": "EXP5-biliary-ascariasis",
+  "entity_name": "Biliary Ascariasis",
+  "existing_source_file": "data-src/json/GIT.json",
+  "worklist_id": "CON:biliary-ascariasis",
+  "handling": "must-write-scoped-block",
+  "scope_specialty": "upper-gi-hpb-surgery",
+  "adds_beyond_existing": "HPB angle beyond the existing entry: ultrasound-first diagnosis, endoscopic extraction as definitive treatment, sequencing of anthelmintic therapy after duct clearance, and surgical rescue indications.",
+  "blocks": [
+    {
+      "block_id": "upper-gi-hpb-surgery",
+      "type": "specialty-scoped",
+      "scope": "specialty",
+      "body": "Biliary ascariasis occurs when Ascaris worms migrate from the duodenum through the ampulla into the bile duct, causing biliary colic, cholangitis, cholecystitis, pancreatitis or hepatic abscess. From a hepatopancreatobiliary perspective, ultrasound is the key first investigation and may show tubular structures within dilated ducts. Endoscopic retrograde cholangiopancreatography is both diagnostic and therapeutic: worms are extracted endoscopically, with sphincterotomy used selectively because a patulous ampulla may invite further migration. Cholangitis needs resuscitation, antimicrobial therapy per local policy and urgent biliary decompression. Anthelmintic treatment is generally given after biliary clearance, since killing a worm inside the duct can leave a retained nidus for stones and recurrent infection; household treatment and sanitation advice reduce reinfection. Surgery, including cholecystectomy or duct exploration, is reserved for failed endoscopic clearance, gallbladder involvement or complications such as abscess.",
+      "sources": [
+        "World Society of Emergency Surgery (WSES) guidelines for biliary infections / acute cholangitis and cholecystitis"
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-16"
+    }
+  ],
+  "review": "needs-review",
+  "updated": "2026-12-16"
+}

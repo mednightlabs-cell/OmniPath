@@ -1,0 +1,25 @@
+{
+  "entity_id": "gastro65",
+  "entity_name": "Spontaneous Bacterial Peritonitis (SBP)",
+  "existing_source_file": "data-src/json/GIT.json",
+  "worklist_id": "CON:spontaneous-bacterial-peritonitis",
+  "handling": "must-write-scoped-block",
+  "scope_specialty": "general-surgery",
+  "adds_beyond_existing": "General-surgery angle beyond the existing hepatology entry: excluding secondary peritonitis from a surgical source and framing the operative decision in decompensated cirrhosis.",
+  "blocks": [
+    {
+      "block_id": "general-surgery",
+      "type": "specialty-scoped",
+      "scope": "specialty",
+      "body": "General-surgery scope: the surgical task is chiefly to exclude secondary peritonitis rather than to operate on spontaneous bacterial peritonitis itself, which is managed medically with hepatology. Features raising concern for a surgical source include localised or disproportionate tenderness, guarding, absent bowel sounds, pneumoperitoneum, ascitic fluid suggesting bowel content, polymicrobial growth, or failure to improve as expected on appropriate therapy. Such patients need prompt senior surgical review alongside hepatology, critical care and interventional radiology, with cross-sectional imaging where the diagnosis is uncertain and the patient can tolerate it. Any operative decision must weigh the likely source against the substantial risks of anaesthesia and surgery in decompensated cirrhosis, including coagulopathy, renal dysfunction, encephalopathy and poor wound healing. Where surgery is unavoidable, source control should be as limited and expeditious as safely possible, with explicit goals-of-care discussion.",
+      "sources": [
+        "EASL Clinical Practice Guidelines: decompensated cirrhosis",
+        "BSG guidance on ascites in cirrhosis"
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-16"
+    }
+  ],
+  "review": "needs-review",
+  "updated": "2026-12-16"
+}

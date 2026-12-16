@@ -1,0 +1,26 @@
+{
+  "entity_id": "V46-clubfoot",
+  "entity_name": "Clubfoot",
+  "existing_source_file": "data-src/json/MSK.json",
+  "worklist_id": "CON:clubfoot",
+  "handling": "must-write-scoped-block",
+  "scope_specialty": "paediatric-surgery",
+  "adds_beyond_existing": "Paediatric-surgery angle beyond the existing musculoskeletal entry: the Ponseti pathway, tenotomy decision, bracing adherence and relapse management.",
+  "blocks": [
+    {
+      "block_id": "paediatric-surgery",
+      "type": "specialty-scoped",
+      "scope": "specialty",
+      "body": "Paediatric-surgery scope: congenital talipes equinovarus is managed principally through the Ponseti pathway, delivered by a specialist paediatric orthopaedic service rather than by extensive corrective surgery. Care involves serial manipulation and casting in early infancy, with percutaneous Achilles tenotomy where residual equinus prevents adequate dorsiflexion, followed by foot-abduction bracing to maintain correction. Families need clear counselling that bracing adherence over a prolonged period is central to preventing relapse, and that relapse is managed by repeat casting and, where needed, further soft-tissue procedures such as tendon transfer in selected cases. Assessment should exclude syndromic, neuromuscular or positional causes and examine the hips and spine for associated anomalies. Extensive posteromedial release is now uncommon and reserved for resistant or atypical feet. Long-term follow-up monitors growth, function, footwear and recurrence through childhood.",
+      "sources": [
+        "Ponseti pathway (Ponseti International / specialist paediatric orthopaedic practice)",
+        "BOA guidance on clubfoot",
+        "BAPRAS guidance (as worklisted; verify specialty attribution at review)"
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-16"
+    }
+  ],
+  "review": "needs-review",
+  "updated": "2026-12-16"
+}

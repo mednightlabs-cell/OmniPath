@@ -1,0 +1,25 @@
+{
+  "entity_id": "V44-airway-obstruction",
+  "entity_name": "Airway obstruction",
+  "existing_source_file": "data-src/json/Emergency.json",
+  "worklist_id": "CON:airway-obstruction",
+  "handling": "must-write-scoped-block",
+  "scope_specialty": "anaesthesia",
+  "adds_beyond_existing": "Anaesthetic airway assessment, rescue oxygenation strategy, and team escalation beyond general emergency care.",
+  "blocks": [
+    {
+      "block_id": "anaesthesia-critical-care",
+      "type": "specialty-scoped",
+      "scope": "specialty",
+      "body": "Anaesthetic management of airway obstruction centres on preserving oxygenation while identifying the level, cause, and speed of progression. Assessment integrates voice change, stridor, work of breathing, ability to handle secretions, mouth opening, neck mobility, dentition, previous airway history, imaging where available, and the likely effect of induction or sedation. Plans should anticipate deterioration, involve senior anaesthetic and ear, nose and throat or surgical colleagues early, and prepare a range of oxygenation and rescue options before instrumentation. Awake techniques, staged induction, or a surgical airway pathway may be considered according to expertise and patient condition. Clear role allocation, shared mental models, and rehearsed failed-airway escalation reduce harm when obstruction worsens unexpectedly. Post-procedure monitoring remains important because oedema, bleeding, or residual sedation can convert a controlled airway problem into obstruction during recovery or transfer.",
+      "sources": [
+        "Difficult Airway Society guidelines for management of unanticipated difficult intubation and airway emergencies.",
+        "Resuscitation Council UK. Adult basic life support and choking guidance."
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-16"
+    }
+  ],
+  "review": "needs-review",
+  "updated": "2026-12-16"
+}
