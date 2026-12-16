@@ -177,3 +177,51 @@ NICE NG123, NICE NG210 (pelvic floor dysfunction, 2021), NICE NG113
 (catheter-associated UTI antimicrobial prescribing), EAU non-neurogenic
 female LUTS guideline, EAUN intermittent catheterisation guideline,
 RCOG/BSUG GTG 46 (2015). Count now 20 of 33 balanced. Not pushed.
+
+## Yamamoto Batch 1 — 2026-12-16 (parallel split, first batch; local only, not pushed)
+
+Ahmed approved splitting the remaining entries between Aizen and
+Yamamoto to finish faster. Yamamoto's share includes urogynaecology
+(17 remaining of 33 balanced). Every candidate was checked against
+the catalogue (`data-src/json/*.json`) before drafting.
+
+**Drafted from this list (9 items):** item 5
+`CON:anterior-vaginal-wall-prolapse-cystocele`, item 6
+`CON:posterior-vaginal-wall-prolapse-rectocele`, item 11
+`CON:mixed-urinary-incontinence`, item 14
+`CON:nocturia-in-women-assessment-pathway`, item 19
+`CON:urethral-diverticulum-and-urethral-prolapse-caruncle`, item 25
+`CON:obstructed-defecation-and-bowel-emptying-disorders-in-women`,
+item 26
+`CON:chronic-pelvic-pain-with-pelvic-floor-dysfunction`, item 28
+`CON:postpartum-pelvic-floor-dysfunction-and-perineal-trauma-follow-up`,
+and item 7 in part — `CON:post-hysterectomy-vaginal-vault-prolapse`
+(the vault-prolapse half only; uterine prolapse itself already
+exists as `CON:uterine-prolapse`).
+
+**Drafted in addition to this list (8 topics)** — the list's remaining
+items proved to be existing catalogue entities (see skipped below),
+so these guideline-grounded topics were added instead, all verified
+absent from the catalogue: `CON:enterocele`,
+`CON:levator-ani-avulsion-and-levator-trauma`,
+`CON:post-micturition-dribble-in-women`,
+`CON:anorectal-physiology-testing-and-defecography`,
+`CON:detrusor-underactivity-and-underactive-bladder-in-women`,
+`CON:bladder-outlet-obstruction-in-women`,
+`CON:perineal-pain-and-pelvic-floor-spasm`,
+`CON:intrinsic-sphincter-deficiency`.
+
+**Skipped as duplicates (existing catalogue entities — to become
+scoped blocks, not entries):** uterine prolapse
+(`EXP3-uterine-prolapse`), voiding dysfunction / urinary retention
+(`V44-acute-urinary-retention`, `V47-chronic-urinary-retention`),
+bladder pain syndrome / interstitial cystitis
+(`EXP2-interstitial-cystitis`), recurrent urinary tract infection
+(`V47-recurrent-urinary-tract-infection`), urogenital fistula
+(`V45-vesicovaginal-fistula`, `V45-rectovaginal-fistula`), faecal
+incontinence (`GIT43` Non-retentive Fecal Incontinence).
+
+All 17 files: 7 blocks each, all needs-review, no numeric doses
+(three regex hits are post-void residual volume thresholds in mL,
+not doses). Count now 33 of 33 balanced for this branch (16 on main
++ 17 here, local only).

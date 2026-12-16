@@ -191,6 +191,49 @@ elective freezing may merge with medical fertility preservation
 counselling pathways are distinct but worklist must confirm they are
 entries, not scoped blocks. No duplicate-flagged condition drafted.
 
+## Yamamoto Batch 1 — 2026-12-16 (parallel split, first batch; local only, not pushed)
+
+Ahmed approved splitting the remaining entries between Aizen and
+Yamamoto to finish faster. Yamamoto's share includes reproductive
+endocrinology (13 of its 16 remaining; 3 left for the next batch).
+Every candidate was checked against the catalogue
+(`data-src/json/*.json`) before drafting.
+
+**Drafted from this list (4 items):** item 14
+`CON:anovulation-and-ovulatory-disorders-classification`, item 17
+`CON:tubal-factor-infertility`, item 21
+`CON:diminished-ovarian-reserve-and-ovarian-reserve-testing`, item 22
+`CON:uterine-factor-infertility`.
+
+**Drafted in addition to this list (9 topics)** — the list's remaining
+items proved to be existing catalogue entities (see skipped below),
+so these guideline-grounded topics were added instead, all verified
+absent from the catalogue: `CON:luteal-phase-deficiency`,
+`CON:hyperandrogenism` (syndrome/differential — flagged for QA as
+overlapping hirsutism/PCOS, which exist as separate entities),
+`CON:sperm-dna-fragmentation`, `CON:antisperm-antibodies`,
+`CON:septate-uterus`, `CON:hydrosalpinx`,
+`CON:chronic-endometritis`,
+`CON:ejaculatory-dysfunction-and-retrograde-ejaculation`,
+`CON:y-chromosome-microdeletion`.
+
+**Skipped as duplicates (existing catalogue entities — to become
+scoped blocks, not entries):** polycystic ovary syndrome
+(`V45-polycystic-ovary-syndrome`), hyperprolactinaemia/prolactinoma
+(`EXP1-hyperprolactinaemia`, `Endo1` Prolactinoma), premature ovarian
+insufficiency (`V45-premature-ovarian-insufficiency`), functional
+hypothalamic amenorrhoea (`EXP3-hypothalamic-amenorrhoea`),
+male-factor infertility (`V46-male-infertility`),
+endometriosis-related infertility (`EXP2-endometriosis`),
+hirsutism (`V45-hirsutism`), thyroid disease and fertility (thyroid
+entities exist), obesity and fertility (`ENDO48`/`NUT13` Obesity),
+late-onset congenital adrenal hyperplasia (`Endo32` CAH).
+
+All 13 files: 7 blocks each, all needs-review, no numeric doses.
+Count now 27 of 30 balanced for this branch (14 on main + 13 here,
+local only); 3 remain, of which `CON:endometrial-receptivity-testing`
+is a verified-absent named candidate and 2 more are to be sourced.
+
 All 18 in `files/part-b/`, all blocks sourced + needs-review, no doses
 stated, subspecialty `reproductive-endocrinology` (canonical taxonomy
 ID, verified on main 2026-12-15; label "Reproductive Endocrinology &
