@@ -1,0 +1,101 @@
+{
+ "id": "CON:benign-breast-lump-assessment-pathway",
+ "version": 1,
+ "specialties": [
+  "surgery"
+ ],
+ "subspecialty": "breast-surgery",
+ "age_group": "adult",
+ "blocks": [
+  {
+   "block_id": "definition",
+   "type": "definition",
+   "scope": "core",
+   "body": "Pathway for assessing an adult with a breast lump thought likely to be benign, while excluding breast cancer and other significant pathology. Benign causes include cysts, fibroadenoma, fibrocystic change, fat necrosis, infection and other benign lesions, but a benign label should follow appropriate clinical, imaging and, where indicated, tissue assessment rather than palpation alone. The pathway supports proportionate referral, explanation and safety netting.",
+   "sources": [
+    "Royal College of Surgeons of England and Association of Breast Surgery, Best Practice Diagnostic Guidelines for Patients Presenting with Breast Symptoms (2010)",
+    "National Institute for Health and Care Excellence, Suspected cancer: recognition and referral, NG12 (published 2015, last updated 2025)"
+   ],
+   "review": "needs-review",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "aetiology",
+   "type": "aetiology",
+   "scope": "core",
+   "body": "Benign lumps arise from hormonal responsiveness, duct and lobular change, cyst formation, benign tumours, trauma or previous surgery and inflammation. Age, menopausal status, pregnancy or lactation, hormone therapy, family history and previous breast procedures influence the differential diagnosis. A lump that feels benign can still coexist with, or occasionally represent, malignancy, so discordance between examination, imaging and pathology needs resolution.",
+   "sources": [
+    "Royal College of Surgeons of England and Association of Breast Surgery, Best Practice Diagnostic Guidelines for Patients Presenting with Breast Symptoms (2010)",
+    "National Institute for Health and Care Excellence, Suspected cancer: recognition and referral, NG12 (published 2015, last updated 2025)"
+   ],
+   "review": "needs-review",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "clinical-features",
+   "type": "clinical-features",
+   "scope": "core",
+   "body": "Ask when the lump was noticed, change in size, pain, relation to menstrual cycle, nipple discharge or retraction, skin change, trauma, fever, pregnancy or breastfeeding, hormone use, previous lumps, biopsies, screening and family history. Examine both breasts, nipples, skin and axillae, recording lump site, size, consistency, mobility, tenderness and any associated change. Ask about anxiety, preferences about biopsy or excision, and factors affecting attendance or follow-up.",
+   "sources": [
+    "Royal College of Surgeons of England and Association of Breast Surgery, Best Practice Diagnostic Guidelines for Patients Presenting with Breast Symptoms (2010)",
+    "National Institute for Health and Care Excellence, Suspected cancer: recognition and referral, NG12 (published 2015, last updated 2025)"
+   ],
+   "review": "needs-review",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "investigations",
+   "type": "investigations",
+   "scope": "core",
+   "body": "Referral urgency follows current NICE NG12 and local symptomatic breast pathways, without delaying referral to arrange primary care imaging where suspected cancer criteria are met. In the breast clinic, triple assessment combines clinical examination, imaging appropriate to age and presentation, and needle sampling where indicated, with concordance checked before discharge. Further imaging, repeat sampling, vacuum assisted biopsy or diagnostic excision may be advised where findings are indeterminate, atypical or discordant.",
+   "sources": [
+    "Royal College of Surgeons of England and Association of Breast Surgery, Best Practice Diagnostic Guidelines for Patients Presenting with Breast Symptoms (2010)",
+    "National Institute for Health and Care Excellence, Suspected cancer: recognition and referral, NG12 (published 2015, last updated 2025)"
+   ],
+   "review": "needs-review",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "treatment",
+   "type": "treatment",
+   "scope": "core",
+   "body": "Management depends on the confirmed diagnosis and symptoms: explanation and discharge with breast awareness advice for many benign lesions, cyst aspiration where symptomatic or diagnostically needed, and surveillance, vacuum assisted removal or surgical excision for selected fibroadenomas or other lesions that are enlarging, symptomatic, atypical or causing significant anxiety. Infection or abscess needs prompt breast service management alongside antimicrobial treatment where advised. Discuss scarring, contour change, recurrence, need for further sampling and the small possibility that final pathology changes the plan.",
+   "sources": [
+    "Royal College of Surgeons of England and Association of Breast Surgery, Best Practice Diagnostic Guidelines for Patients Presenting with Breast Symptoms (2010)",
+    "National Institute for Health and Care Excellence, Suspected cancer: recognition and referral, NG12 (published 2015, last updated 2025)"
+   ],
+   "review": "needs-review",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "red-flags",
+   "type": "red-flags",
+   "scope": "core",
+   "body": "Use the suspected cancer pathway where NICE NG12 criteria are met, including an unexplained breast lump in the relevant age group, concerning nipple change, skin change suggesting cancer or an unexplained axillary lump. Escalate for rapid growth, skin dimpling, ulceration, nipple inversion or discharge, a hard fixed lump, new axillary swelling, or a painful red breast with fever or systemic illness. A lump that persists, recurs after aspiration or changes after a benign assessment needs re-referral rather than reassurance alone.",
+   "sources": [
+    "Royal College of Surgeons of England and Association of Breast Surgery, Best Practice Diagnostic Guidelines for Patients Presenting with Breast Symptoms (2010)",
+    "National Institute for Health and Care Excellence, Suspected cancer: recognition and referral, NG12 (published 2015, last updated 2025)"
+   ],
+   "review": "needs-review",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "follow-up",
+   "type": "follow-up",
+   "scope": "core",
+   "body": "Follow-up confirms the diagnosis in writing, whether imaging or pathology surveillance is needed, and who is responsible for recall or discharge. Advise breast awareness and prompt return for a new lump, skin or nipple change, discharge, persistent pain or change in a known benign lump. Coordinate routine breast screening where eligible, family history assessment where indicated, and support for anxiety that persists despite a benign result.",
+   "sources": [
+    "Royal College of Surgeons of England and Association of Breast Surgery, Best Practice Diagnostic Guidelines for Patients Presenting with Breast Symptoms (2010)",
+    "National Institute for Health and Care Excellence, Suspected cancer: recognition and referral, NG12 (published 2015, last updated 2025)"
+   ],
+   "review": "needs-review",
+   "updated": "2026-12-16"
+  }
+ ],
+ "cross_links": [
+  "CON:triple-assessment-in-the-breast-clinic",
+  "CON:suspected-breast-cancer-referral-pathway",
+  "CON:fat-necrosis-and-post-treatment-breast-changes-pathway",
+  "CON:familial-breast-cancer-risk-assessment-pathway"
+ ]
+}
