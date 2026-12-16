@@ -1,0 +1,107 @@
+{
+ "age_group": "paediatric",
+ "blocks": [
+  {
+   "block_id": "definition",
+   "body": "Adolescent immunisation reviews routine vaccines due in the school-age programme and catch-up for young people who missed earlier doses, arrived from another country, or have uncertain records. This pathway covers establishing history, planning catch-up with the current national algorithm, consent and access; specific products, eligibility and intervals must be checked against the current schedule and Green Book at the time, because programmes change.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "UK Health Security Agency Vaccination of individuals with uncertain or incomplete immunisation status (algorithm accessed 16 December 2026; supporting guidance August 2026)",
+    "UK Health Security Agency Immunisation against infectious disease (The Green Book, collection last updated 1 December 2026)",
+    "NICE NG218 Vaccine uptake in the general population"
+   ],
+   "type": "definition",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "aetiology",
+   "body": "Missed vaccination reflects access barriers, school absence, moving home or country, fragmented records, needle fear, misinformation, illness on the day, or services not offering opportunistic review, as well as parental or adolescent hesitancy. Looked-after children, young people in youth justice or homelessness services, migrants and those with long-term conditions may have particular gaps or additional risk-group indications.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "UK Health Security Agency Vaccination of individuals with uncertain or incomplete immunisation status (algorithm accessed 16 December 2026; supporting guidance August 2026)",
+    "UK Health Security Agency Immunisation against infectious disease (The Green Book, collection last updated 1 December 2026)",
+    "NICE NG218 Vaccine uptake in the general population"
+   ],
+   "type": "aetiology",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "clinical-features",
+   "body": "Ask what vaccines the young person and parent recall, and check documented records from general practice, school immunisation services, child health information services and any personal record. Explore previous reactions, allergies, immune suppression or treatment affecting vaccine choice, pregnancy risk where relevant to live vaccines, needle anxiety, and concerns or misinformation. Discuss confidentiality and who will be told, and offer information in accessible language and formats.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "UK Health Security Agency Vaccination of individuals with uncertain or incomplete immunisation status (algorithm accessed 16 December 2026; supporting guidance August 2026)",
+    "UK Health Security Agency Immunisation against infectious disease (The Green Book, collection last updated 1 December 2026)",
+    "NICE NG218 Vaccine uptake in the general population"
+   ],
+   "type": "clinical-features",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "investigations",
+   "body": "Assessment is record reconciliation against the current national schedule and the uncertain or incomplete immunisation algorithm, identifying valid previous doses and what remains due for age and risk group. Unless there is a documented or reliable history, assume the young person is unimmunised and plan a full age-appropriate course; if a course was interrupted, resume rather than restart, following current guidance. Seek specialist immunisation advice for immune suppression, complex allergy or unclear overseas records.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "UK Health Security Agency Vaccination of individuals with uncertain or incomplete immunisation status (algorithm accessed 16 December 2026; supporting guidance August 2026)",
+    "UK Health Security Agency Immunisation against infectious disease (The Green Book, collection last updated 1 December 2026)",
+    "NICE NG218 Vaccine uptake in the general population"
+   ],
+   "type": "investigations",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "treatment",
+   "body": "Catch-up should be planned in the fewest visits over the shortest safe timescale using current minimum intervals, transferring young people who arrived part way through another country's schedule onto the local schedule as appropriate for age. Offer school, general practice or outreach routes that minimise missed education, support needle fear with agreed coping strategies, and record every dose promptly in shared records. This entry gives no doses; administration follows current product and Green Book guidance.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "UK Health Security Agency Vaccination of individuals with uncertain or incomplete immunisation status (algorithm accessed 16 December 2026; supporting guidance August 2026)",
+    "UK Health Security Agency Immunisation against infectious disease (The Green Book, collection last updated 1 December 2026)",
+    "NICE NG218 Vaccine uptake in the general population"
+   ],
+   "type": "treatment",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "red-flags",
+   "body": "Seek urgent advice for suspected anaphylaxis or other serious reaction after vaccination, and specialist advice before vaccinating where there is significant immune suppression, previous severe allergy to a component, or uncertainty about live vaccines. Also escalate missed opportunities for young people at high risk from vaccine-preventable disease, and safeguarding concerns where refusal forms part of wider neglect, through local pathways.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "UK Health Security Agency Vaccination of individuals with uncertain or incomplete immunisation status (algorithm accessed 16 December 2026; supporting guidance August 2026)",
+    "UK Health Security Agency Immunisation against infectious disease (The Green Book, collection last updated 1 December 2026)",
+    "NICE NG218 Vaccine uptake in the general population"
+   ],
+   "type": "red-flags",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "follow-up",
+   "body": "Follow up completion of the catch-up plan with reminders and opportunistic review at health contacts, school moves and transition to adult services. Record what was given, what remains due and where, and share the plan with the young person, parent where appropriate, general practice and school service. Review uptake barriers without blame and adjust access, timing or information for future doses.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "UK Health Security Agency Vaccination of individuals with uncertain or incomplete immunisation status (algorithm accessed 16 December 2026; supporting guidance August 2026)",
+    "UK Health Security Agency Immunisation against infectious disease (The Green Book, collection last updated 1 December 2026)",
+    "NICE NG218 Vaccine uptake in the general population"
+   ],
+   "type": "follow-up",
+   "updated": "2026-12-16"
+  }
+ ],
+ "id": "CON:adolescent-immunisation-and-catch-up-vaccination-pathway",
+ "specialties": [
+  "paediatrics"
+ ],
+ "subspecialty": "adolescent-medicine",
+ "version": 1,
+ "cross_links": [
+  "CON:health-needs-of-looked-after-children-and-vulnerable-young-people",
+  "CON:adolescent-psychosocial-assessment-heeadsss-pathway",
+  "CON:confidentiality-consent-and-gillick-competence-in-adolescents"
+ ]
+}

@@ -1,0 +1,94 @@
+{
+ "age_group": "adult",
+ "blocks": [
+  {
+   "block_id": "definition",
+   "body": "Central venous catheter infection prevention is the bundle of insertion and maintenance practices that prevents bloodstream infection arising from a central line. These infections prolong intensive care and hospital stay, require line removal and antimicrobial therapy, and can seed distant sites such as heart valves and prosthetic material.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "SHEA, IDSA and APIC Practice Recommendations for prevention of central line-associated bloodstream infection update (2022)"
+   ],
+   "type": "definition",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "aetiology",
+   "body": "Microorganisms reach the bloodstream along the outside of the catheter from colonised skin, through the hub and lumen during access, or, less commonly, from contaminated infusate or haematogenous seeding. Risk rises with femoral insertion, multiple lumens, emergency insertion without full asepsis, prolonged dwell time, frequent hub access and breaks in dressing integrity.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "SHEA, IDSA and APIC Practice Recommendations for prevention of central line-associated bloodstream infection update (2022)"
+   ],
+   "type": "aetiology",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "clinical-features",
+   "body": "Assess before insertion whether central access is genuinely needed, which site and how many lumens are required, and whether a peripheral, midline or longer-term tunnelled device would serve the purpose. During maintenance, inspect the insertion site and dressing on every shift and review daily whether the line is still needed.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "SHEA, IDSA and APIC Practice Recommendations for prevention of central line-associated bloodstream infection update (2022)"
+   ],
+   "type": "clinical-features",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "investigations",
+   "body": "Use a checklist-based insertion process with a trained observer empowered to stop the procedure if asepsis is breached. If bloodstream infection is suspected, take paired blood cultures from the line and a peripheral vein before starting antimicrobials where this does not delay treatment, and examine the site for inflammation or discharge. Track infection rates per catheter days for unit surveillance.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "SHEA, IDSA and APIC Practice Recommendations for prevention of central line-associated bloodstream infection update (2022)"
+   ],
+   "type": "investigations",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "treatment",
+   "body": "Perform hand hygiene, use maximum sterile barrier precautions with cap, mask, sterile gown and gloves and a full-body drape, prepare skin with alcoholic chlorhexidine and allow it to dry, and use ultrasound guidance for insertion. Prefer the subclavian site in intensive care where appropriate, avoid the femoral site in adults where alternatives exist, and use the fewest lumens needed. Maintain the line with aseptic technique, disinfect hubs and connectors with friction before every access, keep dressings clean, dry and intact with chlorhexidine-containing dressings where recommended, change administration sets at recommended intervals, and remove non-essential catheters promptly. Do not give routine systemic antimicrobial prophylaxis or replace lines routinely to prevent infection.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "SHEA, IDSA and APIC Practice Recommendations for prevention of central line-associated bloodstream infection update (2022)"
+   ],
+   "type": "treatment",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "red-flags",
+   "body": "Escalate urgently for fever, rigors on flushing or infusing through the line, hypotension, purulence at the insertion site, or a positive blood culture in a patient with a central line. These features suggest catheter-related bloodstream infection or sepsis and need senior review, cultures and a decision on line removal and antimicrobial therapy.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "SHEA, IDSA and APIC Practice Recommendations for prevention of central line-associated bloodstream infection update (2022)"
+   ],
+   "type": "red-flags",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "follow-up",
+   "body": "Document the indication, site, date, operator, aseptic precautions and any difficulty at insertion, and record daily necessity review and dressing changes. Audit bundle compliance and infection rates, feed results back to the unit, and replace any line inserted in an emergency without assured asepsis as soon as feasible.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "SHEA, IDSA and APIC Practice Recommendations for prevention of central line-associated bloodstream infection update (2022)"
+   ],
+   "type": "follow-up",
+   "updated": "2026-12-16"
+  }
+ ],
+ "cross_links": [
+  "CON:sepsis",
+  "CON:septic-shock",
+  "CON:ventilator-associated-pneumonia-prevention-bundle",
+  "CON:post-intensive-care-syndrome-and-rehabilitation-pathway"
+ ],
+ "id": "CON:central-venous-catheter-infection-prevention",
+ "specialties": [
+  "surgery"
+ ],
+ "subspecialty": "anaesthesia",
+ "version": 1
+}

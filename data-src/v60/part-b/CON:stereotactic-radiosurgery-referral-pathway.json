@@ -1,0 +1,103 @@
+{
+ "age_group": "adult",
+ "blocks": [
+  {
+   "block_id": "definition",
+   "body": "This pathway covers adults referred for intracranial stereotactic radiosurgery, a single precisely targeted radiation treatment, or stereotactic radiotherapy over a small number of treatments, for selected brain metastases, skull base tumours including vestibular schwannoma and meningioma, pituitary tumours and, in specialist centres, arteriovenous malformations and trigeminal neuralgia. It sets out multidisciplinary referral and follow-up.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "NHS England service specification: Stereotactic radiosurgery and stereotactic radiotherapy (intracranial) (all ages), including September 2024 Tier 1 and Tier 2 specification",
+    "NICE NG99 (2018, updated 2021) Brain tumours (primary) and brain metastases in over 16s"
+   ],
+   "type": "definition",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "aetiology",
+   "body": "Suitability depends on lesion type, size, number, location and proximity to critical structures such as the optic apparatus and brainstem, together with performance status, extracranial disease control for metastases, previous surgery or radiotherapy, and whether pressure symptoms instead require surgical decompression. Commissioned indications and tiers are set by NHS England clinical commissioning policy.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "NHS England service specification: Stereotactic radiosurgery and stereotactic radiotherapy (intracranial) (all ages), including September 2024 Tier 1 and Tier 2 specification",
+    "NICE NG99 (2018, updated 2021) Brain tumours (primary) and brain metastases in over 16s"
+   ],
+   "type": "aetiology",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "clinical-features",
+   "body": "Document presenting symptoms, neurology, seizures, headache or pressure symptoms, hearing and facial function for skull base lesions, vision for lesions near the optic apparatus, performance status, cancer history and systemic disease status, previous treatments and the person's priorities. Confirm the case has been discussed in the appropriate neuro-oncology, skull base, pituitary or vascular multidisciplinary team before referral.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "NHS England service specification: Stereotactic radiosurgery and stereotactic radiotherapy (intracranial) (all ages), including September 2024 Tier 1 and Tier 2 specification",
+    "NICE NG99 (2018, updated 2021) Brain tumours (primary) and brain metastases in over 16s"
+   ],
+   "type": "clinical-features",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "investigations",
+   "body": "Contrast-enhanced MRI defines lesion size, number and relation to critical structures and is the basis for treatment planning, with further imaging or staging according to lesion type and, for metastases, the primary cancer. Histology is obtained where the diagnosis is uncertain and would change management. Referral goes to the commissioned stereotactic radiosurgery centre for the indication tier, with imaging and multidisciplinary outcome enclosed.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "NHS England service specification: Stereotactic radiosurgery and stereotactic radiotherapy (intracranial) (all ages), including September 2024 Tier 1 and Tier 2 specification",
+    "NICE NG99 (2018, updated 2021) Brain tumours (primary) and brain metastases in over 16s"
+   ],
+   "type": "investigations",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "treatment",
+   "body": "The specialist centre confirms eligibility under commissioning policy and chooses single-treatment radiosurgery or fractionated stereotactic radiotherapy, or advises surgery, surveillance or systemic therapy instead. Counsel that benefit is usually tumour control or symptom relief over months rather than immediate removal, and on risks including radiation injury to surrounding brain, swelling, seizure, hearing or vision loss according to site, and need for later salvage treatment. No radiation doses are specified in this pathway.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "NHS England service specification: Stereotactic radiosurgery and stereotactic radiotherapy (intracranial) (all ages), including September 2024 Tier 1 and Tier 2 specification",
+    "NICE NG99 (2018, updated 2021) Brain tumours (primary) and brain metastases in over 16s"
+   ],
+   "type": "treatment",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "red-flags",
+   "body": "Escalate for new or worsening weakness, seizure, severe headache with vomiting, visual loss, rapid hearing loss or facial weakness, or symptoms of raised intracranial pressure, whether before treatment or during follow-up, as these may indicate swelling, haemorrhage, hydrocephalus or tumour progression needing urgent imaging and neurosurgical review.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "NHS England service specification: Stereotactic radiosurgery and stereotactic radiotherapy (intracranial) (all ages), including September 2024 Tier 1 and Tier 2 specification",
+    "NICE NG99 (2018, updated 2021) Brain tumours (primary) and brain metastases in over 16s"
+   ],
+   "type": "red-flags",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "follow-up",
+   "body": "Continue interval MRI and clinical review through the referring multidisciplinary team and radiosurgery centre, with audiology, vision, endocrine or seizure follow-up according to lesion site. Review imaging for control, radiation change and new lesions, and agree criteria and route for re-referral or salvage surgery where growth continues.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "NHS England service specification: Stereotactic radiosurgery and stereotactic radiotherapy (intracranial) (all ages), including September 2024 Tier 1 and Tier 2 specification",
+    "NICE NG99 (2018, updated 2021) Brain tumours (primary) and brain metastases in over 16s"
+   ],
+   "type": "follow-up",
+   "updated": "2026-12-16"
+  }
+ ],
+ "cross_links": [
+  "CON:vestibular-schwannoma-assessment-and-management-pathway",
+  "CON:brain-metastases-neurosurgical-assessment-pathway",
+  "CON:meningioma",
+  "CON:arteriovenous-malformation",
+  "CON:trigeminal-neuralgia",
+  "CON:nonfunctioning-pituitary-adenoma"
+ ],
+ "id": "CON:stereotactic-radiosurgery-referral-pathway",
+ "specialties": [
+  "surgery"
+ ],
+ "subspecialty": "neurosurgery",
+ "version": 1
+}
