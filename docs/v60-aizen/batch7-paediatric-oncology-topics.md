@@ -184,3 +184,50 @@ Psychosocial Care for Children with Cancer and Their
 Families, Pediatric Blood & Cancer 2015 (assessment, sibling
 support, school reentry, survivorship screening). Nothing
 pushed; coordinator pushes after approval in Goti 13.
+
+## Tranche update 2026-12-16 — 12/23 to 18/23
+
+Drafted in `files/part-b/`, specialties `["paediatrics"]`,
+subspecialty `paediatric-oncology`, age_group `paediatric`,
+7 core blocks each (definition, aetiology, clinical-features,
+investigations, treatment, red-flags, follow-up), every block
+sourced + needs-review + updated 2026-12-16, no dose
+quantities or thresholds as doses, no editorial comment:
+
+- `CON:fertility-preservation-counselling-before-childhood-cancer-treatment`
+  (proposed no. 7)
+- `CON:febrile-neutropenia-family-education-and-twenty-four-hour-access-pathway`
+  (proposed no. 10; education/access framing only,
+  cross-linked to existing `CON:neutropenic-sepsis`)
+- `CON:nausea-vomiting-and-antiemetic-supportive-pathway-in-children-on-cancer-treatment`
+  (proposed no. 12)
+- `CON:nutrition-support-and-enteral-feeding-decision-pathway-during-childhood-cancer-treatment`
+  (proposed no. 13)
+- `CON:pain-assessment-and-procedural-distress-pathway-in-children-with-cancer`
+  (proposed no. 14)
+- `CON:infection-prevention-and-antimicrobial-prophylaxis-counselling-pathway-in-children-on-cancer-treatment`
+  (proposed no. 16)
+
+Drafted so far: **18 of 23**. Remaining: **5**.
+
+Sources verified by web search 2026-12-16: ASCO Fertility
+Preservation in People With Cancer Guideline Update (Journal
+of Clinical Oncology, 2025) and NICE QS55 (2014);
+International Pediatric Fever and Neutropenia Guideline
+Panel 2023 update (Journal of Clinical Oncology, 2023) and
+NICE CG151 (2012); Patel et al. POGO acute
+chemotherapy-induced nausea and vomiting focused update
+(Pediatric Blood & Cancer, 2017) and POGO emetogenicity
+classification (Pediatric Blood & Cancer, 2019); IAPEN India
+paediatric cancer nutrition consensus (Journal of Nutrition
+Research, 2024) and ESPGHAN enteral nutrition comment
+(Journal of Pediatric Gastroenterology and Nutrition, 2010);
+Loeffen et al. needle-procedure pain and distress guideline
+(European Journal of Cancer, 2020) and WHO Guidelines on
+the management of chronic pain in children (2020);
+Lehrnbecher et al. systemic antifungal prophylaxis guideline
+(Journal of Clinical Oncology, 2020) and Pneumocystis
+jirovecii pneumonia prophylaxis guidelines in children with
+solid tumors (Journal of Pediatric Hematology/Oncology,
+2017). Nothing pushed; coordinator pushes after approval in
+Goti 13.

@@ -134,7 +134,8 @@ class TaxonomyValidationTests(unittest.TestCase):
         # 6 more promoted by Phase 3 Batches 3-5 (2026-12-16);
         # 6 more promoted by Phase 3 Batch 6 (2026-12-16);
         # 1 more promoted by Phase 3 Batch 7 (2026-12-16).
-        self.assertEqual(len(tax['missing_subspecialties']), 9)
+        # 1 more promoted by Phase 3 Batch 9 (2026-12-16).
+        self.assertEqual(len(tax['missing_subspecialties']), 8)
         for m in tax['missing_subspecialties']:
             self.assertEqual(m['status'], 'to-build')
 
@@ -187,6 +188,14 @@ class TaxonomyValidationTests(unittest.TestCase):
         self.assertEqual(live['paediatric-oncology'].get('status', 'live'), 'live')
         missing = {m['id'] for m in tax['missing_subspecialties']}
         self.assertNotIn('paediatric-oncology', missing)
+
+    def test_batch9_neonatology_is_live(self):
+        tax = st.load_taxonomy()
+        live = {sub['id']: sub for _spec, sub in st._subspecialties(tax)}
+        self.assertIn('neonatology', live)
+        self.assertEqual(live['neonatology'].get('status', 'live'), 'live')
+        missing = {m['id'] for m in tax['missing_subspecialties']}
+        self.assertNotIn('neonatology', missing)
 
     def test_unmapped_system_fails(self):
         tax = small_taxonomy()

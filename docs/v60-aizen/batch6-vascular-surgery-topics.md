@@ -151,3 +151,35 @@ with 7 core blocks (definition, aetiology, clinical-features,
 investigations, treatment, red-flags, follow-up), sourced,
 `needs-review`, updated 2026-12-16. Remaining after this tranche:
 14 of the 20 balanced vascular topics, subject to duplicate checks.
+
+## Drafted in next tranche (5) — 8/20 to 13/20
+
+Nos. 3, 8, 9, 13 and 14 above, as JSON in `files/part-b/`, each
+with 7 core blocks (definition, aetiology, clinical-features,
+investigations, treatment, red-flags, follow-up), sourced,
+`needs-review`, updated 2026-12-16:
+
+- No. 3 **Drafted**
+  `CON:asymptomatic-carotid-stenosis-surveillance-and-decision-pathway`
+  — ESVS 2023 carotid and vertebral artery disease.
+- No. 8 **Drafted**
+  `CON:intermittent-claudication-exercise-and-revascularisation-decision-pathway`
+  — ESVS 2024 asymptomatic peripheral arterial disease and
+  intermittent claudication; NICE CG147. Cross-links
+  `CON:peripheral-arterial-disease`.
+- No. 9 **Drafted**
+  `CON:diabetic-foot-vascular-assessment-and-revascularisation-pathway`
+  — IWGDF, ESVS and SVS 2023 intersocietal peripheral artery
+  disease in diabetes and foot ulcer guidance; NICE NG19; NICE
+  CG147.
+- No. 13 **Drafted**
+  `CON:chronic-venous-disease-and-varicose-vein-intervention-pathway`
+  — ESVS 2022 chronic venous disease; NICE CG168. Cross-links
+  `CON:varicose-veins`.
+- No. 14 **Drafted**
+  `CON:post-thrombotic-syndrome-assessment-and-management-pathway`
+  — ESVS 2021 venous thrombosis; ESVS 2022 chronic venous disease;
+  NICE NG158. Cross-links `CON:deep-vein-thrombosis`.
+
+Vascular progress after this tranche: 13 of the 20 balanced topics
+drafted, subject to duplicate checks. No doses in any entry.

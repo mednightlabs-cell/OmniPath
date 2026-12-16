@@ -1,0 +1,98 @@
+{
+ "age_group": "paediatric",
+ "blocks": [
+  {
+   "block_id": "definition",
+   "body": "Late-onset neonatal infection is infection presenting after the early newborn period, commonly in preterm or hospitalised babies, including bloodstream infection, meningitis, pneumonia, urinary infection and central line associated infection. This pathway covers recognition and escalation only, cross-linking to the neonatal sepsis entity for disease management. Presentation is often non-specific, so change from the baby's baseline, parental or nursing concern and new support requirements matter as much as fever.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "NICE NG195 Neonatal infection: antibiotics for prevention and treatment (2021)",
+    "NICE NG254 Suspected sepsis in under 16s: recognition, diagnosis and early management (2025)"
+   ],
+   "type": "definition",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "aetiology",
+   "body": "Risk increases with prematurity, low birth weight, central venous catheters, parenteral nutrition, ventilation, surgery, prolonged antibiotics, skin or gut barrier disruption and hospital exposure. Organisms differ from early-onset infection and include staphylococci associated with lines, Gram-negative bacteria and fungi in the most vulnerable babies. Infection may also occur after discharge, so age, exposures, contacts, feeding and recent procedures should be asked about in every unwell newborn.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "NICE NG195 Neonatal infection: antibiotics for prevention and treatment (2021)"
+   ],
+   "type": "aetiology",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "clinical-features",
+   "body": "Look for temperature instability, apnoea or increased respiratory support, tachycardia or bradycardia, poor perfusion, lethargy or irritability, poor feeding, vomiting, abdominal distension, glucose instability, jaundice change, seizures or a bulging fontanelle. Examine lines, wounds, cord, skin, chest and abdomen for a source. In a baby already receiving intensive care, unexplained deterioration, rising support needs or new feed intolerance may be the earliest presentation.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "NICE NG195 Neonatal infection: antibiotics for prevention and treatment (2021)",
+    "NICE NG254 Suspected sepsis in under 16s: recognition, diagnosis and early management (2025)"
+   ],
+   "type": "clinical-features",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "investigations",
+   "body": "Escalate to senior neonatal assessment and follow neonatal infection guidance for cultures and laboratory tests before antibiotics where this does not delay treatment, including blood culture, inflammatory markers, blood gas, glucose and, where indicated, urine, cerebrospinal fluid, respiratory samples and line cultures. Review recent organisms, antibiotic exposure, line duration and local resistance patterns with microbiology. Negative initial tests do not exclude infection if the baby remains unwell or deteriorates.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "NICE NG195 Neonatal infection: antibiotics for prevention and treatment (2021)"
+   ],
+   "type": "investigations",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "treatment",
+   "body": "Treatment is urgent specialist neonatal care: stabilise airway, breathing and circulation, start antimicrobial therapy promptly under neonatal infection guidance and local policy, review or remove infected lines with specialist advice, and provide respiratory, circulatory, glucose and temperature support as needed. This recognition pathway states no antibiotic choices or doses; prescribing must follow current guidance, culture results, gestation, weight and microbiology advice, with daily review and de-escalation where safe.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "NICE NG195 Neonatal infection: antibiotics for prevention and treatment (2021)",
+    "NICE NG254 Suspected sepsis in under 16s: recognition, diagnosis and early management (2025)"
+   ],
+   "type": "treatment",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "red-flags",
+   "body": "Treat as an emergency any newborn with apnoea, severe respiratory distress, shock or poor perfusion, unresponsiveness, seizures, non-blanching rash, bulging fontanelle, bilious vomiting with distension, or rapid deterioration despite support. Do not be reassured by absence of fever, a recent normal observation set or negative early tests. Parents discharged home need explicit advice to seek immediate help for poor feeding, lethargy, breathing change or temperature instability.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "NICE NG195 Neonatal infection: antibiotics for prevention and treatment (2021)",
+    "NICE NG254 Suspected sepsis in under 16s: recognition, diagnosis and early management (2025)"
+   ],
+   "type": "red-flags",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "follow-up",
+   "body": "Review culture results, source control, line decisions, antimicrobial duration and complications such as meningitis, endocarditis, osteomyelitis or hearing loss where indicated, with microbiology and neonatal follow-up. Document organisms, resistance, devices removed and lessons for infection prevention, and audit time from recognition to senior review and treatment. Before discharge, confirm parents understand recurrence symptoms, follow-up appointments, immunisations and whom to contact urgently.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "NICE NG195 Neonatal infection: antibiotics for prevention and treatment (2021)"
+   ],
+   "type": "follow-up",
+   "updated": "2026-12-16"
+  }
+ ],
+ "cross_links": [
+  "CON:neonatal-sepsis",
+  "CON:neonatal-meningitis",
+  "CON:neonatal-pneumonia",
+  "CON:sepsis"
+ ],
+ "id": "CON:late-onset-neonatal-infection-recognition-pathway",
+ "specialties": [
+  "paediatrics"
+ ],
+ "subspecialty": "neonatology",
+ "version": 1
+}

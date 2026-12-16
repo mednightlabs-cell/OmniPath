@@ -1,0 +1,101 @@
+{
+ "id": "CON:anal-cancer-referral-and-chemoradiotherapy-pathway",
+ "version": 1,
+ "specialties": [
+  "surgery"
+ ],
+ "subspecialty": "colorectal-surgery",
+ "age_group": "adult",
+ "cross_links": [
+  "CON:suspected-colorectal-cancer-referral-and-fit-triage-pathway",
+  "CON:colorectal-cancer-multidisciplinary-team-staging-and-treatment-planning-pathway",
+  "CON:haemorrhoids",
+  "CON:stoma-formation-counselling-and-site-marking-pathway"
+ ],
+ "blocks": [
+  {
+   "block_id": "definition",
+   "type": "definition",
+   "scope": "core",
+   "body": "This pathway covers urgent referral, staging and chemoradiotherapy planning for adults with suspected or confirmed anal cancer, most often squamous cell carcinoma of the anal canal or margin. Definitive chemoradiotherapy aims to cure while preserving anal function and avoiding permanent colostomy. Early specialist multidisciplinary assessment matters because symptoms are often mistaken for haemorrhoids, fissure or infection, delaying biopsy. Specialist counselling should be documented and revisited as circumstances change.",
+   "sources": [
+    "European Society for Medical Oncology: Anal Cancer, Clinical Practice Guidelines for Diagnosis, Treatment and Follow-up (Annals of Oncology, 2021)",
+    "SEOM-GEMCAD-TTD Clinical Guidelines for Anal Cancer (Clinical and Translational Oncology, 2025)"
+   ],
+   "review": "needs-review",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "aetiology",
+   "type": "aetiology",
+   "scope": "core",
+   "body": "Most anal squamous cancers are associated with human papillomavirus infection, with risk increased by immunosuppression including untreated HIV, previous cervical or vulval high grade disease, smoking and chronic perianal inflammation or fistula. Adenocarcinoma near the anorectum behaves more like rectal cancer and needs different planning. Histology, tumour site relative to the dentate line and nodal spread guide treatment. Identifying these contributors early helps target prevention and treatment realistically.",
+   "sources": [
+    "European Society for Medical Oncology: Anal Cancer, Clinical Practice Guidelines for Diagnosis, Treatment and Follow-up (Annals of Oncology, 2021)",
+    "SEOM-GEMCAD-TTD Clinical Guidelines for Anal Cancer (Clinical and Translational Oncology, 2025)"
+   ],
+   "review": "needs-review",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "clinical-features",
+   "type": "clinical-features",
+   "scope": "core",
+   "body": "Presentation includes anal bleeding, pain, a lump or ulcer, discharge, itching, change in bowel habit, incontinence, tenesmus or enlarged groin nodes. Counselling should explain chemoradiotherapy effects on skin, bowel, bladder, sexual function, fertility, bone health and energy, plus late risks such as stenosis, fistula, incontinence and second malignancy. Smoking cessation and HIV treatment optimisation support healing and outcomes. Recording severity and priorities helps compare options and measure later benefit.",
+   "sources": [
+    "European Society for Medical Oncology: Anal Cancer, Clinical Practice Guidelines for Diagnosis, Treatment and Follow-up (Annals of Oncology, 2021)",
+    "SEOM-GEMCAD-TTD Clinical Guidelines for Anal Cancer (Clinical and Translational Oncology, 2025)"
+   ],
+   "review": "needs-review",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "investigations",
+   "type": "investigations",
+   "scope": "core",
+   "body": "Assessment needs biopsy with histology and viral marker testing where available, digital rectal examination, anoscopy or proctoscopy, groin node examination and pelvic magnetic resonance imaging for local extent. Cross sectional imaging of chest, abdomen and pelvis stages distant disease, with positron emission tomography in selected cases. Baseline bloods, renal and hearing assessment, HIV testing with consent, fertility discussion and radiotherapy planning precede treatment.",
+   "sources": [
+    "European Society for Medical Oncology: Anal Cancer, Clinical Practice Guidelines for Diagnosis, Treatment and Follow-up (Annals of Oncology, 2021)",
+    "SEOM-GEMCAD-TTD Clinical Guidelines for Anal Cancer (Clinical and Translational Oncology, 2025)"
+   ],
+   "review": "needs-review",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "treatment",
+   "type": "treatment",
+   "scope": "core",
+   "body": "For localised squamous carcinoma, concurrent fluoropyrimidine and mitomycin based chemoradiotherapy with modern intensity modulated radiotherapy is standard, adapted for frailty, comorbidity and HIV status. Small anal margin tumours may be excised with clear margins in selected cases. Salvage surgery, often abdominoperineal resection with permanent colostomy, is reserved for persistent or recurrent local disease after specialist reassessment. Shared decision making should record benefits, harms and alternatives discussed.",
+   "sources": [
+    "European Society for Medical Oncology: Anal Cancer, Clinical Practice Guidelines for Diagnosis, Treatment and Follow-up (Annals of Oncology, 2021)",
+    "SEOM-GEMCAD-TTD Clinical Guidelines for Anal Cancer (Clinical and Translational Oncology, 2025)"
+   ],
+   "review": "needs-review",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "red-flags",
+   "type": "red-flags",
+   "scope": "core",
+   "body": "Heavy bleeding, severe pain, urinary retention, faecal incontinence with skin breakdown, fever, perianal swelling or a rapidly enlarging groin lump needs urgent specialist review. During chemoradiotherapy, uncontrolled diarrhoea, vomiting, inability to eat or drink, fever, urinary symptoms or severe skin pain should be reported immediately so treatment toxicity, infection and dehydration can be managed. Early contact with the specialist team is safer than delayed presentation.",
+   "sources": [
+    "European Society for Medical Oncology: Anal Cancer, Clinical Practice Guidelines for Diagnosis, Treatment and Follow-up (Annals of Oncology, 2021)",
+    "SEOM-GEMCAD-TTD Clinical Guidelines for Anal Cancer (Clinical and Translational Oncology, 2025)"
+   ],
+   "review": "needs-review",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "follow-up",
+   "type": "follow-up",
+   "scope": "core",
+   "body": "Follow-up combines clinical examination including digital rectal and groin assessment with imaging and biopsy only when recurrence is suspected, because regression can continue after chemoradiotherapy ends. Survivorship care should address bowel, urinary and sexual function, pelvic bone health, lymphoedema, mood, smoking and late radiotherapy effects. Clear routes back to the specialist team help distinguish recurrence from treatment change. Written safety netting advice should be provided at each review visit.",
+   "sources": [
+    "European Society for Medical Oncology: Anal Cancer, Clinical Practice Guidelines for Diagnosis, Treatment and Follow-up (Annals of Oncology, 2021)",
+    "SEOM-GEMCAD-TTD Clinical Guidelines for Anal Cancer (Clinical and Translational Oncology, 2025)"
+   ],
+   "review": "needs-review",
+   "updated": "2026-12-16"
+  }
+ ]
+}

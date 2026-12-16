@@ -1,0 +1,101 @@
+{
+ "age_group": "paediatric",
+ "blocks": [
+  {
+   "block_id": "definition",
+   "body": "Neonatal feeding, growth and parenteral nutrition covers establishing milk feeding, monitoring growth and deciding when intravenous nutrition is needed because enteral feeding is impossible, unsafe or insufficient. It applies to well term babies, preterm infants and babies with surgical, cardiac or metabolic conditions, with plans individualised by gestation, weight, illness and family feeding goals. The aim is adequate nutrition for growth and brain development while avoiding feeding intolerance and line complications.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "NICE NG194 Postnatal care (2021)",
+    "NICE NG154 Neonatal parenteral nutrition (2020)"
+   ],
+   "type": "definition",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "aetiology",
+   "body": "Feeding difficulty arises from prematurity and immature sucking, respiratory or cardiac disease, gastrointestinal anomalies or surgery, infection, hypoglycaemia risk, maternal diabetes, growth restriction and separation of mother and baby. Parenteral nutrition is considered when the gut cannot be used or enteral intake cannot meet needs, but it carries risks including line infection, thrombosis, metabolic disturbance and liver disease, so duration and composition need specialist oversight.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "NICE NG154 Neonatal parenteral nutrition (2020)",
+    "NICE NG194 Postnatal care (2021)"
+   ],
+   "type": "aetiology",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "clinical-features",
+   "body": "Assess feeding method, frequency, attachment or tube position where relevant, milk transfer, vomiting, abdominal distension, stool pattern, urine output, weight change and parental confidence. Plot weight, length and head circumference on appropriate charts and interpret trends rather than single measurements. In preterm or unwell babies, review fluid balance, glucose stability, electrolytes, liver function and signs of feed intolerance or necrotising enterocolitis with the neonatal team.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "NICE NG194 Postnatal care (2021)",
+    "NICE NG154 Neonatal parenteral nutrition (2020)"
+   ],
+   "type": "clinical-features",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "investigations",
+   "body": "Investigations are targeted: glucose monitoring for at-risk babies, electrolytes and blood gas where fluids or parenteral nutrition are used, bilirubin where jaundice is present, and liver function and triglycerides during prolonged parenteral nutrition under specialist protocols. Review growth charts, feeding volumes actually received, losses from stoma or drains, and medication or supplement needs. Poor growth should prompt assessment for underfeeding, malabsorption, cardiac or renal disease, infection and endocrine causes.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "NICE NG154 Neonatal parenteral nutrition (2020)",
+    "NICE NG194 Postnatal care (2021)"
+   ],
+   "type": "investigations",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "treatment",
+   "body": "Support breastfeeding and expression of maternal milk where possible, use donor milk or formula according to consent, availability and local policy, and advance enteral feeds as tolerated with dietetic and neonatal input. When parenteral nutrition is needed, prescribe and monitor it through specialist neonatal nutrition services, protect central lines with strict asepsis, and plan transition to enteral feeding from the start. Supplement decisions follow current neonatal guidance and formulary advice.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "NICE NG154 Neonatal parenteral nutrition (2020)",
+    "NICE NG194 Postnatal care (2021)"
+   ],
+   "type": "treatment",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "red-flags",
+   "body": "Seek urgent review for bilious vomiting, abdominal distension or tenderness, blood in stool, apnoea or increased respiratory support with feeds, lethargy, temperature instability, hypoglycaemia, dehydration, excessive weight loss or failure to regain weight as expected. Fever, line redness, swelling or dysfunction in a baby receiving parenteral nutrition may indicate line infection and needs immediate neonatal assessment. Parents should know whom to contact day and night.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "NICE NG154 Neonatal parenteral nutrition (2020)",
+    "NICE NG195 Neonatal infection: antibiotics for prevention and treatment (2021)"
+   ],
+   "type": "red-flags",
+   "updated": "2026-12-16"
+  },
+  {
+   "block_id": "follow-up",
+   "body": "Confirm feeding plan, growth monitoring frequency, supplements, equipment and community support before discharge, with clear thresholds for seeking help and review by midwifery, health visiting, general practice or neonatal outreach as appropriate. Babies who received prolonged parenteral nutrition, have intestinal failure or poor growth need specialist dietetic and medical follow-up, including liver health, bone health, development and family support with complex feeding regimens at home.",
+   "review": "needs-review",
+   "scope": "core",
+   "sources": [
+    "NICE NG154 Neonatal parenteral nutrition (2020)",
+    "NICE NG194 Postnatal care (2021)"
+   ],
+   "type": "follow-up",
+   "updated": "2026-12-16"
+  }
+ ],
+ "cross_links": [
+  "CON:neonatal-hypoglycaemia",
+  "CON:neonatal-jaundice",
+  "CON:neonatal-cholestasis",
+  "CON:short-bowel-syndrome-and-intestinal-failure-in-children-pathway"
+ ],
+ "id": "CON:neonatal-feeding-growth-and-parenteral-nutrition-pathway",
+ "specialties": [
+  "paediatrics"
+ ],
+ "subspecialty": "neonatology",
+ "version": 1
+}
