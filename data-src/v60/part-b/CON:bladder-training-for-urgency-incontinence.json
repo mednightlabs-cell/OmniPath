@@ -11,7 +11,7 @@
       "block_id": "definition",
       "type": "definition",
       "scope": "core",
-      "body": "Behavioural therapy pathway that retrains bladder habits in urgency/urge and mixed urinary incontinence: scheduled voiding at gradually lengthening intervals plus urge-suppression techniques, aiming to restore cortical control over urgency, increase functional capacity and reduce leakage. Pathway topic, likely new to the catalogue; confirm against Phase 0b worklist.",
+      "body": "Behavioural therapy pathway that retrains bladder habits in urgency/urge and mixed urinary incontinence: scheduled voiding at gradually lengthening intervals plus urge-suppression techniques, aiming to restore cortical control over urgency, increase functional capacity and reduce leakage.",
       "sources": [
         "NICE NG123 Urinary incontinence and pelvic organ prolapse in women: management (2019, updated)",
         "NHS urogynaecology bladder retraining patient information leaflets"
@@ -93,13 +93,16 @@
       "block_id": "cross-ref",
       "type": "cross-ref",
       "scope": "core",
-      "body": "Pelvic floor muscle training is first-line conservative treatment alongside bladder training for urgency incontinence.",
+      "body": "Bladder training (minimum 6 weeks) is first-line treatment for urgency or mixed urinary incontinence (NICE NG123). Supervised pelvic floor muscle training (at least 3 months) is first-line for stress or mixed incontinence, not for urgency incontinence alone; in mixed incontinence direct treatment to the predominant symptom. Quick pelvic floor contractions within bladder training are an urge-suppression technique, not a substitute first-line programme for urgency.",
       "fields": {
         "ref": "CON:pelvic-floor-muscle-training",
-        "relation": "first-line conservative measures"
+        "relation": "first-line conservative measures by incontinence type (PFMT: stress/mixed; bladder training: urgency/mixed)"
       },
+      "sources": [
+        "NICE Guideline NG123 Urinary incontinence and pelvic organ prolapse in women: management (2019)"
+      ],
       "review": "needs-review",
-      "updated": "2026-12-15"
+      "updated": "2026-12-16"
     }
   ]
 }
