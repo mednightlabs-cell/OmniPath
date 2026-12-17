@@ -157,7 +157,7 @@ private fun MainActivity.profileCard(profile: Map<String, String>): View {
     // sit directly on the page like every other detail section.
     val card = LinearLayout(this).apply {
         orientation = LinearLayout.VERTICAL
-        setPadding(0, dp(12), 0, dp(12))
+        setPadding(0, dp(12), 0, 0)
     }
     card.addView(eyebrow("SEVERITY AND TIMING"))
     card.addView(TextView(this).apply {
@@ -206,7 +206,7 @@ internal fun MainActivity.sectionHeading(text: String): View = TextView(this).ap
     letterSpacing = 0.1f
     setTextColor(primary())
     maxLines = Int.MAX_VALUE
-    setPadding(0, dp(4), dp(4), dp(10))
+    setPadding(0, dp(12), dp(4), dp(6))
 }
 
 internal fun MainActivity.relGroups(type: String): List<Pair<String, String>> = when (type) {
@@ -259,7 +259,7 @@ internal fun MainActivity.addConnections(body: LinearLayout, e: KnowledgeDb.Enti
             textSize = ts(TypeScale.SP_BODY_SM)
             setTypeface(typeface, Typeface.BOLD)
             setTextColor(fg())
-            setPadding(0, dp(12), 0, dp(7))
+            setPadding(0, dp(12), 0, dp(6))
         })
         val flow = FlowLayout(this).apply { horizontalGap = dp(7); verticalGap = dp(7) }
         (data.related[rel] ?: emptyList()).forEach { flow.addView(relChip(it)) }
@@ -471,7 +471,7 @@ private fun MainActivity.buildEntityPage(id: String, data: EntityPageData, keepY
     }
     val header = LinearLayout(this).apply {
         orientation = LinearLayout.VERTICAL
-        setPadding(dp(14), dp(14), dp(14), dp(10))
+        setPadding(dp(16), dp(14), dp(16), dp(4))
     }
     val top = LinearLayout(this).apply { gravity = Gravity.CENTER_VERTICAL }
     if (navStack.size > 1) top.addView(iconAction("←", fg(), false, "Back") { entityBack() })
@@ -506,7 +506,7 @@ private fun MainActivity.buildEntityPage(id: String, data: EntityPageData, keepY
         orientation = LinearLayout.VERTICAL
         // Tighter page padding (problem 3): with the card padding inside, the old 21dp sides
         // left detail text in an oversized inset container.
-        setPadding(dp(16), dp(14), dp(16), dp(36))
+        setPadding(dp(16), dp(4), dp(16), dp(38))
     }
     body.addView(TextView(this).apply {
         text = e.name
@@ -580,14 +580,14 @@ private fun MainActivity.buildEntityPage(id: String, data: EntityPageData, keepY
             setTextColor(muted())
             setLineSpacing(0f, 1.28f)
             maxLines = Int.MAX_VALUE
-            setPadding(0, dp(12), 0, dp(6))
+            setPadding(0, dp(4), 0, dp(6))
         })
     }
     // Title, badges and summary first; every link button follows below them (problem 3).
     body.addView(belowTitleLinks, LinearLayout.LayoutParams(-1, -2))
 
     if (data.profile.isNotEmpty()) {
-        body.addView(profileCard(data.profile), LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8); bottomMargin = dp(8) })
+        body.addView(profileCard(data.profile), LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(10); bottomMargin = dp(14) })
     }
 
     // v32: the care path IS the condition page's content — and it now renders directly on the page

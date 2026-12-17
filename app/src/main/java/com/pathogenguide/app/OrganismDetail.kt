@@ -85,6 +85,7 @@ internal fun MainActivity.detailCardContainer(
     val head = LinearLayout(this).apply {
         orientation = LinearLayout.HORIZONTAL
         gravity = Gravity.CENTER_VERTICAL
+        minimumHeight = dp(48)
         setPadding(0, dp(12), 0, dp(6))
         isClickable = collapsible
         isFocusable = collapsible
@@ -121,6 +122,7 @@ internal fun MainActivity.detailCardContainer(
     val body = LinearLayout(this).apply {
         orientation = LinearLayout.VERTICAL
         minimumHeight = 0
+        setPadding(0, dp(4), 0, 0)
         visibility = if (collapsed) View.GONE else View.VISIBLE
     }
     outer.addView(body, LinearLayout.LayoutParams(-1, -2))

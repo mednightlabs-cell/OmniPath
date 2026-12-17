@@ -469,7 +469,7 @@ private fun MainActivity.renderSummaryList(container: LinearLayout, model: PathM
 private fun MainActivity.summaryGroupRow(g: SummaryGroup): View {
     val row = LinearLayout(this).apply {
         orientation = LinearLayout.VERTICAL
-        setPadding(dp(2), dp(12), dp(2), dp(5))
+        setPadding(dp(2), dp(12), dp(2), dp(6))
         isClickable = true
         isFocusable = true
         foreground = selectableOverlay()
@@ -511,7 +511,7 @@ private fun MainActivity.summaryGroupRow(g: SummaryGroup): View {
 private fun MainActivity.summaryStepRow(model: PathModel, step: PathStep, depth: Int): View {
     val row = LinearLayout(this).apply {
         orientation = LinearLayout.HORIZONTAL
-        minimumHeight = dp(38)
+        minimumHeight = dp(31)
         gravity = Gravity.CENTER_VERTICAL
         setPadding(dp(6 + depth * 14), dp(5), dp(2), dp(5))
         isClickable = true
@@ -545,7 +545,7 @@ private fun MainActivity.renderTree(container: LinearLayout, steps: List<PathSte
 private fun MainActivity.renderStepNode(container: LinearLayout, step: PathStep, depth: Int, children: Map<Long, List<PathStep>>, model: PathModel, byId: Map<Long, PathStep>) {
     val childSteps = children[step.id] ?: emptyList()
     container.addView(stepRow(step, depth, childSteps.size, model, byId),
-        LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(7); marginStart = dp(depth * 12) })
+        LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(6); marginStart = dp(depth * 12) })
     if (pathCollapsed.contains(pathKey(step))) return
     childSteps.forEach { child -> renderStepNode(container, child, depth + 1, children, model, byId) }
 }
@@ -556,7 +556,7 @@ private fun MainActivity.stepRow(step: PathStep, depth: Int, childCount: Int, mo
     // sits directly below the title.
     val card = LinearLayout(this).apply {
         orientation = LinearLayout.VERTICAL
-        setPadding(0, dp(11), 0, dp(11))
+        setPadding(0, dp(10), 0, dp(10))
         alpha = if (step.isHidden) 0.5f else 1f
     }
 
@@ -745,7 +745,7 @@ private fun MainActivity.sectionCaption(text: String): View = TextView(this).app
     setTypeface(typeface, Typeface.BOLD)
     letterSpacing = 0.10f
     setTextColor(muted())
-    setPadding(0, dp(13), 0, dp(7))
+    setPadding(0, dp(12), 0, dp(6))
 }
 
 // ───────────── step actions (async, all writes on Dispatchers.IO) ─────────────
