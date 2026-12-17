@@ -33,6 +33,7 @@ import android.widget.*
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
+import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
@@ -585,8 +586,10 @@ private fun MainActivity.buildEmergencyChips(d: EmergencyChipData) {
 // tree (order, labels, to-build branches, the frozen obstetrics list); the database
 // supplies only the topic membership, through BrowseSpec specialty/subspecialty/ageGroup.
 
-/** A 2-per-row text-only button, mirroring mainCatButton but with no counts (Ahmed). */
-internal fun MainActivity.specialtyButton(label: String, action: () -> Unit): View {
+/** A 2-per-row button, mirroring mainCatButton but with no counts (Ahmed). Text-only unless
+ * [iconRes] is given: subspecialty buttons carry their icon left of the label (see
+ * [subspecialtyIconRes]); the seven main specialty buttons stay text-only. */
+internal fun MainActivity.specialtyButton(label: String, iconRes: Int? = null, action: () -> Unit): View {
     val base = primary()
     val fill = blend(base, bg(), 0.38f)
     val sb = android.text.SpannableStringBuilder()
@@ -602,6 +605,14 @@ internal fun MainActivity.specialtyButton(label: String, action: () -> Unit): Vi
         setLineSpacing(0f, 1.1f)
         setPadding(dp(9), dp(12), dp(9), dp(12))
         minHeight = dp(88)
+        if (iconRes != null) {
+            // Icon left of the label, 22dp with a 6dp gap — the button's padding and height
+            // are unchanged; no extra space is added around the icon.
+            val icon = ContextCompat.getDrawable(this@specialtyButton, iconRes)?.mutate()
+            icon?.setBounds(0, 0, dp(22), dp(22))
+            setCompoundDrawables(icon, null, null, null)
+            compoundDrawablePadding = dp(6)
+        }
         background = roundedBtn(fill, blend(lineColor(), base, 0.35f), 17, 1)
         elevation = dp(1).toFloat()
         isClickable = true
@@ -610,6 +621,59 @@ internal fun MainActivity.specialtyButton(label: String, action: () -> Unit): Vi
         contentDescription = label
         setOnClickListener { action() }
     }
+}
+
+/**
+ * Vector icon for a live subspecialty branch, or null for anything without one (the seven
+ * main specialties keep their text-only buttons; to-build branches use [comingBranchButton]).
+ * The drawables are the exact Iconify originals (v60 icons wiring). Resource names use
+ * underscores because Android resource names cannot contain hyphens, so e.g. taxonomy id
+ * "general-internal-medicine" maps to R.drawable.ic_spec_general_internal_medicine.
+ */
+internal fun subspecialtyIconRes(subspecialtyId: String): Int? = when (subspecialtyId) {
+    "cardiology" -> R.drawable.ic_spec_cardiology
+    "respiratory" -> R.drawable.ic_spec_respiratory
+    "gastroenterology" -> R.drawable.ic_spec_gastroenterology
+    "endocrinology" -> R.drawable.ic_spec_endocrinology
+    "nephrology" -> R.drawable.ic_spec_nephrology
+    "haematology" -> R.drawable.ic_spec_haematology
+    "infectious-diseases" -> R.drawable.ic_spec_infectious_diseases
+    "rheumatology" -> R.drawable.ic_spec_rheumatology
+    "neurology" -> R.drawable.ic_spec_neurology
+    "immunology" -> R.drawable.ic_spec_immunology
+    "general-internal-medicine" -> R.drawable.ic_spec_general_internal_medicine
+    "palliative-medicine" -> R.drawable.ic_spec_palliative_medicine
+    "geriatrics" -> R.drawable.ic_spec_geriatrics
+    "general-paediatrics" -> R.drawable.ic_spec_general_paediatrics
+    "developmental-medicine" -> R.drawable.ic_spec_developmental_medicine
+    "adolescent-medicine" -> R.drawable.ic_spec_adolescent_medicine
+    "paediatric-oncology" -> R.drawable.ic_spec_paediatric_oncology
+    "neonatology" -> R.drawable.ic_spec_neonatology
+    "ent" -> R.drawable.ic_spec_ent
+    "orthopaedics" -> R.drawable.ic_spec_orthopaedics
+    "ophthalmology" -> R.drawable.ic_spec_ophthalmology
+    "urology" -> R.drawable.ic_spec_urology
+    "oral-maxillofacial" -> R.drawable.ic_spec_oral_maxillofacial
+    "emergency-surgery" -> R.drawable.ic_spec_emergency_surgery
+    "plastic-surgery" -> R.drawable.ic_spec_plastic_surgery
+    "breast-surgery" -> R.drawable.ic_spec_breast_surgery
+    "neurosurgery" -> R.drawable.ic_spec_neurosurgery
+    "vascular-surgery" -> R.drawable.ic_spec_vascular_surgery
+    "anaesthesia" -> R.drawable.ic_spec_anaesthesia
+    "colorectal-surgery" -> R.drawable.ic_spec_colorectal_surgery
+    "upper-gi-hpb-surgery" -> R.drawable.ic_spec_upper_gi_hpb_surgery
+    "paediatric-surgery" -> R.drawable.ic_spec_paediatric_surgery
+    "obstetrics" -> R.drawable.ic_spec_obstetrics
+    "gynaecology" -> R.drawable.ic_spec_gynaecology
+    "urogynaecology" -> R.drawable.ic_spec_urogynaecology
+    "fetal-medicine" -> R.drawable.ic_spec_fetal_medicine
+    "reproductive-endocrinology" -> R.drawable.ic_spec_reproductive_endocrinology
+    "gynae-oncology" -> R.drawable.ic_spec_gynae_oncology
+    "family-planning" -> R.drawable.ic_spec_family_planning
+    "dermatology" -> R.drawable.ic_spec_dermatology
+    "psychiatry" -> R.drawable.ic_spec_psychiatry
+    "emergency-medicine" -> R.drawable.ic_spec_emergency_medicine
+    else -> null
 }
 
 /** A to-build branch button: dashed, muted, "Coming later" — never a dead tap, never an empty list. */
@@ -774,7 +838,7 @@ private fun MainActivity.buildSpecialtyHome(taxonomy: SpecialtyTaxonomy) {
     val standaloneButtons = ArrayList<View>()
     taxonomy.standalone.forEach { sub ->
         standaloneButtons.add(
-            specialtyButton(sub.label) {
+            specialtyButton(sub.label, subspecialtyIconRes(sub.id)) {
                 selectSpecialtyBranch(SpecialtyTaxonomy.CROSS_CUTTING_ID, sub.id)
             }
         )
@@ -804,7 +868,7 @@ private fun MainActivity.buildSpecialtyLevel(taxonomy: SpecialtyTaxonomy, specia
     branchSection.addView(
         specialtyButtonGrid(
             taxonomy.branchesOf(specialty.id).map { sub ->
-                specialtyButton(sub.label) {
+                specialtyButton(sub.label, subspecialtyIconRes(sub.id)) {
                     selectSpecialtyBranch(specialty.id, sub.id)
                 }
             }
