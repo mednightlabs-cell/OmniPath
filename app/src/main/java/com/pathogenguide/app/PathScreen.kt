@@ -464,11 +464,11 @@ private fun MainActivity.renderSummaryList(container: LinearLayout, model: PathM
         LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(4) })
 }
 
-/** Header of one time window: phase titles it spans, the timing chip and the step count. */
+/** Header of one time window: phase titles it spans, with the timing directly below the
+ *  title (clean form, v60 release) and the step count at the right. */
 private fun MainActivity.summaryGroupRow(g: SummaryGroup): View {
     val row = LinearLayout(this).apply {
-        orientation = LinearLayout.HORIZONTAL
-        gravity = Gravity.CENTER_VERTICAL
+        orientation = LinearLayout.VERTICAL
         setPadding(dp(2), dp(12), dp(2), dp(5))
         isClickable = true
         isFocusable = true
@@ -476,29 +476,35 @@ private fun MainActivity.summaryGroupRow(g: SummaryGroup): View {
         contentDescription = "Open the full tree of the ${g.key} group"
         setOnClickListener { cmpPathView = 1; pathRerender() }
     }
-    row.addView(View(this).apply { setBackgroundColor(primary()) },
-        LinearLayout.LayoutParams(dp(4), -2).apply { topMargin = dp(2); bottomMargin = dp(2) })
-    val col = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
-    col.addView(TextView(this).apply {
+    val headRow = LinearLayout(this).apply {
+        orientation = LinearLayout.HORIZONTAL
+        gravity = Gravity.CENTER_VERTICAL
+    }
+    headRow.addView(TextView(this).apply {
         text = if (g.phaseTitles.isNotEmpty()) g.phaseTitles.joinToString("  ·  ") else g.key
         textSize = ts(TypeScale.SP_BODY_MD)
         setTypeface(typeface, Typeface.BOLD)
         setTextColor(fg())
-    })
-    if (g.phaseTitles.size > 1) col.addView(TextView(this).apply {
-        text = "${g.phaseTitles.size} phases share this window"
-        textSize = ts(TypeScale.SP_NANO)
-        setTextColor(muted())
-        setPadding(0, dp(1), 0, 0)
-    })
-    row.addView(col, LinearLayout.LayoutParams(0, -2, 1f).apply { marginStart = dp(9) })
-    if (g.timed) row.addView(timingChip(g.key))
-    row.addView(TextView(this).apply {
+    }, LinearLayout.LayoutParams(0, -2, 1f))
+    headRow.addView(TextView(this).apply {
         text = "${g.lines.size} step${if (g.lines.size == 1) "" else "s"}"
         textSize = ts(TypeScale.SP_CAPTION)
         setTextColor(muted())
         setPadding(dp(8), 0, dp(2), 0)
     })
+    row.addView(headRow, LinearLayout.LayoutParams(-1, -2))
+    if (g.timed) row.addView(TextView(this).apply {
+        text = g.key
+        textSize = ts(TypeScale.SP_BODY_MD)
+        setTextColor(muted())
+        setPadding(0, dp(3), 0, 0)
+    }, LinearLayout.LayoutParams(-1, -2))
+    if (g.phaseTitles.size > 1) row.addView(TextView(this).apply {
+        text = "${g.phaseTitles.size} phases share this window"
+        textSize = ts(TypeScale.SP_NANO)
+        setTextColor(muted())
+        setPadding(0, dp(1), 0, 0)
+    }, LinearLayout.LayoutParams(-1, -2))
     return row
 }
 
@@ -545,30 +551,12 @@ private fun MainActivity.renderStepNode(container: LinearLayout, step: PathStep,
 }
 
 private fun MainActivity.stepRow(step: PathStep, depth: Int, childCount: Int, model: PathModel, byId: Map<Long, PathStep>): View {
-    val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
-
-    // Left rail: connector line for nested steps plus a dot marking the phase/step kind.
-    val rail = FrameLayout(this)
-    if (depth > 0) rail.addView(View(this).apply { setBackgroundColor(lineColor()) },
-        FrameLayout.LayoutParams(dp(2), FrameLayout.LayoutParams.MATCH_PARENT, Gravity.CENTER_HORIZONTAL))
-    val dotColor = when {
-        step.isHidden -> lineColor()
-        step.isPhase -> primary()
-        else -> blend(primary(), cardBg(), 0.30f)
-    }
-    val dot = View(this)
-    dot.background = roundedBtn(dotColor, dotColor, 99)
-    rail.addView(dot, FrameLayout.LayoutParams(dp(9), dp(9), Gravity.TOP or Gravity.CENTER_HORIZONTAL).apply { topMargin = dp(15) })
-    row.addView(rail, LinearLayout.LayoutParams(dp(18), FrameLayout.LayoutParams.MATCH_PARENT))
-
+    // Clean form (v60 release): a flat section, not a card — no container, no border, no
+    // rail; depth shows only through indentation (renderStepNode's marginStart). The timing
+    // sits directly below the title.
     val card = LinearLayout(this).apply {
         orientation = LinearLayout.VERTICAL
-        background = rounded(
-            if (step.isPhase) blend(surfaceSoft(), primary(), 0.06f) else cardBg(),
-            if (step.isHidden) Color.TRANSPARENT else if (step.isPhase) primary() else lineColor(),
-            14
-        )
-        setPadding(dp(13), dp(11), dp(13), dp(11))
+        setPadding(0, dp(11), 0, dp(11))
         alpha = if (step.isHidden) 0.5f else 1f
     }
 
@@ -589,11 +577,17 @@ private fun MainActivity.stepRow(step: PathStep, depth: Int, childCount: Int, mo
         setTypeface(typeface, if (step.isPhase) Typeface.BOLD else Typeface.NORMAL)
         setTextColor(fg())
     }, LinearLayout.LayoutParams(0, -2, 1f))
-    // v32: every step carries its "when" — own label, structured onset, or the nearest ancestor's
-    // timing — so the whole tree is timed, not only the phase headers.
-    val whenText = effectiveTiming(step, byId)
-    if (whenText.isNotBlank()) headRow.addView(timingChip(whenText))
     card.addView(headRow, LinearLayout.LayoutParams(-1, -2))
+
+    // v32: every step carries its "when" — own label, structured onset, or the nearest ancestor's
+    // timing — shown below the title, not beside it (clean form, v60 release).
+    val whenText = effectiveTiming(step, byId)
+    if (whenText.isNotBlank()) card.addView(TextView(this).apply {
+        text = whenText
+        textSize = ts(TypeScale.SP_BODY_MD)
+        setTextColor(muted())
+        setPadding(0, dp(3), 0, 0)
+    }, LinearLayout.LayoutParams(-1, -2).apply { marginStart = if (childCount > 0) dp(39) else 0 })
 
     val tags = FlowLayout(this).apply { horizontalGap = dp(7); verticalGap = dp(5) }
     if (step.refEntityId != null) {
@@ -712,23 +706,10 @@ private fun MainActivity.stepRow(step: PathStep, depth: Int, childCount: Int, mo
         card.addView(acts, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(7) })
     }
 
-    row.addView(card, LinearLayout.LayoutParams(0, -2, 1f))
-    return row
+    return card
 }
 
 // ───────────── small builders ─────────────
-
-private fun MainActivity.timingChip(text: String): View = TextView(this).apply {
-    this.text = text
-    textSize = ts(TypeScale.SP_NANO_LG)
-    setTypeface(typeface, Typeface.BOLD)
-    setTextColor(primary())
-    gravity = Gravity.CENTER
-    minHeight = dp(28)
-    setPadding(dp(10), dp(4), dp(10), dp(4))
-    background = roundedBtn(blend(surfaceSoft(), primary(), 0.08f), primary(), 99)
-    layoutParams = LinearLayout.LayoutParams(-2, -2).apply { marginStart = dp(6) }
-}
 
 private fun MainActivity.refChip(refId: String, refName: String): View = TextView(this).apply {
     this.text = refName

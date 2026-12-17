@@ -157,28 +157,9 @@ class SpecialtyExploreTest {
         assertFalse(empty.isToBuild("oncology"))
     }
 
-    // ── glyphs ──
-
-    @Test fun `every main specialty and standalone has a distinct glyph`() {
-        val ids = listOf(
-            "internal-medicine", "paediatrics", "surgery", "obstetrics-gynaecology",
-            "dermatology", "psychiatry", "emergency-medicine"
-        )
-        val glyphs = ids.map { specialtyGlyph(it) }
-        assertEquals(ids.size, glyphs.distinct().size)
-        assertTrue(glyphs.all { it.isNotBlank() })
-        assertEquals("◆", specialtyGlyph("no-such-specialty"))
-    }
-
-    @Test fun `branch glyph is the parent specialty glyph`() {
-        val t = taxonomy()
-        assertEquals(specialtyGlyph("surgery"), branchGlyph(t, "ent"))
-        assertEquals(specialtyGlyph("internal-medicine"), branchGlyph(t, "cardiology"))
-        assertEquals(specialtyGlyph("dermatology"), branchGlyph(t, "dermatology"))
-        // Standalone branches keep their own glyph, not the cross-cutting group's diamond.
-        assertEquals(specialtyGlyph("psychiatry"), branchGlyph(t, "psychiatry"))
-        assertEquals(specialtyGlyph("emergency-medicine"), branchGlyph(t, "emergency-medicine"))
-    }
+    // Glyphs removed (Ahmed, v60 release): specialty and branch buttons are text-only,
+    // so there is no glyph to test. The button labels themselves are covered by the
+    // navigation tests in Categories (manual QA on the Explore screen).
 
     // ── row splitting ──
 

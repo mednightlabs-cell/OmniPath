@@ -1030,6 +1030,9 @@ class MainActivity : AppCompatActivity() {
     internal val perspChoice = HashMap<String, String>()
     internal val expandedRel = HashSet<String>()
     internal val referenceDetailsOpen = HashSet<String>()
+    // Detail-page prose sections the user collapsed (clean form, v60 release), keyed
+    // "$entityId|$heading". Empty means every section starts expanded.
+    internal val collapsedDetailSections = HashSet<String>()
 
     // Care path / timeline screen (PathScreen.kt): the overlay state and its async render guard.
     // pathCollapsed keys are layer-prefixed row ids ("s<id>" shipped, "l<id>" local) so the two

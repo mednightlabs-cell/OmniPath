@@ -585,15 +585,11 @@ private fun MainActivity.buildEmergencyChips(d: EmergencyChipData) {
 // tree (order, labels, to-build branches, the frozen obstetrics list); the database
 // supplies only the topic membership, through BrowseSpec specialty/subspecialty/ageGroup.
 
-/** A 2-per-row icon+name button, mirroring mainCatButton but with no counts (Ahmed). */
-internal fun MainActivity.specialtyButton(label: String, glyph: String, action: () -> Unit): View {
+/** A 2-per-row text-only button, mirroring mainCatButton but with no counts (Ahmed). */
+internal fun MainActivity.specialtyButton(label: String, action: () -> Unit): View {
     val base = primary()
     val fill = blend(base, bg(), 0.38f)
     val sb = android.text.SpannableStringBuilder()
-    val glyphStart = sb.length
-    sb.append(glyph)
-    sb.setSpan(android.text.style.RelativeSizeSpan(1.9f), glyphStart, sb.length, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
-    sb.append("\n")
     val labelStart = sb.length
     sb.append(label)
     sb.setSpan(android.text.style.StyleSpan(Typeface.BOLD), labelStart, sb.length, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
@@ -605,7 +601,7 @@ internal fun MainActivity.specialtyButton(label: String, glyph: String, action: 
         setTextColor(onColor(fill))
         setLineSpacing(0f, 1.1f)
         setPadding(dp(9), dp(12), dp(9), dp(12))
-        minHeight = dp(104)
+        minHeight = dp(88)
         background = roundedBtn(fill, blend(lineColor(), base, 0.35f), 17, 1)
         elevation = dp(1).toFloat()
         isClickable = true
@@ -759,7 +755,7 @@ private fun MainActivity.buildSpecialtyHome(taxonomy: SpecialtyTaxonomy) {
     homeSection.addView(
         specialtyButtonGrid(
             taxonomy.mainSpecialties.map { spec ->
-                specialtyButton(spec.label, specialtyGlyph(spec.id)) {
+                specialtyButton(spec.label) {
                     kbSpecialty = spec.id
                     kbSubspecialty = null
                     clearStaleAgeFilter()
@@ -778,7 +774,7 @@ private fun MainActivity.buildSpecialtyHome(taxonomy: SpecialtyTaxonomy) {
     val standaloneButtons = ArrayList<View>()
     taxonomy.standalone.forEach { sub ->
         standaloneButtons.add(
-            specialtyButton(sub.label, specialtyGlyph(sub.id)) {
+            specialtyButton(sub.label) {
                 selectSpecialtyBranch(SpecialtyTaxonomy.CROSS_CUTTING_ID, sub.id)
             }
         )
@@ -808,7 +804,7 @@ private fun MainActivity.buildSpecialtyLevel(taxonomy: SpecialtyTaxonomy, specia
     branchSection.addView(
         specialtyButtonGrid(
             taxonomy.branchesOf(specialty.id).map { sub ->
-                specialtyButton(sub.label, branchGlyph(taxonomy, sub.id)) {
+                specialtyButton(sub.label) {
                     selectSpecialtyBranch(specialty.id, sub.id)
                 }
             }
