@@ -35,3 +35,10 @@ contact-sheet.svg regenerated for these 16 entries.
 Full 50-icon QA at 20/24/32dp, light/dark, 2-second unlabelled recognition,
 neighbour collisions — runs once Yamamoto's 17 land in the same system.
 Do not merge before that PASS.
+
+## Two-colour structure (Ahmed, Goti 13 2026-12-17)
+Teach Me Surgery style: primary navy #173a5e silhouette + ONE accent detail
+in teal #0e9f8a per icon (head / sprout / strap / sparkle / face / droplet /
+badge / belly / ovary dots / target / pills / speech bubble). Silhouette
+still reads if accent is removed; accent only marks the differentiator.
+Other tranches should adopt the same two colours for a coherent set.
