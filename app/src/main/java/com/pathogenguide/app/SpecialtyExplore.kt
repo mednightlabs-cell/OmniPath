@@ -16,7 +16,7 @@ import org.json.JSONObject
  * merged facet surface — the overlay layer is invisible to the plain `facet` view) and
  * `ageGroup`, which is derived from the kind='age' facets.
  */
-internal enum class AgeGroup {
+enum class AgeGroup {
     ADULT_ONLY, PAEDIATRIC_ONLY, SHARED;
 
     /** The id used in the database age-group derivation and in the demo spec. */
@@ -74,7 +74,7 @@ internal fun ageGroupFromTags(tags: String): AgeGroup? {
 }
 
 /** One sub-specialty (branch) of the taxonomy: live branches list topics, to-build ones do not. */
-internal data class Subspecialty(
+data class Subspecialty(
     val id: String,
     val label: String,
     val ord: Int,
@@ -87,7 +87,7 @@ internal data class Subspecialty(
 )
 
 /** One top-level specialty of the taxonomy. */
-internal data class Specialty(
+data class Specialty(
     val id: String,
     val label: String,
     val ord: Int,
@@ -101,7 +101,7 @@ internal data class Specialty(
  * that specialty navigation is unavailable instead of crashing), and `ord` falls back to
  * file order.
  */
-internal data class SpecialtyTaxonomy(
+data class SpecialtyTaxonomy(
     val specialties: List<Specialty>,
     /** Branches with no topics yet, keyed by the specialty they belong to. */
     val toBuildBySpecialty: Map<String, List<Subspecialty>>,
