@@ -59,10 +59,20 @@ TYPE_LABEL = {'bacteriology': 'Bacterium', 'virology': 'Virus', 'mycology': 'Fun
 
 ENT = collections.OrderedDict()      # id -> dict
 EDGES = {}                           # (src, rel, dst) -> {how, note}
+RECORD_ID_MAP = collections.defaultdict(set)  # source record id -> {entity ids} (v60 cross-link retargets; see load_v60_part_b)
 INV = {'CAUSES': 'CAUSED_BY', 'CAUSED_BY': 'CAUSES', 'TREATS': 'TREATED_BY', 'TREATED_BY': 'TREATS',
        'ACTIVE_AGAINST': 'TREATED_WITH', 'TREATED_WITH': 'ACTIVE_AGAINST', 'MEMBER_OF': 'HAS_MEMBER', 'HAS_MEMBER': 'MEMBER_OF',
        'INTERACTS_WITH': 'INTERACTS_WITH', 'MENTIONS': 'MENTIONED_IN', 'MENTIONED_IN': 'MENTIONS'}
 RANK = {'structured': 3, 'indication': 2, 'mention': 1}
+# Auto-linker overlap priority (same order as the ambiguous-alias rule in
+# build_linker): when a V60 condition alias is the longest match at a span
+# start, a drug/class alias at the same start keeps its link instead. The
+# care path derives dosing from DRG/CLS refs, so a new condition alias must
+# not shadow a drug alias (v60 Phase 1: 'levonorgestrel' inside
+# 'levonorgestrel intrauterine system' kept its DRG link; the condition
+# reading is still reachable by search). The preference applies ONLY to v60
+# aliases: old-vs-old overlaps keep longest-wins.
+LINK_PRIO = {'DRG': 0, 'ORG': 1, 'CON': 2, 'CLS': 3}
 
 def new_entity(eid, typ, name, subtitle='', system='', summary=''):
     e = ENT.setdefault(eid, {'id': eid, 'type': typ, 'name': name, 'subtitle': subtitle, 'system': system, 'summary': summary,
@@ -192,6 +202,183 @@ def paeds_pharm_text(treat):
             if f.get('contraindications'): lines.append('    Contraindications: ' + '; '.join(map(str, f['contraindications'])))
     return '\n'.join(lines), drugs
 
+# ───────────────────────── v60 specialty entries (Phase 1) ─────────────────────────
+# data-src/v60/part-b/*.json: one file per new condition, blocks in stored
+# order. Wired here at the v7 stage (not v11-only): the v11 compat gate
+# requires entity/section/facet/link/path_step view counts to equal the v7
+# counts, so a v60 entity must exist in both stages. The loader creates the
+# entity, its sections (one per block, in stored order) and its perspectives;
+# tools/carepath.py derives its care-path steps from those sections, and
+# tools/specialty_tags.import_v60_blocks() stores attrs.blocks at v11.
+# The 34 must-write scoped-blocks are NOT wired here: their type
+# 'specialty-scoped' is unregistered and their scope vocabulary is a Phase 3
+# registry decision (see the Phase 1 report).
+V60_BLOCK_HEADINGS = {'definition': 'Definition', 'aetiology': 'Aetiology',
+                      'pathophysiology': 'Pathophysiology',
+                      'clinical-features': 'Clinical features',
+                      'investigations': 'Investigations',
+                      'investigation-detail': 'Investigation detail',
+                      'treatment': 'Treatment', 'dosing': 'Dosing',
+                      'procedure': 'Procedure', 'monitoring': 'Monitoring',
+                      'staging': 'Staging', 'red-flags': 'Red flags',
+                      'follow-up': 'Follow-up', 'cross-ref': 'Cross-reference',
+                      'specialty-scoped': 'Specialty view',
+                      'assessment': 'Assessment'}
+# Acronym tokens that actually occur in part-b slugs (verified 2026-12-16):
+# ivf, icsi, hrt, mdt, cfs, me, dna, fit, bia, alcl, pcos, adhd, heeadsss,
+# ttts, copd, pots. Nothing else is upper-cased: a token not in this map is
+# a word, not an acronym.
+V60_ACRONYMS = {'ivf': 'IVF', 'icsi': 'ICSI', 'hrt': 'HRT', 'mdt': 'MDT',
+                'cfs': 'CFS', 'me': 'ME', 'dna': 'DNA', 'fit': 'FIT',
+                'bia': 'BIA', 'alcl': 'ALCL', 'pcos': 'PCOS', 'adhd': 'ADHD',
+                'heeadsss': 'HEEADSSS', 'ttts': 'TTTS', 'copd': 'COPD',
+                'pots': 'PoTS'}
+V60_SMALL_WORDS = {'and', 'in', 'of', 'for', 'at', 'by', 'on', 'to', 'the',
+                   'with', 'from', 'vs', 'or', 'a', 'an', 'per'}
+
+def v60_derive_name(eid):
+    """Display name from a part-b slug: title-case each token, small words
+    lower-case mid-title, acronym tokens from V60_ACRONYMS. 'me-cfs' renders
+    ME/CFS, 'bia-alcl' renders BIA-ALCL. Verified: no duplicate derived
+    names within part-b, and the only old-catalogue name collision is
+    CON:premature-ovarian-insufficiency (excluded, see load_v60_part_b)."""
+    toks = eid[4:].split('-')
+    out = []
+    for i, t in enumerate(toks):
+        if t in V60_ACRONYMS: out.append(V60_ACRONYMS[t])
+        elif t.isdigit(): out.append(t)
+        elif i > 0 and t in V60_SMALL_WORDS: out.append(t)
+        else: out.append(t[:1].upper() + t[1:])
+    return ' '.join(out).replace(' ME CFS ', ' ME/CFS ').replace(' BIA ALCL', ' BIA-ALCL')
+
+def load_v60_part_b():
+    """Create the 489 part-b entities (minus the one id collision, which is
+    excluded, never merged). Called from load_conditions() after the
+    paediatric pass and BEFORE the age/system_label facet derivation, so
+    v60 entities get age facets + system_label from the same code.
+    Cross-links resolve in a second pass, after every part-b entity exists:
+    CON: ids directly, source record ids via RECORD_ID_MAP. Source files are
+    never rewritten; resolutions are recorded in REPORT['v60']."""
+    import specialty_tags as st
+    pdir = os.path.join(SRC, 'v60', 'part-b')
+    rep = {'files': 0, 'wired': 0, 'id_collisions': [], 'blocks': 0,
+           'cross_links': {'total': 0, 'resolved_con': 0, 'resolved_record': 0,
+                           'unresolved': [], 'record_id_retargets': []},
+           'validation_problems': []}
+    REPORT['v60'] = rep
+    if not os.path.isdir(pdir):
+        rep['validation_problems'].append(f'part-b directory missing: {pdir}')
+        return
+    # New k_system per v60 subspecialty, from the taxonomy (single source of
+    # truth; the taxonomy edit gives each live subspecialty systems: [own
+    # id]). A subspecialty whose systems list is still empty falls back to
+    # its own id, so the build keeps working if the taxonomy edit reverts.
+    tax = json.load(open(os.path.join(SRC, 'specialty_taxonomy.json'), encoding='utf-8'))
+    for spec in tax['specialties']:
+        for sub in spec['subspecialties']:
+            for sid in sub.get('systems') or [sub['id']]:
+                SYSTEMS.setdefault(sid, sub['label'])
+    files = sorted(glob.glob(os.path.join(pdir, '*.json')))
+    rep['files'] = len(files)
+    docs = []
+    for p in files:
+        d = json.load(open(p, encoding='utf-8'))
+        docs.append(d)
+        probs = st.validate_blocks({d['id']: d.get('blocks', [])})
+        if probs: rep['validation_problems'].extend(probs)
+        if d['id'] in ENT:
+            # One entity per disease (§4.1): the id already exists in the old
+            # catalogue, so this draft is NOT merged into it and NOT renamed
+            # here — that is Soi Fon's duplicate-matching decision (due
+            # 2026-12-20) / Ahmed's. The build continues with the rest.
+            rep['id_collisions'].append({'id': d['id'],
+                                         'existing_name': ENT[d['id']]['name'],
+                                         'part_b_name': v60_derive_name(d['id']),
+                                         'subspecialty': d.get('subspecialty'),
+                                         'age_group': d.get('age_group')})
+            continue
+        name = v60_derive_name(d['id'])
+        sub = d.get('subspecialty')
+        assert sub, f"{d['id']}: no subspecialty"
+        e = new_entity(d['id'], 'CON', name, '', sub, '')
+        e['systems'] = [sub]
+        e['_v60'] = True
+        e['_keys'] = key_set(name)
+        e['_core'] = core_tokens(name)
+        age = d.get('age_group')
+        if age == 'adult': persps = [('adult', 'Adult')]
+        elif age == 'paediatric': persps = [('paeds', 'Paediatric')]
+        elif age == 'shared': persps = [('adult', 'Adult'), ('paeds', 'Paediatric')]
+        else: raise ValueError(f"{d['id']}: unknown age_group {age!r}")
+        for pk, lab in persps: e['persp'][pk] = lab
+        # Sidecar for carepath provenance: (heading, body, sources) per block,
+        # in stored order. Shared entries carry the same blocks under both
+        # perspectives; the sidecar is keyed by heading, not perspective.
+        e['_v60_blocks'] = []
+        def_body = ''
+        for b in d.get('blocks', []):
+            heading = V60_BLOCK_HEADINGS[b['type']]
+            body = (b.get('body') or '').strip()
+            if b['type'] == 'definition': def_body = body
+            e['_v60_blocks'].append({'heading': heading, 'body': body,
+                                     'sources': list(b.get('sources') or [])})
+            for pk, _lab in persps:
+                add_section(d['id'], pk, heading, body)
+            rep['blocks'] += 1
+        if not e['summary']: e['summary'] = first_sentence(def_body)
+        add_alias(d['id'], name, 'name'); add_alias(d['id'], strip_paren(name), 'name')
+        rep['wired'] += 1
+    # Second pass: cross-links, after every part-b entity exists.
+    for d in docs:
+        eid = d['id']
+        if eid not in ENT or not ENT[eid].get('_v60'): continue
+        for target in d.get('cross_links') or []:
+            rep['cross_links']['total'] += 1
+            if target in ENT:
+                add_edge(eid, 'MENTIONS', target, 'structured', 'v60 cross-link')
+                rep['cross_links']['resolved_con'] += 1
+            elif target in RECORD_ID_MAP and len(RECORD_ID_MAP[target]) == 1:
+                resolved = next(iter(RECORD_ID_MAP[target]))
+                add_edge(eid, 'MENTIONS', resolved, 'structured', 'v60 cross-link')
+                rep['cross_links']['resolved_record'] += 1
+                rep['cross_links']['record_id_retargets'].append(
+                    {'source': eid, 'record_id': target, 'entity_id': resolved,
+                     'entity_name': ENT[resolved]['name']})
+            else:
+                rep['cross_links']['unresolved'].append(
+                    {'source': eid, 'target': target,
+                     'reason': 'ambiguous record id' if target in RECORD_ID_MAP else 'unknown id'})
+    # Fetal-family fold cross-links: scoped-fold files name the host entity
+    # directly (CON: id) and carry cross_links; wire them as MENTIONS edges
+    # the same way part-b cross-links are wired, after every entity exists.
+    # Counted separately so the part-b cross-link totals stay comparable.
+    fdir = os.path.join(SRC, 'v60', 'fetal-family-folds')
+    fold_links = {'total': 0, 'resolved_con': 0, 'resolved_record': 0,
+                  'unresolved': []}
+    rep['fold_cross_links'] = fold_links
+    if os.path.isdir(fdir):
+        for p in sorted(glob.glob(os.path.join(fdir, '*.json'))):
+            fdoc = json.load(open(p, encoding='utf-8'))
+            feid = fdoc.get('entity_id')
+            if not feid or feid not in ENT:
+                continue
+            for target in fdoc.get('cross_links') or []:
+                fold_links['total'] += 1
+                if target in ENT:
+                    add_edge(feid, 'MENTIONS', target, 'structured',
+                             'v60 fold cross-link')
+                    fold_links['resolved_con'] += 1
+                elif target in RECORD_ID_MAP and len(RECORD_ID_MAP[target]) == 1:
+                    resolved = next(iter(RECORD_ID_MAP[target]))
+                    add_edge(feid, 'MENTIONS', resolved, 'structured',
+                             'v60 fold cross-link')
+                    fold_links['resolved_record'] += 1
+                else:
+                    fold_links['unresolved'].append(
+                        {'source': feid, 'target': target,
+                         'reason': 'ambiguous record id'
+                         if target in RECORD_ID_MAP else 'unknown id'})
+
 def load_conditions():
     # System files hold both populations; the adult pass reads only adult records.
     # Paediatric records are read by the paediatric pass below, from the same files.
@@ -248,6 +435,11 @@ def load_conditions():
                 p = p.strip()
                 if re.fullmatch(r'[A-Z][A-Za-z0-9\-/]{1,9}', p) and sum(c.isupper() or c.isdigit() for c in p) >= 2: add_alias(eid, p, 'abbr', cs=True)
                 elif len(p.split()) >= 2 and len(p) >= 10: add_alias(eid, p, 'synonym')
+        # v60 cross-link retargets: every source record id -> its entity.
+        # A set, not a single id: the same record id can occur in both
+        # populations; a retarget resolves only when the set has one entity.
+        for r in rs:
+            if r.get('id'): RECORD_ID_MAP[r['id']].add(eid)
     REPORT['counts']['adult_records'] = len(uniq)
     # ── paediatrics: same system files, tagged population="paediatric".
     # Clean JSON source — no repair step. A record without id/name fails loudly.
@@ -311,6 +503,9 @@ def load_conditions():
         for p in parens(r0['name']):
             p = p.strip()
             if re.fullmatch(r'[A-Z][A-Za-z0-9\-/]{1,9}', p) and sum(c.isupper() or c.isdigit() for c in p) >= 2: add_alias(e['id'], p, 'abbr', cs=True)
+        # v60 cross-link retargets (see adult pass): record id -> entity.
+        for r in rs:
+            if r.get('id'): RECORD_ID_MAP[r['id']].add(e['id'])
         for i, r in enumerate(rs):
             pk = 'paeds' if i == 0 else f'paeds-{r["_sid"]}'
             while pk in e['persp']: pk += 'x'
@@ -338,6 +533,9 @@ def load_conditions():
             for kind, vals in (r.get('filters') or {}).items():
                 for v in vals or []: e['facets'].append((kind, v))
             if not e['summary']: e['summary'] = first_sentence(r.get('pathogenesis'))
+    # v60 part-b entries: after both old passes (RECORD_ID_MAP complete),
+    # before age/system_label derivation so v60 entities get those facets.
+    load_v60_part_b()
     for e in ENT.values():
         if e['type'] != 'CON': continue
         if any(k.startswith('adult') for k in e['persp']):
@@ -605,6 +803,7 @@ def link_text(text, self_id=None, allow=None):
         cands = index.get(toks[i][0].lower())
         hit = None
         if cands:
+            matches = []
             for tokens, cs, eid in cands:
                 n = len(tokens)
                 if i + n > len(toks): continue
@@ -612,7 +811,27 @@ def link_text(text, self_id=None, allow=None):
                 if (tuple(seg) if cs else tuple(x.lower() for x in seg)) != tokens: continue
                 if any(not GAP.match(text[toks[i + k][2]:toks[i + k + 1][1]]) for k in range(n - 1)): continue
                 if allow is not None and eid.split(':')[0] not in allow: continue
-                hit = (n, eid); break
+                matches.append((n, eid))
+            if matches:
+                # Longest match wins — EXCEPT when the longest match is a
+                # v60 condition alias shadowing a drug/class alias at the
+                # same span: then the drug/class keeps its link (LINK_PRIO),
+                # so the care path keeps its dose child (v60 Phase 1:
+                # 'levonorgestrel' inside 'levonorgestrel intrauterine
+                # system'). Old-vs-old overlaps keep longest-wins (baseline
+                # behaviour): a uniform type preference would re-link
+                # organism names inside condition names across the old
+                # catalogue (77 path trees changed in the first attempt).
+                longest = max(matches, key=lambda m: m[0])
+                if ENT.get(longest[1], {}).get('_v60'):
+                    drugs = [m for m in matches
+                             if m[1].split(':')[0] in ('DRG', 'CLS')]
+                    if drugs:
+                        hit = min(drugs, key=lambda m: (LINK_PRIO[m[1].split(':')[0]], -m[0]))
+                    else:
+                        hit = longest
+                else:
+                    hit = longest
         if hit:
             n, eid = hit
             if eid != self_id and eid not in seen:

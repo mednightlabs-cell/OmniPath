@@ -393,6 +393,45 @@ class MindStagesTest {
         assertTrue(management.branches.last().body.contains("Drain the collection"))
     }
 
+    @Test fun `red flags lane is first and flagged as caution`() {
+        // v60 Phase 2: the Red flags group (path_attr 'group', shipped to
+        // the v11 DB by build_v11) is the caution lane inside Clinical
+        // assessment — first lane, warning tint + ⚠ header.
+        val steps = listOf(
+            step(1, null, "phase", "Presentation"),
+            step(2, 1, "step", "Fever", "High fever", domain = "clinical"),
+            step(3, 1, "step", "Sudden severe pain", "Needs urgent review", domain = "clinical")
+        )
+        val attrs = mapOf(
+            2L to listOf(KnowledgeDb.PathAttr(2L, "group", "Clinical features")),
+            3L to listOf(KnowledgeDb.PathAttr(3L, "group", "Red flags"))
+        )
+        val pat = buildMindStages(model(steps, attrs = attrs)).single { it.kind == "pat" }
+        assertEquals("Red flags", pat.branches.first().label)
+        assertTrue(pat.branches.first().warn)
+        assertEquals("Clinical features", pat.branches.last().label)
+        assertFalse(pat.branches.last().warn)
+        val redFlagLabels = pat.branches.first().subs.map { it.label }
+        assertTrue(redFlagLabels.any { it.contains("Sudden severe pain") })
+        assertTrue(pat.branches.last().subs.none { it.label.contains("Sudden severe pain") })
+    }
+
+    @Test fun `without group attrs there is no red flags lane`() {
+        // Documents the data contract: the loader groups Presentation steps
+        // by path_attr 'group'. When the attr is missing (the pre-Phase-2
+        // shipped state — build_v11 never copied path_attr), every step
+        // falls into the Clinical features lane and the caution lane does
+        // not exist. build_v11 now copies 'group' for v60 steps.
+        val steps = listOf(
+            step(1, null, "phase", "Presentation"),
+            step(2, 1, "step", "Fever", "High fever", domain = "clinical"),
+            step(3, 1, "step", "Sudden severe pain", "Needs urgent review", domain = "clinical")
+        )
+        val pat = buildMindStages(model(steps)).single { it.kind == "pat" }
+        assertEquals(listOf("Clinical features"), pat.branches.map { it.label })
+        assertFalse(pat.branches.single().warn)
+    }
+
     @Test fun `immediate lane first and cautions last in management`() {
         val steps = listOf(
             step(1, null, "phase", "Treat"),

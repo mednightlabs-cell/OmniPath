@@ -52,10 +52,13 @@ Imported by tools/build_v11.py: apply_tagging(), register_block_types(),
 run_specialty_queries(), validate_blocks_in_db(), SPECIALTY_QUERIES.
 """
 import argparse
+import glob
 import json
 import os
 import sqlite3
 import sys
+
+from kb_common import mnorm, strip_paren
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, '..'))
@@ -147,6 +150,16 @@ BLOCK_TYPES = {
         'fields': {'ref': 'text', 'relation': 'text'},
         'description': 'Pointer to a related entity (e.g. the other half of a split pair). ref is the entity id; body is one line.',
     },
+    'specialty-scoped': {
+        'label': 'Specialty view',
+        'fields': {'subspecialty': 'text'},
+        'description': 'Specialty-angle block on an existing catalogue entity (Phase 0b must-write-34). One prose unit as authored and QA\'d: it may cover definition, assessment and management together, so it is NOT split into typed blocks — the multi-aspect prose is the defined shape, and a future update may split it into typed blocks instead. scope is the parent specialty; fields.subspecialty names the branch (the authored scope_specialty, or a to-build branch whose parent is the scope).',
+    },
+    'assessment': {
+        'label': 'Assessment',
+        'fields': {'subspecialty': 'text'},
+        'description': 'Assessment overview: definition plus assessment approach as one prose unit (folded pathway / duplicate-handling content whose draft definition, aetiology and clinical-features were condensed into this block). scope is the parent specialty; fields.subspecialty names the branch.',
+    },
 }
 BLOCK_SCOPES_CORE = 'core'
 BLOCK_REVIEW_VALUES = ('verified', 'needs-review')
@@ -188,6 +201,33 @@ SPECIALTY_QUERIES = [
 def load_taxonomy(path=TAXONOMY_PATH):
     with open(path, encoding='utf-8') as f:
         return json.load(f)
+
+
+def v60_part_b_dir(taxonomy_path=TAXONOMY_PATH):
+    """data-src/v60/part-b/, located as a sibling of the taxonomy file so a
+    relocated data-src still resolves. Missing dir -> None (the v60 helpers
+    then report zero, and the build fails loudly elsewhere if it expected
+    part-b to exist)."""
+    pdir = os.path.join(os.path.dirname(os.path.abspath(taxonomy_path)),
+                        'v60', 'part-b')
+    return pdir if os.path.isdir(pdir) else None
+
+
+def v60_obstetrics_ids(taxonomy_path=TAXONOMY_PATH):
+    """Part-b ids whose subspecialty is 'obstetrics': the new conditions
+    that must carry the obstetrics subspecialty facet (their system is the
+    obstetrics subspecialty id). Tolerates a missing part-b dir (empty set)
+    so taxonomy checks against a pre-v60 tree keep working."""
+    pdir = v60_part_b_dir(taxonomy_path)
+    if pdir is None:
+        return set()
+    out = set()
+    for p in glob.glob(os.path.join(pdir, '*.json')):
+        with open(p, encoding='utf-8') as f:
+            doc = json.load(f)
+        if doc.get('subspecialty') == 'obstetrics':
+            out.add(doc['id'])
+    return out
 
 
 def _subspecialties(tax):
@@ -392,20 +432,32 @@ def apply_tagging(d, pack_seq, taxonomy_path=TAXONOMY_PATH, v7_path=DEFAULT_V7,
         if not fatal:
             return {'gate_problems': [msg]}
         return None  # unreachable (fail exits), keeps linters honest
-    # obstetrics gate: the frozen list + cross-tags must tag exactly the
-    # entities the taxonomy names (28 frozen + 4 cross-tags = 32)
+    # obstetrics gate: the frozen list + cross-tags + the v60 obstetrics
+    # entries (new conditions whose system is the obstetrics subspecialty)
+    # must tag exactly the entities the taxonomy + part-b name. The frozen
+    # list itself is never extended: v60 entries are counted separately so
+    # the 28 stays the 28.
     frozen = [x for s in tax['specialties'] for sub in s['subspecialties']
               if sub['id'] == 'obstetrics' for x in sub.get('entities', [])]
     cross_n = len([t for t in tax.get('cross_tags', [])
                    if t['subspecialty'] == 'obstetrics'])
+    v60_ob = v60_obstetrics_ids(taxonomy_path)
     obstetrics = [e for e, t in tags.items() if 'obstetrics' in t['subspecialties']]
-    cross_tagged = [e for e in obstetrics if e not in set(frozen)]
-    if len(obstetrics) != len(frozen) + cross_n or len(cross_tagged) != cross_n:
+    # Cross-tagged means "obstetrics facet from a cross-tag, not from the
+    # frozen list and not from a v60 system" — the v60 obstetrics entries
+    # are not frozen, so they must be excluded here or the count is 16.
+    cross_tagged = [e for e in obstetrics
+                    if e not in set(frozen) and e not in v60_ob]
+    v60_tagged = [e for e in obstetrics if e in v60_ob]
+    if (len(obstetrics) != len(frozen) + cross_n + len(v60_ob)
+            or len(cross_tagged) != cross_n or len(v60_tagged) != len(v60_ob)):
         msg = fail('obstetrics gate failed: %d entities carry the '
-                   'obstetrics facet (expected %d = %d frozen + %d cross-tags), '
-                   '%d of them cross-tagged (expected %d)'
-                   % (len(obstetrics), len(frozen) + cross_n, len(frozen), cross_n,
-                      len(cross_tagged), cross_n))
+                   'obstetrics facet (expected %d = %d frozen + %d cross-tags '
+                   '+ %d v60), %d of them cross-tagged (expected %d), '
+                   '%d of them v60 (expected %d)'
+                   % (len(obstetrics), len(frozen) + cross_n + len(v60_ob),
+                      len(frozen), cross_n, len(v60_ob),
+                      len(cross_tagged), cross_n, len(v60_tagged), len(v60_ob)))
         if not fatal:
             report['gate_problems'] = [msg]
             return report
@@ -443,6 +495,7 @@ def apply_tagging(d, pack_seq, taxonomy_path=TAXONOMY_PATH, v7_path=DEFAULT_V7,
     report['o_facet_rows'] = rows
     report['obstetrics_entities'] = len(obstetrics)
     report['obstetrics_cross_tagged'] = len(cross_tagged)
+    report['obstetrics_v60'] = len(v60_tagged)
     report['gate_problems'] = []
     return report
 
@@ -590,6 +643,300 @@ def validate_blocks_in_db(d):
             'problems': problems}
 
 
+def import_v60_blocks(d, pack_seq, taxonomy_path=TAXONOMY_PATH):
+    """Store each wired v60 entity's blocks in k_entity.attrs (final plan
+    §4.2: blocks in stored order, rendered by type). Reads the part-b files,
+    validates them with validate_blocks (any problem fails the build with
+    ValueError), and writes canonical JSON {"blocks": [...]} (sort_keys,
+    compact separators, ensure_ascii=False) — deterministic, so the content
+    hash is stable across runs. An entity counts as wired only when its
+    k_entity.system_code equals the part-b file's subspecialty: the
+    id-collision draft (old entity, old system) is therefore never given the
+    draft's blocks, and a part-b id missing from k_entity is skipped with a
+    reason recorded. Idempotent: re-running a build rewrites identical attrs
+    (existing attrs keys are preserved; only 'blocks' is set)."""
+    pdir = v60_part_b_dir(taxonomy_path)
+    if pdir is None:
+        return {'entities_with_blocks': 0, 'blocks_stored': 0, 'skipped': [],
+                'problems': ['part-b directory missing']}
+    docs = {}
+    for p in sorted(glob.glob(os.path.join(pdir, '*.json'))):
+        with open(p, encoding='utf-8') as f:
+            doc = json.load(f)
+        docs[doc['id']] = doc
+    problems = validate_blocks({eid: doc.get('blocks', [])
+                                for eid, doc in docs.items()})
+    if problems:
+        raise ValueError('v60 part-b blocks failed validation:\n  '
+                         + '\n  '.join(problems[:40]))
+    wired, skipped, stored = 0, [], 0
+    for eid in sorted(docs):
+        doc = docs[eid]
+        row = d.execute('SELECT system_code, attrs FROM k_entity '
+                        'WHERE entity_id = ?', (eid,)).fetchone()
+        if row is None:
+            skipped.append({'id': eid, 'reason': 'not in k_entity'})
+            continue
+        if row[0] != doc.get('subspecialty'):
+            skipped.append({'id': eid,
+                            'reason': 'k_entity.system_code %r != part-b '
+                                      'subspecialty %r (id collision: draft '
+                                      'excluded)' % (row[0], doc.get('subspecialty'))})
+            continue
+        try:
+            existing = json.loads(row[1]) if row[1] not in (None, '', '{}') else {}
+        except ValueError:
+            existing = {}
+        if not isinstance(existing, dict):
+            existing = {}
+        existing['blocks'] = doc.get('blocks', [])
+        d.execute('UPDATE k_entity SET attrs = ? WHERE entity_id = ?',
+                  (json.dumps(existing, sort_keys=True, separators=(',', ':'),
+                              ensure_ascii=False), eid))
+        wired += 1
+        stored += len(doc.get('blocks', []))
+    return {'entities_with_blocks': wired, 'blocks_stored': stored,
+            'skipped': skipped, 'problems': []}
+
+
+# ── Phase 3: scoped blocks on existing catalogue entities ──────────────────
+# Sources (all under data-src/v60/): must-write-34/*.scoped-blocks.json,
+# duplicate-handling/*.scoped-blocks.json, pathway-fold-11-12/*.assessment.json,
+# canonical-pairs-cross-refs.json.
+#
+# Scope vocabulary (final plan §4.2 rule 2: scope is core or a specialty/age):
+# the scoped files carry scope 'specialty' (invalid) plus a branch id. The
+# loader normalizes scope to the branch's PARENT specialty and keeps the
+# branch in fields.subspecialty, so to-build branches (general-surgery,
+# cardiothoracic-surgery) wire now and can promote to scope when they go
+# live. The 34 bodies are multi-aspect prose by design (see the
+# 'specialty-scoped' registry entry): they are NOT re-drafted into typed
+# blocks. Wiring is build-pipeline only (into k_entity.attrs at v11, like
+# import_v60_blocks): data-src/json is untouched, source files stay as
+# authored. No v7 sections are created for these blocks: the host entities
+# already have their own sections, and a second section with the same
+# heading would collide; the blocks render from the registry (Phase 2/4).
+_V60_SCOPED_DIRS = ('must-write-34', 'duplicate-handling', 'pathway-fold-11-12',
+                    'fetal-family-folds')
+# duplicate-handling files carry no scope_specialty: branch per host, from
+# the duplicate-handling README mapping table (reproductive-endocrinology /
+# fetal-medicine / urogynaecology / family-planning as the draft's branch).
+_DUPLICATE_HANDLING_BRANCH = {
+    'EXP3-ovarian-hyperstimulation-syndrome': 'reproductive-endocrinology',
+    'V45-fetal-growth-restriction': 'fetal-medicine',
+    'V45-menopause': 'family-planning',
+    'V45-oligohydramnios': 'fetal-medicine',
+    'V45-pelvic-organ-prolapse': 'urogynaecology',
+    'V45-polyhydramnios': 'fetal-medicine',
+    'V45-recurrent-miscarriage': 'reproductive-endocrinology',
+    'V45-stress-urinary-incontinence': 'urogynaecology',
+    'V47-overactive-bladder': 'urogynaecology',
+    'V47-urge-urinary-incontinence': 'urogynaecology',
+}
+# pathway-fold files carry no scope_specialty either: all five fold the
+# amenorrhoea / infertility pathways, i.e. reproductive-endocrinology.
+_PATHWAY_FOLD_BRANCH = 'reproductive-endocrinology'
+# fetal-family fold files name the host entity directly (CON: id, not a
+# source record id) and carry no scope_specialty: branch per host. The
+# vasomotor fold keeps the same branch as the host's duplicate-handling
+# blocks (family-planning, per the duplicate-handling README mapping);
+# Soi Fon's host decision 2026-12-17 keeps the host CON:menopause.
+_FETAL_FAMILY_FOLD_BRANCH = {
+    'CON:menopause': 'family-planning',
+}
+# must-write-34 scope override (must-write-34 README, QA-confirmed scope,
+# superseding the file's worklist bucket): labial adhesions is Paediatric &
+# Adolescent Gynaecology primary / Paediatric Surgery secondary;
+# general-surgery is the worklist bucket only. PAG has no branch id yet, so
+# the block scopes to obstetrics-gynaecology with the live secondary branch
+# in fields.subspecialty.
+_LABIAL_ADHESIONS_SCOPE = ('obstetrics-gynaecology', 'paediatric-surgery')
+
+
+def _scoped_parent_specialty(tax, branch):
+    """Parent top-level specialty of a branch id (live subspecialty, or a
+    to-build branch from missing_subspecialties). None if unknown."""
+    for spec in tax['specialties']:
+        for sub in spec.get('subspecialties', []):
+            if sub['id'] == branch:
+                return spec['id']
+    for m in tax.get('missing_subspecialties', []):
+        if m['id'] == branch:
+            return m['specialty']
+    return None
+
+
+def _resolve_record_host(d, src_dir, record_id, source_file, entity_name):
+    """Map a source record id to its k_entity CON: id. Verifies the record
+    exists in the named source file (or any data-src/json file), its name
+    matches the file's entity_name, and the normalized name maps to exactly
+    one CON row (drug-class rows may share the name — they are excluded).
+    Returns (entity_id, reason-or-None)."""
+    files = ([os.path.join(src_dir, 'json', os.path.basename(source_file))]
+             if source_file else
+             sorted(glob.glob(os.path.join(src_dir, 'json', '*.json'))))
+    if record_id.startswith('CON:'):
+        # A CON: id is already a k_entity id (fetal-family fold files name
+        # the host entity directly, not a source record). Verify it exists
+        # and the name matches the file's entity_name when given.
+        row = d.execute("SELECT entity_id, canonical_name FROM k_entity "
+                        "WHERE entity_id = ? AND type = 'CON'",
+                        (record_id,)).fetchone()
+        if row is None:
+            return None, 'entity %s not in k_entity' % record_id
+        if entity_name is not None and (mnorm(strip_paren(row[1] or ''))
+                                        != mnorm(strip_paren(entity_name))):
+            return None, ('entity %s name %r != file entity_name %r'
+                          % (record_id, row[1], entity_name))
+        return record_id, None
+    found = None
+    for jf in files:
+        if not os.path.isfile(jf):
+            continue
+        with open(jf, encoding='utf-8') as f:
+            records = json.load(f)
+        for r in records:
+            if r.get('id') == record_id:
+                found = (jf, r)
+    if found is None:
+        return None, 'record %s not found in %s' % (
+            record_id, source_file or 'data-src/json')
+    _jf, r = found
+    if entity_name is not None and (mnorm(strip_paren(r.get('name') or ''))
+                                    != mnorm(strip_paren(entity_name))):
+        return None, ('record %s name %r != file entity_name %r'
+                      % (record_id, r.get('name'), entity_name))
+    key = mnorm(strip_paren(r.get('name') or ''))
+    # Conditions only: drug-class rows (e.g. CLS:overactive-bladder) share
+    # condition names, so the lookup must not see them.
+    rows = d.execute("SELECT entity_id, canonical_name FROM k_entity "
+                     "WHERE type = 'CON'").fetchall()
+    hits = [eid for eid, cn in rows if mnorm(strip_paren(cn)) == key]
+    if len(hits) != 1:
+        return None, ('record %s name %r maps to %d k_entity rows: %s'
+                      % (record_id, r.get('name'), len(hits), hits))
+    return hits[0], None
+
+
+def import_v60_scoped_blocks(d, pack_seq, taxonomy_path=TAXONOMY_PATH):
+    """Store the Phase 3 scoped blocks on existing catalogue entities in
+    k_entity.attrs. Reads the four scoped-block dirs plus the authored
+    canonical-pairs cross-refs, normalizes scope (see above), validates the
+    normalized blocks with validate_blocks (any problem fails the build with
+    ValueError), and appends them to each host's attrs.blocks (existing attrs
+    keys preserved; nothing overwritten). A host that cannot be resolved is
+    skipped with a reason recorded; the build gate requires zero skips.
+    Idempotent: re-running a build rewrites identical attrs."""
+    tax = load_taxonomy(taxonomy_path)
+    src_dir = os.path.dirname(os.path.abspath(taxonomy_path))
+    v60_dir = os.path.join(src_dir, 'v60')
+    jobs = []  # (host_entity_id, [normalized blocks], provenance)
+    skipped = []
+    # 1. scoped-block files: host identified by source record id.
+    for sub in _V60_SCOPED_DIRS:
+        pdir = os.path.join(v60_dir, sub)
+        if not os.path.isdir(pdir):
+            return {'entities_with_blocks': 0, 'blocks_stored': 0, 'skipped': [],
+                    'problems': ['%s directory missing' % sub]}
+        for p in sorted(glob.glob(os.path.join(pdir, '*.json'))):
+            with open(p, encoding='utf-8') as f:
+                doc = json.load(f)
+            rid = doc.get('entity_id')
+            if sub == 'must-write-34':
+                branch = doc.get('scope_specialty')
+            elif sub == 'duplicate-handling':
+                branch = _DUPLICATE_HANDLING_BRANCH.get(rid)
+            elif sub == 'fetal-family-folds':
+                branch = _FETAL_FAMILY_FOLD_BRANCH.get(rid)
+            else:
+                branch = _PATHWAY_FOLD_BRANCH
+            if not branch:
+                skipped.append({'id': rid, 'reason': 'no branch for %s' % sub})
+                continue
+            if rid == 'EXP9-labial-adhesions':
+                scope, branch = _LABIAL_ADHESIONS_SCOPE
+            else:
+                scope = _scoped_parent_specialty(tax, branch)
+            if scope is None:
+                skipped.append({'id': rid,
+                                'reason': 'unknown branch %r' % branch})
+                continue
+            eid, reason = _resolve_record_host(
+                d, src_dir, rid, doc.get('existing_source_file'),
+                doc.get('entity_name'))
+            if eid is None:
+                skipped.append({'id': rid, 'reason': reason})
+                continue
+            normed = []
+            for b in doc.get('blocks', []):
+                nb = dict(b)
+                nb['scope'] = scope
+                fields = dict(b.get('fields') or {})
+                fields['subspecialty'] = branch
+                nb['fields'] = fields
+                normed.append(nb)
+            jobs.append((eid, normed, '%s/%s' % (sub, os.path.basename(p))))
+    # 2. authored canonical-pair cross-ref blocks: host identified by CON: id.
+    pairs_path = os.path.join(v60_dir, 'canonical-pairs-cross-refs.json')
+    if not os.path.isfile(pairs_path):
+        return {'entities_with_blocks': 0, 'blocks_stored': 0, 'skipped': [],
+                'problems': ['canonical-pairs-cross-refs.json missing']}
+    with open(pairs_path, encoding='utf-8') as f:
+        pairs = json.load(f)
+    for item in pairs.get('blocks', []):
+        eid = item['entity_id']
+        row = d.execute('SELECT entity_id FROM k_entity WHERE entity_id = ?',
+                        (eid,)).fetchone()
+        if row is None:
+            skipped.append({'id': eid, 'reason': 'not in k_entity'})
+            continue
+        ref = (item['block'].get('fields') or {}).get('ref')
+        if ref is not None and d.execute(
+                'SELECT entity_id FROM k_entity WHERE entity_id = ?',
+                (ref,)).fetchone() is None:
+            skipped.append({'id': eid, 'reason': 'ref %s not in k_entity' % ref})
+            continue
+        jobs.append((eid, [dict(item['block'])], 'canonical-pairs-cross-refs.json'))
+    # validate the normalized blocks before writing anything
+    by_entity = {}
+    for eid, blocks, _prov in jobs:
+        by_entity.setdefault(eid, []).extend(blocks)
+    problems = validate_blocks(by_entity)
+    if problems:
+        raise ValueError('v60 scoped blocks failed validation:\n  '
+                         + '\n  '.join(problems[:40]))
+    wired, stored = 0, 0
+    for eid in sorted(by_entity):
+        blocks = by_entity[eid]
+        row = d.execute('SELECT attrs FROM k_entity WHERE entity_id = ?',
+                        (eid,)).fetchone()
+        if row is None:
+            skipped.append({'id': eid, 'reason': 'not in k_entity'})
+            continue
+        try:
+            existing = json.loads(row[0]) if row[0] not in (None, '', '{}') else {}
+        except ValueError:
+            existing = {}
+        if not isinstance(existing, dict):
+            existing = {}
+        have = existing.get('blocks') or []
+        # Replace-in-place by block_id (so a re-import rewrites byte-identical
+        # attrs), then append genuinely new blocks.
+        new_by_id = {b.get('block_id'): b for b in blocks}
+        merged = [new_by_id.get(b.get('block_id'), b)
+                  if isinstance(b, dict) else b for b in have]
+        present = {b.get('block_id') for b in merged if isinstance(b, dict)}
+        merged.extend(b for b in blocks if b.get('block_id') not in present)
+        existing['blocks'] = merged
+        d.execute('UPDATE k_entity SET attrs = ? WHERE entity_id = ?',
+                  (json.dumps(existing, sort_keys=True, separators=(',', ':'),
+                              ensure_ascii=False), eid))
+        wired += 1
+        stored += len(blocks)
+    return {'entities_with_blocks': wired, 'blocks_stored': stored,
+            'skipped': skipped, 'problems': []}
+
+
 def run_specialty_queries(d, report, fatal=True):
     """Run the Phase 1 app-query-suite additions against the built v11 DB.
     Returns (results, problems): results maps query name -> rows, problems is
@@ -608,13 +955,23 @@ def run_specialty_queries(d, report, fatal=True):
     if out['con_without_specialty'][0][0] != 0:
         problems.append('%d CON have zero specialties'
                         % out['con_without_specialty'][0][0])
-    if out['obstetrics_subspecialty'][0][0] != report['obstetrics_entities']:
+    # The tagging report may lack obstetrics_entities when apply_tagging
+    # returned early on a gate failure; report that cleanly instead of
+    # crashing on the missing key (the gates in build_v11 refuse to ship).
+    expected_ob = report.get('obstetrics_entities')
+    if expected_ob is None:
+        problems.append('specialty tagging report has no obstetrics_entities '
+                        '(tagging gate failed upstream)')
+    elif out['obstetrics_subspecialty'][0][0] != expected_ob:
         problems.append('obstetrics subspecialty covers %s entities, expected %s '
-                        '(%s frozen + %s cross-tags)'
+                        '(%s frozen + %s cross-tags + %s v60)'
                         % (out['obstetrics_subspecialty'][0][0],
-                           report['obstetrics_entities'],
-                           report['obstetrics_entities'] - report['obstetrics_cross_tagged'],
-                           report['obstetrics_cross_tagged']))
+                           expected_ob,
+                           expected_ob
+                           - report.get('obstetrics_cross_tagged', 0)
+                           - report.get('obstetrics_v60', 0),
+                           report.get('obstetrics_cross_tagged', 0),
+                           report.get('obstetrics_v60', 0)))
     age = dict(out['age_group_totals'])
     expected_age = report['age_group_totals']
     if age != expected_age:

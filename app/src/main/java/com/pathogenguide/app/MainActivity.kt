@@ -578,19 +578,26 @@ class MainActivity : AppCompatActivity() {
     internal fun browseByPath(): String {
         if (emergencyMode) return "$EMERGENCY_FIELD_LABEL · $emergencyAge" +
             (emergencySystem?.takeIf { it != EMERGENCY_SYSTEM_ID }?.let { " · ${systemName(it)}" } ?: "")
-        val age = kbFilters[mainCat]?.get("age")?.firstOrNull()
         val parts = when (mainCat) {
             "DRG" -> listOfNotNull(kbClassName, kbSubclassName)
             "ORG" -> listOfNotNull(
                 pathogenType.takeIf { it != "All" }?.let { typeLabels[it] ?: pretty(it) },
                 category.takeIf { it != "All" }?.let { categoryLabel(it) }
             )
-            else -> listOfNotNull(kbSystem?.let { systemName(it) }, age)
+            // v60 specialty Explore: the path is the specialty tree, not the body system.
+            else -> listOfNotNull(
+                kbSpecialty?.let { specialtyTaxonomy().specialty(it)?.label ?: pretty(it) },
+                kbSubspecialty?.let {
+                    specialtyTaxonomy().subspecialty(it)?.label
+                        ?: specialtyTaxonomy().toBuildBySpecialty.values.flatten().firstOrNull { sub -> sub.id == it }?.label
+                        ?: pretty(it)
+                }
+            )
         }
         return if (parts.isEmpty()) when (mainCat) {
             "DRG" -> "All drug classes"
             "ORG" -> "All organisms"
-            else -> "All systems"
+            else -> "All conditions"
         } else parts.joinToString(" · ")
     }
 
@@ -712,10 +719,26 @@ class MainActivity : AppCompatActivity() {
         val spec = browseSpec()
         val db = knowledge()
         homeSpec = spec
+        // A to-build branch has no topics: the empty card carries the "coming in a later
+        // update" message instead of the generic "no matching results".
+        if (isSpecialtyComingBranch()) {
+            val label = kbSubspecialty?.let {
+                specialtyTaxonomy().subspecialty(it)?.label
+                    ?: specialtyTaxonomy().toBuildBySpecialty.values.flatten().firstOrNull { sub -> sub.id == it }?.label
+                    ?: pretty(it)
+            } ?: ""
+            homeEmptyTitle = "Coming in a later update"
+            homeEmptySubtitle = "$label is in the plan but has no topics yet. It goes live when its first topics are written and checked — nothing is invented to fill it in the meantime."
+        } else {
+            homeEmptyTitle = null
+            homeEmptySubtitle = null
+        }
         homeJob = lifecycleScope.launch {
             if (debounce) delay(SEARCH_DEBOUNCE_MS)
             val (items, total) = withContext(Dispatchers.IO) {
-                if (db == null) Pair(emptyList<HomeItem>(), 0) else Pair(loadHomePage(db, spec, 0), db.count(spec))
+                if (db == null) Pair(emptyList<HomeItem>(), 0)
+                else if (isSpecialtyBranchMode()) loadSpecialtyBranchItems(db)
+                else Pair(loadHomePage(db, spec, 0), db.count(spec))
             }
             homeLoaded = items.size
             homeTotal = total
@@ -723,7 +746,31 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    /**
+     * Loads a specialty branch's topics as three age lists (Adult only, Paediatric only,
+     * Shared), Suggested-first inside each list. A branch holds at most a few hundred topics,
+     * so the three lists load fully on the first page and there is nothing to page in
+     * (see loadMoreCards). A to-build branch has no topics and loads nothing.
+     */
+    internal fun loadSpecialtyBranchItems(db: KnowledgeDb): Pair<List<HomeItem>, Int> {
+        if (isSpecialtyComingBranch()) return Pair(emptyList(), 0)
+        val base = browseSpec()
+        val items = ArrayList<HomeItem>()
+        var total = 0
+        for (group in AGE_GROUPS_IN_ORDER) {
+            val n = db.count(base.copy(ageGroup = group))
+            if (n == 0) continue
+            val rows = db.browse(base.copy(ageGroup = group), n, 0)
+            if (rows.isEmpty()) continue
+            total += rows.size
+            items.add(HomeItem(null, null, group.label))
+            rows.forEach { items.add(HomeItem(null, it)) }
+        }
+        return Pair(items, total)
+    }
+
     internal fun loadMoreCards() {
+        if (isSpecialtyBranchMode()) return // branch lists load fully on the first page
         val spec = homeSpec ?: return
         val db = knowledge() ?: return
         if (homeLoaded >= homeTotal || homeJob?.isActive == true || homeMoreJob?.isActive == true) return
@@ -767,7 +814,9 @@ class MainActivity : AppCompatActivity() {
             // drilldown narrows to one side / one body system; see
             // mergedEmergencyConditionIds). systemEntityIds is cached and warmed
             // by the chip-count pass, so this main-thread build does not re-query.
-            "CON" -> if (emergencyMode) KnowledgeDb.BrowseSpec(listOf("CON"), "", filters = picked("CON") + ("age" to setOf(emergencyAge)), entityIds = mergedEmergencyConditionIds(emergencyAge, knowledge()?.systemEntityIds(EMERGENCY_SYSTEM_ID).orEmpty(), emergencySystem)) else KnowledgeDb.BrowseSpec(listOf("CON"), "", system = kbSystem, filters = picked("CON"), sortIds = exploreSortIds())
+            // v60: otherwise the Conditions list is the specialty tree — specialty /
+            // subspecialty / age-group facets, no body-system level any more.
+            "CON" -> if (emergencyMode) KnowledgeDb.BrowseSpec(listOf("CON"), "", filters = picked("CON") + ("age" to setOf(emergencyAge)), entityIds = mergedEmergencyConditionIds(emergencyAge, knowledge()?.systemEntityIds(EMERGENCY_SYSTEM_ID).orEmpty(), emergencySystem)) else KnowledgeDb.BrowseSpec(listOf("CON"), "", specialty = kbSpecialty, subspecialty = kbSubspecialty, filters = picked("CON"), sortIds = exploreSortIds())
             "DRG" -> KnowledgeDb.BrowseSpec(listOf("DRG"), "", classId = kbSubclass ?: kbClass, filters = picked("DRG"), sortIds = exploreSortIds())
             else -> KnowledgeDb.BrowseSpec(listOf("ORG"), "", filters = organismFilters(), sortIds = exploreSortIds())
         }
@@ -908,12 +957,20 @@ class MainActivity : AppCompatActivity() {
             }
             holder.container.removeAllViews()
             if (items.isEmpty()) {
-                holder.container.addView(emptyCard("No matching results", "Try a broader search or clear filters."),
+                holder.container.addView(emptyCard(homeEmptyTitle ?: "No matching results", homeEmptySubtitle ?: "Try a broader search or clear filters."),
                     FrameLayout.LayoutParams(-1, -2).apply {
                         setMargins(dp(14), dp(10), dp(14), dp(10))
                     })
             } else {
                 val item = items[position - 1]
+                if (item.section != null) {
+                    // Age-group heading inside a specialty branch list: no card, no cache.
+                    holder.container.addView(hierarchyGroupHeading(item.section),
+                        FrameLayout.LayoutParams(-1, -2).apply {
+                            setMargins(dp(14), dp(12), dp(14), dp(2))
+                        })
+                    return
+                }
                 val key = cardKey(item)
                 val cached = synchronized(cardCache) { cardCache[key]?.takeIf { it.first == stateVersion }?.second }
                 val card = cached ?: (item.org?.let { organismCard(it) } ?: entityCard(item.row!!)).also {
@@ -1005,7 +1062,25 @@ class MainActivity : AppCompatActivity() {
     }
 
     internal var mainCat = "CON"            // CON | ORG | DRG
-    internal var kbSystem: String? = null
+    // v60 specialty Explore: the selected specialty / branch in the taxonomy tree. The old
+    // body-system browse field is replaced by the tree and is gone.
+    internal var kbSpecialty: String? = null
+    internal var kbSubspecialty: String? = null
+    /** Overrides the home list's empty card while set (used by to-build "coming" branches). */
+    internal var homeEmptyTitle: String? = null
+    internal var homeEmptySubtitle: String? = null
+
+    /** The parsed specialty taxonomy, or an empty one when the asset failed to load. */
+    internal fun specialtyTaxonomy(): SpecialtyTaxonomy =
+        if (::appData.isInitialized) appData.specialtyTaxonomy else SpecialtyTaxonomy.empty()
+
+    /** True when a specialty branch (live or to-build) is open — its topics load as three age lists. */
+    internal fun isSpecialtyBranchMode(): Boolean =
+        mainCat == "CON" && kbSubspecialty != null && !emergencyMode
+
+    /** True when the open branch is a to-build branch ("coming in a later update"). */
+    internal fun isSpecialtyComingBranch(): Boolean =
+        kbSubspecialty != null && specialtyTaxonomy().isToBuild(kbSubspecialty!!)
     internal var kbClass: String? = null
     internal var kbSubclass: String? = null
     internal var kbClassesExpanded = false

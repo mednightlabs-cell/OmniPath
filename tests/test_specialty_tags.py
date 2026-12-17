@@ -18,11 +18,21 @@ import specialty_tags as st  # noqa: E402
 
 # The 22 k_system ids in the v59 database (data-src ADULT_FILES in
 # tools/build_knowledge.py). The taxonomy must cover exactly these.
+# v60 Phase 1: the 22 v59 systems + one new system per wired v60
+# sub-specialty (20), whose system id is the sub-specialty id.
 V59_SYSTEMS = {
     'cardio', 'nervous', 'endocrine', 'female', 'general', 'gi', 'haem',
     'immune', 'male', 'msk', 'renal', 'resp', 'skin', 'paed-general',
     'infectious', 'nutrition', 'rheum', 'psychiatry', 'ent', 'eye',
     'dental', 'emergency',
+}
+V60_SYSTEMS = V59_SYSTEMS | {
+    'palliative-medicine', 'geriatrics', 'developmental-medicine',
+    'adolescent-medicine', 'paediatric-oncology', 'neonatology',
+    'plastic-surgery', 'breast-surgery', 'neurosurgery', 'vascular-surgery',
+    'anaesthesia', 'colorectal-surgery', 'upper-gi-hpb-surgery',
+    'paediatric-surgery', 'obstetrics', 'urogynaecology', 'fetal-medicine',
+    'reproductive-endocrinology', 'gynae-oncology', 'family-planning',
 }
 
 
@@ -112,7 +122,8 @@ class TaxonomyValidationTests(unittest.TestCase):
         for _spec, sub in st._subspecialties(tax):
             for sys_id in sub.get('systems', []):
                 mapped.setdefault(sys_id, []).append(sub['id'])
-        self.assertEqual(set(mapped), V59_SYSTEMS)
+        # Phase 1 wires the 20 v60 sub-specialty systems on top of the v59 set.
+        self.assertEqual(set(mapped), V60_SYSTEMS)
         for sys_id, subs in mapped.items():
             if sys_id == 'emergency':
                 self.assertEqual(len(subs), 2, 'emergency must map twice by design')
@@ -300,27 +311,30 @@ class TaggingTests(unittest.TestCase):
 
 
 class BlockRegistryTests(unittest.TestCase):
-    def test_registry_has_all_fourteen_types(self):
-        self.assertEqual(len(st.BLOCK_TYPES), 14)
+    def test_registry_has_all_sixteen_types(self):
+        # Phase 3 added 'specialty-scoped' and 'assessment' (must-write-34 /
+        # duplicate-handling / pathway-fold scoped blocks).
+        self.assertEqual(len(st.BLOCK_TYPES), 16)
         for btype in ('definition', 'aetiology', 'pathophysiology',
                       'clinical-features', 'investigations',
                       'investigation-detail', 'treatment', 'dosing',
                       'procedure', 'monitoring', 'staging', 'red-flags',
-                      'follow-up', 'cross-ref'):
+                      'follow-up', 'cross-ref', 'specialty-scoped',
+                      'assessment'):
             self.assertIn(btype, st.BLOCK_TYPES)
             self.assertIn('label', st.BLOCK_TYPES[btype])
             self.assertIn('fields', st.BLOCK_TYPES[btype])
 
-    def test_register_block_types_writes_fifteen_rows(self):
+    def test_register_block_types_writes_seventeen_rows(self):
         d = sqlite3.connect(':memory:')
         d.execute('CREATE TABLE k_field_registry(table_name TEXT, field TEXT, '
                   'vtype TEXT, description TEXT, first_pack_seq INTEGER, '
                   'PRIMARY KEY(table_name, field)) WITHOUT ROWID')
         out = st.register_block_types(d, 1)
-        self.assertEqual(out['block_types_registered'], 14)
-        self.assertEqual(d.execute('SELECT COUNT(*) FROM k_field_registry').fetchone()[0], 15)
+        self.assertEqual(out['block_types_registered'], 16)
+        self.assertEqual(d.execute('SELECT COUNT(*) FROM k_field_registry').fetchone()[0], 17)
         self.assertEqual(
-            d.execute("SELECT COUNT(*) FROM k_field_registry WHERE field LIKE 'attrs.blocks.%'").fetchone()[0], 14)
+            d.execute("SELECT COUNT(*) FROM k_field_registry WHERE field LIKE 'attrs.blocks.%'").fetchone()[0], 16)
 
     def _blocks(self, **over):
         base = [

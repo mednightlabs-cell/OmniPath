@@ -92,8 +92,15 @@ def protect(t):
 def restore(t, stash):
     return re.sub(r'\u0001(\d+)\u0001', lambda m: stash[int(m.group(1))], t)
 
-def split_sentences(line):
-    """Split one paragraph line into sentences without cutting abbreviations / initials."""
+def split_sentences(line, stash=None):
+    """Split one paragraph line into sentences without cutting abbreviations / initials.
+    `stash` is the protect() placeholder table: the <20-char merge rule measures
+    the VISIBLE text (markers restored and stripped), not the protected form —
+    a sentence heavy with inline links measures short when protected and would
+    otherwise glue itself to the next sentence (v60 Phase 1: a 'hormone
+    replacement therapy' link shrank a 42-char sentence to 19)."""
+    def vis(s):
+        return plain(restore(s, stash)) if stash is not None else s
     out, buf = [], ''
     for part in re.split(r'(?<=[.!?])\s+', line.strip()):
         buf = (buf + ' ' + part).strip() if buf else part
@@ -101,11 +108,11 @@ def split_sentences(line):
         tok = (re.findall(r'[\w.]+\.$', buf) or [''])[0]     # token right before the final full stop
         core = tok[:-1].lower() if tok else ''
         if tok and (core in ABBR or re.fullmatch(r'[A-Za-z]', tok)): continue   # 'e.g.', 'St.', 'J. Smith'
-        if len(buf.strip()) < 20: continue                   # fragment too short — merge forward
+        if len(vis(buf).strip()) < 20: continue              # fragment too short — merge forward
         out.append(buf.strip()); buf = ''
     tail = buf.strip()
     if tail:
-        if out and len(tail) < 20: out[-1] += ' ' + tail
+        if out and len(vis(tail).strip()) < 20: out[-1] += ' ' + tail
         else: out.append(tail)
     return out
 
@@ -128,7 +135,7 @@ def segments(body):
         elif indented and segs and segs[-1]['bullet']:
             segs[-1]['sub'].append({'text': plain(restore(ln.strip(), stash)), 'raw': restore(ln.strip(), stash)})
         else:
-            for s in split_sentences(ln.strip()):
+            for s in split_sentences(ln.strip(), stash):
                 segs.append({'text': plain(restore(s, stash)), 'sub': [], 'bullet': False,
                              'raw': restore(s, stash)})
     return segs
@@ -388,6 +395,42 @@ def seg_prov(ent_id, persp, heading, seg):
     src = 'paediatrics notes' if persp.startswith('paeds') else 'pathology notes'
     return prov(src, f'{ent_id} [{persp}] {heading}', seg['raw'])
 
+def v60_block_for(ent, heading, text):
+    """The stored v60 block whose body contains `text` (normalised), or None.
+    `text` is a segment's raw sentence or a whole section body; the match is
+    on normalised text so whitespace and inline-link markers do not matter.
+    Only v60 entities carry the `_v60_blocks` sidecar (build_knowledge)."""
+    if not text: return None
+    needle = norm(text)
+    if not needle: return None
+    for b in ent.get('_v60_blocks') or []:
+        if b['heading'] != heading: continue
+        if needle in norm(b['body']): return b
+    return None
+
+def v60_source(ent, heading, text):
+    """Source string for a v60 block's provenance: the block's own sources,
+    verbatim. None when the text does not come from a stored v60 block."""
+    b = v60_block_for(ent, heading, text)
+    if b is None: return None
+    return '; '.join(b['sources']) if b['sources'] else 'v60 block'
+
+def prov_for(ent, persp, heading, seg):
+    """Provenance for one segment. v60 steps cite the stored block's own
+    sources; everything else keeps the generic pathology/paediatrics notes."""
+    src = v60_source(ent, heading, seg.get('raw') or seg.get('text'))
+    if src is not None:
+        return prov(src, f"{ent['id']} [{persp}] {heading}", seg.get('raw') or seg.get('text'))
+    return seg_prov(ent['id'], persp, heading, seg)
+
+def prov_body(ent, persp, heading, body):
+    """Provenance for a whole section body (recognise / follow-up steps)."""
+    src = v60_source(ent, heading, body)
+    if src is not None:
+        return prov(src, f"{ent['id']} [{persp}] {heading}", plain(body))
+    return prov('paediatrics notes' if persp.startswith('paeds') else 'pathology notes',
+                f"{ent['id']} [{persp}] {heading}", plain(body))
+
 def section_bodies(ent, heading):
     """[(persp, body), ...] in perspective order, deduped by normalised body text."""
     out, seen = [], set()
@@ -423,13 +466,11 @@ def recognise_phase(ent, secs, is_multi):
                     (' \u00b7 paediatric' if is_multi and persp.startswith('paeds') else '')
             r = [x for x in refs(body) if x.startswith('ORG:')]
             st = {'domain': domain, 'title': title, 'detail': short_clinical_text(body, 280),
-                  'provenance': [prov('paediatrics notes' if persp.startswith('paeds') else 'pathology notes',
-                                      f'{eid} [{persp}] {heading}', plain(body))]}
+                  'provenance': [prov_body(ent, persp, heading, body)]}
             if domain == 'pathogenesis' and r: st['ref_entity'] = r[:4]
             children = []
             if domain == 'etiology' and r:
                 lines = body.split('\n')
-                src = 'paediatrics notes' if persp.startswith('paeds') else 'pathology notes'
                 for org in r[:8]:
                     # Each organism chip cites its own aetiology line (the verbatim bullet), so the
                     # child carries its own provenance instead of leaning on the parent step.
@@ -437,7 +478,7 @@ def recognise_phase(ent, secs, is_multi):
                     ch = {'domain': 'etiology', 'title': ENT.get(org, {}).get('name', org),
                           'ref_entity': [org], 'population': 'child' if persp.startswith('paeds') else 'any'}
                     if line:
-                        ch['provenance'] = [prov(src, f'{eid} [{persp}] {heading}', plain(line))]
+                        ch['provenance'] = [prov_body(ent, persp, heading, line)]
                     children.append(ch)
             if children: st['steps'] = children
             steps.append(st)
@@ -448,43 +489,56 @@ def recognise_phase(ent, secs, is_multi):
 def diagnosis_steps(ent, secs, is_multi):
     eid = ent['id']
     gold, rest = [], []
-    for persp, seg in secs.get('Diagnosis', []):
-        paeds = persp.startswith('paeds')
-        segs4 = [seg] + [{'text': t['text'], 'sub': [], 'bullet': True, 'raw': t['raw']} for t in seg.get('sub', [])]
-        for s in segs4:
-            bucket = gold if GOLD_RE.search(s['text']) else rest
-            title = ''
-            bm = re.match(r'^([^:\u2013-]{4,60}):\s*(.+)$', s['text'])
-            if bm and s['bullet']: title = titlecase(bm.group(1).strip())
-            if not title:
-                cm = re.search(GOLD_TITLE_CUE + r'([^.,;]{4,60})', s['text'], re.I)
-                if cm: title = titlecase(cm.group(1).strip())
-            if not title:
-                first = re.split(r'[,;:]', s['text'], maxsplit=1)[0]
-                title = short_title(titlecase(first), 60)
-            st = {'domain': 'diagnosis', 'title': title, 'detail': s['text'],
-                  'population': 'child' if paeds else 'any'}
-            if is_multi and paeds and '(paediatric)' not in st['title']:
-                st['title'] += ' (paediatric)'
-            findings = []
-            if s.get('sub'):
-                findings = [{'text': t['text'][:160]} for t in s['sub'][:8]]
-            elif ':' in s['text'] and s['text'].count(',') >= 2:
-                tail = s['text'].split(':', 1)[1]
-                items = [x.strip(' .') for x in re.split(r',| and ', tail) if len(x.strip(' .')) >= 3]
-                if 2 <= len(items) <= 8: findings = [{'text': i[:160]} for i in items]
-            if findings: st['findings'] = findings
-            # v7: explicit accuracy figures quoted from the sentence become generic attributes.
-            acc = ACCURACY_RE.search(s['text'])
-            if acc:
-                st['attrs'] = {'accuracy': f'{acc.group(1).lower()} {acc.group(2)}% (quoted)'}
-            st['_prov'] = seg_prov(eid, persp, 'Diagnosis', s)
-            bucket.append(st)
+    # 'Diagnosis' for the old catalogue; 'Investigations' for v60 blocks (the
+    # old catalogue has no Investigations sections, so this is behaviour-
+    # neutral for the existing 3,001). Gold-standard first. Cap 7 as before
+    # for the old catalogue; v60 Investigations blocks are one-sentence-per-
+    # test lists (max 9 segments observed in part-b), so v60 entries get cap
+    # 10 — cap 7 drops material sentences in 2 entries (Phase 2: bladder-
+    # outlet-obstruction loses its MRI/urethrocystoscopy indication;
+    # chronic-pelvic-pain loses its bimanual-examination sentence and its
+    # MRI indication). The old cap is untouched: 75 old entries also exceed
+    # 7, and raising theirs is a separate decision (their Diagnosis prose
+    # has carried the 7-cap since v6).
+    for heading in ('Diagnosis', 'Investigations'):
+        for persp, seg in secs.get(heading, []):
+            paeds = persp.startswith('paeds')
+            segs4 = [seg] + [{'text': t['text'], 'sub': [], 'bullet': True, 'raw': t['raw']} for t in seg.get('sub', [])]
+            for s in segs4:
+                bucket = gold if GOLD_RE.search(s['text']) else rest
+                title = ''
+                bm = re.match(r'^([^:\u2013-]{4,60}):\s*(.+)$', s['text'])
+                if bm and s['bullet']: title = titlecase(bm.group(1).strip())
+                if not title:
+                    cm = re.search(GOLD_TITLE_CUE + r'([^.,;]{4,60})', s['text'], re.I)
+                    if cm: title = titlecase(cm.group(1).strip())
+                if not title:
+                    first = re.split(r'[,;:]', s['text'], maxsplit=1)[0]
+                    title = short_title(titlecase(first), 60)
+                st = {'domain': 'diagnosis', 'title': title, 'detail': s['text'],
+                      'population': 'child' if paeds else 'any'}
+                if is_multi and paeds and '(paediatric)' not in st['title']:
+                    st['title'] += ' (paediatric)'
+                findings = []
+                if s.get('sub'):
+                    findings = [{'text': t['text'][:160]} for t in s['sub'][:8]]
+                elif ':' in s['text'] and s['text'].count(',') >= 2:
+                    tail = s['text'].split(':', 1)[1]
+                    items = [x.strip(' .') for x in re.split(r',| and ', tail) if len(x.strip(' .')) >= 3]
+                    if 2 <= len(items) <= 8: findings = [{'text': i[:160]} for i in items]
+                if findings: st['findings'] = findings
+                # v7: explicit accuracy figures quoted from the sentence become generic attributes.
+                acc = ACCURACY_RE.search(s['text'])
+                if acc:
+                    st['attrs'] = {'accuracy': f'{acc.group(1).lower()} {acc.group(2)}% (quoted)'}
+                st['_prov'] = prov_for(ent, persp, heading, s)
+                bucket.append(st)
     ordered = gold + rest
     for st in ordered:
         st['category'] = 'gold_standard' if st in gold else ''
         st['provenance'] = [st.pop('_prov')]
-    return ordered[:7]
+    cap = 10 if ent.get('_v60') else 7
+    return ordered[:cap]
 
 _CLASS_MEMBERS = None
 def ranked_class_members(cls_id, condition_name, context_text, cap=3):
@@ -582,7 +636,7 @@ def treat_phase(ent, secs, is_multi):
             if norm(s['text'])[:120] in seen_text: continue
             seen_text.add(norm(s['text'])[:120])
             detail_parts.append(s['text'])
-            provs.append(seg_prov(eid, persp, heading, s))
+            provs.append(prov_for(ent, persp, heading, s))
         line = 'first' if 'first' in b['lines'] else ('second' if 'second' in b['lines'] else
                ('supportive' if 'supportive' in b['lines'] else ''))
         population = 'child' if b['persps'] == {'paeds'} else 'any'
@@ -694,7 +748,7 @@ def complication_steps(ent, secs, is_multi):
                     sev = 'life_threatening' if SEV_LIFE.search(t) else ('severe' if SEV_SEVERE.search(t) else '')
                     st = {'domain': 'complication', 'title': title, 'detail': t[:500], 'timing': tim,
                           'severity': sev, 'population': 'child' if persp.startswith('paeds') else 'any',
-                          'provenance': [seg_prov(eid, persp, heading, s)]}
+                          'provenance': [prov_for(ent, persp, heading, s)]}
                     st['_hours'] = (tim.get('onset_min') or 0) * UNIT_HOURS.get(tim.get('unit', 'hour'), 1.0)
                     found[key] = st
                     if len(found) >= 9: stop_scan = True; break
@@ -725,7 +779,7 @@ def complication_steps(ent, secs, is_multi):
             used.add(norm(s['text']))
             st.setdefault('steps', []).append({
                 'domain': 'management', 'title': f'Management of {st["title"].lower()[:60]}',
-                'detail': s['text'][:400], 'provenance': [seg_prov(eid, p, h, s)]})
+                'detail': s['text'][:400], 'provenance': [prov_for(ent, p, h, s)]})
     steps.sort(key=lambda x: (x.pop('_hours', 504), x['title']))
     return {'kind': 'phase', 'title': 'Complications (ordered by onset)',
             'timing': {'onset_min': 0, 'onset_max': 168, 'unit': 'hour', 'label': 'During illness: hours to 7 days unless a later interval is stated'},
@@ -733,14 +787,17 @@ def complication_steps(ent, secs, is_multi):
 
 def followup_phase(ent, secs, is_multi):
     eid = ent['id']; steps = []
-    for persp, body in section_bodies(ent, 'Prognosis'):
-        title = 'Prognosis' + (' \u00b7 paediatric' if is_multi and persp.startswith('paeds') else '')
-        steps.append({'domain': 'followup', 'title': title, 'detail': short_clinical_text(body, 280),
-                      'provenance': [prov('paediatrics notes' if persp.startswith('paeds') else 'pathology notes',
-                                          f'{eid} [{persp}] Prognosis', plain(body))]})
+    # 'Prognosis' for the old catalogue; 'Follow-up' for v60 blocks (the old
+    # catalogue has no Follow-up sections, so this is behaviour-neutral for
+    # the existing 3,001).
+    for heading in ('Prognosis', 'Follow-up'):
+        for persp, body in section_bodies(ent, heading):
+            title = heading + (' \u00b7 paediatric' if is_multi and persp.startswith('paeds') else '')
+            steps.append({'domain': 'followup', 'title': title, 'detail': short_clinical_text(body, 280),
+                          'provenance': [prov_body(ent, persp, heading, body)]})
     for persp, seg in secs.get('High-yield note', []):
         steps.append({'kind': 'note', 'domain': 'note', 'title': 'High-yield note',
-                      'detail': short_clinical_text(seg['text'], 280), 'provenance': [seg_prov(eid, persp, 'High-yield note', seg)]})
+                      'detail': short_clinical_text(seg['text'], 280), 'provenance': [prov_for(ent, persp, 'High-yield note', seg)]})
     if not steps: return None
     return {'kind': 'phase', 'title': 'Follow-up & prognosis',
             'timing': {'onset_min': 7, 'onset_max': 30, 'unit': 'day', 'label': 'Review at 7–30 days; earlier if deterioration'}, 'steps': steps}
@@ -799,6 +856,34 @@ def set_summaries(phases):
         titles = ' \u00b7 '.join((st.get('title') or '') for st in steps[:5])
         ph['summary'] = re.sub(r'\s+', ' ', f'{n} step{"s" if n != 1 else ""}: {titles}').strip() if steps else ''
 
+def presentation_phase(ent, secs, is_multi):
+    """Presentation phase for v60 entries ONLY (gated on `_v60`): direct
+    children of a 'Presentation' phase from the 'Clinical features' and
+    'Red flags' sections, so the mind map's Clinical assessment stage is
+    built from them (MindTreeStages matches phase 'presentation' and groups
+    by attrs.group; the 'Red flags' group becomes its caution lane via
+    isRedFlag). Cap 8 steps per group. Nothing is invented: a step is one
+    grounded sentence with its block's sources as provenance. An entry with
+    no clinical-features/red-flags segments gets no Presentation phase —
+    held, never filled (see the Phase 1 report). enrich_paths reuses this
+    phase by prefix and adds no steps of its own (v60 entities carry no
+    'clinical' facets and no curated timeline)."""
+    if not ent.get('_v60'): return None
+    eid = ent['id']; steps = []
+    for heading, group in (('Clinical features', 'Clinical features'), ('Red flags', 'Red flags')):
+        for persp, seg in secs.get(heading, [])[:8]:
+            for s in [seg] + [{'text': t['text'], 'sub': [], 'bullet': True, 'raw': t['raw']} for t in seg.get('sub', [])]:
+                if not s['text']: continue
+                steps.append({'domain': 'clinical', 'category': 'feature',
+                              'title': short_title(s['text'], 70), 'detail': s['text'],
+                              'population': 'child' if persp.startswith('paeds') else 'any',
+                              'attrs': {'group': group},
+                              'provenance': [prov_for(ent, persp, heading, s)]})
+    if not steps: return None
+    return {'kind': 'phase', 'title': 'Presentation',
+            'timing': {'onset_min': 0, 'onset_max': 1, 'unit': 'hour', 'label': 'At presentation'},
+            'steps': steps}
+
 # ───────────────────────── per-condition assembly ─────────────────────────
 def build_path(ent):
     """The time-ordered phase list of one condition; [] when nothing could be grounded."""
@@ -814,12 +899,13 @@ def build_path(ent):
         phases.append({'kind': 'phase', 'title': 'Diagnose',
                        'timing': {'onset_min': 0, 'onset_max': maximum, 'unit': unit, 'label': label},
                        'steps': diag_steps})
-    for ph in (recognise_phase(ent, secs, is_multi), treat_phase(ent, secs, is_multi),
+    for ph in (recognise_phase(ent, secs, is_multi), presentation_phase(ent, secs, is_multi),
+               treat_phase(ent, secs, is_multi),
                complication_steps(ent, secs, is_multi), followup_phase(ent, secs, is_multi)):
         if ph: phases.append(ph)
-    # order: recognise, diagnose, treat, complications, follow-up
-    order = {'Recognise \u00b7 at presentation': 0, 'Diagnose': 1, 'Treat': 2, 'Complications (ordered by onset)': 3,
-             'Follow-up & prognosis': 4}
+    # order: recognise, presentation, diagnose, treat, complications, follow-up
+    order = {'Recognise \u00b7 at presentation': 0, 'Presentation': 1, 'Diagnose': 2, 'Treat': 3,
+             'Complications (ordered by onset)': 4, 'Follow-up & prognosis': 5}
     phases.sort(key=lambda p: order.get(p['title'], 9))
     set_summaries(phases)
     return phases
@@ -866,7 +952,10 @@ def derive_all(ents, report):
         for k, v in c.items(): rep[k] += v
         doms = sorted({st.get('domain') for ph in phases for st in ph.get('steps') or []})
         for d in doms: rep['coverage'][d] = rep['coverage'].get(d, 0) + 1
-        if len(phases) > 5: rep['truncated'].append(e['id'])
+        # Six phases is the full model (Recognise, Presentation, Diagnose,
+        # Treat, Complications, Follow-up — enrich_paths ensures the same
+        # six); more than six would mean a builder duplicated a phase.
+        if len(phases) > 6: rep['truncated'].append(e['id'])
     rep['coverage'] = collections.OrderedDict(sorted(rep['coverage'].items()))
     if report is not None: report['paths'] = rep
     return trees
