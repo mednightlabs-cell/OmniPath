@@ -153,10 +153,11 @@ internal fun MainActivity.closeEntityOverlay() {
 private fun MainActivity.profileCard(profile: Map<String, String>): View {
     val severity = profile["severity"].orEmpty()
     val tone = severityColor(severity)
+    // Clean form (v60 release): flat, no container or border — the severity and its timing
+    // sit directly on the page like every other detail section.
     val card = LinearLayout(this).apply {
         orientation = LinearLayout.VERTICAL
-        setPadding(dp(14), dp(12), dp(14), dp(12))
-        background = rounded(blend(cardBg(), tone, if (dark) 0.16f else 0.10f), tone, 15)
+        setPadding(0, dp(12), 0, dp(12))
     }
     card.addView(eyebrow("SEVERITY AND TIMING"))
     card.addView(TextView(this).apply {
@@ -229,6 +230,20 @@ internal fun MainActivity.relChip(r: KnowledgeDb.Related): View = TextView(this)
     isClickable = true
     foreground = selectableOverlay()
     setOnClickListener { openEntity(r.id) }
+}
+
+/** Expand all / Collapse all for the detail-page prose sections (clean form, v60 release). */
+private fun MainActivity.detailSectionControls(id: String, headings: List<String>): View {
+    val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+    row.addView(textButton("Expand all") {
+        headings.forEach { collapsedDetailSections.remove("$id|$it") }
+        renderEntity(true)
+    })
+    row.addView(textButton("Collapse all") {
+        headings.forEach { collapsedDetailSections.add("$id|$it") }
+        renderEntity(true)
+    })
+    return row
 }
 
 internal fun MainActivity.addConnections(body: LinearLayout, e: KnowledgeDb.Entity, data: EntityPageData) {
@@ -631,7 +646,17 @@ private fun MainActivity.buildEntityPage(id: String, data: EntityPageData, keepY
         .sortedWith(compareBy<KnowledgeDb.Section> { clinicalSectionRank(e.type, it.heading) }
             .thenBy { sourceSections.indexOf(it) })
         .map { section ->
-            val card = detailCardContainer(shownHeading[section.heading] ?: section.heading)
+            val key = "$id|${section.heading}"
+            val card = detailCardContainer(
+                shownHeading[section.heading] ?: section.heading,
+                collapsible = true,
+                collapsed = collapsedDetailSections.contains(key),
+                onToggle = {
+                    if (collapsedDetailSections.contains(key)) collapsedDetailSections.remove(key)
+                    else collapsedDetailSections.add(key)
+                    renderEntity(true)
+                }
+            )
             card.content.addView(linkedBody(section.body))
             (card as View).tag = section.heading
             card
@@ -675,6 +700,7 @@ private fun MainActivity.buildEntityPage(id: String, data: EntityPageData, keepY
             setTextColor(primary())
             setPadding(0, dp(8), 0, dp(8))
         })
+        details.addView(detailSectionControls(id, sourceSections.map { it.heading }), LinearLayout.LayoutParams(-1, -2))
         sectionCards.forEach { details.addView(it) }
         lateinit var toggle: View
         toggle = detailAction(if (details.visibility == View.VISIBLE) "Reference details ▾" else "Reference details ▸") {
@@ -689,6 +715,7 @@ private fun MainActivity.buildEntityPage(id: String, data: EntityPageData, keepY
         body.addView(toggle, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8); bottomMargin = dp(8) })
         body.addView(details)
     } else {
+        body.addView(detailSectionControls(id, sourceSections.map { it.heading }), LinearLayout.LayoutParams(-1, -2))
         sectionCards.forEach { body.addView(it) }
     }
     addConnections(body, e, data)

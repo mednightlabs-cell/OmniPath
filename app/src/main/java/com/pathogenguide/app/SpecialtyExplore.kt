@@ -8,7 +8,7 @@ import org.json.JSONObject
  * obstetrics list, the to-build branches) comes from `specialty_taxonomy.json` in the app
  * assets; this file only turns that data into the navigation the UI renders, derives the
  * adult/paediatric/shared split from the age facets, and owns the small display rules
- * (age-tag labels, specialty glyphs).
+ * (age-tag labels).
  *
  * No Android types are used here (other than org.json for the one asset parse), so the rules
  * are covered by plain JVM tests. The database side lives in [KnowledgeDb]: BrowseSpec
@@ -227,33 +227,6 @@ data class SpecialtyTaxonomy(
             )
         }
     }
-}
-
-/**
- * The glyph drawn on a specialty / branch button. The app's visual language is font glyphs
- * (see the tab bar: "✚" for Tools); these are the same kind of single-glyph marks, kept in
- * data so a new specialty never needs a code change to get a sensible mark. Unknown ids
- * fall back to a neutral diamond.
- */
-internal fun specialtyGlyph(specialtyId: String): String = when (specialtyId) {
-    "internal-medicine" -> "⚕"
-    "paediatrics" -> "☺"
-    "surgery" -> "✂"
-    "obstetrics-gynaecology" -> "♀"
-    "dermatology" -> "✿"
-    "psychiatry" -> "♥"
-    "emergency-medicine" -> "⚡"
-    else -> "◆"
-}
-
-/** Glyph for a branch button: the parent specialty's glyph (as in the approved demo). */
-internal fun branchGlyph(taxonomy: SpecialtyTaxonomy, subspecialtyId: String): String {
-    val parent = taxonomy.parentSpecialtyOf(subspecialtyId)
-    // Standalone branches (the cross-cutting group) carry their own glyph: the
-    // cross-cutting group itself has no glyph, so the parent's mark would be the
-    // neutral diamond instead of the branch's own mark.
-    if (parent != null && parent.id != SpecialtyTaxonomy.CROSS_CUTTING_ID) return specialtyGlyph(parent.id)
-    return specialtyGlyph(subspecialtyId)
 }
 
 /**

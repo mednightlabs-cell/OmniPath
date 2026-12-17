@@ -65,40 +65,67 @@ internal fun MainActivity.closeComparisonOverlay() {
 }
 
 /**
- * Detail section card. Problem 3 (oversized containers / clipped text): the card wraps its
- * content in both dimensions — no fixed or minimum height anywhere — with tighter padding so
- * short sections do not sit in an oversized box, and the title may wrap onto a second line
- * instead of clipping. The accent bar is the only MATCH_PARENT child and stretches to the
- * wrapped content height; clipToOutline keeps it inside the rounded corners.
+ * Detail section in the clean form (v60 release, approved HFrEF demo): a flat section, not
+ * a card — no container, no border, no accent bar, no elevation; the page's own side padding
+ * is the only inset. The title stands in the accent colour with the timing, when the section
+ * has one, directly below it. A collapsible section keeps its title and timing visible while
+ * its body is hidden; sections start expanded and the caller owns the collapsed state.
  */
-internal fun MainActivity.detailCardContainer(title: String): DetailCard {
+internal fun MainActivity.detailCardContainer(
+    title: String,
+    timing: String? = null,
+    collapsible: Boolean = false,
+    collapsed: Boolean = false,
+    onToggle: (() -> Unit)? = null
+): DetailCard {
     val outer = DetailCard(this).apply {
-        orientation = LinearLayout.HORIZONTAL
-        background = rounded(cardBg(), lineColor(), 15)
-        elevation = dp(1).toFloat()
-        clipToOutline = true
+        orientation = LinearLayout.VERTICAL
         minimumHeight = 0
     }
-    outer.addView(View(this).apply { setBackgroundColor(primary()) }, LinearLayout.LayoutParams(dp(4), -1))
+    val head = LinearLayout(this).apply {
+        orientation = LinearLayout.HORIZONTAL
+        gravity = Gravity.CENTER_VERTICAL
+        setPadding(0, dp(12), 0, dp(6))
+        isClickable = collapsible
+        isFocusable = collapsible
+        if (collapsible) foreground = selectableOverlay()
+        if (collapsible) setOnClickListener { onToggle?.invoke() }
+    }
+    val headText = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+    headText.addView(TextView(this).apply {
+        text = title
+        textSize = ts(TypeScale.SP_SUBHEAD_SM)
+        setTypeface(typeface, Typeface.BOLD)
+        setTextColor(primary())
+        maxLines = Int.MAX_VALUE
+    })
+    timing?.takeIf { it.isNotBlank() }?.let { t ->
+        headText.addView(TextView(this).apply {
+            text = t
+            textSize = ts(TypeScale.SP_BODY_MD)
+            setTextColor(muted())
+            setPadding(0, dp(3), 0, 0)
+            maxLines = Int.MAX_VALUE
+        })
+    }
+    head.addView(headText, LinearLayout.LayoutParams(0, -2, 1f))
+    if (collapsible) {
+        head.addView(TextView(this).apply {
+            text = if (collapsed) "▸" else "▾"
+            textSize = ts(TypeScale.SP_BODY_LG)
+            setTextColor(muted())
+            setPadding(dp(8), 0, dp(2), 0)
+        })
+    }
+    outer.addView(head, LinearLayout.LayoutParams(-1, -2))
     val body = LinearLayout(this).apply {
         orientation = LinearLayout.VERTICAL
         minimumHeight = 0
-        setPadding(dp(14), dp(12), dp(14), dp(12))
+        visibility = if (collapsed) View.GONE else View.VISIBLE
     }
-    body.addView(TextView(this).apply {
-        text = title.uppercase(Locale.US)
-        textSize = ts(TypeScale.SP_LABEL)
-        setTypeface(typeface, Typeface.BOLD)
-        letterSpacing = 0.12f
-        setTextColor(primary())
-        // Wrap, never clip: long headings take a second line. The small end padding keeps the
-        // letter-spaced final character from being cut off at the card edge.
-        maxLines = Int.MAX_VALUE
-        setPadding(0, 0, dp(4), dp(6))
-    })
-    outer.addView(body, LinearLayout.LayoutParams(0, -2, 1f))
+    outer.addView(body, LinearLayout.LayoutParams(-1, -2))
     outer.content = body
-    outer.layoutParams = LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(10) }
+    outer.layoutParams = LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(14) }
     return outer
 }
 
