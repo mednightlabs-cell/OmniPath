@@ -536,7 +536,7 @@ class TestPhase3ScopedBlocks(unittest.TestCase):
         self.assertEqual(rep['problems'], [])
         self.assertEqual(rep['skipped'], [])
         self.assertEqual(rep['entities_with_blocks'], 51)
-        self.assertEqual(rep['blocks_stored'], 106)
+        self.assertEqual(rep['blocks_stored'], 108)
 
         def attrs(eid):
             return json.loads(d.execute(
@@ -566,6 +566,19 @@ class TestPhase3ScopedBlocks(unittest.TestCase):
         self.assertTrue(all(b['scope'] == 'obstetrics-gynaecology'
                             and b['fields']['subspecialty'] == 'urogynaecology'
                             for b in overactive['blocks']))
+        # Fetal-family fold host: the 5 duplicate-handling blocks plus the
+        # 2 vasomotor blocks (Soi Fon host decision 2026-12-17: host stays
+        # CON:menopause, as scoped blocks, needs-review), same
+        # family-planning branch as the host's other scoped blocks.
+        menopause = attrs('CON:menopause')
+        self.assertEqual(len(menopause['blocks']), 7)
+        vaso = [b for b in menopause['blocks']
+                if b['block_id'].startswith('vasomotor-symptoms-')]
+        self.assertEqual(len(vaso), 2)
+        self.assertTrue(all(b['scope'] == 'obstetrics-gynaecology'
+                            and b['fields']['subspecialty'] == 'family-planning'
+                            and b['review'] == 'needs-review'
+                            for b in vaso))
         # Pathway-fold host: 4 blocks, reproductive-endocrinology branch.
         feminf = attrs(next(iter(rmap['V45-female-infertility'])))
         self.assertEqual(len(feminf['blocks']), 4)
@@ -587,7 +600,7 @@ class TestPhase3ScopedBlocks(unittest.TestCase):
                           ('CON:thromboangiitis-obliterans',)).fetchone()[0]
         self.assertEqual(before, after)
         self.assertEqual(rep2['entities_with_blocks'], 51)
-        self.assertEqual(rep2['blocks_stored'], 106)
+        self.assertEqual(rep2['blocks_stored'], 108)
         # validate_blocks_in_db gates the stored blocks.
         d.execute('CREATE TABLE k_field_registry(a TEXT, b TEXT, c TEXT, '
                   'd TEXT, e INT)')

@@ -348,6 +348,36 @@ def load_v60_part_b():
                 rep['cross_links']['unresolved'].append(
                     {'source': eid, 'target': target,
                      'reason': 'ambiguous record id' if target in RECORD_ID_MAP else 'unknown id'})
+    # Fetal-family fold cross-links: scoped-fold files name the host entity
+    # directly (CON: id) and carry cross_links; wire them as MENTIONS edges
+    # the same way part-b cross-links are wired, after every entity exists.
+    # Counted separately so the part-b cross-link totals stay comparable.
+    fdir = os.path.join(SRC, 'v60', 'fetal-family-folds')
+    fold_links = {'total': 0, 'resolved_con': 0, 'resolved_record': 0,
+                  'unresolved': []}
+    rep['fold_cross_links'] = fold_links
+    if os.path.isdir(fdir):
+        for p in sorted(glob.glob(os.path.join(fdir, '*.json'))):
+            fdoc = json.load(open(p, encoding='utf-8'))
+            feid = fdoc.get('entity_id')
+            if not feid or feid not in ENT:
+                continue
+            for target in fdoc.get('cross_links') or []:
+                fold_links['total'] += 1
+                if target in ENT:
+                    add_edge(feid, 'MENTIONS', target, 'structured',
+                             'v60 fold cross-link')
+                    fold_links['resolved_con'] += 1
+                elif target in RECORD_ID_MAP and len(RECORD_ID_MAP[target]) == 1:
+                    resolved = next(iter(RECORD_ID_MAP[target]))
+                    add_edge(feid, 'MENTIONS', resolved, 'structured',
+                             'v60 fold cross-link')
+                    fold_links['resolved_record'] += 1
+                else:
+                    fold_links['unresolved'].append(
+                        {'source': feid, 'target': target,
+                         'reason': 'ambiguous record id'
+                         if target in RECORD_ID_MAP else 'unknown id'})
 
 def load_conditions():
     # System files hold both populations; the adult pass reads only adult records.

@@ -716,7 +716,8 @@ def import_v60_blocks(d, pack_seq, taxonomy_path=TAXONOMY_PATH):
 # authored. No v7 sections are created for these blocks: the host entities
 # already have their own sections, and a second section with the same
 # heading would collide; the blocks render from the registry (Phase 2/4).
-_V60_SCOPED_DIRS = ('must-write-34', 'duplicate-handling', 'pathway-fold-11-12')
+_V60_SCOPED_DIRS = ('must-write-34', 'duplicate-handling', 'pathway-fold-11-12',
+                    'fetal-family-folds')
 # duplicate-handling files carry no scope_specialty: branch per host, from
 # the duplicate-handling README mapping table (reproductive-endocrinology /
 # fetal-medicine / urogynaecology / family-planning as the draft's branch).
@@ -735,6 +736,14 @@ _DUPLICATE_HANDLING_BRANCH = {
 # pathway-fold files carry no scope_specialty either: all five fold the
 # amenorrhoea / infertility pathways, i.e. reproductive-endocrinology.
 _PATHWAY_FOLD_BRANCH = 'reproductive-endocrinology'
+# fetal-family fold files name the host entity directly (CON: id, not a
+# source record id) and carry no scope_specialty: branch per host. The
+# vasomotor fold keeps the same branch as the host's duplicate-handling
+# blocks (family-planning, per the duplicate-handling README mapping);
+# Soi Fon's host decision 2026-12-17 keeps the host CON:menopause.
+_FETAL_FAMILY_FOLD_BRANCH = {
+    'CON:menopause': 'family-planning',
+}
 # must-write-34 scope override (must-write-34 README, QA-confirmed scope,
 # superseding the file's worklist bucket): labial adhesions is Paediatric &
 # Adolescent Gynaecology primary / Paediatric Surgery secondary;
@@ -766,6 +775,20 @@ def _resolve_record_host(d, src_dir, record_id, source_file, entity_name):
     files = ([os.path.join(src_dir, 'json', os.path.basename(source_file))]
              if source_file else
              sorted(glob.glob(os.path.join(src_dir, 'json', '*.json'))))
+    if record_id.startswith('CON:'):
+        # A CON: id is already a k_entity id (fetal-family fold files name
+        # the host entity directly, not a source record). Verify it exists
+        # and the name matches the file's entity_name when given.
+        row = d.execute("SELECT entity_id, canonical_name FROM k_entity "
+                        "WHERE entity_id = ? AND type = 'CON'",
+                        (record_id,)).fetchone()
+        if row is None:
+            return None, 'entity %s not in k_entity' % record_id
+        if entity_name is not None and (mnorm(strip_paren(row[1] or ''))
+                                        != mnorm(strip_paren(entity_name))):
+            return None, ('entity %s name %r != file entity_name %r'
+                          % (record_id, row[1], entity_name))
+        return record_id, None
     found = None
     for jf in files:
         if not os.path.isfile(jf):
@@ -797,7 +820,7 @@ def _resolve_record_host(d, src_dir, record_id, source_file, entity_name):
 
 def import_v60_scoped_blocks(d, pack_seq, taxonomy_path=TAXONOMY_PATH):
     """Store the Phase 3 scoped blocks on existing catalogue entities in
-    k_entity.attrs. Reads the three scoped-block dirs plus the authored
+    k_entity.attrs. Reads the four scoped-block dirs plus the authored
     canonical-pairs cross-refs, normalizes scope (see above), validates the
     normalized blocks with validate_blocks (any problem fails the build with
     ValueError), and appends them to each host's attrs.blocks (existing attrs
@@ -823,6 +846,8 @@ def import_v60_scoped_blocks(d, pack_seq, taxonomy_path=TAXONOMY_PATH):
                 branch = doc.get('scope_specialty')
             elif sub == 'duplicate-handling':
                 branch = _DUPLICATE_HANDLING_BRANCH.get(rid)
+            elif sub == 'fetal-family-folds':
+                branch = _FETAL_FAMILY_FOLD_BRANCH.get(rid)
             else:
                 branch = _PATHWAY_FOLD_BRANCH
             if not branch:

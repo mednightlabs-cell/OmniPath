@@ -249,8 +249,10 @@ internal fun specialtyGlyph(specialtyId: String): String = when (specialtyId) {
 /** Glyph for a branch button: the parent specialty's glyph (as in the approved demo). */
 internal fun branchGlyph(taxonomy: SpecialtyTaxonomy, subspecialtyId: String): String {
     val parent = taxonomy.parentSpecialtyOf(subspecialtyId)
-    if (parent != null) return specialtyGlyph(parent.id)
-    // Standalone branches carry their own glyph.
+    // Standalone branches (the cross-cutting group) carry their own glyph: the
+    // cross-cutting group itself has no glyph, so the parent's mark would be the
+    // neutral diamond instead of the branch's own mark.
+    if (parent != null && parent.id != SpecialtyTaxonomy.CROSS_CUTTING_ID) return specialtyGlyph(parent.id)
     return specialtyGlyph(subspecialtyId)
 }
 

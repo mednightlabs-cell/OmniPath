@@ -175,6 +175,9 @@ class SpecialtyExploreTest {
         assertEquals(specialtyGlyph("surgery"), branchGlyph(t, "ent"))
         assertEquals(specialtyGlyph("internal-medicine"), branchGlyph(t, "cardiology"))
         assertEquals(specialtyGlyph("dermatology"), branchGlyph(t, "dermatology"))
+        // Standalone branches keep their own glyph, not the cross-cutting group's diamond.
+        assertEquals(specialtyGlyph("psychiatry"), branchGlyph(t, "psychiatry"))
+        assertEquals(specialtyGlyph("emergency-medicine"), branchGlyph(t, "emergency-medicine"))
     }
 
     // ── row splitting ──

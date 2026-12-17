@@ -291,3 +291,26 @@ into the asset on every build, but Phase 1 pushed both, so both stay
 identical): `cross_links` 1 → 3 (Buerger pair, DVT pair; appendicitis
 DEFAULT untouched), `cross_tags` 4 → 7 (the 3 above). No taxonomy
 cross-link for gastro61/GIT29.
+
+## Vasomotor fold (CI fix, 2026-12-17)
+
+Soi Fon's host decision (Goti 13 message 1664): host remains
+`CON:menopause`, as scoped blocks, needs-review. The 2 blocks from
+`data-src/v60/fetal-family-folds/vasomotor-symptoms-of-menopause.scoped-blocks.json`
+are wired onto `CON:menopause` by the scoped-block importer
+(`tools/specialty_tags.py::import_v60_scoped_blocks`, which now also reads
+the `fetal-family-folds` dir; host ids in `CON:` form resolve directly
+against `k_entity`).
+
+| Host record | Entity | Branch (`fields.subspecialty`) | Blocks |
+|---|---|---|---|
+| CON:menopause (direct) | CON:menopause | family-planning | vasomotor-symptoms-assessment (clinical-features), vasomotor-symptoms-treatment (treatment) |
+
+Scope is `obstetrics-gynaecology` (parent of family-planning). The branch
+matches the host's existing duplicate-handling scoped blocks, so one host
+keeps one branch. The host now carries 7 scoped blocks (5
+duplicate-handling + 2 vasomotor); scoped-block totals become 108 blocks
+on 51 hosts. The fold file's `cross_links` (CON:non-hormonal-treatment-of-vasomotor-symptoms,
+CON:hormone-replacement-therapy, from the file's own folding note) are
+wired as MENTIONS edges by `tools/build_knowledge.py` (fold cross-links
+pass, counted separately from the part-b totals).
