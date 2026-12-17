@@ -785,7 +785,10 @@ private fun MainActivity.buildEntityPage(id: String, data: EntityPageData, keepY
     }
     // v33: the fast-scroll rail on the right — tap anywhere on the track to glide there with
     // quick motion, drag to scrub; no end buttons; synced both ways with the scroll.
-    val pageColumn = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+    // The row is pinned LTR so an RTL device locale cannot mirror the rail to the left;
+    // the page itself keeps the locale direction so its content lays out as before.
+    scroll.layoutDirection = View.LAYOUT_DIRECTION_LOCALE
+    val pageColumn = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; layoutDirection = View.LAYOUT_DIRECTION_LTR }
     pageColumn.addView(scroll, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f))
     pageColumn.addView(scrollRail(scroll), LinearLayout.LayoutParams(dp(32), ViewGroup.LayoutParams.MATCH_PARENT))
     surface.addView(pageColumn, LinearLayout.LayoutParams(-1, 0, 1f))

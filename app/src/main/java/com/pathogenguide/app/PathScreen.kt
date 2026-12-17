@@ -241,7 +241,10 @@ private fun MainActivity.buildPathWorkbench(model: PathModel) {
     scroll.addView(body, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
     // v33: the fast-scroll rail on the right, as on entity pages — tap anywhere to glide there
     // with quick motion, drag to scrub; no end buttons.
-    val pageColumn = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+    // The row is pinned LTR so an RTL device locale cannot mirror the rail to the left;
+    // the page itself keeps the locale direction so its content lays out as before.
+    scroll.layoutDirection = View.LAYOUT_DIRECTION_LOCALE
+    val pageColumn = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; layoutDirection = View.LAYOUT_DIRECTION_LTR }
     pageColumn.addView(scroll, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f))
     pageColumn.addView(scrollRail(scroll), LinearLayout.LayoutParams(dp(32), ViewGroup.LayoutParams.MATCH_PARENT))
     surface.addView(pageColumn, LinearLayout.LayoutParams(-1, 0, 1f))
