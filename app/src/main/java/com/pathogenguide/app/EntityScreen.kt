@@ -232,16 +232,22 @@ internal fun MainActivity.relChip(r: KnowledgeDb.Related): View = TextView(this)
     setOnClickListener { openEntity(r.id) }
 }
 
-/** Expand all / Collapse all for the detail-page prose sections (clean form, v60 release). */
-private fun MainActivity.detailSectionControls(id: String, headings: List<String>): View {
+/** Expand all / Collapse all for the detail-page prose sections (clean form, v60 release).
+ * Toggles the already-built section cards in place — no database reload, no page rebuild.
+ * Each card's tag carries its heading, which keys the collapsed-state set. */
+private fun MainActivity.detailSectionControls(id: String, cards: List<DetailCard>): View {
     val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
     row.addView(textButton("Expand all") {
-        headings.forEach { collapsedDetailSections.remove("$id|$it") }
-        renderEntity(true)
+        cards.forEach { card ->
+            collapsedDetailSections.remove("$id|${card.tag as? String}")
+            card.setCollapsed(false)
+        }
     })
     row.addView(textButton("Collapse all") {
-        headings.forEach { collapsedDetailSections.add("$id|$it") }
-        renderEntity(true)
+        cards.forEach { card ->
+            collapsedDetailSections.add("$id|${card.tag as? String}")
+            card.setCollapsed(true)
+        }
     })
     return row
 }
@@ -652,9 +658,10 @@ private fun MainActivity.buildEntityPage(id: String, data: EntityPageData, keepY
                 collapsible = true,
                 collapsed = collapsedDetailSections.contains(key),
                 onToggle = {
+                    // State only — the body and chevron already toggled in place in
+                    // detailCardContainer, so no reload and no page rebuild here.
                     if (collapsedDetailSections.contains(key)) collapsedDetailSections.remove(key)
                     else collapsedDetailSections.add(key)
-                    renderEntity(true)
                 }
             )
             card.content.addView(linkedBody(section.body))
@@ -700,7 +707,7 @@ private fun MainActivity.buildEntityPage(id: String, data: EntityPageData, keepY
             setTextColor(primary())
             setPadding(0, dp(8), 0, dp(8))
         })
-        details.addView(detailSectionControls(id, sourceSections.map { it.heading }), LinearLayout.LayoutParams(-1, -2))
+        details.addView(detailSectionControls(id, sectionCards), LinearLayout.LayoutParams(-1, -2))
         sectionCards.forEach { details.addView(it) }
         lateinit var toggle: View
         toggle = detailAction(if (details.visibility == View.VISIBLE) "Reference details ▾" else "Reference details ▸") {
@@ -715,7 +722,7 @@ private fun MainActivity.buildEntityPage(id: String, data: EntityPageData, keepY
         body.addView(toggle, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8); bottomMargin = dp(8) })
         body.addView(details)
     } else {
-        body.addView(detailSectionControls(id, sourceSections.map { it.heading }), LinearLayout.LayoutParams(-1, -2))
+        body.addView(detailSectionControls(id, sectionCards), LinearLayout.LayoutParams(-1, -2))
         sectionCards.forEach { body.addView(it) }
     }
     addConnections(body, e, data)

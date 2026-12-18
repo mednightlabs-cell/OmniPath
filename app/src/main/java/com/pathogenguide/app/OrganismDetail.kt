@@ -82,6 +82,8 @@ internal fun MainActivity.detailCardContainer(
         orientation = LinearLayout.VERTICAL
         minimumHeight = 0
     }
+    // The chevron glyph, kept on the card so a tap can flip the already-built body in place.
+    var chevron: TextView? = null
     val head = LinearLayout(this).apply {
         orientation = LinearLayout.HORIZONTAL
         gravity = Gravity.CENTER_VERTICAL
@@ -90,7 +92,12 @@ internal fun MainActivity.detailCardContainer(
         isClickable = collapsible
         isFocusable = collapsible
         if (collapsible) foreground = selectableOverlay()
-        if (collapsible) setOnClickListener { onToggle?.invoke() }
+        if (collapsible) setOnClickListener {
+            // Toggle the body in place — no database reload, no page rebuild. onToggle
+            // only records the new state; the views have already moved.
+            outer.setCollapsed(outer.content.visibility == View.VISIBLE)
+            onToggle?.invoke()
+        }
     }
     val headText = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
     headText.addView(TextView(this).apply {
@@ -111,12 +118,14 @@ internal fun MainActivity.detailCardContainer(
     }
     head.addView(headText, LinearLayout.LayoutParams(0, -2, 1f))
     if (collapsible) {
-        head.addView(TextView(this).apply {
+        chevron = TextView(this).apply {
             text = if (collapsed) "▸" else "▾"
             textSize = ts(TypeScale.SP_BODY_LG)
             setTextColor(muted())
             setPadding(dp(8), 0, dp(2), 0)
-        })
+        }
+        head.addView(chevron)
+        outer.chevronView = chevron
     }
     outer.addView(head, LinearLayout.LayoutParams(-1, -2))
     val body = LinearLayout(this).apply {
