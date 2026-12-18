@@ -586,10 +586,12 @@ private fun MainActivity.buildEmergencyChips(d: EmergencyChipData) {
 // tree (order, labels, to-build branches, the frozen obstetrics list); the database
 // supplies only the topic membership, through BrowseSpec specialty/subspecialty/ageGroup.
 
-/** A 2-per-row button, mirroring mainCatButton but with no counts (Ahmed). Text-only unless
- * [iconRes] is given: subspecialty buttons carry their icon left of the label (see
- * [subspecialtyIconRes]); the seven main specialty buttons stay text-only. */
-internal fun MainActivity.specialtyButton(label: String, iconRes: Int? = null, action: () -> Unit): View {
+/** A 2-per-row button, mirroring mainCatButton but with no counts (Ahmed). Icons are 44dp
+ * (Proposed look, v60.1 follow-up) and tinted with the theme Accent role ([primary]) at render
+ * time, so they follow the user's palette and light/dark mode; the drawables' own colours
+ * are never used on screen. [startPaddingDp] is the left padding: 21dp on the four main
+ * specialty buttons, 14dp on branch and standalone buttons. */
+internal fun MainActivity.specialtyButton(label: String, iconRes: Int? = null, startPaddingDp: Int = 14, action: () -> Unit): View {
     val base = primary()
     val fill = blend(base, bg(), 0.38f)
     val sb = android.text.SpannableStringBuilder()
@@ -603,13 +605,16 @@ internal fun MainActivity.specialtyButton(label: String, iconRes: Int? = null, a
         gravity = Gravity.CENTER
         setTextColor(onColor(fill))
         setLineSpacing(0f, 1.1f)
-        setPadding(dp(9), dp(12), dp(9), dp(12))
+        setPadding(dp(startPaddingDp), dp(12), dp(9), dp(12))
         minHeight = dp(88)
         if (iconRes != null) {
-            // Icon left of the label, 22dp with a 6dp gap — the button's padding and height
-            // are unchanged; no extra space is added around the icon.
+            // Icon left of the label, 44dp with a 6dp gap, tinted with the theme Accent
+            // (primary) role at render time — never a hardcoded colour, never by editing
+            // the drawable, so palette and mode changes flow through. The drawable is
+            // mutated first so the tint cannot leak into other uses of the same resource.
             val icon = ContextCompat.getDrawable(this@specialtyButton, iconRes)?.mutate()
-            icon?.setBounds(0, 0, dp(22), dp(22))
+            icon?.let { androidx.core.graphics.drawable.DrawableCompat.setTint(it, primary()) }
+            icon?.setBounds(0, 0, dp(44), dp(44))
             setCompoundDrawables(icon, null, null, null)
             compoundDrawablePadding = dp(6)
         }
@@ -624,11 +629,12 @@ internal fun MainActivity.specialtyButton(label: String, iconRes: Int? = null, a
 }
 
 /**
- * Vector icon for a live subspecialty branch, or null for anything without one (the seven
- * main specialties keep their text-only buttons; to-build branches use [comingBranchButton]).
- * The drawables are the exact Iconify originals (v60 icons wiring). Resource names use
- * underscores because Android resource names cannot contain hyphens, so e.g. taxonomy id
- * "general-internal-medicine" maps to R.drawable.ic_spec_general_internal_medicine.
+ * Vector icon for a live subspecialty branch, or null for anything without one (to-build
+ * branches use [comingBranchButton]). The drawables are the exact Iconify originals (v60
+ * icons wiring). Resource names use underscores because Android resource names cannot
+ * contain hyphens, so e.g. taxonomy id "general-internal-medicine" maps to
+ * R.drawable.ic_spec_general_internal_medicine. The fixed per-domain fill colours in the
+ * files are replaced at render time by the theme Accent tint (see [specialtyButton]).
  */
 internal fun subspecialtyIconRes(subspecialtyId: String): Int? = when (subspecialtyId) {
     "cardiology" -> R.drawable.ic_spec_cardiology
@@ -673,6 +679,21 @@ internal fun subspecialtyIconRes(subspecialtyId: String): Int? = when (subspecia
     "dermatology" -> R.drawable.ic_spec_dermatology
     "psychiatry" -> R.drawable.ic_spec_psychiatry
     "emergency-medicine" -> R.drawable.ic_spec_emergency_medicine
+    else -> null
+}
+
+/**
+ * Vector icon for one of the four main specialty buttons (Proposed look, v60.1 follow-up):
+ * the health icon for the specialty. Internal Medicine reuses the cardiology heart and
+ * OBS&GYN reuses the gynaecology uterus; Paediatrics (swaddled infant, baby-0203-alt) and
+ * Surgery (scalpel on a tray, general-surgery) have their own drawables. Returns null for
+ * anything else — the cross-cutting group renders its branches as standalone buttons.
+ */
+internal fun mainSpecialtyIconRes(specialtyId: String): Int? = when (specialtyId) {
+    "internal-medicine" -> R.drawable.ic_spec_cardiology
+    "paediatrics" -> R.drawable.ic_spec_paediatrics
+    "surgery" -> R.drawable.ic_spec_surgery
+    "obstetrics-gynaecology" -> R.drawable.ic_spec_gynaecology
     else -> null
 }
 
@@ -819,7 +840,7 @@ private fun MainActivity.buildSpecialtyHome(taxonomy: SpecialtyTaxonomy) {
     homeSection.addView(
         specialtyButtonGrid(
             taxonomy.mainSpecialties.map { spec ->
-                specialtyButton(spec.label) {
+                specialtyButton(spec.label, mainSpecialtyIconRes(spec.id), startPaddingDp = 21) {
                     kbSpecialty = spec.id
                     kbSubspecialty = null
                     clearStaleAgeFilter()
