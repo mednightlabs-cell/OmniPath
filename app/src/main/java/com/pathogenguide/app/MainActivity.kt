@@ -416,13 +416,18 @@ class MainActivity : AppCompatActivity() {
             layoutManager = homeLayoutManager(initialSpanCount)
             setHasFixedSize(false)
             itemAnimator = null
+            // The rail row below is pinned LTR; the list itself keeps the device locale
+            // direction so its content lays out exactly as before.
+            layoutDirection = View.LAYOUT_DIRECTION_LOCALE
         }
         tabHost = FrameLayout(this).apply { setBackgroundColor(bg()) }
         panelHolder = FrameLayout(this).apply { setBackgroundColor(bg()); visibility = View.GONE }
         // v33: the home list gains the same fast-scroll rail as every long page — tap to glide,
         // drag to scrub, no buttons. It tracks the list's scroll position and hides itself
         // while the content fits the viewport; Tabs.selectTab hides it with the Explore list.
-        val homeRow = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; setBackgroundColor(bg()) }
+        // Pin the row to LTR so the fast-scroll rail (second child) stays on the right:
+        // with supportsRtl an RTL device locale mirrors the row and puts the rail left.
+        val homeRow = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; layoutDirection = View.LAYOUT_DIRECTION_LTR; setBackgroundColor(bg()) }
         homeRow.addView(homeScroll, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f))
         homeRail = scrollRail(homeScroll)
         homeRow.addView(homeRail, LinearLayout.LayoutParams(dp(28), ViewGroup.LayoutParams.MATCH_PARENT))
