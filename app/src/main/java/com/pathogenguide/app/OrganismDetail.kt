@@ -127,7 +127,7 @@ internal fun MainActivity.detailCardContainer(
     }
     outer.addView(body, LinearLayout.LayoutParams(-1, -2))
     outer.content = body
-    outer.layoutParams = LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(14) }
+    outer.layoutParams = LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(0) }
     return outer
 }
 

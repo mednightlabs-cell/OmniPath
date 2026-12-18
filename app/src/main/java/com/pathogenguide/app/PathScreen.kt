@@ -92,15 +92,18 @@ internal fun shippedRoots(model: PathModel): List<PathStep> =
 internal fun shippedChildren(model: PathModel): Map<Long, List<PathStep>> =
     model.shipped.filter { it.parentId != null }.groupBy { it.parentId!! }
 
-/** One-line summary of a step (v30): shipped steps carry path_attr key 'summary'; local steps get
- *  a synthesized fallback (title + timing + lead of the notes) so Summary mode works for
- *  user-authored rows too. */
+/** Summary of a step (v30): shipped steps carry path_attr key 'summary'; local steps get
+ *  a synthesized fallback (title, then the timing on its own line below it, then the lead
+ *  of the notes) so Summary mode works for user-authored rows too. */
 internal fun PathModel.summaryOf(step: PathStep): String {
     if (step.shipped) attrs[step.id]?.firstOrNull { it.key == "summary" }?.let { return cleanDisplayText(it.value) }
     val lead = step.detail.noAdded().trim().replace(Regex("\\s+"), " ")
     return buildString {
         append(cleanDisplayText(step.title))
-        if (step.timingLabel.isNotBlank()) append("  [").append(cleanDisplayText(step.timingLabel)).append(']')
+        // Clean form (v60 release): the timing sits on its own line directly below the title,
+        // never beside it or inline in the title row — the Summary row renders this string
+        // as-is, so the line break is the placement.
+        if (step.timingLabel.isNotBlank()) append("\n").append(cleanDisplayText(step.timingLabel))
         if (lead.isNotEmpty()) append(" — ").append(if (lead.length > 140) lead.take(139).trimEnd() + "…" else lead)
     }
 }
@@ -548,7 +551,7 @@ private fun MainActivity.renderTree(container: LinearLayout, steps: List<PathSte
 private fun MainActivity.renderStepNode(container: LinearLayout, step: PathStep, depth: Int, children: Map<Long, List<PathStep>>, model: PathModel, byId: Map<Long, PathStep>) {
     val childSteps = children[step.id] ?: emptyList()
     container.addView(stepRow(step, depth, childSteps.size, model, byId),
-        LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(6); marginStart = dp(depth * 12) })
+        LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(0); marginStart = dp(depth * 12) })
     if (pathCollapsed.contains(pathKey(step))) return
     childSteps.forEach { child -> renderStepNode(container, child, depth + 1, children, model, byId) }
 }
@@ -559,7 +562,7 @@ private fun MainActivity.stepRow(step: PathStep, depth: Int, childCount: Int, mo
     // sits directly below the title.
     val card = LinearLayout(this).apply {
         orientation = LinearLayout.VERTICAL
-        setPadding(0, dp(10), 0, dp(10))
+        setPadding(0, dp(2), 0, dp(2))
         alpha = if (step.isHidden) 0.5f else 1f
     }
 
