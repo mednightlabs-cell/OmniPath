@@ -587,7 +587,7 @@ private fun MainActivity.buildEntityPage(id: String, data: EntityPageData, keepY
     body.addView(belowTitleLinks, LinearLayout.LayoutParams(-1, -2))
 
     if (data.profile.isNotEmpty()) {
-        body.addView(profileCard(data.profile), LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(10); bottomMargin = dp(14) })
+        body.addView(profileCard(data.profile), LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(10); bottomMargin = dp(0) })
     }
 
     // v32: the care path IS the condition page's content — and it now renders directly on the page
@@ -620,7 +620,7 @@ private fun MainActivity.buildEntityPage(id: String, data: EntityPageData, keepY
             pathBlock.addView(textButton("Open the mind map in the Omni path tab") { openCarePath(e.id) })
         }
         body.addView(pathBlock)
-        body.addView(divider(), LinearLayout.LayoutParams(-1, dp(1)).apply { topMargin = dp(16); bottomMargin = dp(4) })
+        body.addView(divider(), LinearLayout.LayoutParams(-1, dp(1)).apply { topMargin = dp(12); bottomMargin = dp(0) })
     }
 
     val persps = data.persps

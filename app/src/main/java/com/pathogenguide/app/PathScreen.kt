@@ -548,7 +548,7 @@ private fun MainActivity.renderTree(container: LinearLayout, steps: List<PathSte
 private fun MainActivity.renderStepNode(container: LinearLayout, step: PathStep, depth: Int, children: Map<Long, List<PathStep>>, model: PathModel, byId: Map<Long, PathStep>) {
     val childSteps = children[step.id] ?: emptyList()
     container.addView(stepRow(step, depth, childSteps.size, model, byId),
-        LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(6); marginStart = dp(depth * 12) })
+        LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(0); marginStart = dp(depth * 12) })
     if (pathCollapsed.contains(pathKey(step))) return
     childSteps.forEach { child -> renderStepNode(container, child, depth + 1, children, model, byId) }
 }
@@ -559,7 +559,7 @@ private fun MainActivity.stepRow(step: PathStep, depth: Int, childCount: Int, mo
     // sits directly below the title.
     val card = LinearLayout(this).apply {
         orientation = LinearLayout.VERTICAL
-        setPadding(0, dp(10), 0, dp(10))
+        setPadding(0, dp(2), 0, dp(2))
         alpha = if (step.isHidden) 0.5f else 1f
     }
 
