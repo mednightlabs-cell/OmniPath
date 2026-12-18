@@ -61,6 +61,18 @@ internal data class Preset(val id: String, val name: String, val light: Pal, val
 
 internal class DetailCard(context: Context) : LinearLayout(context) {
     lateinit var content: LinearLayout
+    /** The chevron glyph in the head row, set by detailCardContainer for collapsible sections. */
+    internal var chevronView: TextView? = null
+
+    /**
+     * Show or hide the already-built body in place, updating the chevron to match — no
+     * database reload, no page rebuild. Callers keep their own collapsed-state set in sync;
+     * this only moves the views.
+     */
+    internal fun setCollapsed(collapsed: Boolean) {
+        content.visibility = if (collapsed) View.GONE else View.VISIBLE
+        chevronView?.text = if (collapsed) "▸" else "▾"
+    }
 }
 
 // ── shared comparison screen (organisms, conditions, drugs) ──
