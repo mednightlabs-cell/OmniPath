@@ -2,7 +2,7 @@ package com.pathogenguide.app
 
 /** The out-of-the-box look. First launch uses these, and "Reset" in the theme studio restores them. */
 internal object ThemeDefaults {
-    const val PALETTE = "teal"
+    const val PALETTE = "github"
     const val UI_SCALE_PCT = 93
     const val TEXT_ADJ_PCT = 100
     const val CONTAINER_CORNER_PCT = 66   // containers & cards
