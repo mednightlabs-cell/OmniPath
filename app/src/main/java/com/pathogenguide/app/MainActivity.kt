@@ -1013,15 +1013,15 @@ class MainActivity : AppCompatActivity() {
         fun pal(bg: String, card: String, fg: String, primary: String, accent: String) =
             Pal(c(bg), c(card), c(fg), c(primary), c(accent))
         listOf(
-            Preset("teal", "Clinical Teal", pal("#F5F8F7", "#FFFFFF", "#163331", "#0D9488", "#F2B84B"), pal("#102422", "#173330", "#E8F4F1", "#55C8B9", "#F2B84B")),
-            Preset("ocean", "Deep Ocean", pal("#F2F6FC", "#FFFFFF", "#0F2342", "#2563EB", "#F59E0B"), pal("#0B1626", "#12233D", "#E6EEFB", "#60A5FA", "#FBBF24")),
-            Preset("violet", "Ultraviolet", pal("#F6F4FD", "#FFFFFF", "#1E1538", "#7C3AED", "#F59E0B"), pal("#140F26", "#1E1738", "#EEE9FB", "#A78BFA", "#FBBF24")),
-            Preset("rose", "Rosé", pal("#FFF5F7", "#FFFFFF", "#3B0D1A", "#E11D48", "#F59E0B"), pal("#1F0D14", "#2E1520", "#FBE8EE", "#FB7185", "#FBBF24")),
-            Preset("amber", "Amber Glow", pal("#FFFAF0", "#FFFFFF", "#3B2A0B", "#D97706", "#0D9488"), pal("#17120A", "#231B0E", "#FBF1DC", "#FBBF24", "#5EEAD4")),
-            Preset("forest", "Forest", pal("#F1F6F1", "#FFFFFF", "#14281A", "#15803D", "#CA8A04"), pal("#0C1710", "#14251A", "#E4F3E8", "#4ADE80", "#FACC15")),
-            Preset("paper", "Paper Sepia", pal("#F5EEE0", "#FFFBF2", "#3B2F1E", "#9A3412", "#0F766E"), pal("#1C1812", "#292318", "#F3EAD8", "#FB923C", "#5EEAD4")),
-            Preset("graphite", "Graphite", pal("#F4F4F5", "#FFFFFF", "#18181B", "#27272A", "#F59E0B"), pal("#0F0F11", "#1A1A1D", "#F4F4F5", "#E4E4E7", "#FBBF24")),
-            Preset("midnight", "OLED Midnight", pal("#F5F5FA", "#FFFFFF", "#12121C", "#4F46E5", "#F59E0B"), pal("#000000", "#0E0E12", "#EDEDF5", "#818CF8", "#FBBF24"))
+            Preset("github", "GitHub", pal("#FFFFFF", "#F6F8FA", "#1F2328", "#0969DA", "#DDF4FF"), pal("#0D1117", "#151B23", "#F0F6FC", "#4493F8", "#1A388BFD")),
+            Preset("material3", "Material 3", pal("#FEF7FF", "#F3EDF7", "#1D1B20", "#6750A4", "#EADDFF"), pal("#141218", "#211F26", "#E6E0E9", "#D0BCFF", "#4F378B")),
+            Preset("nord", "Nord", pal("#ECEFF4", "#E5E9F0", "#2E3440", "#5E81AC", "#D8DEE9"), pal("#2E3440", "#3B4252", "#ECEFF4", "#88C0D0", "#434C5E")),
+            Preset("ayu", "Ayu", pal("#FAFAFA", "#FFFFFF", "#5C6773", "#FF6A00", "#F0EEE4"), pal("#0F1419", "#14191F", "#E6E1CF", "#F29718", "#253340")),
+            Preset("monokai-pro", "Monokai Pro", pal("#FAF4F2", "#FEFAF9", "#29242A", "#CC7A0A", "#FEFAF9"), pal("#2D2A2E", "#403E41", "#FCFCFA", "#FFD866", "#403E41")),
+            Preset("flexoki", "Flexoki", pal("#FFFCF0", "#F2F0E5", "#100F0F", "#AF3029", "#E6E4D9"), pal("#100F0F", "#1C1B1A", "#CECDC3", "#D14D41", "#282726")),
+            Preset("kanagawa", "Kanagawa", pal("#F2ECBC", "#E5DDB0", "#545464", "#597B75", "#8A8980"), pal("#1F1F28", "#2A2A37", "#DCD7BA", "#6A9589", "#2D4F67")),
+            Preset("horizon", "Horizon", pal("#FDF0ED", "#FADAD1", "#403C3D", "#DA103F", "#F9CBBE"), pal("#1C1E26", "#232530", "#D5D8DA", "#E95378", "#2E303E")),
+            Preset("shades-of-purple", "Shades of Purple", pal("#2D2B55", "#1E1E3F", "#A599E9", "#FAD000", "#FF7200"), pal("#2D2B55", "#1E1E3F", "#A599E9", "#FAD000", "#FF7200"))
         )
     }
 
