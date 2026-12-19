@@ -40,6 +40,9 @@
  "counts": {
   "organisms": 405,
   "adult_records": 2600,
+  "paediatric_twins_base": 1111,
+  "twin_pairs": 1122,
+  "entities": 4611,
   "paediatric_records": 1576,
   "paediatric_matched_to_adult": 1116,
   "drugs": 2000,
@@ -50,18 +53,18 @@
   },
   "drug_classes": 1179,
   "structured_paeds_drug_edges": 499,
-  "structured_organism_condition_edges": 709,
-  "inline_links": 77900,
+  "structured_organism_condition_edges": 1016,
+  "inline_links": 82269,
   "ambiguous_aliases_dropped": 119,
   "paths": {
-   "phases": 13744,
-   "attrs": 82193,
-   "summaries": 63056,
-   "steps": 49312,
-   "sources": 66730,
-   "doses": 28615,
-   "child_steps": 15467,
-   "findings": 1156
+   "phases": 21299,
+   "attrs": 118139,
+   "summaries": 91177,
+   "steps": 69878,
+   "sources": 91609,
+   "doses": 36204,
+   "child_steps": 19654,
+   "findings": 2104
   }
  },
  "matches": [
@@ -8221,30 +8224,4753 @@
    "chosen": "CON:morphea"
   }
  ],
+ "v60": {
+  "files": 489,
+  "wired": 488,
+  "id_collisions": [
+   {
+    "id": "CON:premature-ovarian-insufficiency",
+    "existing_name": "Premature ovarian insufficiency",
+    "part_b_name": "Premature Ovarian Insufficiency",
+    "subspecialty": "family-planning",
+    "age_group": "adult"
+   }
+  ],
+  "blocks": 3530,
+  "cross_links": {
+   "total": 1420,
+   "resolved_con": 996,
+   "resolved_record": 424,
+   "unresolved": [],
+   "record_id_retargets": [
+    {
+     "source": "CON:abdominal-aortic-aneurysm-screening-surveillance-and-referral-pathway",
+     "record_id": "EXP4-ruptured-abdominal-aortic-aneurysm",
+     "entity_id": "CON:ruptured-abdominal-aortic-aneurysm",
+     "entity_name": "Ruptured abdominal aortic aneurysm"
+    },
+    {
+     "source": "CON:abnormal-fetal-doppler-assessment",
+     "record_id": "V45-fetal-growth-restriction",
+     "entity_id": "CON:fetal-growth-restriction",
+     "entity_name": "Fetal growth restriction"
+    },
+    {
+     "source": "CON:accidental-awareness-during-general-anaesthesia",
+     "record_id": "V44-airway-obstruction",
+     "entity_id": "CON:airway-obstruction",
+     "entity_name": "Airway obstruction"
+    },
+    {
+     "source": "CON:accidental-awareness-during-general-anaesthesia",
+     "record_id": "V44-airway-obstruction-PAEDS",
+     "entity_id": "CON:airway-obstruction-paediatric",
+     "entity_name": "Airway obstruction"
+    },
+    {
+     "source": "CON:accidental-awareness-during-general-anaesthesia",
+     "record_id": "EXP8-local-anaesthetic-systemic-toxicity",
+     "entity_id": "CON:local-anaesthetic-systemic-toxicity",
+     "entity_name": "Local anaesthetic systemic toxicity"
+    },
+    {
+     "source": "CON:accidental-awareness-during-general-anaesthesia",
+     "record_id": "EXP8-local-anaesthetic-systemic-toxicity-PAEDS",
+     "entity_id": "CON:local-anaesthetic-systemic-toxicity-paediatric",
+     "entity_name": "Local anaesthetic systemic toxicity"
+    },
+    {
+     "source": "CON:acute-cholangitis-recognition-and-biliary-drainage-pathway",
+     "record_id": "gastro58",
+     "entity_id": "CON:cholelithiasis",
+     "entity_name": "Cholelithiasis (Gallstones)"
+    },
+    {
+     "source": "CON:acute-cholangitis-recognition-and-biliary-drainage-pathway",
+     "record_id": "gastro59",
+     "entity_id": "CON:acute-cholecystitis",
+     "entity_name": "Acute Cholecystitis"
+    },
+    {
+     "source": "CON:acute-cholangitis-recognition-and-biliary-drainage-pathway",
+     "record_id": "gastro56",
+     "entity_id": "CON:cholangiocarcinoma",
+     "entity_name": "Cholangiocarcinoma"
+    },
+    {
+     "source": "CON:acute-limb-ischaemia-recognition-and-revascularisation-pathway",
+     "record_id": "V45-peripheral-arterial-disease",
+     "entity_id": "CON:peripheral-arterial-disease",
+     "entity_name": "Peripheral arterial disease"
+    },
+    {
+     "source": "CON:acute-limb-ischaemia-recognition-and-revascularisation-pathway",
+     "record_id": "V44-acute-limb-ischaemia",
+     "entity_id": "CON:acute-limb-ischaemia",
+     "entity_name": "Acute limb ischaemia"
+    },
+    {
+     "source": "CON:acute-scrotum-in-children-assessment-pathway",
+     "record_id": "V46-inguinal-hernia",
+     "entity_id": "CON:inguinal-hernia",
+     "entity_name": "Inguinal hernia"
+    },
+    {
+     "source": "CON:acute-scrotum-in-children-assessment-pathway",
+     "record_id": "V46-inguinal-hernia-PAEDS",
+     "entity_id": "CON:inguinal-hernia-paediatric",
+     "entity_name": "Inguinal hernia"
+    },
+    {
+     "source": "CON:adenomyosis-and-fertility-pathway",
+     "record_id": "V45-female-infertility",
+     "entity_id": "CON:female-infertility",
+     "entity_name": "Female infertility"
+    },
+    {
+     "source": "CON:anal-cancer-referral-and-chemoradiotherapy-pathway",
+     "record_id": "V46-haemorrhoids",
+     "entity_id": "CON:haemorrhoids",
+     "entity_name": "Haemorrhoids"
+    },
+    {
+     "source": "CON:anal-fistula-surgical-options-and-sphincter-preservation-counselling-pathway",
+     "record_id": "V45-anal-fistula",
+     "entity_id": "CON:anal-fistula",
+     "entity_name": "Anal fistula"
+    },
+    {
+     "source": "CON:anal-fistula-surgical-options-and-sphincter-preservation-counselling-pathway",
+     "record_id": "EXP8-perianal-crohn-disease",
+     "entity_id": "CON:perianal-crohn-disease",
+     "entity_name": "Perianal Crohn disease"
+    },
+    {
+     "source": "CON:anal-fistula-surgical-options-and-sphincter-preservation-counselling-pathway",
+     "record_id": "EXP8-perianal-crohn-disease-PAEDS",
+     "entity_id": "CON:perianal-crohn-disease-paediatric",
+     "entity_name": "Perianal Crohn disease"
+    },
+    {
+     "source": "CON:anal-fistula-surgical-options-and-sphincter-preservation-counselling-pathway",
+     "record_id": "V46-perianal-abscess",
+     "entity_id": "CON:perianal-abscess",
+     "entity_name": "Perianal abscess"
+    },
+    {
+     "source": "CON:anal-fistula-surgical-options-and-sphincter-preservation-counselling-pathway",
+     "record_id": "V46-perianal-abscess-PAEDS",
+     "entity_id": "CON:perianal-abscess-paediatric",
+     "entity_name": "Perianal abscess"
+    },
+    {
+     "source": "CON:anorectal-malformation-and-hirschsprung-disease-bowel-management-and-follow-up-pathway",
+     "record_id": "GIT12",
+     "entity_id": "CON:anorectal-malformations",
+     "entity_name": "Anorectal Malformations (Imperforate Anus)"
+    },
+    {
+     "source": "CON:anorectal-malformation-and-hirschsprung-disease-bowel-management-and-follow-up-pathway",
+     "record_id": "gastro33",
+     "entity_id": "CON:hirschsprung-disease",
+     "entity_name": "Hirschsprung Disease"
+    },
+    {
+     "source": "CON:anorectal-malformation-and-hirschsprung-disease-bowel-management-and-follow-up-pathway",
+     "record_id": "GIT11",
+     "entity_id": "CON:hirschsprung-disease-paediatric",
+     "entity_name": "Hirschsprung Disease"
+    },
+    {
+     "source": "CON:anorectal-malformation-and-hirschsprung-disease-bowel-management-and-follow-up-pathway",
+     "record_id": "EXP9-hirschsprung-associated-enterocolitis",
+     "entity_id": "CON:hirschsprung-associated-enterocolitis",
+     "entity_name": "Hirschsprung-associated enterocolitis"
+    },
+    {
+     "source": "CON:asymptomatic-carotid-stenosis-surveillance-and-decision-pathway",
+     "record_id": "V45-peripheral-arterial-disease",
+     "entity_id": "CON:peripheral-arterial-disease",
+     "entity_name": "Peripheral arterial disease"
+    },
+    {
+     "source": "CON:bariatric-and-metabolic-surgery-assessment-pathway",
+     "record_id": "V46-hiatus-hernia",
+     "entity_id": "CON:hiatus-hernia",
+     "entity_name": "Hiatus hernia"
+    },
+    {
+     "source": "CON:bariatric-and-metabolic-surgery-assessment-pathway",
+     "record_id": "gastro46",
+     "entity_id": "CON:cirrhosis",
+     "entity_name": "Cirrhosis"
+    },
+    {
+     "source": "CON:bile-duct-injury-after-cholecystectomy-recognition-and-referral-pathway",
+     "record_id": "gastro58",
+     "entity_id": "CON:cholelithiasis",
+     "entity_name": "Cholelithiasis (Gallstones)"
+    },
+    {
+     "source": "CON:bile-duct-injury-after-cholecystectomy-recognition-and-referral-pathway",
+     "record_id": "gastro59",
+     "entity_id": "CON:acute-cholecystitis",
+     "entity_name": "Acute Cholecystitis"
+    },
+    {
+     "source": "CON:bladder-pain-syndrome-assessment-pathway",
+     "record_id": "V47-overactive-bladder",
+     "entity_id": "CON:overactive-bladder",
+     "entity_name": "Overactive bladder"
+    },
+    {
+     "source": "CON:bladder-pain-syndrome-assessment-pathway",
+     "record_id": "V47-urge-urinary-incontinence",
+     "entity_id": "CON:urge-urinary-incontinence",
+     "entity_name": "Urge urinary incontinence"
+    },
+    {
+     "source": "CON:blood-product-transfusion-support-and-family-counselling-pathway-in-childhood-cancer",
+     "record_id": "HEME58",
+     "entity_id": "CON:leukemia",
+     "entity_name": "Leukemia"
+    },
+    {
+     "source": "CON:brain-metastases-neurosurgical-assessment-pathway",
+     "record_id": "CNS35",
+     "entity_id": "CON:gliomas",
+     "entity_name": "Gliomas"
+    },
+    {
+     "source": "CON:brain-metastases-neurosurgical-assessment-pathway",
+     "record_id": "EXP4-glioblastoma",
+     "entity_id": "CON:glioblastoma",
+     "entity_name": "Glioblastoma"
+    },
+    {
+     "source": "CON:brain-metastases-neurosurgical-assessment-pathway",
+     "record_id": "V47-meningioma",
+     "entity_id": "CON:meningioma",
+     "entity_name": "Meningioma"
+    },
+    {
+     "source": "CON:cancer-predisposition-assessment-and-family-genetic-counselling-pathway-in-children",
+     "record_id": "EXP3-retinoblastoma",
+     "entity_id": "CON:retinoblastoma",
+     "entity_name": "Retinoblastoma"
+    },
+    {
+     "source": "CON:cancer-predisposition-assessment-and-family-genetic-counselling-pathway-in-children",
+     "record_id": "CNS36",
+     "entity_id": "CON:medulloblastoma",
+     "entity_name": "Medulloblastoma"
+    },
+    {
+     "source": "CON:cancer-predisposition-assessment-and-family-genetic-counselling-pathway-in-children",
+     "record_id": "EXP4-hepatoblastoma",
+     "entity_id": "CON:hepatoblastoma",
+     "entity_name": "Hepatoblastoma"
+    },
+    {
+     "source": "CON:cardiac-renal-and-hearing-late-effects-surveillance-counselling-after-childhood-cancer-treatment",
+     "record_id": "HEME64",
+     "entity_id": "CON:hodgkin-lymphoma",
+     "entity_name": "Hodgkin Lymphoma"
+    },
+    {
+     "source": "CON:cardiac-renal-and-hearing-late-effects-surveillance-counselling-after-childhood-cancer-treatment",
+     "record_id": "HEME59",
+     "entity_id": "CON:acute-lymphoblastic-leukemia",
+     "entity_name": "Acute Lymphoblastic Leukemia (ALL)"
+    },
+    {
+     "source": "CON:central-venous-access-device-care-and-line-infection-pathway-in-children-with-cancer",
+     "record_id": "EXP1-neutropenic-sepsis",
+     "entity_id": "CON:neutropenic-sepsis",
+     "entity_name": "Neutropenic sepsis"
+    },
+    {
+     "source": "CON:central-venous-access-device-care-and-line-infection-pathway-in-children-with-cancer",
+     "record_id": "EXP1-neutropenic-sepsis-PAEDS",
+     "entity_id": "CON:neutropenic-sepsis-paediatric",
+     "entity_name": "Neutropenic sepsis"
+    },
+    {
+     "source": "CON:central-venous-access-device-care-and-line-infection-pathway-in-children-with-cancer",
+     "record_id": "HEME59",
+     "entity_id": "CON:acute-lymphoblastic-leukemia",
+     "entity_name": "Acute Lymphoblastic Leukemia (ALL)"
+    },
+    {
+     "source": "CON:central-venous-access-device-care-and-line-infection-pathway-in-children-with-cancer",
+     "record_id": "HEME58",
+     "entity_id": "CON:leukemia",
+     "entity_name": "Leukemia"
+    },
+    {
+     "source": "CON:central-venous-catheter-infection-prevention",
+     "record_id": "V44-sepsis",
+     "entity_id": "CON:sepsis",
+     "entity_name": "Sepsis"
+    },
+    {
+     "source": "CON:central-venous-catheter-infection-prevention",
+     "record_id": "V44-sepsis-PAEDS",
+     "entity_id": "CON:sepsis-paediatric",
+     "entity_name": "Sepsis"
+    },
+    {
+     "source": "CON:central-venous-catheter-infection-prevention",
+     "record_id": "V44-septic-shock",
+     "entity_id": "CON:septic-shock",
+     "entity_name": "Septic shock"
+    },
+    {
+     "source": "CON:central-venous-catheter-infection-prevention",
+     "record_id": "V44-septic-shock-PAEDS",
+     "entity_id": "CON:septic-shock-paediatric",
+     "entity_name": "Septic shock"
+    },
+    {
+     "source": "CON:cervical-factor-infertility",
+     "record_id": "V45-female-infertility",
+     "entity_id": "CON:female-infertility",
+     "entity_name": "Female infertility"
+    },
+    {
+     "source": "CON:cervical-radiculopathy-surgical-assessment-pathway",
+     "record_id": "msk62",
+     "entity_id": "CON:intervertebral-disc-herniation",
+     "entity_name": "Intervertebral Disc Herniation"
+    },
+    {
+     "source": "CON:cervical-spondylotic-myelopathy-pathway",
+     "record_id": "msk62",
+     "entity_id": "CON:intervertebral-disc-herniation",
+     "entity_name": "Intervertebral Disc Herniation"
+    },
+    {
+     "source": "CON:cervical-spondylotic-myelopathy-pathway",
+     "record_id": "V44-spinal-cord-injury",
+     "entity_id": "CON:spinal-cord-injury",
+     "entity_name": "Spinal cord injury"
+    },
+    {
+     "source": "CON:cervical-spondylotic-myelopathy-pathway",
+     "record_id": "V44-spinal-cord-injury-PAEDS",
+     "entity_id": "CON:spinal-cord-injury-paediatric",
+     "entity_name": "Spinal cord injury"
+    },
+    {
+     "source": "CON:childhood-cancer-survivorship-and-late-effects-follow-up-pathway",
+     "record_id": "HEME59",
+     "entity_id": "CON:acute-lymphoblastic-leukemia",
+     "entity_name": "Acute Lymphoblastic Leukemia (ALL)"
+    },
+    {
+     "source": "CON:childhood-cancer-survivorship-and-late-effects-follow-up-pathway",
+     "record_id": "HEME64",
+     "entity_id": "CON:hodgkin-lymphoma",
+     "entity_name": "Hodgkin Lymphoma"
+    },
+    {
+     "source": "CON:childhood-cancer-survivorship-and-late-effects-follow-up-pathway",
+     "record_id": "CNS36",
+     "entity_id": "CON:medulloblastoma",
+     "entity_name": "Medulloblastoma"
+    },
+    {
+     "source": "CON:choledocholithiasis-and-bile-duct-clearance-pathway",
+     "record_id": "gastro58",
+     "entity_id": "CON:cholelithiasis",
+     "entity_name": "Cholelithiasis (Gallstones)"
+    },
+    {
+     "source": "CON:choledocholithiasis-and-bile-duct-clearance-pathway",
+     "record_id": "gastro61",
+     "entity_id": "CON:acute-pancreatitis",
+     "entity_name": "Acute Pancreatitis"
+    },
+    {
+     "source": "CON:choledocholithiasis-and-bile-duct-clearance-pathway",
+     "record_id": "GIT29",
+     "entity_id": "CON:acute-pancreatitis-paediatric",
+     "entity_name": "Acute Pancreatitis"
+    },
+    {
+     "source": "CON:chronic-limb-threatening-ischaemia-assessment-and-limb-salvage-pathway",
+     "record_id": "V45-peripheral-arterial-disease",
+     "entity_id": "CON:peripheral-arterial-disease",
+     "entity_name": "Peripheral arterial disease"
+    },
+    {
+     "source": "CON:chronic-limb-threatening-ischaemia-assessment-and-limb-salvage-pathway",
+     "record_id": "EXP1-critical-limb-threatening-ischaemia",
+     "entity_id": "CON:critical-limb-threatening-ischaemia",
+     "entity_name": "Critical limb-threatening ischaemia"
+    },
+    {
+     "source": "CON:chronic-venous-disease-and-varicose-vein-intervention-pathway",
+     "record_id": "Cardio41",
+     "entity_id": "CON:varicose-veins",
+     "entity_name": "Varicose Veins"
+    },
+    {
+     "source": "CON:chronic-venous-disease-and-varicose-vein-intervention-pathway",
+     "record_id": "EXP2-deep-vein-thrombosis",
+     "entity_id": "CON:deep-vein-thrombosis",
+     "entity_name": "Deep vein thrombosis"
+    },
+    {
+     "source": "CON:clinical-trial-discussion-consent-and-assent-pathway-in-childhood-cancer",
+     "record_id": "HEME59",
+     "entity_id": "CON:acute-lymphoblastic-leukemia",
+     "entity_name": "Acute Lymphoblastic Leukemia (ALL)"
+    },
+    {
+     "source": "CON:colorectal-cancer-follow-up-and-survivorship-pathway",
+     "record_id": "gastro40",
+     "entity_id": "CON:colorectal-carcinoma",
+     "entity_name": "Colorectal Carcinoma"
+    },
+    {
+     "source": "CON:colorectal-cancer-follow-up-and-survivorship-pathway",
+     "record_id": "EXP1-adenomatous-colorectal-polyp",
+     "entity_id": "CON:adenomatous-colorectal-polyp",
+     "entity_name": "Adenomatous colorectal polyp"
+    },
+    {
+     "source": "CON:congenital-diaphragmatic-hernia-antenatal-assessment",
+     "record_id": "V45-polyhydramnios",
+     "entity_id": "CON:polyhydramnios",
+     "entity_name": "Polyhydramnios"
+    },
+    {
+     "source": "CON:congenital-lung-malformation-assessment-and-surgical-pathway",
+     "record_id": "V47-congenital-diaphragmatic-hernia",
+     "entity_id": "CON:congenital-diaphragmatic-hernia",
+     "entity_name": "Congenital diaphragmatic hernia"
+    },
+    {
+     "source": "CON:congenital-lung-malformation-assessment-and-surgical-pathway",
+     "record_id": "V47-congenital-diaphragmatic-hernia-PAEDS",
+     "entity_id": "CON:congenital-diaphragmatic-hernia-paediatric",
+     "entity_name": "Congenital diaphragmatic hernia"
+    },
+    {
+     "source": "CON:constipation-assessment-and-management-in-palliative-care-pathway",
+     "record_id": "GIT41",
+     "entity_id": "CON:chronic-constipation",
+     "entity_name": "Chronic Constipation"
+    },
+    {
+     "source": "CON:constipation-assessment-and-management-in-palliative-care-pathway",
+     "record_id": "gastro26",
+     "entity_id": "CON:bowel-obstruction",
+     "entity_name": "Bowel Obstruction"
+    },
+    {
+     "source": "CON:continence-containment-products-and-long-term-review",
+     "record_id": "V45-stress-urinary-incontinence",
+     "entity_id": "CON:stress-urinary-incontinence",
+     "entity_name": "Stress urinary incontinence"
+    },
+    {
+     "source": "CON:continence-containment-products-and-long-term-review",
+     "record_id": "V47-urge-urinary-incontinence",
+     "entity_id": "CON:urge-urinary-incontinence",
+     "entity_name": "Urge urinary incontinence"
+    },
+    {
+     "source": "CON:crohn-disease-surgical-decision-and-optimisation-pathway",
+     "record_id": "gastro29",
+     "entity_id": "CON:crohn-disease",
+     "entity_name": "Crohn Disease"
+    },
+    {
+     "source": "CON:crohn-disease-surgical-decision-and-optimisation-pathway",
+     "record_id": "GIT33",
+     "entity_id": "CON:crohn-disease-paediatric",
+     "entity_name": "Crohn Disease"
+    },
+    {
+     "source": "CON:crohn-disease-surgical-decision-and-optimisation-pathway",
+     "record_id": "EXP8-perianal-crohn-disease",
+     "entity_id": "CON:perianal-crohn-disease",
+     "entity_name": "Perianal Crohn disease"
+    },
+    {
+     "source": "CON:crohn-disease-surgical-decision-and-optimisation-pathway",
+     "record_id": "EXP8-perianal-crohn-disease-PAEDS",
+     "entity_id": "CON:perianal-crohn-disease-paediatric",
+     "entity_name": "Perianal Crohn disease"
+    },
+    {
+     "source": "CON:decompressive-craniectomy-decision-and-aftercare-pathway",
+     "record_id": "V44-traumatic-brain-injury",
+     "entity_id": "CON:traumatic-brain-injury",
+     "entity_name": "Traumatic brain injury"
+    },
+    {
+     "source": "CON:decompressive-craniectomy-decision-and-aftercare-pathway",
+     "record_id": "V44-traumatic-brain-injury-PAEDS",
+     "entity_id": "CON:traumatic-brain-injury-paediatric",
+     "entity_name": "Traumatic brain injury"
+    },
+    {
+     "source": "CON:decompressive-craniectomy-decision-and-aftercare-pathway",
+     "record_id": "CNS46",
+     "entity_id": "CON:intracranial-hypertension",
+     "entity_name": "Intracranial Hypertension (Pseudotumor Cerebri)"
+    },
+    {
+     "source": "CON:decompressive-craniectomy-decision-and-aftercare-pathway",
+     "record_id": "neuro23",
+     "entity_id": "CON:subdural-hematoma",
+     "entity_name": "Subdural Hematoma"
+    },
+    {
+     "source": "CON:delayed-puberty-assessment-pathway-in-adolescents",
+     "record_id": "V45-primary-amenorrhoea",
+     "entity_id": "CON:primary-amenorrhoea",
+     "entity_name": "Primary amenorrhoea"
+    },
+    {
+     "source": "CON:delayed-puberty-assessment-pathway-in-adolescents",
+     "record_id": "V45-secondary-amenorrhoea",
+     "entity_id": "CON:secondary-amenorrhoea",
+     "entity_name": "Secondary amenorrhoea"
+    },
+    {
+     "source": "CON:developmental-regression-assessment-pathway",
+     "record_id": "V47-developmental-regression-PAEDS",
+     "entity_id": "CON:developmental-regression-paediatric",
+     "entity_name": "Developmental regression"
+    },
+    {
+     "source": "CON:diabetic-foot-vascular-assessment-and-revascularisation-pathway",
+     "record_id": "V45-peripheral-arterial-disease",
+     "entity_id": "CON:peripheral-arterial-disease",
+     "entity_name": "Peripheral arterial disease"
+    },
+    {
+     "source": "CON:dialysis-vascular-access-assessment-and-surveillance-pathway",
+     "record_id": "V45-peripheral-arterial-disease",
+     "entity_id": "CON:peripheral-arterial-disease",
+     "entity_name": "Peripheral arterial disease"
+    },
+    {
+     "source": "CON:difficult-airway-assessment-and-planning",
+     "record_id": "V44-airway-obstruction",
+     "entity_id": "CON:airway-obstruction",
+     "entity_name": "Airway obstruction"
+    },
+    {
+     "source": "CON:difficult-airway-assessment-and-planning",
+     "record_id": "V44-airway-obstruction-PAEDS",
+     "entity_id": "CON:airway-obstruction-paediatric",
+     "entity_name": "Airway obstruction"
+    },
+    {
+     "source": "CON:difficult-airway-assessment-and-planning",
+     "record_id": "EXP3-foreign-body-airway-obstruction",
+     "entity_id": "CON:foreign-body-airway-obstruction",
+     "entity_name": "Foreign body airway obstruction"
+    },
+    {
+     "source": "CON:difficult-airway-assessment-and-planning",
+     "record_id": "EXP3-foreign-body-airway-obstruction-PAEDS",
+     "entity_id": "CON:foreign-body-airway-obstruction-paediatric",
+     "entity_name": "Foreign body airway obstruction"
+    },
+    {
+     "source": "CON:diminished-ovarian-reserve-and-ovarian-reserve-testing",
+     "record_id": "V45-female-infertility",
+     "entity_id": "CON:female-infertility",
+     "entity_name": "Female infertility"
+    },
+    {
+     "source": "CON:diminished-ovarian-reserve-and-ovarian-reserve-testing",
+     "record_id": "V46-male-infertility",
+     "entity_id": "CON:male-infertility",
+     "entity_name": "Male infertility"
+    },
+    {
+     "source": "CON:drug-resistant-epilepsy-surgery-referral-pathway",
+     "record_id": "V46-focal-epilepsy",
+     "entity_id": "CON:focal-epilepsy",
+     "entity_name": "Focal epilepsy"
+    },
+    {
+     "source": "CON:drug-resistant-epilepsy-surgery-referral-pathway",
+     "record_id": "V46-focal-epilepsy-PAEDS",
+     "entity_id": "CON:focal-epilepsy-paediatric",
+     "entity_name": "Focal epilepsy"
+    },
+    {
+     "source": "CON:drug-resistant-epilepsy-surgery-referral-pathway",
+     "record_id": "CNS35",
+     "entity_id": "CON:gliomas",
+     "entity_name": "Gliomas"
+    },
+    {
+     "source": "CON:drug-resistant-epilepsy-surgery-referral-pathway",
+     "record_id": "neuro18",
+     "entity_id": "CON:arteriovenous-malformation",
+     "entity_name": "Arteriovenous Malformation (AVM)"
+    },
+    {
+     "source": "CON:drug-resistant-epilepsy-surgery-referral-pathway",
+     "record_id": "CNS25",
+     "entity_id": "CON:arteriovenous-malformation-paediatric",
+     "entity_name": "Arteriovenous Malformation (AVM)"
+    },
+    {
+     "source": "CON:ductal-carcinoma-in-situ-management-counselling-pathway",
+     "record_id": "Gyn44",
+     "entity_id": "CON:ductal-carcinoma-in-situ",
+     "entity_name": "Ductal Carcinoma in situ (DCIS)"
+    },
+    {
+     "source": "CON:ductal-carcinoma-in-situ-management-counselling-pathway",
+     "record_id": "V45-breast-cancer",
+     "entity_id": "CON:breast-cancer",
+     "entity_name": "Breast cancer"
+    },
+    {
+     "source": "CON:eating-disorders-in-adolescents-recognition-pathway",
+     "record_id": "V45-primary-amenorrhoea",
+     "entity_id": "CON:primary-amenorrhoea",
+     "entity_name": "Primary amenorrhoea"
+    },
+    {
+     "source": "CON:eating-disorders-in-adolescents-recognition-pathway",
+     "record_id": "V45-secondary-amenorrhoea",
+     "entity_id": "CON:secondary-amenorrhoea",
+     "entity_name": "Secondary amenorrhoea"
+    },
+    {
+     "source": "CON:elective-diverticular-resection-decision-counselling-pathway",
+     "record_id": "gastro34",
+     "entity_id": "CON:diverticular-disease",
+     "entity_name": "Diverticular Disease"
+    },
+    {
+     "source": "CON:elective-diverticular-resection-decision-counselling-pathway",
+     "record_id": "V45-diverticulitis",
+     "entity_id": "CON:diverticulitis",
+     "entity_name": "Diverticulitis"
+    },
+    {
+     "source": "CON:elective-diverticular-resection-decision-counselling-pathway",
+     "record_id": "gastro26",
+     "entity_id": "CON:bowel-obstruction",
+     "entity_name": "Bowel Obstruction"
+    },
+    {
+     "source": "CON:emergency-large-bowel-obstruction-surgical-decision-pathway",
+     "record_id": "gastro26",
+     "entity_id": "CON:bowel-obstruction",
+     "entity_name": "Bowel Obstruction"
+    },
+    {
+     "source": "CON:emergency-large-bowel-obstruction-surgical-decision-pathway",
+     "record_id": "gastro40",
+     "entity_id": "CON:colorectal-carcinoma",
+     "entity_name": "Colorectal Carcinoma"
+    },
+    {
+     "source": "CON:emergency-large-bowel-obstruction-surgical-decision-pathway",
+     "record_id": "V45-diverticulitis",
+     "entity_id": "CON:diverticulitis",
+     "entity_name": "Diverticulitis"
+    },
+    {
+     "source": "CON:emergency-large-bowel-obstruction-surgical-decision-pathway",
+     "record_id": "EXP2-volvulus",
+     "entity_id": "CON:volvulus",
+     "entity_name": "Volvulus"
+    },
+    {
+     "source": "CON:emergency-large-bowel-obstruction-surgical-decision-pathway",
+     "record_id": "EXP2-volvulus-PAEDS",
+     "entity_id": "CON:volvulus-paediatric",
+     "entity_name": "Volvulus"
+    },
+    {
+     "source": "CON:endometriosis-and-fertility-pathway",
+     "record_id": "V45-female-infertility",
+     "entity_id": "CON:female-infertility",
+     "entity_name": "Female infertility"
+    },
+    {
+     "source": "CON:endovascular-aneurysm-repair-surveillance-and-endoleak-pathway",
+     "record_id": "EXP4-ruptured-abdominal-aortic-aneurysm",
+     "entity_id": "CON:ruptured-abdominal-aortic-aneurysm",
+     "entity_name": "Ruptured abdominal aortic aneurysm"
+    },
+    {
+     "source": "CON:enhanced-recovery-after-elective-colorectal-surgery-pathway",
+     "record_id": "gastro40",
+     "entity_id": "CON:colorectal-carcinoma",
+     "entity_name": "Colorectal Carcinoma"
+    },
+    {
+     "source": "CON:enhanced-recovery-after-elective-colorectal-surgery-pathway",
+     "record_id": "gastro29",
+     "entity_id": "CON:crohn-disease",
+     "entity_name": "Crohn Disease"
+    },
+    {
+     "source": "CON:enhanced-recovery-after-elective-colorectal-surgery-pathway",
+     "record_id": "GIT33",
+     "entity_id": "CON:crohn-disease-paediatric",
+     "entity_name": "Crohn Disease"
+    },
+    {
+     "source": "CON:enhanced-recovery-after-elective-colorectal-surgery-pathway",
+     "record_id": "gastro35",
+     "entity_id": "CON:ulcerative-colitis",
+     "entity_name": "Ulcerative Colitis"
+    },
+    {
+     "source": "CON:enhanced-recovery-after-elective-colorectal-surgery-pathway",
+     "record_id": "GIT34",
+     "entity_id": "CON:ulcerative-colitis-paediatric",
+     "entity_name": "Ulcerative Colitis"
+    },
+    {
+     "source": "CON:external-ventricular-drain-care-and-complications-pathway",
+     "record_id": "CNS43",
+     "entity_id": "CON:hydrocephalus",
+     "entity_name": "Hydrocephalus"
+    },
+    {
+     "source": "CON:external-ventricular-drain-care-and-complications-pathway",
+     "record_id": "EXP8-acute-hydrocephalus",
+     "entity_id": "CON:acute-hydrocephalus",
+     "entity_name": "Acute hydrocephalus"
+    },
+    {
+     "source": "CON:external-ventricular-drain-care-and-complications-pathway",
+     "record_id": "EXP8-acute-hydrocephalus-PAEDS",
+     "entity_id": "CON:acute-hydrocephalus-paediatric",
+     "entity_name": "Acute hydrocephalus"
+    },
+    {
+     "source": "CON:external-ventricular-drain-care-and-complications-pathway",
+     "record_id": "neuro17",
+     "entity_id": "CON:subarachnoid-hemorrhage",
+     "entity_name": "Subarachnoid Hemorrhage (Saccular Aneurysm / Berry Aneurysm)"
+    },
+    {
+     "source": "CON:external-ventricular-drain-care-and-complications-pathway",
+     "record_id": "EXP7-ventriculoperitoneal-shunt-infection",
+     "entity_id": "CON:ventriculoperitoneal-shunt-infection",
+     "entity_name": "Ventriculoperitoneal shunt infection"
+    },
+    {
+     "source": "CON:external-ventricular-drain-care-and-complications-pathway",
+     "record_id": "EXP7-ventriculoperitoneal-shunt-infection-PAEDS",
+     "entity_id": "CON:ventriculoperitoneal-shunt-infection-paediatric",
+     "entity_name": "Ventriculoperitoneal shunt infection"
+    },
+    {
+     "source": "CON:external-ventricular-drain-care-and-complications-pathway",
+     "record_id": "EXP7-ventriculoperitoneal-shunt-malfunction",
+     "entity_id": "CON:ventriculoperitoneal-shunt-malfunction",
+     "entity_name": "Ventriculoperitoneal shunt malfunction"
+    },
+    {
+     "source": "CON:external-ventricular-drain-care-and-complications-pathway",
+     "record_id": "EXP7-ventriculoperitoneal-shunt-malfunction-PAEDS",
+     "entity_id": "CON:ventriculoperitoneal-shunt-malfunction-paediatric",
+     "entity_name": "Ventriculoperitoneal shunt malfunction"
+    },
+    {
+     "source": "CON:extradural-haematoma-assessment-and-neurosurgical-referral-pathway",
+     "record_id": "V44-traumatic-brain-injury",
+     "entity_id": "CON:traumatic-brain-injury",
+     "entity_name": "Traumatic brain injury"
+    },
+    {
+     "source": "CON:extradural-haematoma-assessment-and-neurosurgical-referral-pathway",
+     "record_id": "V44-traumatic-brain-injury-PAEDS",
+     "entity_id": "CON:traumatic-brain-injury-paediatric",
+     "entity_name": "Traumatic brain injury"
+    },
+    {
+     "source": "CON:extradural-haematoma-assessment-and-neurosurgical-referral-pathway",
+     "record_id": "neuro23",
+     "entity_id": "CON:subdural-hematoma",
+     "entity_name": "Subdural Hematoma"
+    },
+    {
+     "source": "CON:extradural-haematoma-assessment-and-neurosurgical-referral-pathway",
+     "record_id": "EXP8-depressed-skull-fracture",
+     "entity_id": "CON:depressed-skull-fracture",
+     "entity_name": "Depressed skull fracture"
+    },
+    {
+     "source": "CON:extradural-haematoma-assessment-and-neurosurgical-referral-pathway",
+     "record_id": "EXP8-depressed-skull-fracture-PAEDS",
+     "entity_id": "CON:depressed-skull-fracture-paediatric",
+     "entity_name": "Depressed skull fracture"
+    },
+    {
+     "source": "CON:extubation-readiness-and-post-extubation-failure",
+     "record_id": "V44-airway-obstruction",
+     "entity_id": "CON:airway-obstruction",
+     "entity_name": "Airway obstruction"
+    },
+    {
+     "source": "CON:extubation-readiness-and-post-extubation-failure",
+     "record_id": "V44-airway-obstruction-PAEDS",
+     "entity_id": "CON:airway-obstruction-paediatric",
+     "entity_name": "Airway obstruction"
+    },
+    {
+     "source": "CON:extubation-readiness-and-post-extubation-failure",
+     "record_id": "V44-acute-respiratory-failure",
+     "entity_id": "CON:acute-respiratory-failure",
+     "entity_name": "Acute respiratory failure"
+    },
+    {
+     "source": "CON:extubation-readiness-and-post-extubation-failure",
+     "record_id": "V44-acute-respiratory-failure-PAEDS",
+     "entity_id": "CON:acute-respiratory-failure-paediatric",
+     "entity_name": "Acute respiratory failure"
+    },
+    {
+     "source": "CON:extubation-readiness-and-post-extubation-failure",
+     "record_id": "EXP1-hypercapnic-respiratory-failure",
+     "entity_id": "CON:hypercapnic-respiratory-failure",
+     "entity_name": "Hypercapnic respiratory failure"
+    },
+    {
+     "source": "CON:extubation-readiness-and-post-extubation-failure",
+     "record_id": "EXP1-hypercapnic-respiratory-failure-PAEDS",
+     "entity_id": "CON:hypercapnic-respiratory-failure-paediatric",
+     "entity_name": "Hypercapnic respiratory failure"
+    },
+    {
+     "source": "CON:faecal-incontinence-assessment-and-stepped-management-pathway",
+     "record_id": "EXP7-obstetric-anal-sphincter-injury",
+     "entity_id": "CON:obstetric-anal-sphincter-injury",
+     "entity_name": "Obstetric anal sphincter injury"
+    },
+    {
+     "source": "CON:faecal-incontinence-assessment-and-stepped-management-pathway",
+     "record_id": "V46-rectal-prolapse",
+     "entity_id": "CON:rectal-prolapse",
+     "entity_name": "Rectal prolapse"
+    },
+    {
+     "source": "CON:faecal-incontinence-assessment-and-stepped-management-pathway",
+     "record_id": "V46-rectal-prolapse-PAEDS",
+     "entity_id": "CON:rectal-prolapse-paediatric",
+     "entity_name": "Rectal prolapse"
+    },
+    {
+     "source": "CON:faecal-incontinence-assessment-in-women-pathway",
+     "record_id": "V45-pelvic-organ-prolapse",
+     "entity_id": "CON:pelvic-organ-prolapse",
+     "entity_name": "Pelvic organ prolapse"
+    },
+    {
+     "source": "CON:febrile-neutropenia-family-education-and-twenty-four-hour-access-pathway",
+     "record_id": "EXP1-neutropenic-sepsis",
+     "entity_id": "CON:neutropenic-sepsis",
+     "entity_name": "Neutropenic sepsis"
+    },
+    {
+     "source": "CON:febrile-neutropenia-family-education-and-twenty-four-hour-access-pathway",
+     "record_id": "EXP1-neutropenic-sepsis-PAEDS",
+     "entity_id": "CON:neutropenic-sepsis-paediatric",
+     "entity_name": "Neutropenic sepsis"
+    },
+    {
+     "source": "CON:fetal-lower-urinary-tract-obstruction",
+     "record_id": "V45-oligohydramnios",
+     "entity_id": "CON:oligohydramnios",
+     "entity_name": "Oligohydramnios"
+    },
+    {
+     "source": "CON:fetal-thyroid-disorders",
+     "record_id": "V45-fetal-growth-restriction",
+     "entity_id": "CON:fetal-growth-restriction",
+     "entity_name": "Fetal growth restriction"
+    },
+    {
+     "source": "CON:gastroschisis-antenatal-assessment",
+     "record_id": "V45-fetal-growth-restriction",
+     "entity_id": "CON:fetal-growth-restriction",
+     "entity_name": "Fetal growth restriction"
+    },
+    {
+     "source": "CON:gastroschisis-antenatal-assessment",
+     "record_id": "V45-polyhydramnios",
+     "entity_id": "CON:polyhydramnios",
+     "entity_name": "Polyhydramnios"
+    },
+    {
+     "source": "CON:global-developmental-delay-assessment-pathway",
+     "record_id": "CNS14",
+     "entity_id": "CON:intellectual-disability",
+     "entity_name": "Intellectual Disability (Global Developmental Delay)"
+    },
+    {
+     "source": "CON:haemorrhoid-procedural-options-counselling-pathway",
+     "record_id": "V46-haemorrhoids",
+     "entity_id": "CON:haemorrhoids",
+     "entity_name": "Haemorrhoids"
+    },
+    {
+     "source": "CON:haemorrhoid-procedural-options-counselling-pathway",
+     "record_id": "V45-anal-fissure",
+     "entity_id": "CON:anal-fissure",
+     "entity_name": "Anal fissure"
+    },
+    {
+     "source": "CON:haemorrhoid-procedural-options-counselling-pathway",
+     "record_id": "V45-anal-fissure-PAEDS",
+     "entity_id": "CON:anal-fissure-paediatric",
+     "entity_name": "Anal fissure"
+    },
+    {
+     "source": "CON:head-injury-neurosurgical-referral-and-transfer-pathway",
+     "record_id": "V44-traumatic-brain-injury",
+     "entity_id": "CON:traumatic-brain-injury",
+     "entity_name": "Traumatic brain injury"
+    },
+    {
+     "source": "CON:head-injury-neurosurgical-referral-and-transfer-pathway",
+     "record_id": "V44-traumatic-brain-injury-PAEDS",
+     "entity_id": "CON:traumatic-brain-injury-paediatric",
+     "entity_name": "Traumatic brain injury"
+    },
+    {
+     "source": "CON:head-injury-neurosurgical-referral-and-transfer-pathway",
+     "record_id": "EXP1-chronic-subdural-haematoma",
+     "entity_id": "CON:chronic-subdural-haematoma",
+     "entity_name": "Chronic subdural haematoma"
+    },
+    {
+     "source": "CON:head-injury-neurosurgical-referral-and-transfer-pathway",
+     "record_id": "neuro23",
+     "entity_id": "CON:subdural-hematoma",
+     "entity_name": "Subdural Hematoma"
+    },
+    {
+     "source": "CON:head-injury-neurosurgical-referral-and-transfer-pathway",
+     "record_id": "EXP8-depressed-skull-fracture",
+     "entity_id": "CON:depressed-skull-fracture",
+     "entity_name": "Depressed skull fracture"
+    },
+    {
+     "source": "CON:head-injury-neurosurgical-referral-and-transfer-pathway",
+     "record_id": "EXP8-depressed-skull-fracture-PAEDS",
+     "entity_id": "CON:depressed-skull-fracture-paediatric",
+     "entity_name": "Depressed skull fracture"
+    },
+    {
+     "source": "CON:head-injury-neurosurgical-referral-and-transfer-pathway",
+     "record_id": "EXP5-basal-skull-fracture",
+     "entity_id": "CON:basal-skull-fracture",
+     "entity_name": "Basal skull fracture"
+    },
+    {
+     "source": "CON:head-injury-neurosurgical-referral-and-transfer-pathway",
+     "record_id": "EXP5-basal-skull-fracture-PAEDS",
+     "entity_id": "CON:basal-skull-fracture-paediatric",
+     "entity_name": "Basal skull fracture"
+    },
+    {
+     "source": "CON:hearing-and-vision-impairment-developmental-impact-and-referral-pathway",
+     "record_id": "V45-conductive-hearing-loss-PAEDS",
+     "entity_id": "CON:conductive-hearing-loss-paediatric",
+     "entity_name": "Conductive hearing loss"
+    },
+    {
+     "source": "CON:hearing-and-vision-impairment-developmental-impact-and-referral-pathway",
+     "record_id": "V45-sensorineural-hearing-loss-PAEDS",
+     "entity_id": "CON:sensorineural-hearing-loss-paediatric",
+     "entity_name": "Sensorineural hearing loss"
+    },
+    {
+     "source": "CON:hearing-and-vision-impairment-developmental-impact-and-referral-pathway",
+     "record_id": "V45-refractive-error-PAEDS",
+     "entity_id": "CON:refractive-error-paediatric",
+     "entity_name": "Refractive error"
+    },
+    {
+     "source": "CON:hereditary-colorectal-cancer-surveillance-and-risk-counselling-pathway",
+     "record_id": "gastro41",
+     "entity_id": "CON:familial-adenomatous-polyposis",
+     "entity_name": "Familial Adenomatous Polyposis (FAP)"
+    },
+    {
+     "source": "CON:hereditary-colorectal-cancer-surveillance-and-risk-counselling-pathway",
+     "record_id": "gastro40",
+     "entity_id": "CON:colorectal-carcinoma",
+     "entity_name": "Colorectal Carcinoma"
+    },
+    {
+     "source": "CON:hiatus-hernia-and-anti-reflux-surgery-assessment-pathway",
+     "record_id": "V46-hiatus-hernia",
+     "entity_id": "CON:hiatus-hernia",
+     "entity_name": "Hiatus hernia"
+    },
+    {
+     "source": "CON:hiatus-hernia-and-anti-reflux-surgery-assessment-pathway",
+     "record_id": "gastro1",
+     "entity_id": "CON:achalasia",
+     "entity_name": "Achalasia"
+    },
+    {
+     "source": "CON:hormone-replacement-therapy",
+     "record_id": "V45-menopause",
+     "entity_id": "CON:menopause",
+     "entity_name": "Menopause"
+    },
+    {
+     "source": "CON:hospital-acquired-venous-thromboembolism-prevention-pathway",
+     "record_id": "EXP2-deep-vein-thrombosis",
+     "entity_id": "CON:deep-vein-thrombosis",
+     "entity_name": "Deep vein thrombosis"
+    },
+    {
+     "source": "CON:hydrocele-in-children-assessment-pathway",
+     "record_id": "V46-inguinal-hernia",
+     "entity_id": "CON:inguinal-hernia",
+     "entity_name": "Inguinal hernia"
+    },
+    {
+     "source": "CON:hydrocele-in-children-assessment-pathway",
+     "record_id": "V46-inguinal-hernia-PAEDS",
+     "entity_id": "CON:inguinal-hernia-paediatric",
+     "entity_name": "Inguinal hernia"
+    },
+    {
+     "source": "CON:hypogonadotropic-hypogonadism-and-fertility-pathway",
+     "record_id": "V45-primary-amenorrhoea",
+     "entity_id": "CON:primary-amenorrhoea",
+     "entity_name": "Primary amenorrhoea"
+    },
+    {
+     "source": "CON:hypogonadotropic-hypogonadism-and-fertility-pathway",
+     "record_id": "V45-secondary-amenorrhoea",
+     "entity_id": "CON:secondary-amenorrhoea",
+     "entity_name": "Secondary amenorrhoea"
+    },
+    {
+     "source": "CON:hypogonadotropic-hypogonadism-and-fertility-pathway",
+     "record_id": "V45-female-infertility",
+     "entity_id": "CON:female-infertility",
+     "entity_name": "Female infertility"
+    },
+    {
+     "source": "CON:ileal-pouch-dysfunction-and-pouchitis-pathway",
+     "record_id": "gastro35",
+     "entity_id": "CON:ulcerative-colitis",
+     "entity_name": "Ulcerative Colitis"
+    },
+    {
+     "source": "CON:ileal-pouch-dysfunction-and-pouchitis-pathway",
+     "record_id": "GIT34",
+     "entity_id": "CON:ulcerative-colitis-paediatric",
+     "entity_name": "Ulcerative Colitis"
+    },
+    {
+     "source": "CON:immunisation-during-and-after-childhood-cancer-treatment-pathway",
+     "record_id": "HEME59",
+     "entity_id": "CON:acute-lymphoblastic-leukemia",
+     "entity_name": "Acute Lymphoblastic Leukemia (ALL)"
+    },
+    {
+     "source": "CON:immunisation-during-and-after-childhood-cancer-treatment-pathway",
+     "record_id": "HEME58",
+     "entity_id": "CON:leukemia",
+     "entity_name": "Leukemia"
+    },
+    {
+     "source": "CON:immunisation-during-and-after-childhood-cancer-treatment-pathway",
+     "record_id": "male17",
+     "entity_id": "CON:lymphoma",
+     "entity_name": "Lymphoma"
+    },
+    {
+     "source": "CON:immunisation-during-and-after-childhood-cancer-treatment-pathway",
+     "record_id": "HEME63",
+     "entity_id": "CON:lymphoma-paediatric",
+     "entity_name": "Lymphoma"
+    },
+    {
+     "source": "CON:incidental-gallbladder-cancer-after-cholecystectomy-pathway",
+     "record_id": "V46-gallbladder-carcinoma",
+     "entity_id": "CON:gallbladder-carcinoma",
+     "entity_name": "Gallbladder carcinoma"
+    },
+    {
+     "source": "CON:incidental-gallbladder-cancer-after-cholecystectomy-pathway",
+     "record_id": "gastro58",
+     "entity_id": "CON:cholelithiasis",
+     "entity_name": "Cholelithiasis (Gallstones)"
+    },
+    {
+     "source": "CON:incidental-gallbladder-cancer-after-cholecystectomy-pathway",
+     "record_id": "gastro59",
+     "entity_id": "CON:acute-cholecystitis",
+     "entity_name": "Acute Cholecystitis"
+    },
+    {
+     "source": "CON:infection-prevention-and-antimicrobial-prophylaxis-counselling-pathway-in-children-on-cancer-treatment",
+     "record_id": "EXP1-neutropenic-sepsis",
+     "entity_id": "CON:neutropenic-sepsis",
+     "entity_name": "Neutropenic sepsis"
+    },
+    {
+     "source": "CON:infection-prevention-and-antimicrobial-prophylaxis-counselling-pathway-in-children-on-cancer-treatment",
+     "record_id": "EXP1-neutropenic-sepsis-PAEDS",
+     "entity_id": "CON:neutropenic-sepsis-paediatric",
+     "entity_name": "Neutropenic sepsis"
+    },
+    {
+     "source": "CON:intensive-care-sedation-analgesia-and-delirium-pathway",
+     "record_id": "V44-delirium",
+     "entity_id": "CON:delirium",
+     "entity_name": "Delirium"
+    },
+    {
+     "source": "CON:intermittent-claudication-exercise-and-revascularisation-decision-pathway",
+     "record_id": "V45-peripheral-arterial-disease",
+     "entity_id": "CON:peripheral-arterial-disease",
+     "entity_name": "Peripheral arterial disease"
+    },
+    {
+     "source": "CON:intracerebral-haemorrhage-neurosurgical-assessment-pathway",
+     "record_id": "neuro17",
+     "entity_id": "CON:subarachnoid-hemorrhage",
+     "entity_name": "Subarachnoid Hemorrhage (Saccular Aneurysm / Berry Aneurysm)"
+    },
+    {
+     "source": "CON:intracerebral-haemorrhage-neurosurgical-assessment-pathway",
+     "record_id": "CNS43",
+     "entity_id": "CON:hydrocephalus",
+     "entity_name": "Hydrocephalus"
+    },
+    {
+     "source": "CON:intracerebral-haemorrhage-neurosurgical-assessment-pathway",
+     "record_id": "EXP8-acute-hydrocephalus",
+     "entity_id": "CON:acute-hydrocephalus",
+     "entity_name": "Acute hydrocephalus"
+    },
+    {
+     "source": "CON:intracerebral-haemorrhage-neurosurgical-assessment-pathway",
+     "record_id": "EXP8-acute-hydrocephalus-PAEDS",
+     "entity_id": "CON:acute-hydrocephalus-paediatric",
+     "entity_name": "Acute hydrocephalus"
+    },
+    {
+     "source": "CON:intracerebral-haemorrhage-neurosurgical-assessment-pathway",
+     "record_id": "neuro18",
+     "entity_id": "CON:arteriovenous-malformation",
+     "entity_name": "Arteriovenous Malformation (AVM)"
+    },
+    {
+     "source": "CON:intracerebral-haemorrhage-neurosurgical-assessment-pathway",
+     "record_id": "CNS25",
+     "entity_id": "CON:arteriovenous-malformation-paediatric",
+     "entity_name": "Arteriovenous Malformation (AVM)"
+    },
+    {
+     "source": "CON:intracerebral-haemorrhage-neurosurgical-assessment-pathway",
+     "record_id": "EXP5-unruptured-cerebral-aneurysm",
+     "entity_id": "CON:unruptured-cerebral-aneurysm",
+     "entity_name": "Unruptured cerebral aneurysm"
+    },
+    {
+     "source": "CON:intraventricular-haemorrhage-and-periventricular-leukomalacia-pathway",
+     "record_id": "EXP6-intraventricular-haemorrhage-of-prematurity",
+     "entity_id": "CON:intraventricular-haemorrhage-of-prematurity",
+     "entity_name": "Intraventricular haemorrhage of prematurity"
+    },
+    {
+     "source": "CON:intraventricular-haemorrhage-and-periventricular-leukomalacia-pathway",
+     "record_id": "EXP2-retinopathy-of-prematurity",
+     "entity_id": "CON:retinopathy-of-prematurity",
+     "entity_name": "Retinopathy of prematurity"
+    },
+    {
+     "source": "CON:intraventricular-haemorrhage-and-periventricular-leukomalacia-pathway",
+     "record_id": "RESPA34",
+     "entity_id": "CON:apnea-of-infancy-apnea-of-prematurity",
+     "entity_name": "Apnea of Infancy / Apnea of Prematurity"
+    },
+    {
+     "source": "CON:iron-deficiency-anaemia-in-adolescents-pathway",
+     "record_id": "V45-primary-amenorrhoea",
+     "entity_id": "CON:primary-amenorrhoea",
+     "entity_name": "Primary amenorrhoea"
+    },
+    {
+     "source": "CON:iron-deficiency-anaemia-in-adolescents-pathway",
+     "record_id": "V45-secondary-amenorrhoea",
+     "entity_id": "CON:secondary-amenorrhoea",
+     "entity_name": "Secondary amenorrhoea"
+    },
+    {
+     "source": "CON:ivf-and-icsi-pathway",
+     "record_id": "EXP3-ovarian-hyperstimulation-syndrome",
+     "entity_id": "CON:ovarian-hyperstimulation-syndrome",
+     "entity_name": "Ovarian hyperstimulation syndrome"
+    },
+    {
+     "source": "CON:large-for-gestational-age-surveillance-pathway",
+     "record_id": "V45-fetal-growth-restriction",
+     "entity_id": "CON:fetal-growth-restriction",
+     "entity_name": "Fetal growth restriction"
+    },
+    {
+     "source": "CON:late-onset-neonatal-infection-recognition-pathway",
+     "record_id": "V44-neonatal-sepsis",
+     "entity_id": "CON:neonatal-sepsis",
+     "entity_name": "Neonatal sepsis"
+    },
+    {
+     "source": "CON:late-onset-neonatal-infection-recognition-pathway",
+     "record_id": "V44-neonatal-sepsis-PAEDS",
+     "entity_id": "CON:neonatal-sepsis-paediatric",
+     "entity_name": "Neonatal sepsis"
+    },
+    {
+     "source": "CON:late-onset-neonatal-infection-recognition-pathway",
+     "record_id": "EXP6-neonatal-meningitis",
+     "entity_id": "CON:neonatal-meningitis",
+     "entity_name": "Neonatal meningitis"
+    },
+    {
+     "source": "CON:late-onset-neonatal-infection-recognition-pathway",
+     "record_id": "EXP6-neonatal-pneumonia",
+     "entity_id": "CON:neonatal-pneumonia",
+     "entity_name": "Neonatal pneumonia"
+    },
+    {
+     "source": "CON:late-onset-neonatal-infection-recognition-pathway",
+     "record_id": "V44-sepsis",
+     "entity_id": "CON:sepsis",
+     "entity_name": "Sepsis"
+    },
+    {
+     "source": "CON:late-onset-neonatal-infection-recognition-pathway",
+     "record_id": "V44-sepsis-PAEDS",
+     "entity_id": "CON:sepsis-paediatric",
+     "entity_name": "Sepsis"
+    },
+    {
+     "source": "CON:lifestyle-modification-counselling-for-urinary-incontinence-and-prolapse",
+     "record_id": "V45-pelvic-organ-prolapse",
+     "entity_id": "CON:pelvic-organ-prolapse",
+     "entity_name": "Pelvic organ prolapse"
+    },
+    {
+     "source": "CON:liver-metastases-resection-and-hepatobiliary-mdt-pathway",
+     "record_id": "gastro40",
+     "entity_id": "CON:colorectal-carcinoma",
+     "entity_name": "Colorectal Carcinoma"
+    },
+    {
+     "source": "CON:liver-metastases-resection-and-hepatobiliary-mdt-pathway",
+     "record_id": "gastro46",
+     "entity_id": "CON:cirrhosis",
+     "entity_name": "Cirrhosis"
+    },
+    {
+     "source": "CON:lumbar-spinal-stenosis-and-neurogenic-claudication-pathway",
+     "record_id": "msk62",
+     "entity_id": "CON:intervertebral-disc-herniation",
+     "entity_name": "Intervertebral Disc Herniation"
+    },
+    {
+     "source": "CON:lumbar-spinal-stenosis-and-neurogenic-claudication-pathway",
+     "record_id": "V44-malignant-spinal-cord-compression",
+     "entity_id": "CON:malignant-spinal-cord-compression",
+     "entity_name": "Malignant spinal cord compression"
+    },
+    {
+     "source": "CON:lymphoedema-after-breast-cancer-treatment-pathway",
+     "record_id": "EXP1-lymphoedema",
+     "entity_id": "CON:lymphoedema",
+     "entity_name": "Lymphoedema"
+    },
+    {
+     "source": "CON:lymphoedema-after-breast-cancer-treatment-pathway",
+     "record_id": "V45-breast-cancer",
+     "entity_id": "CON:breast-cancer",
+     "entity_name": "Breast cancer"
+    },
+    {
+     "source": "CON:lymphoedema-assessment-and-management-pathway",
+     "record_id": "EXP1-lymphoedema",
+     "entity_id": "CON:lymphoedema",
+     "entity_name": "Lymphoedema"
+    },
+    {
+     "source": "CON:lymphoedema-assessment-and-management-pathway",
+     "record_id": "EXP1-lymphoedema-PAEDS",
+     "entity_id": "CON:lymphoedema-paediatric",
+     "entity_name": "Lymphoedema"
+    },
+    {
+     "source": "CON:lymphoedema-surgical-options-counselling-pathway",
+     "record_id": "EXP1-lymphoedema",
+     "entity_id": "CON:lymphoedema",
+     "entity_name": "Lymphoedema"
+    },
+    {
+     "source": "CON:major-lower-limb-amputation-decision-and-rehabilitation-pathway",
+     "record_id": "V45-peripheral-arterial-disease",
+     "entity_id": "CON:peripheral-arterial-disease",
+     "entity_name": "Peripheral arterial disease"
+    },
+    {
+     "source": "CON:menopause-and-bone-health",
+     "record_id": "V45-menopause",
+     "entity_id": "CON:menopause",
+     "entity_name": "Menopause"
+    },
+    {
+     "source": "CON:menstrual-disorders-in-adolescents-pathway",
+     "record_id": "V45-primary-amenorrhoea",
+     "entity_id": "CON:primary-amenorrhoea",
+     "entity_name": "Primary amenorrhoea"
+    },
+    {
+     "source": "CON:menstrual-disorders-in-adolescents-pathway",
+     "record_id": "V45-secondary-amenorrhoea",
+     "entity_id": "CON:secondary-amenorrhoea",
+     "entity_name": "Secondary amenorrhoea"
+    },
+    {
+     "source": "CON:necrotising-enterocolitis-surgical-pathway",
+     "record_id": "V44-neonatal-sepsis",
+     "entity_id": "CON:neonatal-sepsis",
+     "entity_name": "Neonatal sepsis"
+    },
+    {
+     "source": "CON:necrotising-enterocolitis-surgical-pathway",
+     "record_id": "V44-neonatal-sepsis-PAEDS",
+     "entity_id": "CON:neonatal-sepsis-paediatric",
+     "entity_name": "Neonatal sepsis"
+    },
+    {
+     "source": "CON:neonatal-feeding-growth-and-parenteral-nutrition-pathway",
+     "record_id": "EXP2-neonatal-hypoglycaemia",
+     "entity_id": "CON:neonatal-hypoglycaemia",
+     "entity_name": "Neonatal hypoglycaemia"
+    },
+    {
+     "source": "CON:neonatal-feeding-growth-and-parenteral-nutrition-pathway",
+     "record_id": "V44-neonatal-jaundice",
+     "entity_id": "CON:neonatal-jaundice",
+     "entity_name": "Neonatal jaundice"
+    },
+    {
+     "source": "CON:neonatal-feeding-growth-and-parenteral-nutrition-pathway",
+     "record_id": "V44-neonatal-jaundice-PAEDS",
+     "entity_id": "CON:neonatal-jaundice-paediatric",
+     "entity_name": "Neonatal jaundice"
+    },
+    {
+     "source": "CON:neonatal-feeding-growth-and-parenteral-nutrition-pathway",
+     "record_id": "GIT22",
+     "entity_id": "CON:neonatal-cholestasis",
+     "entity_name": "Neonatal Cholestasis"
+    },
+    {
+     "source": "CON:neurocognitive-and-educational-late-effects-monitoring-after-childhood-brain-tumour-treatment",
+     "record_id": "CNS35",
+     "entity_id": "CON:gliomas",
+     "entity_name": "Gliomas"
+    },
+    {
+     "source": "CON:neurocognitive-and-educational-late-effects-monitoring-after-childhood-brain-tumour-treatment",
+     "record_id": "CNS36",
+     "entity_id": "CON:medulloblastoma",
+     "entity_name": "Medulloblastoma"
+    },
+    {
+     "source": "CON:newborn-screening-pathway",
+     "record_id": "Resp12",
+     "entity_id": "CON:cystic-fibrosis",
+     "entity_name": "Cystic Fibrosis"
+    },
+    {
+     "source": "CON:newborn-screening-pathway",
+     "record_id": "GEN5",
+     "entity_id": "CON:cystic-fibrosis-paediatric",
+     "entity_name": "Cystic Fibrosis"
+    },
+    {
+     "source": "CON:newborn-screening-pathway",
+     "record_id": "RESPA23",
+     "entity_id": "CON:cystic-fibrosis-paediatric",
+     "entity_name": "Cystic Fibrosis"
+    },
+    {
+     "source": "CON:newborn-screening-pathway",
+     "record_id": "Heme14",
+     "entity_id": "CON:sickle-cell-disease",
+     "entity_name": "Sickle Cell Disease"
+    },
+    {
+     "source": "CON:newborn-screening-pathway",
+     "record_id": "GEN6",
+     "entity_id": "CON:sickle-cell-disease-paediatric",
+     "entity_name": "Sickle Cell Disease"
+    },
+    {
+     "source": "CON:newborn-screening-pathway",
+     "record_id": "HEME7",
+     "entity_id": "CON:sickle-cell-disease-paediatric",
+     "entity_name": "Sickle Cell Disease"
+    },
+    {
+     "source": "CON:newborn-screening-pathway",
+     "record_id": "GEN12",
+     "entity_id": "CON:phenylketonuria",
+     "entity_name": "Phenylketonuria"
+    },
+    {
+     "source": "CON:newborn-transition-and-life-support-at-birth-pathway",
+     "record_id": "V44-birth-asphyxia",
+     "entity_id": "CON:birth-asphyxia",
+     "entity_name": "Birth asphyxia"
+    },
+    {
+     "source": "CON:newborn-transition-and-life-support-at-birth-pathway",
+     "record_id": "V44-birth-asphyxia-PAEDS",
+     "entity_id": "CON:birth-asphyxia-paediatric",
+     "entity_name": "Birth asphyxia"
+    },
+    {
+     "source": "CON:newborn-transition-and-life-support-at-birth-pathway",
+     "record_id": "Resp57",
+     "entity_id": "CON:respiratory-distress-syndrome-of-the-newborn",
+     "entity_name": "Respiratory Distress Syndrome of the Newborn (RDS)"
+    },
+    {
+     "source": "CON:newborn-transition-and-life-support-at-birth-pathway",
+     "record_id": "RESPA40",
+     "entity_id": "CON:respiratory-distress-syndrome-of-the-newborn-paediatric",
+     "entity_name": "Respiratory Distress Syndrome of the Newborn (RDS)"
+    },
+    {
+     "source": "CON:nocturia-in-women-assessment-pathway",
+     "record_id": "V47-overactive-bladder",
+     "entity_id": "CON:overactive-bladder",
+     "entity_name": "Overactive bladder"
+    },
+    {
+     "source": "CON:nocturia-in-women-assessment-pathway",
+     "record_id": "V47-urge-urinary-incontinence",
+     "entity_id": "CON:urge-urinary-incontinence",
+     "entity_name": "Urge urinary incontinence"
+    },
+    {
+     "source": "CON:non-invasive-ventilation-and-high-flow-oxygen-pathway",
+     "record_id": "EXP1-hypercapnic-respiratory-failure",
+     "entity_id": "CON:hypercapnic-respiratory-failure",
+     "entity_name": "Hypercapnic respiratory failure"
+    },
+    {
+     "source": "CON:non-invasive-ventilation-and-high-flow-oxygen-pathway",
+     "record_id": "EXP1-hypercapnic-respiratory-failure-PAEDS",
+     "entity_id": "CON:hypercapnic-respiratory-failure-paediatric",
+     "entity_name": "Hypercapnic respiratory failure"
+    },
+    {
+     "source": "CON:non-invasive-ventilation-and-high-flow-oxygen-pathway",
+     "record_id": "V44-acute-respiratory-failure",
+     "entity_id": "CON:acute-respiratory-failure",
+     "entity_name": "Acute respiratory failure"
+    },
+    {
+     "source": "CON:non-invasive-ventilation-and-high-flow-oxygen-pathway",
+     "record_id": "V44-acute-respiratory-failure-PAEDS",
+     "entity_id": "CON:acute-respiratory-failure-paediatric",
+     "entity_name": "Acute respiratory failure"
+    },
+    {
+     "source": "CON:obstructed-defecation-and-pelvic-floor-dyssynergia-pathway",
+     "record_id": "V45-pelvic-organ-prolapse",
+     "entity_id": "CON:pelvic-organ-prolapse",
+     "entity_name": "Pelvic organ prolapse"
+    },
+    {
+     "source": "CON:obstructed-defecation-and-pelvic-floor-dyssynergia-pathway",
+     "record_id": "V46-rectal-prolapse",
+     "entity_id": "CON:rectal-prolapse",
+     "entity_name": "Rectal prolapse"
+    },
+    {
+     "source": "CON:obstructed-defecation-and-pelvic-floor-dyssynergia-pathway",
+     "record_id": "V46-rectal-prolapse-PAEDS",
+     "entity_id": "CON:rectal-prolapse-paediatric",
+     "entity_name": "Rectal prolapse"
+    },
+    {
+     "source": "CON:oesophagogastric-cancer-staging-and-surgical-decision-pathway",
+     "record_id": "gastro11",
+     "entity_id": "CON:esophageal-adenocarcinoma",
+     "entity_name": "Esophageal Adenocarcinoma"
+    },
+    {
+     "source": "CON:oesophagogastric-cancer-staging-and-surgical-decision-pathway",
+     "record_id": "gastro10",
+     "entity_id": "CON:esophageal-squamous-cell-carcinoma",
+     "entity_name": "Esophageal Squamous Cell Carcinoma"
+    },
+    {
+     "source": "CON:oesophagogastric-cancer-staging-and-surgical-decision-pathway",
+     "record_id": "gastro18",
+     "entity_id": "CON:gastric-adenocarcinoma",
+     "entity_name": "Gastric Adenocarcinoma"
+    },
+    {
+     "source": "CON:oral-mucositis-and-mouth-care-supportive-pathway-in-children-on-cancer-treatment",
+     "record_id": "HEME59",
+     "entity_id": "CON:acute-lymphoblastic-leukemia",
+     "entity_name": "Acute Lymphoblastic Leukemia (ALL)"
+    },
+    {
+     "source": "CON:ovarian-reserve-testing-and-counselling-pathway",
+     "record_id": "V45-female-infertility",
+     "entity_id": "CON:female-infertility",
+     "entity_name": "Female infertility"
+    },
+    {
+     "source": "CON:ovarian-torsion-in-children-and-adolescents-pathway",
+     "record_id": "GIT20",
+     "entity_id": "CON:appendicitis",
+     "entity_name": "Appendicitis"
+    },
+    {
+     "source": "CON:ovarian-torsion-in-children-and-adolescents-pathway",
+     "record_id": "EXP1-acute-abdomen",
+     "entity_id": "CON:acute-abdomen",
+     "entity_name": "Acute abdomen"
+    },
+    {
+     "source": "CON:ovarian-torsion-in-children-and-adolescents-pathway",
+     "record_id": "EXP1-acute-abdomen-PAEDS",
+     "entity_id": "CON:acute-abdomen-paediatric",
+     "entity_name": "Acute abdomen"
+    },
+    {
+     "source": "CON:paediatric-solid-organ-injury-non-operative-management-pathway",
+     "record_id": "V44-abdominal-trauma",
+     "entity_id": "CON:abdominal-trauma",
+     "entity_name": "Abdominal trauma"
+    },
+    {
+     "source": "CON:paediatric-solid-organ-injury-non-operative-management-pathway",
+     "record_id": "V44-abdominal-trauma-PAEDS",
+     "entity_id": "CON:abdominal-trauma-paediatric",
+     "entity_name": "Abdominal trauma"
+    },
+    {
+     "source": "CON:paediatric-solid-organ-injury-non-operative-management-pathway",
+     "record_id": "EXP4-splenic-rupture",
+     "entity_id": "CON:splenic-rupture",
+     "entity_name": "Splenic rupture"
+    },
+    {
+     "source": "CON:paediatric-solid-organ-injury-non-operative-management-pathway",
+     "record_id": "EXP4-splenic-rupture-PAEDS",
+     "entity_id": "CON:splenic-rupture-paediatric",
+     "entity_name": "Splenic rupture"
+    },
+    {
+     "source": "CON:palliative-care-in-advanced-kidney-disease-pathway",
+     "record_id": "renal39",
+     "entity_id": "CON:chronic-kidney-disease",
+     "entity_name": "Chronic Kidney Disease (CKD)"
+    },
+    {
+     "source": "CON:palliative-care-in-advanced-kidney-disease-pathway",
+     "record_id": "V56-kidney-failure",
+     "entity_id": "CON:kidney-failure",
+     "entity_name": "Kidney failure"
+    },
+    {
+     "source": "CON:palliative-care-in-advanced-kidney-disease-pathway",
+     "record_id": "renal43",
+     "entity_id": "CON:end-stage-renal-disease",
+     "entity_name": "End-Stage Renal Disease (ESRD)"
+    },
+    {
+     "source": "CON:palliative-care-in-advanced-liver-disease-pathway",
+     "record_id": "gastro46",
+     "entity_id": "CON:cirrhosis",
+     "entity_name": "Cirrhosis"
+    },
+    {
+     "source": "CON:palliative-care-in-advanced-liver-disease-pathway",
+     "record_id": "EXP1-acute-on-chronic-liver-failure",
+     "entity_id": "CON:acute-on-chronic-liver-failure",
+     "entity_name": "Acute-on-chronic liver failure"
+    },
+    {
+     "source": "CON:pancreatic-cancer-resectability-and-surgical-pathway",
+     "record_id": "gastro63",
+     "entity_id": "CON:pancreatic-ductal-adenocarcinoma",
+     "entity_name": "Pancreatic Ductal Adenocarcinoma"
+    },
+    {
+     "source": "CON:pancreatic-cancer-resectability-and-surgical-pathway",
+     "record_id": "EXP7-ampullary-carcinoma",
+     "entity_id": "CON:ampullary-carcinoma",
+     "entity_name": "Ampullary carcinoma"
+    },
+    {
+     "source": "CON:pancreatic-cyst-and-intraductal-papillary-mucinous-neoplasm-surveillance-and-surgical-referral-pathway",
+     "record_id": "gastro63",
+     "entity_id": "CON:pancreatic-ductal-adenocarcinoma",
+     "entity_name": "Pancreatic Ductal Adenocarcinoma"
+    },
+    {
+     "source": "CON:pancreatic-cyst-and-intraductal-papillary-mucinous-neoplasm-surveillance-and-surgical-referral-pathway",
+     "record_id": "gastro62",
+     "entity_id": "CON:chronic-pancreatitis",
+     "entity_name": "Chronic Pancreatitis"
+    },
+    {
+     "source": "CON:patent-ductus-arteriosus-assessment-pathway-in-the-preterm-infant",
+     "record_id": "Resp57",
+     "entity_id": "CON:respiratory-distress-syndrome-of-the-newborn",
+     "entity_name": "Respiratory Distress Syndrome of the Newborn (RDS)"
+    },
+    {
+     "source": "CON:patent-ductus-arteriosus-assessment-pathway-in-the-preterm-infant",
+     "record_id": "RESPA40",
+     "entity_id": "CON:respiratory-distress-syndrome-of-the-newborn-paediatric",
+     "entity_name": "Respiratory Distress Syndrome of the Newborn (RDS)"
+    },
+    {
+     "source": "CON:pcos-in-adolescents-assessment-pathway",
+     "record_id": "V45-primary-amenorrhoea",
+     "entity_id": "CON:primary-amenorrhoea",
+     "entity_name": "Primary amenorrhoea"
+    },
+    {
+     "source": "CON:pcos-in-adolescents-assessment-pathway",
+     "record_id": "V45-secondary-amenorrhoea",
+     "entity_id": "CON:secondary-amenorrhoea",
+     "entity_name": "Secondary amenorrhoea"
+    },
+    {
+     "source": "CON:pelvic-floor-dysfunction-prevention-and-non-surgical-management",
+     "record_id": "V45-pelvic-organ-prolapse",
+     "entity_id": "CON:pelvic-organ-prolapse",
+     "entity_name": "Pelvic organ prolapse"
+    },
+    {
+     "source": "CON:perioperative-anticoagulant-and-antiplatelet-management",
+     "record_id": "V44-sepsis",
+     "entity_id": "CON:sepsis",
+     "entity_name": "Sepsis"
+    },
+    {
+     "source": "CON:perioperative-anticoagulant-and-antiplatelet-management",
+     "record_id": "V44-sepsis-PAEDS",
+     "entity_id": "CON:sepsis-paediatric",
+     "entity_name": "Sepsis"
+    },
+    {
+     "source": "CON:perioperative-fluid-management",
+     "record_id": "V44-sepsis",
+     "entity_id": "CON:sepsis",
+     "entity_name": "Sepsis"
+    },
+    {
+     "source": "CON:perioperative-fluid-management",
+     "record_id": "V44-sepsis-PAEDS",
+     "entity_id": "CON:sepsis-paediatric",
+     "entity_name": "Sepsis"
+    },
+    {
+     "source": "CON:perioperative-fluid-management",
+     "record_id": "EXP9-sepsis-associated-acute-kidney-injury",
+     "entity_id": "CON:sepsis-associated-acute-kidney-injury",
+     "entity_name": "Sepsis-associated acute kidney injury"
+    },
+    {
+     "source": "CON:perioperative-fluid-management",
+     "record_id": "EXP9-sepsis-associated-acute-kidney-injury-PAEDS",
+     "entity_id": "CON:sepsis-associated-acute-kidney-injury-paediatric",
+     "entity_name": "Sepsis-associated acute kidney injury"
+    },
+    {
+     "source": "CON:perioperative-hypothermia-prevention",
+     "record_id": "V44-hypothermia",
+     "entity_id": "CON:hypothermia",
+     "entity_name": "Hypothermia"
+    },
+    {
+     "source": "CON:perioperative-hypothermia-prevention",
+     "record_id": "V44-hypothermia-PAEDS",
+     "entity_id": "CON:hypothermia-paediatric",
+     "entity_name": "Hypothermia"
+    },
+    {
+     "source": "CON:perioperative-management-of-obstructive-sleep-apnoea",
+     "record_id": "V44-airway-obstruction",
+     "entity_id": "CON:airway-obstruction",
+     "entity_name": "Airway obstruction"
+    },
+    {
+     "source": "CON:perioperative-management-of-obstructive-sleep-apnoea",
+     "record_id": "V44-airway-obstruction-PAEDS",
+     "entity_id": "CON:airway-obstruction-paediatric",
+     "entity_name": "Airway obstruction"
+    },
+    {
+     "source": "CON:pituitary-apoplexy-emergency-pathway",
+     "record_id": "EXP4-nonfunctioning-pituitary-adenoma",
+     "entity_id": "CON:nonfunctioning-pituitary-adenoma",
+     "entity_name": "Nonfunctioning pituitary adenoma"
+    },
+    {
+     "source": "CON:pituitary-apoplexy-emergency-pathway",
+     "record_id": "neuro17",
+     "entity_id": "CON:subarachnoid-hemorrhage",
+     "entity_name": "Subarachnoid Hemorrhage (Saccular Aneurysm / Berry Aneurysm)"
+    },
+    {
+     "source": "CON:pituitary-apoplexy-emergency-pathway",
+     "record_id": "Endo7",
+     "entity_id": "CON:pituitary-apoplexy",
+     "entity_name": "Pituitary Apoplexy"
+    },
+    {
+     "source": "CON:popliteal-artery-aneurysm-assessment-and-surveillance-pathway",
+     "record_id": "V45-peripheral-arterial-disease",
+     "entity_id": "CON:peripheral-arterial-disease",
+     "entity_name": "Peripheral arterial disease"
+    },
+    {
+     "source": "CON:post-dural-puncture-headache",
+     "record_id": "V44-spinal-epidural-abscess",
+     "entity_id": "CON:spinal-epidural-abscess",
+     "entity_name": "Spinal epidural abscess"
+    },
+    {
+     "source": "CON:post-dural-puncture-headache",
+     "record_id": "V44-pre-eclampsia",
+     "entity_id": "CON:pre-eclampsia",
+     "entity_name": "Pre-eclampsia"
+    },
+    {
+     "source": "CON:post-intensive-care-syndrome-and-rehabilitation-pathway",
+     "record_id": "V44-sepsis",
+     "entity_id": "CON:sepsis",
+     "entity_name": "Sepsis"
+    },
+    {
+     "source": "CON:post-intensive-care-syndrome-and-rehabilitation-pathway",
+     "record_id": "V44-sepsis-PAEDS",
+     "entity_id": "CON:sepsis-paediatric",
+     "entity_name": "Sepsis"
+    },
+    {
+     "source": "CON:post-intensive-care-syndrome-and-rehabilitation-pathway",
+     "record_id": "Resp43",
+     "entity_id": "CON:acute-respiratory-distress-syndrome",
+     "entity_name": "Acute Respiratory Distress Syndrome (ARDS)"
+    },
+    {
+     "source": "CON:post-intensive-care-syndrome-and-rehabilitation-pathway",
+     "record_id": "V44-delirium",
+     "entity_id": "CON:delirium",
+     "entity_name": "Delirium"
+    },
+    {
+     "source": "CON:post-polypectomy-and-post-resection-surveillance-pathway",
+     "record_id": "EXP1-adenomatous-colorectal-polyp",
+     "entity_id": "CON:adenomatous-colorectal-polyp",
+     "entity_name": "Adenomatous colorectal polyp"
+    },
+    {
+     "source": "CON:post-polypectomy-and-post-resection-surveillance-pathway",
+     "record_id": "gastro40",
+     "entity_id": "CON:colorectal-carcinoma",
+     "entity_name": "Colorectal Carcinoma"
+    },
+    {
+     "source": "CON:post-polypectomy-and-post-resection-surveillance-pathway",
+     "record_id": "gastro41",
+     "entity_id": "CON:familial-adenomatous-polyposis",
+     "entity_name": "Familial Adenomatous Polyposis (FAP)"
+    },
+    {
+     "source": "CON:post-thrombotic-syndrome-assessment-and-management-pathway",
+     "record_id": "EXP2-deep-vein-thrombosis",
+     "entity_id": "CON:deep-vein-thrombosis",
+     "entity_name": "Deep vein thrombosis"
+    },
+    {
+     "source": "CON:post-thrombotic-syndrome-assessment-and-management-pathway",
+     "record_id": "Cardio41",
+     "entity_id": "CON:varicose-veins",
+     "entity_name": "Varicose Veins"
+    },
+    {
+     "source": "CON:post-thrombotic-syndrome-assessment-and-management-pathway",
+     "record_id": "EXP1-post-thrombotic-syndrome",
+     "entity_id": "CON:post-thrombotic-syndrome",
+     "entity_name": "Post-thrombotic syndrome"
+    },
+    {
+     "source": "CON:postmenopausal-bleeding",
+     "record_id": "V45-menopause",
+     "entity_id": "CON:menopause",
+     "entity_name": "Menopause"
+    },
+    {
+     "source": "CON:postoperative-cerebrospinal-fluid-leak-assessment-pathway",
+     "record_id": "EXP5-basal-skull-fracture",
+     "entity_id": "CON:basal-skull-fracture",
+     "entity_name": "Basal skull fracture"
+    },
+    {
+     "source": "CON:postoperative-cerebrospinal-fluid-leak-assessment-pathway",
+     "record_id": "EXP5-basal-skull-fracture-PAEDS",
+     "entity_id": "CON:basal-skull-fracture-paediatric",
+     "entity_name": "Basal skull fracture"
+    },
+    {
+     "source": "CON:postoperative-cerebrospinal-fluid-leak-assessment-pathway",
+     "record_id": "CNS43",
+     "entity_id": "CON:hydrocephalus",
+     "entity_name": "Hydrocephalus"
+    },
+    {
+     "source": "CON:postoperative-cerebrospinal-fluid-leak-assessment-pathway",
+     "record_id": "V47-meningioma",
+     "entity_id": "CON:meningioma",
+     "entity_name": "Meningioma"
+    },
+    {
+     "source": "CON:postoperative-nausea-and-vomiting-prevention-and-treatment",
+     "record_id": "V44-anaphylaxis",
+     "entity_id": "CON:anaphylaxis",
+     "entity_name": "Anaphylaxis"
+    },
+    {
+     "source": "CON:postoperative-nausea-and-vomiting-prevention-and-treatment",
+     "record_id": "V44-anaphylaxis-PAEDS",
+     "entity_id": "CON:anaphylaxis-paediatric",
+     "entity_name": "Anaphylaxis"
+    },
+    {
+     "source": "CON:postoperative-nausea-and-vomiting-prevention-and-treatment",
+     "record_id": "EXP8-local-anaesthetic-systemic-toxicity",
+     "entity_id": "CON:local-anaesthetic-systemic-toxicity",
+     "entity_name": "Local anaesthetic systemic toxicity"
+    },
+    {
+     "source": "CON:postoperative-nausea-and-vomiting-prevention-and-treatment",
+     "record_id": "EXP8-local-anaesthetic-systemic-toxicity-PAEDS",
+     "entity_id": "CON:local-anaesthetic-systemic-toxicity-paediatric",
+     "entity_name": "Local anaesthetic systemic toxicity"
+    },
+    {
+     "source": "CON:postoperative-pain-and-multimodal-analgesia-pathway",
+     "record_id": "EXP8-local-anaesthetic-systemic-toxicity",
+     "entity_id": "CON:local-anaesthetic-systemic-toxicity",
+     "entity_name": "Local anaesthetic systemic toxicity"
+    },
+    {
+     "source": "CON:postoperative-pain-and-multimodal-analgesia-pathway",
+     "record_id": "EXP8-local-anaesthetic-systemic-toxicity-PAEDS",
+     "entity_id": "CON:local-anaesthetic-systemic-toxicity-paediatric",
+     "entity_name": "Local anaesthetic systemic toxicity"
+    },
+    {
+     "source": "CON:preconception-care-pathway",
+     "record_id": "V45-female-infertility",
+     "entity_id": "CON:female-infertility",
+     "entity_name": "Female infertility"
+    },
+    {
+     "source": "CON:pregnancy-loss-support-and-follow-up-pathway",
+     "record_id": "V45-recurrent-miscarriage",
+     "entity_id": "CON:recurrent-miscarriage",
+     "entity_name": "Recurrent miscarriage"
+    },
+    {
+     "source": "CON:preoperative-assessment-and-optimisation-pathway",
+     "record_id": "V44-airway-obstruction",
+     "entity_id": "CON:airway-obstruction",
+     "entity_name": "Airway obstruction"
+    },
+    {
+     "source": "CON:preoperative-assessment-and-optimisation-pathway",
+     "record_id": "V44-airway-obstruction-PAEDS",
+     "entity_id": "CON:airway-obstruction-paediatric",
+     "entity_name": "Airway obstruction"
+    },
+    {
+     "source": "CON:preoperative-assessment-and-optimisation-pathway",
+     "record_id": "V44-anaphylaxis",
+     "entity_id": "CON:anaphylaxis",
+     "entity_name": "Anaphylaxis"
+    },
+    {
+     "source": "CON:preoperative-assessment-and-optimisation-pathway",
+     "record_id": "V44-anaphylaxis-PAEDS",
+     "entity_id": "CON:anaphylaxis-paediatric",
+     "entity_name": "Anaphylaxis"
+    },
+    {
+     "source": "CON:preoperative-assessment-and-optimisation-pathway",
+     "record_id": "V44-sepsis",
+     "entity_id": "CON:sepsis",
+     "entity_name": "Sepsis"
+    },
+    {
+     "source": "CON:preoperative-assessment-and-optimisation-pathway",
+     "record_id": "V44-sepsis-PAEDS",
+     "entity_id": "CON:sepsis-paediatric",
+     "entity_name": "Sepsis"
+    },
+    {
+     "source": "CON:preterm-neonatal-unit-admission-family-integrated-care-and-discharge-planning-pathway",
+     "record_id": "V45-preterm-labour",
+     "entity_id": "CON:preterm-labour",
+     "entity_name": "Preterm labour"
+    },
+    {
+     "source": "CON:primary-spinal-tumour-assessment-pathway",
+     "record_id": "V44-malignant-spinal-cord-compression",
+     "entity_id": "CON:malignant-spinal-cord-compression",
+     "entity_name": "Malignant spinal cord compression"
+    },
+    {
+     "source": "CON:primary-spinal-tumour-assessment-pathway",
+     "record_id": "V47-meningioma",
+     "entity_id": "CON:meningioma",
+     "entity_name": "Meningioma"
+    },
+    {
+     "source": "CON:principal-treatment-centre-and-shared-care-pathway-for-children-with-cancer",
+     "record_id": "HEME58",
+     "entity_id": "CON:leukemia",
+     "entity_name": "Leukemia"
+    },
+    {
+     "source": "CON:principal-treatment-centre-and-shared-care-pathway-for-children-with-cancer",
+     "record_id": "male17",
+     "entity_id": "CON:lymphoma",
+     "entity_name": "Lymphoma"
+    },
+    {
+     "source": "CON:principal-treatment-centre-and-shared-care-pathway-for-children-with-cancer",
+     "record_id": "HEME63",
+     "entity_id": "CON:lymphoma-paediatric",
+     "entity_name": "Lymphoma"
+    },
+    {
+     "source": "CON:principal-treatment-centre-and-shared-care-pathway-for-children-with-cancer",
+     "record_id": "CNS35",
+     "entity_id": "CON:gliomas",
+     "entity_name": "Gliomas"
+    },
+    {
+     "source": "CON:principal-treatment-centre-and-shared-care-pathway-for-children-with-cancer",
+     "record_id": "CNS36",
+     "entity_id": "CON:medulloblastoma",
+     "entity_name": "Medulloblastoma"
+    },
+    {
+     "source": "CON:psychological-support-in-infertility",
+     "record_id": "V45-female-infertility",
+     "entity_id": "CON:female-infertility",
+     "entity_name": "Female infertility"
+    },
+    {
+     "source": "CON:psychological-support-in-infertility",
+     "record_id": "V46-male-infertility",
+     "entity_id": "CON:male-infertility",
+     "entity_name": "Male infertility"
+    },
+    {
+     "source": "CON:rectal-prolapse-surgical-options-counselling-pathway",
+     "record_id": "V46-rectal-prolapse",
+     "entity_id": "CON:rectal-prolapse",
+     "entity_name": "Rectal prolapse"
+    },
+    {
+     "source": "CON:rectal-prolapse-surgical-options-counselling-pathway",
+     "record_id": "V46-rectal-prolapse-PAEDS",
+     "entity_id": "CON:rectal-prolapse-paediatric",
+     "entity_name": "Rectal prolapse"
+    },
+    {
+     "source": "CON:recurrent-prolapse-after-surgery",
+     "record_id": "V45-pelvic-organ-prolapse",
+     "entity_id": "CON:pelvic-organ-prolapse",
+     "entity_name": "Pelvic organ prolapse"
+    },
+    {
+     "source": "CON:recurrent-urinary-tract-infection-in-women-pathway",
+     "record_id": "V47-overactive-bladder",
+     "entity_id": "CON:overactive-bladder",
+     "entity_name": "Overactive bladder"
+    },
+    {
+     "source": "CON:recurrent-urinary-tract-infection-in-women-pathway",
+     "record_id": "V45-pelvic-organ-prolapse",
+     "entity_id": "CON:pelvic-organ-prolapse",
+     "entity_name": "Pelvic organ prolapse"
+    },
+    {
+     "source": "CON:reduced-fetal-movement-assessment-pathway",
+     "record_id": "V45-fetal-growth-restriction",
+     "entity_id": "CON:fetal-growth-restriction",
+     "entity_name": "Fetal growth restriction"
+    },
+    {
+     "source": "CON:refractory-overactive-bladder-specialist-pathway",
+     "record_id": "V47-overactive-bladder",
+     "entity_id": "CON:overactive-bladder",
+     "entity_name": "Overactive bladder"
+    },
+    {
+     "source": "CON:regional-anaesthesia-safety-and-complications-pathway",
+     "record_id": "EXP8-local-anaesthetic-systemic-toxicity",
+     "entity_id": "CON:local-anaesthetic-systemic-toxicity",
+     "entity_name": "Local anaesthetic systemic toxicity"
+    },
+    {
+     "source": "CON:regional-anaesthesia-safety-and-complications-pathway",
+     "record_id": "EXP8-local-anaesthetic-systemic-toxicity-PAEDS",
+     "entity_id": "CON:local-anaesthetic-systemic-toxicity-paediatric",
+     "entity_name": "Local anaesthetic systemic toxicity"
+    },
+    {
+     "source": "CON:retinopathy-of-prematurity-screening-and-referral-pathway",
+     "record_id": "EXP2-retinopathy-of-prematurity",
+     "entity_id": "CON:retinopathy-of-prematurity",
+     "entity_name": "Retinopathy of prematurity"
+    },
+    {
+     "source": "CON:routine-newborn-care-and-newborn-examination-pathway",
+     "record_id": "HEME47",
+     "entity_id": "CON:vitamin-k-deficiency-bleeding-of-the-newborn",
+     "entity_name": "Vitamin K Deficiency Bleeding (VKDB) of the Newborn"
+    },
+    {
+     "source": "CON:routine-newborn-care-and-newborn-examination-pathway",
+     "record_id": "V44-neonatal-jaundice",
+     "entity_id": "CON:neonatal-jaundice",
+     "entity_name": "Neonatal jaundice"
+    },
+    {
+     "source": "CON:routine-newborn-care-and-newborn-examination-pathway",
+     "record_id": "V44-neonatal-jaundice-PAEDS",
+     "entity_id": "CON:neonatal-jaundice-paediatric",
+     "entity_name": "Neonatal jaundice"
+    },
+    {
+     "source": "CON:school-reintegration-and-psychosocial-support-during-childhood-cancer-treatment",
+     "record_id": "HEME58",
+     "entity_id": "CON:leukemia",
+     "entity_name": "Leukemia"
+    },
+    {
+     "source": "CON:secondary-infertility",
+     "record_id": "V45-female-infertility",
+     "entity_id": "CON:female-infertility",
+     "entity_name": "Female infertility"
+    },
+    {
+     "source": "CON:secondary-infertility",
+     "record_id": "V46-male-infertility",
+     "entity_id": "CON:male-infertility",
+     "entity_name": "Male infertility"
+    },
+    {
+     "source": "CON:secondary-infertility",
+     "record_id": "V45-recurrent-miscarriage",
+     "entity_id": "CON:recurrent-miscarriage",
+     "entity_name": "Recurrent miscarriage"
+    },
+    {
+     "source": "CON:sexual-dysfunction-associated-with-prolapse-and-incontinence-counselling-pathway",
+     "record_id": "V45-pelvic-organ-prolapse",
+     "entity_id": "CON:pelvic-organ-prolapse",
+     "entity_name": "Pelvic organ prolapse"
+    },
+    {
+     "source": "CON:short-bowel-syndrome-and-intestinal-failure-in-children-pathway",
+     "record_id": "GIT7",
+     "entity_id": "CON:intestinal-atresia",
+     "entity_name": "Intestinal Atresia"
+    },
+    {
+     "source": "CON:short-bowel-syndrome-and-intestinal-failure-in-children-pathway",
+     "record_id": "V47-gastroschisis",
+     "entity_id": "CON:gastroschisis",
+     "entity_name": "Gastroschisis"
+    },
+    {
+     "source": "CON:short-bowel-syndrome-and-intestinal-failure-in-children-pathway",
+     "record_id": "V47-gastroschisis-PAEDS",
+     "entity_id": "CON:gastroschisis-paediatric",
+     "entity_name": "Gastroschisis"
+    },
+    {
+     "source": "CON:short-bowel-syndrome-and-intestinal-failure-in-children-pathway",
+     "record_id": "gastro33",
+     "entity_id": "CON:hirschsprung-disease",
+     "entity_name": "Hirschsprung Disease"
+    },
+    {
+     "source": "CON:short-bowel-syndrome-and-intestinal-failure-in-children-pathway",
+     "record_id": "GIT11",
+     "entity_id": "CON:hirschsprung-disease-paediatric",
+     "entity_name": "Hirschsprung Disease"
+    },
+    {
+     "source": "CON:short-bowel-syndrome-and-intestinal-failure-in-children-pathway",
+     "record_id": "GIT13",
+     "entity_id": "CON:meconium-ileus",
+     "entity_name": "Meconium Ileus"
+    },
+    {
+     "source": "CON:sibling-support-and-family-bereavement-pathway-in-childhood-cancer",
+     "record_id": "HEME58",
+     "entity_id": "CON:leukemia",
+     "entity_name": "Leukemia"
+    },
+    {
+     "source": "CON:sleep-problems-and-delayed-sleep-phase-in-adolescents-pathway",
+     "record_id": "V47-insomnia-disorder-PAEDS",
+     "entity_id": "CON:insomnia-disorder-paediatric",
+     "entity_name": "Insomnia disorder"
+    },
+    {
+     "source": "CON:spinal-metastases-without-cord-compression-pathway",
+     "record_id": "V44-malignant-spinal-cord-compression",
+     "entity_id": "CON:malignant-spinal-cord-compression",
+     "entity_name": "Malignant spinal cord compression"
+    },
+    {
+     "source": "CON:stereotactic-radiosurgery-referral-pathway",
+     "record_id": "V47-meningioma",
+     "entity_id": "CON:meningioma",
+     "entity_name": "Meningioma"
+    },
+    {
+     "source": "CON:stereotactic-radiosurgery-referral-pathway",
+     "record_id": "neuro18",
+     "entity_id": "CON:arteriovenous-malformation",
+     "entity_name": "Arteriovenous Malformation (AVM)"
+    },
+    {
+     "source": "CON:stereotactic-radiosurgery-referral-pathway",
+     "record_id": "CNS25",
+     "entity_id": "CON:arteriovenous-malformation-paediatric",
+     "entity_name": "Arteriovenous Malformation (AVM)"
+    },
+    {
+     "source": "CON:stereotactic-radiosurgery-referral-pathway",
+     "record_id": "V47-trigeminal-neuralgia",
+     "entity_id": "CON:trigeminal-neuralgia",
+     "entity_name": "Trigeminal neuralgia"
+    },
+    {
+     "source": "CON:stereotactic-radiosurgery-referral-pathway",
+     "record_id": "EXP4-nonfunctioning-pituitary-adenoma",
+     "entity_id": "CON:nonfunctioning-pituitary-adenoma",
+     "entity_name": "Nonfunctioning pituitary adenoma"
+    },
+    {
+     "source": "CON:stillbirth-care-and-bereavement-support-pathway",
+     "record_id": "V45-recurrent-miscarriage",
+     "entity_id": "CON:recurrent-miscarriage",
+     "entity_name": "Recurrent miscarriage"
+    },
+    {
+     "source": "CON:stoma-formation-counselling-and-site-marking-pathway",
+     "record_id": "gastro40",
+     "entity_id": "CON:colorectal-carcinoma",
+     "entity_name": "Colorectal Carcinoma"
+    },
+    {
+     "source": "CON:stoma-formation-counselling-and-site-marking-pathway",
+     "record_id": "gastro29",
+     "entity_id": "CON:crohn-disease",
+     "entity_name": "Crohn Disease"
+    },
+    {
+     "source": "CON:stoma-formation-counselling-and-site-marking-pathway",
+     "record_id": "GIT33",
+     "entity_id": "CON:crohn-disease-paediatric",
+     "entity_name": "Crohn Disease"
+    },
+    {
+     "source": "CON:stoma-formation-counselling-and-site-marking-pathway",
+     "record_id": "gastro35",
+     "entity_id": "CON:ulcerative-colitis",
+     "entity_name": "Ulcerative Colitis"
+    },
+    {
+     "source": "CON:stoma-formation-counselling-and-site-marking-pathway",
+     "record_id": "GIT34",
+     "entity_id": "CON:ulcerative-colitis-paediatric",
+     "entity_name": "Ulcerative Colitis"
+    },
+    {
+     "source": "CON:stoma-formation-counselling-and-site-marking-pathway",
+     "record_id": "V45-diverticulitis",
+     "entity_id": "CON:diverticulitis",
+     "entity_name": "Diverticulitis"
+    },
+    {
+     "source": "CON:superficial-vein-thrombosis-assessment-and-management-pathway",
+     "record_id": "EXP2-deep-vein-thrombosis",
+     "entity_id": "CON:deep-vein-thrombosis",
+     "entity_name": "Deep vein thrombosis"
+    },
+    {
+     "source": "CON:superficial-vein-thrombosis-assessment-and-management-pathway",
+     "record_id": "Cardio41",
+     "entity_id": "CON:varicose-veins",
+     "entity_name": "Varicose Veins"
+    },
+    {
+     "source": "CON:surgical-menopause",
+     "record_id": "V45-menopause",
+     "entity_id": "CON:menopause",
+     "entity_name": "Menopause"
+    },
+    {
+     "source": "CON:suspected-cauda-equina-syndrome-pathway",
+     "record_id": "msk62",
+     "entity_id": "CON:intervertebral-disc-herniation",
+     "entity_name": "Intervertebral Disc Herniation"
+    },
+    {
+     "source": "CON:suspected-cauda-equina-syndrome-pathway",
+     "record_id": "V44-malignant-spinal-cord-compression",
+     "entity_id": "CON:malignant-spinal-cord-compression",
+     "entity_name": "Malignant spinal cord compression"
+    },
+    {
+     "source": "CON:suspected-cauda-equina-syndrome-pathway",
+     "record_id": "V44-spinal-epidural-abscess",
+     "entity_id": "CON:spinal-epidural-abscess",
+     "entity_name": "Spinal epidural abscess"
+    },
+    {
+     "source": "CON:suspected-cauda-equina-syndrome-pathway",
+     "record_id": "V44-cauda-equina-syndrome",
+     "entity_id": "CON:cauda-equina-syndrome",
+     "entity_name": "Cauda equina syndrome"
+    },
+    {
+     "source": "CON:suspected-childhood-cancer-recognition-and-referral-pathway",
+     "record_id": "HEME58",
+     "entity_id": "CON:leukemia",
+     "entity_name": "Leukemia"
+    },
+    {
+     "source": "CON:suspected-childhood-cancer-recognition-and-referral-pathway",
+     "record_id": "HEME59",
+     "entity_id": "CON:acute-lymphoblastic-leukemia",
+     "entity_name": "Acute Lymphoblastic Leukemia (ALL)"
+    },
+    {
+     "source": "CON:suspected-childhood-cancer-recognition-and-referral-pathway",
+     "record_id": "male17",
+     "entity_id": "CON:lymphoma",
+     "entity_name": "Lymphoma"
+    },
+    {
+     "source": "CON:suspected-childhood-cancer-recognition-and-referral-pathway",
+     "record_id": "HEME63",
+     "entity_id": "CON:lymphoma-paediatric",
+     "entity_name": "Lymphoma"
+    },
+    {
+     "source": "CON:suspected-childhood-cancer-recognition-and-referral-pathway",
+     "record_id": "EXP3-retinoblastoma",
+     "entity_id": "CON:retinoblastoma",
+     "entity_name": "Retinoblastoma"
+    },
+    {
+     "source": "CON:suspected-childhood-cancer-recognition-and-referral-pathway",
+     "record_id": "renal36",
+     "entity_id": "CON:wilms-tumor",
+     "entity_name": "Wilms Tumor (Nephroblastoma)"
+    },
+    {
+     "source": "CON:suspected-childhood-cancer-recognition-and-referral-pathway",
+     "record_id": "Endo38",
+     "entity_id": "CON:neuroblastoma",
+     "entity_name": "Neuroblastoma"
+    },
+    {
+     "source": "CON:suspected-colorectal-cancer-referral-and-fit-triage-pathway",
+     "record_id": "gastro40",
+     "entity_id": "CON:colorectal-carcinoma",
+     "entity_name": "Colorectal Carcinoma"
+    },
+    {
+     "source": "CON:suspected-colorectal-cancer-referral-and-fit-triage-pathway",
+     "record_id": "EXP1-adenomatous-colorectal-polyp",
+     "entity_id": "CON:adenomatous-colorectal-polyp",
+     "entity_name": "Adenomatous colorectal polyp"
+    },
+    {
+     "source": "CON:suspected-colorectal-cancer-referral-and-fit-triage-pathway",
+     "record_id": "V46-haemorrhoids",
+     "entity_id": "CON:haemorrhoids",
+     "entity_name": "Haemorrhoids"
+    },
+    {
+     "source": "CON:suspected-colorectal-cancer-referral-and-fit-triage-pathway",
+     "record_id": "gastro34",
+     "entity_id": "CON:diverticular-disease",
+     "entity_name": "Diverticular Disease"
+    },
+    {
+     "source": "CON:symptomatic-carotid-stenosis-assessment-and-intervention-pathway",
+     "record_id": "EXP5-unruptured-cerebral-aneurysm",
+     "entity_id": "CON:unruptured-cerebral-aneurysm",
+     "entity_name": "Unruptured cerebral aneurysm"
+    },
+    {
+     "source": "CON:thermoregulation-and-hypothermia-in-the-newborn-pathway",
+     "record_id": "Resp57",
+     "entity_id": "CON:respiratory-distress-syndrome-of-the-newborn",
+     "entity_name": "Respiratory Distress Syndrome of the Newborn (RDS)"
+    },
+    {
+     "source": "CON:thermoregulation-and-hypothermia-in-the-newborn-pathway",
+     "record_id": "RESPA40",
+     "entity_id": "CON:respiratory-distress-syndrome-of-the-newborn-paediatric",
+     "entity_name": "Respiratory Distress Syndrome of the Newborn (RDS)"
+    },
+    {
+     "source": "CON:thermoregulation-and-hypothermia-in-the-newborn-pathway",
+     "record_id": "V44-birth-asphyxia",
+     "entity_id": "CON:birth-asphyxia",
+     "entity_name": "Birth asphyxia"
+    },
+    {
+     "source": "CON:thermoregulation-and-hypothermia-in-the-newborn-pathway",
+     "record_id": "V44-birth-asphyxia-PAEDS",
+     "entity_id": "CON:birth-asphyxia-paediatric",
+     "entity_name": "Birth asphyxia"
+    },
+    {
+     "source": "CON:thermoregulation-and-hypothermia-in-the-newborn-pathway",
+     "record_id": "V44-neonatal-sepsis",
+     "entity_id": "CON:neonatal-sepsis",
+     "entity_name": "Neonatal sepsis"
+    },
+    {
+     "source": "CON:thermoregulation-and-hypothermia-in-the-newborn-pathway",
+     "record_id": "V44-neonatal-sepsis-PAEDS",
+     "entity_id": "CON:neonatal-sepsis-paediatric",
+     "entity_name": "Neonatal sepsis"
+    },
+    {
+     "source": "CON:thermoregulation-and-hypothermia-in-the-newborn-pathway",
+     "record_id": "EXP2-neonatal-hypoglycaemia",
+     "entity_id": "CON:neonatal-hypoglycaemia",
+     "entity_name": "Neonatal hypoglycaemia"
+    },
+    {
+     "source": "CON:thoracic-outlet-syndrome-vascular-assessment-pathway",
+     "record_id": "EXP2-deep-vein-thrombosis",
+     "entity_id": "CON:deep-vein-thrombosis",
+     "entity_name": "Deep vein thrombosis"
+    },
+    {
+     "source": "CON:thyroglossal-duct-cyst-assessment-and-excision-pathway",
+     "record_id": "EXP3-branchial-cleft-cyst",
+     "entity_id": "CON:branchial-cleft-cyst",
+     "entity_name": "Branchial cleft cyst"
+    },
+    {
+     "source": "CON:thyroglossal-duct-cyst-assessment-and-excision-pathway",
+     "record_id": "EXP3-branchial-cleft-cyst-PAEDS",
+     "entity_id": "CON:branchial-cleft-cyst-paediatric",
+     "entity_name": "Branchial cleft cyst"
+    },
+    {
+     "source": "CON:thyroglossal-duct-cyst-assessment-and-excision-pathway",
+     "record_id": "ENDO17",
+     "entity_id": "CON:thyroid-carcinoma",
+     "entity_name": "Thyroid Carcinoma"
+    },
+    {
+     "source": "CON:thyroglossal-duct-cyst-assessment-and-excision-pathway",
+     "record_id": "Endo23",
+     "entity_id": "CON:thyroglossal-duct-cyst",
+     "entity_name": "Thyroglossal Duct Cyst"
+    },
+    {
+     "source": "CON:tracheostomy-care-and-weaning-in-critical-care",
+     "record_id": "EXP8-post-intubation-tracheal-stenosis",
+     "entity_id": "CON:post-intubation-tracheal-stenosis",
+     "entity_name": "Post-intubation tracheal stenosis"
+    },
+    {
+     "source": "CON:tracheostomy-care-and-weaning-in-critical-care",
+     "record_id": "EXP8-post-intubation-tracheal-stenosis-PAEDS",
+     "entity_id": "CON:post-intubation-tracheal-stenosis-paediatric",
+     "entity_name": "Post-intubation tracheal stenosis"
+    },
+    {
+     "source": "CON:tracheostomy-care-and-weaning-in-critical-care",
+     "record_id": "V44-airway-obstruction",
+     "entity_id": "CON:airway-obstruction",
+     "entity_name": "Airway obstruction"
+    },
+    {
+     "source": "CON:tracheostomy-care-and-weaning-in-critical-care",
+     "record_id": "V44-airway-obstruction-PAEDS",
+     "entity_id": "CON:airway-obstruction-paediatric",
+     "entity_name": "Airway obstruction"
+    },
+    {
+     "source": "CON:ulcerative-colitis-colectomy-and-ileal-pouch-counselling-pathway",
+     "record_id": "gastro35",
+     "entity_id": "CON:ulcerative-colitis",
+     "entity_name": "Ulcerative Colitis"
+    },
+    {
+     "source": "CON:ulcerative-colitis-colectomy-and-ileal-pouch-counselling-pathway",
+     "record_id": "GIT34",
+     "entity_id": "CON:ulcerative-colitis-paediatric",
+     "entity_name": "Ulcerative Colitis"
+    },
+    {
+     "source": "CON:undescended-testis-referral-and-orchidopexy-pathway",
+     "record_id": "V46-hypospadias",
+     "entity_id": "CON:hypospadias",
+     "entity_name": "Hypospadias"
+    },
+    {
+     "source": "CON:undescended-testis-referral-and-orchidopexy-pathway",
+     "record_id": "V46-hypospadias-PAEDS",
+     "entity_id": "CON:hypospadias-paediatric",
+     "entity_name": "Hypospadias"
+    },
+    {
+     "source": "CON:undescended-testis-referral-and-orchidopexy-pathway",
+     "record_id": "V46-inguinal-hernia",
+     "entity_id": "CON:inguinal-hernia",
+     "entity_name": "Inguinal hernia"
+    },
+    {
+     "source": "CON:undescended-testis-referral-and-orchidopexy-pathway",
+     "record_id": "V46-inguinal-hernia-PAEDS",
+     "entity_id": "CON:inguinal-hernia-paediatric",
+     "entity_name": "Inguinal hernia"
+    },
+    {
+     "source": "CON:undescended-testis-referral-and-orchidopexy-pathway",
+     "record_id": "male7",
+     "entity_id": "CON:cryptorchidism",
+     "entity_name": "Cryptorchidism (Undescended Testis)"
+    },
+    {
+     "source": "CON:urinary-incontinence-in-pregnancy-and-postpartum-pathway",
+     "record_id": "V45-stress-urinary-incontinence",
+     "entity_id": "CON:stress-urinary-incontinence",
+     "entity_name": "Stress urinary incontinence"
+    },
+    {
+     "source": "CON:urinary-incontinence-in-pregnancy-and-postpartum-pathway",
+     "record_id": "V47-urge-urinary-incontinence",
+     "entity_id": "CON:urge-urinary-incontinence",
+     "entity_name": "Urge urinary incontinence"
+    },
+    {
+     "source": "CON:vascular-graft-and-endograft-infection-recognition-pathway",
+     "record_id": "EXP8-mycotic-aortic-aneurysm",
+     "entity_id": "CON:mycotic-aortic-aneurysm",
+     "entity_name": "Mycotic aortic aneurysm"
+    },
+    {
+     "source": "CON:vascular-graft-and-endograft-infection-recognition-pathway",
+     "record_id": "EXP8-mycotic-aortic-aneurysm-PAEDS",
+     "entity_id": "CON:mycotic-aortic-aneurysm-paediatric",
+     "entity_name": "Mycotic aortic aneurysm"
+    },
+    {
+     "source": "CON:venous-leg-ulcer-assessment-and-compression-pathway",
+     "record_id": "Cardio41",
+     "entity_id": "CON:varicose-veins",
+     "entity_name": "Varicose Veins"
+    },
+    {
+     "source": "CON:venous-leg-ulcer-assessment-and-compression-pathway",
+     "record_id": "EXP2-deep-vein-thrombosis",
+     "entity_id": "CON:deep-vein-thrombosis",
+     "entity_name": "Deep vein thrombosis"
+    },
+    {
+     "source": "CON:venous-leg-ulcer-assessment-and-compression-pathway",
+     "record_id": "V45-venous-leg-ulcer",
+     "entity_id": "CON:venous-leg-ulcer",
+     "entity_name": "Venous leg ulcer"
+    },
+    {
+     "source": "CON:ventilator-associated-pneumonia-prevention-bundle",
+     "record_id": "V44-acute-respiratory-failure",
+     "entity_id": "CON:acute-respiratory-failure",
+     "entity_name": "Acute respiratory failure"
+    },
+    {
+     "source": "CON:ventilator-associated-pneumonia-prevention-bundle",
+     "record_id": "V44-acute-respiratory-failure-PAEDS",
+     "entity_id": "CON:acute-respiratory-failure-paediatric",
+     "entity_name": "Acute respiratory failure"
+    },
+    {
+     "source": "CON:ventilator-associated-pneumonia-prevention-bundle",
+     "record_id": "Resp43",
+     "entity_id": "CON:acute-respiratory-distress-syndrome",
+     "entity_name": "Acute Respiratory Distress Syndrome (ARDS)"
+    },
+    {
+     "source": "CON:ventilator-associated-pneumonia-prevention-bundle",
+     "record_id": "V44-sepsis",
+     "entity_id": "CON:sepsis",
+     "entity_name": "Sepsis"
+    },
+    {
+     "source": "CON:ventilator-associated-pneumonia-prevention-bundle",
+     "record_id": "V44-sepsis-PAEDS",
+     "entity_id": "CON:sepsis-paediatric",
+     "entity_name": "Sepsis"
+    },
+    {
+     "source": "CON:ventilator-associated-pneumonia-prevention-bundle",
+     "record_id": "EXP8-post-intubation-tracheal-stenosis",
+     "entity_id": "CON:post-intubation-tracheal-stenosis",
+     "entity_name": "Post-intubation tracheal stenosis"
+    },
+    {
+     "source": "CON:ventilator-associated-pneumonia-prevention-bundle",
+     "record_id": "EXP8-post-intubation-tracheal-stenosis-PAEDS",
+     "entity_id": "CON:post-intubation-tracheal-stenosis-paediatric",
+     "entity_name": "Post-intubation tracheal stenosis"
+    },
+    {
+     "source": "CON:vestibular-schwannoma-assessment-and-management-pathway",
+     "record_id": "V47-meningioma",
+     "entity_id": "CON:meningioma",
+     "entity_name": "Meningioma"
+    },
+    {
+     "source": "CON:vestibular-schwannoma-assessment-and-management-pathway",
+     "record_id": "CNS43",
+     "entity_id": "CON:hydrocephalus",
+     "entity_name": "Hydrocephalus"
+    }
+   ],
+   "twin_retargets": [
+    {
+     "source": "CON:abdominal-aortic-aneurysm-screening-surveillance-and-referral-pathway",
+     "target": "EXP4-ruptured-abdominal-aortic-aneurysm",
+     "resolved": "CON:ruptured-abdominal-aortic-aneurysm"
+    },
+    {
+     "source": "CON:abnormal-fetal-doppler-assessment",
+     "target": "V45-fetal-growth-restriction",
+     "resolved": "CON:fetal-growth-restriction"
+    },
+    {
+     "source": "CON:accidental-awareness-during-general-anaesthesia",
+     "target": "V44-airway-obstruction",
+     "resolved": "CON:airway-obstruction"
+    },
+    {
+     "source": "CON:accidental-awareness-during-general-anaesthesia",
+     "target": "V44-airway-obstruction-PAEDS",
+     "resolved": "CON:airway-obstruction-paediatric"
+    },
+    {
+     "source": "CON:accidental-awareness-during-general-anaesthesia",
+     "target": "EXP8-local-anaesthetic-systemic-toxicity",
+     "resolved": "CON:local-anaesthetic-systemic-toxicity"
+    },
+    {
+     "source": "CON:accidental-awareness-during-general-anaesthesia",
+     "target": "EXP8-local-anaesthetic-systemic-toxicity-PAEDS",
+     "resolved": "CON:local-anaesthetic-systemic-toxicity-paediatric"
+    },
+    {
+     "source": "CON:acute-cholangitis-recognition-and-biliary-drainage-pathway",
+     "target": "gastro58",
+     "resolved": "CON:cholelithiasis"
+    },
+    {
+     "source": "CON:acute-cholangitis-recognition-and-biliary-drainage-pathway",
+     "target": "gastro59",
+     "resolved": "CON:acute-cholecystitis"
+    },
+    {
+     "source": "CON:acute-cholangitis-recognition-and-biliary-drainage-pathway",
+     "target": "gastro56",
+     "resolved": "CON:cholangiocarcinoma"
+    },
+    {
+     "source": "CON:acute-limb-ischaemia-recognition-and-revascularisation-pathway",
+     "target": "V45-peripheral-arterial-disease",
+     "resolved": "CON:peripheral-arterial-disease"
+    },
+    {
+     "source": "CON:acute-limb-ischaemia-recognition-and-revascularisation-pathway",
+     "target": "V44-acute-limb-ischaemia",
+     "resolved": "CON:acute-limb-ischaemia"
+    },
+    {
+     "source": "CON:acute-scrotum-in-children-assessment-pathway",
+     "target": "V46-inguinal-hernia",
+     "resolved": "CON:inguinal-hernia"
+    },
+    {
+     "source": "CON:acute-scrotum-in-children-assessment-pathway",
+     "target": "V46-inguinal-hernia-PAEDS",
+     "resolved": "CON:inguinal-hernia-paediatric"
+    },
+    {
+     "source": "CON:adenomyosis-and-fertility-pathway",
+     "target": "V45-female-infertility",
+     "resolved": "CON:female-infertility"
+    },
+    {
+     "source": "CON:anal-cancer-referral-and-chemoradiotherapy-pathway",
+     "target": "V46-haemorrhoids",
+     "resolved": "CON:haemorrhoids"
+    },
+    {
+     "source": "CON:anal-fistula-surgical-options-and-sphincter-preservation-counselling-pathway",
+     "target": "V45-anal-fistula",
+     "resolved": "CON:anal-fistula"
+    },
+    {
+     "source": "CON:anal-fistula-surgical-options-and-sphincter-preservation-counselling-pathway",
+     "target": "EXP8-perianal-crohn-disease",
+     "resolved": "CON:perianal-crohn-disease"
+    },
+    {
+     "source": "CON:anal-fistula-surgical-options-and-sphincter-preservation-counselling-pathway",
+     "target": "EXP8-perianal-crohn-disease-PAEDS",
+     "resolved": "CON:perianal-crohn-disease-paediatric"
+    },
+    {
+     "source": "CON:anal-fistula-surgical-options-and-sphincter-preservation-counselling-pathway",
+     "target": "V46-perianal-abscess",
+     "resolved": "CON:perianal-abscess"
+    },
+    {
+     "source": "CON:anal-fistula-surgical-options-and-sphincter-preservation-counselling-pathway",
+     "target": "V46-perianal-abscess-PAEDS",
+     "resolved": "CON:perianal-abscess-paediatric"
+    },
+    {
+     "source": "CON:anorectal-malformation-and-hirschsprung-disease-bowel-management-and-follow-up-pathway",
+     "target": "GIT12",
+     "resolved": "CON:anorectal-malformations"
+    },
+    {
+     "source": "CON:anorectal-malformation-and-hirschsprung-disease-bowel-management-and-follow-up-pathway",
+     "target": "gastro33",
+     "resolved": "CON:hirschsprung-disease"
+    },
+    {
+     "source": "CON:anorectal-malformation-and-hirschsprung-disease-bowel-management-and-follow-up-pathway",
+     "target": "GIT11",
+     "resolved": "CON:hirschsprung-disease-paediatric"
+    },
+    {
+     "source": "CON:anorectal-malformation-and-hirschsprung-disease-bowel-management-and-follow-up-pathway",
+     "target": "EXP9-hirschsprung-associated-enterocolitis",
+     "resolved": "CON:hirschsprung-associated-enterocolitis"
+    },
+    {
+     "source": "CON:asymptomatic-carotid-stenosis-surveillance-and-decision-pathway",
+     "target": "V45-peripheral-arterial-disease",
+     "resolved": "CON:peripheral-arterial-disease"
+    },
+    {
+     "source": "CON:bariatric-and-metabolic-surgery-assessment-pathway",
+     "target": "V46-hiatus-hernia",
+     "resolved": "CON:hiatus-hernia"
+    },
+    {
+     "source": "CON:bariatric-and-metabolic-surgery-assessment-pathway",
+     "target": "gastro46",
+     "resolved": "CON:cirrhosis"
+    },
+    {
+     "source": "CON:bile-duct-injury-after-cholecystectomy-recognition-and-referral-pathway",
+     "target": "gastro58",
+     "resolved": "CON:cholelithiasis"
+    },
+    {
+     "source": "CON:bile-duct-injury-after-cholecystectomy-recognition-and-referral-pathway",
+     "target": "gastro59",
+     "resolved": "CON:acute-cholecystitis"
+    },
+    {
+     "source": "CON:bladder-pain-syndrome-assessment-pathway",
+     "target": "V47-overactive-bladder",
+     "resolved": "CON:overactive-bladder"
+    },
+    {
+     "source": "CON:bladder-pain-syndrome-assessment-pathway",
+     "target": "V47-urge-urinary-incontinence",
+     "resolved": "CON:urge-urinary-incontinence"
+    },
+    {
+     "source": "CON:blood-product-transfusion-support-and-family-counselling-pathway-in-childhood-cancer",
+     "target": "HEME58",
+     "resolved": "CON:leukemia"
+    },
+    {
+     "source": "CON:brain-metastases-neurosurgical-assessment-pathway",
+     "target": "CNS35",
+     "resolved": "CON:gliomas"
+    },
+    {
+     "source": "CON:brain-metastases-neurosurgical-assessment-pathway",
+     "target": "EXP4-glioblastoma",
+     "resolved": "CON:glioblastoma"
+    },
+    {
+     "source": "CON:brain-metastases-neurosurgical-assessment-pathway",
+     "target": "V47-meningioma",
+     "resolved": "CON:meningioma"
+    },
+    {
+     "source": "CON:cancer-predisposition-assessment-and-family-genetic-counselling-pathway-in-children",
+     "target": "EXP3-retinoblastoma",
+     "resolved": "CON:retinoblastoma"
+    },
+    {
+     "source": "CON:cancer-predisposition-assessment-and-family-genetic-counselling-pathway-in-children",
+     "target": "CNS36",
+     "resolved": "CON:medulloblastoma"
+    },
+    {
+     "source": "CON:cancer-predisposition-assessment-and-family-genetic-counselling-pathway-in-children",
+     "target": "EXP4-hepatoblastoma",
+     "resolved": "CON:hepatoblastoma"
+    },
+    {
+     "source": "CON:cardiac-renal-and-hearing-late-effects-surveillance-counselling-after-childhood-cancer-treatment",
+     "target": "HEME64",
+     "resolved": "CON:hodgkin-lymphoma"
+    },
+    {
+     "source": "CON:cardiac-renal-and-hearing-late-effects-surveillance-counselling-after-childhood-cancer-treatment",
+     "target": "HEME59",
+     "resolved": "CON:acute-lymphoblastic-leukemia"
+    },
+    {
+     "source": "CON:central-venous-access-device-care-and-line-infection-pathway-in-children-with-cancer",
+     "target": "EXP1-neutropenic-sepsis",
+     "resolved": "CON:neutropenic-sepsis"
+    },
+    {
+     "source": "CON:central-venous-access-device-care-and-line-infection-pathway-in-children-with-cancer",
+     "target": "EXP1-neutropenic-sepsis-PAEDS",
+     "resolved": "CON:neutropenic-sepsis-paediatric"
+    },
+    {
+     "source": "CON:central-venous-access-device-care-and-line-infection-pathway-in-children-with-cancer",
+     "target": "HEME59",
+     "resolved": "CON:acute-lymphoblastic-leukemia"
+    },
+    {
+     "source": "CON:central-venous-access-device-care-and-line-infection-pathway-in-children-with-cancer",
+     "target": "HEME58",
+     "resolved": "CON:leukemia"
+    },
+    {
+     "source": "CON:central-venous-catheter-infection-prevention",
+     "target": "V44-sepsis",
+     "resolved": "CON:sepsis"
+    },
+    {
+     "source": "CON:central-venous-catheter-infection-prevention",
+     "target": "V44-sepsis-PAEDS",
+     "resolved": "CON:sepsis-paediatric"
+    },
+    {
+     "source": "CON:central-venous-catheter-infection-prevention",
+     "target": "V44-septic-shock",
+     "resolved": "CON:septic-shock"
+    },
+    {
+     "source": "CON:central-venous-catheter-infection-prevention",
+     "target": "V44-septic-shock-PAEDS",
+     "resolved": "CON:septic-shock-paediatric"
+    },
+    {
+     "source": "CON:cervical-factor-infertility",
+     "target": "V45-female-infertility",
+     "resolved": "CON:female-infertility"
+    },
+    {
+     "source": "CON:cervical-radiculopathy-surgical-assessment-pathway",
+     "target": "msk62",
+     "resolved": "CON:intervertebral-disc-herniation"
+    },
+    {
+     "source": "CON:cervical-spondylotic-myelopathy-pathway",
+     "target": "msk62",
+     "resolved": "CON:intervertebral-disc-herniation"
+    },
+    {
+     "source": "CON:cervical-spondylotic-myelopathy-pathway",
+     "target": "V44-spinal-cord-injury",
+     "resolved": "CON:spinal-cord-injury"
+    },
+    {
+     "source": "CON:cervical-spondylotic-myelopathy-pathway",
+     "target": "V44-spinal-cord-injury-PAEDS",
+     "resolved": "CON:spinal-cord-injury-paediatric"
+    },
+    {
+     "source": "CON:childhood-cancer-survivorship-and-late-effects-follow-up-pathway",
+     "target": "HEME59",
+     "resolved": "CON:acute-lymphoblastic-leukemia"
+    },
+    {
+     "source": "CON:childhood-cancer-survivorship-and-late-effects-follow-up-pathway",
+     "target": "HEME64",
+     "resolved": "CON:hodgkin-lymphoma"
+    },
+    {
+     "source": "CON:childhood-cancer-survivorship-and-late-effects-follow-up-pathway",
+     "target": "CNS36",
+     "resolved": "CON:medulloblastoma"
+    },
+    {
+     "source": "CON:choledocholithiasis-and-bile-duct-clearance-pathway",
+     "target": "gastro58",
+     "resolved": "CON:cholelithiasis"
+    },
+    {
+     "source": "CON:choledocholithiasis-and-bile-duct-clearance-pathway",
+     "target": "gastro61",
+     "resolved": "CON:acute-pancreatitis"
+    },
+    {
+     "source": "CON:choledocholithiasis-and-bile-duct-clearance-pathway",
+     "target": "GIT29",
+     "resolved": "CON:acute-pancreatitis-paediatric"
+    },
+    {
+     "source": "CON:chronic-limb-threatening-ischaemia-assessment-and-limb-salvage-pathway",
+     "target": "V45-peripheral-arterial-disease",
+     "resolved": "CON:peripheral-arterial-disease"
+    },
+    {
+     "source": "CON:chronic-limb-threatening-ischaemia-assessment-and-limb-salvage-pathway",
+     "target": "EXP1-critical-limb-threatening-ischaemia",
+     "resolved": "CON:critical-limb-threatening-ischaemia"
+    },
+    {
+     "source": "CON:chronic-venous-disease-and-varicose-vein-intervention-pathway",
+     "target": "Cardio41",
+     "resolved": "CON:varicose-veins"
+    },
+    {
+     "source": "CON:chronic-venous-disease-and-varicose-vein-intervention-pathway",
+     "target": "EXP2-deep-vein-thrombosis",
+     "resolved": "CON:deep-vein-thrombosis"
+    },
+    {
+     "source": "CON:clinical-trial-discussion-consent-and-assent-pathway-in-childhood-cancer",
+     "target": "HEME59",
+     "resolved": "CON:acute-lymphoblastic-leukemia"
+    },
+    {
+     "source": "CON:colorectal-cancer-follow-up-and-survivorship-pathway",
+     "target": "gastro40",
+     "resolved": "CON:colorectal-carcinoma"
+    },
+    {
+     "source": "CON:colorectal-cancer-follow-up-and-survivorship-pathway",
+     "target": "EXP1-adenomatous-colorectal-polyp",
+     "resolved": "CON:adenomatous-colorectal-polyp"
+    },
+    {
+     "source": "CON:congenital-diaphragmatic-hernia-antenatal-assessment",
+     "target": "V45-polyhydramnios",
+     "resolved": "CON:polyhydramnios"
+    },
+    {
+     "source": "CON:congenital-lung-malformation-assessment-and-surgical-pathway",
+     "target": "V47-congenital-diaphragmatic-hernia",
+     "resolved": "CON:congenital-diaphragmatic-hernia"
+    },
+    {
+     "source": "CON:congenital-lung-malformation-assessment-and-surgical-pathway",
+     "target": "V47-congenital-diaphragmatic-hernia-PAEDS",
+     "resolved": "CON:congenital-diaphragmatic-hernia-paediatric"
+    },
+    {
+     "source": "CON:constipation-assessment-and-management-in-palliative-care-pathway",
+     "target": "GIT41",
+     "resolved": "CON:chronic-constipation"
+    },
+    {
+     "source": "CON:constipation-assessment-and-management-in-palliative-care-pathway",
+     "target": "gastro26",
+     "resolved": "CON:bowel-obstruction"
+    },
+    {
+     "source": "CON:continence-containment-products-and-long-term-review",
+     "target": "V45-stress-urinary-incontinence",
+     "resolved": "CON:stress-urinary-incontinence"
+    },
+    {
+     "source": "CON:continence-containment-products-and-long-term-review",
+     "target": "V47-urge-urinary-incontinence",
+     "resolved": "CON:urge-urinary-incontinence"
+    },
+    {
+     "source": "CON:crohn-disease-surgical-decision-and-optimisation-pathway",
+     "target": "gastro29",
+     "resolved": "CON:crohn-disease"
+    },
+    {
+     "source": "CON:crohn-disease-surgical-decision-and-optimisation-pathway",
+     "target": "GIT33",
+     "resolved": "CON:crohn-disease-paediatric"
+    },
+    {
+     "source": "CON:crohn-disease-surgical-decision-and-optimisation-pathway",
+     "target": "EXP8-perianal-crohn-disease",
+     "resolved": "CON:perianal-crohn-disease"
+    },
+    {
+     "source": "CON:crohn-disease-surgical-decision-and-optimisation-pathway",
+     "target": "EXP8-perianal-crohn-disease-PAEDS",
+     "resolved": "CON:perianal-crohn-disease-paediatric"
+    },
+    {
+     "source": "CON:decompressive-craniectomy-decision-and-aftercare-pathway",
+     "target": "V44-traumatic-brain-injury",
+     "resolved": "CON:traumatic-brain-injury"
+    },
+    {
+     "source": "CON:decompressive-craniectomy-decision-and-aftercare-pathway",
+     "target": "V44-traumatic-brain-injury-PAEDS",
+     "resolved": "CON:traumatic-brain-injury-paediatric"
+    },
+    {
+     "source": "CON:decompressive-craniectomy-decision-and-aftercare-pathway",
+     "target": "CNS46",
+     "resolved": "CON:intracranial-hypertension"
+    },
+    {
+     "source": "CON:decompressive-craniectomy-decision-and-aftercare-pathway",
+     "target": "neuro23",
+     "resolved": "CON:subdural-hematoma"
+    },
+    {
+     "source": "CON:delayed-puberty-assessment-pathway-in-adolescents",
+     "target": "V45-primary-amenorrhoea",
+     "resolved": "CON:primary-amenorrhoea"
+    },
+    {
+     "source": "CON:delayed-puberty-assessment-pathway-in-adolescents",
+     "target": "V45-secondary-amenorrhoea",
+     "resolved": "CON:secondary-amenorrhoea"
+    },
+    {
+     "source": "CON:developmental-regression-assessment-pathway",
+     "target": "V47-developmental-regression-PAEDS",
+     "resolved": "CON:developmental-regression-paediatric"
+    },
+    {
+     "source": "CON:diabetic-foot-vascular-assessment-and-revascularisation-pathway",
+     "target": "V45-peripheral-arterial-disease",
+     "resolved": "CON:peripheral-arterial-disease"
+    },
+    {
+     "source": "CON:dialysis-vascular-access-assessment-and-surveillance-pathway",
+     "target": "V45-peripheral-arterial-disease",
+     "resolved": "CON:peripheral-arterial-disease"
+    },
+    {
+     "source": "CON:difficult-airway-assessment-and-planning",
+     "target": "V44-airway-obstruction",
+     "resolved": "CON:airway-obstruction"
+    },
+    {
+     "source": "CON:difficult-airway-assessment-and-planning",
+     "target": "V44-airway-obstruction-PAEDS",
+     "resolved": "CON:airway-obstruction-paediatric"
+    },
+    {
+     "source": "CON:difficult-airway-assessment-and-planning",
+     "target": "EXP3-foreign-body-airway-obstruction",
+     "resolved": "CON:foreign-body-airway-obstruction"
+    },
+    {
+     "source": "CON:difficult-airway-assessment-and-planning",
+     "target": "EXP3-foreign-body-airway-obstruction-PAEDS",
+     "resolved": "CON:foreign-body-airway-obstruction-paediatric"
+    },
+    {
+     "source": "CON:diminished-ovarian-reserve-and-ovarian-reserve-testing",
+     "target": "V45-female-infertility",
+     "resolved": "CON:female-infertility"
+    },
+    {
+     "source": "CON:diminished-ovarian-reserve-and-ovarian-reserve-testing",
+     "target": "V46-male-infertility",
+     "resolved": "CON:male-infertility"
+    },
+    {
+     "source": "CON:drug-resistant-epilepsy-surgery-referral-pathway",
+     "target": "V46-focal-epilepsy",
+     "resolved": "CON:focal-epilepsy"
+    },
+    {
+     "source": "CON:drug-resistant-epilepsy-surgery-referral-pathway",
+     "target": "V46-focal-epilepsy-PAEDS",
+     "resolved": "CON:focal-epilepsy-paediatric"
+    },
+    {
+     "source": "CON:drug-resistant-epilepsy-surgery-referral-pathway",
+     "target": "CNS35",
+     "resolved": "CON:gliomas"
+    },
+    {
+     "source": "CON:drug-resistant-epilepsy-surgery-referral-pathway",
+     "target": "neuro18",
+     "resolved": "CON:arteriovenous-malformation"
+    },
+    {
+     "source": "CON:drug-resistant-epilepsy-surgery-referral-pathway",
+     "target": "CNS25",
+     "resolved": "CON:arteriovenous-malformation-paediatric"
+    },
+    {
+     "source": "CON:ductal-carcinoma-in-situ-management-counselling-pathway",
+     "target": "Gyn44",
+     "resolved": "CON:ductal-carcinoma-in-situ"
+    },
+    {
+     "source": "CON:ductal-carcinoma-in-situ-management-counselling-pathway",
+     "target": "V45-breast-cancer",
+     "resolved": "CON:breast-cancer"
+    },
+    {
+     "source": "CON:eating-disorders-in-adolescents-recognition-pathway",
+     "target": "V45-primary-amenorrhoea",
+     "resolved": "CON:primary-amenorrhoea"
+    },
+    {
+     "source": "CON:eating-disorders-in-adolescents-recognition-pathway",
+     "target": "V45-secondary-amenorrhoea",
+     "resolved": "CON:secondary-amenorrhoea"
+    },
+    {
+     "source": "CON:elective-diverticular-resection-decision-counselling-pathway",
+     "target": "gastro34",
+     "resolved": "CON:diverticular-disease"
+    },
+    {
+     "source": "CON:elective-diverticular-resection-decision-counselling-pathway",
+     "target": "V45-diverticulitis",
+     "resolved": "CON:diverticulitis"
+    },
+    {
+     "source": "CON:elective-diverticular-resection-decision-counselling-pathway",
+     "target": "gastro26",
+     "resolved": "CON:bowel-obstruction"
+    },
+    {
+     "source": "CON:emergency-large-bowel-obstruction-surgical-decision-pathway",
+     "target": "gastro26",
+     "resolved": "CON:bowel-obstruction"
+    },
+    {
+     "source": "CON:emergency-large-bowel-obstruction-surgical-decision-pathway",
+     "target": "gastro40",
+     "resolved": "CON:colorectal-carcinoma"
+    },
+    {
+     "source": "CON:emergency-large-bowel-obstruction-surgical-decision-pathway",
+     "target": "V45-diverticulitis",
+     "resolved": "CON:diverticulitis"
+    },
+    {
+     "source": "CON:emergency-large-bowel-obstruction-surgical-decision-pathway",
+     "target": "EXP2-volvulus",
+     "resolved": "CON:volvulus"
+    },
+    {
+     "source": "CON:emergency-large-bowel-obstruction-surgical-decision-pathway",
+     "target": "EXP2-volvulus-PAEDS",
+     "resolved": "CON:volvulus-paediatric"
+    },
+    {
+     "source": "CON:endometriosis-and-fertility-pathway",
+     "target": "V45-female-infertility",
+     "resolved": "CON:female-infertility"
+    },
+    {
+     "source": "CON:endovascular-aneurysm-repair-surveillance-and-endoleak-pathway",
+     "target": "EXP4-ruptured-abdominal-aortic-aneurysm",
+     "resolved": "CON:ruptured-abdominal-aortic-aneurysm"
+    },
+    {
+     "source": "CON:enhanced-recovery-after-elective-colorectal-surgery-pathway",
+     "target": "gastro40",
+     "resolved": "CON:colorectal-carcinoma"
+    },
+    {
+     "source": "CON:enhanced-recovery-after-elective-colorectal-surgery-pathway",
+     "target": "gastro29",
+     "resolved": "CON:crohn-disease"
+    },
+    {
+     "source": "CON:enhanced-recovery-after-elective-colorectal-surgery-pathway",
+     "target": "GIT33",
+     "resolved": "CON:crohn-disease-paediatric"
+    },
+    {
+     "source": "CON:enhanced-recovery-after-elective-colorectal-surgery-pathway",
+     "target": "gastro35",
+     "resolved": "CON:ulcerative-colitis"
+    },
+    {
+     "source": "CON:enhanced-recovery-after-elective-colorectal-surgery-pathway",
+     "target": "GIT34",
+     "resolved": "CON:ulcerative-colitis-paediatric"
+    },
+    {
+     "source": "CON:external-ventricular-drain-care-and-complications-pathway",
+     "target": "CNS43",
+     "resolved": "CON:hydrocephalus"
+    },
+    {
+     "source": "CON:external-ventricular-drain-care-and-complications-pathway",
+     "target": "EXP8-acute-hydrocephalus",
+     "resolved": "CON:acute-hydrocephalus"
+    },
+    {
+     "source": "CON:external-ventricular-drain-care-and-complications-pathway",
+     "target": "EXP8-acute-hydrocephalus-PAEDS",
+     "resolved": "CON:acute-hydrocephalus-paediatric"
+    },
+    {
+     "source": "CON:external-ventricular-drain-care-and-complications-pathway",
+     "target": "neuro17",
+     "resolved": "CON:subarachnoid-hemorrhage"
+    },
+    {
+     "source": "CON:external-ventricular-drain-care-and-complications-pathway",
+     "target": "EXP7-ventriculoperitoneal-shunt-infection",
+     "resolved": "CON:ventriculoperitoneal-shunt-infection"
+    },
+    {
+     "source": "CON:external-ventricular-drain-care-and-complications-pathway",
+     "target": "EXP7-ventriculoperitoneal-shunt-infection-PAEDS",
+     "resolved": "CON:ventriculoperitoneal-shunt-infection-paediatric"
+    },
+    {
+     "source": "CON:external-ventricular-drain-care-and-complications-pathway",
+     "target": "EXP7-ventriculoperitoneal-shunt-malfunction",
+     "resolved": "CON:ventriculoperitoneal-shunt-malfunction"
+    },
+    {
+     "source": "CON:external-ventricular-drain-care-and-complications-pathway",
+     "target": "EXP7-ventriculoperitoneal-shunt-malfunction-PAEDS",
+     "resolved": "CON:ventriculoperitoneal-shunt-malfunction-paediatric"
+    },
+    {
+     "source": "CON:extradural-haematoma-assessment-and-neurosurgical-referral-pathway",
+     "target": "V44-traumatic-brain-injury",
+     "resolved": "CON:traumatic-brain-injury"
+    },
+    {
+     "source": "CON:extradural-haematoma-assessment-and-neurosurgical-referral-pathway",
+     "target": "V44-traumatic-brain-injury-PAEDS",
+     "resolved": "CON:traumatic-brain-injury-paediatric"
+    },
+    {
+     "source": "CON:extradural-haematoma-assessment-and-neurosurgical-referral-pathway",
+     "target": "neuro23",
+     "resolved": "CON:subdural-hematoma"
+    },
+    {
+     "source": "CON:extradural-haematoma-assessment-and-neurosurgical-referral-pathway",
+     "target": "EXP8-depressed-skull-fracture",
+     "resolved": "CON:depressed-skull-fracture"
+    },
+    {
+     "source": "CON:extradural-haematoma-assessment-and-neurosurgical-referral-pathway",
+     "target": "EXP8-depressed-skull-fracture-PAEDS",
+     "resolved": "CON:depressed-skull-fracture-paediatric"
+    },
+    {
+     "source": "CON:extubation-readiness-and-post-extubation-failure",
+     "target": "V44-airway-obstruction",
+     "resolved": "CON:airway-obstruction"
+    },
+    {
+     "source": "CON:extubation-readiness-and-post-extubation-failure",
+     "target": "V44-airway-obstruction-PAEDS",
+     "resolved": "CON:airway-obstruction-paediatric"
+    },
+    {
+     "source": "CON:extubation-readiness-and-post-extubation-failure",
+     "target": "V44-acute-respiratory-failure",
+     "resolved": "CON:acute-respiratory-failure"
+    },
+    {
+     "source": "CON:extubation-readiness-and-post-extubation-failure",
+     "target": "V44-acute-respiratory-failure-PAEDS",
+     "resolved": "CON:acute-respiratory-failure-paediatric"
+    },
+    {
+     "source": "CON:extubation-readiness-and-post-extubation-failure",
+     "target": "EXP1-hypercapnic-respiratory-failure",
+     "resolved": "CON:hypercapnic-respiratory-failure"
+    },
+    {
+     "source": "CON:extubation-readiness-and-post-extubation-failure",
+     "target": "EXP1-hypercapnic-respiratory-failure-PAEDS",
+     "resolved": "CON:hypercapnic-respiratory-failure-paediatric"
+    },
+    {
+     "source": "CON:facial-soft-tissue-trauma-assessment-pathway-paediatric",
+     "target": "CON:hand-trauma-referral-pathway",
+     "resolved": "CON:hand-trauma-referral-pathway-paediatric"
+    },
+    {
+     "source": "CON:facial-soft-tissue-trauma-assessment-pathway-paediatric",
+     "target": "CON:burns-referral-and-initial-management-pathway",
+     "resolved": "CON:burns-referral-and-initial-management-pathway-paediatric"
+    },
+    {
+     "source": "CON:faecal-incontinence-assessment-and-stepped-management-pathway",
+     "target": "EXP7-obstetric-anal-sphincter-injury",
+     "resolved": "CON:obstetric-anal-sphincter-injury"
+    },
+    {
+     "source": "CON:faecal-incontinence-assessment-and-stepped-management-pathway",
+     "target": "V46-rectal-prolapse",
+     "resolved": "CON:rectal-prolapse"
+    },
+    {
+     "source": "CON:faecal-incontinence-assessment-and-stepped-management-pathway",
+     "target": "V46-rectal-prolapse-PAEDS",
+     "resolved": "CON:rectal-prolapse-paediatric"
+    },
+    {
+     "source": "CON:faecal-incontinence-assessment-in-women-pathway",
+     "target": "V45-pelvic-organ-prolapse",
+     "resolved": "CON:pelvic-organ-prolapse"
+    },
+    {
+     "source": "CON:febrile-neutropenia-family-education-and-twenty-four-hour-access-pathway",
+     "target": "EXP1-neutropenic-sepsis",
+     "resolved": "CON:neutropenic-sepsis"
+    },
+    {
+     "source": "CON:febrile-neutropenia-family-education-and-twenty-four-hour-access-pathway",
+     "target": "EXP1-neutropenic-sepsis-PAEDS",
+     "resolved": "CON:neutropenic-sepsis-paediatric"
+    },
+    {
+     "source": "CON:fetal-lower-urinary-tract-obstruction",
+     "target": "V45-oligohydramnios",
+     "resolved": "CON:oligohydramnios"
+    },
+    {
+     "source": "CON:fetal-thyroid-disorders",
+     "target": "V45-fetal-growth-restriction",
+     "resolved": "CON:fetal-growth-restriction"
+    },
+    {
+     "source": "CON:flexor-tendon-injury-repair-and-rehabilitation-pathway-paediatric",
+     "target": "CON:hand-trauma-referral-pathway",
+     "resolved": "CON:hand-trauma-referral-pathway-paediatric"
+    },
+    {
+     "source": "CON:gastroschisis-antenatal-assessment",
+     "target": "V45-fetal-growth-restriction",
+     "resolved": "CON:fetal-growth-restriction"
+    },
+    {
+     "source": "CON:gastroschisis-antenatal-assessment",
+     "target": "V45-polyhydramnios",
+     "resolved": "CON:polyhydramnios"
+    },
+    {
+     "source": "CON:global-developmental-delay-assessment-pathway",
+     "target": "CNS14",
+     "resolved": "CON:intellectual-disability"
+    },
+    {
+     "source": "CON:haemorrhoid-procedural-options-counselling-pathway",
+     "target": "V46-haemorrhoids",
+     "resolved": "CON:haemorrhoids"
+    },
+    {
+     "source": "CON:haemorrhoid-procedural-options-counselling-pathway",
+     "target": "V45-anal-fissure",
+     "resolved": "CON:anal-fissure"
+    },
+    {
+     "source": "CON:haemorrhoid-procedural-options-counselling-pathway",
+     "target": "V45-anal-fissure-PAEDS",
+     "resolved": "CON:anal-fissure-paediatric"
+    },
+    {
+     "source": "CON:head-injury-neurosurgical-referral-and-transfer-pathway",
+     "target": "V44-traumatic-brain-injury",
+     "resolved": "CON:traumatic-brain-injury"
+    },
+    {
+     "source": "CON:head-injury-neurosurgical-referral-and-transfer-pathway",
+     "target": "V44-traumatic-brain-injury-PAEDS",
+     "resolved": "CON:traumatic-brain-injury-paediatric"
+    },
+    {
+     "source": "CON:head-injury-neurosurgical-referral-and-transfer-pathway",
+     "target": "EXP1-chronic-subdural-haematoma",
+     "resolved": "CON:chronic-subdural-haematoma"
+    },
+    {
+     "source": "CON:head-injury-neurosurgical-referral-and-transfer-pathway",
+     "target": "neuro23",
+     "resolved": "CON:subdural-hematoma"
+    },
+    {
+     "source": "CON:head-injury-neurosurgical-referral-and-transfer-pathway",
+     "target": "EXP8-depressed-skull-fracture",
+     "resolved": "CON:depressed-skull-fracture"
+    },
+    {
+     "source": "CON:head-injury-neurosurgical-referral-and-transfer-pathway",
+     "target": "EXP8-depressed-skull-fracture-PAEDS",
+     "resolved": "CON:depressed-skull-fracture-paediatric"
+    },
+    {
+     "source": "CON:head-injury-neurosurgical-referral-and-transfer-pathway",
+     "target": "EXP5-basal-skull-fracture",
+     "resolved": "CON:basal-skull-fracture"
+    },
+    {
+     "source": "CON:head-injury-neurosurgical-referral-and-transfer-pathway",
+     "target": "EXP5-basal-skull-fracture-PAEDS",
+     "resolved": "CON:basal-skull-fracture-paediatric"
+    },
+    {
+     "source": "CON:hearing-and-vision-impairment-developmental-impact-and-referral-pathway",
+     "target": "V45-conductive-hearing-loss-PAEDS",
+     "resolved": "CON:conductive-hearing-loss-paediatric"
+    },
+    {
+     "source": "CON:hearing-and-vision-impairment-developmental-impact-and-referral-pathway",
+     "target": "V45-sensorineural-hearing-loss-PAEDS",
+     "resolved": "CON:sensorineural-hearing-loss-paediatric"
+    },
+    {
+     "source": "CON:hearing-and-vision-impairment-developmental-impact-and-referral-pathway",
+     "target": "V45-refractive-error-PAEDS",
+     "resolved": "CON:refractive-error-paediatric"
+    },
+    {
+     "source": "CON:hereditary-colorectal-cancer-surveillance-and-risk-counselling-pathway",
+     "target": "gastro41",
+     "resolved": "CON:familial-adenomatous-polyposis"
+    },
+    {
+     "source": "CON:hereditary-colorectal-cancer-surveillance-and-risk-counselling-pathway",
+     "target": "gastro40",
+     "resolved": "CON:colorectal-carcinoma"
+    },
+    {
+     "source": "CON:hiatus-hernia-and-anti-reflux-surgery-assessment-pathway",
+     "target": "V46-hiatus-hernia",
+     "resolved": "CON:hiatus-hernia"
+    },
+    {
+     "source": "CON:hiatus-hernia-and-anti-reflux-surgery-assessment-pathway",
+     "target": "gastro1",
+     "resolved": "CON:achalasia"
+    },
+    {
+     "source": "CON:hormone-replacement-therapy",
+     "target": "V45-menopause",
+     "resolved": "CON:menopause"
+    },
+    {
+     "source": "CON:hospital-acquired-venous-thromboembolism-prevention-pathway",
+     "target": "EXP2-deep-vein-thrombosis",
+     "resolved": "CON:deep-vein-thrombosis"
+    },
+    {
+     "source": "CON:hydrocele-in-children-assessment-pathway",
+     "target": "V46-inguinal-hernia",
+     "resolved": "CON:inguinal-hernia"
+    },
+    {
+     "source": "CON:hydrocele-in-children-assessment-pathway",
+     "target": "V46-inguinal-hernia-PAEDS",
+     "resolved": "CON:inguinal-hernia-paediatric"
+    },
+    {
+     "source": "CON:hypogonadotropic-hypogonadism-and-fertility-pathway",
+     "target": "V45-primary-amenorrhoea",
+     "resolved": "CON:primary-amenorrhoea"
+    },
+    {
+     "source": "CON:hypogonadotropic-hypogonadism-and-fertility-pathway",
+     "target": "V45-secondary-amenorrhoea",
+     "resolved": "CON:secondary-amenorrhoea"
+    },
+    {
+     "source": "CON:hypogonadotropic-hypogonadism-and-fertility-pathway",
+     "target": "V45-female-infertility",
+     "resolved": "CON:female-infertility"
+    },
+    {
+     "source": "CON:ileal-pouch-dysfunction-and-pouchitis-pathway",
+     "target": "gastro35",
+     "resolved": "CON:ulcerative-colitis"
+    },
+    {
+     "source": "CON:ileal-pouch-dysfunction-and-pouchitis-pathway",
+     "target": "GIT34",
+     "resolved": "CON:ulcerative-colitis-paediatric"
+    },
+    {
+     "source": "CON:immunisation-during-and-after-childhood-cancer-treatment-pathway",
+     "target": "HEME59",
+     "resolved": "CON:acute-lymphoblastic-leukemia"
+    },
+    {
+     "source": "CON:immunisation-during-and-after-childhood-cancer-treatment-pathway",
+     "target": "HEME58",
+     "resolved": "CON:leukemia"
+    },
+    {
+     "source": "CON:immunisation-during-and-after-childhood-cancer-treatment-pathway",
+     "target": "male17",
+     "resolved": "CON:lymphoma"
+    },
+    {
+     "source": "CON:immunisation-during-and-after-childhood-cancer-treatment-pathway",
+     "target": "HEME63",
+     "resolved": "CON:lymphoma-paediatric"
+    },
+    {
+     "source": "CON:incidental-gallbladder-cancer-after-cholecystectomy-pathway",
+     "target": "V46-gallbladder-carcinoma",
+     "resolved": "CON:gallbladder-carcinoma"
+    },
+    {
+     "source": "CON:incidental-gallbladder-cancer-after-cholecystectomy-pathway",
+     "target": "gastro58",
+     "resolved": "CON:cholelithiasis"
+    },
+    {
+     "source": "CON:incidental-gallbladder-cancer-after-cholecystectomy-pathway",
+     "target": "gastro59",
+     "resolved": "CON:acute-cholecystitis"
+    },
+    {
+     "source": "CON:infection-prevention-and-antimicrobial-prophylaxis-counselling-pathway-in-children-on-cancer-treatment",
+     "target": "EXP1-neutropenic-sepsis",
+     "resolved": "CON:neutropenic-sepsis"
+    },
+    {
+     "source": "CON:infection-prevention-and-antimicrobial-prophylaxis-counselling-pathway-in-children-on-cancer-treatment",
+     "target": "EXP1-neutropenic-sepsis-PAEDS",
+     "resolved": "CON:neutropenic-sepsis-paediatric"
+    },
+    {
+     "source": "CON:intensive-care-sedation-analgesia-and-delirium-pathway",
+     "target": "V44-delirium",
+     "resolved": "CON:delirium"
+    },
+    {
+     "source": "CON:intermittent-claudication-exercise-and-revascularisation-decision-pathway",
+     "target": "V45-peripheral-arterial-disease",
+     "resolved": "CON:peripheral-arterial-disease"
+    },
+    {
+     "source": "CON:intracerebral-haemorrhage-neurosurgical-assessment-pathway",
+     "target": "neuro17",
+     "resolved": "CON:subarachnoid-hemorrhage"
+    },
+    {
+     "source": "CON:intracerebral-haemorrhage-neurosurgical-assessment-pathway",
+     "target": "CNS43",
+     "resolved": "CON:hydrocephalus"
+    },
+    {
+     "source": "CON:intracerebral-haemorrhage-neurosurgical-assessment-pathway",
+     "target": "EXP8-acute-hydrocephalus",
+     "resolved": "CON:acute-hydrocephalus"
+    },
+    {
+     "source": "CON:intracerebral-haemorrhage-neurosurgical-assessment-pathway",
+     "target": "EXP8-acute-hydrocephalus-PAEDS",
+     "resolved": "CON:acute-hydrocephalus-paediatric"
+    },
+    {
+     "source": "CON:intracerebral-haemorrhage-neurosurgical-assessment-pathway",
+     "target": "neuro18",
+     "resolved": "CON:arteriovenous-malformation"
+    },
+    {
+     "source": "CON:intracerebral-haemorrhage-neurosurgical-assessment-pathway",
+     "target": "CNS25",
+     "resolved": "CON:arteriovenous-malformation-paediatric"
+    },
+    {
+     "source": "CON:intracerebral-haemorrhage-neurosurgical-assessment-pathway",
+     "target": "EXP5-unruptured-cerebral-aneurysm",
+     "resolved": "CON:unruptured-cerebral-aneurysm"
+    },
+    {
+     "source": "CON:intraventricular-haemorrhage-and-periventricular-leukomalacia-pathway",
+     "target": "EXP6-intraventricular-haemorrhage-of-prematurity",
+     "resolved": "CON:intraventricular-haemorrhage-of-prematurity"
+    },
+    {
+     "source": "CON:intraventricular-haemorrhage-and-periventricular-leukomalacia-pathway",
+     "target": "EXP2-retinopathy-of-prematurity",
+     "resolved": "CON:retinopathy-of-prematurity"
+    },
+    {
+     "source": "CON:intraventricular-haemorrhage-and-periventricular-leukomalacia-pathway",
+     "target": "RESPA34",
+     "resolved": "CON:apnea-of-infancy-apnea-of-prematurity"
+    },
+    {
+     "source": "CON:iron-deficiency-anaemia-in-adolescents-pathway",
+     "target": "V45-primary-amenorrhoea",
+     "resolved": "CON:primary-amenorrhoea"
+    },
+    {
+     "source": "CON:iron-deficiency-anaemia-in-adolescents-pathway",
+     "target": "V45-secondary-amenorrhoea",
+     "resolved": "CON:secondary-amenorrhoea"
+    },
+    {
+     "source": "CON:ivf-and-icsi-pathway",
+     "target": "EXP3-ovarian-hyperstimulation-syndrome",
+     "resolved": "CON:ovarian-hyperstimulation-syndrome"
+    },
+    {
+     "source": "CON:large-for-gestational-age-surveillance-pathway",
+     "target": "V45-fetal-growth-restriction",
+     "resolved": "CON:fetal-growth-restriction"
+    },
+    {
+     "source": "CON:late-onset-neonatal-infection-recognition-pathway",
+     "target": "V44-neonatal-sepsis",
+     "resolved": "CON:neonatal-sepsis"
+    },
+    {
+     "source": "CON:late-onset-neonatal-infection-recognition-pathway",
+     "target": "V44-neonatal-sepsis-PAEDS",
+     "resolved": "CON:neonatal-sepsis-paediatric"
+    },
+    {
+     "source": "CON:late-onset-neonatal-infection-recognition-pathway",
+     "target": "EXP6-neonatal-meningitis",
+     "resolved": "CON:neonatal-meningitis"
+    },
+    {
+     "source": "CON:late-onset-neonatal-infection-recognition-pathway",
+     "target": "EXP6-neonatal-pneumonia",
+     "resolved": "CON:neonatal-pneumonia"
+    },
+    {
+     "source": "CON:late-onset-neonatal-infection-recognition-pathway",
+     "target": "V44-sepsis",
+     "resolved": "CON:sepsis"
+    },
+    {
+     "source": "CON:late-onset-neonatal-infection-recognition-pathway",
+     "target": "V44-sepsis-PAEDS",
+     "resolved": "CON:sepsis-paediatric"
+    },
+    {
+     "source": "CON:lifestyle-modification-counselling-for-urinary-incontinence-and-prolapse",
+     "target": "V45-pelvic-organ-prolapse",
+     "resolved": "CON:pelvic-organ-prolapse"
+    },
+    {
+     "source": "CON:liver-metastases-resection-and-hepatobiliary-mdt-pathway",
+     "target": "gastro40",
+     "resolved": "CON:colorectal-carcinoma"
+    },
+    {
+     "source": "CON:liver-metastases-resection-and-hepatobiliary-mdt-pathway",
+     "target": "gastro46",
+     "resolved": "CON:cirrhosis"
+    },
+    {
+     "source": "CON:lumbar-spinal-stenosis-and-neurogenic-claudication-pathway",
+     "target": "msk62",
+     "resolved": "CON:intervertebral-disc-herniation"
+    },
+    {
+     "source": "CON:lumbar-spinal-stenosis-and-neurogenic-claudication-pathway",
+     "target": "V44-malignant-spinal-cord-compression",
+     "resolved": "CON:malignant-spinal-cord-compression"
+    },
+    {
+     "source": "CON:lymphoedema-after-breast-cancer-treatment-pathway",
+     "target": "EXP1-lymphoedema",
+     "resolved": "CON:lymphoedema"
+    },
+    {
+     "source": "CON:lymphoedema-after-breast-cancer-treatment-pathway",
+     "target": "V45-breast-cancer",
+     "resolved": "CON:breast-cancer"
+    },
+    {
+     "source": "CON:lymphoedema-assessment-and-management-pathway",
+     "target": "EXP1-lymphoedema",
+     "resolved": "CON:lymphoedema"
+    },
+    {
+     "source": "CON:lymphoedema-assessment-and-management-pathway",
+     "target": "EXP1-lymphoedema-PAEDS",
+     "resolved": "CON:lymphoedema-paediatric"
+    },
+    {
+     "source": "CON:lymphoedema-surgical-options-counselling-pathway",
+     "target": "EXP1-lymphoedema",
+     "resolved": "CON:lymphoedema"
+    },
+    {
+     "source": "CON:major-lower-limb-amputation-decision-and-rehabilitation-pathway",
+     "target": "V45-peripheral-arterial-disease",
+     "resolved": "CON:peripheral-arterial-disease"
+    },
+    {
+     "source": "CON:menopause-and-bone-health",
+     "target": "V45-menopause",
+     "resolved": "CON:menopause"
+    },
+    {
+     "source": "CON:menstrual-disorders-in-adolescents-pathway",
+     "target": "V45-primary-amenorrhoea",
+     "resolved": "CON:primary-amenorrhoea"
+    },
+    {
+     "source": "CON:menstrual-disorders-in-adolescents-pathway",
+     "target": "V45-secondary-amenorrhoea",
+     "resolved": "CON:secondary-amenorrhoea"
+    },
+    {
+     "source": "CON:necrotising-enterocolitis-surgical-pathway",
+     "target": "V44-neonatal-sepsis",
+     "resolved": "CON:neonatal-sepsis"
+    },
+    {
+     "source": "CON:necrotising-enterocolitis-surgical-pathway",
+     "target": "V44-neonatal-sepsis-PAEDS",
+     "resolved": "CON:neonatal-sepsis-paediatric"
+    },
+    {
+     "source": "CON:neonatal-feeding-growth-and-parenteral-nutrition-pathway",
+     "target": "EXP2-neonatal-hypoglycaemia",
+     "resolved": "CON:neonatal-hypoglycaemia"
+    },
+    {
+     "source": "CON:neonatal-feeding-growth-and-parenteral-nutrition-pathway",
+     "target": "V44-neonatal-jaundice",
+     "resolved": "CON:neonatal-jaundice"
+    },
+    {
+     "source": "CON:neonatal-feeding-growth-and-parenteral-nutrition-pathway",
+     "target": "V44-neonatal-jaundice-PAEDS",
+     "resolved": "CON:neonatal-jaundice-paediatric"
+    },
+    {
+     "source": "CON:neonatal-feeding-growth-and-parenteral-nutrition-pathway",
+     "target": "GIT22",
+     "resolved": "CON:neonatal-cholestasis"
+    },
+    {
+     "source": "CON:neurocognitive-and-educational-late-effects-monitoring-after-childhood-brain-tumour-treatment",
+     "target": "CNS35",
+     "resolved": "CON:gliomas"
+    },
+    {
+     "source": "CON:neurocognitive-and-educational-late-effects-monitoring-after-childhood-brain-tumour-treatment",
+     "target": "CNS36",
+     "resolved": "CON:medulloblastoma"
+    },
+    {
+     "source": "CON:newborn-screening-pathway",
+     "target": "Resp12",
+     "resolved": "CON:cystic-fibrosis"
+    },
+    {
+     "source": "CON:newborn-screening-pathway",
+     "target": "GEN5",
+     "resolved": "CON:cystic-fibrosis-paediatric"
+    },
+    {
+     "source": "CON:newborn-screening-pathway",
+     "target": "RESPA23",
+     "resolved": "CON:cystic-fibrosis-paediatric"
+    },
+    {
+     "source": "CON:newborn-screening-pathway",
+     "target": "Heme14",
+     "resolved": "CON:sickle-cell-disease"
+    },
+    {
+     "source": "CON:newborn-screening-pathway",
+     "target": "GEN6",
+     "resolved": "CON:sickle-cell-disease-paediatric"
+    },
+    {
+     "source": "CON:newborn-screening-pathway",
+     "target": "HEME7",
+     "resolved": "CON:sickle-cell-disease-paediatric"
+    },
+    {
+     "source": "CON:newborn-screening-pathway",
+     "target": "GEN12",
+     "resolved": "CON:phenylketonuria"
+    },
+    {
+     "source": "CON:newborn-transition-and-life-support-at-birth-pathway",
+     "target": "V44-birth-asphyxia",
+     "resolved": "CON:birth-asphyxia"
+    },
+    {
+     "source": "CON:newborn-transition-and-life-support-at-birth-pathway",
+     "target": "V44-birth-asphyxia-PAEDS",
+     "resolved": "CON:birth-asphyxia-paediatric"
+    },
+    {
+     "source": "CON:newborn-transition-and-life-support-at-birth-pathway",
+     "target": "Resp57",
+     "resolved": "CON:respiratory-distress-syndrome-of-the-newborn"
+    },
+    {
+     "source": "CON:newborn-transition-and-life-support-at-birth-pathway",
+     "target": "RESPA40",
+     "resolved": "CON:respiratory-distress-syndrome-of-the-newborn-paediatric"
+    },
+    {
+     "source": "CON:nocturia-in-women-assessment-pathway",
+     "target": "V47-overactive-bladder",
+     "resolved": "CON:overactive-bladder"
+    },
+    {
+     "source": "CON:nocturia-in-women-assessment-pathway",
+     "target": "V47-urge-urinary-incontinence",
+     "resolved": "CON:urge-urinary-incontinence"
+    },
+    {
+     "source": "CON:non-invasive-ventilation-and-high-flow-oxygen-pathway",
+     "target": "EXP1-hypercapnic-respiratory-failure",
+     "resolved": "CON:hypercapnic-respiratory-failure"
+    },
+    {
+     "source": "CON:non-invasive-ventilation-and-high-flow-oxygen-pathway",
+     "target": "EXP1-hypercapnic-respiratory-failure-PAEDS",
+     "resolved": "CON:hypercapnic-respiratory-failure-paediatric"
+    },
+    {
+     "source": "CON:non-invasive-ventilation-and-high-flow-oxygen-pathway",
+     "target": "V44-acute-respiratory-failure",
+     "resolved": "CON:acute-respiratory-failure"
+    },
+    {
+     "source": "CON:non-invasive-ventilation-and-high-flow-oxygen-pathway",
+     "target": "V44-acute-respiratory-failure-PAEDS",
+     "resolved": "CON:acute-respiratory-failure-paediatric"
+    },
+    {
+     "source": "CON:obstructed-defecation-and-pelvic-floor-dyssynergia-pathway",
+     "target": "V45-pelvic-organ-prolapse",
+     "resolved": "CON:pelvic-organ-prolapse"
+    },
+    {
+     "source": "CON:obstructed-defecation-and-pelvic-floor-dyssynergia-pathway",
+     "target": "V46-rectal-prolapse",
+     "resolved": "CON:rectal-prolapse"
+    },
+    {
+     "source": "CON:obstructed-defecation-and-pelvic-floor-dyssynergia-pathway",
+     "target": "V46-rectal-prolapse-PAEDS",
+     "resolved": "CON:rectal-prolapse-paediatric"
+    },
+    {
+     "source": "CON:oesophagogastric-cancer-staging-and-surgical-decision-pathway",
+     "target": "gastro11",
+     "resolved": "CON:esophageal-adenocarcinoma"
+    },
+    {
+     "source": "CON:oesophagogastric-cancer-staging-and-surgical-decision-pathway",
+     "target": "gastro10",
+     "resolved": "CON:esophageal-squamous-cell-carcinoma"
+    },
+    {
+     "source": "CON:oesophagogastric-cancer-staging-and-surgical-decision-pathway",
+     "target": "gastro18",
+     "resolved": "CON:gastric-adenocarcinoma"
+    },
+    {
+     "source": "CON:oral-mucositis-and-mouth-care-supportive-pathway-in-children-on-cancer-treatment",
+     "target": "HEME59",
+     "resolved": "CON:acute-lymphoblastic-leukemia"
+    },
+    {
+     "source": "CON:ovarian-reserve-testing-and-counselling-pathway",
+     "target": "V45-female-infertility",
+     "resolved": "CON:female-infertility"
+    },
+    {
+     "source": "CON:ovarian-torsion-in-children-and-adolescents-pathway",
+     "target": "GIT20",
+     "resolved": "CON:appendicitis"
+    },
+    {
+     "source": "CON:ovarian-torsion-in-children-and-adolescents-pathway",
+     "target": "EXP1-acute-abdomen",
+     "resolved": "CON:acute-abdomen"
+    },
+    {
+     "source": "CON:ovarian-torsion-in-children-and-adolescents-pathway",
+     "target": "EXP1-acute-abdomen-PAEDS",
+     "resolved": "CON:acute-abdomen-paediatric"
+    },
+    {
+     "source": "CON:paediatric-solid-organ-injury-non-operative-management-pathway",
+     "target": "V44-abdominal-trauma",
+     "resolved": "CON:abdominal-trauma"
+    },
+    {
+     "source": "CON:paediatric-solid-organ-injury-non-operative-management-pathway",
+     "target": "V44-abdominal-trauma-PAEDS",
+     "resolved": "CON:abdominal-trauma-paediatric"
+    },
+    {
+     "source": "CON:paediatric-solid-organ-injury-non-operative-management-pathway",
+     "target": "EXP4-splenic-rupture",
+     "resolved": "CON:splenic-rupture"
+    },
+    {
+     "source": "CON:paediatric-solid-organ-injury-non-operative-management-pathway",
+     "target": "EXP4-splenic-rupture-PAEDS",
+     "resolved": "CON:splenic-rupture-paediatric"
+    },
+    {
+     "source": "CON:palliative-care-in-advanced-kidney-disease-pathway",
+     "target": "renal39",
+     "resolved": "CON:chronic-kidney-disease"
+    },
+    {
+     "source": "CON:palliative-care-in-advanced-kidney-disease-pathway",
+     "target": "V56-kidney-failure",
+     "resolved": "CON:kidney-failure"
+    },
+    {
+     "source": "CON:palliative-care-in-advanced-kidney-disease-pathway",
+     "target": "renal43",
+     "resolved": "CON:end-stage-renal-disease"
+    },
+    {
+     "source": "CON:palliative-care-in-advanced-liver-disease-pathway",
+     "target": "gastro46",
+     "resolved": "CON:cirrhosis"
+    },
+    {
+     "source": "CON:palliative-care-in-advanced-liver-disease-pathway",
+     "target": "EXP1-acute-on-chronic-liver-failure",
+     "resolved": "CON:acute-on-chronic-liver-failure"
+    },
+    {
+     "source": "CON:pancreatic-cancer-resectability-and-surgical-pathway",
+     "target": "gastro63",
+     "resolved": "CON:pancreatic-ductal-adenocarcinoma"
+    },
+    {
+     "source": "CON:pancreatic-cancer-resectability-and-surgical-pathway",
+     "target": "EXP7-ampullary-carcinoma",
+     "resolved": "CON:ampullary-carcinoma"
+    },
+    {
+     "source": "CON:pancreatic-cyst-and-intraductal-papillary-mucinous-neoplasm-surveillance-and-surgical-referral-pathway",
+     "target": "gastro63",
+     "resolved": "CON:pancreatic-ductal-adenocarcinoma"
+    },
+    {
+     "source": "CON:pancreatic-cyst-and-intraductal-papillary-mucinous-neoplasm-surveillance-and-surgical-referral-pathway",
+     "target": "gastro62",
+     "resolved": "CON:chronic-pancreatitis"
+    },
+    {
+     "source": "CON:patent-ductus-arteriosus-assessment-pathway-in-the-preterm-infant",
+     "target": "Resp57",
+     "resolved": "CON:respiratory-distress-syndrome-of-the-newborn"
+    },
+    {
+     "source": "CON:patent-ductus-arteriosus-assessment-pathway-in-the-preterm-infant",
+     "target": "RESPA40",
+     "resolved": "CON:respiratory-distress-syndrome-of-the-newborn-paediatric"
+    },
+    {
+     "source": "CON:pcos-in-adolescents-assessment-pathway",
+     "target": "V45-primary-amenorrhoea",
+     "resolved": "CON:primary-amenorrhoea"
+    },
+    {
+     "source": "CON:pcos-in-adolescents-assessment-pathway",
+     "target": "V45-secondary-amenorrhoea",
+     "resolved": "CON:secondary-amenorrhoea"
+    },
+    {
+     "source": "CON:pelvic-floor-dysfunction-prevention-and-non-surgical-management",
+     "target": "V45-pelvic-organ-prolapse",
+     "resolved": "CON:pelvic-organ-prolapse"
+    },
+    {
+     "source": "CON:perioperative-anticoagulant-and-antiplatelet-management",
+     "target": "V44-sepsis",
+     "resolved": "CON:sepsis"
+    },
+    {
+     "source": "CON:perioperative-anticoagulant-and-antiplatelet-management",
+     "target": "V44-sepsis-PAEDS",
+     "resolved": "CON:sepsis-paediatric"
+    },
+    {
+     "source": "CON:perioperative-fluid-management",
+     "target": "V44-sepsis",
+     "resolved": "CON:sepsis"
+    },
+    {
+     "source": "CON:perioperative-fluid-management",
+     "target": "V44-sepsis-PAEDS",
+     "resolved": "CON:sepsis-paediatric"
+    },
+    {
+     "source": "CON:perioperative-fluid-management",
+     "target": "EXP9-sepsis-associated-acute-kidney-injury",
+     "resolved": "CON:sepsis-associated-acute-kidney-injury"
+    },
+    {
+     "source": "CON:perioperative-fluid-management",
+     "target": "EXP9-sepsis-associated-acute-kidney-injury-PAEDS",
+     "resolved": "CON:sepsis-associated-acute-kidney-injury-paediatric"
+    },
+    {
+     "source": "CON:perioperative-hypothermia-prevention",
+     "target": "V44-hypothermia",
+     "resolved": "CON:hypothermia"
+    },
+    {
+     "source": "CON:perioperative-hypothermia-prevention",
+     "target": "V44-hypothermia-PAEDS",
+     "resolved": "CON:hypothermia-paediatric"
+    },
+    {
+     "source": "CON:perioperative-management-of-obstructive-sleep-apnoea",
+     "target": "V44-airway-obstruction",
+     "resolved": "CON:airway-obstruction"
+    },
+    {
+     "source": "CON:perioperative-management-of-obstructive-sleep-apnoea",
+     "target": "V44-airway-obstruction-PAEDS",
+     "resolved": "CON:airway-obstruction-paediatric"
+    },
+    {
+     "source": "CON:peripheral-nerve-injury-assessment-and-repair-pathway-paediatric",
+     "target": "CON:hand-trauma-referral-pathway",
+     "resolved": "CON:hand-trauma-referral-pathway-paediatric"
+    },
+    {
+     "source": "CON:pituitary-apoplexy-emergency-pathway",
+     "target": "EXP4-nonfunctioning-pituitary-adenoma",
+     "resolved": "CON:nonfunctioning-pituitary-adenoma"
+    },
+    {
+     "source": "CON:pituitary-apoplexy-emergency-pathway",
+     "target": "neuro17",
+     "resolved": "CON:subarachnoid-hemorrhage"
+    },
+    {
+     "source": "CON:pituitary-apoplexy-emergency-pathway",
+     "target": "Endo7",
+     "resolved": "CON:pituitary-apoplexy"
+    },
+    {
+     "source": "CON:popliteal-artery-aneurysm-assessment-and-surveillance-pathway",
+     "target": "V45-peripheral-arterial-disease",
+     "resolved": "CON:peripheral-arterial-disease"
+    },
+    {
+     "source": "CON:post-burn-scar-contracture-and-reconstructive-follow-up-pathway-paediatric",
+     "target": "CON:burns-referral-and-initial-management-pathway",
+     "resolved": "CON:burns-referral-and-initial-management-pathway-paediatric"
+    },
+    {
+     "source": "CON:post-dural-puncture-headache",
+     "target": "V44-spinal-epidural-abscess",
+     "resolved": "CON:spinal-epidural-abscess"
+    },
+    {
+     "source": "CON:post-dural-puncture-headache",
+     "target": "V44-pre-eclampsia",
+     "resolved": "CON:pre-eclampsia"
+    },
+    {
+     "source": "CON:post-intensive-care-syndrome-and-rehabilitation-pathway",
+     "target": "V44-sepsis",
+     "resolved": "CON:sepsis"
+    },
+    {
+     "source": "CON:post-intensive-care-syndrome-and-rehabilitation-pathway",
+     "target": "V44-sepsis-PAEDS",
+     "resolved": "CON:sepsis-paediatric"
+    },
+    {
+     "source": "CON:post-intensive-care-syndrome-and-rehabilitation-pathway",
+     "target": "Resp43",
+     "resolved": "CON:acute-respiratory-distress-syndrome"
+    },
+    {
+     "source": "CON:post-intensive-care-syndrome-and-rehabilitation-pathway",
+     "target": "V44-delirium",
+     "resolved": "CON:delirium"
+    },
+    {
+     "source": "CON:post-polypectomy-and-post-resection-surveillance-pathway",
+     "target": "EXP1-adenomatous-colorectal-polyp",
+     "resolved": "CON:adenomatous-colorectal-polyp"
+    },
+    {
+     "source": "CON:post-polypectomy-and-post-resection-surveillance-pathway",
+     "target": "gastro40",
+     "resolved": "CON:colorectal-carcinoma"
+    },
+    {
+     "source": "CON:post-polypectomy-and-post-resection-surveillance-pathway",
+     "target": "gastro41",
+     "resolved": "CON:familial-adenomatous-polyposis"
+    },
+    {
+     "source": "CON:post-thrombotic-syndrome-assessment-and-management-pathway",
+     "target": "EXP2-deep-vein-thrombosis",
+     "resolved": "CON:deep-vein-thrombosis"
+    },
+    {
+     "source": "CON:post-thrombotic-syndrome-assessment-and-management-pathway",
+     "target": "Cardio41",
+     "resolved": "CON:varicose-veins"
+    },
+    {
+     "source": "CON:post-thrombotic-syndrome-assessment-and-management-pathway",
+     "target": "EXP1-post-thrombotic-syndrome",
+     "resolved": "CON:post-thrombotic-syndrome"
+    },
+    {
+     "source": "CON:postmenopausal-bleeding",
+     "target": "V45-menopause",
+     "resolved": "CON:menopause"
+    },
+    {
+     "source": "CON:postoperative-cerebrospinal-fluid-leak-assessment-pathway",
+     "target": "EXP5-basal-skull-fracture",
+     "resolved": "CON:basal-skull-fracture"
+    },
+    {
+     "source": "CON:postoperative-cerebrospinal-fluid-leak-assessment-pathway",
+     "target": "EXP5-basal-skull-fracture-PAEDS",
+     "resolved": "CON:basal-skull-fracture-paediatric"
+    },
+    {
+     "source": "CON:postoperative-cerebrospinal-fluid-leak-assessment-pathway",
+     "target": "CNS43",
+     "resolved": "CON:hydrocephalus"
+    },
+    {
+     "source": "CON:postoperative-cerebrospinal-fluid-leak-assessment-pathway",
+     "target": "V47-meningioma",
+     "resolved": "CON:meningioma"
+    },
+    {
+     "source": "CON:postoperative-nausea-and-vomiting-prevention-and-treatment",
+     "target": "V44-anaphylaxis",
+     "resolved": "CON:anaphylaxis"
+    },
+    {
+     "source": "CON:postoperative-nausea-and-vomiting-prevention-and-treatment",
+     "target": "V44-anaphylaxis-PAEDS",
+     "resolved": "CON:anaphylaxis-paediatric"
+    },
+    {
+     "source": "CON:postoperative-nausea-and-vomiting-prevention-and-treatment",
+     "target": "EXP8-local-anaesthetic-systemic-toxicity",
+     "resolved": "CON:local-anaesthetic-systemic-toxicity"
+    },
+    {
+     "source": "CON:postoperative-nausea-and-vomiting-prevention-and-treatment",
+     "target": "EXP8-local-anaesthetic-systemic-toxicity-PAEDS",
+     "resolved": "CON:local-anaesthetic-systemic-toxicity-paediatric"
+    },
+    {
+     "source": "CON:postoperative-pain-and-multimodal-analgesia-pathway",
+     "target": "EXP8-local-anaesthetic-systemic-toxicity",
+     "resolved": "CON:local-anaesthetic-systemic-toxicity"
+    },
+    {
+     "source": "CON:postoperative-pain-and-multimodal-analgesia-pathway",
+     "target": "EXP8-local-anaesthetic-systemic-toxicity-PAEDS",
+     "resolved": "CON:local-anaesthetic-systemic-toxicity-paediatric"
+    },
+    {
+     "source": "CON:preconception-care-pathway",
+     "target": "V45-female-infertility",
+     "resolved": "CON:female-infertility"
+    },
+    {
+     "source": "CON:pregnancy-loss-support-and-follow-up-pathway",
+     "target": "V45-recurrent-miscarriage",
+     "resolved": "CON:recurrent-miscarriage"
+    },
+    {
+     "source": "CON:preoperative-assessment-and-optimisation-pathway",
+     "target": "V44-airway-obstruction",
+     "resolved": "CON:airway-obstruction"
+    },
+    {
+     "source": "CON:preoperative-assessment-and-optimisation-pathway",
+     "target": "V44-airway-obstruction-PAEDS",
+     "resolved": "CON:airway-obstruction-paediatric"
+    },
+    {
+     "source": "CON:preoperative-assessment-and-optimisation-pathway",
+     "target": "V44-anaphylaxis",
+     "resolved": "CON:anaphylaxis"
+    },
+    {
+     "source": "CON:preoperative-assessment-and-optimisation-pathway",
+     "target": "V44-anaphylaxis-PAEDS",
+     "resolved": "CON:anaphylaxis-paediatric"
+    },
+    {
+     "source": "CON:preoperative-assessment-and-optimisation-pathway",
+     "target": "V44-sepsis",
+     "resolved": "CON:sepsis"
+    },
+    {
+     "source": "CON:preoperative-assessment-and-optimisation-pathway",
+     "target": "V44-sepsis-PAEDS",
+     "resolved": "CON:sepsis-paediatric"
+    },
+    {
+     "source": "CON:preterm-neonatal-unit-admission-family-integrated-care-and-discharge-planning-pathway",
+     "target": "V45-preterm-labour",
+     "resolved": "CON:preterm-labour"
+    },
+    {
+     "source": "CON:primary-spinal-tumour-assessment-pathway",
+     "target": "V44-malignant-spinal-cord-compression",
+     "resolved": "CON:malignant-spinal-cord-compression"
+    },
+    {
+     "source": "CON:primary-spinal-tumour-assessment-pathway",
+     "target": "V47-meningioma",
+     "resolved": "CON:meningioma"
+    },
+    {
+     "source": "CON:principal-treatment-centre-and-shared-care-pathway-for-children-with-cancer",
+     "target": "HEME58",
+     "resolved": "CON:leukemia"
+    },
+    {
+     "source": "CON:principal-treatment-centre-and-shared-care-pathway-for-children-with-cancer",
+     "target": "male17",
+     "resolved": "CON:lymphoma"
+    },
+    {
+     "source": "CON:principal-treatment-centre-and-shared-care-pathway-for-children-with-cancer",
+     "target": "HEME63",
+     "resolved": "CON:lymphoma-paediatric"
+    },
+    {
+     "source": "CON:principal-treatment-centre-and-shared-care-pathway-for-children-with-cancer",
+     "target": "CNS35",
+     "resolved": "CON:gliomas"
+    },
+    {
+     "source": "CON:principal-treatment-centre-and-shared-care-pathway-for-children-with-cancer",
+     "target": "CNS36",
+     "resolved": "CON:medulloblastoma"
+    },
+    {
+     "source": "CON:psychological-support-in-infertility",
+     "target": "V45-female-infertility",
+     "resolved": "CON:female-infertility"
+    },
+    {
+     "source": "CON:psychological-support-in-infertility",
+     "target": "V46-male-infertility",
+     "resolved": "CON:male-infertility"
+    },
+    {
+     "source": "CON:rectal-prolapse-surgical-options-counselling-pathway",
+     "target": "V46-rectal-prolapse",
+     "resolved": "CON:rectal-prolapse"
+    },
+    {
+     "source": "CON:rectal-prolapse-surgical-options-counselling-pathway",
+     "target": "V46-rectal-prolapse-PAEDS",
+     "resolved": "CON:rectal-prolapse-paediatric"
+    },
+    {
+     "source": "CON:recurrent-prolapse-after-surgery",
+     "target": "V45-pelvic-organ-prolapse",
+     "resolved": "CON:pelvic-organ-prolapse"
+    },
+    {
+     "source": "CON:recurrent-urinary-tract-infection-in-women-pathway",
+     "target": "V47-overactive-bladder",
+     "resolved": "CON:overactive-bladder"
+    },
+    {
+     "source": "CON:recurrent-urinary-tract-infection-in-women-pathway",
+     "target": "V45-pelvic-organ-prolapse",
+     "resolved": "CON:pelvic-organ-prolapse"
+    },
+    {
+     "source": "CON:reduced-fetal-movement-assessment-pathway",
+     "target": "V45-fetal-growth-restriction",
+     "resolved": "CON:fetal-growth-restriction"
+    },
+    {
+     "source": "CON:refractory-overactive-bladder-specialist-pathway",
+     "target": "V47-overactive-bladder",
+     "resolved": "CON:overactive-bladder"
+    },
+    {
+     "source": "CON:regional-anaesthesia-safety-and-complications-pathway",
+     "target": "EXP8-local-anaesthetic-systemic-toxicity",
+     "resolved": "CON:local-anaesthetic-systemic-toxicity"
+    },
+    {
+     "source": "CON:regional-anaesthesia-safety-and-complications-pathway",
+     "target": "EXP8-local-anaesthetic-systemic-toxicity-PAEDS",
+     "resolved": "CON:local-anaesthetic-systemic-toxicity-paediatric"
+    },
+    {
+     "source": "CON:retinopathy-of-prematurity-screening-and-referral-pathway",
+     "target": "EXP2-retinopathy-of-prematurity",
+     "resolved": "CON:retinopathy-of-prematurity"
+    },
+    {
+     "source": "CON:routine-newborn-care-and-newborn-examination-pathway",
+     "target": "HEME47",
+     "resolved": "CON:vitamin-k-deficiency-bleeding-of-the-newborn"
+    },
+    {
+     "source": "CON:routine-newborn-care-and-newborn-examination-pathway",
+     "target": "V44-neonatal-jaundice",
+     "resolved": "CON:neonatal-jaundice"
+    },
+    {
+     "source": "CON:routine-newborn-care-and-newborn-examination-pathway",
+     "target": "V44-neonatal-jaundice-PAEDS",
+     "resolved": "CON:neonatal-jaundice-paediatric"
+    },
+    {
+     "source": "CON:school-reintegration-and-psychosocial-support-during-childhood-cancer-treatment",
+     "target": "HEME58",
+     "resolved": "CON:leukemia"
+    },
+    {
+     "source": "CON:secondary-infertility",
+     "target": "V45-female-infertility",
+     "resolved": "CON:female-infertility"
+    },
+    {
+     "source": "CON:secondary-infertility",
+     "target": "V46-male-infertility",
+     "resolved": "CON:male-infertility"
+    },
+    {
+     "source": "CON:secondary-infertility",
+     "target": "V45-recurrent-miscarriage",
+     "resolved": "CON:recurrent-miscarriage"
+    },
+    {
+     "source": "CON:sexual-dysfunction-associated-with-prolapse-and-incontinence-counselling-pathway",
+     "target": "V45-pelvic-organ-prolapse",
+     "resolved": "CON:pelvic-organ-prolapse"
+    },
+    {
+     "source": "CON:short-bowel-syndrome-and-intestinal-failure-in-children-pathway",
+     "target": "GIT7",
+     "resolved": "CON:intestinal-atresia"
+    },
+    {
+     "source": "CON:short-bowel-syndrome-and-intestinal-failure-in-children-pathway",
+     "target": "V47-gastroschisis",
+     "resolved": "CON:gastroschisis"
+    },
+    {
+     "source": "CON:short-bowel-syndrome-and-intestinal-failure-in-children-pathway",
+     "target": "V47-gastroschisis-PAEDS",
+     "resolved": "CON:gastroschisis-paediatric"
+    },
+    {
+     "source": "CON:short-bowel-syndrome-and-intestinal-failure-in-children-pathway",
+     "target": "gastro33",
+     "resolved": "CON:hirschsprung-disease"
+    },
+    {
+     "source": "CON:short-bowel-syndrome-and-intestinal-failure-in-children-pathway",
+     "target": "GIT11",
+     "resolved": "CON:hirschsprung-disease-paediatric"
+    },
+    {
+     "source": "CON:short-bowel-syndrome-and-intestinal-failure-in-children-pathway",
+     "target": "GIT13",
+     "resolved": "CON:meconium-ileus"
+    },
+    {
+     "source": "CON:sibling-support-and-family-bereavement-pathway-in-childhood-cancer",
+     "target": "HEME58",
+     "resolved": "CON:leukemia"
+    },
+    {
+     "source": "CON:sleep-problems-and-delayed-sleep-phase-in-adolescents-pathway",
+     "target": "V47-insomnia-disorder-PAEDS",
+     "resolved": "CON:insomnia-disorder-paediatric"
+    },
+    {
+     "source": "CON:spinal-metastases-without-cord-compression-pathway",
+     "target": "V44-malignant-spinal-cord-compression",
+     "resolved": "CON:malignant-spinal-cord-compression"
+    },
+    {
+     "source": "CON:stereotactic-radiosurgery-referral-pathway",
+     "target": "V47-meningioma",
+     "resolved": "CON:meningioma"
+    },
+    {
+     "source": "CON:stereotactic-radiosurgery-referral-pathway",
+     "target": "neuro18",
+     "resolved": "CON:arteriovenous-malformation"
+    },
+    {
+     "source": "CON:stereotactic-radiosurgery-referral-pathway",
+     "target": "CNS25",
+     "resolved": "CON:arteriovenous-malformation-paediatric"
+    },
+    {
+     "source": "CON:stereotactic-radiosurgery-referral-pathway",
+     "target": "V47-trigeminal-neuralgia",
+     "resolved": "CON:trigeminal-neuralgia"
+    },
+    {
+     "source": "CON:stereotactic-radiosurgery-referral-pathway",
+     "target": "EXP4-nonfunctioning-pituitary-adenoma",
+     "resolved": "CON:nonfunctioning-pituitary-adenoma"
+    },
+    {
+     "source": "CON:stillbirth-care-and-bereavement-support-pathway",
+     "target": "V45-recurrent-miscarriage",
+     "resolved": "CON:recurrent-miscarriage"
+    },
+    {
+     "source": "CON:stoma-formation-counselling-and-site-marking-pathway",
+     "target": "gastro40",
+     "resolved": "CON:colorectal-carcinoma"
+    },
+    {
+     "source": "CON:stoma-formation-counselling-and-site-marking-pathway",
+     "target": "gastro29",
+     "resolved": "CON:crohn-disease"
+    },
+    {
+     "source": "CON:stoma-formation-counselling-and-site-marking-pathway",
+     "target": "GIT33",
+     "resolved": "CON:crohn-disease-paediatric"
+    },
+    {
+     "source": "CON:stoma-formation-counselling-and-site-marking-pathway",
+     "target": "gastro35",
+     "resolved": "CON:ulcerative-colitis"
+    },
+    {
+     "source": "CON:stoma-formation-counselling-and-site-marking-pathway",
+     "target": "GIT34",
+     "resolved": "CON:ulcerative-colitis-paediatric"
+    },
+    {
+     "source": "CON:stoma-formation-counselling-and-site-marking-pathway",
+     "target": "V45-diverticulitis",
+     "resolved": "CON:diverticulitis"
+    },
+    {
+     "source": "CON:superficial-vein-thrombosis-assessment-and-management-pathway",
+     "target": "EXP2-deep-vein-thrombosis",
+     "resolved": "CON:deep-vein-thrombosis"
+    },
+    {
+     "source": "CON:superficial-vein-thrombosis-assessment-and-management-pathway",
+     "target": "Cardio41",
+     "resolved": "CON:varicose-veins"
+    },
+    {
+     "source": "CON:surgical-menopause",
+     "target": "V45-menopause",
+     "resolved": "CON:menopause"
+    },
+    {
+     "source": "CON:suspected-cauda-equina-syndrome-pathway",
+     "target": "msk62",
+     "resolved": "CON:intervertebral-disc-herniation"
+    },
+    {
+     "source": "CON:suspected-cauda-equina-syndrome-pathway",
+     "target": "V44-malignant-spinal-cord-compression",
+     "resolved": "CON:malignant-spinal-cord-compression"
+    },
+    {
+     "source": "CON:suspected-cauda-equina-syndrome-pathway",
+     "target": "V44-spinal-epidural-abscess",
+     "resolved": "CON:spinal-epidural-abscess"
+    },
+    {
+     "source": "CON:suspected-cauda-equina-syndrome-pathway",
+     "target": "V44-cauda-equina-syndrome",
+     "resolved": "CON:cauda-equina-syndrome"
+    },
+    {
+     "source": "CON:suspected-childhood-cancer-recognition-and-referral-pathway",
+     "target": "HEME58",
+     "resolved": "CON:leukemia"
+    },
+    {
+     "source": "CON:suspected-childhood-cancer-recognition-and-referral-pathway",
+     "target": "HEME59",
+     "resolved": "CON:acute-lymphoblastic-leukemia"
+    },
+    {
+     "source": "CON:suspected-childhood-cancer-recognition-and-referral-pathway",
+     "target": "male17",
+     "resolved": "CON:lymphoma"
+    },
+    {
+     "source": "CON:suspected-childhood-cancer-recognition-and-referral-pathway",
+     "target": "HEME63",
+     "resolved": "CON:lymphoma-paediatric"
+    },
+    {
+     "source": "CON:suspected-childhood-cancer-recognition-and-referral-pathway",
+     "target": "EXP3-retinoblastoma",
+     "resolved": "CON:retinoblastoma"
+    },
+    {
+     "source": "CON:suspected-childhood-cancer-recognition-and-referral-pathway",
+     "target": "renal36",
+     "resolved": "CON:wilms-tumor"
+    },
+    {
+     "source": "CON:suspected-childhood-cancer-recognition-and-referral-pathway",
+     "target": "Endo38",
+     "resolved": "CON:neuroblastoma"
+    },
+    {
+     "source": "CON:suspected-colorectal-cancer-referral-and-fit-triage-pathway",
+     "target": "gastro40",
+     "resolved": "CON:colorectal-carcinoma"
+    },
+    {
+     "source": "CON:suspected-colorectal-cancer-referral-and-fit-triage-pathway",
+     "target": "EXP1-adenomatous-colorectal-polyp",
+     "resolved": "CON:adenomatous-colorectal-polyp"
+    },
+    {
+     "source": "CON:suspected-colorectal-cancer-referral-and-fit-triage-pathway",
+     "target": "V46-haemorrhoids",
+     "resolved": "CON:haemorrhoids"
+    },
+    {
+     "source": "CON:suspected-colorectal-cancer-referral-and-fit-triage-pathway",
+     "target": "gastro34",
+     "resolved": "CON:diverticular-disease"
+    },
+    {
+     "source": "CON:symptomatic-carotid-stenosis-assessment-and-intervention-pathway",
+     "target": "EXP5-unruptured-cerebral-aneurysm",
+     "resolved": "CON:unruptured-cerebral-aneurysm"
+    },
+    {
+     "source": "CON:thermoregulation-and-hypothermia-in-the-newborn-pathway",
+     "target": "Resp57",
+     "resolved": "CON:respiratory-distress-syndrome-of-the-newborn"
+    },
+    {
+     "source": "CON:thermoregulation-and-hypothermia-in-the-newborn-pathway",
+     "target": "RESPA40",
+     "resolved": "CON:respiratory-distress-syndrome-of-the-newborn-paediatric"
+    },
+    {
+     "source": "CON:thermoregulation-and-hypothermia-in-the-newborn-pathway",
+     "target": "V44-birth-asphyxia",
+     "resolved": "CON:birth-asphyxia"
+    },
+    {
+     "source": "CON:thermoregulation-and-hypothermia-in-the-newborn-pathway",
+     "target": "V44-birth-asphyxia-PAEDS",
+     "resolved": "CON:birth-asphyxia-paediatric"
+    },
+    {
+     "source": "CON:thermoregulation-and-hypothermia-in-the-newborn-pathway",
+     "target": "V44-neonatal-sepsis",
+     "resolved": "CON:neonatal-sepsis"
+    },
+    {
+     "source": "CON:thermoregulation-and-hypothermia-in-the-newborn-pathway",
+     "target": "V44-neonatal-sepsis-PAEDS",
+     "resolved": "CON:neonatal-sepsis-paediatric"
+    },
+    {
+     "source": "CON:thermoregulation-and-hypothermia-in-the-newborn-pathway",
+     "target": "EXP2-neonatal-hypoglycaemia",
+     "resolved": "CON:neonatal-hypoglycaemia"
+    },
+    {
+     "source": "CON:thoracic-outlet-syndrome-vascular-assessment-pathway",
+     "target": "EXP2-deep-vein-thrombosis",
+     "resolved": "CON:deep-vein-thrombosis"
+    },
+    {
+     "source": "CON:thyroglossal-duct-cyst-assessment-and-excision-pathway",
+     "target": "EXP3-branchial-cleft-cyst",
+     "resolved": "CON:branchial-cleft-cyst"
+    },
+    {
+     "source": "CON:thyroglossal-duct-cyst-assessment-and-excision-pathway",
+     "target": "EXP3-branchial-cleft-cyst-PAEDS",
+     "resolved": "CON:branchial-cleft-cyst-paediatric"
+    },
+    {
+     "source": "CON:thyroglossal-duct-cyst-assessment-and-excision-pathway",
+     "target": "ENDO17",
+     "resolved": "CON:thyroid-carcinoma"
+    },
+    {
+     "source": "CON:thyroglossal-duct-cyst-assessment-and-excision-pathway",
+     "target": "Endo23",
+     "resolved": "CON:thyroglossal-duct-cyst"
+    },
+    {
+     "source": "CON:tracheostomy-care-and-weaning-in-critical-care",
+     "target": "EXP8-post-intubation-tracheal-stenosis",
+     "resolved": "CON:post-intubation-tracheal-stenosis"
+    },
+    {
+     "source": "CON:tracheostomy-care-and-weaning-in-critical-care",
+     "target": "EXP8-post-intubation-tracheal-stenosis-PAEDS",
+     "resolved": "CON:post-intubation-tracheal-stenosis-paediatric"
+    },
+    {
+     "source": "CON:tracheostomy-care-and-weaning-in-critical-care",
+     "target": "V44-airway-obstruction",
+     "resolved": "CON:airway-obstruction"
+    },
+    {
+     "source": "CON:tracheostomy-care-and-weaning-in-critical-care",
+     "target": "V44-airway-obstruction-PAEDS",
+     "resolved": "CON:airway-obstruction-paediatric"
+    },
+    {
+     "source": "CON:ulcerative-colitis-colectomy-and-ileal-pouch-counselling-pathway",
+     "target": "gastro35",
+     "resolved": "CON:ulcerative-colitis"
+    },
+    {
+     "source": "CON:ulcerative-colitis-colectomy-and-ileal-pouch-counselling-pathway",
+     "target": "GIT34",
+     "resolved": "CON:ulcerative-colitis-paediatric"
+    },
+    {
+     "source": "CON:undescended-testis-referral-and-orchidopexy-pathway",
+     "target": "V46-hypospadias",
+     "resolved": "CON:hypospadias"
+    },
+    {
+     "source": "CON:undescended-testis-referral-and-orchidopexy-pathway",
+     "target": "V46-hypospadias-PAEDS",
+     "resolved": "CON:hypospadias-paediatric"
+    },
+    {
+     "source": "CON:undescended-testis-referral-and-orchidopexy-pathway",
+     "target": "V46-inguinal-hernia",
+     "resolved": "CON:inguinal-hernia"
+    },
+    {
+     "source": "CON:undescended-testis-referral-and-orchidopexy-pathway",
+     "target": "V46-inguinal-hernia-PAEDS",
+     "resolved": "CON:inguinal-hernia-paediatric"
+    },
+    {
+     "source": "CON:undescended-testis-referral-and-orchidopexy-pathway",
+     "target": "male7",
+     "resolved": "CON:cryptorchidism"
+    },
+    {
+     "source": "CON:urinary-incontinence-in-pregnancy-and-postpartum-pathway",
+     "target": "V45-stress-urinary-incontinence",
+     "resolved": "CON:stress-urinary-incontinence"
+    },
+    {
+     "source": "CON:urinary-incontinence-in-pregnancy-and-postpartum-pathway",
+     "target": "V47-urge-urinary-incontinence",
+     "resolved": "CON:urge-urinary-incontinence"
+    },
+    {
+     "source": "CON:vascular-graft-and-endograft-infection-recognition-pathway",
+     "target": "EXP8-mycotic-aortic-aneurysm",
+     "resolved": "CON:mycotic-aortic-aneurysm"
+    },
+    {
+     "source": "CON:vascular-graft-and-endograft-infection-recognition-pathway",
+     "target": "EXP8-mycotic-aortic-aneurysm-PAEDS",
+     "resolved": "CON:mycotic-aortic-aneurysm-paediatric"
+    },
+    {
+     "source": "CON:venous-leg-ulcer-assessment-and-compression-pathway",
+     "target": "Cardio41",
+     "resolved": "CON:varicose-veins"
+    },
+    {
+     "source": "CON:venous-leg-ulcer-assessment-and-compression-pathway",
+     "target": "EXP2-deep-vein-thrombosis",
+     "resolved": "CON:deep-vein-thrombosis"
+    },
+    {
+     "source": "CON:venous-leg-ulcer-assessment-and-compression-pathway",
+     "target": "V45-venous-leg-ulcer",
+     "resolved": "CON:venous-leg-ulcer"
+    },
+    {
+     "source": "CON:ventilator-associated-pneumonia-prevention-bundle",
+     "target": "V44-acute-respiratory-failure",
+     "resolved": "CON:acute-respiratory-failure"
+    },
+    {
+     "source": "CON:ventilator-associated-pneumonia-prevention-bundle",
+     "target": "V44-acute-respiratory-failure-PAEDS",
+     "resolved": "CON:acute-respiratory-failure-paediatric"
+    },
+    {
+     "source": "CON:ventilator-associated-pneumonia-prevention-bundle",
+     "target": "Resp43",
+     "resolved": "CON:acute-respiratory-distress-syndrome"
+    },
+    {
+     "source": "CON:ventilator-associated-pneumonia-prevention-bundle",
+     "target": "V44-sepsis",
+     "resolved": "CON:sepsis"
+    },
+    {
+     "source": "CON:ventilator-associated-pneumonia-prevention-bundle",
+     "target": "V44-sepsis-PAEDS",
+     "resolved": "CON:sepsis-paediatric"
+    },
+    {
+     "source": "CON:ventilator-associated-pneumonia-prevention-bundle",
+     "target": "EXP8-post-intubation-tracheal-stenosis",
+     "resolved": "CON:post-intubation-tracheal-stenosis"
+    },
+    {
+     "source": "CON:ventilator-associated-pneumonia-prevention-bundle",
+     "target": "EXP8-post-intubation-tracheal-stenosis-PAEDS",
+     "resolved": "CON:post-intubation-tracheal-stenosis-paediatric"
+    },
+    {
+     "source": "CON:vestibular-schwannoma-assessment-and-management-pathway",
+     "target": "V47-meningioma",
+     "resolved": "CON:meningioma"
+    },
+    {
+     "source": "CON:vestibular-schwannoma-assessment-and-management-pathway",
+     "target": "CNS43",
+     "resolved": "CON:hydrocephalus"
+    }
+   ]
+  },
+  "validation_problems": [],
+  "entities_created": 499,
+  "fold_cross_links": {
+   "total": 2,
+   "resolved_con": 2,
+   "resolved_record": 0,
+   "unresolved": [],
+   "twin_retargets": []
+  }
+ },
  "paths": {
   "engine": "carepath-2.0 (in-pipeline; facts quote the bundled sources)",
-  "conditions": 3001,
+  "conditions": 4611,
   "coverage": {
-   "complication": 1790,
-   "diagnosis": 3001,
-   "etiology": 2952,
-   "followup": 2902,
+   "clinical": 499,
+   "complication": 2419,
+   "diagnosis": 4610,
+   "etiology": 4559,
+   "followup": 4497,
    "note": 63,
-   "pathogenesis": 3001,
-   "treatment": 3001
+   "pathogenesis": 4112,
+   "treatment": 4611
   },
   "truncated": [],
   "warnings": [],
-  "phases": 13744,
+  "phases": 21299,
   "steps": 0,
   "child_steps": 0,
-  "findings": 1156,
-  "doses": 28615,
-  "complications": 5239,
+  "findings": 2104,
+  "doses": 36204,
+  "complications": 6809,
   "notes": 107,
-  "attrs": 19137,
-  "sources": 66730,
-  "summaries": 63056
+  "attrs": 26962,
+  "sources": 91609,
+  "summaries": 91177
  },
  "ambiguous_alias_sample": [
   [
@@ -8301,6 +13027,7 @@
    "ASD",
    [
     "CON:atrial-septal-defect",
+    "CON:atrial-septal-defect-paediatric",
     "CON:autism-spectrum-disorder"
    ]
   ],
@@ -8343,6 +13070,7 @@
    "folate deficiency",
    [
     "CON:folate-deficiency",
+    "CON:folate-deficiency-paediatric",
     "CON:megaloblastic-anemia"
    ]
   ],
@@ -8350,6 +13078,7 @@
    "folate deficiencys",
    [
     "CON:folate-deficiency",
+    "CON:folate-deficiency-paediatric",
     "CON:megaloblastic-anemia"
    ]
   ],
@@ -8361,16 +13090,9 @@
    ]
   ],
   [
-   "scleroderma systemic sclerosis",
-   [
-    "CON:scleroderma-systemic-sclerosis",
-    "CON:systemic-sclerosis"
-   ]
-  ],
-  [
    "iga vasculitis",
    [
-    "CON:henoch-schonlein-purpura",
+    "CON:henoch-schonlein-purpura-paediatric",
     "CON:iga-vasculitis"
    ]
   ],
@@ -8378,6 +13100,7 @@
    "henoch sch nlein purpura",
    [
     "CON:henoch-schonlein-purpura",
+    "CON:henoch-schonlein-purpura-paediatric",
     "CON:iga-vasculitis"
    ]
   ],
@@ -8385,15 +13108,8 @@
    "henoch sch nlein purpuras",
    [
     "CON:henoch-schonlein-purpura",
+    "CON:henoch-schonlein-purpura-paediatric",
     "CON:iga-vasculitis"
-   ]
-  ],
-  [
-   "JIA",
-   [
-    "CON:juvenile-idiopathic-arthritis",
-    "CON:juvenile-idiopathic-arthritis-enthesitis-related-arthritis",
-    "CON:juvenile-idiopathic-arthritis-systemic-onset"
    ]
   ],
   [
@@ -8415,6 +13131,21 @@
    [
     "CON:legionella-pneumophila-pneumonia",
     "CON:legionnaires-disease"
+   ]
+  ],
+  [
+   "scleroderma systemic sclerosis",
+   [
+    "CON:scleroderma-systemic-sclerosis",
+    "CON:systemic-sclerosis-paediatric"
+   ]
+  ],
+  [
+   "JIA",
+   [
+    "CON:juvenile-idiopathic-arthritis-enthesitis-related-arthritis",
+    "CON:juvenile-idiopathic-arthritis-paediatric",
+    "CON:juvenile-idiopathic-arthritis-systemic-onset"
    ]
   ],
   [
@@ -8530,40 +13261,42 @@
    ]
   ]
  ],
- "build_id": "s7-0a4d9c43d17cc30c49e03dc2",
+ "build_id": "s7-ca65c302a27ca231e864272a",
  "validation": {
   "dangling_edges": 0,
   "edges_missing_inverse": 0,
-  "link_rows": 113284,
-  "stored_edge_rows": 56642,
-  "link_rows_expected": 113284,
+  "link_rows": 141756,
+  "stored_edge_rows": 70878,
+  "link_rows_expected": 141756,
   "dangling_inline_links": 0,
   "orphans_no_edges": {
-   "CON": 33
+   "CON": 32
   },
   "entities_without_sections": 0,
   "edges_by_rel_how": {
-   "MENTIONED_IN/mention": 36012,
-   "MENTIONS/mention": 36012,
-   "TREATED_BY/mention": 6926,
-   "TREATS/mention": 6926,
+   "MENTIONED_IN/mention": 46177,
+   "MENTIONS/mention": 46177,
+   "TREATED_BY/mention": 8810,
+   "TREATS/mention": 8810,
    "HAS_MEMBER/structured": 4952,
    "MEMBER_OF/structured": 4952,
    "INTERACTS_WITH/mention": 3572,
    "ACTIVE_AGAINST/mention": 2225,
    "TREATED_WITH/mention": 2225,
-   "TREATED_BY/indication": 2091,
-   "TREATS/indication": 2091,
-   "CAUSED_BY/mention": 1471,
-   "CAUSES/mention": 1471,
-   "CAUSED_BY/structured": 709,
-   "CAUSES/structured": 709,
+   "TREATED_BY/indication": 2144,
+   "TREATS/indication": 2144,
+   "CAUSED_BY/mention": 1878,
+   "CAUSES/mention": 1878,
+   "MENTIONED_IN/structured": 1420,
+   "MENTIONS/structured": 1420,
+   "CAUSED_BY/structured": 1016,
+   "CAUSES/structured": 1016,
    "TREATED_BY/structured": 470,
    "TREATS/structured": 470
   },
   "entities_by_type": {
    "CLS": 1179,
-   "CON": 3001,
+   "CON": 4611,
    "DRG": 2000,
    "ORG": 405
   },
@@ -8571,35 +13304,36 @@
   "organisms_without_doc": 0,
   "organisms_without_deep_text": 0,
   "entities_without_fts_row": 0,
-  "path_step_rows": 63056,
-  "path_conditions": 3001,
+  "path_step_rows": 91177,
+  "path_conditions": 4611,
   "path_steps_unknown_entity": 0,
   "path_steps_bad_ref": 0,
   "path_steps_orphan_parent": 0,
   "path_steps_missing_provenance": 0,
   "path_steps_missing_summary": 0,
   "path_child_rows": {
-   "finding": 1156,
-   "dose": 28615,
-   "source": 66730,
-   "attr": 82193
+   "finding": 2104,
+   "dose": 36204,
+   "source": 91609,
+   "attr": 118139
   },
   "path_pack": [
    "paths-v3",
    3,
-   "9c08bf6f839917c1bad648231f024b72"
+   "f4330181c941c9e7ce586b7bed0c0f8c"
   ],
   "path_domain_coverage": {
-   "treatment": 23321,
-   "diagnosis": 9121,
-   "complication": 5239,
-   "etiology": 3884,
-   "pathogenesis": 3176,
-   "followup": 3045,
-   "management": 1419,
+   "treatment": 30782,
+   "diagnosis": 13486,
+   "complication": 6809,
+   "etiology": 5785,
+   "followup": 4545,
+   "pathogenesis": 4174,
+   "clinical": 2501,
+   "management": 1689,
    "note": 107
   },
   "scans": {},
-  "db_bytes": 103133184
+  "db_bytes": 139624448
  }
 }

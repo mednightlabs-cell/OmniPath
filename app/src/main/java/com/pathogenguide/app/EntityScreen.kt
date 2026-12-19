@@ -345,7 +345,16 @@ internal class EntityPageData(
     val disclaimer: String,
     val pathModel: PathModel? = null,
     val profile: Map<String, String> = emptyMap(),
-    val references: List<String> = emptyList()
+    val references: List<String> = emptyList(),
+    /**
+     * The adult/paediatric twin counterpart of this condition (SPEC §5.3), read from the
+     * systematic bidirectional twin MENTIONS edges via [KnowledgeDb.counterpart]. Only
+     * set for single-perspective conditions: multi-perspective entities keep the
+     * perspective switcher instead. Null when the entity has no twin.
+     */
+    val counterpart: KnowledgeDb.Related? = null,
+    /** True when [counterpart] is the paediatric twin (this entity is the adult twin). */
+    val counterpartIsPaediatric: Boolean = false
 )
 
 /** Chip label for a care-path step category; the one vocabulary shared by the entity page and the path timeline. */
@@ -421,6 +430,13 @@ private fun MainActivity.loadEntityPageData(k: KnowledgeDb, id: String): EntityP
         val headings = sections.map { it.heading }.distinct().joinToString(", ")
         references.add("Supplied teaching dataset — $perspectiveLabel" + if (headings.isNotBlank()) ": $headings" else "")
     }
+    // Twin counterpart (SPEC §5.3): single-perspective conditions get a link to the other
+    // twin instead of the perspective switcher. Multi-perspective entities keep the
+    // switcher, so no counterpart is loaded for them.
+    val counterpart = if (e.type == "CON" && persps.size <= 1) k.counterpart(id) else null
+    val counterpartIsPaediatric = counterpart?.let { twin ->
+        k.ageFacetValues(twin.id).any { it.equals("Paediatric", ignoreCase = true) }
+    } ?: false
     return EntityPageData(
         e = e,
         crumbNames = crumbNames,
@@ -434,7 +450,9 @@ private fun MainActivity.loadEntityPageData(k: KnowledgeDb, id: String): EntityP
         disclaimer = if (e.type == "DRG" || e.type == "CON") k.meta("disclaimer") else "",
         pathModel = pathModel,
         profile = if (e.type == "CON") k.profile(id) else emptyMap(),
-        references = references.toList()
+        references = references.toList(),
+        counterpart = counterpart,
+        counterpartIsPaediatric = counterpartIsPaediatric
     )
 }
 
@@ -633,13 +651,24 @@ private fun MainActivity.buildEntityPage(id: String, data: EntityPageData, keepY
     val chosen = data.chosen
     // Perspectives switch which prose sections are shown (adult vs paediatric, one view per
     // system …). Since v32 conditions carry their prose sections again, so the switch matters
-    // for them too.
+    // for them too. The switcher stays for multi-perspective (multi-system) entities; for
+    // single-perspective twins it is replaced by a counterpart link to the other twin
+    // (SPEC §5.3), read from the bidirectional twin MENTIONS edges.
     if (persps.size > 1) {
         body.addView(segmented(persps.map { it.label }, persps.indexOfFirst { it.key == chosen }) { i ->
             perspChoice[id] = persps[i].key
             if (e.type == "CON") referenceDetailsOpen.add(id)
             renderEntity(true)
         }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(12); bottomMargin = dp(4) })
+    } else if (e.type == "CON" && data.counterpart != null) {
+        // DEMO DETAIL — copy unreviewed, do not present as approved wording: the proposed
+        // labels "See paediatric version" / "See adult version" go to the demo first for
+        // Ahmed; the link mechanism itself (counterpart MENTIONS edge) is the shipped part.
+        val twin = data.counterpart
+        val counterpartLabel =
+            if (data.counterpartIsPaediatric) "See paediatric version" else "See adult version"
+        body.addView(textButton(counterpartLabel) { openEntity(twin.id) },
+            LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(12); bottomMargin = dp(4) })
     }
     body.addView(View(this), LinearLayout.LayoutParams(-1, dp(4)))
     val sourceSections = data.sections
@@ -889,6 +918,9 @@ internal fun MainActivity.entityPlainText(k: KnowledgeDb, e: KnowledgeDb.Entity)
         }
     }
     val persps = k.perspectives(e.id)
+    // Export inflates every perspective of THIS entity only (per twin after the split).
+    // It never follows the counterpart MENTIONS link, so exporting one twin never
+    // inflates the other twin's sections.
     val keys = if (persps.isEmpty()) listOf(KnowledgeDb.Perspective("main", "")) else persps
     keys.forEach { p ->
         if (persps.size > 1) append("== ").append(p.label.uppercase(Locale.US)).append(" ==\n\n")

@@ -189,8 +189,7 @@ SPECIALTY_QUERIES = [
      "(SELECT 1 FROM v_facet_resolved f WHERE f.entity_id = e.entity_id "
      "AND f.kind = 'specialty')"),
     ('age_group_totals',
-     "SELECT CASE WHEN a.adult = 1 AND a.paed = 1 THEN 'shared' "
-     "WHEN a.adult = 1 THEN 'adult-only' ELSE 'paediatric-only' END AS grp, COUNT(*) "
+     "SELECT CASE WHEN a.adult = 1 THEN 'adult-only' ELSE 'paediatric-only' END AS grp, COUNT(*) "
      "FROM (SELECT entity_id, MAX(value = 'Adult') AS adult, "
      "MAX(value = 'Paediatric') AS paed FROM k_entity_facet "
      "WHERE kind = 'age' GROUP BY entity_id) a GROUP BY grp ORDER BY grp"),
@@ -278,6 +277,10 @@ def validate_taxonomy(tax, systems):
             problems.append(f"missing sub-specialty {m['id']}: unknown specialty {m['specialty']!r}")
         if m.get('status') != 'to-build':
             problems.append(f"missing sub-specialty {m['id']}: status must be 'to-build'")
+        # staged frozen lists (§4): ids must be unique within the list
+        ents = m.get('entities', [])
+        if len(set(ents)) != len(ents):
+            problems.append(f"missing sub-specialty {m['id']}: staged entities list has duplicate ids")
     # obstetrics frozen list: non-empty, unique ids (the exact 28 is a
     # property of the shipped taxonomy, asserted in the tests and in the
     # apply-time gate, not of every taxonomy shape)
@@ -293,16 +296,59 @@ def validate_taxonomy(tax, systems):
 
 # ─────────────────────────────── tagging ─────────────────────────────────────
 def derive_age_group(age_values):
-    """age_group from the entity's `age` facet values. Never name-matched."""
+    """age_group from the entity's `age` facet values. Never name-matched.
+    Post-split every entity is single-age; a two-valued set returns None and
+    the caller reports it as a problem (the `shared` group is gone)."""
     has_adult = 'Adult' in age_values
     has_paed = 'Paediatric' in age_values
     if has_adult and has_paed:
-        return 'shared'
+        return None
     if has_adult:
         return 'adult-only'
     if has_paed:
         return 'paediatric-only'
     return None
+
+
+# Age+system rule (§3.1, hybrid): paediatric entity + home system -> branch.
+# The rule reads the single `system` column (definition (B): a paediatric twin
+# inherits the shared entity's system). Parent specialty comes from the
+# taxonomy's missing_subspecialties (child-psychiatry is cross-cutting, not
+# paediatrics — do not hard-code the parent).
+RULE_SYSTEM_TO_SUB = {'renal': 'paediatric-nephrology',
+                      'nervous': 'paediatric-neurology',
+                      'emergency': 'paediatric-emergency',
+                      'psychiatry': 'child-psychiatry'}
+# Appendix B — the 28 frozen exception rows under (B), per branch. The
+# coverage gate (§3.4) asserts the staged lists are exactly these ids.
+APPENDIX_B_EXCEPTIONS = {
+    'paediatric-emergency': {
+        'CON:anaphylaxis-paediatric', 'CON:cardiogenic-shock-paediatric',
+        'CON:complex-febrile-seizures', 'CON:croup',
+        'CON:diabetic-ketoacidosis-paediatric', 'CON:diphtheritic-croup',
+        'CON:food-poisoning-paediatric', 'CON:intussusception-paediatric',
+        'CON:neonatal-sepsis-paediatric', 'CON:sepsis-paediatric',
+        'CON:sepsis-associated-acute-kidney-injury-paediatric',
+        'CON:septic-shock-paediatric', 'CON:simple-febrile-seizures',
+        'CON:status-epilepticus-paediatric', 'CON:toxic-shock-syndrome-paediatric'},
+    'paediatric-neurology': {
+        'CON:acute-hydrocephalus-paediatric',
+        'CON:cryptococcal-meningitis-paediatric',
+        'CON:granulomatous-amoebic-encephalitis-paediatric',
+        'CON:japanese-encephalitis-paediatric', 'CON:neonatal-meningitis',
+        'CON:primary-amoebic-meningoencephalitis-paediatric',
+        'CON:tick-borne-encephalitis-paediatric', 'CON:viral-meningitis'},
+    'paediatric-nephrology': set(),
+    'child-psychiatry': {
+        'CON:attention-deficit-hyperactivity-disorder',
+        'CON:autism-spectrum-disorder', 'CON:chronic-tic-disorders',
+        'CON:enuresis-paediatric', 'CON:tourette-syndrome'},
+}
+# Expected branch sizes (entity counts, twin ids where shared) — §3.4.
+RULE_BRANCH_EXPECTED_SIZES = {'paediatric-emergency': 165,
+                              'paediatric-neurology': 114,
+                              'paediatric-nephrology': 61,
+                              'child-psychiatry': 62}
 
 
 def compute_tags(tax, db):
@@ -328,9 +374,21 @@ def compute_tags(tax, db):
     for spec_id, sub in _subspecialties(tax):
         for eid in sub.get('entities', []):
             entity_extra.setdefault(eid, []).append((spec_id, sub['id']))
+    # Staged frozen lists (spec §4): the 8 to-build subspecialties carry
+    # `entities` lists in the taxonomy but are not live yet, so their ids are
+    # staged as facets now and become visible when the branch flips live.
+    # validate_taxonomy already rejects a staged id that is also live; the
+    # lists themselves are read here, exactly like the live ones above.
+    for m in tax.get('missing_subspecialties', []):
+        for eid in m.get('entities', []):
+            entity_extra.setdefault(eid, []).append((m['specialty'], m['id']))
     for tag in tax.get('cross_tags', []):
         entity_extra.setdefault(tag['entity_id'], []).append(
             (tag['specialty'], tag['subspecialty']))
+
+    # Parent specialty per to-build branch (for the age+system rule below).
+    sub_parent = {m['id']: m['specialty']
+                  for m in tax.get('missing_subspecialties', [])}
 
     entities = db.execute(
         "SELECT id, system FROM entity WHERE type = 'CON' ORDER BY id").fetchall()
@@ -361,15 +419,41 @@ def compute_tags(tax, db):
             subspecialties.add(sub_id)
         age_group = derive_age_group(ages.get(eid, set()))
         if age_group is None:
-            problems.append(f'{eid} has no age facet (age_group unknown)')
+            vals = ages.get(eid, set())
+            if 'Adult' in vals and 'Paediatric' in vals:
+                problems.append(f'{eid} has both age facets (shared is gone after the split)')
+            else:
+                problems.append(f'{eid} has no age facet (age_group unknown)')
         if not specialties:
             problems.append(f'{eid} (system {system!r}) has zero specialties')
+        if age_group == 'paediatric-only':
+            # O3: every paediatric entity carries the Paediatrics specialty
+            # facet (twins + paediatric-only alike).
+            specialties.add('paediatrics')
+            # Age+system rule (§3.1, hybrid): paediatric entity in a home
+            # system auto-tags to the paediatric branch. Additive only — it
+            # never removes a sys_map facet (triple-tag stands, §3.5).
+            branch = RULE_SYSTEM_TO_SUB.get(system)
+            if branch is not None:
+                specialties.add(sub_parent[branch])
+                subspecialties.add(branch)
         tags[eid] = {'specialties': specialties, 'subspecialties': subspecialties,
                      'age_group': age_group}
     if problems:
         return {}, {}, problems
 
     report = build_counts_report(tags)
+    # §3.4 gate data: the rule's expected coverage, derived directly from the
+    # entity rows (age facet + system column), independent of the rule
+    # application in the tags loop above.
+    expected_rule = {sub: set() for sub in RULE_SYSTEM_TO_SUB.values()}
+    for eid, system in entities:
+        if derive_age_group(ages.get(eid, set())) == 'paediatric-only':
+            sub = RULE_SYSTEM_TO_SUB.get(system)
+            if sub is not None:
+                expected_rule[sub].add(eid)
+    report['rule_expected'] = {sub: sorted(ids)
+                               for sub, ids in expected_rule.items()}
     return tags, report, []
 
 
@@ -461,6 +545,41 @@ def apply_tagging(d, pack_seq, taxonomy_path=TAXONOMY_PATH, v7_path=DEFAULT_V7,
         if not fatal:
             report['gate_problems'] = [msg]
             return report
+    # Hybrid rule coverage gate (§3.4): for each paediatric branch, the set
+    # of entities carrying the branch facet must equal the rule-covered ids
+    # (derived from the DB in compute_tags) union the frozen exception rows
+    # (staged in the taxonomy), with the exact expected sizes, and the staged
+    # exception lists must be exactly the 28 Appendix B ids. A rule whose
+    # coverage drifts — e.g. system inheritance implemented as (A) instead
+    # of (B) — fails loudly here rather than silently losing branches.
+    staged = {}
+    for m in tax.get('missing_subspecialties', []):
+        staged[m['id']] = set(m.get('entities', []))
+    for sub, expected_size in sorted(RULE_BRANCH_EXPECTED_SIZES.items()):
+        facet_set = {e for e, t in tags.items() if sub in t['subspecialties']}
+        exceptions = staged.get(sub, set())
+        expected = set(report['rule_expected'][sub]) | exceptions
+        if exceptions != APPENDIX_B_EXCEPTIONS[sub]:
+            msg = fail('hybrid rule gate failed: staged exceptions for %s '
+                       'are not the Appendix B set (%d staged, %d expected; '
+                       'extra %s, missing %s)'
+                       % (sub, len(exceptions), len(APPENDIX_B_EXCEPTIONS[sub]),
+                          sorted(exceptions - APPENDIX_B_EXCEPTIONS[sub])[:10],
+                          sorted(APPENDIX_B_EXCEPTIONS[sub] - exceptions)[:10]))
+            if not fatal:
+                report['gate_problems'] = [msg]
+                return report
+        if facet_set != expected or len(facet_set) != expected_size:
+            msg = fail('hybrid rule gate failed: %s facet set has %d entities '
+                       '(expected %d = %d rule-covered + %d exceptions); '
+                       'extra %s, missing %s'
+                       % (sub, len(facet_set), expected_size,
+                          len(report['rule_expected'][sub]), len(exceptions),
+                          sorted(facet_set - expected)[:10],
+                          sorted(expected - facet_set)[:10]))
+            if not fatal:
+                report['gate_problems'] = [msg]
+                return report
     # age totals must sum to the CON total (Phase 0 gate, re-run here)
     age = report['age_group_totals']
     if sum(age.values()) != report['con_total']:
@@ -812,10 +931,21 @@ def _resolve_record_host(d, src_dir, record_id, source_file, entity_name):
     rows = d.execute("SELECT entity_id, canonical_name FROM k_entity "
                      "WHERE type = 'CON'").fetchall()
     hits = [eid for eid, cn in rows if mnorm(strip_paren(cn)) == key]
-    if len(hits) != 1:
-        return None, ('record %s name %r maps to %d k_entity rows: %s'
-                      % (record_id, r.get('name'), len(hits), hits))
-    return hits[0], None
+    if len(hits) == 1:
+        return hits[0], None
+    if len(hits) == 2:
+        # Paediatric split: the name maps to a twin pair (adult bare id +
+        # '<id>-paediatric'). The scoped block names one source record, and
+        # that record's population picks the twin that owns it.
+        pair = sorted(hits)
+        if pair[1] == pair[0] + '-paediatric':
+            pop = (r.get('population') or '').strip().lower()
+            if pop == 'paediatric':
+                return pair[1], None
+            if pop == 'adult':
+                return pair[0], None
+    return None, ('record %s name %r maps to %d k_entity rows: %s'
+                  % (record_id, r.get('name'), len(hits), hits))
 
 
 def import_v60_scoped_blocks(d, pack_seq, taxonomy_path=TAXONOMY_PATH):
