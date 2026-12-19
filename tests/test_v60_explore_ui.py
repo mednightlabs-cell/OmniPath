@@ -8,8 +8,10 @@ plus the exact SQL the app's BrowseSpec builds (specialty/subspecialty through
 v_facet_resolved, the three age-group derivations from kind='age' facets).
 
 The asset is the v59 build (3,001 conditions) until the Phase 1 build is packaged;
-the tests read the condition total from the database and adjust the two count
-expectations that differ between the two builds (obstetrics total, condition total).
+the tests read the condition total from the database and adjust the count
+expectations that differ between the builds (obstetrics total, condition total,
+age-group and specialty counts). The split build has 4,611 conditions and no
+'shared' age group: every condition is adult-only or paediatric-only.
 The end-to-end gate (gate_tree_phase4.py) runs these tests against a freshly built
 Phase 1 database and records the per-branch counts in the Phase 4 report.
 """
@@ -52,6 +54,19 @@ EXPECTED_TO_BUILD = {
     'general-surgery': 'surgery',
     'cardiothoracic-surgery': 'surgery',
     'child-psychiatry': 'cross-cutting',
+}
+
+
+# To-build branch facet counts on the split build (4,611 conditions): the
+# age+system rule + staged frozen lists tag entities to the 8 branches in the
+# facet layer (spec §3/§4), so the counts are non-zero there. The UI still
+# shows them as "coming in a later update" until each branch flips live
+# (spec §6.1); these counts assert the facets, not the UI state.
+SPLIT_TO_BUILD_COUNTS = {
+    'oncology': 145, 'clinical-genetics': 37, 'paediatric-nephrology': 61,
+    'paediatric-neurology': 114, 'paediatric-emergency': 165,
+    'general-surgery': 53, 'cardiothoracic-surgery': 37,
+    'child-psychiatry': 62,
 }
 
 
@@ -152,8 +167,10 @@ class TestExploreQueries(unittest.TestCase):
         cls.con_total = cls.db.execute(
             "SELECT COUNT(*) FROM entity WHERE type = 'CON'").fetchone()[0]
         # The Phase 1 build wires 488 v60 entries (3,489 conditions); the v59 asset has 3,001.
+        # The split build has 4,611 conditions (1,122 twin pairs, no shared age group).
         cls.phase1 = cls.con_total == 3489
-        assert cls.con_total in (3001, 3489), 'unexpected condition total %d' % cls.con_total
+        cls.split = cls.con_total == 4611
+        assert cls.con_total in (3001, 3489, 4611), 'unexpected condition total %d' % cls.con_total
 
     @classmethod
     def tearDownClass(cls):
@@ -179,7 +196,11 @@ class TestExploreQueries(unittest.TestCase):
                 "SELECT COUNT(*) FROM entity e WHERE e.type = 'CON' AND " + age_group_sql(group)
             ).fetchone()[0]
         self.assertEqual(sum(counts.values()), self.con_total)
-        if self.phase1:
+        if self.split:
+            # No shared group post-split: 2,939 adult-only + 1,672 paediatric-only.
+            self.assertEqual(counts, {'adult-only': 2939, 'paediatric-only': 1672,
+                                      'shared': 0})
+        elif self.phase1:
             self.assertEqual(counts, {'adult-only': 1817, 'paediatric-only': 550,
                                       'shared': 1122})
         else:
@@ -202,7 +223,7 @@ class TestExploreQueries(unittest.TestCase):
                     "WHERE e.type = 'CON' AND " + age_group_sql(group), (sub_id,)).fetchone()[0]
             self.assertEqual(sum(parts.values()), total,
                              'branch %s: age groups do not partition' % sub_id)
-            if self.phase1:
+            if self.phase1 or self.split:
                 self.assertGreater(total, 0, 'live branch %s has no topics' % sub_id)
             # On the v59 asset the 19 v60-created live branches are empty —
             # their topics arrive with the Phase 1 build (3,489 conditions).
@@ -216,7 +237,15 @@ class TestExploreQueries(unittest.TestCase):
         self.assertEqual([r[0] for r in rows],
                          ['cross-cutting', 'internal-medicine',
                           'obstetrics-gynaecology', 'paediatrics', 'surgery'])
-        if self.phase1:
+        if self.split:
+            # Split build (4,611 conditions): twins inherit their system's
+            # specialty, so every specialty grows; Paediatrics carries all
+            # 1,672 paediatric entities + 19 adult entities whose system is
+            # paed-general (pre-existing sys_map behaviour).
+            self.assertEqual(dict(rows), {'cross-cutting': 682, 'internal-medicine': 2715,
+                                          'obstetrics-gynaecology': 321, 'paediatrics': 1691,
+                                          'surgery': 1201})
+        elif self.phase1:
             # v60 adds 65 IM + 99 Paediatrics + 166 Surgery + 158 OBS&GYN entries
             # (159 part-b obstetrics-gynaecology entries minus the excluded POI draft,
             # which collides with the old catalogue entry and is held for Soi Fon QA),
@@ -241,7 +270,9 @@ class TestExploreQueries(unittest.TestCase):
         for entity_id in FROZEN_OBSTETRICS:
             self.assertIn(entity_id, listed, '%s missing from Obstetrics' % entity_id)
         # 28 frozen + 4 postpartum cross-tags + (12 v60 obstetrics entries on the Phase 1 build).
-        self.assertEqual(len(listed), 44 if self.phase1 else 32)
+        # The split build keeps 44: no v60 obstetrics entry is shared, so no
+        # paediatric twin gains the obstetrics facet.
+        self.assertEqual(len(listed), 44 if (self.phase1 or self.split) else 32)
 
     def test_emergency_two_doors_same_topics(self):
         db = self.db
@@ -269,13 +300,22 @@ class TestExploreQueries(unittest.TestCase):
                 "WHERE e.type = 'CON' AND f.value = ?", (sub_id,)).fetchone()[0]
             self.assertEqual(browsed, counted, sub_id)
 
-    def test_to_build_branches_have_no_topics(self):
+    def test_to_build_branches_have_staged_topics(self):
+        # Pre-split the to-build branches carry no facets. On the split build
+        # the age+system rule + staged frozen lists tag entities to them in
+        # the facet layer (spec §3/§4) — the UI still hides them until each
+        # branch flips live (spec §6.1), but the facets themselves exist.
         db = self.db
         for branch_id in EXPECTED_TO_BUILD:
             n = db.execute(
                 "SELECT COUNT(*) FROM v_facet_resolved "
                 "WHERE kind = 'subspecialty' AND value = ?", (branch_id,)).fetchone()[0]
-            self.assertEqual(n, 0, 'to-build branch %s already has topics' % branch_id)
+            if self.split:
+                self.assertEqual(n, SPLIT_TO_BUILD_COUNTS[branch_id],
+                                 'to-build branch %s has %d topics, expected %d'
+                                 % (branch_id, n, SPLIT_TO_BUILD_COUNTS[branch_id]))
+            else:
+                self.assertEqual(n, 0, 'to-build branch %s already has topics' % branch_id)
 
 
 if __name__ == '__main__':

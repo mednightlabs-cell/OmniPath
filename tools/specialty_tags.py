@@ -291,6 +291,16 @@ def validate_taxonomy(tax, systems):
                 problems.append('obstetrics frozen list is empty')
             if len(set(ents)) != len(ents):
                 problems.append('obstetrics frozen list has duplicate entity ids')
+    # Age+system rule branches (RULE_SYSTEM_TO_SUB, defined below): each must
+    # be a live sub-specialty or a to-build entry, so compute_tags can resolve
+    # its parent specialty. A branch defined in neither place used to crash
+    # compute_tags with KeyError; it is a taxonomy problem instead.
+    defined_branches = set(sub_ids) | seen_missing
+    for branch in sorted(RULE_SYSTEM_TO_SUB.values()):
+        if branch not in defined_branches:
+            problems.append(
+                f"age+system rule branch {branch!r} is not defined in the "
+                "taxonomy (neither a live sub-specialty nor a to-build entry)")
     return problems
 
 
@@ -386,9 +396,14 @@ def compute_tags(tax, db):
         entity_extra.setdefault(tag['entity_id'], []).append(
             (tag['specialty'], tag['subspecialty']))
 
-    # Parent specialty per to-build branch (for the age+system rule below).
-    sub_parent = {m['id']: m['specialty']
-                  for m in tax.get('missing_subspecialties', [])}
+    # Parent specialty per branch (for the age+system rule below). Live
+    # sub-specialties first, then to-build entries: a rule branch that flips
+    # live (§6.1 sequencing) keeps its parent instead of KeyErroring here.
+    # validate_taxonomy above already fails the build if a rule branch is
+    # defined in neither place, so this lookup cannot miss.
+    sub_parent = dict(sub_specialty)
+    for m in tax.get('missing_subspecialties', []):
+        sub_parent.setdefault(m['id'], m['specialty'])
 
     entities = db.execute(
         "SELECT id, system FROM entity WHERE type = 'CON' ORDER BY id").fetchall()
