@@ -7,7 +7,7 @@ import org.json.JSONObject
  * navigation. Taxonomy is data, not code — the tree (specialties, branches, order, the frozen
  * obstetrics list, the to-build branches) comes from `specialty_taxonomy.json` in the app
  * assets; this file only turns that data into the navigation the UI renders, derives the
- * adult/paediatric/shared split from the age facets, and owns the small display rules
+ * adult/paediatric split from the age facets, and owns the small display rules
  * (age-tag labels).
  *
  * No Android types are used here (other than org.json for the one asset parse), so the rules
@@ -16,35 +16,42 @@ import org.json.JSONObject
  * merged facet surface — the overlay layer is invisible to the plain `facet` view) and
  * `ageGroup`, which is derived from the kind='age' facets.
  */
+/**
+ * The two age groups after the v60 paediatric split: every entity carries exactly one
+ * kind='age' facet, 'Adult' XOR 'Paediatric'. There is no Shared group any more — the
+ * split twins a former shared entity into an adult twin (bare id) and a paediatric twin.
+ */
 enum class AgeGroup {
-    ADULT_ONLY, PAEDIATRIC_ONLY, SHARED;
+    ADULT_ONLY, PAEDIATRIC_ONLY;
 
     /** The id used in the database age-group derivation and in the demo spec. */
     val id: String
         get() = when (this) {
             ADULT_ONLY -> "adult-only"
             PAEDIATRIC_ONLY -> "paediatric-only"
-            SHARED -> "shared"
         }
 
-    /** Display label, as approved in the demo: "Adult only" / "Paediatric only" / "Shared". */
+    /** Display label, as approved in the demo: "Adult only" / "Paediatric only". */
     val label: String
         get() = when (this) {
             ADULT_ONLY -> "Adult only"
             PAEDIATRIC_ONLY -> "Paediatric only"
-            SHARED -> "Shared"
         }
 }
 
-/** The three age groups in display order: adult-only, paediatric-only, shared. */
-internal val AGE_GROUPS_IN_ORDER = listOf(AgeGroup.ADULT_ONLY, AgeGroup.PAEDIATRIC_ONLY, AgeGroup.SHARED)
+/** The two age groups in display order: adult-only, paediatric-only. */
+internal val AGE_GROUPS_IN_ORDER = listOf(AgeGroup.ADULT_ONLY, AgeGroup.PAEDIATRIC_ONLY)
 
 /**
- * Derives the age group from an entity's kind='age' facet values. The shipped database only
- * carries `Adult` and `Paediatric` values; any other value (e.g. a future `Child` facet) is
- * treated as paediatric, so an entity is never left without a group. An entity with no age
- * facet at all cannot be placed — callers treat a null as "show under Shared" only as a last
- * resort; the build guarantees every condition has an age facet, so this should not happen.
+ * Derives the age group from an entity's kind='age' facet values. The split database
+ * carries exactly one value per entity (`Adult` or `Paediatric`); any other value (e.g.
+ * a future `Child` facet) is treated as paediatric, so an entity is never left without
+ * a group. Both values at once cannot happen after the split — the build asserts a
+ * single age facet per entity — so if it ever does, the Adult branch wins
+ * deterministically and the build failure that let it through must be filed; do not
+ * invent a third bucket. An entity with no age facet at all cannot be placed — callers
+ * treat a null as a data bug (see [splitRowsByAgeGroup]); the build guarantees every
+ * condition has an age facet, so this should not happen.
  */
 internal fun ageGroupFromAgeValues(values: Collection<String>): AgeGroup? {
     val hasAdult = values.any { it.equals("Adult", ignoreCase = true) }
@@ -54,7 +61,6 @@ internal fun ageGroupFromAgeValues(values: Collection<String>): AgeGroup? {
             it.equals("Neonate", ignoreCase = true)
     }
     return when {
-        hasAdult && hasPaediatric -> AgeGroup.SHARED
         hasAdult -> AgeGroup.ADULT_ONLY
         hasPaediatric -> AgeGroup.PAEDIATRIC_ONLY
         else -> null
@@ -62,10 +68,11 @@ internal fun ageGroupFromAgeValues(values: Collection<String>): AgeGroup? {
 }
 
 /**
- * Derives the age group from the `tags` column of a browse row ("Adult", "Paediatric",
- * "Adult · Paediatric"). The tags column is built from the same age facets, so this agrees
+ * Derives the age group from the `tags` column of a browse row ("Adult" or "Paediatric").
+ * The tags column is built by the loader from the same kind='age' facets, so this agrees
  * with [ageGroupFromAgeValues]; it exists so the UI can group rows it already holds without
- * another query.
+ * another query. It reads facet values, never the entity id — a paediatric-only entity
+ * keeps a bare id, and only the twin carries the `-paediatric` suffix.
  */
 internal fun ageGroupFromTags(tags: String): AgeGroup? {
     val parts = tags.split("·").map { it.trim() }.filter { it.isNotEmpty() }
@@ -230,16 +237,25 @@ data class SpecialtyTaxonomy(
 }
 
 /**
- * Splits already-loaded branch rows into the three age lists, in display order. A row whose
- * age group cannot be derived (no age tag — the build guarantees this does not happen) is
- * placed under Shared so it is never dropped silently. Within each group the input order is
+ * Splits already-loaded branch rows into the two age lists, in display order. A row whose
+ * age group cannot be derived (no age tag) is a data bug — the build asserts exactly one
+ * age facet per entity — so it is logged and placed under Adult only so it is never
+ * dropped silently; do not invent a third bucket. Within each group the input order is
  * kept: callers load each group Suggested-first, so Suggested stays first inside its group.
+ * This file stays Android-free for plain JVM tests, so the warning goes to stderr rather
+ * than android.util.Log.
  */
 internal fun splitRowsByAgeGroup(rows: List<KnowledgeDb.Row>): Map<AgeGroup, List<KnowledgeDb.Row>> {
     val out = LinkedHashMap<AgeGroup, MutableList<KnowledgeDb.Row>>()
     AGE_GROUPS_IN_ORDER.forEach { out[it] = ArrayList() }
     for (row in rows) {
-        val group = ageGroupFromTags(row.tags) ?: AgeGroup.SHARED
+        val group = ageGroupFromTags(row.tags) ?: run {
+            System.err.println(
+                "[SpecialtyExplore] row ${row.id} has no age facet; " +
+                    "placing under Adult only — the build must assert one age facet per entity"
+            )
+            AgeGroup.ADULT_ONLY
+        }
         out.getValue(group).add(row)
     }
     return out

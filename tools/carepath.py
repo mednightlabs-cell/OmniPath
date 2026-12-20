@@ -391,9 +391,25 @@ def prov(source, locator, quote, cap=600):
     q = re.sub(r'\s+', ' ', plain(quote) or '').strip()
     return {'source': source, 'locator': locator, 'quote': q[:cap]}
 
-def seg_prov(ent_id, persp, heading, seg):
-    src = 'paediatrics notes' if persp.startswith('paeds') else 'pathology notes'
-    return prov(src, f'{ent_id} [{persp}] {heading}', seg['raw'])
+def ent_age(ent):
+    """'adult' / 'paediatric' / 'mixed' for one entity, from its kind='age'
+    facets when derived, else from its perspective prefixes. Post-split every
+    CON entity is single-age; the care-path derivation keys off entity age,
+    not the perspective prefix (spec §2.4, O9)."""
+    ages = {v for k, v in ent.get('facets', []) if k == 'age'}
+    if ages == {'Paediatric'}: return 'paediatric'
+    if ages == {'Adult'}: return 'adult'
+    persps = ent.get('persp', {})
+    has_p = any(p.startswith('paeds') for p in persps)
+    has_a = any(p.startswith('adult') for p in persps)
+    if has_p and not has_a: return 'paediatric'
+    if has_a and not has_p: return 'adult'
+    return 'mixed'
+
+
+def seg_prov(ent, persp, heading, seg):
+    src = 'paediatrics notes' if ent_age(ent) == 'paediatric' else 'pathology notes'
+    return prov(src, f"{ent['id']} [{persp}] {heading}", seg['raw'])
 
 def v60_block_for(ent, heading, text):
     """The stored v60 block whose body contains `text` (normalised), or None.
@@ -421,14 +437,14 @@ def prov_for(ent, persp, heading, seg):
     src = v60_source(ent, heading, seg.get('raw') or seg.get('text'))
     if src is not None:
         return prov(src, f"{ent['id']} [{persp}] {heading}", seg.get('raw') or seg.get('text'))
-    return seg_prov(ent['id'], persp, heading, seg)
+    return seg_prov(ent, persp, heading, seg)
 
 def prov_body(ent, persp, heading, body):
     """Provenance for a whole section body (recognise / follow-up steps)."""
     src = v60_source(ent, heading, body)
     if src is not None:
         return prov(src, f"{ent['id']} [{persp}] {heading}", plain(body))
-    return prov('paediatrics notes' if persp.startswith('paeds') else 'pathology notes',
+    return prov('paediatrics notes' if ent_age(ent) == 'paediatric' else 'pathology notes',
                 f"{ent['id']} [{persp}] {heading}", plain(body))
 
 def section_bodies(ent, heading):
@@ -476,7 +492,7 @@ def recognise_phase(ent, secs, is_multi):
                     # child carries its own provenance instead of leaning on the parent step.
                     line = next((ln for ln in lines if f'\u27e6{org}|' in ln or f'\u27e6{org}\u27e7' in ln), '')
                     ch = {'domain': 'etiology', 'title': ENT.get(org, {}).get('name', org),
-                          'ref_entity': [org], 'population': 'child' if persp.startswith('paeds') else 'any'}
+                          'ref_entity': [org], 'population': 'child' if ent_age(ent) == 'paediatric' else 'any'}
                     if line:
                         ch['provenance'] = [prov_body(ent, persp, heading, line)]
                     children.append(ch)
@@ -516,7 +532,7 @@ def diagnosis_steps(ent, secs, is_multi):
                     first = re.split(r'[,;:]', s['text'], maxsplit=1)[0]
                     title = short_title(titlecase(first), 60)
                 st = {'domain': 'diagnosis', 'title': title, 'detail': s['text'],
-                      'population': 'child' if paeds else 'any'}
+                      'population': 'child' if ent_age(ent) == 'paediatric' else 'any'}
                 if is_multi and paeds and '(paediatric)' not in st['title']:
                     st['title'] += ' (paediatric)'
                 findings = []
@@ -605,11 +621,10 @@ def treat_phase(ent, secs, is_multi):
                 if not s['text']: continue
                 r = [x for x in refs(s['raw']) if x.startswith(('DRG:', 'CLS:'))]
                 cat = classify_segment(s['text'], r)
-                b = buckets.setdefault(cat, {'items': [], 'drugs': [], 'persps': set(), 'lines': set()})
+                b = buckets.setdefault(cat, {'items': [], 'drugs': [], 'lines': set()})
                 b['items'].append((persp, heading, s, r))
                 for d in r:
                     if d not in b['drugs']: b['drugs'].append(d)
-                b['persps'].add('paeds' if persp.startswith('paeds') else 'adult')
                 ln = therapy_line(s['text'])
                 if ln == 'supportive' and cat not in ('supportive', 'general', 'nutrition', 'fluid'): ln = ''
                 if ln: b['lines'].add(ln)
@@ -621,12 +636,11 @@ def treat_phase(ent, secs, is_multi):
         for did in list(b['drugs']):
             dcat = classify_drug(did, cat)
             if dcat == cat: continue
-            tgt = buckets.setdefault(dcat, {'items': [], 'drugs': [], 'persps': set(), 'lines': set()})
+            tgt = buckets.setdefault(dcat, {'items': [], 'drugs': [], 'lines': set()})
             if did not in tgt['drugs']: tgt['drugs'].append(did)
             b['drugs'].remove(did)
             for item in b['items']:
                 if did in item[3]: tgt['items'].append(item)
-            tgt['persps'] |= b['persps']
     steps = []
     emergency = is_emergency(ent, secs)
     for cat, b in buckets.items():
@@ -639,7 +653,7 @@ def treat_phase(ent, secs, is_multi):
             provs.append(prov_for(ent, persp, heading, s))
         line = 'first' if 'first' in b['lines'] else ('second' if 'second' in b['lines'] else
                ('supportive' if 'supportive' in b['lines'] else ''))
-        population = 'child' if b['persps'] == {'paeds'} else 'any'
+        population = 'child' if ent_age(ent) == 'paediatric' else 'any'
         st = {'domain': 'treatment', 'category': cat, 'title': CAT_LABEL.get(cat, cat),
               'detail': short_clinical_text(' · '.join(detail_parts), 280), 'population': population}
         if line: st['line'] = line
@@ -747,7 +761,7 @@ def complication_steps(ent, secs, is_multi):
                         tim = {'onset_min': 0, 'onset_max': 168, 'unit': 'hour', 'label': 'Course of illness'}
                     sev = 'life_threatening' if SEV_LIFE.search(t) else ('severe' if SEV_SEVERE.search(t) else '')
                     st = {'domain': 'complication', 'title': title, 'detail': t[:500], 'timing': tim,
-                          'severity': sev, 'population': 'child' if persp.startswith('paeds') else 'any',
+                          'severity': sev, 'population': 'child' if ent_age(ent) == 'paediatric' else 'any',
                           'provenance': [prov_for(ent, persp, heading, s)]}
                     st['_hours'] = (tim.get('onset_min') or 0) * UNIT_HOURS.get(tim.get('unit', 'hour'), 1.0)
                     found[key] = st
@@ -876,7 +890,7 @@ def presentation_phase(ent, secs, is_multi):
                 if not s['text']: continue
                 steps.append({'domain': 'clinical', 'category': 'feature',
                               'title': short_title(s['text'], 70), 'detail': s['text'],
-                              'population': 'child' if persp.startswith('paeds') else 'any',
+                              'population': 'child' if ent_age(ent) == 'paediatric' else 'any',
                               'attrs': {'group': group},
                               'provenance': [prov_for(ent, persp, heading, s)]})
     if not steps: return None
@@ -888,7 +902,11 @@ def presentation_phase(ent, secs, is_multi):
 def build_path(ent):
     """The time-ordered phase list of one condition; [] when nothing could be grounded."""
     secs = perspective_segments(ent)
-    is_multi = len(ent['persp']) > 1
+    # `is_multi` now means mixed-age (perspectives of both ages). Post-split no
+    # entity is mixed-age, so the ' · paediatric' / '(paediatric)' suffixes in
+    # the phase builders never fire for twin-internal steps — each twin's tree
+    # is derived from its own sections only (spec §2.4).
+    is_multi = ent_age(ent) == 'mixed'
     phases = []
     diag_steps = diagnosis_steps(ent, secs, is_multi)
     if diag_steps:

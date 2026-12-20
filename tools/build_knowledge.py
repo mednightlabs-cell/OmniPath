@@ -60,6 +60,27 @@ TYPE_LABEL = {'bacteriology': 'Bacterium', 'virology': 'Virus', 'mycology': 'Fun
 ENT = collections.OrderedDict()      # id -> dict
 EDGES = {}                           # (src, rel, dst) -> {how, note}
 RECORD_ID_MAP = collections.defaultdict(set)  # source record id -> {entity ids} (v60 cross-link retargets; see load_v60_part_b)
+# Paediatric split (v60.3): adult twin id -> paediatric twin id, and the reverse.
+# Populated by the paediatric pass (base shared entities) and load_v60_part_b
+# (shared part-b files). The loader-only split: source JSONs are untouched.
+TWIN_MAP = {}                        # 'CON:<slug>' -> 'CON:<slug>-paediatric'
+PAED_TWIN_OF = {}                    # 'CON:<slug>-paediatric' -> 'CON:<slug>'
+
+def entity_age(e):
+    """'adult' / 'paediatric' / 'mixed' for one entity, from its kind='age'
+    facets when derived, else from its perspective prefixes. Post-split every
+    CON entity is single-age; 'mixed' only occurs for pre-split input or for
+    entities with no age (ORG/DRG/CLS), which default to the adult twin when
+    a twin decision is needed."""
+    ages = {v for k, v in e.get('facets', []) if k == 'age'}
+    if ages == {'Paediatric'}: return 'paediatric'
+    if ages == {'Adult'}: return 'adult'
+    persps = e.get('persp', {})
+    has_p = any(p.startswith('paeds') for p in persps)
+    has_a = any(p.startswith('adult') for p in persps)
+    if has_p and not has_a: return 'paediatric'
+    if has_a and not has_p: return 'adult'
+    return 'mixed'
 INV = {'CAUSES': 'CAUSED_BY', 'CAUSED_BY': 'CAUSES', 'TREATS': 'TREATED_BY', 'TREATED_BY': 'TREATS',
        'ACTIVE_AGAINST': 'TREATED_WITH', 'TREATED_WITH': 'ACTIVE_AGAINST', 'MEMBER_OF': 'HAS_MEMBER', 'HAS_MEMBER': 'MEMBER_OF',
        'INTERACTS_WITH': 'INTERACTS_WITH', 'MENTIONS': 'MENTIONED_IN', 'MENTIONED_IN': 'MENTIONS'}
@@ -251,6 +272,75 @@ def v60_derive_name(eid):
         else: out.append(t[:1].upper() + t[1:])
     return ' '.join(out).replace(' ME CFS ', ' ME/CFS ').replace(' BIA ALCL', ' BIA-ALCL')
 
+def _add_paeds_sections(e, rs, twin):
+    """Abbreviation aliases, RECORD_ID_MAP, and the per-record paediatric
+    perspectives + sections for one paediatric name-group landing on `e`.
+    `twin` True when `e` is a paediatric twin: its `systems` facet is inherited
+    from the adult twin (D4) and is NOT extended from its own records' systems;
+    its own records' systems still live on via the paeds-<system> perspectives.
+    Paediatric-only entities (twin False) keep the old behaviour: `systems`
+    accumulates from their own records."""
+    r0 = rs[0]
+    for p in parens(r0['name']):
+        p = p.strip()
+        if re.fullmatch(r'[A-Z][A-Za-z0-9\-/]{1,9}', p) and sum(c.isupper() or c.isdigit() for c in p) >= 2: add_alias(e['id'], p, 'abbr', cs=True)
+    # v60 cross-link retargets (see adult pass): record id -> entity.
+    for r in rs:
+        if r.get('id'): RECORD_ID_MAP[r['id']].add(e['id'])
+    for i, r in enumerate(rs):
+        pk = 'paeds' if i == 0 else f'paeds-{r["_sid"]}'
+        while pk in e['persp']: pk += 'x'
+        e['persp'][pk] = 'Paediatric' if len(rs) == 1 else f'Paediatric · {r["_sname"]}'
+        if not twin and r['_sid'] not in e['systems']: e['systems'].append(r['_sid'])
+        eid = e['id']
+        et = r.get('etiology')
+        add_section(eid, pk, 'Aetiology', flat(et) if isinstance(et, list) else et)
+        add_section(eid, pk, 'Pathogenesis', r.get('pathogenesis'))
+        add_section(eid, pk, 'Clinical features', r.get('clinicalFeatures'))
+        dg = r.get('diagnosis')
+        add_section(eid, pk, 'Diagnosis', dg.get('detailed') if isinstance(dg, dict) else dg)
+        if isinstance(dg, dict):
+            # Authored diagnosis keywords are filter tags; flat() drops
+            # them from the section text, so index them as facets.
+            for kw in dg.get('keywords') or []:
+                if isinstance(kw, str) and kw.strip(): e['facets'].append(('diagnosis', kw.strip()))
+        tr = r.get('treatment') if isinstance(r.get('treatment'), dict) else {}
+        add_section(eid, pk, 'Non-pharmacological treatment', flat(tr.get('nonPharmacological') or []))
+        txt, drugs = paeds_pharm_text(tr)
+        add_section(eid, pk, 'Pharmacological treatment', txt)
+        e.setdefault('paeds_drugs', []).extend((pk, d) for d in drugs)
+        add_section(eid, pk, 'Management', r.get('management') or tr.get('management'))
+        add_section(eid, pk, 'Prognosis', r.get('prognosis'))
+        for kind, vals in (r.get('filters') or {}).items():
+            for v in vals or []: e['facets'].append((kind, v))
+        if not e['summary']: e['summary'] = first_sentence(r.get('pathogenesis'))
+
+def _retarget_link(target, linker_age):
+    """Resolve a v60 cross-link target to the right twin, from the linking
+    context (`linker_age` 'adult' / 'paediatric'). Returns the entity id, or
+    None when the target is genuinely ambiguous or unknown.
+    - CON: id of a split entity: the paediatric linker resolves to the
+      paediatric twin; the adult linker keeps the bare (adult twin) id.
+    - Record id mapping to one entity: that entity (the record's own twin).
+    - Record id mapping to exactly a twin pair: the twin matching the linker.
+    - Record id mapping to two entities of different diseases (the 31
+      cross-disease id reuses, e.g. Cardio1 -> ASD + VSD): ambiguous, None.
+    - Unknown id: None."""
+    if target in ENT:
+        if linker_age == 'paediatric' and target in TWIN_MAP:
+            return TWIN_MAP[target]
+        return target
+    if target in RECORD_ID_MAP:
+        ids = RECORD_ID_MAP[target]
+        if len(ids) == 1:
+            return next(iter(ids))
+        if len(ids) == 2:
+            adult = next((i for i in ids if i in TWIN_MAP), None)
+            if adult is not None and ids == {adult, TWIN_MAP[adult]}:
+                return TWIN_MAP[adult] if linker_age == 'paediatric' else adult
+        return None
+    return None
+
 def load_v60_part_b():
     """Create the 489 part-b entities (minus the one id collision, which is
     excluded, never merged). Called from load_conditions() after the
@@ -300,61 +390,85 @@ def load_v60_part_b():
         name = v60_derive_name(d['id'])
         sub = d.get('subspecialty')
         assert sub, f"{d['id']}: no subspecialty"
-        e = new_entity(d['id'], 'CON', name, '', sub, '')
-        e['systems'] = [sub]
-        e['_v60'] = True
-        e['_keys'] = key_set(name)
-        e['_core'] = core_tokens(name)
         age = d.get('age_group')
-        if age == 'adult': persps = [('adult', 'Adult')]
-        elif age == 'paediatric': persps = [('paeds', 'Paediatric')]
-        elif age == 'shared': persps = [('adult', 'Adult'), ('paeds', 'Paediatric')]
+        if age == 'adult': twin_ids = [(d['id'], [('adult', 'Adult')])]
+        elif age == 'paediatric': twin_ids = [(d['id'], [('paeds', 'Paediatric')])]
+        elif age == 'shared':
+            # Paediatric split: the file id stays the adult twin; the paediatric
+            # twin is generated in the loader from the single `shared` file (no
+            # second file — spec §2.1 item 5). Both twins carry the same blocks,
+            # re-homed per perspective; one counterpart link each way is added
+            # systematically after the part-b pass (see load_conditions).
+            twin_id = d['id'] + '-paediatric'
+            if twin_id in ENT: raise ValueError(f"{d['id']}: twin id {twin_id} collides with an existing entity")
+            twin_ids = [(d['id'], [('adult', 'Adult')]),
+                        (twin_id, [('paeds', 'Paediatric')])]
+            TWIN_MAP[d['id']] = twin_id
+            PAED_TWIN_OF[twin_id] = d['id']
         else: raise ValueError(f"{d['id']}: unknown age_group {age!r}")
-        for pk, lab in persps: e['persp'][pk] = lab
-        # Sidecar for carepath provenance: (heading, body, sources) per block,
-        # in stored order. Shared entries carry the same blocks under both
-        # perspectives; the sidecar is keyed by heading, not perspective.
-        e['_v60_blocks'] = []
-        def_body = ''
-        for b in d.get('blocks', []):
-            heading = V60_BLOCK_HEADINGS[b['type']]
-            body = (b.get('body') or '').strip()
-            if b['type'] == 'definition': def_body = body
-            e['_v60_blocks'].append({'heading': heading, 'body': body,
-                                     'sources': list(b.get('sources') or [])})
-            for pk, _lab in persps:
-                add_section(d['id'], pk, heading, body)
-            rep['blocks'] += 1
-        if not e['summary']: e['summary'] = first_sentence(def_body)
-        add_alias(d['id'], name, 'name'); add_alias(d['id'], strip_paren(name), 'name')
+        for eid, persps in twin_ids:
+            e = new_entity(eid, 'CON', name, '', sub, '')
+            e['systems'] = [sub]
+            e['_v60'] = True
+            e['_keys'] = key_set(name)
+            e['_core'] = core_tokens(name)
+            for pk, lab in persps: e['persp'][pk] = lab
+            # Sidecar for carepath provenance: (heading, body, sources) per block,
+            # in stored order. Shared entries carry the same blocks under both
+            # perspectives; the sidecar is keyed by heading, not perspective.
+            e['_v60_blocks'] = []
+            def_body = ''
+            for b in d.get('blocks', []):
+                heading = V60_BLOCK_HEADINGS[b['type']]
+                body = (b.get('body') or '').strip()
+                if b['type'] == 'definition': def_body = body
+                e['_v60_blocks'].append({'heading': heading, 'body': body,
+                                         'sources': list(b.get('sources') or [])})
+                for pk, _lab in persps:
+                    add_section(eid, pk, heading, body)
+                rep['blocks'] += 1
+            if not e['summary']: e['summary'] = first_sentence(def_body)
+            add_alias(eid, name, 'name'); add_alias(eid, strip_paren(name), 'name')
+        rep['entities_created'] = rep.get('entities_created', 0) + len(twin_ids)
         rep['wired'] += 1
     # Second pass: cross-links, after every part-b entity exists.
+    # CON: ids directly, source record ids via RECORD_ID_MAP. Source files are
+    # never rewritten; resolutions are recorded in REPORT['v60']. A shared
+    # doc links from BOTH twins; each link retargets to the twin matching the
+    # linking twin's age (_retarget_link).
+    rep['cross_links']['twin_retargets'] = []
     for d in docs:
         eid = d['id']
         if eid not in ENT or not ENT[eid].get('_v60'): continue
-        for target in d.get('cross_links') or []:
-            rep['cross_links']['total'] += 1
-            if target in ENT:
-                add_edge(eid, 'MENTIONS', target, 'structured', 'v60 cross-link')
-                rep['cross_links']['resolved_con'] += 1
-            elif target in RECORD_ID_MAP and len(RECORD_ID_MAP[target]) == 1:
-                resolved = next(iter(RECORD_ID_MAP[target]))
-                add_edge(eid, 'MENTIONS', resolved, 'structured', 'v60 cross-link')
-                rep['cross_links']['resolved_record'] += 1
-                rep['cross_links']['record_id_retargets'].append(
-                    {'source': eid, 'record_id': target, 'entity_id': resolved,
-                     'entity_name': ENT[resolved]['name']})
-            else:
-                rep['cross_links']['unresolved'].append(
-                    {'source': eid, 'target': target,
-                     'reason': 'ambiguous record id' if target in RECORD_ID_MAP else 'unknown id'})
+        linkers = [(eid, 'adult')]
+        if d.get('age_group') == 'shared':
+            linkers.append((eid + '-paediatric', 'paediatric'))
+        for src, linker_age in linkers:
+            for target in d.get('cross_links') or []:
+                rep['cross_links']['total'] += 1
+                resolved = _retarget_link(target, linker_age)
+                if resolved is None:
+                    rep['cross_links']['unresolved'].append(
+                        {'source': src, 'target': target,
+                         'reason': 'ambiguous record id' if target in RECORD_ID_MAP else 'unknown id'})
+                    continue
+                add_edge(src, 'MENTIONS', resolved, 'structured', 'v60 cross-link')
+                if target in ENT: rep['cross_links']['resolved_con'] += 1
+                else:
+                    rep['cross_links']['resolved_record'] += 1
+                    rep['cross_links']['record_id_retargets'].append(
+                        {'source': src, 'record_id': target, 'entity_id': resolved,
+                         'entity_name': ENT[resolved]['name']})
+                if resolved != target:
+                    rep['cross_links']['twin_retargets'].append(
+                        {'source': src, 'target': target, 'resolved': resolved})
     # Fetal-family fold cross-links: scoped-fold files name the host entity
     # directly (CON: id) and carry cross_links; wire them as MENTIONS edges
     # the same way part-b cross-links are wired, after every entity exists.
     # Counted separately so the part-b cross-link totals stay comparable.
     fdir = os.path.join(SRC, 'v60', 'fetal-family-folds')
     fold_links = {'total': 0, 'resolved_con': 0, 'resolved_record': 0,
-                  'unresolved': []}
+                  'unresolved': [], 'twin_retargets': []}
     rep['fold_cross_links'] = fold_links
     if os.path.isdir(fdir):
         for p in sorted(glob.glob(os.path.join(fdir, '*.json'))):
@@ -362,22 +476,26 @@ def load_v60_part_b():
             feid = fdoc.get('entity_id')
             if not feid or feid not in ENT:
                 continue
-            for target in fdoc.get('cross_links') or []:
-                fold_links['total'] += 1
-                if target in ENT:
-                    add_edge(feid, 'MENTIONS', target, 'structured',
+            # A split host links from both twins, each retargeted by linker age.
+            linkers = [(feid, entity_age(ENT[feid]))]
+            if feid in TWIN_MAP: linkers.append((TWIN_MAP[feid], 'paediatric'))
+            for src, linker_age in linkers:
+                for target in fdoc.get('cross_links') or []:
+                    fold_links['total'] += 1
+                    resolved = _retarget_link(target, linker_age)
+                    if resolved is None:
+                        fold_links['unresolved'].append(
+                            {'source': src, 'target': target,
+                             'reason': 'ambiguous record id'
+                             if target in RECORD_ID_MAP else 'unknown id'})
+                        continue
+                    add_edge(src, 'MENTIONS', resolved, 'structured',
                              'v60 fold cross-link')
-                    fold_links['resolved_con'] += 1
-                elif target in RECORD_ID_MAP and len(RECORD_ID_MAP[target]) == 1:
-                    resolved = next(iter(RECORD_ID_MAP[target]))
-                    add_edge(feid, 'MENTIONS', resolved, 'structured',
-                             'v60 fold cross-link')
-                    fold_links['resolved_record'] += 1
-                else:
-                    fold_links['unresolved'].append(
-                        {'source': feid, 'target': target,
-                         'reason': 'ambiguous record id'
-                         if target in RECORD_ID_MAP else 'unknown id'})
+                    if target in ENT: fold_links['resolved_con'] += 1
+                    else: fold_links['resolved_record'] += 1
+                    if resolved != target:
+                        fold_links['twin_retargets'].append(
+                            {'source': src, 'target': target, 'resolved': resolved})
 
 def load_conditions():
     # System files hold both populations; the adult pass reads only adult records.
@@ -462,6 +580,14 @@ def load_conditions():
     for r in recs:
         # _sid/_sname come from the system file the record lives in.
         pgroups.setdefault(mnorm(strip_paren(r['name'])), []).append(r)
+    # ── Paediatric split (v60.3): the paediatric pass never merges. ──────────
+    # Two phases so twin ids are reserved before any paediatric-only bare id is
+    # assigned: phase 1 matches every group; phase 2 creates twins first, then
+    # paediatric-only entities. A paediatric name-group whose slug ends in
+    # '-paediatric' would otherwise be able to steal a twin id.
+    assert not any(eid.startswith('CON:') and eid.endswith('-paediatric') for eid in ENT), \
+        'split guard: a pre-existing CON id ends in -paediatric'
+    outcomes = []  # (group key, records, adult target or None, how, near)
     matched = 0
     for gk, rs in pgroups.items():
         r0 = rs[0]
@@ -488,54 +614,59 @@ def load_conditions():
             elif best is not None and bs >= 0.5:
                 near = (best, bs)
                 REPORT.setdefault('paediatric_near_matches_not_merged', []).append({'paediatric': r0['id'] + ' ' + r0['name'], 'adult': best['name'], 'overlap': round(bs, 2)})
-        if tgt is None:
-            base = 'CON:' + slug(strip_paren(r0['name'])); eid, n = base, 2
-            while eid in ENT: eid = f'{base}-{n}'; n += 1
-            e = new_entity(eid, 'CON', r0['name'], '', r0['_sid'], '')
-            e['systems'] = []
-            add_alias(eid, r0['name'], 'name'); add_alias(eid, strip_paren(r0['name']), 'name')
-            if near is not None and near[1] >= 0.66: add_edge(eid, 'MENTIONS', near[0]['id'], 'mention', 'adult/paediatric counterpart (not merged)')
-        else:
-            e = tgt; matched += 1
-            REPORT['matches'].append({'paediatric': [r['id'] + ' ' + r['name'] for r in rs], 'adult': e['name'], 'by': how})
-            for r in rs:
-                if mnorm(strip_paren(r['name'])) != mnorm(strip_paren(e['name'])): add_alias(e['id'], r['name'], 'synonym'); add_alias(e['id'], strip_paren(r['name']), 'synonym')
-        for p in parens(r0['name']):
-            p = p.strip()
-            if re.fullmatch(r'[A-Z][A-Za-z0-9\-/]{1,9}', p) and sum(c.isupper() or c.isdigit() for c in p) >= 2: add_alias(e['id'], p, 'abbr', cs=True)
-        # v60 cross-link retargets (see adult pass): record id -> entity.
+        if tgt is not None:
+            matched += 1
+            REPORT['matches'].append({'paediatric': [r['id'] + ' ' + r['name'] for r in rs], 'adult': tgt['name'], 'by': how})
+        outcomes.append((gk, rs, tgt, how, near))
+    # Phase 2a — twins first. Every matched group lands on the paediatric twin
+    # of its adult target. Several groups may share one target (Addison Disease
+    # 2 groups, Juvenile Idiopathic Arthritis 4, Morphea 2); they all land on
+    # the SAME twin — split by population within the group, never by system
+    # (spec §2.1 item 2, Appendix A). The twin inherits the adult entity's
+    # `system` column and `systems` facet (D4); its name is the adult name, so
+    # the twin pair shares one name and the auto-linker can resolve it.
+    for gk, rs, tgt, how, near in outcomes:
+        if tgt is None: continue
+        twin_id = tgt['id'] + '-paediatric'
+        e = ENT.get(twin_id)
+        if e is None:
+            # Phase 2a runs before any paediatric-only entity is created, so
+            # no bare id can have stolen this twin id; the while-loop in
+            # phase 2b suffixes any paediatric-only id that would collide.
+            e = new_entity(twin_id, 'CON', tgt['name'], '', tgt['system'], '')
+            e['systems'] = list(tgt['systems'])
+            add_alias(twin_id, tgt['name'], 'name'); add_alias(twin_id, strip_paren(tgt['name']), 'name')
+            TWIN_MAP[tgt['id']] = twin_id
+            PAED_TWIN_OF[twin_id] = tgt['id']
         for r in rs:
-            if r.get('id'): RECORD_ID_MAP[r['id']].add(e['id'])
-        for i, r in enumerate(rs):
-            pk = 'paeds' if i == 0 else f'paeds-{r["_sid"]}'
-            while pk in e['persp']: pk += 'x'
-            e['persp'][pk] = 'Paediatric' if len(rs) == 1 else f'Paediatric · {r["_sname"]}'
-            if r['_sid'] not in e['systems']: e['systems'].append(r['_sid'])
-            eid = e['id']
-            et = r.get('etiology')
-            add_section(eid, pk, 'Aetiology', flat(et) if isinstance(et, list) else et)
-            add_section(eid, pk, 'Pathogenesis', r.get('pathogenesis'))
-            add_section(eid, pk, 'Clinical features', r.get('clinicalFeatures'))
-            dg = r.get('diagnosis')
-            add_section(eid, pk, 'Diagnosis', dg.get('detailed') if isinstance(dg, dict) else dg)
-            if isinstance(dg, dict):
-                # Authored diagnosis keywords are filter tags; flat() drops
-                # them from the section text, so index them as facets.
-                for kw in dg.get('keywords') or []:
-                    if isinstance(kw, str) and kw.strip(): e['facets'].append(('diagnosis', kw.strip()))
-            tr = r.get('treatment') if isinstance(r.get('treatment'), dict) else {}
-            add_section(eid, pk, 'Non-pharmacological treatment', flat(tr.get('nonPharmacological') or []))
-            txt, drugs = paeds_pharm_text(tr)
-            add_section(eid, pk, 'Pharmacological treatment', txt)
-            e.setdefault('paeds_drugs', []).extend((pk, d) for d in drugs)
-            add_section(eid, pk, 'Management', r.get('management') or tr.get('management'))
-            add_section(eid, pk, 'Prognosis', r.get('prognosis'))
-            for kind, vals in (r.get('filters') or {}).items():
-                for v in vals or []: e['facets'].append((kind, v))
-            if not e['summary']: e['summary'] = first_sentence(r.get('pathogenesis'))
+            if mnorm(strip_paren(r['name'])) != mnorm(strip_paren(tgt['name'])): add_alias(twin_id, r['name'], 'synonym'); add_alias(twin_id, strip_paren(r['name']), 'synonym')
+        _add_paeds_sections(e, rs, twin=True)
+    # Phase 2b — paediatric-only entities (bare ids, own system), unchanged.
+    for gk, rs, tgt, how, near in outcomes:
+        if tgt is not None: continue
+        r0 = rs[0]
+        base = 'CON:' + slug(strip_paren(r0['name'])); eid, n = base, 2
+        while eid in ENT: eid = f'{base}-{n}'; n += 1
+        e = new_entity(eid, 'CON', r0['name'], '', r0['_sid'], '')
+        e['systems'] = []
+        add_alias(eid, r0['name'], 'name'); add_alias(eid, strip_paren(r0['name']), 'name')
+        if near is not None and near[1] >= 0.66: add_edge(eid, 'MENTIONS', near[0]['id'], 'mention', 'adult/paediatric counterpart (not merged)')
+        _add_paeds_sections(e, rs, twin=False)
+    REPORT['counts']['paediatric_twins_base'] = len(TWIN_MAP)
     # v60 part-b entries: after both old passes (RECORD_ID_MAP complete),
     # before age/system_label derivation so v60 entities get those facets.
     load_v60_part_b()
+    # Systematic bidirectional twin counterpart links (§2.3): every twin pair,
+    # both directions. add_edge stores the inverse automatically, so one call
+    # per pair suffices; the assertion below verifies symmetry.
+    for adult_id, paed_id in TWIN_MAP.items():
+        add_edge(adult_id, 'MENTIONS', paed_id, 'mention', 'paediatric twin counterpart')
+    REPORT['counts']['twin_pairs'] = len(TWIN_MAP)
+    if len(set(TWIN_MAP.values())) != len(TWIN_MAP):
+        raise ValueError('split guard: duplicate paediatric twin ids')
+    for adult_id, paed_id in TWIN_MAP.items():
+        if (adult_id, 'MENTIONS', paed_id) not in EDGES or (paed_id, 'MENTIONED_IN', adult_id) not in EDGES:
+            raise ValueError(f'split guard: counterpart link missing for {adult_id} <-> {paed_id}')
     for e in ENT.values():
         if e['type'] != 'CON': continue
         if any(k.startswith('adult') for k in e['persp']):
@@ -544,6 +675,12 @@ def load_conditions():
             e['facets'].append(('age', 'Paediatric')); e['facets'].append(('population', 'Paediatric'))
         for sid in e['systems']:
             if sid in SYSTEMS: e['facets'].append(('system_label', SYSTEMS[sid]))
+    # Build assertion (§2.6 item 4): exactly one kind='age' facet per entity.
+    bad_age = [e['id'] for e in ENT.values() if e['type'] == 'CON'
+               and sum(1 for k, v in e['facets'] if k == 'age') != 1]
+    if bad_age:
+        raise ValueError(f"split guard: {len(bad_age)} entities without exactly one age facet: {bad_age[:10]}")
+    REPORT['counts']['entities'] = sum(1 for e in ENT.values() if e['type'] == 'CON')
     # v48: the four free-form filter kinds carry case/punctuation variants of
     # the same tag ('Supportive Care' vs 'Supportive care'); canonicalise each
     # variant to the most frequent spelling so one concept is one filter
@@ -777,8 +914,20 @@ def build_linker():
             if not cs and e['type'] in ('CLS', 'CON', 'ORG') and len(toks[-1]) >= 5 and not toks[-1].lower().endswith('s'):
                 amap[(tuple(t.lower() for t in toks[:-1]) + (toks[-1].lower() + 's',), False)].add(e['id'])
     index = collections.defaultdict(list)
+    LINKER['twin_alias'] = {}
     for (toks, cs), ids in amap.items():
         if len(ids) > 1:
+            # Twin-shared alias: the two twins carry the same name (and the
+            # same strip_paren / plural forms). Keep the alias — dropping it
+            # would unlink all 1,122 twin pairs from prose. The adult twin id
+            # goes in the index; link_text swaps in the paediatric twin when
+            # the linking section is paediatric (LINKER['twin_alias']).
+            if len(ids) == 2:
+                adult = next((i for i in ids if i in TWIN_MAP), None)
+                if adult is not None and ids == {adult, TWIN_MAP[adult]}:
+                    LINKER['twin_alias'][(toks, cs)] = TWIN_MAP[adult]
+                    index[toks[0].lower() if not cs else toks[0].lower()].append((toks, cs, adult))
+                    continue
             pick = None
             for t in ('DRG', 'ORG', 'CON', 'CLS'):       # different types: drug > organism > condition > class
                 of = [i for i in ids if i.startswith(t + ':')]
@@ -795,7 +944,7 @@ def build_linker():
         for i in ids: exact[' '.join(t.lower() for t in toks)].add(i)
     LINKER['exact'] = exact
 
-def link_text(text, self_id=None, allow=None):
+def link_text(text, self_id=None, allow=None, src_age=None):
     toks = [(m.group(), m.start(), m.end()) for m in TOK.finditer(text)]
     out, last, hits, seen, i = [], 0, [], set(), 0
     index = LINKER['index']
@@ -811,7 +960,7 @@ def link_text(text, self_id=None, allow=None):
                 if (tuple(seg) if cs else tuple(x.lower() for x in seg)) != tokens: continue
                 if any(not GAP.match(text[toks[i + k][2]:toks[i + k + 1][1]]) for k in range(n - 1)): continue
                 if allow is not None and eid.split(':')[0] not in allow: continue
-                matches.append((n, eid))
+                matches.append((n, eid, tokens, cs))
             if matches:
                 # Longest match wins — EXCEPT when the longest match is a
                 # v60 condition alias shadowing a drug/class alias at the
@@ -833,7 +982,13 @@ def link_text(text, self_id=None, allow=None):
                 else:
                     hit = longest
         if hit:
-            n, eid = hit
+            n, eid, tokens, cs = hit
+            # Twin-shared alias: the index holds the adult twin; a paediatric
+            # source links to the paediatric twin instead. Non-twin aliases
+            # are untouched (the alias must be shared by the pair, not merely
+            # carried by the adult twin).
+            if src_age == 'paediatric' and (tokens, cs) in LINKER.get('twin_alias', {}):
+                eid = LINKER['twin_alias'][(tokens, cs)]
             if eid != self_id and eid not in seen:
                 st, en = toks[i][1], toks[i + n - 1][2]
                 out.append(text[last:st]); out.append(f'\u27e6{eid}|{text[st:en]}\u27e7'); last = en
@@ -872,12 +1027,17 @@ def link_everything():
     class_sections()
     n_links = 0
     for e in ENT.values():
+        # Twin-aware linking: a paediatric source links a twin-shared alias to
+        # the paediatric twin; an adult source (or an ageless ORG/DRG/CLS
+        # source, src_age None) links it to the adult twin (the index default).
+        age = entity_age(e)
+        src_age = age if age in ('adult', 'paediatric') else None
         for sec in e['sections']:
             persp, heading, body = sec
             allow = None
             if e['type'] == 'ORG' and not any(x in heading.lower() for x in ('treat', 'manage', 'guideline', 'prevent', 'resist', 'therap', 'prophyla', 'clinical', 'pathogenesis', 'epidemiology', 'special')):
                 allow = {'CON', 'ORG'}          # lab/culture/morphology text: don't turn reagents (mannitol, nitrate...) into drug links
-            marked, hits = link_text(body, e['id'], allow)
+            marked, hits = link_text(body, e['id'], allow, src_age)
             sec[2] = marked; n_links += len(hits)
             for dst in hits:
                 rel = edge_for(e['id'], heading, dst)
@@ -906,6 +1066,13 @@ def structured_edges():
             ids = cons.get(norm(lab), set())
             if len(ids) == 1:
                 add_edge(e['id'], 'CAUSES', next(iter(ids)), 'structured', 'syndrome tag: ' + lab); m += 1
+            elif len(ids) == 2:
+                # Twin-shared alias: the organism causes the condition in both
+                # populations, so the edge goes to both twins.
+                adult = next((i for i in ids if i in TWIN_MAP), None)
+                if adult is not None and ids == {adult, TWIN_MAP[adult]}:
+                    for dst in sorted(ids):
+                        add_edge(e['id'], 'CAUSES', dst, 'structured', 'syndrome tag: ' + lab); m += 1
     REPORT['counts']['structured_paeds_drug_edges'] = n
     REPORT['counts']['structured_organism_condition_edges'] = m
 

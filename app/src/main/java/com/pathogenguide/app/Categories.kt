@@ -494,14 +494,17 @@ internal fun MainActivity.renderConditionSections() {
                     KnowledgeDb.BrowseSpec(
                         listOf("CON"), "",
                         filters = refineFilters + ("age" to setOf(age)),
-                        entityIds = mergedEmergencyConditionIds(age, emergencySystemConditionIds, null)
+                        entityIds = k.emergencyIds(age, emergencySystemConditionIds, null)
                     )
                 )
             }
             val systemLabels = k.systems().toMap()
             // Curated body-system drilldown, plus the system conditions as
             // their own subsystem so neither old field loses its contents.
-            val subsystemIds = emergencySystemIds(emergencyAgeSel) +
+            // Curated ids are twin-expanded (the age filter keeps the right
+            // twin); the emergency-system set is already complete.
+            val subsystemIds = emergencySystemIds(emergencyAgeSel)
+                .mapValues { (_, ids) -> k.expandTwins(ids) } +
                 (EMERGENCY_SYSTEM_ID to emergencySystemConditionIds)
             val universe = subsystemIds.map { (systemId, ids) ->
                 val n = k.count(
@@ -578,9 +581,9 @@ private fun MainActivity.buildEmergencyChips(d: EmergencyChipData) {
 // ── v60 specialty Explore ──────────────────────────────────────────────────────────
 // The Conditions browse is the specialty tree from the approved demo: four specialties +
 // standalone Dermatology / Psychiatry / Emergency cards on the home level, branches inside
-// a specialty, then topics split into three age lists (Adult only / Paediatric only /
-// Shared) from the actual age facets. Buttons carry no counts (Ahmed); the age split is
-// three lists, not a filter — the old Adult/Paediatric/All filter is gone, topics carry
+// a specialty, then topics split into two age lists (Adult only / Paediatric only)
+// from the actual age facets. Buttons carry no counts (Ahmed); the age split is
+// two lists, not a filter — the old Adult/Paediatric/All filter is gone, topics carry
 // their small age tag instead (the result card header already shows it). To-build branches
 // show as "coming in a later update", never as empty lists. The taxonomy asset drives the
 // tree (order, labels, to-build branches, the frozen obstetrics list); the database
@@ -877,8 +880,11 @@ private fun MainActivity.buildSpecialtyHome(taxonomy: SpecialtyTaxonomy) {
 
 private fun MainActivity.buildSpecialtyLevel(taxonomy: SpecialtyTaxonomy, specialty: Specialty) {
     if (specialty.id == SpecialtyTaxonomy.PAEDIATRICS_ID) {
+        // Kept (revised) until the 105 orphan entities are homed (SPEC §5.2, O6): some
+        // paediatric topics still sit in adult branches, so deleting the note early would
+        // be false. Remove it once the 105 have homes; its final wording is tied to O6.
         categoryRow.addView(
-            specialtyNote("Paediatric topics also live inside Internal Medicine and Surgery branches.")
+            specialtyNote("Some paediatric topics still live inside Internal Medicine and Surgery branches until they get their own homes.")
         )
     }
     val branchSection = LinearLayout(this).apply {
@@ -948,8 +954,8 @@ private fun MainActivity.buildSpecialtyBranchLevel(branch: Subspecialty) {
         renderHome(false)
     })
     categoryRow.addView(changeRow)
-    // The topics themselves load below as three age lists (see loadSpecialtyBranchItems):
-    // Adult only, Paediatric only, Shared — each topic once, with its age tag on the card.
+    // The topics themselves load below as two age lists (see loadSpecialtyBranchItems):
+    // Adult only, Paediatric only — each topic once, with its age tag on the card.
     // A to-build branch has no topics: the list below carries the "coming in a later
     // update" message instead of an empty list (see reloadCards).
 }
@@ -1409,9 +1415,20 @@ internal fun MainActivity.entityCard(r: KnowledgeDb.Row): View {
     val accentC = typeColor(r.type)
     val card = resultCardShell(d, 200, accentC, selected, id)
     val whereText = if (r.type == "CON" && r.system.isNotEmpty()) systemName(r.system) else typeLabel(r.type)
+    // Search/browse age badge (SPEC §5.4): every condition card carries an Adult /
+    // Paediatric badge read from the kind='age' facet — via ageGroupFromTags, which
+    // derives from the loader-built tags column (the facet values themselves), never
+    // from the entity id suffix (paediatric-only entities keep bare ids). A row with
+    // no derivable age group is a data bug and shows no badge rather than a wrong one.
+    // Visual treatment is provisional — demo-first, flag for Ahmed before finalising.
+    val ageBadge = if (r.type == "CON") when (ageGroupFromTags(r.tags)) {
+        AgeGroup.ADULT_ONLY -> "Adult"
+        AgeGroup.PAEDIATRIC_ONLY -> "Paediatric"
+        null -> null
+    } else null
     addCardHeader(
         card, d, id, whereText.uppercase(Locale.US), r.name, accentC, selected,
-        ageTag = if (r.type == "CON") r.tags.takeIf { it.isNotBlank() } else null
+        ageTag = ageBadge
     )
 
     val badges = FlowLayout(this).apply { horizontalGap = dp(7); verticalGap = dp(7); setPadding(0, dp(9), 0, 0) }

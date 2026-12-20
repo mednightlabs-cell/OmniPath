@@ -65,10 +65,26 @@ def small_taxonomy():
                   'systems': ['psychiatry'], 'ord': 1},
                  {'id': 'emergency-medicine', 'label': 'Emergency Medicine',
                   'systems': ['emergency'], 'ord': 2}]},
+            # Minimal Paediatrics specialty: the rule branches parent here,
+            # so validate_taxonomy must know the specialty id. No live
+            # sub-specialties in this fixture (all four are to-build).
+            {'id': 'paediatrics', 'label': 'Paediatrics', 'ord': 5,
+             'subspecialties': []},
         ],
         'missing_subspecialties': [
             {'id': 'oncology', 'label': 'Oncology', 'specialty': 'internal-medicine',
-             'status': 'to-build'}],
+             'status': 'to-build'},
+            # The age+system rule's four branches (spec §3.1): they must be
+            # defined here or compute_tags cannot resolve their parent
+            # specialty. Parents mirror the real taxonomy.
+            {'id': 'paediatric-nephrology', 'label': 'Paediatric Nephrology',
+             'specialty': 'paediatrics', 'status': 'to-build'},
+            {'id': 'paediatric-neurology', 'label': 'Paediatric Neurology',
+             'specialty': 'paediatrics', 'status': 'to-build'},
+            {'id': 'paediatric-emergency', 'label': 'Paediatric Emergency',
+             'specialty': 'paediatrics', 'status': 'to-build'},
+            {'id': 'child-psychiatry', 'label': 'Child Psychiatry',
+             'specialty': 'cross-cutting', 'status': 'to-build'}],
         'cross_tags': [
             {'entity_id': 'CON:postpartum-depression', 'subspecialty': 'obstetrics',
              'specialty': 'obstetrics-gynaecology'}],
@@ -90,7 +106,10 @@ def small_v7_db():
     db.executemany('INSERT INTO system VALUES (?,?,?)', systems)
     entities = [
         ('CON:heart-one', 'CON', 'Heart One', 'cardio'),
+        # Post-split the shared heart entity is two single-age twins, as the
+        # loader emits them (spec §2): no entity carries both age facets.
         ('CON:heart-shared', 'CON', 'Heart Shared', 'cardio'),
+        ('CON:heart-shared-paediatric', 'CON', 'Heart Shared', 'cardio'),
         ('CON:trauma-one', 'CON', 'Trauma One', 'emergency'),
         ('CON:appendicitis', 'CON', 'Appendicitis', 'gi'),
         ('CON:acute-appendicitis', 'CON', 'Acute Appendicitis', 'gi'),
@@ -103,7 +122,7 @@ def small_v7_db():
     facets = [
         ('CON:heart-one', 'age', 'Adult'),
         ('CON:heart-shared', 'age', 'Adult'),
-        ('CON:heart-shared', 'age', 'Paediatric'),
+        ('CON:heart-shared-paediatric', 'age', 'Paediatric'),
         ('CON:trauma-one', 'age', 'Paediatric'),
         ('CON:appendicitis', 'age', 'Paediatric'),
         ('CON:acute-appendicitis', 'age', 'Adult'),
@@ -231,6 +250,20 @@ class TaxonomyValidationTests(unittest.TestCase):
                                               'female', 'psychiatry'})
         self.assertEqual(problems, [], problems)
 
+    def test_rule_branch_missing_from_taxonomy_fails(self):
+        # A RULE_SYSTEM_TO_SUB branch defined in neither the live taxonomy
+        # nor missing_subspecialties is a validation problem — compute_tags
+        # must report it, never crash with KeyError on the parent lookup.
+        tax = small_taxonomy()
+        tax['missing_subspecialties'] = [
+            m for m in tax['missing_subspecialties']
+            if m['id'] != 'paediatric-emergency']
+        problems = st.validate_taxonomy(tax, {'cardio', 'gi', 'renal', 'emergency',
+                                              'female', 'psychiatry'})
+        self.assertTrue(any('paediatric-emergency' in p for p in problems), problems)
+        _tags, _report, cproblems = st.compute_tags(tax, small_v7_db())
+        self.assertTrue(any('paediatric-emergency' in p for p in cproblems), cproblems)
+
     def test_obstetrics_list_wrong_size_fails(self):
         tax = small_taxonomy()
         for spec in tax['specialties']:
@@ -247,7 +280,10 @@ class AgeGroupTests(unittest.TestCase):
     def test_derive_age_group(self):
         self.assertEqual(st.derive_age_group({'Adult'}), 'adult-only')
         self.assertEqual(st.derive_age_group({'Paediatric'}), 'paediatric-only')
-        self.assertEqual(st.derive_age_group({'Adult', 'Paediatric'}), 'shared')
+        # Post-split there is no 'shared' group (spec §2: derive_age_group
+        # loses its shared branch). A two-valued set is a data problem, not
+        # a group: compute_tags reports it and returns no tags.
+        self.assertIsNone(st.derive_age_group({'Adult', 'Paediatric'}))
         self.assertIsNone(st.derive_age_group(set()))
 
 
@@ -267,17 +303,26 @@ class TaggingTests(unittest.TestCase):
         self.assertEqual(tags['CON:heart-one']['specialties'], {'internal-medicine'})
         self.assertEqual(tags['CON:heart-one']['subspecialties'], {'cardiology'})
         self.assertEqual(tags['CON:heart-one']['age_group'], 'adult-only')
-        self.assertEqual(tags['CON:heart-shared']['age_group'], 'shared')
+        self.assertEqual(tags['CON:heart-shared']['age_group'], 'adult-only')
+        self.assertEqual(tags['CON:heart-shared-paediatric']['age_group'],
+                         'paediatric-only')
         self.assertEqual(report['age_group_totals'],
-                         {'adult-only': 5, 'paediatric-only': 2, 'shared': 1})
+                         {'adult-only': 6, 'paediatric-only': 3})
 
-    def test_emergency_is_counted_in_two_specialties(self):
+    def test_emergency_paediatric_entity_gets_triple_tag(self):
+        # sys_map is age-blind, so system 'emergency' still maps to the two
+        # live doors (emergency-surgery + emergency-medicine); the age+system
+        # rule (spec §3.1/§3.5) adds paediatric-emergency + Paediatrics on top
+        # for a paediatric-only entity — the triple-tag, not two specialties.
         self.db.execute("DELETE FROM entity WHERE id = 'CON:no-age'")
         tags, _report, problems = st.compute_tags(self.tax, self.db)
         self.assertEqual(problems, [], problems)
         t = tags['CON:trauma-one']
-        self.assertEqual(t['specialties'], {'surgery', 'cross-cutting'})
-        self.assertEqual(t['subspecialties'], {'emergency-surgery', 'emergency-medicine'})
+        self.assertEqual(t['specialties'],
+                         {'surgery', 'cross-cutting', 'paediatrics'})
+        self.assertEqual(t['subspecialties'],
+                         {'emergency-surgery', 'emergency-medicine',
+                          'paediatric-emergency'})
 
     def test_appendicitis_pair_is_kept_not_merged(self):
         self.db.execute("DELETE FROM entity WHERE id = 'CON:no-age'")

@@ -752,9 +752,9 @@ class MainActivity : AppCompatActivity() {
     }
 
     /**
-     * Loads a specialty branch's topics as three age lists (Adult only, Paediatric only,
-     * Shared), Suggested-first inside each list. A branch holds at most a few hundred topics,
-     * so the three lists load fully on the first page and there is nothing to page in
+     * Loads a specialty branch's topics as two age lists (Adult only, Paediatric only),
+     * Suggested-first inside each list. A branch holds at most a few hundred topics,
+     * so the two lists load fully on the first page and there is nothing to page in
      * (see loadMoreCards). A to-build branch has no topics and loads nothing.
      */
     internal fun loadSpecialtyBranchItems(db: KnowledgeDb): Pair<List<HomeItem>, Int> {
@@ -821,7 +821,13 @@ class MainActivity : AppCompatActivity() {
             // by the chip-count pass, so this main-thread build does not re-query.
             // v60: otherwise the Conditions list is the specialty tree — specialty /
             // subspecialty / age-group facets, no body-system level any more.
-            "CON" -> if (emergencyMode) KnowledgeDb.BrowseSpec(listOf("CON"), "", filters = picked("CON") + ("age" to setOf(emergencyAge)), entityIds = mergedEmergencyConditionIds(emergencyAge, knowledge()?.systemEntityIds(EMERGENCY_SYSTEM_ID).orEmpty(), emergencySystem)) else KnowledgeDb.BrowseSpec(listOf("CON"), "", specialty = kbSpecialty, subspecialty = kbSubspecialty, filters = picked("CON"), sortIds = exploreSortIds())
+            "CON" -> if (emergencyMode) {
+                val kb = knowledge()
+                val systemIds = kb?.systemEntityIds(EMERGENCY_SYSTEM_ID).orEmpty()
+                val ids = kb?.emergencyIds(emergencyAge, systemIds, emergencySystem)
+                    ?: mergedEmergencyConditionIds(emergencyAge, systemIds, emergencySystem)
+                KnowledgeDb.BrowseSpec(listOf("CON"), "", filters = picked("CON") + ("age" to setOf(emergencyAge)), entityIds = ids)
+            } else KnowledgeDb.BrowseSpec(listOf("CON"), "", specialty = kbSpecialty, subspecialty = kbSubspecialty, filters = picked("CON"), sortIds = exploreSortIds())
             "DRG" -> KnowledgeDb.BrowseSpec(listOf("DRG"), "", classId = kbSubclass ?: kbClass, filters = picked("DRG"), sortIds = exploreSortIds())
             else -> KnowledgeDb.BrowseSpec(listOf("ORG"), "", filters = organismFilters(), sortIds = exploreSortIds())
         }
@@ -1082,7 +1088,7 @@ class MainActivity : AppCompatActivity() {
     internal fun specialtyTaxonomy(): SpecialtyTaxonomy =
         if (::appData.isInitialized) appData.specialtyTaxonomy else SpecialtyTaxonomy.empty()
 
-    /** True when a specialty branch (live or to-build) is open — its topics load as three age lists. */
+    /** True when a specialty branch (live or to-build) is open — its topics load as two age lists. */
     internal fun isSpecialtyBranchMode(): Boolean =
         mainCat == "CON" && kbSubspecialty != null && !emergencyMode
 

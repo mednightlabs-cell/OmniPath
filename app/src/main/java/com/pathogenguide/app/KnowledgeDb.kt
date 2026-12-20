@@ -67,9 +67,10 @@ class KnowledgeDb private constructor(private val db: SQLiteDatabase) {
         val specialty: String? = null,
         val subspecialty: String? = null,
         /**
-         * v60 age split, derived from the kind='age' facets: ADULT_ONLY = has Adult and not
-         * Paediatric; PAEDIATRIC_ONLY = the reverse; SHARED = has both. One entity is in
-         * exactly one group, so the three branch lists never overlap.
+         * v60 age split, derived from the kind='age' facets. After the paediatric split
+         * every entity carries exactly one age facet: ADULT_ONLY = has Adult and not
+         * Paediatric; PAEDIATRIC_ONLY = the reverse. One entity is in exactly one group,
+         * so the two branch lists never overlap.
          */
         val ageGroup: AgeGroup? = null
     )
@@ -205,6 +206,63 @@ class KnowledgeDb private constructor(private val db: SQLiteDatabase) {
             "ORDER BY CASE x.how WHEN 'structured' THEN 0 WHEN 'indication' THEN 1 ELSE 2 END, e.name_norm LIMIT $limit",
         listOf(id, rel)
     ) { c -> Related(str(c, 0), str(c, 1), str(c, 2), str(c, 3)) }
+
+    /**
+     * The kind='age' facet values of one entity, read from the base `facet` table.
+     * After the paediatric split this is exactly one value, 'Adult' or 'Paediatric'.
+     * Never infer age from the entity id: 550 paediatric-only entities keep bare ids
+     * and only the paediatric twin carries the `-paediatric` suffix.
+     */
+    fun ageFacetValues(id: String): List<String> = query(
+        "SELECT value FROM facet WHERE entity_id = ? AND kind = 'age'", listOf(id)
+    ) { c -> str(c, 0) }
+
+    /**
+     * The adult/paediatric twin counterpart of a condition, read through the systematic
+     * bidirectional twin MENTIONS edges the loader adds for every split pair (SPEC §2.3).
+     * The twin is the MENTIONS-linked condition with the same name whose single age facet
+     * is the opposite of this entity's — matched on name + facet, never on the id suffix.
+     * Returns null for entities with no twin (adult-only / paediatric-only), for entities
+     * with no readable age facet, and when the loader has not yet added the twin edges.
+     * Edges the loader marked as counterpart links sort first; other same-name MENTIONS
+     * targets only match when they also carry the opposite single age facet.
+     */
+    fun counterpart(id: String): Related? {
+        val age = ageFacetValues(id).firstOrNull() ?: return null
+        val otherAge = if (age.equals("Paediatric", ignoreCase = true)) "Adult" else "Paediatric"
+        return query(
+            "SELECT e.id, e.name, e.type, x.how FROM link x JOIN entity e ON e.id = x.dst " +
+                "WHERE x.src = ? AND x.rel = 'MENTIONS' AND e.type = 'CON' AND e.id <> ? " +
+                "AND e.name_norm = (SELECT name_norm FROM entity WHERE id = ?) " +
+                "AND EXISTS (SELECT 1 FROM facet f WHERE f.entity_id = e.id AND f.kind = 'age' AND f.value = ?) " +
+                "AND NOT EXISTS (SELECT 1 FROM facet f WHERE f.entity_id = e.id AND f.kind = 'age' AND f.value <> ?) " +
+                "ORDER BY CASE WHEN x.note LIKE '%counterpart%' THEN 0 ELSE 1 END, e.name_norm LIMIT 1",
+            listOf(id, id, id, otherAge, otherAge)
+        ) { c -> Related(str(c, 0), str(c, 1), str(c, 2), str(c, 3)) }.firstOrNull()
+    }
+
+    /**
+     * Twin-expand a curated id set: each id plus its counterpart twin (when one
+     * exists). Curated maps (e.g. EmergencyConditionMap) hardcode bare adult ids;
+     * after the split the paediatric twin would otherwise vanish from the
+     * Paediatric chip, because the age filter excludes the adult twin. The
+     * caller's age filter keeps the right twin. System-derived id sets are
+     * already complete (both twins carry the inherited system) and need no
+     * expansion, but expanding them is a no-op, so this is safe to apply to a
+     * merged set.
+     */
+    fun expandTwins(ids: Set<String>): Set<String> {
+        val out = ids.toMutableSet()
+        for (id in ids) {
+            counterpart(id)?.let { out.add(it.id) }
+        }
+        return out
+    }
+
+    /** Merged Emergency field ids for [age] (see mergedEmergencyConditionIds),
+     * twin-expanded so the curated emergencies survive the age filter. */
+    fun emergencyIds(age: String, systemIds: Set<String>, subsystem: String?): Set<String> =
+        expandTwins(mergedEmergencyConditionIds(age, systemIds, subsystem))
 
     // ───────────── v43: drug interaction reads ─────────────
 
@@ -384,10 +442,6 @@ class KnowledgeDb private constructor(private val db: SQLiteDatabase) {
                 AgeGroup.PAEDIATRIC_ONLY -> where.add(
                     "EXISTS (SELECT 1 FROM facet f WHERE f.entity_id = e.id AND f.kind = 'age' AND f.value = 'Paediatric') " +
                         "AND NOT EXISTS (SELECT 1 FROM facet f WHERE f.entity_id = e.id AND f.kind = 'age' AND f.value = 'Adult')"
-                )
-                AgeGroup.SHARED -> where.add(
-                    "EXISTS (SELECT 1 FROM facet f WHERE f.entity_id = e.id AND f.kind = 'age' AND f.value = 'Adult') " +
-                        "AND EXISTS (SELECT 1 FROM facet f WHERE f.entity_id = e.id AND f.kind = 'age' AND f.value = 'Paediatric')"
                 )
             }
         }

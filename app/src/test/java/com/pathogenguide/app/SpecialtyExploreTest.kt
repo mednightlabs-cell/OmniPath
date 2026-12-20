@@ -68,9 +68,11 @@ class SpecialtyExploreTest {
         assertEquals(AgeGroup.PAEDIATRIC_ONLY, ageGroupFromAgeValues(listOf("Paediatric")))
     }
 
-    @Test fun `shared from both facets`() {
-        assertEquals(AgeGroup.SHARED, ageGroupFromAgeValues(listOf("Adult", "Paediatric")))
-        assertEquals(AgeGroup.SHARED, ageGroupFromAgeValues(listOf("Paediatric", "Adult")))
+    @Test fun `both facets at once is a data bug, Adult wins deterministically`() {
+        // The build asserts exactly one age facet per entity, so this cannot happen after
+        // the split; if it ever does, the Adult branch wins and no third bucket is invented.
+        assertEquals(AgeGroup.ADULT_ONLY, ageGroupFromAgeValues(listOf("Adult", "Paediatric")))
+        assertEquals(AgeGroup.ADULT_ONLY, ageGroupFromAgeValues(listOf("Paediatric", "Adult")))
     }
 
     @Test fun `no facet means no group`() {
@@ -80,25 +82,23 @@ class SpecialtyExploreTest {
 
     @Test fun `child and neonate count as paediatric`() {
         assertEquals(AgeGroup.PAEDIATRIC_ONLY, ageGroupFromAgeValues(listOf("Child")))
-        assertEquals(AgeGroup.SHARED, ageGroupFromAgeValues(listOf("Adult", "Neonate")))
+        assertEquals(AgeGroup.ADULT_ONLY, ageGroupFromAgeValues(listOf("Adult", "Neonate")))
     }
 
     @Test fun `age group from row tags`() {
         assertEquals(AgeGroup.ADULT_ONLY, ageGroupFromTags("Adult"))
         assertEquals(AgeGroup.PAEDIATRIC_ONLY, ageGroupFromTags("Paediatric"))
-        assertEquals(AgeGroup.SHARED, ageGroupFromTags("Adult · Paediatric"))
+        assertEquals(AgeGroup.ADULT_ONLY, ageGroupFromTags("Adult · Paediatric"))
         assertNull(ageGroupFromTags(""))
     }
 
     @Test fun `age group ids and labels match the approved demo`() {
         assertEquals("adult-only", AgeGroup.ADULT_ONLY.id)
         assertEquals("paediatric-only", AgeGroup.PAEDIATRIC_ONLY.id)
-        assertEquals("shared", AgeGroup.SHARED.id)
         assertEquals("Adult only", AgeGroup.ADULT_ONLY.label)
         assertEquals("Paediatric only", AgeGroup.PAEDIATRIC_ONLY.label)
-        assertEquals("Shared", AgeGroup.SHARED.label)
         assertEquals(
-            listOf(AgeGroup.ADULT_ONLY, AgeGroup.PAEDIATRIC_ONLY, AgeGroup.SHARED),
+            listOf(AgeGroup.ADULT_ONLY, AgeGroup.PAEDIATRIC_ONLY),
             AGE_GROUPS_IN_ORDER
         )
     }
@@ -166,7 +166,7 @@ class SpecialtyExploreTest {
     private fun row(id: String, tags: String) =
         KnowledgeDb.Row(id, "Name $id", "CON", "", "cardio", "", tags)
 
-    @Test fun `rows split into three lists with no topic in two lists`() {
+    @Test fun `rows split into two lists with no topic in two lists`() {
         val rows = listOf(
             row("CON:a", "Adult"),
             row("CON:b", "Paediatric"),
@@ -175,19 +175,19 @@ class SpecialtyExploreTest {
             row("CON:e", "Paediatric")
         )
         val split = splitRowsByAgeGroup(rows)
-        assertEquals(listOf("CON:a", "CON:d"), split.getValue(AgeGroup.ADULT_ONLY).map { it.id })
+        // A row carrying both tags cannot occur after the split; the Adult branch wins.
+        assertEquals(listOf("CON:a", "CON:c", "CON:d"), split.getValue(AgeGroup.ADULT_ONLY).map { it.id })
         assertEquals(listOf("CON:b", "CON:e"), split.getValue(AgeGroup.PAEDIATRIC_ONLY).map { it.id })
-        assertEquals(listOf("CON:c"), split.getValue(AgeGroup.SHARED).map { it.id })
-        // Partition: every row appears exactly once across the three lists.
+        // Partition: every row appears exactly once across the two lists.
         val all = split.values.flatten().map { it.id }
         assertEquals(rows.size, all.size)
         assertEquals(rows.size, all.distinct().size)
     }
 
     @Test fun `a row with no age tag is never dropped`() {
+        // Data bug (the build asserts one age facet per entity): logged and placed in Adult.
         val split = splitRowsByAgeGroup(listOf(row("CON:x", "")))
-        assertEquals(listOf("CON:x"), split.getValue(AgeGroup.SHARED).map { it.id })
-        assertTrue(split.getValue(AgeGroup.ADULT_ONLY).isEmpty())
+        assertEquals(listOf("CON:x"), split.getValue(AgeGroup.ADULT_ONLY).map { it.id })
         assertTrue(split.getValue(AgeGroup.PAEDIATRIC_ONLY).isEmpty())
     }
 

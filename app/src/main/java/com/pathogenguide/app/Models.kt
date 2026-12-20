@@ -85,7 +85,7 @@ internal class HomeHolder(val container: FrameLayout) : RecyclerView.ViewHolder(
 // ═══════════════ Omni Path: main categories, per-category sections/filters, entity cards, compare ═══════════════
 /**
  * One row of the home list. A [section] item is a non-tappable age-group heading inside a
- * specialty branch list ("Adult only" / "Paediatric only" / "Shared"); it carries no entity
+ * specialty branch list ("Adult only" / "Paediatric only"); it carries no entity
  * and is rendered as a heading, never as a card. Search results never carry sections.
  */
 internal data class HomeItem(val org: JSONObject?, val row: KnowledgeDb.Row?, val section: String? = null)
