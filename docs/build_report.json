@@ -42,7 +42,7 @@
   "adult_records": 2600,
   "paediatric_twins_base": 1111,
   "twin_pairs": 1122,
-  "entities": 4611,
+  "entities": 4622,
   "paediatric_records": 1576,
   "paediatric_matched_to_adult": 1116,
   "drugs": 2000,
@@ -54,17 +54,17 @@
   "drug_classes": 1179,
   "structured_paeds_drug_edges": 499,
   "structured_organism_condition_edges": 1016,
-  "inline_links": 82269,
+  "inline_links": 82825,
   "ambiguous_aliases_dropped": 119,
   "paths": {
-   "phases": 21299,
-   "attrs": 118139,
-   "summaries": 91177,
-   "steps": 69878,
-   "sources": 91609,
-   "doses": 36204,
-   "child_steps": 19654,
-   "findings": 2104
+   "phases": 21358,
+   "attrs": 118795,
+   "summaries": 91590,
+   "steps": 70232,
+   "sources": 92049,
+   "doses": 36382,
+   "child_steps": 19735,
+   "findings": 2125
   }
  },
  "matches": [
@@ -8225,8 +8225,8 @@
   }
  ],
  "v60": {
-  "files": 489,
-  "wired": 488,
+  "files": 500,
+  "wired": 499,
   "id_collisions": [
    {
     "id": "CON:premature-ovarian-insufficiency",
@@ -8236,7 +8236,7 @@
     "age_group": "adult"
    }
   ],
-  "blocks": 3530,
+  "blocks": 3607,
   "cross_links": {
    "total": 1420,
    "resolved_con": 996,
@@ -12937,7 +12937,7 @@
    ]
   },
   "validation_problems": [],
-  "entities_created": 499,
+  "entities_created": 510,
   "fold_cross_links": {
    "total": 2,
    "resolved_con": 2,
@@ -12948,29 +12948,29 @@
  },
  "paths": {
   "engine": "carepath-2.0 (in-pipeline; facts quote the bundled sources)",
-  "conditions": 4611,
+  "conditions": 4622,
   "coverage": {
-   "clinical": 499,
-   "complication": 2419,
-   "diagnosis": 4610,
-   "etiology": 4559,
-   "followup": 4497,
+   "clinical": 510,
+   "complication": 2423,
+   "diagnosis": 4621,
+   "etiology": 4570,
+   "followup": 4508,
    "note": 63,
    "pathogenesis": 4112,
-   "treatment": 4611
+   "treatment": 4622
   },
   "truncated": [],
   "warnings": [],
-  "phases": 21299,
+  "phases": 21358,
   "steps": 0,
   "child_steps": 0,
-  "findings": 2104,
-  "doses": 36204,
-  "complications": 6809,
+  "findings": 2125,
+  "doses": 36382,
+  "complications": 6822,
   "notes": 107,
-  "attrs": 26962,
-  "sources": 91609,
-  "summaries": 91177
+  "attrs": 27205,
+  "sources": 92049,
+  "summaries": 91590
  },
  "ambiguous_alias_sample": [
   [
@@ -13261,32 +13261,32 @@
    ]
   ]
  ],
- "build_id": "s7-ca65c302a27ca231e864272a",
+ "build_id": "s7-a11e0b224605a89aadc4d5d3",
  "validation": {
   "dangling_edges": 0,
   "edges_missing_inverse": 0,
-  "link_rows": 141756,
-  "stored_edge_rows": 70878,
-  "link_rows_expected": 141756,
+  "link_rows": 142540,
+  "stored_edge_rows": 71270,
+  "link_rows_expected": 142540,
   "dangling_inline_links": 0,
   "orphans_no_edges": {
    "CON": 32
   },
   "entities_without_sections": 0,
   "edges_by_rel_how": {
-   "MENTIONED_IN/mention": 46177,
-   "MENTIONS/mention": 46177,
-   "TREATED_BY/mention": 8810,
-   "TREATS/mention": 8810,
+   "MENTIONED_IN/mention": 46524,
+   "MENTIONS/mention": 46524,
+   "TREATED_BY/mention": 8852,
+   "TREATS/mention": 8852,
    "HAS_MEMBER/structured": 4952,
    "MEMBER_OF/structured": 4952,
    "INTERACTS_WITH/mention": 3572,
    "ACTIVE_AGAINST/mention": 2225,
    "TREATED_WITH/mention": 2225,
-   "TREATED_BY/indication": 2144,
-   "TREATS/indication": 2144,
-   "CAUSED_BY/mention": 1878,
-   "CAUSES/mention": 1878,
+   "TREATED_BY/indication": 2146,
+   "TREATS/indication": 2146,
+   "CAUSED_BY/mention": 1879,
+   "CAUSES/mention": 1879,
    "MENTIONED_IN/structured": 1420,
    "MENTIONS/structured": 1420,
    "CAUSED_BY/structured": 1016,
@@ -13296,7 +13296,7 @@
   },
   "entities_by_type": {
    "CLS": 1179,
-   "CON": 4611,
+   "CON": 4622,
    "DRG": 2000,
    "ORG": 405
   },
@@ -13304,36 +13304,36 @@
   "organisms_without_doc": 0,
   "organisms_without_deep_text": 0,
   "entities_without_fts_row": 0,
-  "path_step_rows": 91177,
-  "path_conditions": 4611,
+  "path_step_rows": 91590,
+  "path_conditions": 4622,
   "path_steps_unknown_entity": 0,
   "path_steps_bad_ref": 0,
   "path_steps_orphan_parent": 0,
   "path_steps_missing_provenance": 0,
   "path_steps_missing_summary": 0,
   "path_child_rows": {
-   "finding": 2104,
-   "dose": 36204,
-   "source": 91609,
-   "attr": 118139
+   "finding": 2125,
+   "dose": 36382,
+   "source": 92049,
+   "attr": 118795
   },
   "path_pack": [
    "paths-v3",
    3,
-   "f4330181c941c9e7ce586b7bed0c0f8c"
+   "2a91cbfec3128801c20535ddb354b995"
   ],
   "path_domain_coverage": {
-   "treatment": 30782,
-   "diagnosis": 13486,
-   "complication": 6809,
-   "etiology": 5785,
-   "followup": 4545,
+   "treatment": 30912,
+   "diagnosis": 13552,
+   "complication": 6822,
+   "etiology": 5797,
+   "followup": 4556,
    "pathogenesis": 4174,
-   "clinical": 2501,
-   "management": 1689,
+   "clinical": 2622,
+   "management": 1690,
    "note": 107
   },
   "scans": {},
-  "db_bytes": 139624448
+  "db_bytes": 140242944
  }
 }

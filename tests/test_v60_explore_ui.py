@@ -44,13 +44,13 @@ FROZEN_OBSTETRICS = [
 ]
 
 # To-build branches (the ones still missing from the taxonomy): shown as
-# "coming in a later update", never as empty lists.
+# "coming in a later update", never as empty lists. Paediatric-emergency
+# flipped live on 2026-12-20 (spec §6.1 step 2) and is no longer listed here.
 EXPECTED_TO_BUILD = {
     'oncology': 'internal-medicine',
     'clinical-genetics': 'internal-medicine',
     'paediatric-nephrology': 'paediatrics',
     'paediatric-neurology': 'paediatrics',
-    'paediatric-emergency': 'paediatrics',
     'general-surgery': 'surgery',
     'cardiothoracic-surgery': 'surgery',
     'child-psychiatry': 'cross-cutting',
@@ -62,12 +62,27 @@ EXPECTED_TO_BUILD = {
 # facet layer (spec §3/§4), so the counts are non-zero there. The UI still
 # shows them as "coming in a later update" until each branch flips live
 # (spec §6.1); these counts assert the facets, not the UI state.
+# On the paediatric-emergency branch build (4,622 conditions) the branch is
+# live at 176 = 165 + 11 new part-b entries, and the other 7 keep these counts.
 SPLIT_TO_BUILD_COUNTS = {
     'oncology': 145, 'clinical-genetics': 37, 'paediatric-nephrology': 61,
     'paediatric-neurology': 114, 'paediatric-emergency': 165,
     'general-surgery': 53, 'cardiothoracic-surgery': 37,
     'child-psychiatry': 62,
 }
+
+# The paediatric-emergency branch build (4,622 conditions): the live branch
+# carries 176 topics and the 11 new part-b entry ids below (10 primary +
+# haematuria, primary paediatric-nephrology, second paediatric-emergency).
+PAEDIATRIC_EMERGENCY_LIVE_COUNT = 176
+PAEDIATRIC_EMERGENCY_NEW_IDS = [
+    'CON:foreign-body-ingestion', 'CON:clonidine-poisoning',
+    'CON:arterial-ischaemic-stroke-in-children', 'CON:severe-dengue',
+    'CON:magnet-ingestion', 'CON:cerebral-oedema',
+    'CON:hair-tourniquet-syndrome', 'CON:orbital-blowout-fracture',
+    'CON:acute-nicotine-poisoning', 'CON:acute-cannabis-toxicity',
+    'CON:haematuria',
+]
 
 
 def load_taxonomy():
@@ -119,8 +134,9 @@ class TestTaxonomyShape(unittest.TestCase):
                 self.assertNotIn(system, seen_systems,
                                  'system %s mapped twice' % system)
                 seen_systems[system] = sub_id
-        # 42 systems: the 22 old ones plus one per v60 subspecialty.
-        self.assertEqual(len(seen_systems) + 1, 42)  # +1 for emergency
+        # 43 systems: the 22 old ones plus one per v60 subspecialty, plus the
+        # paediatric-emergency system added by that branch's flip (2026-12-20).
+        self.assertEqual(len(seen_systems) + 1, 43)  # +1 for emergency
 
     def test_to_build_branches(self):
         tax = load_taxonomy()
@@ -131,6 +147,12 @@ class TestTaxonomyShape(unittest.TestCase):
             self.assertNotIn(branch_id, subs)
         for m in tax['missing_subspecialties']:
             self.assertEqual(m['status'], 'to-build')
+        # Paediatric-emergency flipped live (2026-12-20): it is a live
+        # subspecialty under Paediatrics, not a missing entry.
+        self.assertIn('paediatric-emergency', subs)
+        parent, entry = subs['paediatric-emergency']
+        self.assertEqual(parent, 'paediatrics')
+        self.assertEqual(entry.get('status'), 'live')
 
     def test_frozen_obstetrics_list_untouched(self):
         tax = load_taxonomy()
@@ -168,9 +190,11 @@ class TestExploreQueries(unittest.TestCase):
             "SELECT COUNT(*) FROM entity WHERE type = 'CON'").fetchone()[0]
         # The Phase 1 build wires 488 v60 entries (3,489 conditions); the v59 asset has 3,001.
         # The split build has 4,611 conditions (1,122 twin pairs, no shared age group).
+        # The paediatric-emergency branch build has 4,622 (4,611 + 11 new entries).
         cls.phase1 = cls.con_total == 3489
         cls.split = cls.con_total == 4611
-        assert cls.con_total in (3001, 3489, 4611), 'unexpected condition total %d' % cls.con_total
+        cls.branch = cls.con_total == 4622
+        assert cls.con_total in (3001, 3489, 4611, 4622), 'unexpected condition total %d' % cls.con_total
 
     @classmethod
     def tearDownClass(cls):
@@ -196,7 +220,13 @@ class TestExploreQueries(unittest.TestCase):
                 "SELECT COUNT(*) FROM entity e WHERE e.type = 'CON' AND " + age_group_sql(group)
             ).fetchone()[0]
         self.assertEqual(sum(counts.values()), self.con_total)
-        if self.split:
+        if self.branch:
+            # Branch build (4,622 conditions): the 11 new entries are all
+            # paediatric, so adult-only stays 2,939 and paediatric-only grows
+            # 1,672 -> 1,683. No shared group post-split.
+            self.assertEqual(counts, {'adult-only': 2939, 'paediatric-only': 1683,
+                                      'shared': 0})
+        elif self.split:
             # No shared group post-split: 2,939 adult-only + 1,672 paediatric-only.
             self.assertEqual(counts, {'adult-only': 2939, 'paediatric-only': 1672,
                                       'shared': 0})
@@ -223,7 +253,7 @@ class TestExploreQueries(unittest.TestCase):
                     "WHERE e.type = 'CON' AND " + age_group_sql(group), (sub_id,)).fetchone()[0]
             self.assertEqual(sum(parts.values()), total,
                              'branch %s: age groups do not partition' % sub_id)
-            if self.phase1 or self.split:
+            if self.phase1 or self.split or self.branch:
                 self.assertGreater(total, 0, 'live branch %s has no topics' % sub_id)
             # On the v59 asset the 19 v60-created live branches are empty —
             # their topics arrive with the Phase 1 build (3,489 conditions).
@@ -237,7 +267,14 @@ class TestExploreQueries(unittest.TestCase):
         self.assertEqual([r[0] for r in rows],
                          ['cross-cutting', 'internal-medicine',
                           'obstetrics-gynaecology', 'paediatrics', 'surgery'])
-        if self.split:
+        if self.branch:
+            # Branch build (4,622 conditions): Paediatrics grows by the 11
+            # new entries (all paediatric-only, O3 tag); every other
+            # specialty is unchanged from the split build.
+            self.assertEqual(dict(rows), {'cross-cutting': 682, 'internal-medicine': 2715,
+                                          'obstetrics-gynaecology': 321, 'paediatrics': 1702,
+                                          'surgery': 1201})
+        elif self.split:
             # Split build (4,611 conditions): twins inherit their system's
             # specialty, so every specialty grows; Paediatrics carries all
             # 1,672 paediatric entities + 19 adult entities whose system is
@@ -272,7 +309,7 @@ class TestExploreQueries(unittest.TestCase):
         # 28 frozen + 4 postpartum cross-tags + (12 v60 obstetrics entries on the Phase 1 build).
         # The split build keeps 44: no v60 obstetrics entry is shared, so no
         # paediatric twin gains the obstetrics facet.
-        self.assertEqual(len(listed), 44 if (self.phase1 or self.split) else 32)
+        self.assertEqual(len(listed), 44 if (self.phase1 or self.split or self.branch) else 32)
 
     def test_emergency_two_doors_same_topics(self):
         db = self.db
@@ -305,17 +342,32 @@ class TestExploreQueries(unittest.TestCase):
         # the age+system rule + staged frozen lists tag entities to them in
         # the facet layer (spec §3/§4) — the UI still hides them until each
         # branch flips live (spec §6.1), but the facets themselves exist.
+        # On the paediatric-emergency branch build the 7 remaining to-build
+        # branches keep their staged counts and paediatric-emergency is live
+        # at 176 topics, including all 11 new part-b entries.
         db = self.db
         for branch_id in EXPECTED_TO_BUILD:
             n = db.execute(
                 "SELECT COUNT(*) FROM v_facet_resolved "
                 "WHERE kind = 'subspecialty' AND value = ?", (branch_id,)).fetchone()[0]
-            if self.split:
+            if self.branch or self.split:
                 self.assertEqual(n, SPLIT_TO_BUILD_COUNTS[branch_id],
                                  'to-build branch %s has %d topics, expected %d'
                                  % (branch_id, n, SPLIT_TO_BUILD_COUNTS[branch_id]))
             else:
                 self.assertEqual(n, 0, 'to-build branch %s already has topics' % branch_id)
+        if self.branch:
+            live_n = db.execute(
+                "SELECT COUNT(*) FROM v_facet_resolved "
+                "WHERE kind = 'subspecialty' AND value = 'paediatric-emergency'").fetchone()[0]
+            self.assertEqual(live_n, PAEDIATRIC_EMERGENCY_LIVE_COUNT,
+                             'live paediatric-emergency has %d topics, expected %d'
+                             % (live_n, PAEDIATRIC_EMERGENCY_LIVE_COUNT))
+            for eid in PAEDIATRIC_EMERGENCY_NEW_IDS:
+                row = db.execute(
+                    "SELECT COUNT(*) FROM entity WHERE type = 'CON' AND id = ?",
+                    (eid,)).fetchone()[0]
+                self.assertEqual(row, 1, 'new entry %s missing from the DB' % eid)
 
 
 if __name__ == '__main__':

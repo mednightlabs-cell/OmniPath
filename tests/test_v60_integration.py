@@ -33,6 +33,14 @@ DOSE_PATTERN_ALLOWLIST = {
     'post-void residual >300 ml',
     '\u2265150 ml',
     'above 25 iu/l',
+    # Paediatric-emergency branch (2026-12-20): WHO dengue fluid
+    # resuscitation in CON:severe-dengue — crystalloid rates (5-10 and
+    # 20 mL/kg) and the oliguria urine-output threshold (0.5 mL/kg/hour)
+    # are guideline fluid volumes / monitoring thresholds from the WHO
+    # Dengue guidelines cited on the blocks, not drug doses. Needs-review
+    # drafts: Soi Fon verifies the rates at branch QA.
+    'urine output',
+    'crystalloid',
 }
 
 
@@ -74,9 +82,9 @@ class TestDeriveName(unittest.TestCase):
 
 
 class TestPartBData(unittest.TestCase):
-    def test_489_files_all_validate(self):
+    def test_500_files_all_validate(self):
         docs = part_b_docs()
-        self.assertEqual(len(docs), 489)
+        self.assertEqual(len(docs), 500)
         problems = st.validate_blocks({eid: doc.get('blocks', [])
                                        for eid, doc in docs.items()})
         self.assertEqual(problems, [])
@@ -124,11 +132,18 @@ class TestPartBData(unittest.TestCase):
         self.assertEqual(sourceless_cross_ref, 6)
 
     def test_subspecialties_are_live_taxonomy_branches(self):
+        # A part-b entry's primary subspecialty is a live branch — except
+        # a second-branch entry drafted before its primary branch flips:
+        # CON:haematuria is primary paediatric-nephrology (still to-build)
+        # with paediatric-emergency as its second branch, so to-build
+        # branches are allowed here too. The loader registers the system
+        # and the facet follows when the primary branch flips live.
         tax = st.load_taxonomy(TAXONOMY)
         live = {sub['id'] for _s, sub in st._subspecialties(tax)
                 if sub.get('status', 'live') == 'live'}
+        to_build = {m['id'] for m in tax.get('missing_subspecialties', [])}
         for eid, doc in part_b_docs().items():
-            self.assertIn(doc.get('subspecialty'), live, eid)
+            self.assertIn(doc.get('subspecialty'), live | to_build, eid)
 
 
 class TestCrossLinkResolution(unittest.TestCase):
@@ -393,7 +408,7 @@ class TestAttrsStorage(unittest.TestCase):
             d.execute('INSERT INTO k_entity VALUES (?, ?, ?)',
                       (eid, system, '{}'))
         rep = st.import_v60_blocks(d, 1, TAXONOMY)
-        self.assertEqual(rep['entities_with_blocks'], 488)
+        self.assertEqual(rep['entities_with_blocks'], 499)
         self.assertEqual(len(rep['skipped']), 1)
         self.assertEqual(rep['skipped'][0]['id'], COLLISION_ID)
         self.assertEqual(rep['problems'], [])
@@ -409,12 +424,12 @@ class TestAttrsStorage(unittest.TestCase):
         row2 = d.execute("SELECT attrs FROM k_entity WHERE entity_id = "
                          "'CON:antenatal-care'").fetchone()[0]
         self.assertEqual(row, row2)
-        self.assertEqual(rep2['entities_with_blocks'], 488)
+        self.assertEqual(rep2['entities_with_blocks'], 499)
         # validate_blocks_in_db gates the stored blocks.
         d.execute('CREATE TABLE k_field_registry(a TEXT, b TEXT, c TEXT, '
                   'd TEXT, e INT)')
         blocks = st.validate_blocks_in_db(d)
-        self.assertEqual(blocks['entities_with_blocks'], 488)
+        self.assertEqual(blocks['entities_with_blocks'], 499)
         self.assertEqual(blocks['problems'], [])
 
     def test_obstetrics_gate_counts_v60(self):
@@ -641,7 +656,9 @@ class TestPhase3CanonicalPairsAndTaxonomy(unittest.TestCase):
         ent, _rmap = _built_entities()
         tax = st.load_taxonomy(TAXONOMY)
         self.assertEqual(len(tax['cross_links']), 3)
-        self.assertEqual(len(tax['cross_tags']), 7)
+        # 7 Phase 3 cross-tags + CON:haematuria, second branch
+        # paediatric-emergency (paediatric-emergency branch, 2026-12-20).
+        self.assertEqual(len(tax['cross_tags']), 8)
         # The appendicitis DEFAULT entry is untouched.
         self.assertIn({'action': 'keep both entries; author cross-ref blocks '
                                  'linking them in Phase 3',
