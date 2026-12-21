@@ -1,33 +1,33 @@
 {
  "counts": {
-  "entities": 8195,
-  "identities": 8195,
-  "aliases": 11877,
-  "sections": 64671,
-  "section_text_bytes": 22846510,
-  "section_pack_bytes": 7882947,
-  "section_dict_bytes": 28584,
+  "entities": 8206,
+  "identities": 8206,
+  "aliases": 11888,
+  "sections": 64748,
+  "section_text_bytes": 22946248,
+  "section_pack_bytes": 7874495,
+  "section_dict_bytes": 28518,
   "section_dict_reused": false,
-  "perspectives": 8259,
+  "perspectives": 8270,
   "organism_docs": 405,
-  "facets": 107946,
-  "terms": 24899,
-  "edges": 70878,
-  "assertions": 10002,
-  "path_node_keys": 91177,
-  "path_nodes": 117320,
-  "path_findings": 2104,
-  "path_doses": 45822,
-  "path_sources": 117752,
-  "path_conditions": 4611,
-  "locators_relative": 62592,
-  "locators_absolute": 29017,
-  "path_group_attrs": 2501,
+  "facets": 107990,
+  "terms": 24903,
+  "edges": 71270,
+  "assertions": 10004,
+  "path_node_keys": 91590,
+  "path_nodes": 117768,
+  "path_findings": 2125,
+  "path_doses": 46031,
+  "path_sources": 118227,
+  "path_conditions": 4622,
+  "locators_relative": 62892,
+  "locators_absolute": 29157,
+  "path_group_attrs": 2622,
   "profile_rows_stale_ignored": 4075,
-  "profile_rows_backfilled_provisional": 1611,
-  "profile_conditions": 4611,
+  "profile_rows_backfilled_provisional": 1622,
+  "profile_conditions": 4622,
   "profile_ungraded": 55,
-  "profile_facets": 20375,
+  "profile_facets": 20429,
   "field_registry": 9
  },
  "validation": {
@@ -56,13 +56,13 @@
   "specialty_gate_detail": [],
   "specialty_layer_missing": 0,
   "specialty_bad_facet_kinds": 0,
-  "specialty_layer_rows": 12248,
+  "specialty_layer_rows": 12270,
   "con_without_specialty": 0,
-  "specialty_coverage": 4611,
-  "specialty_con_total": 4611,
+  "specialty_coverage": 4622,
+  "specialty_con_total": 4622,
   "specialty_age_totals": {
    "adult-only": 2939,
-   "paediatric-only": 1672
+   "paediatric-only": 1683
   },
   "specialty_age_total_mismatch": 0,
   "specialty_obstetrics_entities": 44,
@@ -70,7 +70,7 @@
   "specialty_systems_uncovered": 0,
   "specialty_block_problems": 0,
   "specialty_block_detail": [],
-  "specialty_entities_with_blocks": 539,
+  "specialty_entities_with_blocks": 550,
   "v60_blocks_skipped": 1,
   "v60_blocks_skipped_detail": [
    {
@@ -78,7 +78,7 @@
     "reason": "k_entity.system_code 'female' != part-b subspecialty 'family-planning' (id collision: draft excluded)"
    }
   ],
-  "v60_blocks_stored": 3453,
+  "v60_blocks_stored": 3530,
   "v60_scoped_blocks_skipped": 0,
   "v60_scoped_blocks_skipped_detail": [],
   "v60_scoped_blocks_stored": 108,
@@ -87,22 +87,22 @@
   "derived_worst": [],
   "added_nodes_without_confidence": 0,
   "compat_view_counts": {
-   "entity": 8195,
-   "section": 64671,
-   "facet": 128321,
-   "link": 141756,
-   "path_step": 91177,
-   "alias": 11877,
-   "path_step_finding": 2104,
-   "path_step_dose": 36204,
-   "path_source": 91609,
+   "entity": 8206,
+   "section": 64748,
+   "facet": 128419,
+   "link": 142540,
+   "path_step": 91590,
+   "alias": 11888,
+   "path_step_finding": 2125,
+   "path_step_dose": 36382,
+   "path_source": 92049,
    "path_attr": 0,
    "path_link": 0,
    "path_meta": 0
   },
   "compat_view_counts_match": true,
   "hot_plan_scans": {},
-  "db_bytes": 141447168,
+  "db_bytes": 142233600,
   "app_query_suite_gate": {
    "extracted": 62,
    "ran": 36,
@@ -113,12 +113,12 @@
    "specialty_queries": {
     "specialty_coverage": [
      [
-      4611
+      4622
      ]
     ],
     "subspecialty_coverage": [
      [
-      4611
+      4622
      ]
     ],
     "specialty_counts": 5,
@@ -140,7 +140,7 @@
      ],
      [
       "paediatric-only",
-      1672
+      1683
      ]
     ]
    },
@@ -154,6 +154,8 @@
  "sources": {
   "ACOG Committee Opinion No. 783 Adnexal torsion in adolescents (2019, reaffirmed 2021)": "src-942ab6465d",
   "AO Foundation Surgery Reference: Suspected primary spine tumors, essential initial assessment (accessed 2026); NICE NG234 (2023) Spinal metastases and metastatic spinal cord compression, for distinction from metastatic disease and cord compression escalation": "src-0845c1f74e",
+  "APLS 7e (trauma); Nelson Textbook of Pediatrics": "src-030a51d952",
+  "APLS 7e Appendix F (poisoning); NPIS TOXBASE": "src-333c56c468",
   "Academy of Medical Royal Colleges, A Code of Practice for the diagnosis and confirmation of death: 2025 update (2025); National Institute for Health and Care Excellence, Organ donation for transplantation: improving donor identification and consent rates for deceased organ donation, Clinical Guideline CG135 (2011, updated 2016)": "src-b2e2b1545e",
   "American Academy of Pediatrics Committee on Fetus and Newborn: Patent Ductus Arteriosus in Preterm Infants, Pediatrics (2025)": "src-b6c1255f05",
   "American College of Chest Physicians Clinical Practice Guideline, Perioperative Management of Antithrombotic Therapy, Chest (2022)": "src-c5b1563136",
@@ -207,6 +209,7 @@
   "BNF/BNFC/WHO EML (needs-review)": "src-63240a41b0",
   "BNFC 2022-2023": "src-b0ec121368",
   "BNFC 80": "src-78cddc406a",
+  "BSPED DKA guideline (cerebral oedema in DKA); APLS 7e": "src-7490990171",
   "BSSH Standards for People with Hand Trauma (British Society for Surgery of the Hand); BOA/BAPRAS Standards for the Management of Open Fractures (BOAST); NICE NG39 Major trauma: assessment and initial management": "src-8e31ab6ae6",
   "BSSH patient information: Nailbed injuries; BSSH Standards for People with Hand Trauma (British Society for Surgery of the Hand); Fingertip Injuries: A Review and Update on Management, J Am Acad Orthop Surg 2025;33:961-970": "src-ad77301f82",
   "Bishop DVM et al. Phase 2 of CATALISE: a multinational and multidisciplinary Delphi consensus study of problems with language development, Journal of Child Psychology and Psychiatry (2017); American Psychiatric Association. Diagnostic and Statistical Manual of Mental Disorders, fifth edition, text revision (DSM-5-TR) (2022)": "src-44ec23286b",
@@ -403,6 +406,9 @@
   "Mitchell et al. Academy of Breastfeeding Medicine Clinical Protocol #36: the mastitis spectrum, revised 2022. Breastfeeding Medicine 2022; Mitchell et al. American Society of Breast Surgeons, Society of Breast Imaging and College of American Pathology 2025 guidelines for the management of infectious and inflammatory lesions of the breast. JAMA Surgery 2026": "src-4b2a777492",
   "Mitchell et al. American Society of Breast Surgeons, Society of Breast Imaging and College of American Pathology 2025 guidelines for the management of infectious and inflammatory lesions of the breast. JAMA Surgery 2026; Yuan et al. Management of granulomatous lobular mastitis: an international multidisciplinary consensus (2021 edition). Military Medical Research 2022": "src-62cc03e1a5",
   "Multi-society post-dural puncture headache guidelines, Regional Anesthesia and Pain Medicine (2023); Obstetric Anaesthetists' Association, Headache after a spinal or epidural anaesthetic (2025)": "src-410d625637",
+  "NASPGHAN clinical guidelines for paediatric foreign body ingestion; ESPGHAN position paper": "src-8913b3af37",
+  "NASPGHAN clinical guidelines for paediatric foreign body ingestion; ESPGHAN position paper; APLS 7e": "src-dfd1a9619b",
+  "NASPGHAN clinical report on high-powered magnet ingestions; ESPGHAN": "src-6091db7761",
   "NHS Breast Screening Programme: Clinical guidance for breast cancer screening assessment (GOV.UK); Association of Breast Surgery: Best practice diagnostic guidelines for patients presenting with breast symptoms": "src-be80e984db",
   "NHS Breast Screening Programme: Clinical guidance for breast cancer screening assessment (GOV.UK); NHS Breast Screening Programme: Breast screening pathway requirements specification (GOV.UK)": "src-ff092e5349",
   "NHS Breast Screening Programme: Clinical guidance for breast cancer screening assessment (GOV.UK); NHS Breast Screening Programme: Breast screening pathway requirements specification (GOV.UK); NICE NG101: Early and locally advanced breast cancer: diagnosis and management (updated 2025)": "src-1e5e99c74c",
@@ -468,7 +474,6 @@
   "NICE NG112 Urinary tract infection (recurrent): antimicrobial prescribing (2018, updated 2024); NICE NG109 Urinary tract infection (lower): antimicrobial prescribing (2018)": "src-f051eedfd9",
   "NICE NG115 Chronic obstructive pulmonary disease in over 16s: diagnosis and management (2018); NICE NG142 End of life care for adults: service delivery (2019)": "src-db8aa1500a",
   "NICE NG12 (2015, updated 2025) Suspected cancer: recognition and referral, lower gastrointestinal tract cancers; NICE HTG690 (2023) Quantitative faecal immunochemical testing to guide colorectal cancer pathway referral in primary care": "src-2e08ed2850",
-  "NICE NG12 Suspected cancer: recognition and referral (2015); NICE NG123 Urinary incontinence and pelvic organ prolapse in women: management (published 2 April 2019, last updated 24 June 2019)": "src-e76dacdc88",
   "NICE NG12 Suspected cancer: recognition and referral (breast and skin sections; recheck current update at QA)": "src-ba4f2b9cf3",
   "NICE NG12 Suspected cancer: recognition and referral (breast and skin sections; recheck current update at QA); Association of Breast Surgery: Best practice diagnostic guidelines for patients presenting with breast symptoms (triple assessment)": "src-dc12d15919",
   "NICE NG12 Suspected cancer: recognition and referral (breast and skin sections; recheck current update at QA); NICE NG14 Melanoma: assessment and management": "src-a9bc4cea6b",
@@ -672,6 +677,8 @@
   "National Institute for Health and Care Excellence. Transition from children's to adults' services for young people using health or social care services, NICE guideline NG43 (2016); National Institute for Health and Care Excellence. Autism spectrum disorder in under 19s: support and management, NICE clinical guideline CG170 (2013, last updated 2021)": "src-aa3ffda94b",
   "National Osteoporosis Guideline Group (NOGG). Clinical guideline for the prevention and treatment of osteoporosis (updated December 2024); NICE NG249 Falls: assessment and prevention in older people and in people 50 and over at higher risk (2025)": "src-ad565c4f03",
   "National Wound Care Strategy Programme, Leg Ulcer Recommendations (2023); National Wound Care Strategy Programme, Pressure Ulcer Recommendations and Clinical Pathway (2023); Atkin L et al, Implementing TIMERS: the race against hard-to-heal wounds, Journal of Wound Care (2019)": "src-3069ec66b7",
+  "Nelson Textbook of Pediatrics": "src-263e1eb85a",
+  "Nelson Textbook of Pediatrics; APLS 7e": "src-34fa3d44f6",
   "Neumann K et al. The pathogenesis, assessment and treatment of speech fluency disorders: clinical practice guideline, Deutsches Arzteblatt International (2017); Pertijs MAJ et al. Clinical guideline stuttering in children, adolescents and adults, Nederlandse Vereniging voor Logopedie en Foniatrie (2014)": "src-c1e7527a26",
   "Neurocritical Care Society evidence-based consensus statement: The insertion and management of external ventricular drains (2016)": "src-7263c67396",
   "Newton et al. British Gynaecological Cancer Society recommendations and guidance on patient-initiated follow-up (Int J Gynecol Cancer 2020)": "src-5d7f0c1207",
@@ -702,6 +709,7 @@
   "RCOG Green-top Guideline No. 8 Amniocentesis and chorionic villus sampling (2021, reviewed 2024); NHS Fetal Anomaly Screening Programme handbook: screening for Down's syndrome, Edwards' syndrome and Patau's syndrome (GOV.UK, accessed 2026-12-15); NICE NG201 Antenatal care (2021, updated)": "src-eedfec84c8",
   "RCOG patient information: Pelvic organ prolapse (updated 2022); UK Clinical Guideline for Best Practice in the Use of Vaginal Pessaries for Pelvic Organ Prolapse (BSUG/RCOG stakeholder guideline, 2025)": "src-c7e10a5e45",
   "RCOG/BSUG guidance (2020)": "src-407032e6b4",
+  "RCPCH Stroke in Childhood clinical guideline (2017); AHA scientific statement on management of stroke in infants and children": "src-69bb6f8e47",
   "RCPCH UK Screening of Retinopathy of Prematurity Guideline (2022, revised October 2024), with Royal College of Ophthalmologists and BAPM": "src-af58106af5",
   "Resuscitation Council UK Newborn resuscitation and support of transition of infants at birth guidelines (2025)": "src-4fac37e37c",
   "Resuscitation Council UK Newborn resuscitation and support of transition of infants at birth guidelines (2025); NICE NG194 Postnatal care (2021)": "src-72529e6abd",
@@ -767,6 +775,7 @@
   "Vogel A et al. Biliary tract cancer: ESMO Clinical Practice Guideline for diagnosis, treatment and follow-up. Ann Oncol 2023": "src-92177d68db",
   "Volkert D et al. ESPEN practical guideline: Clinical nutrition and hydration in geriatrics. Clin Nutr 2022; NICE NG12 Suspected cancer: recognition and referral (updated 2026); British Association for Parenteral and Enteral Nutrition (BAPEN) Malnutrition Universal Screening Tool (MUST) (Stratton RJ et al. 2004)": "src-e9c2667981",
   "WHO Caregiver skills training for families of children with developmental delays or disabilities (27 April 2022); NICE CG170 Autism spectrum disorder in under 19s: support and management; NICE CG128 Autism spectrum disorder in under 19s: recognition, referral and diagnosis": "src-f88ffc86e2",
+  "WHO Dengue guidelines for diagnosis, treatment, prevention and control (2009); WHO ETAT": "src-b2c35a24ac",
   "WHO EML (needs-review)": "src-c05153b39d",
   "WHO Guidelines on the management of chronic pain in children (2020); NICE NG193 Chronic pain (primary and secondary) in over 16s: assessment of all chronic pain and management of chronic primary pain; British Society for Paediatric and Adolescent Rheumatology guidance on chronic pain and amplified musculoskeletal pain (accessed 16 December 2026; no dated standalone guidance found, verify at review)": "src-cb7a61794a",
   "WHO Laboratory Manual for the Examination and Processing of Human Semen (6th ed., 2021); EAU Guidelines on Sexual and Reproductive Health (2024)": "src-7d986fbd6a",
@@ -831,16 +840,16 @@
   },
   "F_delta": {
    "changed_rows_vs_full_build": 15,
-   "full_pack_bytes": 130338816,
+   "full_pack_bytes": 130859008,
    "note": "the demo edits above are exactly what one delta pack would ship (rows only, no DDL); a full re-ship is ~29.7 MB"
   },
   "no_ddl_during_demos": true,
   "frozen_counts_after_demos": {
-   "entity": 8195,
-   "section": 64671,
-   "facet": 128321,
-   "link": 141756,
-   "path_step": 117320
+   "entity": 8206,
+   "section": 64748,
+   "facet": 128419,
+   "link": 142540,
+   "path_step": 117768
   },
   "foreign_key_check_after_demos": 0
  },
@@ -854,12 +863,12 @@
   "specialty_queries": {
    "specialty_coverage": [
     [
-     4611
+     4622
     ]
    ],
    "subspecialty_coverage": [
     [
-     4611
+     4622
     ]
    ],
    "specialty_counts": 5,
@@ -881,7 +890,7 @@
     ],
     [
      "paediatric-only",
-     1672
+     1683
     ]
    ]
   },
@@ -892,12 +901,12 @@
   "rows": 0
  },
  "specialty_tags": {
-  "con_total": 4611,
+  "con_total": 4622,
   "specialty_counts": {
    "cross-cutting": 682,
    "internal-medicine": 2715,
    "obstetrics-gynaecology": 321,
-   "paediatrics": 1691,
+   "paediatrics": 1702,
    "surgery": 1201
   },
   "subspecialty_counts": {
@@ -936,7 +945,7 @@
    "ophthalmology": 117,
    "oral-maxillofacial": 72,
    "orthopaedics": 263,
-   "paediatric-emergency": 165,
+   "paediatric-emergency": 176,
    "paediatric-nephrology": 61,
    "paediatric-neurology": 114,
    "paediatric-oncology": 23,
@@ -954,7 +963,7 @@
   },
   "age_group_totals": {
    "adult-only": 2939,
-   "paediatric-only": 1672
+   "paediatric-only": 1683
   },
   "note": "Specialty totals overlap by design (emergency is counted in both Surgery and cross-cutting; obstetrics topics carry two subspecialties) and do not sum to the CON total.",
   "rule_expected": {
@@ -1343,7 +1352,7 @@
   },
   "layer": "specialty-v60",
   "layer_priority": 5,
-  "o_facet_rows": 12248,
+  "o_facet_rows": 12270,
   "obstetrics_entities": 44,
   "obstetrics_cross_tagged": 4,
   "obstetrics_v60": 12,
@@ -1352,8 +1361,8 @@
    "block_types_registered": 16
   },
   "v60_blocks": {
-   "entities_with_blocks": 488,
-   "blocks_stored": 3453,
+   "entities_with_blocks": 499,
+   "blocks_stored": 3530,
    "skipped": [
     {
      "id": "CON:premature-ovarian-insufficiency",
@@ -1369,20 +1378,20 @@
    "problems": []
   },
   "blocks": {
-   "entities_with_blocks": 539,
-   "blocks_checked": 3561,
+   "entities_with_blocks": 550,
+   "blocks_checked": 3638,
    "problems": []
   },
-  "taxonomy_asset": "/home/hatch/workspace/v60-split-tree/repo/app/src/main/assets/specialty_taxonomy.json",
+  "taxonomy_asset": "/home/hatch/workspace/v60-branch-paediatric-emergency-tree/repo/app/src/main/assets/specialty_taxonomy.json",
   "specialty_queries": {
    "specialty_coverage": [
     [
-     4611
+     4622
     ]
    ],
    "subspecialty_coverage": [
     [
-     4611
+     4622
     ]
    ],
    "specialty_counts": 5,
@@ -1404,7 +1413,7 @@
     ],
     [
      "paediatric-only",
-     1672
+     1683
     ]
    ]
   },
@@ -1425,6 +1434,7 @@
   "Provisional timing profile generated for CON:actinomycetoma-paediatric; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:actinomycosis-paediatric; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:acute-abdomen-paediatric; replace with condition-specific guidance during clinical review.",
+  "Provisional timing profile generated for CON:acute-cannabis-toxicity; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:acute-chest-syndrome-paediatric; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:acute-cholangitis-recognition-and-biliary-drainage-pathway; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:acute-compartment-syndrome-fasciotomy-pathway; replace with condition-specific guidance during clinical review.",
@@ -1439,6 +1449,7 @@
   "Provisional timing profile generated for CON:acute-limb-ischaemia-recognition-and-revascularisation-pathway; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:acute-mountain-sickness-paediatric; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:acute-necrotising-ulcerative-gingivitis-paediatric; replace with condition-specific guidance during clinical review.",
+  "Provisional timing profile generated for CON:acute-nicotine-poisoning; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:acute-otitis-media-paediatric; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:acute-pancreatitis-paediatric; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:acute-radiation-syndrome-paediatric; replace with condition-specific guidance during clinical review.",
@@ -1528,6 +1539,7 @@
   "Provisional timing profile generated for CON:aplastic-crisis-paediatric; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:apol1-associated-kidney-disease-paediatric; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:arsenic-poisoning-paediatric; replace with condition-specific guidance during clinical review.",
+  "Provisional timing profile generated for CON:arterial-ischaemic-stroke-in-children; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:arteriovenous-malformation-paediatric; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:ascariasis-paediatric; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:ascites-paediatric; replace with condition-specific guidance during clinical review.",
@@ -1681,6 +1693,7 @@
   "Provisional timing profile generated for CON:cerebral-cavernous-malformation-paediatric; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:cerebral-hydatid-disease-paediatric; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:cerebral-malaria-paediatric; replace with condition-specific guidance during clinical review.",
+  "Provisional timing profile generated for CON:cerebral-oedema; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:cerebral-palsy-developmental-follow-up-pathway; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:cerebral-palsy-paediatric; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:cerebral-salt-wasting-syndrome-paediatric; replace with condition-specific guidance during clinical review.",
@@ -1735,6 +1748,7 @@
   "Provisional timing profile generated for CON:cleft-lip-and-palate-mdt-referral-pathway-paediatric; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:cleft-lip-and-palate-paediatric; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:clinical-trial-discussion-consent-and-assent-pathway-in-childhood-cancer; replace with condition-specific guidance during clinical review.",
+  "Provisional timing profile generated for CON:clonidine-poisoning; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:clonorchiasis-paediatric; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:clubfoot-paediatric; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:coarctation-of-the-aorta-paediatric; replace with condition-specific guidance during clinical review.",
@@ -2007,6 +2021,7 @@
   "Provisional timing profile generated for CON:foreign-body-airway-obstruction-paediatric; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:foreign-body-in-ear-paediatric; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:foreign-body-in-nose-paediatric; replace with condition-specific guidance during clinical review.",
+  "Provisional timing profile generated for CON:foreign-body-ingestion; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:fourth-cranial-nerve-palsy-paediatric; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:fracture-paediatric; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:frailty-identification-and-assessment-pathway; replace with condition-specific guidance during clinical review.",
@@ -2059,6 +2074,7 @@
   "Provisional timing profile generated for CON:gynaecomastia-assessment-pathway; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:gynaecomastia-in-adolescent-boys-pathway; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:gynaecomastia-paediatric; replace with condition-specific guidance during clinical review.",
+  "Provisional timing profile generated for CON:haematuria; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:haemoglobin-constant-spring-disease-paediatric; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:haemoglobin-d-disease-paediatric; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:haemoglobin-e-beta-thalassaemia-paediatric; replace with condition-specific guidance during clinical review.",
@@ -2071,6 +2087,7 @@
   "Provisional timing profile generated for CON:haemorrhagic-cystitis-paediatric; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:haemorrhoid-procedural-options-counselling-pathway; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:haemothorax-paediatric; replace with condition-specific guidance during clinical review.",
+  "Provisional timing profile generated for CON:hair-tourniquet-syndrome; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:hamstring-strain-paediatric; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:hand-trauma-referral-pathway; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:hand-trauma-referral-pathway-paediatric; replace with condition-specific guidance during clinical review.",
@@ -2299,6 +2316,7 @@
   "Provisional timing profile generated for CON:lymphoedema-surgical-options-counselling-pathway; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:lymphoma-paediatric; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:magnesium-deficiency-paediatric; replace with condition-specific guidance during clinical review.",
+  "Provisional timing profile generated for CON:magnet-ingestion; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:major-burns-paediatric; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:major-depressive-disorder-paediatric; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:major-lower-limb-amputation-decision-and-rehabilitation-pathway; replace with condition-specific guidance during clinical review.",
@@ -2453,6 +2471,7 @@
   "Provisional timing profile generated for CON:oppositional-defiant-disorder-paediatric; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:oral-candidiasis-paediatric; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:oral-mucositis-and-mouth-care-supportive-pathway-in-children-on-cancer-treatment; replace with condition-specific guidance during clinical review.",
+  "Provisional timing profile generated for CON:orbital-blowout-fracture; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:orbital-cellulitis-paediatric; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:orf-contagious-ecthyma-paediatric; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:organophosphate-poisoning-paediatric; replace with condition-specific guidance during clinical review.",
@@ -2755,6 +2774,7 @@
   "Provisional timing profile generated for CON:serotonin-syndrome-paediatric; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:serum-sickness-paediatric; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:severe-acute-malnutrition-paediatric; replace with condition-specific guidance during clinical review.",
+  "Provisional timing profile generated for CON:severe-dengue; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:severe-malaria-paediatric; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:sexual-dysfunction-associated-with-prolapse-and-incontinence-counselling-pathway; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:sexual-health-in-adolescents-pathway; replace with condition-specific guidance during clinical review.",
@@ -3036,6 +3056,7 @@
   "Provisional timing profile generated for CON:actinomycetoma-paediatric; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:actinomycosis-paediatric; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:acute-abdomen-paediatric; replace with condition-specific guidance during clinical review.",
+  "Provisional timing profile generated for CON:acute-cannabis-toxicity; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:acute-chest-syndrome-paediatric; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:acute-cholangitis-recognition-and-biliary-drainage-pathway; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:acute-compartment-syndrome-fasciotomy-pathway; replace with condition-specific guidance during clinical review.",
@@ -3050,6 +3071,7 @@
   "Provisional timing profile generated for CON:acute-limb-ischaemia-recognition-and-revascularisation-pathway; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:acute-mountain-sickness-paediatric; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:acute-necrotising-ulcerative-gingivitis-paediatric; replace with condition-specific guidance during clinical review.",
+  "Provisional timing profile generated for CON:acute-nicotine-poisoning; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:acute-otitis-media-paediatric; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:acute-pancreatitis-paediatric; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:acute-radiation-syndrome-paediatric; replace with condition-specific guidance during clinical review.",
@@ -3139,6 +3161,7 @@
   "Provisional timing profile generated for CON:aplastic-crisis-paediatric; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:apol1-associated-kidney-disease-paediatric; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:arsenic-poisoning-paediatric; replace with condition-specific guidance during clinical review.",
+  "Provisional timing profile generated for CON:arterial-ischaemic-stroke-in-children; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:arteriovenous-malformation-paediatric; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:ascariasis-paediatric; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:ascites-paediatric; replace with condition-specific guidance during clinical review.",
@@ -3292,6 +3315,7 @@
   "Provisional timing profile generated for CON:cerebral-cavernous-malformation-paediatric; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:cerebral-hydatid-disease-paediatric; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:cerebral-malaria-paediatric; replace with condition-specific guidance during clinical review.",
+  "Provisional timing profile generated for CON:cerebral-oedema; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:cerebral-palsy-developmental-follow-up-pathway; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:cerebral-palsy-paediatric; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:cerebral-salt-wasting-syndrome-paediatric; replace with condition-specific guidance during clinical review.",
@@ -3346,6 +3370,7 @@
   "Provisional timing profile generated for CON:cleft-lip-and-palate-mdt-referral-pathway-paediatric; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:cleft-lip-and-palate-paediatric; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:clinical-trial-discussion-consent-and-assent-pathway-in-childhood-cancer; replace with condition-specific guidance during clinical review.",
+  "Provisional timing profile generated for CON:clonidine-poisoning; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:clonorchiasis-paediatric; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:clubfoot-paediatric; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:coarctation-of-the-aorta-paediatric; replace with condition-specific guidance during clinical review.",
@@ -3618,6 +3643,7 @@
   "Provisional timing profile generated for CON:foreign-body-airway-obstruction-paediatric; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:foreign-body-in-ear-paediatric; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:foreign-body-in-nose-paediatric; replace with condition-specific guidance during clinical review.",
+  "Provisional timing profile generated for CON:foreign-body-ingestion; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:fourth-cranial-nerve-palsy-paediatric; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:fracture-paediatric; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:frailty-identification-and-assessment-pathway; replace with condition-specific guidance during clinical review.",
@@ -3670,6 +3696,7 @@
   "Provisional timing profile generated for CON:gynaecomastia-assessment-pathway; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:gynaecomastia-in-adolescent-boys-pathway; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:gynaecomastia-paediatric; replace with condition-specific guidance during clinical review.",
+  "Provisional timing profile generated for CON:haematuria; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:haemoglobin-constant-spring-disease-paediatric; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:haemoglobin-d-disease-paediatric; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:haemoglobin-e-beta-thalassaemia-paediatric; replace with condition-specific guidance during clinical review.",
@@ -3682,6 +3709,7 @@
   "Provisional timing profile generated for CON:haemorrhagic-cystitis-paediatric; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:haemorrhoid-procedural-options-counselling-pathway; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:haemothorax-paediatric; replace with condition-specific guidance during clinical review.",
+  "Provisional timing profile generated for CON:hair-tourniquet-syndrome; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:hamstring-strain-paediatric; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:hand-trauma-referral-pathway; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:hand-trauma-referral-pathway-paediatric; replace with condition-specific guidance during clinical review.",
@@ -3910,6 +3938,7 @@
   "Provisional timing profile generated for CON:lymphoedema-surgical-options-counselling-pathway; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:lymphoma-paediatric; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:magnesium-deficiency-paediatric; replace with condition-specific guidance during clinical review.",
+  "Provisional timing profile generated for CON:magnet-ingestion; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:major-burns-paediatric; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:major-depressive-disorder-paediatric; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:major-lower-limb-amputation-decision-and-rehabilitation-pathway; replace with condition-specific guidance during clinical review.",
@@ -4064,6 +4093,7 @@
   "Provisional timing profile generated for CON:oppositional-defiant-disorder-paediatric; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:oral-candidiasis-paediatric; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:oral-mucositis-and-mouth-care-supportive-pathway-in-children-on-cancer-treatment; replace with condition-specific guidance during clinical review.",
+  "Provisional timing profile generated for CON:orbital-blowout-fracture; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:orbital-cellulitis-paediatric; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:orf-contagious-ecthyma-paediatric; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:organophosphate-poisoning-paediatric; replace with condition-specific guidance during clinical review.",
@@ -4366,6 +4396,7 @@
   "Provisional timing profile generated for CON:serotonin-syndrome-paediatric; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:serum-sickness-paediatric; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:severe-acute-malnutrition-paediatric; replace with condition-specific guidance during clinical review.",
+  "Provisional timing profile generated for CON:severe-dengue; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:severe-malaria-paediatric; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:sexual-dysfunction-associated-with-prolapse-and-incontinence-counselling-pathway; replace with condition-specific guidance during clinical review.",
   "Provisional timing profile generated for CON:sexual-health-in-adolescents-pathway; replace with condition-specific guidance during clinical review.",
@@ -4635,15 +4666,15 @@
   "Provisional timing profile generated for CON:zika-virus-infection-paediatric; replace with condition-specific guidance during clinical review."
  ],
  "enrich": {
-  "paths": 4611,
+  "paths": 4622,
   "present": 12777,
-  "treat_added": 6618,
-  "doses_copied": 6288,
-  "phase_timing": 27666,
-  "comp_timing": 6624,
+  "treat_added": 6646,
+  "doses_copied": 6311,
+  "phase_timing": 27732,
+  "comp_timing": 6637,
   "curated": 32,
-  "roles": 5269,
-  "dose_backfilled": 3330,
-  "new_nodes": 26143
+  "roles": 5289,
+  "dose_backfilled": 3338,
+  "new_nodes": 26178
  }
 }

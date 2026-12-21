@@ -212,10 +212,10 @@ def v60_part_b_dir(taxonomy_path=TAXONOMY_PATH):
     return pdir if os.path.isdir(pdir) else None
 
 
-def v60_obstetrics_ids(taxonomy_path=TAXONOMY_PATH):
-    """Part-b ids whose subspecialty is 'obstetrics': the new conditions
-    that must carry the obstetrics subspecialty facet (their system is the
-    obstetrics subspecialty id). Tolerates a missing part-b dir (empty set)
+def v60_subspecialty_ids(subspecialty, taxonomy_path=TAXONOMY_PATH):
+    """Part-b ids whose subspecialty is `subspecialty`: the new conditions
+    that must carry that subspecialty facet (their system is the
+    subspecialty id). Tolerates a missing part-b dir (empty set)
     so taxonomy checks against a pre-v60 tree keep working."""
     pdir = v60_part_b_dir(taxonomy_path)
     if pdir is None:
@@ -224,9 +224,17 @@ def v60_obstetrics_ids(taxonomy_path=TAXONOMY_PATH):
     for p in glob.glob(os.path.join(pdir, '*.json')):
         with open(p, encoding='utf-8') as f:
             doc = json.load(f)
-        if doc.get('subspecialty') == 'obstetrics':
+        if doc.get('subspecialty') == subspecialty:
             out.add(doc['id'])
     return out
+
+
+def v60_obstetrics_ids(taxonomy_path=TAXONOMY_PATH):
+    """Part-b ids whose subspecialty is 'obstetrics': the new conditions
+    that must carry the obstetrics subspecialty facet (their system is the
+    obstetrics subspecialty id). Tolerates a missing part-b dir (empty set)
+    so taxonomy checks against a pre-v60 tree keep working."""
+    return v60_subspecialty_ids('obstetrics', taxonomy_path)
 
 
 def _subspecialties(tax):
@@ -254,6 +262,17 @@ def validate_taxonomy(tax, systems):
     for spec_id, sub in _subspecialties(tax):
         for sys_id in sub.get('systems', []):
             mapped.setdefault(sys_id, []).append(sub['id'])
+    # To-build branches also map their own id as a system — but only when
+    # the database actually carries that system: a part-b entity whose
+    # primary branch is still to-build (haematuria / paediatric-nephrology)
+    # carries that system id, and the v7 loader registers it as a k_system.
+    # A known, deliberate mapping — not an orphan — so the unmapped-system
+    # check must not fire on it. To-build ids with no system row yet stay
+    # out of `mapped`, so the mapped-but-absent check below stays silent
+    # for them too.
+    for m in tax.get('missing_subspecialties', []):
+        if m['id'] in systems:
+            mapped.setdefault(m['id'], []).append(m['id'])
     for sys_id in sorted(systems):
         if sys_id not in mapped:
             problems.append(f'system {sys_id!r} is unmapped (appears in no sub-specialty)')
@@ -355,7 +374,9 @@ APPENDIX_B_EXCEPTIONS = {
         'CON:enuresis-paediatric', 'CON:tourette-syndrome'},
 }
 # Expected branch sizes (entity counts, twin ids where shared) — §3.4.
-RULE_BRANCH_EXPECTED_SIZES = {'paediatric-emergency': 165,
+# paediatric-emergency grows 165 -> 176 when it flips live (2026-12-20):
+# 165 existing + 11 new part-b entries (10 primary + haematuria cross-tag).
+RULE_BRANCH_EXPECTED_SIZES = {'paediatric-emergency': 176,
                               'paediatric-neurology': 114,
                               'paediatric-nephrology': 61,
                               'child-psychiatry': 62}
@@ -567,13 +588,34 @@ def apply_tagging(d, pack_seq, taxonomy_path=TAXONOMY_PATH, v7_path=DEFAULT_V7,
     # exception lists must be exactly the 28 Appendix B ids. A rule whose
     # coverage drifts — e.g. system inheritance implemented as (A) instead
     # of (B) — fails loudly here rather than silently losing branches.
+    # A branch that flipped live (spec §6.1) carries its frozen exception
+    # rows on the live subspecialty entry instead of in missing_subspecialties;
+    # the live entry wins. New part-b entries also carry the facet: primary
+    # entries via sys_map (their system is the branch id) and second-branch
+    # entries via cross_tags — both are part of the expected set, so a live
+    # branch's expected size is rule + exceptions + v60 + cross-tagged.
+    # A v60 primary counts only once its branch is live (its system is in
+    # sys_map): haematuria is already in part-b with primary
+    # paediatric-nephrology, still to-build, so it carries no nephrology
+    # facet yet and must not inflate that branch's expected set — it joins
+    # the nephrology count when that branch flips and its entries land.
     staged = {}
     for m in tax.get('missing_subspecialties', []):
         staged[m['id']] = set(m.get('entities', []))
+    for _spec_id, sub in _subspecialties(tax):
+        if sub['id'] in RULE_BRANCH_EXPECTED_SIZES:
+            staged[sub['id']] = set(sub.get('entities', []))
+    live_systems = {sys_id for _spec_id, sub in _subspecialties(tax)
+                    for sys_id in sub.get('systems', [])}
     for sub, expected_size in sorted(RULE_BRANCH_EXPECTED_SIZES.items()):
         facet_set = {e for e, t in tags.items() if sub in t['subspecialties']}
         exceptions = staged.get(sub, set())
-        expected = set(report['rule_expected'][sub]) | exceptions
+        v60_ids = (v60_subspecialty_ids(sub, taxonomy_path)
+                   if sub in live_systems else set())
+        cross_ids = {t['entity_id'] for t in tax.get('cross_tags', [])
+                     if t['subspecialty'] == sub}
+        expected = (set(report['rule_expected'][sub]) | exceptions
+                    | v60_ids | cross_ids)
         if exceptions != APPENDIX_B_EXCEPTIONS[sub]:
             msg = fail('hybrid rule gate failed: staged exceptions for %s '
                        'are not the Appendix B set (%d staged, %d expected; '
@@ -586,10 +628,12 @@ def apply_tagging(d, pack_seq, taxonomy_path=TAXONOMY_PATH, v7_path=DEFAULT_V7,
                 return report
         if facet_set != expected or len(facet_set) != expected_size:
             msg = fail('hybrid rule gate failed: %s facet set has %d entities '
-                       '(expected %d = %d rule-covered + %d exceptions); '
+                       '(expected %d = %d rule-covered + %d exceptions + %d v60 '
+                       '+ %d cross-tagged); '
                        'extra %s, missing %s'
                        % (sub, len(facet_set), expected_size,
                           len(report['rule_expected'][sub]), len(exceptions),
+                          len(v60_ids), len(cross_ids),
                           sorted(facet_set - expected)[:10],
                           sorted(expected - facet_set)[:10]))
             if not fatal:

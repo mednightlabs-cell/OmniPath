@@ -431,6 +431,23 @@ def load_v60_part_b():
             add_alias(eid, name, 'name'); add_alias(eid, strip_paren(name), 'name')
         rep['entities_created'] = rep.get('entities_created', 0) + len(twin_ids)
         rep['wired'] += 1
+    # A wired part-b entry whose primary branch is still to-build (haematuria:
+    # primary paediatric-nephrology, second paediatric-emergency) carries
+    # that branch id as its system, but the taxonomy loop above only
+    # registers systems for LIVE subspecialties — so no k_system row would
+    # exist for it in v7, while build_v11's import_base auto-creates one,
+    # and the app-query gate then fails on the v7/v10 system-list mismatch
+    # (KnowledgeDb systemList: SELECT id, name FROM system ORDER BY ord).
+    # Register the system here, from the files that actually use it (wired
+    # entries only — a colliding draft must not create an empty system),
+    # labelled from the taxonomy's missing entry when there is one.
+    missing_labels = {m['id']: m.get('label')
+                      for m in tax.get('missing_subspecialties', [])}
+    for d in docs:
+        sub = d.get('subspecialty')
+        if sub and sub not in SYSTEMS and ENT.get(d['id'], {}).get('_v60'):
+            SYSTEMS.setdefault(sub, missing_labels.get(sub)
+                               or sub.replace('-', ' ').title())
     # Second pass: cross-links, after every part-b entity exists.
     # CON: ids directly, source record ids via RECORD_ID_MAP. Source files are
     # never rewritten; resolutions are recorded in REPORT['v60']. A shared

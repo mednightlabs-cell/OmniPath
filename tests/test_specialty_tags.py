@@ -33,6 +33,9 @@ V60_SYSTEMS = V59_SYSTEMS | {
     'anaesthesia', 'colorectal-surgery', 'upper-gi-hpb-surgery',
     'paediatric-surgery', 'obstetrics', 'urogynaecology', 'fetal-medicine',
     'reproductive-endocrinology', 'gynae-oncology', 'family-planning',
+    # Paediatric-emergency branch flip (2026-12-20): the branch's own
+    # system id, like every other v60 branch above.
+    'paediatric-emergency',
 }
 
 
@@ -165,7 +168,8 @@ class TaxonomyValidationTests(unittest.TestCase):
         # 6 more promoted by Phase 3 Batch 6 (2026-12-16);
         # 1 more promoted by Phase 3 Batch 7 (2026-12-16).
         # 1 more promoted by Phase 3 Batch 9 (2026-12-16).
-        self.assertEqual(len(tax['missing_subspecialties']), 8)
+        # 1 more promoted by the paediatric-emergency branch (2026-12-20).
+        self.assertEqual(len(tax['missing_subspecialties']), 7)
         for m in tax['missing_subspecialties']:
             self.assertEqual(m['status'], 'to-build')
 
@@ -226,6 +230,39 @@ class TaxonomyValidationTests(unittest.TestCase):
         self.assertEqual(live['neonatology'].get('status', 'live'), 'live')
         missing = {m['id'] for m in tax['missing_subspecialties']}
         self.assertNotIn('neonatology', missing)
+
+    def test_paediatric_emergency_is_live(self):
+        # Paediatric-emergency branch flip (2026-12-20, spec §6.1 step 2):
+        # the branch moves out of missing_subspecialties into Paediatrics
+        # with status live, its own system id, and the 15 Appendix B frozen
+        # exception rows carried on the live entry (not re-staged).
+        tax = st.load_taxonomy()
+        live = {sub['id']: sub for _spec, sub in st._subspecialties(tax)}
+        self.assertIn('paediatric-emergency', live)
+        entry = live['paediatric-emergency']
+        self.assertEqual(entry.get('status', 'live'), 'live')
+        self.assertEqual(entry.get('systems'), ['paediatric-emergency'])
+        self.assertEqual(entry.get('ord'), 6)
+        self.assertEqual(set(entry.get('entities', [])),
+                         st.APPENDIX_B_EXCEPTIONS['paediatric-emergency'])
+        self.assertEqual(len(entry.get('entities', [])), 15)
+        paeds = next(s for s in tax['specialties'] if s['id'] == 'paediatrics')
+        self.assertIn('paediatric-emergency',
+                      [s['id'] for s in paeds['subspecialties']])
+        missing = {m['id'] for m in tax['missing_subspecialties']}
+        self.assertNotIn('paediatric-emergency', missing)
+
+    def test_to_build_branch_system_present_in_db_is_mapped(self):
+        # A part-b entity whose primary branch is still to-build carries
+        # that branch id as its system (haematuria / paediatric-nephrology,
+        # paediatric-emergency branch 2026-12-20): validate_taxonomy must
+        # accept the system as mapped when the DB carries it, and stay
+        # silent about to-build ids with no system row yet.
+        tax = small_taxonomy()
+        problems = st.validate_taxonomy(tax, {'cardio', 'gi', 'renal', 'emergency',
+                                              'female', 'psychiatry',
+                                              'paediatric-nephrology'})
+        self.assertEqual(problems, [], problems)
 
     def test_unmapped_system_fails(self):
         tax = small_taxonomy()
