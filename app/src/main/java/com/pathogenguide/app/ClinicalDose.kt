@@ -512,7 +512,8 @@ internal fun MainActivity.fillDoseTool(body: LinearLayout) {
         setPadding(0, 0, 0, dp(2))
     })
     body.addView(TextView(this).apply {
-        text = "Search a drug — indication, regimen and dosage fill in. Add weight and/or age."
+        text = "Search a drug — indication, regimen and dosage fill in. Add weight and/or age. " +
+            "Only a verified structured dose is calculated; unverified stored doses are shown as text with their status label."
         textSize = ts(TypeScale.SP_CAPTION_LG)
         setTextColor(muted())
         setPadding(0, 0, 0, dp(8))
@@ -774,7 +775,9 @@ internal fun MainActivity.fillDoseTool(body: LinearLayout) {
         else "${fmtVal(range.low)} – ${fmtVal(range.high)}"
 
     fun showDoseResult(calc: DoseCalc, extraWarnings: List<String> = emptyList()) {
+        // v61 Q6: the exact §4 category label rides on every calculator result.
         val warnings = (extraWarnings + calc.warnings).distinct().toMutableList()
+        if (warnings.none { it == calc.category.label }) warnings.add(0, calc.category.label)
         when {
             populationSelection()?.startsWith("Renal impairment") == true -> warnings.add(
                 "Renal impairment: this amount is NOT renal-adjusted. No renal dose adjustment is stored for this drug — check eGFR/CrCl, the stored renal cautions below and the local formulary."
@@ -788,6 +791,10 @@ internal fun MainActivity.fillDoseTool(body: LinearLayout) {
         formulationMismatchWarning?.let { warnings.add(it) }
         var headline = calc.headline
         val rows = calc.rows.toMutableList()
+        if (rows.none { it.first == "Status" }) {
+            val at = if (rows.isNotEmpty() && rows.last().first == "Stored") rows.size - 1 else rows.size
+            rows.add(at, "Status" to calc.category.label)
+        }
         // v59: treatment duration from the selected condition, when stored for
         // this drug in that condition; and the selected strength for forms with
         // no volume/tablet conversion (drops, creams, inhalers, …).
@@ -884,8 +891,8 @@ internal fun MainActivity.fillDoseTool(body: LinearLayout) {
         if (!line.computable && low.text.isNullOrBlank()) {
             panel.show(
                 "Stored text only",
-                line.label.replace("{{", "").replace("}}", ""),
-                "This line is not parsed into a number: ${line.parsed.reason}. No calculated dose is shown.",
+                doseDisplayText(line.label) + "\n" + line.category.label,
+                line.category.label + " This line is not parsed into a number: ${line.parsed.reason}. No calculated dose is shown.",
                 "No calculation performed."
             )
             return
@@ -909,7 +916,10 @@ internal fun MainActivity.fillDoseTool(body: LinearLayout) {
             caps = line.parsed.effectiveCaps,
             prn = line.parsed.prn || frequencyChoice.first.contains("PRN"),
             needsReview = line.parsed.needsReview,
-            original = manual.original + "  (stored line: " + line.parsed.original + ")"
+            // Editing the fields never promotes the dose (R-D1/R-D5): the
+            // manually edited amount keeps the stored line's category.
+            category = line.parsed.category,
+            original = manual.original + "  (stored line: " + doseDisplayText(line.parsed.original) + ")"
         )
         val result = calculateWithOptionalAge(
             parsed, patientWeightKg(), patientAgeMonths(),
@@ -1103,10 +1113,11 @@ internal fun MainActivity.fillDoseTool(body: LinearLayout) {
             lastRegimenLabel = null
         } else {
             val labels = opts.map { opt ->
-                opt.text.replace("{{", "").replace("}}", "") +
+                doseDisplayText(opt.text) +
                     (opt.ageBand?.let { "  · age ${it.label}" } ?: "") +
                     (if (opt.parsed.prn) "  · PRN" else "") +
-                    (if (!opt.computable) "  · stored text only" else "")
+                    (if (!opt.computable) "  · stored text only" else "") +
+                    "  · " + opt.category.label
             }
             val idx = opts.indexOf(picked).takeIf { it >= 0 } ?: 0
             setAccentItems(regimen, labels, idx)
