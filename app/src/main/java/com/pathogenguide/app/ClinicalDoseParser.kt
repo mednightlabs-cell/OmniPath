@@ -16,6 +16,34 @@ import kotlin.math.floor
 
 internal enum class StoredDoseKind { PARSED, RANGE, NOT_PARSED }
 
+/**
+ * v61 dose-validation category, mirroring `dose_validation.category` (design §4).
+ * This is a SAFETY category, not parser classification: [StoredDoseKind.PARSED] /
+ * RANGE only say numbers were extracted from text and must never be presented as
+ * verification. Default is [UNVERIFIED] for every parsed stored dose. Only a
+ * named human reviewer may set [VERIFIED_STRUCTURED] (recorded in
+ * dose_validation with source/guideline/reviewer); no parser, source tag, cap or
+ * UI edit may promote a dose. Unknown stored values fall back to [UNVERIFIED].
+ */
+internal enum class DoseValidationCategory(val storageValue: String, val label: String) {
+    VERIFIED_STRUCTURED("verified_structured", "Verified structured dose."),
+    PARSED("parsed", "Parsed from stored text — not verified. No calculation."),
+    REFERENCE_ONLY("reference_only", "Reference only — check source before prescribing."),
+    UNVERIFIED("unverified", "Unverified — needs clinical review."),
+    INCOMPLETE("incomplete", "Incomplete dosing information.");
+
+    /** R-D1: only verified_structured may ever calculate. */
+    val canCalculate: Boolean get() = this == VERIFIED_STRUCTURED
+
+    companion object {
+        fun fromStorage(value: String?): DoseValidationCategory =
+            values().firstOrNull { it.storageValue == value?.trim()?.lowercase() } ?: UNVERIFIED
+    }
+}
+
+/** Stored dose text with legacy needs-review markers removed for display (never shown raw). */
+internal fun doseDisplayText(raw: String): String = raw.replace("{{", "").replace("}}", "")
+
 /** What quantity a stated maximum limits. A cap without a type is how 6 g/day slipped through. */
 internal enum class DoseCapKind(val label: String) {
     PER_DOSE("per dose"),
@@ -47,7 +75,13 @@ internal data class StoredDose(
     /** Every typed maximum stated in the text (per dose / per day / per kg per day …). */
     val caps: List<DoseCap> = emptyList(),
     /** "PRN / when required / as required": the daily figure is a ceiling, not a schedule. */
-    val prn: Boolean = false
+    val prn: Boolean = false,
+    /**
+     * v61 R-D1 safety category. Defaults to UNVERIFIED: parsing stored text,
+     * a stated cap or a source tag never promotes it. It may only be set from
+     * dose_validation data written by named human review.
+     */
+    val category: DoseValidationCategory = DoseValidationCategory.UNVERIFIED
 ) {
     /** What the stored amount is expressed per, from [time] and the parsed frequency. */
     val basis: DoseBasis get() = when (time) {
@@ -94,7 +128,9 @@ internal data class DoseCalc(
     /** Human-readable typed caps that bit, e.g. "maximum 4 g per day". */
     val capsApplied: List<String> = emptyList(),
     /** True for PRN regimens: [perDay] is the maximum possible in 24 h, not a scheduled total. */
-    val prn: Boolean = false
+    val prn: Boolean = false,
+    /** v61 category this result was produced under; its §4 label is shown on every surface. */
+    val category: DoseValidationCategory = DoseValidationCategory.UNVERIFIED
 )
 
 private val DOSE_RX = Regex(
@@ -243,10 +279,12 @@ private fun rangeAmountText(lo: Double?, hi: Double?, unit: String): String? {
 }
 
 /**
- * Calculates a stored dose. v61 Phase 2a (R-D2): a needs-review dose line is never
- * calculated — refusal returns the stored text plus its label, never a number. This
- * check comes first, before kind/weight/BSA handling, so no caller path (weight,
- * estimated weight from age, manual field edit carrying the marking) can bypass it.
+ * Calculates a stored dose. v61 R-D2: a needs-review dose line is never
+ * calculated, whatever its category. v61 R-D1: only a verified_structured dose
+ * calculates; parsed/reference_only/unverified/incomplete return the stored
+ * text plus the exact §4 category label, never a number. Both checks come
+ * first, before kind/weight/BSA handling, so no caller path (weight,
+ * estimated weight from age, manual field edit) can bypass them.
  * Otherwise, order is the fix: (1) weight, (2) derive the full uncapped
  * schedule from amount + explicit basis + frequency, (3) apply each typed cap to the
  * quantity it limits, re-deriving the rest of the schedule from the capped value.
@@ -254,39 +292,76 @@ private fun rangeAmountText(lo: Double?, hi: Double?, unit: String): String? {
  * scheduled total.
  */
 internal fun calculateStoredDose(dose: StoredDose, weightKg: Double?): DoseCalc {
+    val storedText = doseDisplayText(dose.original)
+    // R-D2 first: needs-review refuses regardless of category, before any
+    // weight / estimated-weight handling, so no caller path can bypass it.
     if (dose.needsReview) {
-        val storedText = dose.original.replace("{{", "").replace("}}", "")
-        val label = "Unverified — needs clinical review. No calculation."
+        val label = DoseValidationCategory.UNVERIFIED.label
         return DoseCalc(
             headline = "Stored text only — needs review",
             detail = "$label\nStored: $storedText",
             formula = "No calculation was performed: this dose line is marked needs-review in the source.",
             needsReview = true,
-            rows = listOf("Stored" to storedText, "Status" to label),
+            rows = listOf("Status" to label, "Stored" to storedText),
             warnings = listOf(label),
-            prn = dose.prn
+            prn = dose.prn,
+            category = DoseValidationCategory.UNVERIFIED
+        )
+    }
+    // R-D1: only verified_structured calculates. Every other category returns
+    // the stored text plus its exact §4 label, never a number. Parser
+    // classification (PARSED/RANGE), a stated cap and source tags do not
+    // promote a dose; since no dose is verified_structured yet, the
+    // calculator currently refuses every stored dose — that is the gate.
+    if (!dose.category.canCalculate) {
+        val label = dose.category.label
+        return DoseCalc(
+            headline = "Stored text only — not verified for calculation",
+            detail = "$label\nStored: $storedText",
+            formula = "No calculation was performed: only a verified structured dose " +
+                "(human-reviewed against a named guideline) may be calculated.",
+            needsReview = dose.category == DoseValidationCategory.UNVERIFIED,
+            rows = listOf("Status" to label, "Stored" to storedText),
+            warnings = listOf(label),
+            prn = dose.prn,
+            category = dose.category
         )
     }
     if (dose.kind == StoredDoseKind.NOT_PARSED || dose.low == null) {
         return DoseCalc(
-            "Stored text only",
-            "This line is not safely computable by the parser: ${dose.original.replace("{{", "").replace("}}", "")}.",
-            "No calculation was performed because the stored text was classified as ${dose.reason}.",
-            dose.needsReview,
-            prn = dose.prn
+            headline = "Stored text only",
+            detail = "${dose.category.label}\nThis line is not safely computable by the parser: $storedText.",
+            formula = "No calculation was performed because the stored text was classified as ${dose.reason}.",
+            needsReview = dose.needsReview,
+            rows = listOf("Status" to dose.category.label, "Stored" to storedText),
+            warnings = listOf(dose.category.label),
+            prn = dose.prn,
+            category = dose.category
         )
     }
     if (dose.perKg && (weightKg == null || weightKg <= 0.0)) {
         return DoseCalc(
-            "Enter weight or age",
-            "A per-kg dose needs the patient's weight (preferred), or an age for a stored age band / estimated weight range.",
-            "Dose = amount per kg × weight.",
-            dose.needsReview,
-            prn = dose.prn
+            headline = "Enter weight or age",
+            detail = "A per-kg dose needs the patient's weight (preferred), or an age for a stored age band / estimated weight range.",
+            formula = "Dose = amount per kg × weight.",
+            needsReview = dose.needsReview,
+            rows = listOf("Status" to dose.category.label, "Stored" to storedText),
+            warnings = listOf(dose.category.label),
+            prn = dose.prn,
+            category = dose.category
         )
     }
     if (dose.perM2) {
-        return DoseCalc("Stored text only", "BSA-based dosing is shown verbatim; no BSA calculation is performed here.", "No calculation was performed.", dose.needsReview)
+        return DoseCalc(
+            headline = "Stored text only",
+            detail = "${dose.category.label}\nBSA-based dosing is shown verbatim; no BSA calculation is performed here.",
+            formula = "No calculation was performed.",
+            needsReview = dose.needsReview,
+            rows = listOf("Status" to dose.category.label, "Stored" to storedText),
+            warnings = listOf(dose.category.label),
+            prn = dose.prn,
+            category = dose.category
+        )
     }
     fun calc(x: Double): Double = if (dose.perKg) x * weightKg!! else x
     val low = calc(dose.low)
@@ -411,7 +486,8 @@ internal fun calculateStoredDose(dose: StoredDose, weightKg: Double?): DoseCalc 
                 "${doseAmountText(cap.value, cap.unit)} ${cap.kind.label}" + if (applied) " — cap applied" else ""
         )
     }
-    rows.add("Stored" to dose.original.replace("{{", "").replace("}}", ""))
+    rows.add("Status" to dose.category.label)
+    rows.add("Stored" to storedText)
 
     val warnings = ArrayList<String>()
     if (capped) {
@@ -475,6 +551,7 @@ internal fun calculateStoredDose(dose: StoredDose, weightKg: Double?): DoseCalc 
         uncappedPerDay = amountRange(uncapped.perDayLow, uncapped.perDayHigh),
         capped = capped,
         capsApplied = capsApplied.distinct(),
-        prn = dose.prn
+        prn = dose.prn,
+        category = dose.category
     )
 }
