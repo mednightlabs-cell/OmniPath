@@ -205,7 +205,7 @@ class ClinicalDosingLogicTest {
         assertTrue(fill.frequencyLabel.contains("3 divided doses"))
         // 40 mg/kg/day for 20 kg in 3 doses = 800 mg/day, about 267 mg per dose — calculated
         // from weight and frequency, never echoed as "40 mg".
-        val calc = calculateStoredDose(child.parsed, 20.0)
+        val calc = calculateStoredDose(child.parsed.copy(category = DoseValidationCategory.VERIFIED_STRUCTURED), 20.0)
         assertEquals(800.0, calc.perDay!!.low, 0.001)
         assertEquals(800.0 / 3, calc.perDose!!.low, 0.001)
     }
@@ -331,7 +331,7 @@ class ClinicalDosingLogicTest {
         // Age-only: 8 months picks the 3-12 months stored flat dose, no weight needed.
         val picked = selectAgeBandLine(lines, ageInMonths(8.0, "months")!!)!!
         assertEquals(60.0, picked.parsed.low!!, 0.001)
-        val result = calculateWithOptionalAge(picked.parsed, null, 8.0, picked.population, picked.ageBand)
+        val result = calculateWithOptionalAge(picked.parsed.copy(category = DoseValidationCategory.VERIFIED_STRUCTURED), null, 8.0, picked.population, picked.ageBand)
         assertEquals(60.0, result.calc.perDose!!.low, 0.001)
         assertTrue(result.warnings.any { it.contains("stored age band") })
         // Years selector converts; 6-12 years covers a 12-year-old.
@@ -350,7 +350,7 @@ class ClinicalDosingLogicTest {
         }
         // 240 mg q6h = 960 mg/day; for a 12 kg child the 60 mg/kg/day cap is 720 mg/day.
         val older = selectAgeBandLine(lines, 96.0)!!
-        val c = calculateStoredDose(older.parsed, 12.0)
+        val c = calculateStoredDose(older.parsed.copy(category = DoseValidationCategory.VERIFIED_STRUCTURED), 12.0)
         assertEquals(960.0, c.uncappedPerDay!!.low, 0.001)
         assertEquals(720.0, c.perDay!!.low, 0.001)
         assertTrue(c.capped)
@@ -361,6 +361,7 @@ class ClinicalDosingLogicTest {
         // 15 mg/kg q6h at 5 years: median 18.4 kg, estimate 15.64-21.16 kg,
         // per dose about 235-317 mg, capped by 60 mg/kg/day exactly at q6h (no cap bite).
         val dose = parseStoredDoseLine("15mg/kg every 6 hours · Maximum 60mg/kg daily")
+            .copy(category = DoseValidationCategory.VERIFIED_STRUCTURED)
         val result = calculateWithOptionalAge(dose, null, ageInMonths(5.0, "years"), "Child")
         assertNotNull(result.estimatedWeightKg)
         assertEquals(18.4 * 0.85, result.estimatedWeightKg!!.low, 0.001)
@@ -375,6 +376,7 @@ class ClinicalDosingLogicTest {
     @Test
     fun weightPreferredOverAgeAndPlausibilityWarns() {
         val dose = parseStoredDoseLine("15mg/kg every 6 hours")
+            .copy(category = DoseValidationCategory.VERIFIED_STRUCTURED)
         val result = calculateWithOptionalAge(dose, 20.0, ageInMonths(5.0, "years"), "Child")
         assertEquals(300.0, result.calc.perDose!!.low, 0.001)
         assertNull(result.estimatedWeightKg)
@@ -543,5 +545,29 @@ class ClinicalDosingLogicTest {
         assertTrue(summary.contains("Tablet · Oral: 250 mg, 500 mg"))
         assertTrue(summary.contains("Solution for infusion · Intravenous: 5 mg/mL"))
         assertTrue(summary.contains("Cream · Topical: strength not stated"))
+    }
+
+    // v61 R-D1/R-D4: estimated-weight is a calculation — non-verified
+    // categories refuse on weight, age-band and estimated-weight paths alike.
+    @Test
+    fun nonVerifiedCategoriesRefuseAgeAndEstimatedWeightPaths() {
+        val base = parseStoredDoseLine("15mg/kg every 6 hours · Maximum 60mg/kg daily")
+        listOf(
+            DoseValidationCategory.PARSED,
+            DoseValidationCategory.REFERENCE_ONLY,
+            DoseValidationCategory.UNVERIFIED,
+            DoseValidationCategory.INCOMPLETE
+        ).forEach { category ->
+            val dose = base.copy(category = category)
+            val byWeight = calculateWithOptionalAge(dose, 20.0, null, "Child")
+            assertNull(category.storageValue, byWeight.calc.perDose)
+            assertNull(category.storageValue, byWeight.weightUsedKg)
+            val byAge = calculateWithOptionalAge(dose, null, ageInMonths(5.0, "years"), "Child")
+            assertNull(category.storageValue, byAge.estimatedWeightKg)
+            assertNull(category.storageValue, byAge.calc.perDose)
+            assertNull(category.storageValue, byAge.calc.perDay)
+            assertTrue(byAge.calc.rows.none { it.first == "Estimated weight" })
+            assertTrue(byAge.calc.rows.any { it.second == category.label })
+        }
     }
 }
