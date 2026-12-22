@@ -380,6 +380,8 @@ internal fun MtBuildCtx.doseLines(s: PathStep): List<String> {
         if (maximum.isNotBlank() && !mtNorm(sb.toString()).contains(mtNorm(maximum)) &&
             !sb.toString().contains("max", ignoreCase = true)
         ) sb.append("; max ").append(maximum)
+        // v61 Q6/R-D6: category label travels with the dose (display + share).
+        sb.append(" [").append(d.category.label).append("]")
         sb.toString()
     }.distinctBy { mtNorm(it) }.take(4)
 }
