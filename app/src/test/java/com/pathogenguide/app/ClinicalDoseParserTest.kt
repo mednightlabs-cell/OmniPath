@@ -7,6 +7,15 @@ import org.junit.Test
 
 class ClinicalDoseParserTest {
 
+    // v61 R-D1: arithmetic assertions construct a verified_structured dose
+    // explicitly (as named human review would record it); a merely parsed
+    // stored dose must refuse — see the category tests below. Assertions
+    // themselves are unchanged, not weakened.
+    private fun verified(dose: StoredDose): StoredDose =
+        dose.copy(category = DoseValidationCategory.VERIFIED_STRUCTURED)
+
+    private fun verifiedDose(text: String): StoredDose = verified(parseStoredDoseLine(text))
+
     @Test fun parsesSimpleDose() {
         val p = parseStoredDoseLine("250-500mg · every 6 hours")
         assertEquals(StoredDoseKind.RANGE, p.kind)
@@ -19,7 +28,7 @@ class ClinicalDoseParserTest {
         val p = parseStoredDoseLine("1-2.5mg/kg daily · In 1-2 divided doses")
         assertEquals(StoredDoseKind.RANGE, p.kind)
         assertTrue(p.perKg)
-        val c = calculateStoredDose(p, 20.0)
+        val c = calculateStoredDose(verified(p), 20.0)
         // Daily total 20-50 mg split into 1-2 doses: per-dose range widens to 10-50 mg.
         assertEquals("10 mg – 50 mg per dose", c.headline)
         assertTrue(c.rows.any { it.first == "Daily total" && it.second == "20 mg – 50 mg/day" })
@@ -27,7 +36,7 @@ class ClinicalDoseParserTest {
 
     @Test fun appliesMaximumCapAsAnswer() {
         val p = parseStoredDoseLine("20mg/kg maximum 500mg")
-        val c = calculateStoredDose(p, 40.0)
+        val c = calculateStoredDose(verified(p), 40.0)
         assertTrue(c.headline.contains("500 mg"))
         assertTrue(c.headline.contains("capped"))
         assertTrue(c.detail.contains("Uncapped calculation: 800 mg"))
@@ -54,8 +63,8 @@ class ClinicalDoseParserTest {
             assertNull(c.uncappedPerDay)
             assertEquals("", c.unit)
             assertTrue(c.rows.any { it.first == "Stored" && it.second == "12.5mg/kg every 6 hours" })
-            assertTrue(c.rows.any { it.second.contains("Unverified — needs clinical review. No calculation.") })
-            assertTrue(c.warnings.any { it.contains("No calculation") })
+            assertTrue(c.rows.any { it.second == "Unverified — needs clinical review." })
+            assertTrue(c.warnings.any { it == "Unverified — needs clinical review." })
             // No calculated amount (12.5 mg/kg x 10 kg = 125 mg) anywhere in the result.
             assertTrue(!c.headline.contains("125"))
             assertTrue(c.rows.none { it.second.contains("125") })
@@ -81,11 +90,18 @@ class ClinicalDoseParserTest {
         assertNull(c.perDose)
     }
 
-    @Test fun unmarkedDoseStillCalculatesUnchanged() {
-        val c = calculateStoredDose(parseStoredDoseLine("12.5mg/kg every 6 hours"), 10.0)
+    @Test fun unmarkedUnverifiedDoseRefusesVerifiedCalculates() {
+        // No {{ }} marker is not verification: default category is unverified.
+        val refused = calculateStoredDose(parseStoredDoseLine("12.5mg/kg every 6 hours"), 10.0)
+        assertNull(refused.perDose)
+        assertNull(refused.perDay)
+        assertEquals(DoseValidationCategory.UNVERIFIED, refused.category)
+        assertTrue(refused.rows.any { it.second == "Unverified — needs clinical review." })
+        val c = calculateStoredDose(verifiedDose("12.5mg/kg every 6 hours"), 10.0)
         assertEquals("125 mg per dose", c.headline)
         assertEquals(125.0, c.perDose!!.low, 0.001)
         assertTrue(!c.needsReview)
+        assertTrue(c.rows.any { it.first == "Status" && it.second == "Verified structured dose." })
     }
 
     @Test fun bsaDoseIsNotParsedWithoutBsaInput() {
@@ -98,8 +114,11 @@ class ClinicalDoseParserTest {
         val p = parseStoredDoseLine("(consult haematologist)")
         assertEquals(StoredDoseKind.NOT_PARSED, p.kind)
         val c = calculateStoredDose(p, 70.0)
-        assertEquals("Stored text only", c.headline)
+        // Unverified (default category): stored text + label, never a number.
+        assertEquals("Stored text only — not verified for calculation", c.headline)
         assertTrue(c.detail.contains("consult haematologist"))
+        assertTrue(c.rows.any { it.second == "Unverified — needs clinical review." })
+        assertNull(c.perDose)
     }
 
     @Test fun realDataCorpusClassifiesKnownShapes() {
@@ -119,20 +138,20 @@ class ClinicalDoseParserTest {
     @Test fun frequencyRecalculatesDailyTotal() {
         val p = parseStoredDoseLine("250-500mg · every 6 hours")
         assertEquals(4.0, p.frequency!!.dosesPerDayLow!!, 0.001)
-        val c = calculateStoredDose(p, null)
+        val c = calculateStoredDose(verified(p), null)
         assertEquals("250 mg – 500 mg per dose", c.headline)
         assertTrue(c.rows.any { it.first == "Daily total" && it.second == "1 g – 2 g/day" })
         assertTrue(c.rows.any { it.first == "Frequency" && it.second.contains("4 doses/day") })
     }
 
     @Test fun onceDailyIsPerDoseNotUnspecifiedTotal() {
-        val c = calculateStoredDose(parseStoredDoseLine("10mg once daily"), null)
+        val c = calculateStoredDose(verifiedDose("10mg once daily"), null)
         assertEquals("10 mg per dose", c.headline)
         assertTrue(c.rows.any { it.first == "Daily total" && it.second == "10 mg/day" })
     }
 
     @Test fun bareDailyTotalHasNoInventedPerDose() {
-        val c = calculateStoredDose(parseStoredDoseLine("30mg/kg daily"), 10.0)
+        val c = calculateStoredDose(verifiedDose("30mg/kg daily"), 10.0)
         assertEquals("300 mg/day", c.headline)
         assertTrue(c.rows.none { it.first == "Per dose" })
         assertTrue(c.warnings.any { it.contains("daily total") })
@@ -152,13 +171,13 @@ class ClinicalDoseParserTest {
     }
 
     @Test fun maximumInGramsCapsMilligramDose() {
-        val c = calculateStoredDose(parseStoredDoseLine("20mg/kg maximum 1g"), 80.0)
+        val c = calculateStoredDose(verifiedDose("20mg/kg maximum 1g"), 80.0)
         assertTrue(c.headline.contains("1 g"))
         assertTrue(c.headline.contains("capped"))
     }
 
     @Test fun missingFrequencyWarnsInsteadOfInventingDailyTotal() {
-        val c = calculateStoredDose(parseStoredDoseLine("250mg"), null)
+        val c = calculateStoredDose(verifiedDose("250mg"), null)
         assertEquals("250 mg per dose", c.headline)
         assertTrue(c.rows.none { it.first == "Daily total" })
         assertTrue(c.warnings.any { it.contains("Frequency is not stated") })
@@ -166,7 +185,7 @@ class ClinicalDoseParserTest {
 
     @Test fun rangePerKgCalculatesLowerAndUpperFromWeight() {
         val p = parseStoredDoseLine("10-15mg/kg every 6 hours")
-        val c = calculateStoredDose(p, 20.0)
+        val c = calculateStoredDose(verified(p), 20.0)
         // Both ends calculated from weight: 200–300 mg per dose, 800–1,200 mg/day.
         assertEquals("200 mg – 300 mg per dose", c.headline)
         assertEquals(200.0, c.perDose!!.low, 0.001)
@@ -177,13 +196,13 @@ class ClinicalDoseParserTest {
     }
 
     @Test fun perKgWithoutWeightIsNotEchoedAsDose() {
-        val c = calculateStoredDose(parseStoredDoseLine("15mg/kg every 6 hours"), null)
+        val c = calculateStoredDose(verifiedDose("15mg/kg every 6 hours"), null)
         assertEquals("Enter weight or age", c.headline)
         assertNull(c.perDose)
     }
 
     @Test fun changedFrequencyRecalculatesDailyTotal() {
-        val stored = parseStoredDoseLine("250mg every 6 hours")
+        val stored = verifiedDose("250mg every 6 hours")
         assertTrue(calculateStoredDose(stored, null).rows.any { it.second == "1 g/day" })
         val twiceDaily = stored.copy(frequency = DoseFrequency(2.0, 2.0, false, "twice daily (2 doses/day)"))
         val c = calculateStoredDose(twiceDaily, null)
@@ -197,7 +216,7 @@ class ClinicalDoseParserTest {
         // The bug: 1000 mg every 4 hours = 6 g/day under a stated "Maximum 4g daily".
         val p = parseStoredDoseLine("500-1000mg every 4-6 hours · Maximum 4g daily")
         assertEquals(listOf(DoseCap(DoseCapKind.PER_DAY, 4.0, "g")), p.caps)
-        val c = calculateStoredDose(p, null)
+        val c = calculateStoredDose(verified(p), null)
         assertEquals(6000.0, c.uncappedPerDay!!.high!!, 0.001)
         assertEquals(4000.0, c.perDay!!.high!!, 0.001)
         assertTrue(c.capped)
@@ -208,7 +227,7 @@ class ClinicalDoseParserTest {
     }
 
     @Test fun paracetamolFixedQ4hPerDoseFallsToMeetDailyCap() {
-        val c = calculateStoredDose(parseStoredDoseLine("1000mg every 4 hours · Maximum 4g daily"), null)
+        val c = calculateStoredDose(verifiedDose("1000mg every 4 hours · Maximum 4g daily"), null)
         assertEquals(6000.0, c.uncappedPerDay!!.low, 0.001)
         assertEquals(4000.0, c.perDay!!.low, 0.001)
         // Holding q4h, the per-dose amount must fall to 4000/6.
@@ -221,7 +240,7 @@ class ClinicalDoseParserTest {
         // capped 1200 mg/day, per-dose falls 300 -> 200 mg at the same frequency.
         val p = parseStoredDoseLine("15mg/kg every 4 hours · Maximum 60mg/kg daily")
         assertEquals(listOf(DoseCap(DoseCapKind.PER_KG_PER_DAY, 60.0, "mg")), p.caps)
-        val c = calculateStoredDose(p, 20.0)
+        val c = calculateStoredDose(verified(p), 20.0)
         assertEquals(1800.0, c.uncappedPerDay!!.low, 0.001)
         assertEquals(1200.0, c.perDay!!.low, 0.001)
         assertEquals(200.0, c.perDose!!.low, 0.001)
@@ -230,7 +249,7 @@ class ClinicalDoseParserTest {
     }
 
     @Test fun perDoseCapStillCapsPerDoseThenDailyRederives() {
-        val c = calculateStoredDose(parseStoredDoseLine("20mg/kg every 6 hours, maximum 500mg per dose"), 40.0)
+        val c = calculateStoredDose(verifiedDose("20mg/kg every 6 hours, maximum 500mg per dose"), 40.0)
         assertEquals(500.0, c.perDose!!.low, 0.001)
         assertEquals(2000.0, c.perDay!!.low, 0.001)
         assertEquals(3200.0, c.uncappedPerDay!!.low, 0.001)
@@ -243,9 +262,9 @@ class ClinicalDoseParserTest {
     }
 
     @Test fun basisIsExplicitPerDoseVersusPerDay() {
-        val perDose = calculateStoredDose(parseStoredDoseLine("250mg every 8 hours"), null)
+        val perDose = calculateStoredDose(verifiedDose("250mg every 8 hours"), null)
         assertTrue(perDose.rows.any { it.first == "Basis" && it.second.contains("per dose") })
-        val perDay = calculateStoredDose(parseStoredDoseLine("40mg/kg in 3 divided doses"), 20.0)
+        val perDay = calculateStoredDose(verifiedDose("40mg/kg in 3 divided doses"), 20.0)
         assertTrue(perDay.rows.any { it.first == "Basis" && it.second.contains("per-day total") })
         assertEquals(800.0, perDay.perDay!!.low, 0.001)
     }
@@ -253,7 +272,7 @@ class ClinicalDoseParserTest {
     @Test fun prnDailyFigureIsCeilingNotScheduledTotal() {
         val p = parseStoredDoseLine("500-1000mg every 4-6 hours when required · Maximum 4g daily")
         assertTrue(p.prn)
-        val c = calculateStoredDose(p, null)
+        val c = calculateStoredDose(verified(p), null)
         assertTrue(c.prn)
         assertTrue(c.headline.contains("PRN"))
         assertTrue(c.rows.any { it.first == "Max possible in 24 h (PRN)" })
@@ -264,8 +283,67 @@ class ClinicalDoseParserTest {
 
     @Test fun syrupFinalMlFromCalculatedDose() {
         // 15 mg/kg for a 20 kg child = 300 mg; at 50 mg/mL that is 6 mL per dose.
-        val c = calculateStoredDose(parseStoredDoseLine("15mg/kg every 6 hours"), 20.0)
+        val c = calculateStoredDose(verifiedDose("15mg/kg every 6 hours"), 20.0)
         val volume = volumeMlForDose(c.perDose!!, c.unit, 50.0, "mg")!!
         assertEquals(6.0, volume.low, 0.001)
+    }
+
+    // ── v61 R-D1: one test per category ──
+
+    @Test fun onlyVerifiedStructuredCalculates() {
+        val base = parseStoredDoseLine("15mg/kg every 6 hours · Maximum 60mg/kg daily")
+        // Parser classification is not a safety category; default is unverified.
+        assertEquals(StoredDoseKind.PARSED, base.kind)
+        assertEquals(DoseValidationCategory.UNVERIFIED, base.category)
+        DoseValidationCategory.values().forEach { category ->
+            val c = calculateStoredDose(base.copy(category = category), 20.0)
+            assertEquals(category, c.category)
+            assertTrue(c.rows.any { it.first == "Status" && it.second == category.label })
+            assertTrue(c.rows.none { it.second.contains("{{") || it.second.contains("}}") })
+            if (category == DoseValidationCategory.VERIFIED_STRUCTURED) {
+                assertEquals(300.0, c.perDose!!.low, 0.001)
+            } else {
+                // Refusal: stored text + exact §4 label, never a number —
+                // including parsed-with-cap (a cap never promotes, R-D3).
+                assertNull(category.storageValue, c.perDose)
+                assertNull(category.storageValue, c.perDay)
+                assertNull(category.storageValue, c.uncappedPerDose)
+                assertNull(category.storageValue, c.uncappedPerDay)
+                assertTrue(c.rows.any { it.first == "Stored" })
+                assertTrue(c.warnings.any { it == category.label })
+            }
+        }
+    }
+
+    @Test fun categoryLabelsAreExactSection4Text() {
+        assertEquals("Parsed from stored text — not verified. No calculation.",
+            DoseValidationCategory.PARSED.label)
+        assertEquals("Reference only — check source before prescribing.",
+            DoseValidationCategory.REFERENCE_ONLY.label)
+        assertEquals("Unverified — needs clinical review.",
+            DoseValidationCategory.UNVERIFIED.label)
+        assertEquals("Incomplete dosing information.",
+            DoseValidationCategory.INCOMPLETE.label)
+    }
+
+    @Test fun categoryFromStorageNeverPromotesUnknown() {
+        assertEquals(DoseValidationCategory.VERIFIED_STRUCTURED,
+            DoseValidationCategory.fromStorage("verified_structured"))
+        assertEquals(DoseValidationCategory.UNVERIFIED,
+            DoseValidationCategory.fromStorage("verified"))
+        assertEquals(DoseValidationCategory.UNVERIFIED,
+            DoseValidationCategory.fromStorage(null))
+        assertEquals(DoseValidationCategory.UNVERIFIED,
+            DoseValidationCategory.fromStorage(""))
+    }
+
+    @Test fun needsReviewRefusesEvenIfCategoryVerified() {
+        // R-D2 overrides category: a needs-review marker always refuses.
+        val dose = verified(parseStoredDoseLine("{{15mg/kg every 6 hours}}"))
+        val c = calculateStoredDose(dose, 20.0)
+        assertNull(c.perDose)
+        assertNull(c.perDay)
+        assertTrue(c.needsReview)
+        assertEquals(DoseValidationCategory.UNVERIFIED, c.category)
     }
 }
