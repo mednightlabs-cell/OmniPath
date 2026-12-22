@@ -389,6 +389,49 @@ class ClinicalDosingLogicTest {
         assertNull(adult.estimatedWeightKg)
     }
 
+    // v61 Phase 2a (R-D2): needs-review refuses on every caller path.
+    @Test
+    fun needsReviewRefusesWeightAndEstimatedWeightPaths() {
+        val dose = parseStoredDoseLine("{{15mg/kg every 6 hours}}")
+        val byWeight = calculateWithOptionalAge(dose, 20.0, null, "Child")
+        assertNull(byWeight.calc.perDose)
+        assertNull(byWeight.calc.perDay)
+        assertNull(byWeight.weightUsedKg)
+        assertTrue(byWeight.calc.needsReview)
+        // Age-only: no estimated weight is derived or shown for an unverified line.
+        val byAge = calculateWithOptionalAge(dose, null, ageInMonths(5.0, "years"), "Child")
+        assertNull(byAge.estimatedWeightKg)
+        assertNull(byAge.calc.perDose)
+        assertNull(byAge.calc.perDay)
+        assertTrue(byAge.calc.rows.none { it.first == "Estimated weight" })
+        assertTrue(byAge.warnings.none { it.contains("estimated weight range") })
+        assertEquals("Stored text only — needs review", byAge.calc.headline)
+    }
+
+    @Test
+    fun needsReviewSiblingMaximumMarksRegimensItCaps() {
+        val sections = listOf("Dosing" to
+            "• Child · Oral solution (Oral): 1-5 years: 120mg every 6 hours; 6-12 years: 240mg every 6 hours; {{Maximum 60mg/kg daily}}")
+        val lines = parseDrugDoseLines(sections)
+        assertEquals(2, lines.size)
+        lines.forEach { line ->
+            assertTrue(line.parsed.needsReview)
+            assertNull(calculateStoredDose(line.parsed, 12.0).perDay)
+        }
+    }
+
+    @Test
+    fun markerWrappingWholeLineSurvivesPieceSplit() {
+        val sections = listOf("Dosing" to
+            "• {{Child · Oral solution (Oral): 120mg every 6 hours; 240mg every 6 hours}}")
+        val lines = parseDrugDoseLines(sections)
+        assertTrue(lines.isNotEmpty())
+        lines.forEach { line ->
+            assertTrue(line.parsed.needsReview)
+            assertNull(calculateStoredDose(line.parsed, 12.0).perDose)
+        }
+    }
+
     @Test
     fun labelStrengthKeepsPer5MlForm() {
         val c = parseStoredConcentration("250mg per 5mL oral suspension")!!

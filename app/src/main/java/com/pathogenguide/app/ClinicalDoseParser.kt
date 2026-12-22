@@ -130,7 +130,10 @@ private fun normDoseUnit(raw: String): String = when (raw.lowercase(Locale.ROOT)
 }
 
 private fun stripNeedsReview(raw: String): Pair<String, Boolean> {
-    val dotted = raw.contains("{{") && raw.contains("}}")
+    // Either brace alone counts: a marker wrapping a whole stored line is split across
+    // semicolon pieces / prefix-rest pieces upstream, so a piece may carry only "{{" or
+    // only "}}". Requiring both would silently drop the needs-review marking (v61 R-D2).
+    val dotted = raw.contains("{{") || raw.contains("}}")
     return raw.replace("{{", "").replace("}}", "") to dotted
 }
 
@@ -240,13 +243,30 @@ private fun rangeAmountText(lo: Double?, hi: Double?, unit: String): String? {
 }
 
 /**
- * Calculates a stored dose. Order is the fix: (1) weight, (2) derive the full uncapped
+ * Calculates a stored dose. v61 Phase 2a (R-D2): a needs-review dose line is never
+ * calculated — refusal returns the stored text plus its label, never a number. This
+ * check comes first, before kind/weight/BSA handling, so no caller path (weight,
+ * estimated weight from age, manual field edit carrying the marking) can bypass it.
+ * Otherwise, order is the fix: (1) weight, (2) derive the full uncapped
  * schedule from amount + explicit basis + frequency, (3) apply each typed cap to the
  * quantity it limits, re-deriving the rest of the schedule from the capped value.
  * PRN regimens report the daily figure as the maximum possible in 24 h, never as a
  * scheduled total.
  */
 internal fun calculateStoredDose(dose: StoredDose, weightKg: Double?): DoseCalc {
+    if (dose.needsReview) {
+        val storedText = dose.original.replace("{{", "").replace("}}", "")
+        val label = "Unverified — needs clinical review. No calculation."
+        return DoseCalc(
+            headline = "Stored text only — needs review",
+            detail = "$label\nStored: $storedText",
+            formula = "No calculation was performed: this dose line is marked needs-review in the source.",
+            needsReview = true,
+            rows = listOf("Stored" to storedText, "Status" to label),
+            warnings = listOf(label),
+            prn = dose.prn
+        )
+    }
     if (dose.kind == StoredDoseKind.NOT_PARSED || dose.low == null) {
         return DoseCalc(
             "Stored text only",
@@ -408,7 +428,6 @@ internal fun calculateStoredDose(dose: StoredDose, weightKg: Double?): DoseCalc 
             "PRN (when required): this is not a scheduled regimen. The 24-hour figure is the maximum possible if every PRN dose is given at the shortest interval — give only when required and do not exceed the stated maximum."
         )
     }
-    if (dose.needsReview) warnings.add("Needs-review source: this dose line is marked needs-review in the source; the calculated number inherits that marking.")
     if (freq == null && basis == DoseBasis.PER_DOSE) warnings.add("Frequency is not stated in the stored text, so no daily total is calculated. Check the drug page for how often this dose is given.")
     if (freq != null && !freq.known && freq.dailyTotal) warnings.add("The stored amount is a daily total; how it is split into doses is not stated, so no per-dose amount is calculated.")
 
@@ -422,7 +441,6 @@ internal fun calculateStoredDose(dose: StoredDose, weightKg: Double?): DoseCalc 
         rows.forEach { (label, value) -> append(label).append(": ").append(value).append("\n") }
         if (capped && uncappedPerDayText != null) append("Uncapped calculation: ").append(uncappedPerDayText).append("/day.\n")
         else if (capped && uncappedPerDoseText != null) append("Uncapped calculation: ").append(uncappedPerDoseText).append(" per dose.\n")
-        if (dose.needsReview) append("This dose line is marked needs-review in the source; the calculated number inherits that marking.")
     }.trim()
 
     val formula = buildString {

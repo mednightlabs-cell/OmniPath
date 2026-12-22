@@ -38,7 +38,54 @@ class ClinicalDoseParserTest {
         assertTrue(p.needsReview)
         val c = calculateStoredDose(p, 10.0)
         assertTrue(c.needsReview)
-        assertTrue(c.detail.contains("inherits"))
+        assertTrue(c.detail.contains("needs clinical review"))
+    }
+
+    // v61 Phase 2a (R-D2): needs-review text refuses calculation, whatever the inputs.
+    @Test fun needsReviewDoseRefusesCalculation() {
+        val p = parseStoredDoseLine("{{12.5mg/kg every 6 hours}}")
+        listOf(10.0, null).forEach { weight ->
+            val c = calculateStoredDose(p, weight)
+            assertEquals("Stored text only — needs review", c.headline)
+            assertTrue(c.needsReview)
+            assertNull(c.perDose)
+            assertNull(c.perDay)
+            assertNull(c.uncappedPerDose)
+            assertNull(c.uncappedPerDay)
+            assertEquals("", c.unit)
+            assertTrue(c.rows.any { it.first == "Stored" && it.second == "12.5mg/kg every 6 hours" })
+            assertTrue(c.rows.any { it.second.contains("Unverified — needs clinical review. No calculation.") })
+            assertTrue(c.warnings.any { it.contains("No calculation") })
+            // No calculated amount (12.5 mg/kg x 10 kg = 125 mg) anywhere in the result.
+            assertTrue(!c.headline.contains("125"))
+            assertTrue(c.rows.none { it.second.contains("125") })
+        }
+    }
+
+    @Test fun needsReviewFlatDoseWithCapRefusesCalculation() {
+        val c = calculateStoredDose(
+            parseStoredDoseLine("{{500-1000mg every 4-6 hours when required · Maximum 4g daily}}"), null
+        )
+        assertTrue(c.needsReview)
+        assertNull(c.perDose)
+        assertNull(c.perDay)
+        assertTrue(!c.capped)
+        assertTrue(c.capsApplied.isEmpty())
+    }
+
+    @Test fun unbalancedMarkerFragmentStillNeedsReview() {
+        // A marker split across pieces leaves one brace in a piece; it must not be dropped.
+        assertTrue(parseStoredDoseLine("{{15mg/kg every 6 hours").needsReview)
+        assertTrue(parseStoredDoseLine("15mg/kg every 6 hours}}").needsReview)
+        val c = calculateStoredDose(parseStoredDoseLine("{{15mg/kg every 6 hours"), 20.0)
+        assertNull(c.perDose)
+    }
+
+    @Test fun unmarkedDoseStillCalculatesUnchanged() {
+        val c = calculateStoredDose(parseStoredDoseLine("12.5mg/kg every 6 hours"), 10.0)
+        assertEquals("125 mg per dose", c.headline)
+        assertEquals(125.0, c.perDose!!.low, 0.001)
+        assertTrue(!c.needsReview)
     }
 
     @Test fun bsaDoseIsNotParsedWithoutBsaInput() {
