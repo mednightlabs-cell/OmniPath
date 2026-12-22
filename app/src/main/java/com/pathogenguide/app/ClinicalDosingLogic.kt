@@ -307,6 +307,8 @@ internal data class DrugDoseLine(
     val ageBand: AgeBand? = null
 ) {
     val computable: Boolean get() = parsed.kind != StoredDoseKind.NOT_PARSED && parsed.low != null
+    /** v61 R-D1 safety category (default UNVERIFIED; parser success never promotes). */
+    val category: DoseValidationCategory get() = parsed.category
     /** Dose unit as offered in the unit dropdown, e.g. "mg" or "mg/kg"; blank if not parsed. */
     val unitLabel: String
         get() = if (!computable || parsed.unit.isBlank()) "" else parsed.unit + if (parsed.perKg) "/kg" else ""
@@ -858,9 +860,11 @@ internal fun calculateWithOptionalAge(
             "Age ${ageLabel(ageMonths)} is outside this regimen's stored age band (${storedAgeBand.label}) — select the regimen for the patient's age."
         )
     }
-    // v61 R-D2: needs-review refuses before weight/estimated-weight handling, so an
-    // age-derived estimate is never derived or displayed for an unverified line.
-    if (dose.needsReview) {
+    // v61 R-D2 + R-D1: needs-review, and every category other than
+    // verified_structured, refuses before weight/estimated-weight handling, so
+    // an age-derived estimate (R-D4: itself a calculation) is never derived
+    // or displayed for a dose that may not calculate.
+    if (dose.needsReview || !dose.category.canCalculate) {
         return AgeDoseResult(calculateStoredDose(dose, null), warnings = warnings)
     }
     if (weightKg != null && weightKg > 0) {
@@ -933,7 +937,8 @@ internal fun calculateWithOptionalAge(
         uncappedPerDay = uncappedPerDay,
         capped = capped,
         capsApplied = (calcLow.capsApplied + calcHigh.capsApplied).distinct(),
-        needsReview = true
+        needsReview = true,
+        category = dose.category
     )
     return AgeDoseResult(merged, estimatedWeightKg = estimate, warnings = warnings)
 }
