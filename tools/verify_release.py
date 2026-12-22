@@ -10,6 +10,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import textpack  # noqa: E402
+import clinical_gate  # noqa: E402
 
 ap = argparse.ArgumentParser()
 ap.add_argument('--strict', action='store_true', help='fail instead of skipping when a table is not found')
@@ -175,6 +176,15 @@ try:
     if 'path_node_dose' in tables():
         dose_braces = one("SELECT COUNT(*) FROM path_node_dose WHERE dose_text LIKE '%{{%' OR dose_text LIKE '%}}%' OR COALESCE(frequency_text,'') LIKE '%{{%' OR COALESCE(duration_text,'') LIKE '%{{%'")
         check('no raw review braces in dose text', dose_braces == 0, f'{dose_braces} rows')
+
+    # ───── v61 D1: clinical validation gate ─────
+    if {'clinical_review', 'dose_validation'}.issubset(tables()):
+        cg_problems, cg_counts = clinical_gate.validate_clinical_gate(con)
+        check('clinical validation gate (review rows, dose_keys, provenance)',
+              not cg_problems, '; '.join(cg_problems) or
+              f"review {cg_counts['review_by_status']}, doses {cg_counts['dose_by_category']}")
+    else:
+        skip('clinical validation gate', 'clinical_review/dose_validation tables missing')
 
     # ───── report ─────
     print('\n'.join(notes))
