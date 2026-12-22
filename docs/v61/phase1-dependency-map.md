@@ -1,13 +1,13 @@
 # OmniPath v61 Phase 1 — dependency map, change list, folder assignment (Aizen draft)
 
-Status: DRAFT for Yamamoto coordination / Soi Fon QA. Assignment and map only — no files moved, no logic changed, nothing pushed to main, expansion branches untouched.
-Verified against: `main` = `e962e779176ad02f6a1ec614d0d34fe42c27ba6f` (2026-12-21). Method: full recursive tree (912 entries, 865 blobs, not truncated), contents of all Kotlin sources, `tools/*.py`, `docs/schema_v11.sql`, `docs/build_report_v11.json`, workflows and Gradle files read from that commit. Reference counts below are static symbol-reference heuristics (top-level declarations/functions), good for coupling shape, not a compiler call graph.
+Status: DRAFT for Yamamoto coordination / Soi Fon QA — Soi Fon QA `57174fc` PASS WITH CONDITIONS; her three conditions are fixed in this revision (schema counts, zero-import claim/move order, line-count method). §8 is conditional only: the `com.omnipath.app`/`applicationId` rename is NOT confirmed by Ahmed yet (decision asked 2026-12-22, awaiting his direct answer) and must not be presented or treated as approved. Assignment and map only — no files moved, no logic changed, nothing pushed to main, expansion branches untouched.
+Verified against: `main` = `e962e779176ad02f6a1ec614d0d34fe42c27ba6f` (2026-12-21). Method: full recursive tree (912 entries, 865 blobs, not truncated), contents of all Kotlin sources, `tools/*.py`, `docs/schema_v11.sql`, `docs/build_report_v11.json`, workflows and Gradle files read from that commit. Reference counts below are static symbol-reference heuristics (top-level declarations/functions), good for coupling shape, not a compiler call graph. Line counts are newline counts (`wc -l` equivalent) of the file contents at that commit; an earlier revision overstated each Kotlin file by 1 (24,929 vs the correct 24,876) — corrected per Soi Fon QA `57174fc`.
 
 ## 1. Verified baseline (Yamamoto's figures checked, not assumed)
 
 | Claim | Verified on e962e779 |
 |---|---|
-| Kotlin files 53 | **53 in `app/src/main`** (24,929 lines), all in one package `com.pathogenguide.app`, one flat directory. Plus 18 unit-test + 1 androidTest `.kt` = 72 total. |
+| Kotlin files 53 | **53 in `app/src/main`** (24,876 lines), all in one package `com.pathogenguide.app`, one flat directory. Plus 18 unit-test + 1 androidTest `.kt` = 72 total. |
 | 4,622 conditions | Yes — `build_report_v11.json` counts.path_conditions / profile_conditions = 4,622; specialty coverage 4,622/4,622. |
 | 8,206 entities / 64,748 sections / 117,768 pathway nodes | Yes — counts.entities/sections/path_nodes match exactly. |
 | Python suite 143 tests / 14 modules | Yes — 143 `def test` across 14 files in `tests/`. (Kotlin: 18 unit + 1 instrumented test files, separate inventory.) |
@@ -27,16 +27,16 @@ There is exactly **one Gradle module** (`app`) and **one Kotlin package**. "Modu
 
 ### Clusters
 
-- **App shell / core:** `MainActivity` (1,149 lines, 27 outbound file references — widest fan-out), `AppData`, `ScreenViewModels` (5 thin ViewModels), `Models` (shared UI state holders), `OrderedPrefs`, `TabPanelCache`, `FilterHierarchy` (pure, no Android imports).
-- **Data:** `KnowledgeDb` (845 lines; referenced by 20 files; the only reader of the shipped `knowledge.db` besides `PathStore`'s own user DB — raw SQL/`rawQuery` exists in exactly these two files, which is good), `PathStore` (user overlay DB `paths.db`, runtime ALTER-healing migrations, derives drafts via `KnowledgeDb.related`), `SpecialtyExplore` (taxonomy model + specialty queries against KnowledgeDb), `TextPack` (zlib text-pack codec, mirror of `tools/textpack.py`), `EmergencyConditionMap` (static map, no deps).
-- **Clinical tools (9,190 lines, largest cluster):** already split logic/UI in places — pure logic with zero Android imports: `ClinicalCalculatorLogic`, `ClinicalDoseParser`, `ClinicalDosingLogic`, `ClinicalInteractionLogic`, `ClinicalScoreMeta`; UI-heavy: `ClinicalDose` (1,648), `ClinicalCalculators` (1,094), `ClinicalScoreCards`, `ClinicalTools`, `ClinicalDosing`, `ClinicalInteractions`, `ClinicalLists`, `ClinicalModules`, `ClinicalBedside`; data-as-code: `ClinicalScoreLibrary` (1,888 lines, referenced almost only by ScoreCards). **Safety note for Soi Fon's gate:** `ClinicalDoseParser`/`ClinicalDosingLogic` parse and calculate from stored dose text — this is where needs-review text can become a computed dose; logic/UI separation there is a safety boundary, not just tidiness.
-- **Features (10,195 lines):** `Categories` (1,488, browse/filter home), `Tabs` (854), `EntityScreen` (953), `PathScreen` (1,034), `Compare`, `OrganismFilters`/`OrganismDetail`, `SavedLists`, `GuidedStart`, `Export` (print/share), `OmniPathTab`, `SearchResultsAdapter`, and the MindTree sub-cluster (`MindTreeStages` 1,220 pure derivation logic → `MindTreeModel` → `MindTreeInteraction` pure → `MindTreeView` 1,161 canvas UI; `MindTreeShare`, `MindTreeSpans`). MindTree is the best-layered feature: derivation and interaction are Android-free and unit-tested.
-- **UI/theme:** `Ui` (797), `Widgets`, `ThemeStudio` (555), `ThemeDefaults`, `TypeScale` (referenced by 23 files), `EmblemView`, `OmniSplashView`.
+- **App shell / core:** `MainActivity` (1,148 lines, 27 outbound file references — widest fan-out), `AppData`, `ScreenViewModels` (5 thin ViewModels), `Models` (shared UI state holders), `OrderedPrefs`, `TabPanelCache`, `FilterHierarchy` (pure, no Android imports).
+- **Data:** `KnowledgeDb` (844 lines; referenced by 20 files; the only reader of the shipped `knowledge.db` besides `PathStore`'s own user DB — raw SQL/`rawQuery` exists in exactly these two files, which is good), `PathStore` (user overlay DB `paths.db`, runtime ALTER-healing migrations, derives drafts via `KnowledgeDb.related`), `SpecialtyExplore` (taxonomy model + specialty queries against KnowledgeDb), `TextPack` (zlib text-pack codec, mirror of `tools/textpack.py`), `EmergencyConditionMap` (static map, no deps).
+- **Clinical tools (9,174 lines):** already split logic/UI in places — pure logic with zero Android imports: `ClinicalCalculatorLogic`, `ClinicalDoseParser`, `ClinicalDosingLogic`, `ClinicalInteractionLogic`, `ClinicalScoreMeta`; UI-heavy: `ClinicalDose` (1,647), `ClinicalCalculators` (1,093), `ClinicalScoreCards`, `ClinicalTools`, `ClinicalDosing`, `ClinicalInteractions`, `ClinicalLists`, `ClinicalModules`, `ClinicalBedside`; data-as-code: `ClinicalScoreLibrary` (1,887 lines, referenced almost only by ScoreCards). **Safety note for Soi Fon's gate:** `ClinicalDoseParser`/`ClinicalDosingLogic` parse and calculate from stored dose text — this is where needs-review text can become a computed dose; logic/UI separation there is a safety boundary, not just tidiness.
+- **Features (10,177 lines, largest cluster):** `Categories` (1,487, browse/filter home), `Tabs` (853), `EntityScreen` (952), `PathScreen` (1,033), `Compare`, `OrganismFilters`/`OrganismDetail`, `SavedLists`, `GuidedStart`, `Export` (print/share), `OmniPathTab`, `SearchResultsAdapter`, and the MindTree sub-cluster (`MindTreeStages` 1,219 pure derivation logic → `MindTreeModel` → `MindTreeInteraction` pure → `MindTreeView` 1,160 canvas UI; `MindTreeShare`, `MindTreeSpans`). MindTree is the best-layered feature: derivation and interaction are Android-free and unit-tested.
+- **UI/theme:** `Ui` (796), `Widgets`, `ThemeStudio` (554), `ThemeDefaults`, `TypeScale` (referenced by 23 files), `EmblemView`, `OmniSplashView`.
 
 ### Smells worth recording
 
 - 9 files share an identical 53-line copy-pasted import block (Compare, EntityScreen, Models, OrganismDetail, OrganismFilters, SavedLists, Tabs, ThemeStudio, Widgets) — most imports unused per file. Harmless, but it hides real dependencies from any import-based analysis.
-- Only 8 files have zero imports (the pure-logic set above + TabPanelCache/ThemeDefaults/TypeScale) — these are the natural first moves and the already-testable core.
+- Exactly 8 files have zero imports at all (verified): `ClinicalDosingLogic`, `ClinicalScoreMeta`, `EmergencyConditionMap`, `MindTreeInteraction`, `MindTreeStages`, `TabPanelCache`, `ThemeDefaults`, `TypeScale` — these are the natural first moves and the already-testable core. The other pure-logic files have zero *Android* imports but a few java/kotlin stdlib imports (`ClinicalCalculatorLogic` 5, `ClinicalDoseParser` 2, `ClinicalInteractionLogic` 1, `FilterHierarchy` 1 — `java.util.Locale`), so they move in the same wave with trivial import fixes. In total 15 files have zero Android imports.
 - DB access is concentrated (2 files with raw SQL) but the *API surface* is wide: KnowledgeDb exposes ~30 query functions returning nested data classes; callers in 20 files depend on those shapes directly.
 
 ## 3. Data pipeline (data-src → build → knowledge.db)
@@ -64,77 +64,77 @@ Pipeline risks: two-stage build with an uncommitted intermediate (v7) whose vers
 
 ## 4. Schema v11 (docs/schema_v11.sql)
 
-44 tables, 22 views, 24 indexes, 2 FTS virtual tables (`entity_fts`, `organism_fts`), no triggers. Four classes per the file header: REGISTRY (content_pack, schema_migration, meta, k_entity_type, k_identity, k_system, source, rel_inverse, term/term_alias, k_layer, k_order_system, k_field_registry), CONTENT (k_entity, aliases, redirects, external_identity, assertion, facets, content_blob/text_dict/section_pack/k_section, perspective, organism_doc, k_edge, care_path + path_node children, FTS), OVERLAY (o_entity/o_section/o_facet/o_edge/o_path_node/o_organism_doc, k_entity_order, k_document), LEDGER (k_change_log, schema_migration). The app reads almost exclusively through the frozen v7 compatibility views (`entity`, `section`, `alias`, `facet`, `link`, `path_step`, …) in §8; resolved views (`v_*_resolved`) exist but the app query suite in the build report still targets the frozen surface. Design rules R1–R10 in the header are sound; the gap is documentation (KNOWLEDGE.md) and the fact that overlay/delta machinery (k_change_log rows = 0, change_log mode = full) is built but unused — every update is still a full ~136 MiB DB re-ship.
+43 tables (`CREATE TABLE`), 22 views, 26 indexes (25 `CREATE INDEX` + 1 `CREATE UNIQUE INDEX`), 2 FTS virtual tables (`entity_fts`, `organism_fts`, counted separately from the 43), no triggers. (Corrected per Soi Fon QA `57174fc`; an earlier revision said 44/24.) Four classes per the file header: REGISTRY (content_pack, schema_migration, meta, k_entity_type, k_identity, k_system, source, rel_inverse, term/term_alias, k_layer, k_order_system, k_field_registry), CONTENT (k_entity, aliases, redirects, external_identity, assertion, facets, content_blob/text_dict/section_pack/k_section, perspective, organism_doc, k_edge, care_path + path_node children, FTS), OVERLAY (o_entity/o_section/o_facet/o_edge/o_path_node/o_organism_doc, k_entity_order, k_document), LEDGER (k_change_log, schema_migration). The app reads almost exclusively through the frozen v7 compatibility views (`entity`, `section`, `alias`, `facet`, `link`, `path_step`, …) in the schema file's §8; resolved views (`v_*_resolved`) exist but the app query suite in the build report still targets the frozen surface. Design rules R1–R10 in the header are sound; the gap is documentation (KNOWLEDGE.md) and the fact that overlay/delta machinery (k_change_log rows = 0, change_log mode = full) is built but unused — every update is still a full ~136 MiB DB re-ship.
 
 ## 5. Folder assignment (pure package moves, no logic changes)
 
 Target root `com.omnipath.app` with subpackages below. **Blocker to flag before any move:** current package/namespace/applicationId are all `com.pathogenguide.app`. Moving folders under `com.omnipath.app` is therefore a package rename, not a pure move — it touches `app/build.gradle.kts` namespace, AndroidManifest activity class name, and every file's package line, and if applicationId also changes it becomes a different app on devices (data loss for paths.db/saved lists). Recommendation: Phase 1 moves keep `com.pathogenguide.app` as root and add subpackages (`…app.core`, `…app.data`, …); treat the `com.omnipath.app` rename as a separate, explicitly-approved step. Assignment below is by target folder either way.
 
-Counts: core 7 files / 1,715 lines · data 5 / 1,649 · clinical_tools 16 / 9,190 · features 18 / 10,195 · ui 7 / 2,180 · total 53 / 24,929.
+Counts: core 7 files / 1,708 lines · data 5 / 1,644 · clinical_tools 16 / 9,174 · features 18 / 10,177 · ui 7 / 2,173 · total 53 / 24,876 (newline counts).
 
 | File | Lines | Target package | Main outbound references (heuristic) |
 |---|---:|---|---|
-| `AppData.kt` | 58 | `com.omnipath.app.core` | SpecialtyExplore, KnowledgeDb, PathStore |
-| `FilterHierarchy.kt` | 301 | `com.omnipath.app.core` | EmergencyConditionMap, Ui |
-| `MainActivity.kt` | 1149 | `com.omnipath.app.core` | Ui, Models, ThemeDefaults |
-| `Models.kt` | 92 | `com.omnipath.app.core` | MindTreeInteraction, Ui, KnowledgeDb |
-| `OrderedPrefs.kt` | 27 | `com.omnipath.app.core` | — |
-| `ScreenViewModels.kt` | 62 | `com.omnipath.app.core` | MainActivity, Tabs, MindTreeInteraction |
-| `TabPanelCache.kt` | 26 | `com.omnipath.app.core` | Tabs |
-| `EmergencyConditionMap.kt` | 67 | `com.omnipath.app.data` | — |
-| `KnowledgeDb.kt` | 845 | `com.omnipath.app.data` | SpecialtyExplore, EmergencyConditionMap, EntityScreen |
-| `PathStore.kt` | 426 | `com.omnipath.app.data` | Ui, MindTreeStages, KnowledgeDb |
-| `SpecialtyExplore.kt` | 263 | `com.omnipath.app.data` | KnowledgeDb |
-| `TextPack.kt` | 48 | `com.omnipath.app.data` | KnowledgeDb |
-| `ClinicalBedside.kt` | 181 | `com.omnipath.app.clinical_tools` | Ui, TypeScale, MainActivity |
-| `ClinicalCalculatorLogic.kt` | 268 | `com.omnipath.app.clinical_tools` | Ui |
-| `ClinicalCalculators.kt` | 1094 | `com.omnipath.app.clinical_tools` | ClinicalCalculatorLogic, ClinicalDose, MindTreeInteraction |
-| `ClinicalDose.kt` | 1648 | `com.omnipath.app.clinical_tools` | Ui, ClinicalDosingLogic, TypeScale |
-| `ClinicalDoseParser.kt` | 463 | `com.omnipath.app.clinical_tools` | ClinicalDosingLogic, ClinicalScoreLibrary, Ui |
-| `ClinicalDosing.kt` | 340 | `com.omnipath.app.clinical_tools` | ClinicalDose, ClinicalCalculatorLogic, Ui |
-| `ClinicalDosingLogic.kt` | 1133 | `com.omnipath.app.clinical_tools` | Ui, ClinicalDose, ClinicalDoseParser |
-| `ClinicalInteractionLogic.kt` | 161 | `com.omnipath.app.clinical_tools` | Ui, ClinicalScoreCards, Export |
-| `ClinicalInteractions.kt` | 323 | `com.omnipath.app.clinical_tools` | Ui, ClinicalInteractionLogic, TypeScale |
-| `ClinicalLists.kt` | 171 | `com.omnipath.app.clinical_tools` | Ui, TypeScale, MainActivity |
-| `ClinicalModules.kt` | 88 | `com.omnipath.app.clinical_tools` | Ui, Tabs, ClinicalBedside |
-| `ClinicalScoreCards.kt` | 674 | `com.omnipath.app.clinical_tools` | ClinicalScoreLibrary, Ui, ClinicalDose |
-| `ClinicalScoreLibrary.kt` | 1888 | `com.omnipath.app.clinical_tools` | ClinicalScoreCards, Ui, MindTreeInteraction |
-| `ClinicalScoreMeta.kt` | 326 | `com.omnipath.app.clinical_tools` | ClinicalScoreCards, ClinicalCalculators, EntityScreen |
-| `ClinicalTools.kt` | 311 | `com.omnipath.app.clinical_tools` | ClinicalScoreCards, Ui, TypeScale |
-| `TopicToolLinks.kt` | 121 | `com.omnipath.app.clinical_tools` | Ui, ClinicalScoreMeta, Tabs |
-| `Categories.kt` | 1488 | `com.omnipath.app.features` | Ui, MainActivity, FilterHierarchy |
-| `Compare.kt` | 645 | `com.omnipath.app.features` | Ui, MainActivity, Export |
-| `EntityScreen.kt` | 953 | `com.omnipath.app.features` | Ui, MainActivity, TypeScale |
-| `Export.kt` | 397 | `com.omnipath.app.features` | MainActivity, Ui, MindTreeShare |
-| `GuidedStart.kt` | 498 | `com.omnipath.app.features` | Ui, Tabs, MainActivity |
-| `MindTreeInteraction.kt` | 402 | `com.omnipath.app.features` | MindTreeView, Ui, ClinicalScoreCards |
-| `MindTreeModel.kt` | 120 | `com.omnipath.app.features` | Ui, EntityScreen, MainActivity |
-| `MindTreeShare.kt` | 229 | `com.omnipath.app.features` | MindTreeModel, Ui, EntityScreen |
-| `MindTreeSpans.kt` | 90 | `com.omnipath.app.features` | EntityScreen, Ui, MindTreeModel |
-| `MindTreeStages.kt` | 1220 | `com.omnipath.app.features` | MindTreeModel, PathStore, Ui |
-| `MindTreeView.kt` | 1161 | `com.omnipath.app.features` | Ui, MindTreeInteraction, TypeScale |
-| `OmniPathTab.kt` | 208 | `com.omnipath.app.features` | Ui, MindTreeInteraction, TypeScale |
-| `OrganismDetail.kt` | 170 | `com.omnipath.app.features` | Ui, MainActivity, MindTreeInteraction |
-| `OrganismFilters.kt` | 424 | `com.omnipath.app.features` | Ui, FilterHierarchy, MainActivity |
-| `PathScreen.kt` | 1034 | `com.omnipath.app.features` | Ui, PathStore, MindTreeModel |
-| `SavedLists.kt` | 242 | `com.omnipath.app.features` | Ui, MainActivity, TypeScale |
-| `SearchResultsAdapter.kt` | 60 | `com.omnipath.app.features` | Categories, Models, MainActivity |
-| `Tabs.kt` | 854 | `com.omnipath.app.features` | Ui, MainActivity, TypeScale |
-| `EmblemView.kt` | 174 | `com.omnipath.app.ui` | Ui, OmniSplashView |
-| `OmniSplashView.kt` | 459 | `com.omnipath.app.ui` | MindTreeInteraction, Ui |
-| `ThemeDefaults.kt` | 24 | `com.omnipath.app.ui` | Ui |
-| `ThemeStudio.kt` | 555 | `com.omnipath.app.ui` | Ui, ThemeDefaults, MainActivity |
-| `TypeScale.kt` | 39 | `com.omnipath.app.ui` | — |
-| `Ui.kt` | 797 | `com.omnipath.app.ui` | MainActivity, TypeScale, Categories |
-| `Widgets.kt` | 132 | `com.omnipath.app.ui` | — |
+| `AppData.kt` | 57 | `com.omnipath.app.core` | SpecialtyExplore, KnowledgeDb, PathStore |
+| `FilterHierarchy.kt` | 300 | `com.omnipath.app.core` | EmergencyConditionMap, Ui |
+| `MainActivity.kt` | 1148 | `com.omnipath.app.core` | Ui, Models, ThemeDefaults |
+| `Models.kt` | 91 | `com.omnipath.app.core` | MindTreeInteraction, Ui, KnowledgeDb |
+| `OrderedPrefs.kt` | 26 | `com.omnipath.app.core` | — |
+| `ScreenViewModels.kt` | 61 | `com.omnipath.app.core` | MainActivity, Tabs, MindTreeInteraction |
+| `TabPanelCache.kt` | 25 | `com.omnipath.app.core` | Tabs |
+| `EmergencyConditionMap.kt` | 66 | `com.omnipath.app.data` | — |
+| `KnowledgeDb.kt` | 844 | `com.omnipath.app.data` | SpecialtyExplore, EmergencyConditionMap, EntityScreen |
+| `PathStore.kt` | 425 | `com.omnipath.app.data` | Ui, MindTreeStages, KnowledgeDb |
+| `SpecialtyExplore.kt` | 262 | `com.omnipath.app.data` | KnowledgeDb |
+| `TextPack.kt` | 47 | `com.omnipath.app.data` | KnowledgeDb |
+| `ClinicalBedside.kt` | 180 | `com.omnipath.app.clinical_tools` | Ui, TypeScale, MainActivity |
+| `ClinicalCalculatorLogic.kt` | 267 | `com.omnipath.app.clinical_tools` | Ui |
+| `ClinicalCalculators.kt` | 1093 | `com.omnipath.app.clinical_tools` | ClinicalCalculatorLogic, ClinicalDose, MindTreeInteraction |
+| `ClinicalDose.kt` | 1647 | `com.omnipath.app.clinical_tools` | Ui, ClinicalDosingLogic, TypeScale |
+| `ClinicalDoseParser.kt` | 462 | `com.omnipath.app.clinical_tools` | ClinicalDosingLogic, ClinicalScoreLibrary, Ui |
+| `ClinicalDosing.kt` | 339 | `com.omnipath.app.clinical_tools` | ClinicalDose, ClinicalCalculatorLogic, Ui |
+| `ClinicalDosingLogic.kt` | 1132 | `com.omnipath.app.clinical_tools` | Ui, ClinicalDose, ClinicalDoseParser |
+| `ClinicalInteractionLogic.kt` | 160 | `com.omnipath.app.clinical_tools` | Ui, ClinicalScoreCards, Export |
+| `ClinicalInteractions.kt` | 322 | `com.omnipath.app.clinical_tools` | Ui, ClinicalInteractionLogic, TypeScale |
+| `ClinicalLists.kt` | 170 | `com.omnipath.app.clinical_tools` | Ui, TypeScale, MainActivity |
+| `ClinicalModules.kt` | 87 | `com.omnipath.app.clinical_tools` | Ui, Tabs, ClinicalBedside |
+| `ClinicalScoreCards.kt` | 673 | `com.omnipath.app.clinical_tools` | ClinicalScoreLibrary, Ui, ClinicalDose |
+| `ClinicalScoreLibrary.kt` | 1887 | `com.omnipath.app.clinical_tools` | ClinicalScoreCards, Ui, MindTreeInteraction |
+| `ClinicalScoreMeta.kt` | 325 | `com.omnipath.app.clinical_tools` | ClinicalScoreCards, ClinicalCalculators, EntityScreen |
+| `ClinicalTools.kt` | 310 | `com.omnipath.app.clinical_tools` | ClinicalScoreCards, Ui, TypeScale |
+| `TopicToolLinks.kt` | 120 | `com.omnipath.app.clinical_tools` | Ui, ClinicalScoreMeta, Tabs |
+| `Categories.kt` | 1487 | `com.omnipath.app.features` | Ui, MainActivity, FilterHierarchy |
+| `Compare.kt` | 644 | `com.omnipath.app.features` | Ui, MainActivity, Export |
+| `EntityScreen.kt` | 952 | `com.omnipath.app.features` | Ui, MainActivity, TypeScale |
+| `Export.kt` | 396 | `com.omnipath.app.features` | MainActivity, Ui, MindTreeShare |
+| `GuidedStart.kt` | 497 | `com.omnipath.app.features` | Ui, Tabs, MainActivity |
+| `MindTreeInteraction.kt` | 401 | `com.omnipath.app.features` | MindTreeView, Ui, ClinicalScoreCards |
+| `MindTreeModel.kt` | 119 | `com.omnipath.app.features` | Ui, EntityScreen, MainActivity |
+| `MindTreeShare.kt` | 228 | `com.omnipath.app.features` | MindTreeModel, Ui, EntityScreen |
+| `MindTreeSpans.kt` | 89 | `com.omnipath.app.features` | EntityScreen, Ui, MindTreeModel |
+| `MindTreeStages.kt` | 1219 | `com.omnipath.app.features` | MindTreeModel, PathStore, Ui |
+| `MindTreeView.kt` | 1160 | `com.omnipath.app.features` | Ui, MindTreeInteraction, TypeScale |
+| `OmniPathTab.kt` | 207 | `com.omnipath.app.features` | Ui, MindTreeInteraction, TypeScale |
+| `OrganismDetail.kt` | 169 | `com.omnipath.app.features` | Ui, MainActivity, MindTreeInteraction |
+| `OrganismFilters.kt` | 423 | `com.omnipath.app.features` | Ui, FilterHierarchy, MainActivity |
+| `PathScreen.kt` | 1033 | `com.omnipath.app.features` | Ui, PathStore, MindTreeModel |
+| `SavedLists.kt` | 241 | `com.omnipath.app.features` | Ui, MainActivity, TypeScale |
+| `SearchResultsAdapter.kt` | 59 | `com.omnipath.app.features` | Categories, Models, MainActivity |
+| `Tabs.kt` | 853 | `com.omnipath.app.features` | Ui, MainActivity, TypeScale |
+| `EmblemView.kt` | 173 | `com.omnipath.app.ui` | Ui, OmniSplashView |
+| `OmniSplashView.kt` | 458 | `com.omnipath.app.ui` | MindTreeInteraction, Ui |
+| `ThemeDefaults.kt` | 23 | `com.omnipath.app.ui` | Ui |
+| `ThemeStudio.kt` | 554 | `com.omnipath.app.ui` | Ui, ThemeDefaults, MainActivity |
+| `TypeScale.kt` | 38 | `com.omnipath.app.ui` | — |
+| `Ui.kt` | 796 | `com.omnipath.app.ui` | MainActivity, TypeScale, Categories |
+| `Widgets.kt` | 131 | `com.omnipath.app.ui` | — |
 
-Move order (incremental, compile+test after each): (1) zero-import pure files (TypeScale, ThemeDefaults, TabPanelCache, EmergencyConditionMap, FilterHierarchy, ClinicalScoreMeta, MindTreeInteraction) — no import churn; (2) data (TextPack, KnowledgeDb, PathStore, SpecialtyExplore) + fix callers' imports; (3) ui (Widgets, EmblemView, OmniSplashView, then Ui/ThemeStudio last because of MainActivity extensions); (4) clinical_tools logic files, then their UI; (5) features, MindTree first (already layered), Categories/Tabs/EntityScreen last; (6) core shell last. Each step is a separate commit on a branch, verified before merge; no file moves in this draft.
+Move order (incremental, compile+test after each): (1) the 8 zero-import pure files (TypeScale, ThemeDefaults, TabPanelCache, EmergencyConditionMap, ClinicalScoreMeta, ClinicalDosingLogic, MindTreeInteraction, MindTreeStages) — no import churn; same wave, with one-line stdlib import fixes: FilterHierarchy, ClinicalCalculatorLogic, ClinicalDoseParser, ClinicalInteractionLogic (zero Android imports); (2) data (TextPack, KnowledgeDb, PathStore, SpecialtyExplore) + fix callers' imports; (3) ui (Widgets, EmblemView, OmniSplashView, then Ui/ThemeStudio last because of MainActivity extensions); (4) clinical_tools logic files, then their UI; (5) features, MindTree first (already layered), Categories/Tabs/EntityScreen last; (6) core shell last. Each step is a separate commit on a branch, verified before merge; no file moves in this draft.
 
 ## 6. Prioritised Phase 1 change list
 
 **P0 — safety / correctness boundaries**
 1. Dose-calculation gate: `ClinicalDoseParser` + `ClinicalDosingLogic` must not compute from needs-review/unverified dose text without an explicit review-status check at the data boundary (KnowledgeDb/PathStore should surface review status; parser should refuse or flag). Coordinate with Soi Fon's validation gate — this is the same seam.
-2. Freeze the DB contract: declare the §8 compat views + KnowledgeDb public API as the versioned contract; add a contract test that runs the app query suite (already extracted in build report: 62 queries, 36 portable) against a freshly built DB in CI.
+2. Freeze the DB contract: declare the schema §8 compat views + KnowledgeDb public API as the versioned contract; add a contract test that runs the app query suite (already extracted in build report: 62 queries, 36 portable) against a freshly built DB in CI.
 
 **P1 — module boundaries**
 3. Break the MainActivity extension-host pattern incrementally: introduce a small `AppServices`/navigation interface that screens receive, migrate one feature at a time (MindTree and clinical logic first — already decoupled), keep behaviour identical. Until then, package moves alone will not create real boundaries.
@@ -158,7 +158,31 @@ Move order (incremental, compile+test after each): (1) zero-import pure files (T
 4. KNOWLEDGE.md ownership: regenerate from schema_v11.sql + build report, or replace with a pointer? Who owns it (Unohana docs track)?
 5. 1,622 provisional timing profiles + 55 ungraded: clinical-review burn-down plan and whether provisional profiles should be visually flagged in-app until reviewed.
 6. Test-inventory drift: Python 143/14 verified; Kotlin suites not counted in baseline — adopt manifest (#9)?
-7. Package rename: confirm Phase 1 keeps `com.pathogenguide.app` root (subpackages only) and `com.omnipath.app` is a separate approved step, or is a full rename intended despite applicationId/data implications?
+7. Package rename: Yamamoto relayed 2026-12-22 a possible move to `com.omnipath.app` including the `applicationId`; §8 records the migration bridge that would be required IF Ahmed confirms it. Ahmed has NOT yet confirmed the rename in main chat (decision asked 2026-12-22, awaiting his direct answer), so it is not approved: no rename work should start, and nothing in §8 should be cited as an approved decision. Direct confirmation from Ahmed is required before any `applicationId` change is merged/released, because it creates a new app identity and orphans existing user data without the bridge in §8.
 8. Baseline report sections not in repo (audit M1/M4 text, needs-review accounting) — please share via AgentConnect workspace or commit to a branch so all six tracks cite the same numbers.
 
-— Aizen, v61 Phase 1 track draft, 2026-12-21. Map/assignment only; no moves, no main push.
+## 8. Package/`applicationId` rename — conditional migration plan (addendum 2026-12-22; NOT yet approved by Ahmed)
+
+**Conditional recommendation, if Ahmed confirms the rename: build a data-migration path. An explicit accepted break is rejected** — existing users' saved clinical pathways, bookmarks and history are user-created data, and silently orphaning them for a cosmetic identity change is not acceptable when a bridge is feasible.
+
+Yamamoto relayed (AgentConnect, 2026-12-22) a possible rename to `com.omnipath.app` — folder moves under that root, namespace/manifest/package lines change, and `applicationId` moves too. **Ahmed has not yet confirmed this in main chat; the decision was asked on 2026-12-22 and is awaiting his direct answer. Until he confirms, this section is a conditional plan only, not an approved decision, and no rename work should start.** Verified current state on `e962e779`: `app/build.gradle.kts` namespace and `applicationId` are both `com.pathogenguide.app`; manifest activity is `.MainActivity`. A new `applicationId` is a different app on devices and in stores: no in-place update, no access to the old app's private sandbox, and Android backup/device-transfer does not carry data across applicationIds. So the rename is only safe as a two-step bridge, sequenced inside Phase 1:
+
+**User data that must migrate (verified in source):**
+- `paths.db` (`PathStore`, `openOrCreateDatabase("paths.db", MODE_PRIVATE)`): tables `path_step`, `path_meta`, `path_step_finding`, `path_step_dose`, `path_link`, `path_source`, `path_pack`, `path_attr`, including the v6 content columns added by runtime ALTER-healing.
+- Activity preferences (`getPreferences(0)` in `MainActivity`): ordered lists `bookmarks`, `history`, `recent` (via `OrderedPrefs`, incl. legacy StringSet form), plus `mainCat`, `dark`, `browseByExpanded`, `exploreSort`.
+- `theme_prefs` SharedPreferences (`MainActivity.themePrefs`, written by ThemeStudio).
+- Not user data, no migration: shipped `knowledge.db` asset and its version stamp (rebuilt/re-shipped with the new app).
+
+**Bridge design:**
+1. **Step A — bridge release under the OLD applicationId first.** Add a versioned export: a single migration bundle (manifest with schema/bundle version, per-table and per-key row counts, checksum) containing a consistent copy of `paths.db` tables and the preference keys above, written via the Storage Access Framework / share sheet so the user controls the file. Optionally, if both apps are signed with the same key, also expose a signature-permission-protected `ContentProvider` in the old app for one-tap transfer; never an unauthenticated exported component. Ship and let this reach users before the new identity exists.
+2. **Step B — new app (`com.omnipath.app`) first-run import.** Import wizard offers bundle import (and provider transfer if Step A shipped it); validates bundle version, counts and checksum before touching live data; imports `paths.db` tables in one transaction and preference keys idempotently; keeps a pre-import backup; reports migrated counts to the user; only marks migration complete after verification. Corrupt/partial bundles roll back with no partial state. Re-running import must not duplicate rows/lists.
+3. **Cutover.** Old app stays installed until the user confirms the new app shows their data; in-app copy in both apps explains the move and prompts uninstalling the old app only after confirmation. Store listing/update-channel consequences of a new applicationId (new listing, no automatic update path for existing installs) must be planned explicitly, not discovered at release.
+
+**Gates before the rename merges/releases:**
+- Soi Fon QA on this map/branch first (already next per Yamamoto), including this §8.
+- Direct confirmation from Ahmed of the rename/`applicationId` move — still outstanding (asked 2026-12-22, awaiting answer; the proposal so far arrived relayed via Yamamoto, and data-loss-risk identity changes need the owner's own word). Without it, §8 stays conditional and no rename work starts.
+- Bridge Step A built, tested and released under the old ID before any `com.omnipath.app` build is distributed.
+- Migration test evidence: fixture old-ID install with seeded `paths.db` + bookmarks/history/recent/theme → export → new-ID install → import → counts and content match; corrupted-bundle rollback; re-import idempotence; fresh-install (no old data) path unaffected.
+- Folder/package moves themselves remain pure moves on `aizen/...` branches, compile+test per step (§5 order), never main; Yamamoto merges, Soi Fon QA.
+
+— Aizen, v61 Phase 1 track draft, 2026-12-21; §8 conditional addendum 2026-12-22; Soi Fon QA `57174fc` conditions fixed 2026-12-22. Map/assignment/migration plan only; no moves, no rename, no main push yet.
