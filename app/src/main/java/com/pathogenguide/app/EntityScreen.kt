@@ -694,6 +694,18 @@ private fun MainActivity.buildEntityPage(id: String, data: EntityPageData, keepY
                 }
             )
             card.content.addView(linkedBody(section.body))
+            // v61 Q6: stored dosing text carries its category label. Drug-page
+            // dosing lines are section text, not dose_validation rows, so they
+            // stay at the default UNVERIFIED until human review records a
+            // verified structured dose — a source tag never promotes them.
+            if (section.heading.startsWith("Dosing", ignoreCase = true)) {
+                card.content.addView(TextView(this).apply {
+                    text = DoseValidationCategory.UNVERIFIED.label
+                    textSize = ts(TypeScale.SP_CAPTION_LG)
+                    setTextColor(muted())
+                    setPadding(0, dp(8), 0, 0)
+                })
+            }
             (card as View).tag = section.heading
             card
         }
@@ -928,7 +940,13 @@ internal fun MainActivity.entityPlainText(k: KnowledgeDb, e: KnowledgeDb.Entity)
         val shown = displayHeadings(e.type, sections.map { it.heading })
         sections.sortedWith(compareBy<KnowledgeDb.Section> { clinicalSectionRank(e.type, it.heading) }).forEach { s ->
             append((shown[s.heading] ?: s.heading).uppercase(Locale.US)).append('\n')
-            append(stripLinks(s.body).trim()).append("\n\n")
+            // v61 R-D6: export/share/print carries the category label with
+            // stored dosing text, and never raw needs-review markers.
+            append(doseDisplayText(stripLinks(s.body)).trim()).append('\n')
+            if (s.heading.startsWith("Dosing", ignoreCase = true)) {
+                append(DoseValidationCategory.UNVERIFIED.label).append('\n')
+            }
+            append('\n')
         }
     }
     val note = k.meta("disclaimer")
