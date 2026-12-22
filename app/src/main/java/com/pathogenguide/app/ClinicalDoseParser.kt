@@ -25,7 +25,7 @@ internal enum class StoredDoseKind { PARSED, RANGE, NOT_PARSED }
  * dose_validation with source/guideline/reviewer); no parser, source tag, cap or
  * UI edit may promote a dose. Unknown stored values fall back to [UNVERIFIED].
  */
-internal enum class DoseValidationCategory(val storageValue: String, val label: String) {
+enum class DoseValidationCategory(val storageValue: String, val label: String) {
     VERIFIED_STRUCTURED("verified_structured", "Verified structured dose."),
     PARSED("parsed", "Parsed from stored text — not verified. No calculation."),
     REFERENCE_ONLY("reference_only", "Reference only — check source before prescribing."),
