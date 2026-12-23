@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Finding 8: state the backup choice explicitly instead of relying on the
+  allowBackup default. No cloud copy of user data: bookmarks/history/theme in
+  shared prefs, user-authored care-path steps in paths.db, and app files stay
+  offline on the device and are excluded from cloud backup. Direct
+  device-to-device transfer still carries them to the user's new device.
+  The packaged knowledge database is never transferred: it is re-copied from
+  the app asset on first run.
+-->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="sharedpref" path="." />
+        <exclude domain="database" path="." />
+        <exclude domain="file" path="." />
+    </cloud-backup>
+    <device-transfer>
+        <include domain="sharedpref" path="." />
+        <include domain="database" path="paths.db" />
+        <include domain="file" path="." />
+    </device-transfer>
+</data-extraction-rules>

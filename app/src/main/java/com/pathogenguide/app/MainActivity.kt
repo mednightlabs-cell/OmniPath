@@ -227,7 +227,10 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         dark = getPreferences(0).getBoolean("dark", false)
         loadTheme()
-        showLoading()
+        // Recreation (process death, theme/font-scale change, multi-window): restore
+        // where the user was instead of replaying the splash and landing on Explore.
+        val restoring = savedInstanceState != null
+        showLoading(skipSplash = restoring)
         lifecycleScope.launch {
             try {
                 appData = loader.data.await()
@@ -241,22 +244,34 @@ class MainActivity : AppCompatActivity() {
                 showLoading("Could not open the knowledge database.")
                 return@launch
             }
-            // Let the splash sequence finish (about 3 s at 1.5×) before the UI replaces it.
-            // Bounded wait: if the splash never draws or advances, the app must still open.
-            kotlinx.coroutines.withTimeoutOrNull(5000) { splashView?.finished?.await() }
-            delay(250)
+            if (!restoring) {
+                // Let the splash sequence finish (about 3 s at 1.5×) before the UI replaces it.
+                // Bounded wait: if the splash never draws or advances, the app must still open.
+                kotlinx.coroutines.withTimeoutOrNull(5000) { splashView?.finished?.await() }
+                delay(250)
+            }
             splashView = null
             restoreUserState()
             buildUi()
             renderHome()
-            maybeShowFirstRunDemo()
-            onTabFirstShown(TAB_EXPLORE)
+            if (restoring && savedInstanceState != null) {
+                restoreInstanceState(savedInstanceState)
+            } else {
+                maybeShowFirstRunDemo()
+                onTabFirstShown(TAB_EXPLORE)
+            }
         }
     }
 
     /** Shown while the assets load, so nothing heavy runs before the first frame. */
-    internal fun showLoading(message: String? = null) {
+    internal fun showLoading(message: String? = null, skipSplash: Boolean = false) {
         refreshPalette()
+        if (message == null && skipSplash) {
+            // Recreation: plain themed placeholder, no splash replay.
+            splashView = null
+            setContentView(FrameLayout(this).apply { setBackgroundColor(bg()) })
+            return
+        }
         if (message == null) {
             val splash = OmniSplashView(this, dark)
             splashView = splash
@@ -300,6 +315,49 @@ class MainActivity : AppCompatActivity() {
         history.addAll(prefs.getOrderedList("history"))
         prefs.getOrderedList("recent").forEach(recent::addLast)
         mainCat = (prefs.getString("mainCat", "CON") ?: "CON").takeIf { it in listOf("CON", "ORG", "DRG") } ?: "CON"
+    }
+
+    /**
+     * Finding 2: survive activity recreation (process death, theme/font-scale
+     * change, multi-window resize). Saves navigation + search + compare state;
+     * bookmarks/history/recent/mainCat already persist via restoreUserState().
+     * Tool (calculator/dosing) inputs are NOT saved yet: they live in un-id'd
+     * EditTexts inside the cached Tools panel across the Clinical* screens, so
+     * restoring them needs per-tool state plumbing — tracked as follow-up.
+     */
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putString(STATE_TAB, currentTab)
+        outState.putStringArrayList(STATE_NAV_STACK, ArrayList(navStack))
+        outState.putString(STATE_SEARCH_TEXT, searchText)
+        outState.putInt(STATE_SEARCH_MODE, searchMode)
+        outState.putString(STATE_SEARCH_SCOPE, searchScope)
+        outState.putString(STATE_COMPARE_SCOPE, compareScope)
+        outState.putStringArrayList(STATE_SYMPTOM_TERMS, ArrayList(symptomTerms))
+        outState.putStringArrayList(STATE_SELECTED_COMPARE, ArrayList(selectedCompare))
+    }
+
+    /** Applies [onSaveInstanceState] after buildUi()/renderHome() have run. */
+    private fun restoreInstanceState(state: Bundle) {
+        searchText = state.getString(STATE_SEARCH_TEXT) ?: ""
+        searchMode = state.getInt(STATE_SEARCH_MODE, 0).takeIf { it in 0..2 } ?: 0
+        searchScope = state.getString(STATE_SEARCH_SCOPE) ?: "ALL"
+        compareScope = state.getString(STATE_COMPARE_SCOPE) ?: "CON"
+        symptomTerms.clear()
+        state.getStringArrayList(STATE_SYMPTOM_TERMS)?.let { symptomTerms.addAll(it) }
+        selectedCompare.clear()
+        state.getStringArrayList(STATE_SELECTED_COMPARE)?.let { selectedCompare.addAll(it.take(6)) }
+        navStack.clear()
+        state.getStringArrayList(STATE_NAV_STACK)?.let { navStack.addAll(it.takeLast(60)) }
+        val tab = state.getString(STATE_TAB)?.takeIf {
+            it in listOf(TAB_EXPLORE, TAB_SEARCH, TAB_COMPARE, TAB_TOOLS, TAB_OPTIONS)
+        } ?: TAB_EXPLORE
+        if (tab != TAB_EXPLORE) selectTab(tab) else {
+            renderNav()
+            onTabFirstShown(TAB_EXPLORE)
+        }
+        // Reopen the entity the user was reading, on top of the restored tab.
+        if (navStack.isNotEmpty()) renderEntity(false)
     }
 
     @Deprecated("Deprecated in Java")
@@ -1070,6 +1128,14 @@ class MainActivity : AppCompatActivity() {
     internal var entityScroll: ScrollView? = null
 
     private companion object {
+        const val STATE_TAB = "state_tab"
+        const val STATE_NAV_STACK = "state_nav_stack"
+        const val STATE_SEARCH_TEXT = "state_search_text"
+        const val STATE_SEARCH_MODE = "state_search_mode"
+        const val STATE_SEARCH_SCOPE = "state_search_scope"
+        const val STATE_COMPARE_SCOPE = "state_compare_scope"
+        const val STATE_SYMPTOM_TERMS = "state_symptom_terms"
+        const val STATE_SELECTED_COMPARE = "state_selected_compare"
         const val HOME_PAGE_SIZE = 40
         const val HOME_LOAD_AHEAD = 12
         const val SEARCH_DEBOUNCE_MS = 200L
