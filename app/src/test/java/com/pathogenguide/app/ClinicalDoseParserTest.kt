@@ -7,10 +7,11 @@ import org.junit.Test
 
 class ClinicalDoseParserTest {
 
-    // v61 R-D1: arithmetic assertions construct a verified_structured dose
-    // explicitly (as named human review would record it); a merely parsed
-    // stored dose must refuse — see the category tests below. Assertions
-    // themselves are unchanged, not weakened.
+    // v61 R-D1 + gate adjustment 2026-12-23: arithmetic assertions construct
+    // a verified_structured dose explicitly (as named human review would
+    // record it). Strict refusal applies in review mode only; development
+    // mode (build default) calculates with a warning — both modes are
+    // tested below. Assertions themselves are unchanged, not weakened.
     private fun verified(dose: StoredDose): StoredDose =
         dose.copy(category = DoseValidationCategory.VERIFIED_STRUCTURED)
 
@@ -50,11 +51,11 @@ class ClinicalDoseParserTest {
         assertTrue(c.detail.contains("needs clinical review"))
     }
 
-    // v61 Phase 2a (R-D2): needs-review text refuses calculation, whatever the inputs.
-    @Test fun needsReviewDoseRefusesCalculation() {
+    // Review mode (R-D2): needs-review text refuses calculation, whatever the inputs.
+    @Test fun needsReviewDoseRefusesCalculationInReviewMode() {
         val p = parseStoredDoseLine("{{12.5mg/kg every 6 hours}}")
         listOf(10.0, null).forEach { weight ->
-            val c = calculateStoredDose(p, weight)
+            val c = calculateStoredDose(p, weight, reviewMode = true)
             assertEquals("Stored text only — needs review", c.headline)
             assertTrue(c.needsReview)
             assertNull(c.perDose)
@@ -71,9 +72,10 @@ class ClinicalDoseParserTest {
         }
     }
 
-    @Test fun needsReviewFlatDoseWithCapRefusesCalculation() {
+    @Test fun needsReviewFlatDoseWithCapRefusesCalculationInReviewMode() {
         val c = calculateStoredDose(
-            parseStoredDoseLine("{{500-1000mg every 4-6 hours when required · Maximum 4g daily}}"), null
+            parseStoredDoseLine("{{500-1000mg every 4-6 hours when required · Maximum 4g daily}}"), null,
+            reviewMode = true
         )
         assertTrue(c.needsReview)
         assertNull(c.perDose)
@@ -86,13 +88,13 @@ class ClinicalDoseParserTest {
         // A marker split across pieces leaves one brace in a piece; it must not be dropped.
         assertTrue(parseStoredDoseLine("{{15mg/kg every 6 hours").needsReview)
         assertTrue(parseStoredDoseLine("15mg/kg every 6 hours}}").needsReview)
-        val c = calculateStoredDose(parseStoredDoseLine("{{15mg/kg every 6 hours"), 20.0)
+        val c = calculateStoredDose(parseStoredDoseLine("{{15mg/kg every 6 hours"), 20.0, reviewMode = true)
         assertNull(c.perDose)
     }
 
-    @Test fun unmarkedUnverifiedDoseRefusesVerifiedCalculates() {
+    @Test fun unmarkedUnverifiedDoseRefusesInReviewModeVerifiedCalculates() {
         // No {{ }} marker is not verification: default category is unverified.
-        val refused = calculateStoredDose(parseStoredDoseLine("12.5mg/kg every 6 hours"), 10.0)
+        val refused = calculateStoredDose(parseStoredDoseLine("12.5mg/kg every 6 hours"), 10.0, reviewMode = true)
         assertNull(refused.perDose)
         assertNull(refused.perDay)
         assertEquals(DoseValidationCategory.UNVERIFIED, refused.category)
@@ -113,8 +115,8 @@ class ClinicalDoseParserTest {
     @Test fun proseDoseIsShownVerbatimOnly() {
         val p = parseStoredDoseLine("(consult haematologist)")
         assertEquals(StoredDoseKind.NOT_PARSED, p.kind)
-        val c = calculateStoredDose(p, 70.0)
-        // Unverified (default category): stored text + label, never a number.
+        val c = calculateStoredDose(p, 70.0, reviewMode = true)
+        // Review mode, unverified (default): stored text + label, never a number.
         assertEquals("Stored text only — not verified for calculation", c.headline)
         assertTrue(c.detail.contains("consult haematologist"))
         assertTrue(c.rows.any { it.second == "Unverified — needs clinical review." })
@@ -288,15 +290,15 @@ class ClinicalDoseParserTest {
         assertEquals(6.0, volume.low, 0.001)
     }
 
-    // ── v61 R-D1: one test per category ──
+    // ── v61 R-D1 (review mode): one test per category ──
 
-    @Test fun onlyVerifiedStructuredCalculates() {
+    @Test fun onlyVerifiedStructuredCalculatesInReviewMode() {
         val base = parseStoredDoseLine("15mg/kg every 6 hours · Maximum 60mg/kg daily")
         // Parser classification is not a safety category; default is unverified.
         assertEquals(StoredDoseKind.PARSED, base.kind)
         assertEquals(DoseValidationCategory.UNVERIFIED, base.category)
         DoseValidationCategory.values().forEach { category ->
-            val c = calculateStoredDose(base.copy(category = category), 20.0)
+            val c = calculateStoredDose(base.copy(category = category), 20.0, reviewMode = true)
             assertEquals(category, c.category)
             assertTrue(c.rows.any { it.first == "Status" && it.second == category.label })
             assertTrue(c.rows.none { it.second.contains("{{") || it.second.contains("}}") })
@@ -337,13 +339,66 @@ class ClinicalDoseParserTest {
             DoseValidationCategory.fromStorage(""))
     }
 
-    @Test fun needsReviewRefusesEvenIfCategoryVerified() {
-        // R-D2 overrides category: a needs-review marker always refuses.
+    @Test fun needsReviewRefusesEvenIfCategoryVerifiedInReviewMode() {
+        // R-D2 overrides category in review mode: needs-review always refuses.
         val dose = verified(parseStoredDoseLine("{{15mg/kg every 6 hours}}"))
-        val c = calculateStoredDose(dose, 20.0)
+        val c = calculateStoredDose(dose, 20.0, reviewMode = true)
         assertNull(c.perDose)
         assertNull(c.perDay)
         assertTrue(c.needsReview)
         assertEquals(DoseValidationCategory.UNVERIFIED, c.category)
+    }
+
+    // ── Gate adjustment 2026-12-23: development mode (default) ──
+
+    @Test fun developmentModeIsBuildDefault() {
+        // Strict refusal stays paused until a review-mode build is prompted.
+        assertTrue(!BuildConfig.CLINICAL_REVIEW_MODE)
+    }
+
+    @Test fun developmentModeCalculatesUnverifiedWithWarning() {
+        val c = calculateStoredDose(parseStoredDoseLine("12.5mg/kg every 6 hours"), 10.0)
+        assertEquals("125 mg per dose", c.headline)
+        assertEquals(125.0, c.perDose!!.low, 0.001)
+        assertTrue(c.needsReview)
+        assertEquals(DoseValidationCategory.UNVERIFIED, c.category)
+        assertTrue(c.rows.any { it.first == "Status" && it.second == "Unverified — needs clinical review." })
+        assertTrue(c.warnings.any { it.contains("Development mode — strict clinical gate paused") })
+        assertTrue(c.warnings.any { it.contains("check the source before prescribing") })
+    }
+
+    @Test fun developmentModeCalculatesNeedsReviewWithWarning() {
+        val c = calculateStoredDose(parseStoredDoseLine("{{12.5mg/kg every 6 hours}}"), 10.0)
+        assertEquals(125.0, c.perDose!!.low, 0.001)
+        assertTrue(c.needsReview)
+        assertTrue(c.warnings.any {
+            it.contains("Development mode") && it.contains("marked needs-review")
+        })
+        // Same dose in review mode still refuses (strict gate preserved).
+        assertNull(calculateStoredDose(parseStoredDoseLine("{{12.5mg/kg every 6 hours}}"), 10.0, reviewMode = true).perDose)
+    }
+
+    @Test fun developmentModeCalculatesEveryCategoryWithWarningExceptVerified() {
+        val base = parseStoredDoseLine("15mg/kg every 6 hours · Maximum 60mg/kg daily")
+        DoseValidationCategory.values().forEach { category ->
+            val c = calculateStoredDose(base.copy(category = category), 20.0)
+            assertEquals(category.storageValue, 300.0, c.perDose!!.low, 0.001)
+            assertEquals(category, c.category)
+            if (category == DoseValidationCategory.VERIFIED_STRUCTURED) {
+                assertTrue(c.warnings.none { it.contains("Development mode") })
+                assertTrue(!c.needsReview)
+            } else {
+                assertTrue(category.storageValue,
+                    c.warnings.any { it.contains("Development mode — strict clinical gate paused") })
+                assertTrue(category.storageValue, c.needsReview)
+            }
+        }
+    }
+
+    @Test fun developmentModeProseStillNeverFabricatesNumber() {
+        // Warning-only restoration does not make prose computable.
+        val c = calculateStoredDose(parseStoredDoseLine("(consult haematologist)"), 70.0)
+        assertNull(c.perDose)
+        assertTrue(c.warnings.any { it.contains("Development mode") })
     }
 }
