@@ -852,7 +852,8 @@ internal fun calculateWithOptionalAge(
     weightKg: Double?,
     ageMonths: Double?,
     population: String = "",
-    storedAgeBand: AgeBand? = null
+    storedAgeBand: AgeBand? = null,
+    reviewMode: Boolean = BuildConfig.CLINICAL_REVIEW_MODE
 ): AgeDoseResult {
     val warnings = plausibilityWarnings(ageMonths, weightKg, population).toMutableList()
     if (storedAgeBand != null && ageMonths != null && !storedAgeBand.contains(ageMonths)) {
@@ -860,38 +861,41 @@ internal fun calculateWithOptionalAge(
             "Age ${ageLabel(ageMonths)} is outside this regimen's stored age band (${storedAgeBand.label}) — select the regimen for the patient's age."
         )
     }
-    // v61 R-D2 + R-D1: needs-review, and every category other than
-    // verified_structured, refuses before weight/estimated-weight handling, so
-    // an age-derived estimate (R-D4: itself a calculation) is never derived
-    // or displayed for a dose that may not calculate.
-    if (dose.needsReview || !dose.category.canCalculate) {
-        return AgeDoseResult(calculateStoredDose(dose, null), warnings = warnings)
+    // Review mode only (gate adjustment 2026-12-23): R-D2 + R-D1 refuse
+    // needs-review and every non-verified category before
+    // weight/estimated-weight handling, so an age-derived estimate (R-D4:
+    // itself a calculation) is never derived for a dose that may not
+    // calculate. In development mode (default) weight and estimated-weight
+    // paths calculate with the development-mode warning from
+    // calculateStoredDose.
+    if (reviewMode && (dose.needsReview || !dose.category.canCalculate)) {
+        return AgeDoseResult(calculateStoredDose(dose, null, reviewMode), warnings = warnings)
     }
     if (weightKg != null && weightKg > 0) {
         if (ageMonths != null) warnings.add("Weight entered, so the dose is calculated from the actual weight; age was used only for plausibility/age-band checks.")
-        return AgeDoseResult(calculateStoredDose(dose, weightKg), weightUsedKg = weightKg, warnings = warnings)
+        return AgeDoseResult(calculateStoredDose(dose, weightKg, reviewMode), weightUsedKg = weightKg, warnings = warnings)
     }
     if (!dose.perKg) {
         if (ageMonths != null && storedAgeBand != null && storedAgeBand.contains(ageMonths)) {
             warnings.add("Age ${ageLabel(ageMonths)} falls in the stored age band ${storedAgeBand.label}; this is the stored flat dose for that band — no weight needed, but confirm weight-based maximums on the drug page.")
         }
-        return AgeDoseResult(calculateStoredDose(dose, null), warnings = warnings)
+        return AgeDoseResult(calculateStoredDose(dose, null, reviewMode), warnings = warnings)
     }
     if (ageMonths == null) {
-        return AgeDoseResult(calculateStoredDose(dose, null), warnings = warnings)
+        return AgeDoseResult(calculateStoredDose(dose, null, reviewMode), warnings = warnings)
     }
     val estimate = estimatedWeightRangeKg(ageMonths)
     if (estimate == null) {
         warnings.add("No weight entered and an adult weight is not estimated from age — enter the patient's weight for this per-kg dose.")
-        val calc = calculateStoredDose(dose, null)
+        val calc = calculateStoredDose(dose, null, reviewMode)
         return AgeDoseResult(
             calc.copy(headline = "Enter weight", detail = "A per-kg dose for an adult needs the actual weight; it is not estimated from age."),
             warnings = warnings
         )
     }
     val estHigh = estimate.high ?: estimate.low
-    val calcLow = calculateStoredDose(dose, estimate.low)
-    val calcHigh = calculateStoredDose(dose, estHigh)
+    val calcLow = calculateStoredDose(dose, estimate.low, reviewMode)
+    val calcHigh = calculateStoredDose(dose, estHigh, reviewMode)
     val perDose = mergedRange(calcLow.perDose, calcHigh.perDose)
     val perDay = mergedRange(calcLow.perDay, calcHigh.perDay)
     val uncappedPerDose = mergedRange(calcLow.uncappedPerDose, calcHigh.uncappedPerDose)
