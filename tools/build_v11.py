@@ -43,7 +43,7 @@ SCHEMA_PATH = os.path.join(ROOT, 'docs', 'schema_v11.sql')
 PROFILE_PATH = os.path.join(ROOT, 'data-src', 'condition_profile.txt')
 TAXONOMY_PATH = os.path.join(ROOT, 'data-src', 'specialty_taxonomy.json')
 TAXONOMY_ASSET = os.path.join(ROOT, 'app', 'src', 'main', 'assets', 'specialty_taxonomy.json')
-KB_KT = os.path.join(ROOT, 'app', 'src', 'main', 'java', 'com', 'pathogenguide', 'app', 'KnowledgeDb.kt')
+KB_KT = os.path.join(ROOT, 'app', 'src', 'main', 'java', 'com', 'omnipath', 'app', 'data', 'KnowledgeDb.kt')
 SCHEMA_VERSION = 11
 
 REPORT = {'counts': {}, 'validation': {}, 'sources': {}, 'extension_proofs': {},
