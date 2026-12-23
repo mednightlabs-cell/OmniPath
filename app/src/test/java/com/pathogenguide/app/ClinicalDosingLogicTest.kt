@@ -391,17 +391,17 @@ class ClinicalDosingLogicTest {
         assertNull(adult.estimatedWeightKg)
     }
 
-    // v61 Phase 2a (R-D2): needs-review refuses on every caller path.
+    // Review mode (R-D2): needs-review refuses on every caller path.
     @Test
-    fun needsReviewRefusesWeightAndEstimatedWeightPaths() {
+    fun needsReviewRefusesWeightAndEstimatedWeightPathsInReviewMode() {
         val dose = parseStoredDoseLine("{{15mg/kg every 6 hours}}")
-        val byWeight = calculateWithOptionalAge(dose, 20.0, null, "Child")
+        val byWeight = calculateWithOptionalAge(dose, 20.0, null, "Child", reviewMode = true)
         assertNull(byWeight.calc.perDose)
         assertNull(byWeight.calc.perDay)
         assertNull(byWeight.weightUsedKg)
         assertTrue(byWeight.calc.needsReview)
         // Age-only: no estimated weight is derived or shown for an unverified line.
-        val byAge = calculateWithOptionalAge(dose, null, ageInMonths(5.0, "years"), "Child")
+        val byAge = calculateWithOptionalAge(dose, null, ageInMonths(5.0, "years"), "Child", reviewMode = true)
         assertNull(byAge.estimatedWeightKg)
         assertNull(byAge.calc.perDose)
         assertNull(byAge.calc.perDay)
@@ -418,7 +418,7 @@ class ClinicalDosingLogicTest {
         assertEquals(2, lines.size)
         lines.forEach { line ->
             assertTrue(line.parsed.needsReview)
-            assertNull(calculateStoredDose(line.parsed, 12.0).perDay)
+            assertNull(calculateStoredDose(line.parsed, 12.0, reviewMode = true).perDay)
         }
     }
 
@@ -430,7 +430,7 @@ class ClinicalDosingLogicTest {
         assertTrue(lines.isNotEmpty())
         lines.forEach { line ->
             assertTrue(line.parsed.needsReview)
-            assertNull(calculateStoredDose(line.parsed, 12.0).perDose)
+            assertNull(calculateStoredDose(line.parsed, 12.0, reviewMode = true).perDose)
         }
     }
 
@@ -547,10 +547,10 @@ class ClinicalDosingLogicTest {
         assertTrue(summary.contains("Cream · Topical: strength not stated"))
     }
 
-    // v61 R-D1/R-D4: estimated-weight is a calculation — non-verified
+    // Review mode R-D1/R-D4: estimated-weight is a calculation — non-verified
     // categories refuse on weight, age-band and estimated-weight paths alike.
     @Test
-    fun nonVerifiedCategoriesRefuseAgeAndEstimatedWeightPaths() {
+    fun nonVerifiedCategoriesRefuseAgeAndEstimatedWeightPathsInReviewMode() {
         val base = parseStoredDoseLine("15mg/kg every 6 hours · Maximum 60mg/kg daily")
         listOf(
             DoseValidationCategory.PARSED,
@@ -559,15 +559,46 @@ class ClinicalDosingLogicTest {
             DoseValidationCategory.INCOMPLETE
         ).forEach { category ->
             val dose = base.copy(category = category)
-            val byWeight = calculateWithOptionalAge(dose, 20.0, null, "Child")
+            val byWeight = calculateWithOptionalAge(dose, 20.0, null, "Child", reviewMode = true)
             assertNull(category.storageValue, byWeight.calc.perDose)
             assertNull(category.storageValue, byWeight.weightUsedKg)
-            val byAge = calculateWithOptionalAge(dose, null, ageInMonths(5.0, "years"), "Child")
+            val byAge = calculateWithOptionalAge(dose, null, ageInMonths(5.0, "years"), "Child", reviewMode = true)
             assertNull(category.storageValue, byAge.estimatedWeightKg)
             assertNull(category.storageValue, byAge.calc.perDose)
             assertNull(category.storageValue, byAge.calc.perDay)
             assertTrue(byAge.calc.rows.none { it.first == "Estimated weight" })
             assertTrue(byAge.calc.rows.any { it.second == category.label })
         }
+    }
+
+    // Gate adjustment 2026-12-23: development mode (default) restores
+    // weight and estimated-weight calculation with the warning, including
+    // needs-review doses; review mode above still refuses both paths.
+    @Test
+    fun developmentModeCalculatesWeightAndEstimatedWeightWithWarning() {
+        val dose = parseStoredDoseLine("{{15mg/kg every 6 hours}}")
+        val byWeight = calculateWithOptionalAge(dose, 20.0, null, "Child")
+        assertEquals(300.0, byWeight.calc.perDose!!.low, 0.001)
+        assertEquals(20.0, byWeight.weightUsedKg!!, 0.001)
+        assertTrue(byWeight.calc.needsReview)
+        assertTrue(byWeight.calc.warnings.any {
+            it.contains("Development mode — strict clinical gate paused")
+        })
+        val byAge = calculateWithOptionalAge(dose, null, ageInMonths(5.0, "years"), "Child")
+        assertNotNull(byAge.estimatedWeightKg)
+        assertEquals(15.0 * 18.4 * 0.85, byAge.calc.perDose!!.low, 0.001)
+        assertEquals(15.0 * 18.4 * 1.15, byAge.calc.perDose!!.high!!, 0.001)
+        assertTrue(byAge.calc.rows.any { it.first == "Estimated weight" })
+        assertTrue(byAge.calc.warnings.any { it.contains("Development mode") })
+        assertTrue(byAge.warnings.any { it.contains("Needs-review estimate") })
+    }
+
+    @Test
+    fun developmentModeUnverifiedAgeBandCalculatesWithWarning() {
+        val dose = parseStoredDoseLine("15mg/kg every 6 hours")
+        val byAge = calculateWithOptionalAge(dose, null, ageInMonths(5.0, "years"), "Child")
+        assertNotNull(byAge.calc.perDose)
+        assertTrue(byAge.calc.needsReview)
+        assertTrue(byAge.calc.warnings.any { it.contains("Development mode") })
     }
 }
