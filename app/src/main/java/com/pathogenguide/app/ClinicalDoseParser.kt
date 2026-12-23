@@ -32,7 +32,7 @@ enum class DoseValidationCategory(val storageValue: String, val label: String) {
     UNVERIFIED("unverified", "Unverified — needs clinical review."),
     INCOMPLETE("incomplete", "Incomplete dosing information.");
 
-    /** R-D1: only verified_structured may ever calculate. */
+    /** R-D1 (review mode): only verified_structured may calculate. */
     val canCalculate: Boolean get() = this == VERIFIED_STRUCTURED
 
     companion object {
@@ -279,23 +279,55 @@ private fun rangeAmountText(lo: Double?, hi: Double?, unit: String): String? {
 }
 
 /**
- * Calculates a stored dose. v61 R-D2: a needs-review dose line is never
- * calculated, whatever its category. v61 R-D1: only a verified_structured dose
- * calculates; parsed/reference_only/unverified/incomplete return the stored
- * text plus the exact §4 category label, never a number. Both checks come
- * first, before kind/weight/BSA handling, so no caller path (weight,
- * estimated weight from age, manual field edit) can bypass them.
+ * Warning shown in development mode when a dose that is not
+ * verified_structured (or is marked needs-review) is calculated anyway.
+ * The §4 category label itself is unchanged; this warning states plainly
+ * that the strict gate is paused, so a calculated number is never mistaken
+ * for a verified recommendation.
+ */
+internal fun developmentModeWarning(dose: StoredDose): String? =
+    if (dose.needsReview || !dose.category.canCalculate)
+        "Development mode — strict clinical gate paused: this dose is not verified " +
+            "(${dose.category.label})" +
+            (if (dose.needsReview) " and is marked needs-review in the source" else "") +
+            ". The calculation below is shown for development only; check the source " +
+            "before prescribing. Review mode refuses this calculation."
+    else null
+
+/**
+ * Calculates a stored dose.
+ *
+ * Gate adjustment (2026-12-23, Yamamoto handing Ahmed's instruction):
+ * strict refusal is paused during development. In development mode
+ * ([reviewMode] false, the build default) every parseable dose calculates
+ * as before the gate, with [developmentModeWarning] on any dose that is not
+ * verified_structured or is marked needs-review. In review mode
+ * ([reviewMode] true, build with -PclinicalReviewMode=true) the strict
+ * gate applies exactly as R-D1/R-D2: needs-review never calculates, and
+ * only verified_structured calculates; every other category returns the
+ * stored text plus its exact §4 label, never a number. Both review-mode
+ * checks come first, before kind/weight/BSA handling, so no caller path
+ * (weight, estimated weight from age, manual field edit) can bypass them.
+ * D1 sidecars, dose_validation, labels and the candidate worklist are
+ * unchanged in both modes; no dose is promoted by calculating in
+ * development mode.
+ *
  * Otherwise, order is the fix: (1) weight, (2) derive the full uncapped
  * schedule from amount + explicit basis + frequency, (3) apply each typed cap to the
  * quantity it limits, re-deriving the rest of the schedule from the capped value.
  * PRN regimens report the daily figure as the maximum possible in 24 h, never as a
  * scheduled total.
  */
-internal fun calculateStoredDose(dose: StoredDose, weightKg: Double?): DoseCalc {
+internal fun calculateStoredDose(
+    dose: StoredDose,
+    weightKg: Double?,
+    reviewMode: Boolean = BuildConfig.CLINICAL_REVIEW_MODE
+): DoseCalc {
     val storedText = doseDisplayText(dose.original)
-    // R-D2 first: needs-review refuses regardless of category, before any
-    // weight / estimated-weight handling, so no caller path can bypass it.
-    if (dose.needsReview) {
+    val devWarning = if (reviewMode) null else developmentModeWarning(dose)
+    // Review mode, R-D2 first: needs-review refuses regardless of category,
+    // before any weight / estimated-weight handling.
+    if (reviewMode && dose.needsReview) {
         val label = DoseValidationCategory.UNVERIFIED.label
         return DoseCalc(
             headline = "Stored text only — needs review",
@@ -308,12 +340,11 @@ internal fun calculateStoredDose(dose: StoredDose, weightKg: Double?): DoseCalc 
             category = DoseValidationCategory.UNVERIFIED
         )
     }
-    // R-D1: only verified_structured calculates. Every other category returns
-    // the stored text plus its exact §4 label, never a number. Parser
-    // classification (PARSED/RANGE), a stated cap and source tags do not
-    // promote a dose; since no dose is verified_structured yet, the
-    // calculator currently refuses every stored dose — that is the gate.
-    if (!dose.category.canCalculate) {
+    // Review mode, R-D1: only verified_structured calculates. Every other
+    // category returns the stored text plus its exact §4 label, never a
+    // number. Parser classification (PARSED/RANGE), a stated cap and source
+    // tags do not promote a dose.
+    if (reviewMode && !dose.category.canCalculate) {
         val label = dose.category.label
         return DoseCalc(
             headline = "Stored text only — not verified for calculation",
@@ -334,7 +365,7 @@ internal fun calculateStoredDose(dose: StoredDose, weightKg: Double?): DoseCalc 
             formula = "No calculation was performed because the stored text was classified as ${dose.reason}.",
             needsReview = dose.needsReview,
             rows = listOf("Status" to dose.category.label, "Stored" to storedText),
-            warnings = listOf(dose.category.label),
+            warnings = listOfNotNull(devWarning, dose.category.label),
             prn = dose.prn,
             category = dose.category
         )
@@ -346,7 +377,7 @@ internal fun calculateStoredDose(dose: StoredDose, weightKg: Double?): DoseCalc 
             formula = "Dose = amount per kg × weight.",
             needsReview = dose.needsReview,
             rows = listOf("Status" to dose.category.label, "Stored" to storedText),
-            warnings = listOf(dose.category.label),
+            warnings = listOfNotNull(devWarning, dose.category.label),
             prn = dose.prn,
             category = dose.category
         )
@@ -358,7 +389,7 @@ internal fun calculateStoredDose(dose: StoredDose, weightKg: Double?): DoseCalc 
             formula = "No calculation was performed.",
             needsReview = dose.needsReview,
             rows = listOf("Status" to dose.category.label, "Stored" to storedText),
-            warnings = listOf(dose.category.label),
+            warnings = listOfNotNull(devWarning, dose.category.label),
             prn = dose.prn,
             category = dose.category
         )
@@ -490,6 +521,7 @@ internal fun calculateStoredDose(dose: StoredDose, weightKg: Double?): DoseCalc 
     rows.add("Stored" to storedText)
 
     val warnings = ArrayList<String>()
+    devWarning?.let { warnings.add(it) }
     if (capped) {
         warnings.add(
             "Cap applied (${capsApplied.distinct().joinToString(", ")}): uncapped" +
@@ -541,7 +573,7 @@ internal fun calculateStoredDose(dose: StoredDose, weightKg: Double?): DoseCalc 
         headline = headline,
         detail = detail,
         formula = formula,
-        needsReview = dose.needsReview,
+        needsReview = dose.needsReview || !dose.category.canCalculate,
         rows = rows,
         warnings = warnings,
         perDose = amountRange(perDoseLo, perDoseHi),
