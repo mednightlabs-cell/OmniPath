@@ -255,6 +255,12 @@ private fun MainActivity.detailSectionControls(id: String, cards: List<DetailCar
 internal fun MainActivity.addConnections(body: LinearLayout, e: KnowledgeDb.Entity, data: EntityPageData) {
     val groups = relGroups(e.type).filter { (data.counts[it.first] ?: 0) > 0 }
     if (groups.isEmpty()) return
+    // Phase 4 fix (1): Show all/fewer rebuilds only this card from loaded data,
+    // instead of renderEntity(true) reloading the whole page.
+    val holder = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+    body.addView(holder)
+    fun build() {
+    holder.removeAllViews()
     val card = detailCardContainer("Connections")
     groups.forEach { (rel, label) ->
         val n = data.counts[rel] ?: 0
@@ -273,7 +279,7 @@ internal fun MainActivity.addConnections(body: LinearLayout, e: KnowledgeDb.Enti
         if (n > 24) {
             card.content.addView(textButton(if (expanded) "Show fewer" else "Show all $n") {
                 if (expanded) expandedRel.remove(key) else expandedRel.add(key)
-                renderEntity(true)
+                build()
             })
         }
     }
@@ -283,7 +289,9 @@ internal fun MainActivity.addConnections(body: LinearLayout, e: KnowledgeDb.Enti
         setTextColor(muted())
         setPadding(0, dp(12), 0, 0)
     })
-    body.addView(card)
+    holder.addView(card)
+    }
+    build()
 }
 
 /**
@@ -502,17 +510,46 @@ private fun MainActivity.buildEntityPage(id: String, data: EntityPageData, keepY
     val crumbTitle = typeLabel(e.type).uppercase(Locale.US) + (if (e.system.isNotEmpty()) "  ·  " + systemName(e.system).uppercase(Locale.US) else "")
     top.addView(eyebrow(crumbTitle), LinearLayout.LayoutParams(0, -2, 1f).apply { marginStart = dp(8) })
     val itemKey = if (e.type == "ORG") id.substringAfter(':') else id
+    // Phase 4 fix (1): compare/bookmark update their own icon in place; the page
+    // (and its loaded PathModel) is not rebuilt for an icon change.
     if (e.type != "CLS") {
-        val picked = selectedCompare.contains(itemKey)
-        top.addView(iconAction(if (picked) "✓" else "+", primary(), picked, if (picked) "Remove from comparison" else "Add to comparison") {
-            if (toggleCompare(itemKey)) { onSelectionChanged(); renderEntity(true) }
-        })
+        lateinit var compareBtn: View
+        fun paintCompare() {
+            val picked = selectedCompare.contains(itemKey)
+            (compareBtn as TextView).text = if (picked) "✓" else "+"
+            compareBtn.background = roundedBtn(
+                if (picked) blend(surfaceSoft(), primary(), 0.12f) else cardBg(),
+                if (picked) primary() else lineColor(), 11, if (picked) 2 else 1
+            )
+            compareBtn.contentDescription = if (picked) "Remove from comparison" else "Add to comparison"
+        }
+        compareBtn = iconAction(
+            if (selectedCompare.contains(itemKey)) "✓" else "+", primary(),
+            selectedCompare.contains(itemKey),
+            if (selectedCompare.contains(itemKey)) "Remove from comparison" else "Add to comparison"
+        ) {
+            if (toggleCompare(itemKey)) { onSelectionChanged(); paintCompare() }
+        }
+        top.addView(compareBtn)
     }
-    val saved = bookmarks.contains(itemKey)
-    top.addView(iconAction(if (saved) "★" else "☆", accent(), saved, if (saved) "Remove bookmark" else "Save bookmark") {
+    lateinit var bookmarkBtn: View
+    fun paintBookmark() {
+        val saved = bookmarks.contains(itemKey)
+        (bookmarkBtn as TextView).text = if (saved) "★" else "☆"
+        bookmarkBtn.background = roundedBtn(
+            if (saved) blend(surfaceSoft(), primary(), 0.12f) else cardBg(),
+            if (saved) primary() else lineColor(), 11, if (saved) 2 else 1
+        )
+        bookmarkBtn.contentDescription = if (saved) "Remove bookmark" else "Save bookmark"
+    }
+    bookmarkBtn = iconAction(
+        if (bookmarks.contains(itemKey)) "★" else "☆", accent(), bookmarks.contains(itemKey),
+        if (bookmarks.contains(itemKey)) "Remove bookmark" else "Save bookmark"
+    ) {
         toggleBookmark(itemKey)
-        renderEntity(true)
-    }, LinearLayout.LayoutParams(dp(38), dp(38)).apply { marginStart = dp(6); marginEnd = dp(6) })
+        paintBookmark()
+    }
+    top.addView(bookmarkBtn, LinearLayout.LayoutParams(dp(38), dp(38)).apply { marginStart = dp(6); marginEnd = dp(6) })
     val menuButton = iconAction("⋯", fg(), false, "More options") { }
     menuButton.setOnClickListener { showEntityMenu(menuButton, e) }
     top.addView(menuButton)

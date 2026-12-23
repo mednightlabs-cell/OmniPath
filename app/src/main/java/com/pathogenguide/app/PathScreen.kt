@@ -60,17 +60,20 @@ internal class PathModel(
 internal fun loadPathModel(k: KnowledgeDb, store: PathStore?, e: KnowledgeDb.Entity): PathModel {
     val shipped = k.pathSteps(e.id)
     val local = store?.localSteps(e.id) ?: emptyList()
+    // Batched: one IN query for referenced names and two for drug formulations,
+    // instead of entity() + allSections() (full pack unpack) per referenced drug.
+    val refIds = (shipped + local).mapNotNull { it.refEntityId }.distinct()
+    val foundNames = k.entityNames(refIds)
     val names = HashMap<String, String>()
-    (shipped + local).forEach { s ->
-        s.refEntityId?.let { ref -> if (!names.containsKey(ref)) names[ref] = k.entity(ref)?.name ?: ref }
-    }
+    refIds.forEach { ref -> names[ref] = foundNames[ref] ?: ref }
     val shippedIds = shipped.map { it.id }
-    val drugIds = shipped.mapNotNull { it.refEntityId }.filter { it.startsWith("DRG:") }
+    val drugIds = shipped.mapNotNull { it.refEntityId }.filter { it.startsWith("DRG:") }.distinct()
+    val formulationSections = k.formulationSections(drugIds)
     return PathModel(
         e, shipped, local, names, store?.draftCount(e.id) ?: 0,
         k.pathFindings(shippedIds), k.pathDoses(shippedIds), k.pathSources(shippedIds), k.pathAttrs(shippedIds),
         k.classLabels(drugIds),
-        drugIds.associateWith { parseDrugFormulations(k.allSections(it).map { s -> s.heading to s.body }) }
+        drugIds.associateWith { parseDrugFormulations(formulationSections[it].orEmpty()) }
     )
 }
 
@@ -265,51 +268,60 @@ private fun MainActivity.buildPathWorkbench(model: PathModel) {
  */
 internal fun MainActivity.carePathContent(container: LinearLayout, model: PathModel, rerender: () -> Unit) {
     pathRerender = rerender
+    // Phase 4 fix (1): view-only toggles rebuild this inner container from the
+    // already-loaded model. The host surface, its scroll position and the
+    // PathModel all survive; only edits still go through [rerender] (reload).
+    val content = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+    container.addView(content, LinearLayout.LayoutParams(-1, -2))
+    fun build() {
+        content.removeAllViews()
+        pathToggleRerender = { build() }
 
-    // The two views of the same structured data: per-step summaries (the main view) and the full
-    // tree with every structured detail. The choice is shared across every host of the path.
-    container.addView(segmented(listOf("Summary", "Full tree"), cmpPathView) { i ->
-        cmpPathView = i
-        rerender()
-    }, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(12) })
-
-    // The shipped layer itself is unreviewed derivation: the banner explains its standing even when
-    // the user has no local draft rows yet.
-    val shippedDrafts = model.shipped.count { it.isDraft }
-    if (model.draftN > 0 || shippedDrafts > 0) {
-        container.addView(LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            background = rounded(blend(surfaceSoft(), accent(), 0.08f), accent(), 15)
-            setPadding(dp(15), dp(13), dp(15), dp(13))
-            addView(TextView(this@carePathContent).apply {
-                text = buildString {
-                    append("DRAFT")
-                    val n = model.draftN + shippedDrafts
-                    append(" · $n step${if (n == 1) "" else "s"} not yet reviewed")
-                }
-                textSize = ts(TypeScale.SP_CAPTION)
-                setTypeface(typeface, Typeface.BOLD)
-                setTextColor(accent())
-            })
-            addView(TextView(this@carePathContent).apply {
-                text = "Needs review — confirm against local protocols before clinical use. References are packed at the end of the detail page."
-                textSize = ts(TypeScale.SP_LABEL_LG)
-                setTextColor(fg())
-                setLineSpacing(0f, 1.25f)
-                setPadding(0, dp(6), 0, 0)
-            })
+        // The two views of the same structured data: per-step summaries (the main view) and the full
+        // tree with every structured detail. The choice is shared across every host of the path.
+        content.addView(segmented(listOf("Summary", "Full tree"), cmpPathView) { i ->
+            cmpPathView = i
+            build()
         }, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(12) })
+
+        // The shipped layer itself is unreviewed derivation: the banner explains its standing even when
+        // the user has no local draft rows yet.
+        val shippedDrafts = model.shipped.count { it.isDraft }
+        if (model.draftN > 0 || shippedDrafts > 0) {
+            content.addView(LinearLayout(this).apply {
+                orientation = LinearLayout.VERTICAL
+                background = rounded(blend(surfaceSoft(), accent(), 0.08f), accent(), 15)
+                setPadding(dp(15), dp(13), dp(15), dp(13))
+                addView(TextView(this@carePathContent).apply {
+                    text = buildString {
+                        append("DRAFT")
+                        val n = model.draftN + shippedDrafts
+                        append(" · $n step${if (n == 1) "" else "s"} not yet reviewed")
+                    }
+                    textSize = ts(TypeScale.SP_CAPTION)
+                    setTypeface(typeface, Typeface.BOLD)
+                    setTextColor(accent())
+                })
+                addView(TextView(this@carePathContent).apply {
+                    text = "Needs review — confirm against local protocols before clinical use. References are packed at the end of the detail page."
+                    textSize = ts(TypeScale.SP_LABEL_LG)
+                    setTextColor(fg())
+                    setLineSpacing(0f, 1.25f)
+                    setPadding(0, dp(6), 0, 0)
+                })
+            }, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(12) })
+        }
+
+        if (cmpPathView == 0) renderSummaryList(content, model) else renderTimelineInto(content, model)
+
+        val foot = FlowLayout(this).apply { horizontalGap = dp(7); verticalGap = dp(7) }
+        foot.addView(detailAction("Add phase") { showStepEditor(model, null, null, "phase") })
+        foot.addView(detailAction("Add top-level step") { showStepEditor(model, null, null, "step") })
+        if (model.local.isNotEmpty()) foot.addView(detailAction("Rebuild draft") { confirmRebuild(model) })
+        content.addView(foot, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(6) })
     }
-
-    if (cmpPathView == 0) renderSummaryList(container, model) else renderTimelineInto(container, model)
-
-    val foot = FlowLayout(this).apply { horizontalGap = dp(7); verticalGap = dp(7) }
-    foot.addView(detailAction("Add phase") { showStepEditor(model, null, null, "phase") })
-    foot.addView(detailAction("Add top-level step") { showStepEditor(model, null, null, "step") })
-    if (model.local.isNotEmpty()) foot.addView(detailAction("Rebuild draft") { confirmRebuild(model) })
-    container.addView(foot, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(6) })
+    build()
 }
-
 // ───────────── tree rendering ─────────────
 
 private fun pathKey(step: PathStep): String = if (step.shipped) "s${step.id}" else "l${step.id}"
@@ -481,7 +493,7 @@ private fun MainActivity.summaryGroupRow(g: SummaryGroup): View {
         isFocusable = true
         foreground = selectableOverlay()
         contentDescription = "Open the full tree of the ${g.key} group"
-        setOnClickListener { cmpPathView = 1; pathRerender() }
+        setOnClickListener { cmpPathView = 1; pathToggleRerender() }
     }
     val headRow = LinearLayout(this).apply {
         orientation = LinearLayout.HORIZONTAL
@@ -525,7 +537,7 @@ private fun MainActivity.summaryStepRow(model: PathModel, step: PathStep, depth:
         isFocusable = true
         foreground = selectableOverlay()
         contentDescription = "Open the full detail of ${step.title}"
-        setOnClickListener { cmpPathView = 1; pathCollapsed.clear(); pathRerender() }
+        setOnClickListener { cmpPathView = 1; pathCollapsed.clear(); pathToggleRerender() }
     }
     row.addView(View(this).apply { setBackgroundColor(lineColor()) },
         LinearLayout.LayoutParams(dp(2), -2).apply { topMargin = dp(4); bottomMargin = dp(4) })
@@ -575,7 +587,7 @@ private fun MainActivity.stepRow(step: PathStep, depth: Int, childCount: Int, mo
             if (collapsed) "Expand $childCount sub-step${if (childCount == 1) "" else "s"}" else "Collapse $childCount sub-step${if (childCount == 1) "" else "s"}"
         ) {
             if (pathCollapsed.contains(pathKey(step))) pathCollapsed.remove(pathKey(step)) else pathCollapsed.add(pathKey(step))
-            pathRerender()
+            pathToggleRerender()
         }, LinearLayout.LayoutParams(dp(34), dp(34)).apply { marginEnd = dp(5) })
     }
     headRow.addView(TextView(this).apply {

@@ -119,6 +119,7 @@ internal fun MainActivity.buildOmniPathPanel(): View {
     fun clearMap() {
         loadSeq++
         omniId = null
+        omniPanelForId = null
         title.text = ""
         titleRow.visibility = View.GONE
         input.setText("")
@@ -130,6 +131,7 @@ internal fun MainActivity.buildOmniPathPanel(): View {
         val k = knowledge() ?: return
         val entity = k.entity(id) ?: return
         omniId = entity.id
+        omniPanelForId = entity.id
         title.text = entity.name
         titleRow.visibility = View.VISIBLE
         val seq = ++loadSeq

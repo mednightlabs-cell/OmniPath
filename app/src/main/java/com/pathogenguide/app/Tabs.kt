@@ -178,7 +178,18 @@ private fun MainActivity.panelFor(tab: String): View = when (tab) {
         renderSearchBody()
         panel
     }
-    TAB_COMPARE -> buildOmniPathPanel()
+    // Omni path panel cached like Tools/Settings: rebuilding it reloaded the
+    // PathModel and re-derived mind-tree stages on every tab switch. Reuse while
+    // it still shows the selected condition; a new omniId (openCarePath) rebuilds.
+    TAB_COMPARE -> {
+        val panel = if (omniPanel != null && omniPanelForId == omniId) {
+            omniPanel!!
+        } else {
+            buildOmniPathPanel().also { omniPanel = it; omniPanelForId = omniId }
+        }
+        if (panel.parent !== panelHolder) (panel.parent as? ViewGroup)?.removeView(panel)
+        panel
+    }
     // v56 problem 12: Tools/Settings were rebuilt on every switch (Tools
     // re-inflates the entire scores list; Settings re-draws five page guides),
     // which is what made transitions to/from them lag. Cache them like Search:
@@ -464,7 +475,7 @@ internal fun MainActivity.runSearch(debounce: Boolean) {
     searchJob = lifecycleScope.launch {
         if (debounce) delay(SEARCH_DEBOUNCE)
         val (items, total) = withContext(Dispatchers.IO) {
-            Pair(loadHomePage(db, spec, 0), db.count(spec))
+            loadHomePageWithCount(db, spec)
         }
         if (searchResults !== results) return@launch
         showSearchResults(results, items, total, spec)
