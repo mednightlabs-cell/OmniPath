@@ -19,4 +19,4 @@
 }
 
 # Belt and braces: never strip or rename the ViewModel the app constructs itself.
--keep class com.pathogenguide.app.AppDataViewModel { <init>(android.app.Application); }
+-keep class com.omnipath.app.core.AppDataViewModel { <init>(android.app.Application); }

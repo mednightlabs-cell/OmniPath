@@ -4,11 +4,11 @@ plugins {
 }
 
 android {
-    namespace = "com.pathogenguide.app"
+    namespace = "com.omnipath.app"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.pathogenguide.app"
+        applicationId = "com.omnipath.app"
         minSdk = 24
         targetSdk = 35
         versionCode = 123

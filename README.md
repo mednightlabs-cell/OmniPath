@@ -23,7 +23,7 @@ Content added to fill catalogue gaps remains **needs-review** in structured refe
 
 ## Data and architecture
 
-- Native Kotlin Android app (`com.pathogenguide.app`), with no WebView UI.
+- Native Kotlin Android app (`com.omnipath.app`), with no WebView UI.
 - The app reads a packaged, read-only SQLite knowledge database (`knowledge.db`, schema v11) with FTS5 search.
 - Source data lives in `data-src/`; the database is generated, never edited by hand.
 - User-added care-path steps are stored separately in `paths.db`, so knowledge-database updates do not overwrite them.
