@@ -1,4 +1,4 @@
-# Extending the Omni Path database (schema v10)
+# Extending the Omni Path database (schema v11)
 
 `docs/schema_v11.sql` is the only DDL in the repository. Everything below can be done
 **without editing it** — growth is rows, never migrations. Read §9 of the schema file

@@ -2,7 +2,7 @@
 
 OmniPath is a native Kotlin Android app that brings conditions, drugs, organisms and bedside clinical tools together in one fast, fully offline knowledge graph.
 
-**Current catalogue:** 1,556 conditions · 1,170 drugs · 405 organisms · 691 drug classes · 3,822 linked entities.
+**Current catalogue:** 4,622 conditions · 2,000 drugs · 405 organisms · 1,179 drug classes · 8,206 linked entities.
 
 ## What it does
 
@@ -53,4 +53,4 @@ Open the project in Android Studio, let Gradle sync, then build or run the `app`
 
 ## Status
 
-The v44–v47 catalogue expansion added 966 clinically worthwhile common entries. v48 then audited and normalized the full data structure, rebuilt filtering as contextual hierarchies, and added curated emergency timelines. v49 makes the care path primary with prose behind Reference details, removes filler/raw review markers from rendered text, expands class treatments to ranked specific drugs, completes drug fields, adds References sections, and rebuilds filters as sliding dynamic hierarchies.
+The v44–v47 catalogue expansion added 966 clinically worthwhile common entries. v48 audited and normalized the full data structure, rebuilt filtering as contextual hierarchies, and added curated emergency timelines. v49 made the care path primary with prose behind Reference details. Later releases grew the catalogue to its current size, added specialty Explore with icons and detail pages, split adult/paediatric twins, and flipped the paediatric-emergency branch live (v60). v61 is in progress: a clinical validation gate (only verified structured doses calculate) has landed on main, with documentation/testing, structural, core-functionality and performance lanes following report-first.
