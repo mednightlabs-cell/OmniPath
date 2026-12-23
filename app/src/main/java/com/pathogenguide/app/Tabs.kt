@@ -819,6 +819,21 @@ internal fun MainActivity.buildOptionsPanel(): View {
         setPadding(0, dp(6), 0, 0)
     })
 
+    heading("Move your data / backup")
+    col.addView(menuTitleRow("Export migration bundle", "Bookmarks, history, care paths and theme", "Export") {
+        launchMigrationExport()
+    })
+    col.addView(menuTitleRow("Import migration bundle", "From the previous Omni Path app", "Import") {
+        launchMigrationImport()
+    }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(10) })
+    col.addView(TextView(this).apply {
+        text = "Moving to this app: export a bundle in the previous app, import it here, and keep the previous app installed until you have checked your data."
+        textSize = ts(TypeScale.SP_LABEL)
+        setTextColor(muted())
+        setLineSpacing(0f, 1.25f)
+        setPadding(0, dp(6), 0, 0)
+    })
+
     heading("Guided tour")
     col.addView(menuTitleRow("Guided tour", "5-card introduction", "Replay") {
         showFirstRunDemo(force = true)

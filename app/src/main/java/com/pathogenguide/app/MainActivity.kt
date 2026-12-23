@@ -259,7 +259,9 @@ class MainActivity : AppCompatActivity() {
             if (restoring && savedInstanceState != null) {
                 restoreInstanceState(savedInstanceState)
             } else {
-                maybeShowFirstRunDemo()
+                // Migration import prompt first (once, fresh installs only);
+                // the first-run demo then shows on a later launch.
+                if (!maybeShowMigrationImport()) maybeShowFirstRunDemo()
                 onTabFirstShown(TAB_EXPLORE)
             }
         }
@@ -972,6 +974,7 @@ class MainActivity : AppCompatActivity() {
     @Deprecated("Use Activity Result APIs in future refactors")
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
+        if (handleMigrationActivityResult(requestCode, resultCode, data)) return
         if (requestCode == 9001) {
             try {
                 if (resultCode == RESULT_OK) {
