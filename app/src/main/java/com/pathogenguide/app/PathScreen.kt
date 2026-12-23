@@ -134,7 +134,8 @@ internal fun MainActivity.pathPhaseCell(model: PathModel, phase: PathStep, full:
                         (d.route?.takeIf { it.isNotBlank() }?.let { "$it " } ?: "") + d.doseText.noAdded() +
                         (d.frequencyText?.takeIf { it.isNotBlank() }?.let { ", ${it.noAdded()}" } ?: "") +
                         (d.durationText?.takeIf { it.isNotBlank() }?.let { " — ${it.noAdded()}" } ?: "") +
-                        (d.sourceTag?.takeIf { it.isNotBlank() }?.let { "  ($it)" } ?: ""))
+                        (d.sourceTag?.takeIf { it.isNotBlank() }?.let { "  ($it)" } ?: "") +
+                        "  [" + d.category.label + "]")
                 }
                 // v59: formulations & strengths for the drugs dosed here.
                 ds.mapNotNull { it.agentRef }.distinct().forEach { id ->
@@ -651,6 +652,7 @@ private fun MainActivity.stepRow(step: PathStep, depth: Int, childCount: Int, mo
                 d.frequencyText?.takeIf { it.isNotBlank() }?.let { append(" · ").append(it.noAdded()) }
                 d.durationText?.takeIf { it.isNotBlank() }?.let { append(" · ").append(it.noAdded()) }
                 if (d.maxDaily != null) append(" · max ").append(d.maxDaily).append(" ").append(d.maxUnit.orEmpty())
+                append(" [").append(d.category.label).append("]")
             }
         }
         card.addView(TextView(this).apply {
@@ -1006,6 +1008,7 @@ private fun MainActivity.pathPlainText(model: PathModel): String = buildString {
                     d.frequencyText?.takeIf { it.isNotBlank() }?.let { append(", ").append(it.noAdded()) }
                     d.durationText?.takeIf { it.isNotBlank() }?.let { append(" — ").append(it.noAdded()) }
                     d.sourceTag?.takeIf { it.isNotBlank() }?.let { append("  (").append(it).append(')') }
+                    append("  [").append(d.category.label).append(']')
                     append('\n')
                 }
             }

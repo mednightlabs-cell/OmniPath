@@ -420,10 +420,12 @@ CREATE TABLE path_node_dose(
   max_single     REAL, max_daily REAL, max_unit TEXT,
   source_tag     TEXT,                                 -- display tag ('BNF 80', 'BNFC 2022-2023')
   ord            INTEGER NOT NULL DEFAULT 0,
+  dose_key       TEXT,                                 -- v61 D1: stable key into dose_validation (§18)
   UNIQUE(node_id, ord)
 );
 CREATE INDEX idx_dose_node  ON path_node_dose(node_id);
 CREATE INDEX idx_dose_agent ON path_node_dose(agent_ref);
+CREATE UNIQUE INDEX idx_dose_key ON path_node_dose(dose_key);
 
 CREATE TABLE path_node_source(
   node_id   INTEGER NOT NULL REFERENCES path_node(node_id) ON DELETE CASCADE,
@@ -535,7 +537,7 @@ CREATE VIEW path_step_finding AS
 CREATE VIEW path_step_dose AS
   SELECT dose_id AS id, node_id AS step_id, agent_ref, population, route, dose_text,
          dose_min, dose_max, dose_unit, frequency_text, duration_text,
-         max_single, max_daily, max_unit, source_tag, ord
+         max_single, max_daily, max_unit, source_tag, ord, dose_key
   FROM path_node_dose;
 
 CREATE VIEW path_source AS
@@ -975,3 +977,146 @@ CREATE TABLE k_field_registry(
 --     hashes; built_at lives only in volatile fields excluded from content_hash.
 --     Two builds of the same content MUST produce the same build_id, change_log
 --     and a byte-stable logical dump — the builder asserts this.
+
+-- ─────────────────────── §18 Clinical validation gate (v61 D1) ────────────────
+-- Sidecar review status (design 2026-12-21, D1 approved; Q0 conditions integrated).
+-- Default is unverified: the builder backfills every condition/drug at
+-- needs_review and every dose at unverified, with zero promotions. Scripts may
+-- only demote or flag; only a named human reviewer (never an agent, never the
+-- author) may set verified / verified_structured, with full provenance below.
+-- Q0-1: guideline_published_at is explicit and required for verified rows.
+-- Q0-2: condition verification is separate per population_scope
+--       (adult / paediatric / neonate / pregnancy); verifying one scope or the
+--       adult twin never verifies another. Drugs carry one 'any' row.
+-- Q0-3: renal/hepatic adjustment, formulation, concentration, infusion and
+--       indication-specific dosing are checklist fields; a verified row may
+--       not leave any of them 'not_checked' (use 'not_applicable' explicitly).
+CREATE TABLE clinical_review(
+  entity_id        TEXT NOT NULL REFERENCES k_identity(entity_id),
+  scope            TEXT NOT NULL CHECK(scope IN ('condition','drug')),
+  population_scope TEXT NOT NULL DEFAULT 'any'
+                   CHECK(population_scope IN ('any','adult','paediatric','neonate','pregnancy')),
+  status           TEXT NOT NULL DEFAULT 'needs_review'
+                   CHECK(status IN ('draft','needs_review','in_review',
+                                    'verified','disputed','retired')),
+  author           TEXT,
+  source_id        TEXT REFERENCES source(source_id),
+  guideline        TEXT,
+  guideline_version TEXT,
+  guideline_published_at TEXT,              -- ISO date the guideline was published (Q0-1)
+  locator          TEXT,
+  reviewer         TEXT,                    -- named human; never an agent/bot name
+  reviewed_at      TEXT,
+  next_review_due  TEXT,
+  content_hash     TEXT NOT NULL DEFAULT '',-- hash of current entity content (demotion check)
+  reviewed_hash    TEXT,                    -- content hash the reviewer actually saw
+  renal_adjustment_check   TEXT NOT NULL DEFAULT 'not_checked'
+                   CHECK(renal_adjustment_check IN ('not_checked','checked','not_applicable')),
+  hepatic_adjustment_check TEXT NOT NULL DEFAULT 'not_checked'
+                   CHECK(hepatic_adjustment_check IN ('not_checked','checked','not_applicable')),
+  formulation_check        TEXT NOT NULL DEFAULT 'not_checked'
+                   CHECK(formulation_check IN ('not_checked','checked','not_applicable')),
+  concentration_check      TEXT NOT NULL DEFAULT 'not_checked'
+                   CHECK(concentration_check IN ('not_checked','checked','not_applicable')),
+  infusion_check           TEXT NOT NULL DEFAULT 'not_checked'
+                   CHECK(infusion_check IN ('not_checked','checked','not_applicable')),
+  indication_check         TEXT NOT NULL DEFAULT 'not_checked'
+                   CHECK(indication_check IN ('not_checked','checked','not_applicable')),
+  notes            TEXT NOT NULL DEFAULT '',
+  PRIMARY KEY(entity_id, population_scope),
+  CHECK(scope = 'drug' OR population_scope != 'any'),
+  CHECK(status != 'verified' OR (
+        source_id IS NOT NULL AND guideline IS NOT NULL
+        AND guideline_version IS NOT NULL AND guideline_published_at IS NOT NULL
+        AND locator IS NOT NULL AND author IS NOT NULL AND reviewer IS NOT NULL
+        AND reviewer != author AND reviewed_at IS NOT NULL
+        AND reviewed_hash IS NOT NULL AND reviewed_hash = content_hash
+        AND renal_adjustment_check != 'not_checked'
+        AND hepatic_adjustment_check != 'not_checked'
+        AND formulation_check != 'not_checked'
+        AND concentration_check != 'not_checked'
+        AND infusion_check != 'not_checked'
+        AND indication_check != 'not_checked'
+        AND lower(reviewer) NOT IN ('soi fon','yamamoto','aizen','gin','byakuya','unohana')
+        AND lower(reviewer) NOT LIKE '%bot%'))
+) WITHOUT ROWID;
+CREATE INDEX idx_clinical_review_status ON clinical_review(status, scope, population_scope);
+
+-- Append-only transition history. The initial backfill (creation at
+-- needs_review/unverified) is recorded once in schema_migration
+-- '0002-clinical-validation-gate' plus the build report, not as 66k events;
+-- every transition after creation writes one row here. No UPDATE/DELETE.
+CREATE TABLE clinical_review_event(
+  event_id         TEXT PRIMARY KEY,
+  entity_id        TEXT NOT NULL REFERENCES k_identity(entity_id),
+  population_scope TEXT NOT NULL DEFAULT 'any'
+                   CHECK(population_scope IN ('any','adult','paediatric','neonate','pregnancy')),
+  dose_key         TEXT,
+  from_status      TEXT,
+  to_status        TEXT NOT NULL,
+  actor            TEXT NOT NULL,
+  actor_role       TEXT NOT NULL CHECK(actor_role IN ('human_reviewer','author','qa','script_demote','script_flag')),
+  reason           TEXT NOT NULL,
+  at               TEXT NOT NULL,
+  source_id        TEXT REFERENCES source(source_id),
+  CHECK(actor_role != 'script_demote' OR to_status IN ('needs_review','unverified','incomplete','disputed')),
+  CHECK(actor_role != 'script_flag' OR to_status IN ('needs_review','unverified','incomplete','disputed')),
+  CHECK(to_status NOT IN ('verified','verified_structured') OR actor_role = 'human_reviewer')
+) WITHOUT ROWID;
+CREATE INDEX idx_clinical_event_entity ON clinical_review_event(entity_id, population_scope);
+
+-- One row per dose record. dose_key is deterministic (node_key + ord + content
+-- hash, tools/clinical_gate.py): the design's entity+population+route+text hash
+-- collides on 1,194 existing rows, so node identity is part of the key.
+-- Only verified_structured may ever be calculated (Phase 2a already refuses
+-- needs-review text; category enforcement in the calculator is the next step).
+CREATE TABLE dose_validation(
+  dose_key         TEXT PRIMARY KEY,
+  agent_ref        TEXT REFERENCES k_identity(entity_id),
+  condition_id     TEXT REFERENCES k_identity(entity_id),
+  category         TEXT NOT NULL DEFAULT 'unverified'
+                   CHECK(category IN ('verified_structured','parsed',
+                                      'reference_only','unverified','incomplete')),
+  amount_low REAL, amount_high REAL, unit TEXT,
+  per_kg INTEGER CHECK(per_kg IN (0,1)), per_m2 INTEGER CHECK(per_m2 IN (0,1)),
+  route TEXT, frequency_text TEXT, duration_text TEXT,
+  max_single REAL, max_daily REAL, max_unit TEXT,
+  population TEXT NOT NULL DEFAULT 'any'
+             CHECK(population IN ('any','adult','child','neonate','pregnancy')),
+  author           TEXT,
+  source_id TEXT REFERENCES source(source_id),
+  source_tag TEXT,
+  guideline TEXT, guideline_version TEXT, guideline_published_at TEXT, locator TEXT,
+  reviewer TEXT, reviewed_at TEXT, next_review_due TEXT,
+  content_hash TEXT NOT NULL DEFAULT '',
+  reviewed_hash TEXT,
+  renal_adjustment_check   TEXT NOT NULL DEFAULT 'not_checked'
+                   CHECK(renal_adjustment_check IN ('not_checked','checked','not_applicable')),
+  hepatic_adjustment_check TEXT NOT NULL DEFAULT 'not_checked'
+                   CHECK(hepatic_adjustment_check IN ('not_checked','checked','not_applicable')),
+  formulation_check        TEXT NOT NULL DEFAULT 'not_checked'
+                   CHECK(formulation_check IN ('not_checked','checked','not_applicable')),
+  concentration_check      TEXT NOT NULL DEFAULT 'not_checked'
+                   CHECK(concentration_check IN ('not_checked','checked','not_applicable')),
+  infusion_check           TEXT NOT NULL DEFAULT 'not_checked'
+                   CHECK(infusion_check IN ('not_checked','checked','not_applicable')),
+  indication_check         TEXT NOT NULL DEFAULT 'not_checked'
+                   CHECK(indication_check IN ('not_checked','checked','not_applicable')),
+  CHECK(category != 'verified_structured' OR (
+        amount_low IS NOT NULL AND unit IS NOT NULL AND route IS NOT NULL
+        AND source_id IS NOT NULL AND guideline IS NOT NULL
+        AND guideline_version IS NOT NULL AND guideline_published_at IS NOT NULL
+        AND locator IS NOT NULL AND author IS NOT NULL AND reviewer IS NOT NULL
+        AND reviewer != author AND reviewed_at IS NOT NULL
+        AND reviewed_hash IS NOT NULL AND reviewed_hash = content_hash
+        AND renal_adjustment_check != 'not_checked'
+        AND hepatic_adjustment_check != 'not_checked'
+        AND formulation_check != 'not_checked'
+        AND concentration_check != 'not_checked'
+        AND infusion_check != 'not_checked'
+        AND indication_check != 'not_checked'
+        AND lower(reviewer) NOT IN ('soi fon','yamamoto','aizen','gin','byakuya','unohana')
+        AND lower(reviewer) NOT LIKE '%bot%'))
+) WITHOUT ROWID;
+CREATE INDEX idx_dose_validation_category ON dose_validation(category, population);
+CREATE INDEX idx_dose_validation_condition ON dose_validation(condition_id, category);

@@ -37,6 +37,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import textpack  # noqa: E402  (shared codec, see tools/textpack.py)
 import specialty_tags as st  # noqa: E402  (v60 specialty tagging + block registry, Phase 1/1b)
+import clinical_gate  # noqa: E402  (v61 D1 clinical validation gate backfill, schema §18)
 ROOT = os.path.normpath(os.path.join(HERE, '..'))
 SCHEMA_PATH = os.path.join(ROOT, 'docs', 'schema_v11.sql')
 PROFILE_PATH = os.path.join(ROOT, 'data-src', 'condition_profile.txt')
@@ -46,7 +47,7 @@ KB_KT = os.path.join(ROOT, 'app', 'src', 'main', 'java', 'com', 'pathogenguide',
 SCHEMA_VERSION = 11
 
 REPORT = {'counts': {}, 'validation': {}, 'sources': {}, 'extension_proofs': {},
-          'app_query_suite': {}, 'change_log': {}, 'specialty_tags': {}}
+          'app_query_suite': {}, 'change_log': {}, 'specialty_tags': {}, 'clinical_gate': {}}
 
 # Tables hashed into content_hash (volatile: content_pack, meta, k_change_log,
 # schema_migration, FTS shadows, path_meta excluded). Order by these keys.
@@ -67,6 +68,8 @@ HASHED_TABLES = [
     ('o_section', 'entity_id, perspective, ord, layer_id'),
     ('o_facet', 'entity_id, kind, value, layer_id'), ('o_edge', 'src, rel, dst, layer_id'),
     ('o_path_node', 'node_key, layer_id'), ('o_organism_doc', 'entity_id, layer_id'),
+    ('clinical_review', 'entity_id, population_scope'),
+    ('clinical_review_event', 'event_id'), ('dose_validation', 'dose_key'),
     ('k_document', 'entity_type, doc_id'), ('k_order_system', 'order_id'),
     ('k_entity_order', 'order_id, item_id, layer_id'), ('k_field_registry', 'table_name, field'),
 ]
@@ -750,6 +753,11 @@ def validate(d, out_path, src):
     rep['v60_scoped_blocks_skipped_detail'] = (st_rep.get('v60_scoped_blocks') or {}).get('skipped') or []
     rep['v60_scoped_blocks_stored'] = (st_rep.get('v60_scoped_blocks') or {}).get('blocks_stored', 0)
     rep['v60_scoped_blocks_entities'] = (st_rep.get('v60_scoped_blocks') or {}).get('entities_with_blocks', 0)
+    # v61 D1: clinical gate problems are build gates (see main()).
+    cg_problems, cg_counts = clinical_gate.validate_clinical_gate(d)
+    rep['clinical_gate_problems'] = len(cg_problems)
+    rep['clinical_gate_detail'] = cg_problems
+    rep['clinical_gate_counts'] = cg_counts
 
     # v40 (item 21): derived content must not dominate any condition's path. 'added'=1 marks every
     # gap-filled node (enrich_paths); the gate fails the build if derived > MAX_DERIVED_PCT of a path.
@@ -1089,6 +1097,12 @@ def run_build(src_path, out_path, prev, demos):
     st_report['v60_scoped_blocks'] = st.import_v60_scoped_blocks(d, 1, TAXONOMY_PATH)
     st_report['blocks'] = st.validate_blocks_in_db(d)
     REPORT['specialty_tags'] = st_report
+    # ── v61 D1 step 1: clinical validation gate backfill (schema §18).
+    # Runs after every dose/entity exists (import_base + enrich + v60 blocks)
+    # and before compute_content_hash, so review rows and dose_keys are
+    # hash-covered and determinism-checked. Zero promotions by construction:
+    # conditions/drugs enter needs_review, doses enter unverified.
+    REPORT['clinical_gate'] = clinical_gate.apply_clinical_gate(d)
     # the taxonomy is the single source of truth: copy it into the app assets
     # on every build so the packaged copy can never go stale silently
     # (Phase 2 UI reads this file to render the tree).
@@ -1099,9 +1113,13 @@ def run_build(src_path, out_path, prev, demos):
     d.execute('UPDATE content_pack SET content_hash = ? WHERE pack_id = ?',
               (content_hash, pack_id))
     write_change_log(d, prev, 1)
+    schema_checksum = hashlib.sha256(
+        open(SCHEMA_PATH, encoding='utf-8').read().encode()).hexdigest()
     d.execute('INSERT INTO schema_migration VALUES (?,?,?)',
-              ('0001-baseline-v11', time.strftime('%Y-%m-%dT%H:%M:%S'),
-               hashlib.sha256(open(SCHEMA_PATH, encoding='utf-8').read().encode()).hexdigest()))
+              ('0001-baseline-v11', time.strftime('%Y-%m-%dT%H:%M:%S'), schema_checksum))
+    d.execute('INSERT INTO schema_migration VALUES (?,?,?)',
+              ('0002-clinical-validation-gate', time.strftime('%Y-%m-%dT%H:%M:%S'),
+               schema_checksum))
     for k, v in {'build_id': 's11-' + content_hash[:24], 'schema': str(SCHEMA_VERSION),
                  'built': time.strftime('%Y-%m-%d'), 'source_pack': v7_build_id,
                  'build_seq': '1', 'disclaimer': disclaimer,
@@ -1165,6 +1183,7 @@ def main():
         'specialty_obstetrics_mismatch': v['specialty_obstetrics_mismatch'],
         'specialty_systems_uncovered': v['specialty_systems_uncovered'],
         'specialty_query_problems': len(REPORT['specialty_tags'].get('query_problems') or []),
+        'clinical_gate_problems': v['clinical_gate_problems'],
     }
     if args.determinism:
         det_ok = determinism_check(args.src, args.out)
@@ -1201,7 +1220,8 @@ def main():
                            'v60_scoped_blocks_entities',
                            'specialty_layer_rows', 'con_without_specialty',
                            'specialty_age_total_mismatch', 'specialty_obstetrics_mismatch',
-                           'specialty_systems_uncovered')
+                           'specialty_systems_uncovered', 'clinical_gate_problems',
+                           'clinical_gate_counts')
                           if k in v},
                       'specialty_tags': REPORT['specialty_tags'],
                       'change_log': REPORT['change_log'],

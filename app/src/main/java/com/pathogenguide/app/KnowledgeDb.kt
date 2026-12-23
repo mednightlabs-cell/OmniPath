@@ -685,12 +685,18 @@ class KnowledgeDb private constructor(private val db: SQLiteDatabase) {
     /** Expected findings of a diagnosis step (path_step_finding), ordered. */
     data class PathFinding(val stepId: Long, val ord: Int, val text: String, val refEntityId: String?)
 
-    /** One dosage row of a treatment step (path_step_dose): verbatim text + structured mirrors. */
+    /**
+     * One dosage row of a treatment step (path_step_dose): verbatim text +
+     * structured mirrors + v61 dose_validation category read at runtime via
+     * dose_key (default UNVERIFIED when no validation row matches — a missing
+     * row never promotes a dose).
+     */
     data class PathDose(
         val stepId: Long, val agentRef: String?, val population: String, val route: String?,
         val doseText: String, val doseMin: Double?, val doseMax: Double?, val doseUnit: String?,
         val frequencyText: String?, val durationText: String?,
-        val maxDaily: Double?, val maxUnit: String?, val sourceTag: String?
+        val maxDaily: Double?, val maxUnit: String?, val sourceTag: String?,
+        val category: DoseValidationCategory = DoseValidationCategory.UNVERIFIED
     )
 
     /** Provenance of a step: bundled source + locator + verbatim quote (docs/schema_v6_additions.sql). */
@@ -735,11 +741,10 @@ class KnowledgeDb private constructor(private val db: SQLiteDatabase) {
     fun pathDoses(stepIds: Collection<Long>): Map<Long, List<PathDose>> {
         if (stepIds.isEmpty() || db.version < PATH_SCHEMA_VERSION) return emptyMap()
         val ids = stepIds.take(500)
-        return query(
-            "SELECT step_id, agent_ref, population, route, dose_text, dose_min, dose_max, dose_unit, frequency_text, duration_text, max_daily, max_unit, source_tag " +
-                "FROM path_step_dose WHERE step_id IN (${placeholders(ids.size)}) ORDER BY step_id, ord",
-            ids.map { it.toString() }
-        ) { c -> PathDose(
+        // Single string literal so build_v11.py's app-query gate validates the
+        // whole join (dose_validation category via dose_key, v61 R-D1/Q6).
+        val sql = "SELECT d.step_id, d.agent_ref, d.population, d.route, d.dose_text, d.dose_min, d.dose_max, d.dose_unit, d.frequency_text, d.duration_text, d.max_daily, d.max_unit, d.source_tag, COALESCE(v.category, 'unverified') FROM path_step_dose d LEFT JOIN dose_validation v ON v.dose_key = d.dose_key WHERE d.step_id IN (${placeholders(ids.size)}) ORDER BY d.step_id, d.ord"
+        return query(sql, ids.map { it.toString() }) { c -> PathDose(
             stepId = c.getLong(0), agentRef = if (c.isNull(1)) null else str(c, 1), population = str(c, 2),
             route = if (c.isNull(3)) null else str(c, 3), doseText = str(c, 4),
             doseMin = if (c.isNull(5)) null else c.getDouble(5), doseMax = if (c.isNull(6)) null else c.getDouble(6),
@@ -748,7 +753,8 @@ class KnowledgeDb private constructor(private val db: SQLiteDatabase) {
             durationText = if (c.isNull(9)) null else str(c, 9),
             maxDaily = if (c.isNull(10)) null else c.getDouble(10),
             maxUnit = if (c.isNull(11)) null else str(c, 11),
-            sourceTag = if (c.isNull(12)) null else str(c, 12)
+            sourceTag = if (c.isNull(12)) null else str(c, 12),
+            category = DoseValidationCategory.fromStorage(if (c.isNull(13)) null else str(c, 13))
         ) }.groupBy { it.stepId }
     }
 

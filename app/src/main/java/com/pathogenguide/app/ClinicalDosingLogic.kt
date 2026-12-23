@@ -307,6 +307,8 @@ internal data class DrugDoseLine(
     val ageBand: AgeBand? = null
 ) {
     val computable: Boolean get() = parsed.kind != StoredDoseKind.NOT_PARSED && parsed.low != null
+    /** v61 R-D1 safety category (default UNVERIFIED; parser success never promotes). */
+    val category: DoseValidationCategory get() = parsed.category
     /** Dose unit as offered in the unit dropdown, e.g. "mg" or "mg/kg"; blank if not parsed. */
     val unitLabel: String
         get() = if (!computable || parsed.unit.isBlank()) "" else parsed.unit + if (parsed.perKg) "/kg" else ""
@@ -367,14 +369,28 @@ internal fun parseDrugDoseLines(sections: List<Pair<String, String>>): List<Drug
                     .find(piece)?.let { parseDoseCaps(it.value, basisPerDay = parseStoredDoseLine(piece).basis == DoseBasis.PER_DAY) }.orEmpty()
             }
             val siblingCaps = (capPieces.flatMap { parseStoredDoseLine(it).caps } + trailingCaps).distinct()
+            // v61 R-D2: a maximum taken from a needs-review piece marks every regimen it
+            // caps as needs-review too; otherwise a needs-review cap would silently shape
+            // a calculated number for an unmarked sibling regimen.
+            val siblingCapsNeedReview =
+                capPieces.any { parseStoredDoseLine(it).needsReview } ||
+                    pieces.any { piece ->
+                        Regex("""[·;]\\s*(?:maximum|max|not exceeding)\\b.*$""", RegexOption.IGNORE_CASE)
+                            .containsMatchIn(piece) && parseStoredDoseLine(piece).needsReview
+                    }
+            // A marker in the prefix (e.g. wrapping the whole line) marks every piece.
+            val prefixNeedsReview = prefix.contains("{{") || prefix.contains("}}")
             dosePieces.forEach { piece ->
                 val parsed0 = parseStoredDoseLine(piece)
-                val parsed = if (siblingCaps.isEmpty() || piece in capPieces) parsed0 else parsed0.copy(
+                val parsedWithCaps = if (siblingCaps.isEmpty() || piece in capPieces) parsed0 else parsed0.copy(
                     caps = (parsed0.caps + siblingCaps).distinct(),
                     max = (parsed0.caps + siblingCaps).firstOrNull()?.value,
                     maxUnit = (parsed0.caps + siblingCaps).firstOrNull()?.unit.orEmpty(),
+                    needsReview = parsed0.needsReview || siblingCapsNeedReview,
                     original = piece + capPieces.joinToString("") { "; $it" }
                 )
+                val parsed = if (prefixNeedsReview && !parsedWithCaps.needsReview)
+                    parsedWithCaps.copy(needsReview = true) else parsedWithCaps
                 out.add(
                     DrugDoseLine(
                         population = population,
@@ -844,6 +860,13 @@ internal fun calculateWithOptionalAge(
             "Age ${ageLabel(ageMonths)} is outside this regimen's stored age band (${storedAgeBand.label}) — select the regimen for the patient's age."
         )
     }
+    // v61 R-D2 + R-D1: needs-review, and every category other than
+    // verified_structured, refuses before weight/estimated-weight handling, so
+    // an age-derived estimate (R-D4: itself a calculation) is never derived
+    // or displayed for a dose that may not calculate.
+    if (dose.needsReview || !dose.category.canCalculate) {
+        return AgeDoseResult(calculateStoredDose(dose, null), warnings = warnings)
+    }
     if (weightKg != null && weightKg > 0) {
         if (ageMonths != null) warnings.add("Weight entered, so the dose is calculated from the actual weight; age was used only for plausibility/age-band checks.")
         return AgeDoseResult(calculateStoredDose(dose, weightKg), weightUsedKg = weightKg, warnings = warnings)
@@ -914,7 +937,8 @@ internal fun calculateWithOptionalAge(
         uncappedPerDay = uncappedPerDay,
         capped = capped,
         capsApplied = (calcLow.capsApplied + calcHigh.capsApplied).distinct(),
-        needsReview = true
+        needsReview = true,
+        category = dose.category
     )
     return AgeDoseResult(merged, estimatedWeightKg = estimate, warnings = warnings)
 }
