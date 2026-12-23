@@ -9,6 +9,7 @@ import org.json.JSONObject
 import java.io.ByteArrayInputStream
 import java.io.File
 import java.io.IOException
+import java.text.Normalizer
 import java.util.Locale
 import java.util.zip.InflaterInputStream
 
@@ -357,8 +358,10 @@ class KnowledgeDb private constructor(private val db: SQLiteDatabase) {
     fun browse(spec: BrowseSpec, limit: Int, offset: Int): List<Row> {
         if (spec.isEmptyQuery()) return emptyList()
         val where = Where().also { addFilters(it, spec) }
-        val phrase = normalize(spec.text)
-        val words = phrase.split(' ').filter { it.isNotEmpty() }.take(MAX_QUERY_WORDS)
+        val words = normalize(spec.text).split(' ').filter { it.isNotEmpty() }.take(MAX_QUERY_WORDS)
+        // Rank on the same capped words the filter uses, so ranking and filtering
+        // never disagree about which words count (finding 5).
+        val phrase = words.joinToString(" ")
         val ftsTable = if (spec.deep) "organism_fts" else "entity_fts"
         val match = words.joinToString(" ") { "$it*" }
         // bm25 is only valid when a MATCH actually hit; mirror addTextFilter's probe so the
@@ -371,7 +374,9 @@ class KnowledgeDb private constructor(private val db: SQLiteDatabase) {
                     " ELSE ${spec.sortIds.size} END, e.name_norm, e.id"
             phrase.isEmpty() -> "e.name_norm, e.id"
             useFts -> "${rankExpression()}, " +
-                "(SELECT bm25($ftsTable) FROM $ftsTable WHERE $ftsTable MATCH ? AND rowid = e.rowid), " +
+                // COALESCE: substring-only hits merged in by addTextFilter have no bm25
+                // row; NULL would sort first in SQLite, ahead of real prefix hits.
+                "COALESCE((SELECT bm25($ftsTable) FROM $ftsTable WHERE $ftsTable MATCH ? AND rowid = e.rowid), 0.0), " +
                 "length(e.name), e.name_norm, e.id"
             else -> "${rankExpression()}, length(e.name), e.name_norm, e.id"
         }
@@ -462,15 +467,31 @@ class KnowledgeDb private constructor(private val db: SQLiteDatabase) {
     }
 
     /**
-     * Word-prefix match over names and aliases through the FTS index. Only when no entity at all
-     * matches the prefixes does it fall back to a slower substring scan, so that "mycin" still finds antibiotics.
+     * Word-prefix match over names and aliases through the FTS index, merged with a
+     * substring scan over aliases so that "mycin" still finds antibiotics even when
+     * some other entity prefix-matches. Prefix hits rank first (rankExpression tiers,
+     * then bm25 with substring-only hits coalesced last in [browse]).
+     * The substring branch only runs when every word is at least
+     * [MIN_SUBSTRING_WORD] chars: shorter substrings match most of the catalogue
+     * and the LIKE scan is the expensive part of the query.
      */
     private fun addTextFilter(where: Where, phrase: String, ftsTable: String) {
         val words = phrase.split(' ').filter { it.isNotEmpty() }.take(MAX_QUERY_WORDS)
         if (words.isEmpty()) return
         val match = words.joinToString(" ") { "$it*" }
+        val substring = words.all { it.length >= MIN_SUBSTRING_WORD }
+        val aliasSubstring = "(" + words.joinToString(" AND ") {
+            "e.id IN (SELECT entity_id FROM alias WHERE alias_norm LIKE ?)"
+        } + ")"
         if (fts5Available && query("SELECT 1 FROM $ftsTable WHERE $ftsTable MATCH ? LIMIT 1", listOf(match)) { 1 }.isNotEmpty()) {
-            where.add("e.rowid IN (SELECT rowid FROM $ftsTable WHERE $ftsTable MATCH ?)", match)
+            if (substring) {
+                where.add(
+                    "(e.rowid IN (SELECT rowid FROM $ftsTable WHERE $ftsTable MATCH ?) OR $aliasSubstring)",
+                    match, *words.map { "%$it%" }.toTypedArray()
+                )
+            } else {
+                where.add("e.rowid IN (SELECT rowid FROM $ftsTable WHERE $ftsTable MATCH ?)", match)
+            }
         } else {
             words.forEach { where.add("e.id IN (SELECT entity_id FROM alias WHERE alias_norm LIKE ?)", "%$it%") }
         }
@@ -791,60 +812,122 @@ class KnowledgeDb private constructor(private val db: SQLiteDatabase) {
 
     private fun placeholders(n: Int) = List(n) { "?" }.joinToString(",")
 
-    private fun normalize(s: String): String =
-        s.lowercase(Locale.US).replace(NON_ALNUM, " ").trim()
+    private fun normalize(s: String): String = normalizeSearchText(s)
 
     companion object {
         private const val TAG = "KnowledgeDb"
         private const val ASSET_DB = "knowledge.db"
         private const val ASSET_VERSION = "knowledge.version"
-        private const val MAX_QUERY_WORDS = 5
+        // Raised from 5 (finding 5): long specific names/queries were silently
+        // truncated. Still bounded so a pasted paragraph cannot build an
+        // unbounded FTS/LIKE clause on every debounced keystroke.
+        private const val MAX_QUERY_WORDS = 12
+        private const val MIN_SUBSTRING_WORD = 3
         // Organism profiles are large JSON trees; 24 covers a browsing session while keeping
         // the retained memory in the low tens of megabytes instead of ~10 MB+ per 64 entries.
         private const val DOC_CACHE_SIZE = 24
-        private val NON_ALNUM = Regex("[^a-z0-9]+")
 
         /** Minimum database schema that carries the care-path tables (the v11 asset reports 11). */
         const val PATH_SCHEMA_VERSION = 7
 
-        /** Copies the packaged database to private storage on first run / when its build id changes, then opens it read-only. Blocking: call off the main thread. */
+        /**
+         * Copies the packaged database to private storage on first run / when its build id
+         * changes, then opens it read-only. Blocking: call off the main thread.
+         *
+         * Self-heal (finding 1): if an already-installed same-version copy fails to open
+         * or its build id no longer matches (corruption after install), the packaged
+         * asset is re-copied once and the open retried, instead of failing every launch
+         * until the user clears app data. Only knowledge.db is replaced; user care-path
+         * steps live in paths.db and are untouched.
+         */
         fun open(context: Context): KnowledgeDb? = try {
             val version = context.assets.open(ASSET_VERSION).bufferedReader().use { it.readText().trim() }
             val target = context.getDatabasePath(ASSET_DB)
             target.parentFile?.mkdirs()
             val prefs = context.getSharedPreferences("knowledge_meta", Context.MODE_PRIVATE)
-            if (!target.exists() || prefs.getString("version", "") != version) {
-                val tmp = File(target.parentFile, "$ASSET_DB.$version.tmp")
-                if (tmp.exists()) tmp.delete()
-                context.assets.open(ASSET_DB).use { input -> tmp.outputStream().buffered().use { output -> input.copyTo(output); output.flush() } }
-                // Validate the copied asset before touching the last known-good database.
-                val checkDb = SQLiteDatabase.openDatabase(tmp.path, null, SQLiteDatabase.OPEN_READONLY)
-                try {
-                    check(checkDb.rawQuery("PRAGMA quick_check(entity)", null).use { c -> c.moveToFirst() && c.getString(0) == "ok" }) {
-                        "packaged knowledge database failed quick_check"
-                    }
-                    check(checkDb.rawQuery("SELECT value FROM meta WHERE key='build_id'", null).use { c -> c.moveToFirst() && c.getString(0) == version }) {
-                        "database build id does not match knowledge.version"
-                    }
-                } finally { checkDb.close() }
-                val backup = File(target.path + ".previous")
-                if (target.exists()) {
-                    if (backup.exists()) backup.delete()
-                    check(target.renameTo(backup)) { "could not preserve previous database" }
-                }
-                if (!tmp.renameTo(target)) {
-                    if (backup.exists()) backup.renameTo(target)
-                    error("could not move validated database into place")
-                }
-                prefs.edit().putString("version", version).apply()
-                if (backup.exists()) backup.delete()
+            val needsInstall = !target.exists() || prefs.getString("version", "") != version
+            if (needsInstall) installFromAsset(context, target, version, prefs)
+            openInstalled(target, version) ?: if (needsInstall) {
+                // Just installed and validated, yet unopenable: re-copying the same
+                // asset again would not help.
+                null
+            } else {
+                Log.w(TAG, "installed knowledge database unusable; re-copying packaged asset once")
+                installFromAsset(context, target, version, prefs)
+                openInstalled(target, version)
             }
-            KnowledgeDb(SQLiteDatabase.openDatabase(target.path, null, SQLiteDatabase.OPEN_READONLY).also {
-                it.execSQL("PRAGMA foreign_keys = ON")
-            })
         } catch (e: Exception) {
             Log.e(TAG, "knowledge database unavailable", e)
             null
         }
+
+        /** Opens the installed copy and probes it; null when corrupt or build id mismatches. */
+        private fun openInstalled(target: File, version: String): KnowledgeDb? {
+            var db: SQLiteDatabase? = null
+            return try {
+                db = SQLiteDatabase.openDatabase(target.path, null, SQLiteDatabase.OPEN_READONLY)
+                db.execSQL("PRAGMA foreign_keys = ON")
+                // A corrupt file can open lazily and only fail on first read, so probe
+                // the build id the same way install validation does.
+                val buildId = db.rawQuery("SELECT value FROM meta WHERE key='build_id'", null)
+                    .use { c -> if (c.moveToFirst()) c.getString(0) else null }
+                if (buildId == version) KnowledgeDb(db) else {
+                    Log.w(TAG, "installed knowledge database build id mismatch")
+                    db?.close(); null
+                }
+            } catch (e: Exception) {
+                Log.w(TAG, "installed knowledge database failed to open", e)
+                runCatching { db?.close() }
+                null
+            }
+        }
+
+        /** Copies + validates the packaged asset, then swaps it into place (previous copy kept until then). */
+        private fun installFromAsset(
+            context: Context, target: File, version: String,
+            prefs: android.content.SharedPreferences
+        ) {
+            val tmp = File(target.parentFile, "$ASSET_DB.$version.tmp")
+            if (tmp.exists()) tmp.delete()
+            context.assets.open(ASSET_DB).use { input -> tmp.outputStream().buffered().use { output -> input.copyTo(output); output.flush() } }
+            // Validate the copied asset before touching the last known-good database.
+            val checkDb = SQLiteDatabase.openDatabase(tmp.path, null, SQLiteDatabase.OPEN_READONLY)
+            try {
+                check(checkDb.rawQuery("PRAGMA quick_check(entity)", null).use { c -> c.moveToFirst() && c.getString(0) == "ok" }) {
+                    "packaged knowledge database failed quick_check"
+                }
+                check(checkDb.rawQuery("SELECT value FROM meta WHERE key='build_id'", null).use { c -> c.moveToFirst() && c.getString(0) == version }) {
+                    "database build id does not match knowledge.version"
+                }
+            } finally { checkDb.close() }
+            val backup = File(target.path + ".previous")
+            if (target.exists()) {
+                if (backup.exists()) backup.delete()
+                check(target.renameTo(backup)) { "could not preserve previous database" }
+            }
+            if (!tmp.renameTo(target)) {
+                if (backup.exists()) backup.renameTo(target)
+                error("could not move validated database into place")
+            }
+            prefs.edit().putString("version", version).apply()
+            if (backup.exists()) backup.delete()
+        }
     }
 }
+
+private val SEARCH_NON_ALNUM = Regex("[^a-z0-9]+")
+private val SEARCH_COMBINING_MARKS = Regex("\\p{Mn}+")
+
+/**
+ * Search-query normalisation, mirroring the build side (tools/kb_common.py `norm`,
+ * which writes name_norm/alias_norm): NFKD-decompose and strip combining marks so
+ * accented spellings fold to ASCII ("Ménière" -> "meniere", matching the indexed
+ * form) instead of being split at every non-ASCII letter. Scripts with no ASCII
+ * decomposition (e.g. Arabic) still normalise away, as they do in the index.
+ */
+internal fun normalizeSearchText(s: String): String =
+    Normalizer.normalize(s, Normalizer.Form.NFKD)
+        .replace(SEARCH_COMBINING_MARKS, "")
+        .lowercase(Locale.US)
+        .replace(SEARCH_NON_ALNUM, " ")
+        .trim()

@@ -30,7 +30,15 @@ class AppData private constructor(
     companion object {
         /** Blocking: run off the main thread. */
         fun load(context: Context): AppData {
-            val vocab = JSONObject(context.assets.open("vocabularies.json").bufferedReader().use { it.readText() })
+            val vocab = try {
+                JSONObject(context.assets.open("vocabularies.json").bufferedReader().use { it.readText() })
+            } catch (e: Exception) {
+                // Like the taxonomy below: a missing or malformed vocabularies asset must
+                // degrade (organism filter groups/labels fall back to empty/raw ids via
+                // optJSONObject) rather than fail the whole app load.
+                android.util.Log.e("AppData", "vocabularies unavailable", e)
+                JSONObject()
+            }
             val taxonomy = try {
                 SpecialtyTaxonomy.fromJsonObject(
                     JSONObject(context.assets.open("specialty_taxonomy.json").bufferedReader().use { it.readText() })
