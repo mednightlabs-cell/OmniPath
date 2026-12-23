@@ -14,6 +14,14 @@ android {
         versionCode = 123
         versionName = "9.23.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        // v61 gate adjustment (2026-12-23): development mode is the default —
+        // the calculator keeps working with an unverified warning. Build with
+        // -PclinicalReviewMode=true for review mode (strict R-D1/R-D2 refusal)
+        // when Ahmed prompts stop for clinical review.
+        buildConfigField(
+            "boolean", "CLINICAL_REVIEW_MODE",
+            (project.findProperty("clinicalReviewMode") as String? ?: "false")
+        )
     }
 
     compileOptions {
