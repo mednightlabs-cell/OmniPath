@@ -777,6 +777,15 @@ internal fun MainActivity.renderMindTree(
         pinAndRebuild(stageIdx, scroll) { mtRebuild() }
     }
 
+    // Phase 4 fix (3): stage subtrees whose open-state signature is unchanged are
+    // reused across rebuilds instead of re-inflating every cell on each tap.
+    // Signature covers the stage's open keys plus density/theme inputs that
+    // change cell size or colour; geometry (MtBlock) is cached with the view.
+    val stageCache = HashMap<Int, Triple<String, View, MtBlock>>()
+    var rootCache: Pair<String, Triple<View, View, View>>? = null
+    fun subtreeKeys(ref: MtNodeRef): List<String> =
+        listOf(ref.key) + ref.daughters.flatMap { subtreeKeys(it) }
+
     fun rebuild() {
         autoFit.onInternalRebuild()
         val open = mtOpen
@@ -806,10 +815,23 @@ internal fun MainActivity.renderMindTree(
 
         // Root condition cell, top centre, +/− circle below it (never over the text).
         val rootFlags = mtFlagsOf(open, rootRef.key)
+        val rootSig = "${rootFlags.detail}|${rootFlags.daughters}|$dark|$treeCell"
+        lateinit var root: View
+        lateinit var rootPm: View
+        val cachedRoot = rootCache?.takeIf { it.first == rootSig }
+        if (cachedRoot != null) {
+            val (rootWrap, cachedCell, cachedPm) = cachedRoot.second
+            (rootWrap.parent as? ViewGroup)?.removeView(rootWrap)
+            root = cachedCell
+            rootPm = cachedPm
+            tree.addView(rootWrap, LinearLayout.LayoutParams(-1, -2).apply {
+                bottomMargin = dp(if (rootFlags.daughters) 26 else 10)
+            })
+        } else {
         val rootInd = mtIndicator(rootFlags, rootRef.hasDaughters)
         val rootFill = primary()
         val rootWrap = noClip(LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }) as LinearLayout
-        val root = LinearLayout(this).apply {
+        root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.CENTER_HORIZONTAL
             setPadding(dp(cellPadH(18)), dp(if (treeCell == 4) 22 else 14), dp(cellPadH(18)), dp(if (treeCell == 4) 22 else 14))
@@ -840,7 +862,7 @@ internal fun MainActivity.renderMindTree(
         rootWrap.addView(root, LinearLayout.LayoutParams(dp(MT_ROOT_W), -2).apply {
             gravity = Gravity.CENTER_HORIZONTAL
         })
-        val rootPm = TextView(this).apply {
+        rootPm = TextView(this).apply {
             text = rootInd
             textSize = ts(TypeScale.SP_HEAD_SM)
             setTypeface(typeface, Typeface.BOLD)
@@ -857,10 +879,23 @@ internal fun MainActivity.renderMindTree(
         tree.addView(rootWrap, LinearLayout.LayoutParams(-1, -2).apply {
             bottomMargin = dp(if (rootFlags.daughters) 26 else 10)
         })
+        rootCache = rootSig to Triple(rootWrap, root, rootPm)
+        }
 
         if (rootFlags.daughters) stages.forEachIndexed { i, s ->
             val c = treeColor(s.kind)
             val blockRef = rootRef.daughters[i]
+            val stageSig = "$dens|$dark|$treeCell|" +
+                subtreeKeys(blockRef).filter { open.contains(it) }.joinToString(",")
+            val cachedStage = stageCache[i]?.takeIf { it.first == stageSig }
+            if (cachedStage != null) {
+                (cachedStage.second.parent as? ViewGroup)?.removeView(cachedStage.second)
+                tree.addView(cachedStage.second, LinearLayout.LayoutParams(-1, -2).apply {
+                    bottomMargin = dp(if (dens >= 2) 24 else 34)
+                })
+                geos.add(cachedStage.third)
+                return@forEachIndexed
+            }
             val blockFlags = mtFlagsOf(open, blockRef.key)
             val blockInd = mtIndicator(blockFlags, blockRef.hasDaughters)
             val st = noClip(LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }) as LinearLayout
@@ -1024,7 +1059,9 @@ internal fun MainActivity.renderMindTree(
                 st.addView(row, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(30) })
             }
             tree.addView(st, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(if (dens >= 2) 24 else 34) })
-            geos.add(MtBlock(node, toggle, st, s.kind, laneCells))
+            val block = MtBlock(node, toggle, st, s.kind, laneCells)
+            geos.add(block)
+            stageCache[i] = Triple(stageSig, st, block)
         }
         canvas.layoutParams = FrameLayout.LayoutParams(designW[0], -2)
         canvas.root = root

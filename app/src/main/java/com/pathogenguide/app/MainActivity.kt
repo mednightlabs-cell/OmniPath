@@ -91,6 +91,8 @@ class MainActivity : AppCompatActivity() {
     // rebuilt on every tab switch; Settings is marked dirty by persist() (its
     // saved-data counts), both are cleared by buildUi() on theme changes.
     internal var toolsPanel: View? = null
+    internal var omniPanel: View? = null
+    internal var omniPanelForId: String? = null
     internal var optionsPanel: View? = null
     internal var optionsPanelDirty = true
     internal var navSignature: String? = null
@@ -383,6 +385,8 @@ class MainActivity : AppCompatActivity() {
         currentTab = TAB_EXPLORE
         searchPanel = null
         toolsPanel = null
+        omniPanel = null
+        omniPanelForId = null
         optionsPanel = null
         optionsPanelDirty = true
         navSignature = null
@@ -801,7 +805,7 @@ class MainActivity : AppCompatActivity() {
             val (items, total) = withContext(Dispatchers.IO) {
                 if (db == null) Pair(emptyList<HomeItem>(), 0)
                 else if (isSpecialtyBranchMode()) loadSpecialtyBranchItems(db)
-                else Pair(loadHomePage(db, spec, 0), db.count(spec))
+                else loadHomePageWithCount(db, spec)
             }
             homeLoaded = items.size
             homeTotal = total
@@ -821,9 +825,14 @@ class MainActivity : AppCompatActivity() {
         val items = ArrayList<HomeItem>()
         var total = 0
         for (group in AGE_GROUPS_IN_ORDER) {
-            val n = db.count(base.copy(ageGroup = group))
+            // One query per age group: page + total together, no count() first.
+            // A branch holds at most a few hundred topics; if one ever exceeds the
+            // page, fetch the remainder so the list still loads fully.
+            val groupSpec = base.copy(ageGroup = group)
+            val (firstPage, n) = db.browseWithCount(groupSpec, 1000, 0)
             if (n == 0) continue
-            val rows = db.browse(base.copy(ageGroup = group), n, 0)
+            val rows = if (firstPage.size >= n) firstPage
+                else firstPage + db.browse(groupSpec, n - firstPage.size, firstPage.size)
             if (rows.isEmpty()) continue
             total += rows.size
             items.add(HomeItem(null, null, group.label))
@@ -896,6 +905,13 @@ class MainActivity : AppCompatActivity() {
         val rows = db.browse(spec, HOME_PAGE_SIZE, offset)
         val docs = db.organismDocs(rows.filter { it.type == "ORG" }.map { it.id })
         return rows.map { HomeItem(docs[it.id], it) }
+    }
+
+    /** First home/search page plus its total, from one browse query (no separate count). */
+    internal fun loadHomePageWithCount(db: KnowledgeDb, spec: KnowledgeDb.BrowseSpec): Pair<List<HomeItem>, Int> {
+        val (rows, total) = db.browseWithCount(spec, HOME_PAGE_SIZE, 0)
+        val docs = db.organismDocs(rows.filter { it.type == "ORG" }.map { it.id })
+        return rows.map { HomeItem(docs[it.id], it) } to total
     }
 
     internal var cmpLayoutPref = -1      // -1 auto, 0 side by side, 1 stacked
@@ -1116,6 +1132,11 @@ class MainActivity : AppCompatActivity() {
     // embedded block (v31) reruns renderEntity(true), which preserves the scroll position.
     // Whoever builds a path surface sets this before its rows can trigger a refresh.
     internal var pathRerender: () -> Unit = { renderCarePath() }
+    // View-only toggles (Summary|Full, step collapse, summary-row jump) rebuild the
+    // care-path content in place from the already-loaded model — no PathModel or
+    // page reload. carePathContent points this at its own in-place rebuild;
+    // pathRerender above stays the reload path for edits (move/delete/save).
+    internal var pathToggleRerender: () -> Unit = { pathRerender() }
 
     internal fun knowledge(): KnowledgeDb? = appData.knowledge
 

@@ -103,6 +103,40 @@ class KnowledgeDb private constructor(private val db: SQLiteDatabase) {
         "SELECT id, type, name, subtitle, system, summary FROM entity WHERE id = ?", listOf(id)
     ) { c -> Entity(str(c, 0), str(c, 1), str(c, 2), str(c, 3), str(c, 4), str(c, 5)) }.firstOrNull()
 
+    /** Names for many entities in one query (care-path referenced entities). */
+    fun entityNames(ids: Collection<String>): Map<String, String> {
+        val distinct = ids.distinct()
+        if (distinct.isEmpty()) return emptyMap()
+        return query(
+            "SELECT id, name FROM entity WHERE id IN (${placeholders(distinct.size)})", distinct
+        ) { c -> str(c, 0) to str(c, 1) }.toMap()
+    }
+
+    /**
+     * Formulations sections for many drugs in two queries (section rows + packs),
+     * instead of unpacking every section of every drug on a care path. Only the
+     * headings [parseDrugFormulations] reads are returned, in source order.
+     */
+    fun formulationSections(ids: Collection<String>): Map<String, List<Pair<String, String>>> {
+        val distinct = ids.distinct()
+        if (distinct.isEmpty()) return emptyMap()
+        val packs = query(
+            "SELECT entity_id, body, dict_id FROM section_pack WHERE entity_id IN (${placeholders(distinct.size)})",
+            distinct
+        ) { c -> Triple(str(c, 0), c.getBlob(1), c.getInt(2)) }
+            .associate { (id, blob, dictId) -> id to TextPack.unpack(blob, dictionary(dictId)) }
+        return query(
+            "SELECT entity_id, heading, body, pack_idx FROM section " +
+                "WHERE entity_id IN (${placeholders(distinct.size)}) AND heading LIKE 'Formulations%' " +
+                "ORDER BY entity_id, perspective, ord",
+            distinct
+        ) { c ->
+            val text = if (c.isNull(3)) inflate(c.getBlob(2))
+                else packs[str(c, 0)]?.getOrElse(c.getInt(3)) { "" } ?: ""
+            str(c, 0) to (str(c, 1) to text)
+        }.groupBy({ it.first }, { it.second })
+    }
+
     fun perspectives(id: String): List<Perspective> = query(
         "SELECT key, label FROM perspective WHERE entity_id = ? ORDER BY ord", listOf(id)
     ) { c -> Perspective(str(c, 0), str(c, 1)) }
@@ -353,10 +387,43 @@ class KnowledgeDb private constructor(private val db: SQLiteDatabase) {
         catch (e: android.database.SQLException) { false }
     }
 
+    // FTS hit probe, memoised per (table, match): browse() and addTextFilter() used
+    // to probe the same MATCH twice per search, and count() probed a third time.
+    private val ftsProbeCache = LinkedHashMap<String, Boolean>()
+
+    private fun ftsHit(ftsTable: String, match: String): Boolean {
+        if (!fts5Available) return false
+        val key = "$ftsTable|$match"
+        synchronized(ftsProbeCache) {
+            ftsProbeCache[key]?.let { return it }
+            val hit = query(
+                "SELECT 1 FROM $ftsTable WHERE $ftsTable MATCH ? LIMIT 1", listOf(match)
+            ) { 1 }.isNotEmpty()
+            if (ftsProbeCache.size >= 64) ftsProbeCache.remove(ftsProbeCache.keys.first())
+            ftsProbeCache[key] = hit
+            return hit
+        }
+    }
+
     /** One page of [spec] results. Blank text browses alphabetically; otherwise best matches first,
      *  with FTS5 bm25 relevance breaking ties inside each name-match tier (v40). */
-    fun browse(spec: BrowseSpec, limit: Int, offset: Int): List<Row> {
-        if (spec.isEmptyQuery()) return emptyList()
+    fun browse(spec: BrowseSpec, limit: Int, offset: Int): List<Row> =
+        browsePage(spec, limit, offset, withTotal = false).first
+
+    /**
+     * One page plus the total result count in a single query (COUNT(*) OVER()),
+     * replacing the browse()+count() pair every search used to run. An empty page
+     * past the end carries no window count, so only then does it fall back to count().
+     */
+    fun browseWithCount(spec: BrowseSpec, limit: Int, offset: Int): Pair<List<Row>, Int> {
+        val (rows, total) = browsePage(spec, limit, offset, withTotal = true)
+        return rows to (total ?: if (offset == 0) 0 else count(spec))
+    }
+
+    private fun browsePage(
+        spec: BrowseSpec, limit: Int, offset: Int, withTotal: Boolean
+    ): Pair<List<Row>, Int?> {
+        if (spec.isEmptyQuery()) return emptyList<Row>() to 0
         val where = Where().also { addFilters(it, spec) }
         val words = normalize(spec.text).split(' ').filter { it.isNotEmpty() }.take(MAX_QUERY_WORDS)
         // Rank on the same capped words the filter uses, so ranking and filtering
@@ -366,8 +433,7 @@ class KnowledgeDb private constructor(private val db: SQLiteDatabase) {
         val match = words.joinToString(" ") { "$it*" }
         // bm25 is only valid when a MATCH actually hit; mirror addTextFilter's probe so the
         // alias-LIKE fallback path never tries to bm25() (which would be a query error).
-        val useFts = fts5Available && phrase.isNotEmpty() && words.isNotEmpty() &&
-            query("SELECT 1 FROM $ftsTable WHERE $ftsTable MATCH ? LIMIT 1", listOf(match)) { 1 }.isNotEmpty()
+        val useFts = phrase.isNotEmpty() && words.isNotEmpty() && ftsHit(ftsTable, match)
         val order = when {
             phrase.isEmpty() && spec.sortIds.isNotEmpty() ->
                 "CASE e.id " + spec.sortIds.indices.joinToString(" ") { "WHEN ? THEN $it" } +
@@ -387,11 +453,14 @@ class KnowledgeDb private constructor(private val db: SQLiteDatabase) {
         } else if (spec.sortIds.isNotEmpty()) {
             args.addAll(spec.sortIds)          // placeholders in the CASE rank, after WHERE args
         }
-        return query(
-            "SELECT e.id, e.name, e.type, e.subtitle, e.system, e.summary, e.tags FROM entity e " +
-                "WHERE ${where.sql()} ORDER BY $order LIMIT $limit OFFSET $offset",
+        var total: Int? = null
+        val rows = query(
+            "SELECT e.id, e.name, e.type, e.subtitle, e.system, e.summary, e.tags" +
+                (if (withTotal) ", COUNT(*) OVER()" else "") +
+                " FROM entity e WHERE ${where.sql()} ORDER BY $order LIMIT $limit OFFSET $offset",
             args
-        ) { c -> row(c) }
+        ) { c -> if (withTotal) total = c.getInt(7); row(c) }
+        return rows to total
     }
 
     /**
@@ -483,7 +552,7 @@ class KnowledgeDb private constructor(private val db: SQLiteDatabase) {
         val aliasSubstring = "(" + words.joinToString(" AND ") {
             "e.id IN (SELECT entity_id FROM alias WHERE alias_norm LIKE ?)"
         } + ")"
-        if (fts5Available && query("SELECT 1 FROM $ftsTable WHERE $ftsTable MATCH ? LIMIT 1", listOf(match)) { 1 }.isNotEmpty()) {
+        if (ftsHit(ftsTable, match)) {
             if (substring) {
                 where.add(
                     "(e.rowid IN (SELECT rowid FROM $ftsTable WHERE $ftsTable MATCH ?) OR $aliasSubstring)",
