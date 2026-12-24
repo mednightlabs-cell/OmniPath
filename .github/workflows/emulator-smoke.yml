@@ -26,7 +26,7 @@ jobs:
         with:
           gradle-version: '8.9'
       - run: gradle --no-daemon :app:assembleDebug
-      - name: Launch app on cloud emulator
+      - name: Run emulator smoke test
         uses: reactivecircus/android-emulator-runner@v2
         env:
           ANDROID_I_WANT_MY_TCG: 'yes'
@@ -36,18 +36,28 @@ jobs:
           target: google_apis
           arch: x86_64
           profile: pixel_6
+          cores: 2
+          avd-name: test
+          force-avd-creation: true
+          emulator-port: 5554
+          emulator-options: '-no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim'
+          disable-animations: true
           script: |
+            set -euo pipefail
             adb install -r app/build/outputs/apk/debug/app-debug.apk
             adb shell am start -n com.omnipath.app/.core.MainActivity
             sleep 25
             adb shell dumpsys activity activities | grep -i "ResumedActivity\|TopActivity" || true
-            adb shell screencap -p /data/local/tmp/smoke.png
-            adb pull /data/local/tmp/smoke.png smoke.png || true
-            adb logcat -d -s AndroidRuntime | head -100 || true
-      - name: Upload smoke screenshot
-        uses: actions/upload-artifact@v4
+            adb exec-out screencap -p > smoke.png || true
+            adb logcat -d > logcat.txt || true
+            adb logcat -d -s AndroidRuntime | head -n 100 || true
+            test -s smoke.png
+      - name: Upload smoke test artifacts
         if: always()
+        uses: actions/upload-artifact@v4
         with:
-          name: emulator-smoke-screenshot
-          path: smoke.png
+          name: emulator-smoke-artifacts
+          path: |
+            smoke.png
+            logcat.txt
           if-no-files-found: warn
