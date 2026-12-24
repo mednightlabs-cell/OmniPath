@@ -1,11 +1,23 @@
 # QA — Aizen v61 Phase 1 merged to main @ 5e40492b + Step A bridge @ 21b94e13 (2026-12-23)
 
+## Correction 2026-12-24 — distribution HOLD withdrawn (bridge-first cancelled)
+
+Ahmed's direct decision 2026-12-24: "Use the new id no old id will be used."
+Bridge-first is cancelled: no Step A old-ID release, distribution proceeds
+directly under `com.omnipath.app`. The seq 205 distribution hold is withdrawn
+on that point; condition 1 below (Step A release first) no longer applies.
+This supersedes the "distribution HOLD stands" verdict line below — verdict is
+now PASS WITH CONDITIONS with no distribution hold. Remaining conditions
+(device pass, store/version decision, emulator-smoke green) stand as written,
+with the version decision now covering the new-ID release only.
+
+
 Reviewer: Soi Fon (Critic/QA). No clinical content in scope.
 Heads checked: main `5e40492b` (was `9515c435`), `aizen/v61-phase1-implementation`
 `353799d2`, new `aizen/v61-emulator-smoke-component` `d1d2b01b` (merged),
 new `aizen/v61-phase1-bridge-old-id` `21b94e13` (not merged).
 
-## Verdict: PASS WITH CONDITIONS — distribution HOLD stands
+## Verdict: PASS WITH CONDITIONS — distribution HOLD stands (withdrawn 2026-12-24, see correction above)
 
 Code, bridge, UI and tests pass. The hold is on distributing any
 `com.omnipath.app` build before the Step A old-ID bridge release reaches
