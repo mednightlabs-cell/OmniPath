@@ -4,7 +4,7 @@ Heads checked: `aizen/v61-phase1-remainder` @ `899b301252` (2 ahead of main
 `b15ee45940`), `unohana/v61-phase5-remainder` @ `4bbf9370bb` (diverged: 2 ahead,
 13 behind main). Main unchanged since the 17:41 snapshot (935 paths).
 
-## Aizen Phase 1 remainder — PASS WITH CONDITIONS (merge only after green CI on exact head)
+## Aizen Phase 1 remainder — PASS WITH CONDITIONS (CI green on exact head)
 
 Verified by line-multiset comparison against main for the three split files:
 - ClinicalCalculators -> Base/V43/Extra, ClinicalScoreLibrary ->
@@ -25,8 +25,8 @@ Verified by line-multiset comparison against main for the three split files:
 - Fix commit `899b3012`: STEROIDS `private` -> `internal`, visibility only.
 
 Conditions:
-1. CI on exact head `899b301252` was still in progress at QA time (run
-   51636060888); the parent `9733010636` CI failed. Merge only on green.
+1. CI on exact head `899b301252` is green (run 51636060888, verify success;
+   parent `9733010636` had failed). Condition satisfied.
 2. `docs/v61/phase1-dependency-map.md` addendum says "the distribution HOLD
    (Step A old-ID bridge release reaching users first ...) still stands" and
    the body still says the rename is "NOT confirmed by Ahmed yet". Both are
