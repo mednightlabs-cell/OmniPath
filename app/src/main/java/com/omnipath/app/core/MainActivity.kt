@@ -995,6 +995,25 @@ class MainActivity : AppCompatActivity() {
                 pendingExportBytes = null
             }
         }
+        if (requestCode == DATABASE_UPDATE_REQUEST && resultCode == RESULT_OK) {
+            val uri = data?.data
+            if (uri == null) {
+                toast("No database update package was selected")
+            } else {
+                lifecycleScope.launch {
+                    try {
+                        val manifest = withContext(Dispatchers.IO) {
+                            DatabaseUpdater.stagePending(this@MainActivity, uri)
+                        }
+                        toast(
+                            "Database update staged: ${manifest.clinicalChangeSummary()} " +
+                                "Restart Omni Path to apply it; your saved data is preserved.")
+                    } catch (e: Exception) {
+                        toast("Database update rejected: ${e.message ?: "invalid package"}")
+                    }
+                }
+            }
+        }
     }
 
     internal inner class HomeAdapter(
