@@ -69,6 +69,64 @@ def _dup_stats(values):
     }
 
 
+def _provenance_detail(con, tables):
+    """M6.1 quantification + M6.2 interning estimate (read-only).
+
+    Estimates are text-byte arithmetic only: index/page overhead, record
+    headers and btree fill are excluded, so they size the prize for a
+    spec decision, they do not promise a file-size delta. Nothing here
+    deletes or collapses provenance.
+    """
+    cols = {r[1] for r in con.execute('PRAGMA table_info("path_node_source")')}
+    rows = con.execute(
+        "SELECT node_id, source_id, locator FROM path_node_source").fetchall() \
+        if "node_id" in cols else [
+        (None, r[0], r[1]) for r in con.execute(
+            "SELECT source_id, locator FROM path_node_source")]
+    loc = _dup_stats(r[2] for r in rows if r[2] is not None)
+    pair = _dup_stats("%s\x00%s" % (r[1], r[2] or "") for r in rows)
+    exact = _dup_stats("%s\x00%s\x00%s" % (r[0], r[1], r[2] or "")
+                       for r in rows if r[0] is not None)
+    sid_bytes = sum(len(str(r[1]).encode()) for r in rows)
+    distinct_sid = len({r[1] for r in rows})
+    nodes = {r[0] for r in rows if r[0] is not None}
+    per_node = Counter(r[0] for r in rows if r[0] is not None)
+    detail = {
+        "rows": len(rows),
+        "distinct_source_locator_pairs": pair["distinct"],
+        "extra_rows_beyond_distinct_pairs": pair["duplicate_extra_rows"],
+        "exact_duplicate_rows_extra": exact["duplicate_extra_rows"] if exact["rows"] else None,
+        "distinct_locators": loc["distinct"],
+        "locator_text_bytes": loc["text_bytes"],
+        "distinct_locator_text_bytes": loc["text_bytes"] - loc["upper_bound_reclaimable_bytes"],
+        "source_id_text_bytes": sid_bytes,
+        "distinct_source_ids_used": distinct_sid,
+        "nodes_with_provenance": len(nodes) or None,
+        "max_sources_per_node": max(per_node.values()) if per_node else None,
+        "interning_estimate_bytes": {
+            "locator_dictionary_net": loc["upper_bound_reclaimable_bytes"] - 4 * loc["rows"],
+            "integer_source_key_net": sid_bytes - 4 * len(rows),
+            "note": ("Net of a 4-byte key per row; excludes index/page "
+                     "overhead. Negative means interning loses bytes."),
+        },
+    }
+    if "source" in tables:
+        src = con.execute("SELECT source_id, title FROM source").fetchall()
+        used = {r[1] for r in rows}
+        norm = _dup_stats(" ".join((t or "").lower().split()).rstrip(".")
+                          for _, t in src)
+        detail["source_rows"] = len(src)
+        detail["orphan_source_rows"] = sum(1 for sid, _ in src if sid not in used)
+        detail["duplicate_normalized_source_titles_extra"] = norm["duplicate_extra_rows"]
+        detail["source_title_text_bytes"] = sum(
+            len((t or "").encode()) for _, t in src)
+    if "path_node" in tables and nodes:
+        total = con.execute("SELECT COUNT(*) FROM path_node").fetchone()[0]
+        detail["path_nodes"] = total
+        detail["nodes_missing_provenance"] = total - len(nodes)
+    return detail
+
+
 def audit(db_path):
     uri = "file:%s?mode=ro" % quote(os.path.abspath(db_path))
     with sqlite3.connect(uri, uri=True) as con:
@@ -128,6 +186,7 @@ def audit(db_path):
                          "reduction needs a spec that keeps every node "
                          "traceable to its source + locator."),
             }
+            report["provenance_detail"] = _provenance_detail(con, tables)
         return report
 
 
@@ -150,6 +209,19 @@ def main(argv=None):
             print("  %-38s rows=%d distinct=%d extra=%d reclaimable<=%d bytes" % (
                 name, s["rows"], s["distinct"], s["duplicate_extra_rows"],
                 s["upper_bound_reclaimable_bytes"]))
+    pd = report.get("provenance_detail")
+    if pd:
+        est = pd["interning_estimate_bytes"]
+        print("\nprovenance (M6.1 quantification, read-only):")
+        print("  rows=%d distinct_pairs=%d exact_dup_extra=%s orphans=%s" % (
+            pd["rows"], pd["distinct_source_locator_pairs"],
+            pd["exact_duplicate_rows_extra"], pd.get("orphan_source_rows")))
+        print("  locator bytes=%d distinct=%d source_id bytes=%d" % (
+            pd["locator_text_bytes"], pd["distinct_locator_text_bytes"],
+            pd["source_id_text_bytes"]))
+        print("  interning estimate net: locator_dict=%d int_source_key=%d "
+              "(excl. index/page overhead)" % (
+                  est["locator_dictionary_net"], est["integer_source_key_net"]))
     if args.json:
         with open(args.json, "w", encoding="utf-8") as f:
             json.dump(report, f, indent=1, ensure_ascii=False)
