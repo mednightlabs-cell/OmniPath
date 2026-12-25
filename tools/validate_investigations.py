@@ -6,9 +6,9 @@ explicitly needs-review draft; no merge as clinically checked, and no
 PASS on validator/tag removal alone. This validator therefore fences
 structure only -- it cannot verify clinical truth.
 
-Schema v2 decisions proposed for Yamamoto/Soi Fon re-QA (owner
-confirmation of the qualitative/conditions structure was still pending
-at Pachat seq539, so this is a proposal, not an adopted decision):
+Schema v2 decisions proposed for Yamamoto/Soi Fon re-QA (conditions
+structure adopted per Yamamoto Pachat seq540 relay of the owner's
+direct confirmation; qualitative/thresholds schema still proposal):
 - result_type separates quantitative / semi-quantitative /
   qualitative / categorical / imaging / endoscopy / physiological
   results; qualitative entries are never forced into numeric bounds.
@@ -18,7 +18,7 @@ at Pachat seq539, so this is a proposal, not an adopted decision):
   bands), unit, population/sex/age band, context, method_or_lab
   selector, dated https source with locator, needs-review.
 - categorical_findings[] holds imaging/endoscopy/qualitative findings.
-- conditions[] (draft) holds condition-level findings with
+- conditions[] holds condition-level findings with
   criteria_variants[], each sourced, needs-review.
 - fencing[] is required: where the entry does NOT apply (population,
   pregnancy/paediatric exclusions, assay/unit systems such as FEU vs

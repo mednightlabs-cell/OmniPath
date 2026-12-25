@@ -71,9 +71,10 @@ draft; no PASS on validator/tag removal alone. The batch files checked
 this repo** and are not merged here; the registry stays empty. This
 slice implements the schema/validator side so those errors cannot be
 encoded when the batches are integrated, and lists the data-side
-items that remain unresolved at source. Owner confirmation of the
-qualitative/conditions structure was still pending at seq539, so
-schema v2 is a **proposal for Yamamoto/Soi Fon re-QA**, not adopted.
+items that remain unresolved at source. At seq539 owner confirmation was pending; Yamamoto then relayed at
+seq540 that the owner directly confirmed adopting the conditions
+structure, so `conditions[]` is adopted. The qualitative/thresholds
+schema remains a proposal for Yamamoto/Soi Fon re-QA.
 
 Implemented (schema_version 2, validator + schema.json + tests):
 
@@ -86,9 +87,10 @@ Implemented (schema_version 2, validator + schema.json + tests):
    `method_or_lab` selector; `categorical_findings[]` for
    imaging/endoscopy/qualitative entries, which must not carry
    reference ranges and are never forced into numeric bounds.
-   `conditions[]` draft structure (condition findings +
+   `conditions[]` structure (condition findings +
    `criteria_variants[]`, sourced, needs-review) for the batch 9 /
-   full-detail format, pending owner confirmation.
+   full-detail format, adopted per Yamamoto seq540 relay of the
+   owner's direct confirmation.
 2. Structured-data guards: `age_min_years` explicit non-null on every
    range/threshold (null age applying an adult range to neonates is
    rejected); duplicate selector rows rejected (population/sex/age/
