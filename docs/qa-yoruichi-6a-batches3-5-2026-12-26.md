@@ -23,7 +23,7 @@ Structure is uniform: What it means / Why it happens / Distinguish / Diagnosis b
 
 ## Blockers
 
-1. **Batch 5 unverified lines**: 62 `[UNVERIFIED: support not confirmed on the cited page]` lines remain. Per seq 612/614 rule, PASS is blocked until each is supported line-by-line or removed. The 106 "verified" lines were checked against best-matching sentences, not full page reads — that is staged verification, not final sourcing.
+1. **Batch 5 unverified lines**: 62 `[UNVERIFIED: support not confirmed on the cited page]` lines remain. Per seq 612/614 rule, PASS is blocked until each is supported line-by-line or removed. The 106 unmarked lines were sentence-matching only, some kept on partial support, no evidence saved. Per Yoruichi seq 623 correction, treat batch 5 unmarked lines as unverified too; batches 5-7 will be redone to stricter standard (evidence sentence + URL) after 8-19.
 2. **Distinguish lines**: all 156 are drafted comparisons marked verify, none line-by-line source-checked.
 3. **Criteria placeholders**: 85 "No criterion found" placeholders total (23+32+30). This means none found in passages read, not none existing. Batch 3 criteria largely use US units/cutoffs that may differ from existing UK entries — reconcile before integration.
 4. **Ranges**: neonatal/child/pregnancy ranges mostly missing (batches 3–4 captions confirm; batch 5 same draft state).
