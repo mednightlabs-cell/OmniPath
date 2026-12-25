@@ -143,6 +143,6 @@ dependencies {
 // compiled the instrumented tests, so androidTest could rot silently.
 // Make the unit-test task depend on androidTest compilation; this proves
 // compilation in CI without needing an emulator/device.
-tasks.named("testDebugUnitTest") {
+tasks.matching { it.name == "testDebugUnitTest" }.configureEach {
     dependsOn("compileDebugAndroidTestKotlin")
 }
