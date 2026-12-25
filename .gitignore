@@ -1,3 +1,9 @@
 
 # intermediate v7 database written by tools/build_knowledge.py
 /data-build/
+
+# production signing: never commit the release keystore or its passwords
+/keystore.properties
+*.keystore
+!app/debug.keystore
+*.jks

@@ -839,6 +839,39 @@ internal fun MainActivity.buildOptionsPanel(): View {
         setPadding(0, dp(6), 0, 0)
     })
 
+    heading("Database updates")
+    val dbPrefs = getSharedPreferences("knowledge_meta", Context.MODE_PRIVATE)
+    val dbBuild = knowledge()?.meta("build_id").orEmpty()
+    val dbSchema = knowledge()?.meta("schema").orEmpty()
+    val dbSeq = knowledge()?.meta("build_seq").orEmpty()
+    val lastUpdate = dbPrefs.getString("last_update_summary", "").orEmpty()
+    val lastUpdateError = dbPrefs.getString("last_update_error", "").orEmpty()
+    col.addView(TextView(this).apply {
+        text = buildString {
+            append("Offline database")
+            if (dbBuild.isNotBlank()) append(" · ").append(dbBuild.take(18))
+            if (dbSchema.isNotBlank()) append(" · schema ").append(dbSchema)
+            if (dbSeq.isNotBlank()) append(" · sequence ").append(dbSeq)
+            append("\nControlled incremental updates are verified before they apply, ")
+            append("keep the previous database for rollback, and never touch your ")
+            append("bookmarks, history or saved care paths.")
+            if (lastUpdate.isNotBlank()) append("\nLast update: ").append(lastUpdate)
+            if (lastUpdateError.isNotBlank()) {
+                append("\nLast update was rejected and the installed database was kept: ")
+                append(lastUpdateError)
+            }
+        }
+        textSize = ts(TypeScale.SP_LABEL)
+        setTextColor(muted())
+        setLineSpacing(0f, 1.25f)
+        setPadding(0, 0, 0, dp(10))
+    })
+    col.addView(primaryButton("Import database update package") {
+        launchDatabaseUpdateImport()
+    }.apply {
+        layoutParams = LinearLayout.LayoutParams(-1, dp(48))
+    })
+
     heading("Guided tour")
     col.addView(menuTitleRow("Guided tour", "5-card introduction", "Replay") {
         showFirstRunDemo(force = true)

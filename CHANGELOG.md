@@ -2,7 +2,43 @@
 
 ## v61 (in progress, app 9.23.0, versionCode 123) - clinical gate and Phase 5 documentation/testing
 
-The v61 clinical validation gate landed on main (Phase 2a + D1 step 1 + R-D1), then was adjusted so development mode is the default: the calculator works with a development-only warning on unverified doses, and only in review mode (-PclinicalReviewMode=true) do only verified_structured doses calculate. Phase 5 corrects the README catalogue counts to the verified current database (4,622 conditions, 2,000 drugs, 405 organisms, 1,179 drug classes, 8,206 linked entities), rewrites KNOWLEDGE.md for schema v11, fixes the schema version in docs/EXTENDING.md, and adds a documentation-number guard test so catalogue counts cannot drift silently again. No version bump and no release yet; v53-v60 changelog backfill remains outstanding.
+The v61 clinical validation gate landed on main (Phase 2a + D1 step 1 + R-D1), then was adjusted so development mode is the default: the calculator works with a development-only warning on unverified doses, and only in review mode (-PclinicalReviewMode=true) do only verified_structured doses calculate. Phase 5 corrects the README catalogue counts to the verified current database (4,622 conditions, 2,000 drugs, 405 organisms, 1,179 drug classes, 8,206 linked entities), rewrites KNOWLEDGE.md for schema v11, fixes the schema version in docs/EXTENDING.md, and adds a documentation-number guard test so catalogue counts cannot drift silently again. The Phase 5 remainder addsinstrumentation/UI test coverage for the main flows beyond the launch smoke test, backfills the v53-v60 records below, adds content-addressed incremental caching to the database builders (unchanged inputs skip regeneration; any input change rebuilds from scratch), and separates production signing from the debug signing configuration (release credentials come from the environment or an untracked keystore.properties, never from the committed debug key). No version bump and no release yet.
+
+## v60 follow-ups (app 9.23.0, versionCode 123) - detail spacing, specialty icons, themes, paediatric split and paediatric-emergency branch
+
+Post-release follow-ups on the v60 version: detail pages use continuous text within sections with a small gap between sections and the Summary-row timing below the title, matched to the approved clean demo spacing. Specialty and subspecialty buttons gain exact Iconify vector icons (health icons on the main specialty buttons at 44dp with theme Accent tint), the fast-scroll rail is pinned right, and detail-page section collapse/expand toggles in place without reload. The 9 theme presets are replaced with the approved researched palettes (GitHub, Material 3, Nord, Ayu, Monokai Pro, Flexoki, Kanagawa, Horizon, Shades of Purple), GitHub becoming the default. The paediatric split is loader-only: 1,122 twin pairs split into adult/paediatric twins (4,611 entities) with a hybrid age+system rule, 300 staged frozen ids and a two-group age model in the app. The paediatric-emergency branch flips live (176 entities) with 11 new part-b entries.
+
+## v60 (app 9.23.0, versionCode 123) - specialty Explore: taxonomy, 489 wired entries and mind maps
+
+Specialty-based Explore lands: a specialty/subspecialty taxonomy with tagging tool and block registry, worklists for the new entries, and batch-by-batch authoring (obstetrics and urogynaecology, surgery branches, paediatric branches, fetal/family, palliative, geriatrics and more) until the balanced target is met — 489/489 part-b entries wired, 3,489 conditions, with the 34 must-write scoped blocks and scoped-block handling for overlapping drafts. New entries are needs-review and carry no doses. Integration adds the specialty Explore UI and mind maps; the release UI uses text-only specialty buttons and clean collapsible detail pages with timing below titles.
+
+## v59 (app 9.22.0, versionCode 122) - dosing harnesses all formulations and strengths
+
+Dosing now harnesses every formulation and strength in the catalogue: the condition picker is optional, with conditions narrowed by the chosen drug. Dosing routes for injection-only drugs are corrected. Build reports and the knowledge version are regenerated for the release.
+
+## v58 (app 9.21.0, versionCode 121) - drug formulations and strengths enrichment
+
+Formulations and strengths are enriched across all four pharma source files in batches, with dosing-route corrections, bringing the v57 formulation data to release quality. Build reports and the knowledge version are regenerated.
+
+## v57 (app 9.20.0, versionCode 120) - 2,000-drug catalogue with formulations schema
+
+The drug catalogue expands to 2,000 drugs. A formulations schema with strengths is added to the build, the pharma source is split into chunks (pharma.json to pharma_4.json) so loaders read all chunks, and the dose calculator becomes a compact clinician layout with optional age, typed caps and label strengths.
+
+## v56 (app 9.19.0, versionCode 119) - dosing, mind-map loading and panel caching iteration
+
+An iteration pass: accent dosing selections and a drug-first dose calculator with formulation and weight calculation; a mind-map loading placeholder; the Emergency field merged and the card age tag moved into the header; Tools and Settings panels cached for fast transitions. A Kidney failure general topic with search aliases is added.
+
+## v55 (app 9.18.0, versionCode 118) - iteration fixes: guides, links, sharing and dosing
+
+Sixteen iteration problems fixed: page guides move to Settings with page visuals; scores and calculators link into related topics and back; detail containers and link buttons below the title with no clipped text; card category and title below the compare and bookmark icons; the small search button removed from the Explore header; Browse by and Filters arrows aligned; dynamic explanations for Conditions, Organisms and Drugs; effective pinch zoom with connector lines staying visible; mind maps shareable as interactive HTML, image or outline; dosing colours, frequency recalculation, renal dose and clear-result; and an Emergency quick-reference replacing Bedside, with ABG and fluids moving to Calculators.
+
+## v54 (app 9.17.0, versionCode 117) - 3,000-condition catalogue expansion
+
+The condition catalogue expands in nine steps across every system (infectious diseases and general paediatrics first, then CNS, GIT, haematology, endocrine, respiratory, cardiovascular, MSK, skin, female/male reproductive, renal, rheumatology, emergency, psychiatry, ENT, eye, dental, nutrition and immune), each step landing its manifest, severity/timing profiles, tests and build reports, reaching 3,000 conditions for the final release.
+
+## v53 (app 9.16.0, versionCode 116) - Guided Start Explore and walkthroughs
+
+Explore gains a Guided Start: Suggested-first sort, a first-run demo and per-page walkthroughs so a new user is shown how each page works before browsing the catalogue.
 
 ## v52 (app 9.15.0, versionCode 115) - alternating tree layout, tap cycle, auto-fit, clear map and emblem correction
 

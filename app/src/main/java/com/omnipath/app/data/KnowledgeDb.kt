@@ -905,34 +905,93 @@ class KnowledgeDb private constructor(private val db: SQLiteDatabase) {
         const val PATH_SCHEMA_VERSION = 7
 
         /**
-         * Copies the packaged database to private storage on first run / when its build id
-         * changes, then opens it read-only. Blocking: call off the main thread.
+         * Opens the installed database read-only, installing the packaged database
+         * on first run and applying a staged delta update (section 6D) before opening.
+         * A bundled database never downgrades a newer delta-updated database: pack
+         * sequence decides, with legacy seq-1 builds still replacing each other on app
+         * update. The previous database is retained as knowledge.db.previous for rollback.
          *
-         * Self-heal (finding 1): if an already-installed same-version copy fails to open
-         * or its build id no longer matches (corruption after install), the packaged
-         * asset is re-copied once and the open retried, instead of failing every launch
-         * until the user clears app data. Only knowledge.db is replaced; user care-path
-         * steps live in paths.db and are untouched.
+         * Self-heal: a corrupt installed copy is replaced once from the packaged asset,
+         * or rolled back to the retained previous database when that is the newer copy.
+         * Only knowledge.db is replaced; user care-path steps live in paths.db and are
+         * untouched. Blocking: call off the main thread.
          */
-        fun open(context: Context): KnowledgeDb? = try {
+        fun open(context: Context): KnowledgeDb? {
+            return try {
             val version = context.assets.open(ASSET_VERSION).bufferedReader().use { it.readText().trim() }
             val target = context.getDatabasePath(ASSET_DB)
             target.parentFile?.mkdirs()
             val prefs = context.getSharedPreferences("knowledge_meta", Context.MODE_PRIVATE)
-            val needsInstall = !target.exists() || prefs.getString("version", "") != version
-            if (needsInstall) installFromAsset(context, target, version, prefs)
-            openInstalled(target, version) ?: if (needsInstall) {
-                // Just installed and validated, yet unopenable: re-copying the same
-                // asset again would not help.
-                null
-            } else {
-                Log.w(TAG, "installed knowledge database unusable; re-copying packaged asset once")
-                installFromAsset(context, target, version, prefs)
-                openInstalled(target, version)
+            if (target.exists()) {
+                // Staged delta updates apply before opening; a failed package is
+                // quarantined and the installed database keeps serving offline.
+                DatabaseUpdater.applyPendingIfAny(context, target)
+            }
+            val installed = DatabaseUpdater.identityOrNull(target)
+            if (installed == null) {
+                // First run or an unreadable/corrupt installed copy: self-heal
+                // from the validated packaged asset.
+                installFromAsset(context, target, version, prefs, keepPrevious = true)
+                return openInstalled(target, version)
+            }
+            if (installed.buildId == version) {
+                return openInstalled(target, version) ?: run {
+                    Log.w(TAG, "installed knowledge database unusable; re-copying packaged asset once")
+                    installFromAsset(context, target, version, prefs, keepPrevious = true)
+                    openInstalled(target, version)
+                }
+            }
+            // A different build is installed. Stage and validate the bundled
+            // asset, then let sequence decide so an app update cannot downgrade
+            // a newer delta-updated database.
+            val tmp = File(target.parentFile, "$ASSET_DB.$version.tmp")
+            if (tmp.exists()) tmp.delete()
+            context.assets.open(ASSET_DB).use { input ->
+                tmp.outputStream().buffered().use { output -> input.copyTo(output); output.flush() }
+            }
+            val bundled = try {
+                validateAsset(tmp, version)
+                DatabaseUpdater.identity(tmp)
+            } catch (e: Exception) {
+                tmp.delete()
+                throw e
+            }
+            val replace = bundled.seq > installed.seq ||
+                (bundled.seq == installed.seq && bundled.seq <= 1)
+            if (replace) {
+                val backup = File(target.path + ".previous")
+                if (backup.exists()) backup.delete()
+                check(target.renameTo(backup)) { "could not preserve previous database" }
+                if (!tmp.renameTo(target)) {
+                    backup.renameTo(target)
+                    error("could not move validated database into place")
+                }
+                prefs.edit().putString("version", version).apply()
+                return openInstalled(target, version) ?: run {
+                    Log.e(TAG, "bundled database unusable after install; rolling back")
+                    val restored = DatabaseUpdater.rollback(target)
+                    openInstalled(target, restored.buildId)
+                }
+            }
+            tmp.delete()
+            Log.i(TAG, "keeping delta-updated database ${installed.buildId} " +
+                "(seq ${installed.seq}) over bundled $version (seq ${bundled.seq})")
+            openInstalled(target, installed.buildId) ?: run {
+                val backup = File(target.path + ".previous")
+                if (backup.exists()) {
+                    Log.e(TAG, "delta-updated database unusable; rolling back")
+                    val restored = DatabaseUpdater.rollback(target)
+                    openInstalled(target, restored.buildId)
+                } else {
+                    Log.w(TAG, "delta-updated database unusable and no rollback copy; re-copying asset")
+                    installFromAsset(context, target, version, prefs, keepPrevious = true)
+                    openInstalled(target, version)
+                }
             }
         } catch (e: Exception) {
             Log.e(TAG, "knowledge database unavailable", e)
             null
+        }
         }
 
         /** Opens the installed copy and probes it; null when corrupt or build id mismatches. */
@@ -957,14 +1016,7 @@ class KnowledgeDb private constructor(private val db: SQLiteDatabase) {
         }
 
         /** Copies + validates the packaged asset, then swaps it into place (previous copy kept until then). */
-        private fun installFromAsset(
-            context: Context, target: File, version: String,
-            prefs: android.content.SharedPreferences
-        ) {
-            val tmp = File(target.parentFile, "$ASSET_DB.$version.tmp")
-            if (tmp.exists()) tmp.delete()
-            context.assets.open(ASSET_DB).use { input -> tmp.outputStream().buffered().use { output -> input.copyTo(output); output.flush() } }
-            // Validate the copied asset before touching the last known-good database.
+        private fun validateAsset(tmp: File, version: String) {
             val checkDb = SQLiteDatabase.openDatabase(tmp.path, null, SQLiteDatabase.OPEN_READONLY)
             try {
                 check(checkDb.rawQuery("PRAGMA quick_check(entity)", null).use { c -> c.moveToFirst() && c.getString(0) == "ok" }) {
@@ -974,6 +1026,18 @@ class KnowledgeDb private constructor(private val db: SQLiteDatabase) {
                     "database build id does not match knowledge.version"
                 }
             } finally { checkDb.close() }
+        }
+
+        private fun installFromAsset(
+            context: Context, target: File, version: String,
+            prefs: android.content.SharedPreferences,
+            keepPrevious: Boolean = false
+        ) {
+            val tmp = File(target.parentFile, "$ASSET_DB.$version.tmp")
+            if (tmp.exists()) tmp.delete()
+            context.assets.open(ASSET_DB).use { input -> tmp.outputStream().buffered().use { output -> input.copyTo(output); output.flush() } }
+            // Validate the copied asset before touching the last known-good database.
+            validateAsset(tmp, version)
             val backup = File(target.path + ".previous")
             if (target.exists()) {
                 if (backup.exists()) backup.delete()
@@ -984,7 +1048,7 @@ class KnowledgeDb private constructor(private val db: SQLiteDatabase) {
                 error("could not move validated database into place")
             }
             prefs.edit().putString("version", version).apply()
-            if (backup.exists()) backup.delete()
+            if (!keepPrevious && backup.exists()) backup.delete()
         }
     }
 }

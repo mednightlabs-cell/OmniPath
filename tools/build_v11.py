@@ -38,6 +38,7 @@ sys.path.insert(0, HERE)
 import textpack  # noqa: E402  (shared codec, see tools/textpack.py)
 import specialty_tags as st  # noqa: E402  (v60 specialty tagging + block registry, Phase 1/1b)
 import clinical_gate  # noqa: E402  (v61 D1 clinical validation gate backfill, schema §18)
+import build_cache  # noqa: E402  (v61 Phase 5 incremental-build skip cache)
 ROOT = os.path.normpath(os.path.join(HERE, '..'))
 SCHEMA_PATH = os.path.join(ROOT, 'docs', 'schema_v11.sql')
 PROFILE_PATH = os.path.join(ROOT, 'data-src', 'condition_profile.txt')
@@ -917,25 +918,26 @@ def run_demos(out_path):
     counts0 = {t: q(d, f'SELECT COUNT(*) FROM {t}')[0][0]
                for t in ('entity', 'section', 'facet', 'link', 'path_step')}
     proofs = {}
+    demo_seq = q(d, 'SELECT COALESCE(MAX(seq), 0) + 1 FROM content_pack')[0][0]
 
     # a demo overlay pack (would ship as a small delta/overlay pack in production)
-    d.execute("INSERT INTO content_pack VALUES ('demo-overlay-pack',10,2,'overlay',"
+    d.execute("INSERT INTO content_pack VALUES ('demo-overlay-pack',10,?,'overlay',"
               "(SELECT pack_id FROM content_pack WHERE status='active'),'demo-hash',"
-              "'2026-01-01','demo','retired')")
+              "'2026-01-01','demo','retired')", (demo_seq,))
 
     # ── Proof A: a NEW condition born in the editorial layer (tier 1+2) ──────────
     d.execute("INSERT INTO k_identity VALUES ('CON:zz-demo-cond','CON',"
               "(SELECT pack_id FROM content_pack WHERE status='active'),1)")
     d.execute("INSERT INTO o_entity(entity_id,layer_id,pack_seq,canonical_name,subtitle,summary,"
-              "tags,system_code,legacy_id,attrs,deleted) VALUES ('CON:zz-demo-cond','editorial',2,"
+              "tags,system_code,legacy_id,attrs,deleted) VALUES ('CON:zz-demo-cond','editorial',?,"
               "'Demo Condition','demo','A condition created entirely inside an overlay layer.',"
-              "'demo','cardio',NULL,'{\"acuity\":\"high\"}',0)")
+              "'demo','cardio',NULL,'{\"acuity\":\"high\"}',0)", (demo_seq,))
     bh = hashlib.sha256(b'Demo body text for proof A.').hexdigest()
     d.execute("INSERT INTO content_blob VALUES (?,'utf8',?,?)", (bh, 30, b'Demo body text for proof A.'))
-    d.execute("INSERT INTO o_section VALUES ('CON:zz-demo-cond','clinical',0,'editorial',2,"
-              "'Overview',?,NULL,0)", (bh,))
+    d.execute("INSERT INTO o_section VALUES ('CON:zz-demo-cond','clinical',0,'editorial',?,"
+              "'Overview',?,NULL,0)", (demo_seq, bh))
     d.execute("INSERT INTO o_edge VALUES ('CON:zz-demo-cond','CAUSED_BY','ORG:BACT053','editorial',"
-              "2,'manual','demo edge',0)")
+              "?,'manual','demo edge',0)", (demo_seq,))
     proofs['A_new_condition_in_layer'] = {
         'resolved_entity_visible': q(d, "SELECT summary FROM v_entity_resolved "
                                         "WHERE entity_id='CON:zz-demo-cond'")[0][0].startswith('A condition'),
@@ -949,10 +951,10 @@ def run_demos(out_path):
 
     # ── Proof B: field override + NEW field via attrs (tier 3) ───────────────────
     d.execute("INSERT INTO o_entity(entity_id,layer_id,pack_seq,canonical_name,summary,attrs,deleted) "
-              "VALUES ('CON:malaria','editorial',2,NULL,"
-              "'Overridden summary from the editorial layer.','{\"acuity\":\"high\"}',0)")
+              "VALUES ('CON:malaria','editorial',?,NULL,"
+              "'Overridden summary from the editorial layer.','{\"acuity\":\"high\"}',0)", (demo_seq,))
     d.execute("INSERT INTO k_field_registry VALUES ('k_entity','attrs.acuity','text',"
-              "'Triage acuity badge introduced by the editorial layer',2)")
+              "'Triage acuity badge introduced by the editorial layer',?)", (demo_seq,))
     proofs['B_new_field_no_ddl'] = {
         'resolved_summary_overridden': q(d, "SELECT summary FROM v_entity_resolved "
                                             "WHERE entity_id='CON:malaria'")[0][0],
@@ -965,7 +967,7 @@ def run_demos(out_path):
 
     # ── Proof C: safety-layer tombstone retires the demo entity (tier 2) ─────────
     d.execute("INSERT INTO o_entity(entity_id,layer_id,pack_seq,deleted) "
-              "VALUES ('CON:zz-demo-cond','safety',2,1)")
+              "VALUES ('CON:zz-demo-cond','safety',?,1)", (demo_seq,))
     proofs['C_tombstone_retires'] = {
         'resolved_hidden': q(d, "SELECT COUNT(*) FROM v_entity_resolved "
                                 "WHERE entity_id='CON:zz-demo-cond'")[0][0] == 0,
@@ -979,7 +981,7 @@ def run_demos(out_path):
                  "ORDER BY entity_id LIMIT 1")[0][0]
     for item, pos in (('entity:CON:malaria', 1), ('entity:CON:zz-demo-cond', 2),
                       ('entity:' + other, 0)):
-        d.execute("INSERT INTO k_entity_order VALUES ('demo-triage',?,'editorial',2,?,0)", (item, pos))
+        d.execute("INSERT INTO k_entity_order VALUES ('demo-triage',?,'editorial',?,?,0)", (item, demo_seq, pos))
     proofs['D_new_order_no_ddl'] = {
         'ordered_items': q(d, "SELECT item_id FROM v_entity_order_resolved "
                               "WHERE order_id='demo-triage'"),
@@ -989,7 +991,7 @@ def run_demos(out_path):
     d.execute("INSERT INTO k_entity_type VALUES ('LAB','Lab tests','document','Proof domain')")
     for did, payload in (('LAB:cbc', '{"name":"Full blood count","panels":["FBC"]}'),
                          ('LAB:crp', '{"name":"C-reactive protein","units":"mg/L"}')):
-        d.execute("INSERT INTO k_document VALUES ('LAB',?,'editorial',2,?,0)", (did, payload))
+        d.execute("INSERT INTO k_document VALUES ('LAB',?,'editorial',?,?,0)", (did, demo_seq, payload))
     proofs['E_new_domain_no_ddl'] = {
         'resolved_docs': q(d, "SELECT doc_id FROM v_document_resolved WHERE entity_type='LAB' ORDER BY doc_id"),
     }
@@ -1054,7 +1056,9 @@ def determinism_check(src_path, first_out):
     return same_hash and rows_equal
 
 
-def run_build(src_path, out_path, prev, demos):
+def run_build(src_path, out_path, prev, demos, seq=1):
+    if seq < 1:
+        raise ValueError('database pack sequence must be >= 1')
     if os.path.exists(out_path):
         os.remove(out_path)
     s = sqlite3.connect(f'file:{src_path}?mode=ro', uri=True)
@@ -1068,10 +1072,10 @@ def run_build(src_path, out_path, prev, demos):
     v7_built = s.execute("SELECT value FROM meta WHERE key='built'").fetchone()[0]
     pack_id = 'v11-' + v7_build_id
     d.execute('INSERT INTO content_pack VALUES (?,?,?,?,?,?,?,?,?)',
-              (pack_id, SCHEMA_VERSION, 1, 'full', None, 'pending', v7_built,
+              (pack_id, SCHEMA_VERSION, seq, 'full', None, 'pending', v7_built,
                'tools/build_v11.py', 'active'))
 
-    disclaimer = import_base(s, d, pack_id, 1, v7_built, prev)
+    disclaimer = import_base(s, d, pack_id, seq, v7_built, prev)
 
     # ── Phase 1/1b (v60): specialty tagging + block registry. Runs after
     # import_base (the base is complete) and before compute_content_hash, so
@@ -1080,21 +1084,21 @@ def run_build(src_path, out_path, prev, demos):
     # in HASHED_TABLES). The base data is untouched: tagging writes only the
     # specialty-v60 overlay layer. fatal=False: gate failures are recorded
     # in REPORT['specialty_tags'] and the gates in main() refuse to ship.
-    st_report = st.apply_tagging(d, 1, TAXONOMY_PATH, src_path, fatal=False)
-    st_report['block_registry'] = st.register_block_types(d, 1)
+    st_report = st.apply_tagging(d, seq, TAXONOMY_PATH, src_path, fatal=False)
+    st_report['block_registry'] = st.register_block_types(d, seq)
     # Phase 1 (v60): store each wired part-b entity's blocks in
     # k_entity.attrs. Runs before compute_content_hash, so attrs are covered
     # by the content hash (k_entity is in HASHED_TABLES) and by
     # determinism_check; validate_blocks_in_db below then gates the stored
     # blocks. The id-collision draft is skipped here (see import_v60_blocks).
-    st_report['v60_blocks'] = st.import_v60_blocks(d, 1, TAXONOMY_PATH)
+    st_report['v60_blocks'] = st.import_v60_blocks(d, seq, TAXONOMY_PATH)
     # Phase 3 (v60): store the scoped blocks on existing catalogue entities
     # (must-write-34, duplicate-handling, pathway-fold-11-12, canonical-pair
     # cross-refs) in k_entity.attrs. Same position as import_v60_blocks:
     # before compute_content_hash, so attrs are covered by the content hash
     # and by determinism_check; validate_blocks_in_db below gates them.
     # The build gate requires zero skips here (see validate()).
-    st_report['v60_scoped_blocks'] = st.import_v60_scoped_blocks(d, 1, TAXONOMY_PATH)
+    st_report['v60_scoped_blocks'] = st.import_v60_scoped_blocks(d, seq, TAXONOMY_PATH)
     st_report['blocks'] = st.validate_blocks_in_db(d)
     REPORT['specialty_tags'] = st_report
     # ── v61 D1 step 1: clinical validation gate backfill (schema §18).
@@ -1112,7 +1116,7 @@ def run_build(src_path, out_path, prev, demos):
     content_hash = compute_content_hash(d)
     d.execute('UPDATE content_pack SET content_hash = ? WHERE pack_id = ?',
               (content_hash, pack_id))
-    write_change_log(d, prev, 1)
+    write_change_log(d, prev, seq)
     schema_checksum = hashlib.sha256(
         open(SCHEMA_PATH, encoding='utf-8').read().encode()).hexdigest()
     d.execute('INSERT INTO schema_migration VALUES (?,?,?)',
@@ -1122,7 +1126,7 @@ def run_build(src_path, out_path, prev, demos):
                schema_checksum))
     for k, v in {'build_id': 's11-' + content_hash[:24], 'schema': str(SCHEMA_VERSION),
                  'built': time.strftime('%Y-%m-%d'), 'source_pack': v7_build_id,
-                 'build_seq': '1', 'disclaimer': disclaimer,
+                 'build_seq': str(seq), 'disclaimer': disclaimer,
                  'profile_note': PROFILE_NOTE}.items():
         d.execute('INSERT INTO meta VALUES (?,?)', (k, v))
 
@@ -1143,13 +1147,42 @@ def main():
     ap.add_argument('--src', default=os.path.join(ROOT, 'data-build', 'knowledge.db'))      # from tools/build_knowledge.py
     ap.add_argument('--out', default=os.path.join(ROOT, 'app', 'src', 'main', 'assets', 'knowledge.db'))
     ap.add_argument('--prev', default=None)
+    ap.add_argument('--seq', type=int, default=1,
+                    help='monotonic content-pack sequence for controlled DB updates (6D); '
+                         'must increase across full packs and delta packages')
     ap.add_argument('--determinism', action='store_true')
     ap.add_argument('--no-demos', action='store_true')
+    ap.add_argument('--force', action='store_true',
+                    help='rebuild even when the incremental cache fingerprint matches')
     args = ap.parse_args()
     if not os.path.exists(args.src):
         sys.exit(f'source database not found: {args.src}')
 
-    content_hash, _ = run_build(args.src, args.out, args.prev, not args.no_demos)
+    # v61 Phase 5: incremental builds. Skip packaging when every input
+    # (intermediate database, schema, taxonomy, builder code, app query
+    # source) is byte-identical to the last successful build and the outputs
+    # still exist. --prev/--determinism always rebuild: they compare against
+    # another build, which a skip cannot do.
+    cache_manifest = os.path.join(ROOT, 'data-build', '.build-v11-cache.json')
+    cache_inputs = [args.src, SCHEMA_PATH, TAXONOMY_PATH, PROFILE_PATH, KB_KT] + [
+        os.path.join(HERE, f) for f in
+        ('build_v11.py', 'build_cache.py', 'textpack.py', 'specialty_tags.py',
+         'clinical_gate.py', 'kb_common.py')]
+    cache_fp = build_cache.fingerprint(cache_inputs)
+    cache_outputs = [args.out, TAXONOMY_ASSET,
+                     os.path.join(os.path.dirname(os.path.abspath(args.out)),
+                                  'knowledge.version'),
+                     os.path.join(ROOT, 'docs', 'build_report_v11.json')]
+    cache_extra = {'out': os.path.abspath(args.out), 'seq': args.seq}
+    if (not args.force and not args.prev and not args.determinism
+            and build_cache.cache_hit(cache_manifest, cache_fp, cache_outputs, cache_extra)):
+        print(json.dumps({'cached': True, 'out': args.out,
+                          'build_id': open(cache_outputs[2]).read().strip(),
+                          'note': 'inputs unchanged since last successful build; '
+                                  'pass --force to rebuild from scratch'}))
+        return
+
+    content_hash, _ = run_build(args.src, args.out, args.prev, not args.no_demos, seq=args.seq)
 
     v = REPORT['validation']
     suite = REPORT['app_query_suite']
@@ -1231,6 +1264,8 @@ def main():
     # the app re-copies the packaged database whenever this build id changes
     with open(os.path.join(os.path.dirname(os.path.abspath(args.out)), 'knowledge.version'), 'w', encoding='utf-8') as f:
         f.write('s11-' + content_hash[:24])
+    build_cache.record(cache_manifest, cache_fp, cache_outputs,
+                       dict(cache_extra, build_id='s11-' + content_hash[:24]))
 
 
 if __name__ == '__main__':
