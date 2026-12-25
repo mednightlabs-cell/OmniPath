@@ -94,9 +94,12 @@ Implemented (schema_version 2, validator + schema.json + tests):
 2. Structured-data guards: `age_min_years` explicit non-null on every
    range/threshold (null age applying an adult range to neonates is
    rejected); duplicate selector rows rejected (population/sex/age/
-   unit/method/context picks exactly one row); age-band gaps for one
-   selector rejected unless an `age_gap_rationale` sentence explains
-   them; orphan bracket tags and UNVERIFIED markers rejected.
+   unit/method/context picks exactly one row, plus `kind` for
+   thresholds so diagnostic + equivocal + alarm bands for one
+   assay/population are distinct rows, per Soi Fon QA HOLD f9c372e);
+   age-band gaps for one selector (per kind for thresholds) rejected
+   unless an `age_gap_rationale` sentence explains them; orphan
+   bracket tags and UNVERIFIED markers rejected.
 3. Fencing/completeness: `fencing[]` required and explanatory (where
    the entry does not apply: population, pregnancy/paediatric
    exclusions, assay/unit systems); context + method_or_lab required

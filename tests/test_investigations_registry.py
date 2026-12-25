@@ -117,6 +117,46 @@ class InvestigationsRegistryTest(unittest.TestCase):
             inv["reference_ranges"].append(dup)
         self.assertTrue(v.validate(bad(mutate)))
 
+    # Soi Fon QA HOLD f9c372e: kind is part of the threshold selector.
+    def test_threshold_kinds_share_one_selector(self):
+        def mutate(inv):
+            base = inv["thresholds"][0]
+            equivocal = copy.deepcopy(base)
+            equivocal.update(
+                kind="equivocal", comparator="between", value=2.0,
+                value_high=3.0,
+                label="Values in this band are equivocal for the example criterion.")
+            alarm = copy.deepcopy(base)
+            alarm.update(
+                kind="alarm", comparator=">=", value=5.0,
+                label="Values at or above this boundary need urgent example review.")
+            inv["thresholds"] = [base, equivocal, alarm]
+        self.assertEqual(v.validate(bad(mutate)), [])
+
+    def test_same_kind_threshold_duplicate_rejected(self):
+        def mutate(inv):
+            dup = copy.deepcopy(inv["thresholds"][0])
+            dup["value"] = 4.0
+            inv["thresholds"].append(dup)
+        errors = v.validate(bad(mutate))
+        self.assertTrue(any("duplicate selector" in e for e in errors),
+                        errors)
+
+    def test_threshold_age_gaps_checked_per_kind(self):
+        def gap_same_kind(inv):
+            base = inv["thresholds"][0]
+            inv["thresholds"] = [
+                dict(base, age_min_years=0, age_max_years=5),
+                dict(base, age_min_years=6, age_max_years=10)]
+        self.assertTrue(v.validate(bad(gap_same_kind)))
+
+        def other_kind_does_not_fill_gap(inv):
+            gap_same_kind(inv)
+            alarm = copy.deepcopy(inv["thresholds"][0])
+            alarm.update(kind="alarm", age_min_years=5, age_max_years=6)
+            inv["thresholds"].append(alarm)
+        self.assertTrue(v.validate(bad(other_kind_does_not_fill_gap)))
+
     def test_age_band_gap_rejected_unless_explained(self):
         def gap(inv):
             inv["reference_ranges"] = [

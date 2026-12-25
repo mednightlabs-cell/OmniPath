@@ -27,8 +27,12 @@ direct confirmation; qualitative/thresholds schema still proposal):
   threshold (a null age silently applying an adult range to neonates
   was a QA blocker); consecutive bands for one selector must not leave
   an age gap unless age_gap_rationale explains it.
-- Duplicate selector rows (population/sex/age/unit/method/context)
-  are rejected, conflicting or exact -- a selector must pick one row.
+- Duplicate selector rows (population/sex/age/unit/method/context,
+  plus kind for thresholds) are rejected, conflicting or exact -- a
+  selector must pick one row. Kind is part of the threshold selector
+  (Soi Fon QA HOLD f9c372e): diagnostic + equivocal + alarm bands for
+  one assay/population are distinct rows, not duplicates, and their
+  age bands are gap-checked per kind.
 - Orphan bracket tags ([PAMJ]-style) and UNVERIFIED markers in text
   are rejected: cite a structured source or remove the line.
 - Detail lists must explain in sentences, not name-only cause lists.
@@ -185,19 +189,22 @@ def _check_selector(row, units, label, errors):
     _check_age_band(row, label, errors)
 
 
-def _selector_key(row):
+def _selector_key(row, extra_fields=()):
     return (row.get("population"), row.get("sex"),
             row.get("age_min_years"), row.get("age_max_years"),
             row.get("unit"), row.get("method_or_lab"),
-            row.get("context"))
+            row.get("context")) + tuple(row.get(f) for f in extra_fields)
 
 
-def _check_duplicates_and_gaps(rows, label, errors):
+def _check_duplicates_and_gaps(rows, label, errors, extra_fields=()):
+    # extra_fields extends the selector: thresholds pass ("kind",) so
+    # diagnostic/equivocal/alarm rows sharing one assay/population
+    # selector are distinct, while same-kind duplicates still reject.
     seen = {}
     for row in rows:
         if not isinstance(row, dict):
             continue
-        key = _selector_key(row)
+        key = _selector_key(row, extra_fields)
         if key in seen:
             errors.append(f"{label}: duplicate selector row {key!r} "
                           "(conflicting or exact; one row per selector)")
@@ -207,7 +214,8 @@ def _check_duplicates_and_gaps(rows, label, errors):
         if not isinstance(row, dict):
             continue
         gkey = (row.get("population"), row.get("sex"), row.get("unit"),
-                row.get("method_or_lab"), row.get("context"))
+                row.get("method_or_lab"), row.get("context")) + tuple(
+                    row.get(f) for f in extra_fields)
         groups.setdefault(gkey, []).append(row)
     for gkey, group in groups.items():
         bands = sorted(
@@ -372,7 +380,7 @@ def validate(registry):
             _check_selector(thr, units, f"{label} threshold", errors)
             _check_source(thr.get("source"), f"{label} threshold", errors)
         _check_duplicates_and_gaps(thresholds, f"{label} threshold",
-                                   errors)
+                                   errors, extra_fields=("kind",))
 
         for finding in findings:
             if not isinstance(finding, dict):
