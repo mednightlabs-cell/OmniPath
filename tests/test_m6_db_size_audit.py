@@ -28,7 +28,9 @@ class M6AuditTest(unittest.TestCase):
                             [("s1", "BNF"), ("s2", "BNF")])
             con.executemany(
                 "INSERT INTO path_node_source VALUES (?,?,?,?)",
-                [(1, 0, "s1", "p.1"), (2, 0, "s1", "p.1"), (3, 0, "s2", None)])
+                [(1, 0, "s1", "p.1"), (2, 0, "s1", "p.1"), (3, 0, "s2", None),
+                 (1, 1, "s1", "p.1")])  # exact duplicate provenance row
+            con.execute("INSERT INTO source VALUES ('s3', 'Orphan')")
         return path
 
     def test_read_only_and_duplicates(self):
@@ -43,6 +45,14 @@ class M6AuditTest(unittest.TestCase):
             self.assertEqual(d["upper_bound_reclaimable_bytes"],
                              len("same detail"))
             self.assertEqual(r["provenance"]["distinct_source_ids_used"], 2)
+            pd = r["provenance_detail"]
+            self.assertEqual(pd["rows"], 4)
+            self.assertEqual(pd["exact_duplicate_rows_extra"], 1)
+            self.assertEqual(pd["orphan_source_rows"], 1)
+            self.assertEqual(pd["duplicate_normalized_source_titles_extra"], 1)
+            self.assertEqual(pd["nodes_missing_provenance"], 0)
+            self.assertIn("locator_dictionary_net",
+                          pd["interning_estimate_bytes"])
             self.assertEqual(r["row_counts"]["path_node"], 3)
             # Paths containing URI-reserved characters must still open ro.
             weird = path + "?#audit.db"
