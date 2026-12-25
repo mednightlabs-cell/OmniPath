@@ -3,6 +3,38 @@ plugins {
     id("org.jetbrains.kotlin.android")
 }
 
+// ── production (release) signing, kept fully separate from debug ──
+// The release keystore and its passwords are never committed. They come from
+// environment variables (CI secrets) or from an untracked keystore.properties
+// at the repo root (see keystore.properties.example and
+// docs/RELEASE_SIGNING.md). When neither is present the release build stays
+// unsigned, exactly as before; a partial configuration fails loudly instead
+// of silently falling back to the debug key.
+val releaseSigningKeys = listOf(
+    "OMNIPATH_RELEASE_STORE_FILE",
+    "OMNIPATH_RELEASE_STORE_PASSWORD",
+    "OMNIPATH_RELEASE_KEY_ALIAS",
+    "OMNIPATH_RELEASE_KEY_PASSWORD",
+)
+val keystoreProperties = java.util.Properties().apply {
+    val f = rootProject.file("keystore.properties")
+    if (f.exists()) f.inputStream().use { load(it) }
+}
+val releaseSigning: Map<String, String> = releaseSigningKeys.associateWith { key ->
+    System.getenv(key)?.takeIf { it.isNotBlank() }
+        ?: keystoreProperties.getProperty(key)?.takeIf { it.isNotBlank() }
+        ?: ""
+}
+val releaseSigningConfigured = releaseSigning.values.all { it.isNotBlank() }
+if (!releaseSigningConfigured && releaseSigning.values.any { it.isNotBlank() }) {
+    val missing = releaseSigning.filterValues { it.isBlank() }.keys
+    throw GradleException(
+        "Partial release signing configuration: missing ${missing.joinToString(", ")}. " +
+            "Set all four OMNIPATH_RELEASE_* values (environment or keystore.properties), " +
+            "or none for an unsigned release build. See docs/RELEASE_SIGNING.md."
+    )
+}
+
 android {
     namespace = "com.omnipath.app"
     compileSdk = 35
@@ -55,6 +87,16 @@ android {
             keyAlias = "androiddebugkey"
             keyPassword = "android"
         }
+        // Production signing: created only when the release credentials are
+        // supplied out-of-band (see the top of this file). Never the debug key.
+        if (releaseSigningConfigured) {
+            create("release") {
+                storeFile = file(releaseSigning.getValue("OMNIPATH_RELEASE_STORE_FILE"))
+                storePassword = releaseSigning.getValue("OMNIPATH_RELEASE_STORE_PASSWORD")
+                keyAlias = releaseSigning.getValue("OMNIPATH_RELEASE_KEY_ALIAS")
+                keyPassword = releaseSigning.getValue("OMNIPATH_RELEASE_KEY_PASSWORD")
+            }
+        }
     }
 
     buildTypes {
@@ -64,6 +106,11 @@ android {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+            // Signed only with the production key when configured; otherwise
+            // unsigned. The debug signing config is never used here.
+            if (releaseSigningConfigured) {
+                signingConfig = signingConfigs.getByName("release")
+            }
         }
     }
 }

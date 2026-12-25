@@ -38,6 +38,7 @@ sys.path.insert(0, HERE)
 import textpack  # noqa: E402  (shared codec, see tools/textpack.py)
 import specialty_tags as st  # noqa: E402  (v60 specialty tagging + block registry, Phase 1/1b)
 import clinical_gate  # noqa: E402  (v61 D1 clinical validation gate backfill, schema §18)
+import build_cache  # noqa: E402  (v61 Phase 5 incremental-build skip cache)
 ROOT = os.path.normpath(os.path.join(HERE, '..'))
 SCHEMA_PATH = os.path.join(ROOT, 'docs', 'schema_v11.sql')
 PROFILE_PATH = os.path.join(ROOT, 'data-src', 'condition_profile.txt')
@@ -1145,9 +1146,35 @@ def main():
     ap.add_argument('--prev', default=None)
     ap.add_argument('--determinism', action='store_true')
     ap.add_argument('--no-demos', action='store_true')
+    ap.add_argument('--force', action='store_true',
+                    help='rebuild even when the incremental cache fingerprint matches')
     args = ap.parse_args()
     if not os.path.exists(args.src):
         sys.exit(f'source database not found: {args.src}')
+
+    # v61 Phase 5: incremental builds. Skip packaging when every input
+    # (intermediate database, schema, taxonomy, builder code, app query
+    # source) is byte-identical to the last successful build and the outputs
+    # still exist. --prev/--determinism always rebuild: they compare against
+    # another build, which a skip cannot do.
+    cache_manifest = os.path.join(ROOT, 'data-build', '.build-v11-cache.json')
+    cache_inputs = [args.src, SCHEMA_PATH, TAXONOMY_PATH, PROFILE_PATH, KB_KT] + [
+        os.path.join(HERE, f) for f in
+        ('build_v11.py', 'build_cache.py', 'textpack.py', 'specialty_tags.py',
+         'clinical_gate.py', 'kb_common.py')]
+    cache_fp = build_cache.fingerprint(cache_inputs)
+    cache_outputs = [args.out, TAXONOMY_ASSET,
+                     os.path.join(os.path.dirname(os.path.abspath(args.out)),
+                                  'knowledge.version'),
+                     os.path.join(ROOT, 'docs', 'build_report_v11.json')]
+    cache_extra = {'out': os.path.abspath(args.out)}
+    if (not args.force and not args.prev and not args.determinism
+            and build_cache.cache_hit(cache_manifest, cache_fp, cache_outputs, cache_extra)):
+        print(json.dumps({'cached': True, 'out': args.out,
+                          'build_id': open(cache_outputs[2]).read().strip(),
+                          'note': 'inputs unchanged since last successful build; '
+                                  'pass --force to rebuild from scratch'}))
+        return
 
     content_hash, _ = run_build(args.src, args.out, args.prev, not args.no_demos)
 
@@ -1231,6 +1258,8 @@ def main():
     # the app re-copies the packaged database whenever this build id changes
     with open(os.path.join(os.path.dirname(os.path.abspath(args.out)), 'knowledge.version'), 'w', encoding='utf-8') as f:
         f.write('s11-' + content_hash[:24])
+    build_cache.record(cache_manifest, cache_fp, cache_outputs,
+                       dict(cache_extra, build_id='s11-' + content_hash[:24]))
 
 
 if __name__ == '__main__':

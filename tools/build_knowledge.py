@@ -17,9 +17,20 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from kb_common import *
 import carepath
 import facet_normalize as fnorm
+import build_cache
 
-SRC = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, '..', 'data-src')
-OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, '..', 'data-build')   # intermediate v7 database; tools/build_v11.py packages it
+# v61 Phase 5: incremental builds. Unless --force is given, the build is
+# skipped when the fingerprint of every input (data-src/ + the builder code
+# below) matches the manifest recorded by the last successful build and all
+# outputs still exist. Any input change rebuilds from scratch.
+FORCE = '--force' in sys.argv
+_argv = [a for a in sys.argv[1:] if a != '--force']
+SRC = _argv[0] if len(_argv) > 0 else os.path.join(HERE, '..', 'data-src')
+OUT = _argv[1] if len(_argv) > 1 else os.path.join(HERE, '..', 'data-build')   # intermediate v7 database; tools/build_v11.py packages it
+CACHE_MANIFEST = os.path.join(OUT, '.build-cache.json')
+CACHE_INPUTS = [SRC] + [os.path.join(HERE, f) for f in
+                        ('build_knowledge.py', 'build_cache.py', 'kb_common.py',
+                         'carepath.py', 'facet_normalize.py')]
 os.makedirs(OUT, exist_ok=True)
 REPORT = {'repairs': {}, 'counts': {}, 'matches': [], 'warnings': []}
 
@@ -1449,6 +1460,14 @@ def validate(path):
     return rep
 
 if __name__ == '__main__':
+    _fp = build_cache.fingerprint(CACHE_INPUTS)
+    _outputs = [os.path.join(OUT, 'knowledge.db'), os.path.join(OUT, 'knowledge.version'),
+                os.path.join(HERE, '..', 'docs', 'build_report.json')]
+    if not FORCE and build_cache.cache_hit(CACHE_MANIFEST, _fp, _outputs):
+        print(json.dumps({'cached': True, 'build_id': open(_outputs[1]).read().strip(),
+                          'note': 'inputs unchanged since last successful build; '
+                                  'pass --force to rebuild from scratch'}))
+        sys.exit(0)
     load_organisms(); load_conditions(); load_drugs(); load_search_aliases()
     build_linker(); structured_edges(); link_everything()
     # Care paths derive in memory from the SAME marked-up entity graph the sections were built
@@ -1462,4 +1481,5 @@ if __name__ == '__main__':
     REPORT['validation'] = validate(dbp)
     rp = os.path.join(HERE, '..', 'docs'); os.makedirs(rp, exist_ok=True)
     json.dump(REPORT, open(os.path.join(rp, 'build_report.json'), 'w'), indent=1, ensure_ascii=False)
+    build_cache.record(CACHE_MANIFEST, _fp, _outputs, {'build_id': REPORT['build_id']})
     print(json.dumps({'build_id': REPORT['build_id'], 'counts': REPORT['counts'], 'validation': REPORT['validation']}, indent=1)[:3500])
