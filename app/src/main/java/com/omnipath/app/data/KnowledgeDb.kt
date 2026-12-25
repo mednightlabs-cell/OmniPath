@@ -916,7 +916,8 @@ class KnowledgeDb private constructor(private val db: SQLiteDatabase) {
          * Only knowledge.db is replaced; user care-path steps live in paths.db and are
          * untouched. Blocking: call off the main thread.
          */
-        fun open(context: Context): KnowledgeDb? = try {
+        fun open(context: Context): KnowledgeDb? {
+            return try {
             val version = context.assets.open(ASSET_VERSION).bufferedReader().use { it.readText().trim() }
             val target = context.getDatabasePath(ASSET_DB)
             target.parentFile?.mkdirs()
@@ -931,10 +932,10 @@ class KnowledgeDb private constructor(private val db: SQLiteDatabase) {
                 // First run or an unreadable/corrupt installed copy: self-heal
                 // from the validated packaged asset.
                 installFromAsset(context, target, version, prefs, keepPrevious = true)
-                return@try openInstalled(target, version)
+                return openInstalled(target, version)
             }
             if (installed.buildId == version) {
-                return@try openInstalled(target, version) ?: run {
+                return openInstalled(target, version) ?: run {
                     Log.w(TAG, "installed knowledge database unusable; re-copying packaged asset once")
                     installFromAsset(context, target, version, prefs, keepPrevious = true)
                     openInstalled(target, version)
@@ -966,7 +967,7 @@ class KnowledgeDb private constructor(private val db: SQLiteDatabase) {
                     error("could not move validated database into place")
                 }
                 prefs.edit().putString("version", version).apply()
-                return@try openInstalled(target, version) ?: run {
+                return openInstalled(target, version) ?: run {
                     Log.e(TAG, "bundled database unusable after install; rolling back")
                     val restored = DatabaseUpdater.rollback(target)
                     openInstalled(target, restored.buildId)
@@ -990,6 +991,7 @@ class KnowledgeDb private constructor(private val db: SQLiteDatabase) {
         } catch (e: Exception) {
             Log.e(TAG, "knowledge database unavailable", e)
             null
+        }
         }
 
         /** Opens the installed copy and probes it; null when corrupt or build id mismatches. */

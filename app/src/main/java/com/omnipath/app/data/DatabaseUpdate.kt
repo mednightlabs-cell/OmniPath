@@ -97,7 +97,12 @@ object DatabaseUpdatePackage {
     private const val MANIFEST_NAME = "manifest.json"
     private const val DELTA_NAME = "delta.json"
 
-    // Must mirror build_v11.DELTA_TABLES: content tables only, never user data.
+    // Content tables only, never user data. Clinical gate tables
+    // (clinical_review, clinical_review_event, dose_validation) are excluded:
+    // a delta must never promote doses/reviews to verified (QA HOLD 2026-12-24);
+    // they change only via a full signed database/app release.
+    const val MAX_PACKAGE_BYTES = 64L * 1024 * 1024
+    const val MAX_DELTA_BYTES = 64 * 1024 * 1024
     val ALLOWED_TABLES = setOf(
         "k_entity_type", "k_identity", "k_entity", "k_entity_alias", "entity_redirect",
         "external_identity", "source", "assertion", "term", "term_alias", "k_entity_facet",
@@ -105,8 +110,7 @@ object DatabaseUpdatePackage {
         "rel_inverse", "k_edge", "care_path", "path_node", "path_node_finding",
         "path_node_dose", "path_node_source", "path_node_attr", "path_node_link",
         "k_system", "k_layer", "o_entity", "o_section", "o_facet", "o_edge", "o_path_node",
-        "o_organism_doc", "clinical_review", "clinical_review_event", "dose_validation",
-        "k_document", "k_order_system", "k_entity_order", "k_field_registry", "text_dict"
+        "o_organism_doc", "k_document", "k_order_system", "k_entity_order", "k_field_registry", "text_dict"
     )
 
     fun sha256(bytes: ByteArray): String =
@@ -161,6 +165,9 @@ object DatabaseUpdatePackage {
 
     /** Reads and fully verifies a package; returns manifest + delta JSON. */
     fun readVerified(packageFile: File): Pair<DatabaseUpdateManifest, JSONObject> {
+        if (packageFile.length() > MAX_PACKAGE_BYTES) {
+            throw DatabaseUpdateException("Update package exceeds size cap")
+        }
         val entries = mutableMapOf<String, ByteArray>()
         try {
             ZipFile(packageFile).use { zip ->
@@ -180,6 +187,9 @@ object DatabaseUpdatePackage {
         }
         val manifest = parseManifest(entries.getValue(MANIFEST_NAME).toString(Charsets.UTF_8))
         val deltaBytes = entries.getValue(DELTA_NAME)
+        if (deltaBytes.size > MAX_DELTA_BYTES) {
+            throw DatabaseUpdateException("Update payload exceeds size cap")
+        }
         if (deltaBytes.size.toLong() != manifest.payloadSize) {
             throw DatabaseUpdateException("Update payload size mismatch")
         }

@@ -42,7 +42,13 @@ from build_v11 import DELTA_TABLES  # noqa: E402
 FORMAT_VERSION = 1
 MANIFEST_NAME = 'manifest.json'
 DELTA_NAME = 'delta.json'
-ALLOWED_TABLES = {table for table, _ in DELTA_TABLES}
+# Clinical gate tables are never delta-updatable: a crafted package must not
+# be able to promote doses/reviews to verified (Soi Fon QA HOLD, 2026-12-24).
+# They change only via a full signed database/app release.
+FORBIDDEN_TABLES = {'clinical_review', 'clinical_review_event', 'dose_validation'}
+ALLOWED_TABLES = {table for table, _ in DELTA_TABLES} - FORBIDDEN_TABLES
+MAX_PACKAGE_BYTES = 64 * 1024 * 1024
+MAX_DELTA_BYTES = 64 * 1024 * 1024
 
 # Tables whose changes are clinical information a user should be told about,
 # mapped to the column that identifies the affected entity when one exists.
@@ -222,6 +228,8 @@ def build_delta(old_path, new_path):
     operations = []
     try:
         for table, _order in DELTA_TABLES:
+            if table in FORBIDDEN_TABLES:
+                continue
             old_cols, pk = _table_info(old_db, table)
             new_cols, new_pk = _table_info(new_db, table)
             if old_cols != new_cols or pk != new_pk:
@@ -301,10 +309,14 @@ def create_package(old_path, new_path, package_path):
     os.replace(tmp, package_path)
     manifest['package_sha256'] = _sha256_file(package_path)
     manifest['package_size'] = os.path.getsize(package_path)
+    if manifest['package_size'] > MAX_PACKAGE_BYTES:
+        raise UpdateError('update package exceeds size cap')
     return manifest
 
 
 def read_package(package_path):
+    if os.path.getsize(package_path) > MAX_PACKAGE_BYTES:
+        raise UpdateError('update package exceeds size cap')
     try:
         with zipfile.ZipFile(package_path) as z:
             names = z.namelist()
@@ -338,6 +350,8 @@ def verify_manifest_delta(manifest, delta, delta_bytes=None):
     payload = manifest.get('payload') or {}
     if payload.get('file') != DELTA_NAME:
         raise UpdateError('manifest payload file mismatch')
+    if delta_bytes is not None and len(delta_bytes) > MAX_DELTA_BYTES:
+        raise UpdateError('delta payload exceeds size cap')
     if delta_bytes is not None:
         if payload.get('sha256') != _sha256_bytes(delta_bytes):
             raise UpdateError('delta payload SHA-256 mismatch')

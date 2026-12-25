@@ -129,4 +129,16 @@ class DatabaseUpdateTest {
             assertTrue(e.message!!.contains("non-allow-listed"))
         }
     }
+
+    @Test fun `delta cannot promote dose or review`() {
+        for (table in listOf("clinical_review", "clinical_review_event", "dose_validation")) {
+            assertTrue(table !in DatabaseUpdatePackage.ALLOWED_TABLES)
+            try {
+                DatabaseUpdatePackage.readVerified(packageFile(deltaJson(table)))
+                fail("clinical gate table $table must never be touched by a delta")
+            } catch (e: DatabaseUpdateException) {
+                assertTrue(e.message!!.contains("non-allow-listed"))
+            }
+        }
+    }
 }

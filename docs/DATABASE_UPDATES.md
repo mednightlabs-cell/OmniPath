@@ -28,7 +28,11 @@ The manifest pins:
   *what clinical information changed*, not just that bytes changed.
 
 The delta contains row upserts/deletes only for the allow-listed content
-tables (`build_v11.DELTA_TABLES`, mirrored in `DatabaseUpdate.kt`). User-data
+tables (`build_v11.DELTA_TABLES` minus the clinical gate tables
+`clinical_review`, `clinical_review_event` and `dose_validation`, mirrored in
+`DatabaseUpdate.kt`): a delta can never promote a dose or review to verified —
+gate tables change only via a full signed database/app release. Packages and
+payloads are capped at 64 MiB. User-data
 stores are never in the package and never opened by the updater:
 bookmarks/history/recents live in SharedPreferences and care-path edits in
 `paths.db`. Apply optionally hash-checks user-data files before/after and

@@ -145,6 +145,25 @@ class DatabaseUpdateTest(unittest.TestCase):
         with self.assertRaises(db_update.UpdateError):
             db_update.verify_manifest_delta(manifest, delta)
 
+    def test_delta_cannot_promote_dose_or_review(self):
+        # Soi Fon QA HOLD 2026-12-24: clinical gate tables are not delta-updatable.
+        for table in ('clinical_review', 'clinical_review_event', 'dose_validation'):
+            self.assertNotIn(table, db_update.ALLOWED_TABLES)
+            manifest, delta = db_update.build_delta(self.old, self.new)
+            delta['operations'].append({
+                'op': 'upsert', 'table': table,
+                'key': {'dose_key': 'x'},
+                'row': {'dose_key': 'x', 'category': 'verified_structured'},
+                'row_hash': ''})
+            manifest['operation_count'] = len(delta['operations'])
+            manifest['payload'] = {'file': 'delta.json', 'sha256': '', 'size': 0}
+            with self.assertRaises(db_update.UpdateError):
+                db_update.verify_manifest_delta(manifest, delta)
+        # Generated deltas never contain gate-table operations either.
+        _, delta = db_update.build_delta(self.old, self.new)
+        self.assertFalse(
+            {op['table'] for op in delta['operations']} & db_update.FORBIDDEN_TABLES)
+
 
 if __name__ == '__main__':
     unittest.main()
