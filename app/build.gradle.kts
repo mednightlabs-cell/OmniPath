@@ -138,3 +138,11 @@ dependencies {
     androidTestImplementation("androidx.test.espresso:espresso-core:3.6.1")
     androidTestImplementation("androidx.test.espresso:espresso-contrib:3.6.1")
 }
+
+// v61 Phase 5 (Soi Fon QA): CI runs :app:testDebugUnitTest but never
+// compiled the instrumented tests, so androidTest could rot silently.
+// Make the unit-test task depend on androidTest compilation; this proves
+// compilation in CI without needing an emulator/device.
+tasks.named("testDebugUnitTest") {
+    dependsOn("compileDebugAndroidTestKotlin")
+}

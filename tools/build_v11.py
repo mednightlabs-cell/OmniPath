@@ -1164,10 +1164,14 @@ def main():
     # still exist. --prev/--determinism always rebuild: they compare against
     # another build, which a skip cannot do.
     cache_manifest = os.path.join(ROOT, 'data-build', '.build-v11-cache.json')
-    cache_inputs = [args.src, SCHEMA_PATH, TAXONOMY_PATH, PROFILE_PATH, KB_KT] + [
+    # data-src/ as a whole: condition_timeline.json (enrich_paths),
+    # expansion_step*_manifest.json + v44-v47 manifests (profile backfill),
+    # v60/ blocks (specialty_tags), taxonomy and profile all feed the output
+    cache_inputs = [args.src, SCHEMA_PATH, TAXONOMY_PATH, PROFILE_PATH, KB_KT,
+                    os.path.join(ROOT, 'data-src')] + [
         os.path.join(HERE, f) for f in
         ('build_v11.py', 'build_cache.py', 'textpack.py', 'specialty_tags.py',
-         'clinical_gate.py', 'kb_common.py')]
+         'clinical_gate.py', 'kb_common.py', 'enrich_paths.py')]
     cache_fp = build_cache.fingerprint(cache_inputs)
     cache_outputs = [args.out, TAXONOMY_ASSET,
                      os.path.join(os.path.dirname(os.path.abspath(args.out)),

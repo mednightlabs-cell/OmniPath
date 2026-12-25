@@ -30,7 +30,10 @@ OUT = _argv[1] if len(_argv) > 1 else os.path.join(HERE, '..', 'data-build')   #
 CACHE_MANIFEST = os.path.join(OUT, '.build-cache.json')
 CACHE_INPUTS = [SRC] + [os.path.join(HERE, f) for f in
                         ('build_knowledge.py', 'build_cache.py', 'kb_common.py',
-                         'carepath.py', 'facet_normalize.py')]
+                         'carepath.py', 'facet_normalize.py',
+                         # imported by load_v60_part_b; SRC dir above already
+                         # covers data-src/v60, timeline and expansion data
+                         'specialty_tags.py')]
 os.makedirs(OUT, exist_ok=True)
 REPORT = {'repairs': {}, 'counts': {}, 'matches': [], 'warnings': []}
 
