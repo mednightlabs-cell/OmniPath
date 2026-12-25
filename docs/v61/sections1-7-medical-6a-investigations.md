@@ -61,3 +61,57 @@ Each populated range: approved source per Yamamoto spec,
 BNF/BNFC/NICE/WHO check by Soi Fon, needs-review retained, human
 review before any verified status. No dose fields.
 Calculator/doses dev mode unchanged; no dose verification.
+
+## Soi Fon QA HOLD b080aaa response (2026-12-25, schema v2 proposal)
+
+Soi Fon QA `b080aaa` (Pachat seq538; Yamamoto seq539): HOLD for merge
+as clinically checked; acceptable only as explicitly needs-review
+draft; no PASS on validator/tag removal alone. The batch files checked
+(Yoruichi batches, Pachat seq356-497, 83 investigations) are **not in
+this repo** and are not merged here; the registry stays empty. This
+slice implements the schema/validator side so those errors cannot be
+encoded when the batches are integrated, and lists the data-side
+items that remain unresolved at source. Owner confirmation of the
+qualitative/conditions structure was still pending at seq539, so
+schema v2 is a **proposal for Yamamoto/Soi Fon re-QA**, not adopted.
+
+Implemented (schema_version 2, validator + schema.json + tests):
+
+1. Qualitative schema: `result_type` (quantitative /
+   semi-quantitative / qualitative / categorical / imaging /
+   endoscopy / physiological); `thresholds[]` separate from
+   `reference_ranges[]` with kind, explicit comparator (inclusivity
+   is the comparator; epsilon encoding such as `<30` stored as 29 is
+   prohibited), `value_high` for between/equivocal bands, context and
+   `method_or_lab` selector; `categorical_findings[]` for
+   imaging/endoscopy/qualitative entries, which must not carry
+   reference ranges and are never forced into numeric bounds.
+   `conditions[]` draft structure (condition findings +
+   `criteria_variants[]`, sourced, needs-review) for the batch 9 /
+   full-detail format, pending owner confirmation.
+2. Structured-data guards: `age_min_years` explicit non-null on every
+   range/threshold (null age applying an adult range to neonates is
+   rejected); duplicate selector rows rejected (population/sex/age/
+   unit/method/context picks exactly one row); age-band gaps for one
+   selector rejected unless an `age_gap_rationale` sentence explains
+   them; orphan bracket tags and UNVERIFIED markers rejected.
+3. Fencing/completeness: `fencing[]` required and explanatory (where
+   the entry does not apply: population, pregnancy/paediatric
+   exclusions, assay/unit systems); context + method_or_lab required
+   on every numeric row.
+4. Detail lists: entries must explain in sentences (>= 40 chars,
+   >= 6 words), not name-only cause lists; condition/variant findings
+   and threshold labels likewise.
+5. Provenance: every source (range, threshold, finding, condition,
+   variant, guideline) requires title, https URL, real accessed date
+   and locator.
+
+Unresolved at source (not fixed here, no values invented; for
+Yoruichi/Yamamoto correction with dated https citations, then Soi Fon
+re-QA on the exact integrated head with CI): CSF protein neonatal
+range, duplicate conflicting lab ranges, age-band holes, orphan tags,
+ferritin/D-dimer FEU/INR/lactate/OGTT/HbA1c/FIT/ACR fencing gaps and
+the other clinical completeness items, thin detail lists, and batch 12
+retrofit provenance in the QA doc. Until then the batches remain
+needs-review draft only; search-excerpt sourcing is not verification,
+and human review is required before any verified status.
