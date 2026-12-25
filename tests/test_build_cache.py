@@ -66,6 +66,29 @@ class BuildCacheTest(unittest.TestCase):
             f.write(b'db')
         self.assertFalse(build_cache.cache_hit(self.manifest, fp, [self.out]))
 
+    def test_tampered_or_truncated_output_misses(self):
+        # Soi Fon QA: cache_hit must verify output size + SHA-256, not
+        # mere existence — same-size tampering and truncation both miss.
+        fp = build_cache.fingerprint([self.src])
+        build_cache.record(self.manifest, fp, [self.out])
+        with open(self.out, 'wb') as f:
+            f.write(b'XX')  # same size, different bytes
+        self.assertFalse(build_cache.cache_hit(self.manifest, fp, [self.out]))
+        with open(self.out, 'wb') as f:
+            f.write(b'd')  # truncated
+        self.assertFalse(build_cache.cache_hit(self.manifest, fp, [self.out]))
+        with open(self.out, 'wb') as f:
+            f.write(b'db')  # restored exactly
+        self.assertTrue(build_cache.cache_hit(self.manifest, fp, [self.out]))
+
+    def test_legacy_manifest_without_output_hashes_misses(self):
+        import json
+        fp = build_cache.fingerprint([self.src])
+        with open(self.manifest, 'w') as f:
+            json.dump({'fingerprint': fp,
+                       'outputs': {os.path.abspath(self.out): 2}}, f)
+        self.assertFalse(build_cache.cache_hit(self.manifest, fp, [self.out]))
+
     def test_extra_values_must_match(self):
         fp = build_cache.fingerprint([self.src])
         build_cache.record(self.manifest, fp, [self.out], {'out': '/a/knowledge.db'})

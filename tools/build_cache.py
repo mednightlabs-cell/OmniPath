@@ -9,7 +9,8 @@ records the fingerprint in a small JSON manifest next to the intermediate
 database. A builder may skip its work only when:
 
   * the recorded fingerprint matches the current inputs exactly, and
-  * every declared output still exists.
+  * every declared output still exists with the exact size and SHA-256
+    recorded when it was built (a truncated or tampered output misses).
 
 Any input change, missing output, missing/corrupt manifest, or an explicit
 --force rebuilds from scratch, so the cache can never ship stale data: it is
@@ -70,9 +71,18 @@ def load_manifest(path):
         return {}
 
 
-def cache_hit(manifest_path, fp, outputs, extra=None):
-    """True only when the fingerprint matches and every output exists.
+def _output_state(path):
+    h = hashlib.sha256()
+    _hash_file(h, path)
+    return {'size': os.path.getsize(path), 'sha256': h.hexdigest()}
 
+
+def cache_hit(manifest_path, fp, outputs, extra=None):
+    """True only when the fingerprint matches and every output is intact.
+
+    Each output must exist with the exact size and SHA-256 recorded by
+    record(); a missing, truncated, or same-size-tampered output misses.
+    Manifests recorded before output hashes existed also miss (rebuild).
     `extra` is an optional dict of additional recorded values (for example
     the output path) that must also match exactly.
     """
@@ -82,12 +92,21 @@ def cache_hit(manifest_path, fp, outputs, extra=None):
     for key, value in (extra or {}).items():
         if manifest.get(key) != value:
             return False
-    return all(os.path.isfile(p) and os.path.getsize(p) > 0 for p in outputs)
+    recorded = manifest.get('outputs')
+    if not isinstance(recorded, dict):
+        return False
+    for p in outputs:
+        state = recorded.get(os.path.abspath(p))
+        if not isinstance(state, dict) or not os.path.isfile(p):
+            return False
+        if os.path.getsize(p) == 0 or _output_state(p) != state:
+            return False
+    return True
 
 
 def record(manifest_path, fp, outputs, extra=None):
     manifest = {'fingerprint': fp,
-                'outputs': {os.path.abspath(p): os.path.getsize(p) for p in outputs}}
+                'outputs': {os.path.abspath(p): _output_state(p) for p in outputs}}
     manifest.update(extra or {})
     os.makedirs(os.path.dirname(os.path.abspath(manifest_path)), exist_ok=True)
     tmp = manifest_path + '.tmp'
