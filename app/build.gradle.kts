@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
@@ -16,7 +18,7 @@ val releaseSigningKeys = listOf(
     "OMNIPATH_RELEASE_KEY_ALIAS",
     "OMNIPATH_RELEASE_KEY_PASSWORD",
 )
-val keystoreProperties = java.util.Properties().apply {
+val keystoreProperties = Properties().apply {
     val f = rootProject.file("keystore.properties")
     if (f.exists()) f.inputStream().use { load(it) }
 }
