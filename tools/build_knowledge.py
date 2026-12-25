@@ -37,6 +37,13 @@ CACHE_INPUTS = [SRC] + [os.path.join(HERE, f) for f in
 os.makedirs(OUT, exist_ok=True)
 REPORT = {'repairs': {}, 'counts': {}, 'matches': [], 'warnings': []}
 
+def load_json(path):
+    # Context manager so the file is always closed (ResourceWarning fix,
+    # v61 sections 1-7 task 9): bare json.load(open(...)) leaked the handle
+    # until GC. Behaviour identical: utf-8 JSON, same exceptions.
+    with open(path, encoding='utf-8') as f:
+        return json.load(f)
+
 ADULT_FILES = [('Cardio', 'cardio', 'Cardiovascular'), ('CNS', 'nervous', 'Nervous system'), ('Endo', 'endocrine', 'Endocrine'),
                ('Female', 'female', 'Female reproductive'), ('General', 'general', 'General pathology'), ('GIT', 'gi', 'Gastrointestinal'),
                ('Heme', 'haem', 'Haematology'), ('Immune', 'immune', 'Immunology'), ('Male', 'male', 'Male reproductive'),
@@ -135,7 +142,7 @@ def leaf_strings(value):
     return [] if value is None or not str(value).strip() else [str(value)]
 
 def load_organisms():
-    d = json.load(open(os.path.join(SRC, 'organisms.json'), encoding='utf-8'))
+    d = load_json(os.path.join(SRC, 'organisms.json'))
     skip = {'id', 'name', 'category', 'pathogenType', 'specialty', 'facets', 'facetLabels', 'tags'}
     for o in d['organisms']:
         eid = 'ORG:' + o['id']
@@ -377,7 +384,7 @@ def load_v60_part_b():
     # truth; the taxonomy edit gives each live subspecialty systems: [own
     # id]). A subspecialty whose systems list is still empty falls back to
     # its own id, so the build keeps working if the taxonomy edit reverts.
-    tax = json.load(open(os.path.join(SRC, 'specialty_taxonomy.json'), encoding='utf-8'))
+    tax = load_json(os.path.join(SRC, 'specialty_taxonomy.json'))
     for spec in tax['specialties']:
         for sub in spec['subspecialties']:
             for sid in sub.get('systems') or [sub['id']]:
@@ -386,7 +393,7 @@ def load_v60_part_b():
     rep['files'] = len(files)
     docs = []
     for p in files:
-        d = json.load(open(p, encoding='utf-8'))
+        d = load_json(p)
         docs.append(d)
         probs = st.validate_blocks({d['id']: d.get('blocks', [])})
         if probs: rep['validation_problems'].extend(probs)
@@ -503,7 +510,7 @@ def load_v60_part_b():
     rep['fold_cross_links'] = fold_links
     if os.path.isdir(fdir):
         for p in sorted(glob.glob(os.path.join(fdir, '*.json'))):
-            fdoc = json.load(open(p, encoding='utf-8'))
+            fdoc = load_json(p)
             feid = fdoc.get('entity_id')
             if not feid or feid not in ENT:
                 continue
@@ -534,7 +541,7 @@ def load_conditions():
     adult = []
     for fname, sid, sname in ADULT_FILES:
         p = os.path.join(SRC, 'json', fname + '.json')
-        for r in json.load(open(p, encoding='utf-8')):
+        for r in load_json(p):
             if r.get('population', 'adult') != 'adult': continue
             r['_sid'] = sid; r['_sname'] = sname; adult.append(r)
     # drop exact duplicate records (same file, same content)
@@ -597,7 +604,7 @@ def load_conditions():
     recs = []
     for fname, sid, sname in PAEDS_FILES:
         p = os.path.join(SRC, 'json', fname + '.json')
-        for r in json.load(open(p, encoding='utf-8')):
+        for r in load_json(p):
             if r.get('population', 'adult') != 'paediatric': continue
             r['_sid'] = sid; r['_sname'] = sname; recs.append(r)
     for r in recs:
@@ -775,7 +782,7 @@ def load_drugs():
     for _pf in ['pharma.json', 'pharma_2.json', 'pharma_3.json', 'pharma_4.json']:
         _pp = os.path.join(SRC, _pf)
         if os.path.exists(_pp):
-            plist.extend(json.load(open(_pp, encoding='utf-8'))['drugs'])
+            plist.extend(load_json(_pp)['drugs'])
     assert len({d['generic_name'] for d in plist}) == len(plist), 'duplicate generic_name in pharma.json'
     for d in plist:
         # JSON has no tuples: restore the (column, text, sure) triples the old
@@ -917,7 +924,7 @@ def load_search_aliases():
     structured resolution, so common words cannot create prose links/edges."""
     path = os.path.join(SRC, 'search_aliases.json')
     if not os.path.exists(path): return
-    for row in json.load(open(path)):
+    for row in load_json(path):
         if row['target'] in ENT: add_alias(row['target'], row['alias'], 'search')
         else: REPORT['warnings'].append(f"search alias target missing: {row}")
 
@@ -1467,7 +1474,8 @@ if __name__ == '__main__':
     _outputs = [os.path.join(OUT, 'knowledge.db'), os.path.join(OUT, 'knowledge.version'),
                 os.path.join(HERE, '..', 'docs', 'build_report.json')]
     if not FORCE and build_cache.cache_hit(CACHE_MANIFEST, _fp, _outputs):
-        print(json.dumps({'cached': True, 'build_id': open(_outputs[1]).read().strip(),
+        with open(_outputs[1], encoding='utf-8') as _vf: _cached_id = _vf.read().strip()
+        print(json.dumps({'cached': True, 'build_id': _cached_id,
                           'note': 'inputs unchanged since last successful build; '
                                   'pass --force to rebuild from scratch'}))
         sys.exit(0)
@@ -1480,9 +1488,10 @@ if __name__ == '__main__':
     REPORT['ambiguous_alias_sample'] = LINKER['dropped'][:40]
     dbp = os.path.join(OUT, 'knowledge.db')
     REPORT['build_id'] = write_db(dbp, trees)
-    open(os.path.join(OUT, 'knowledge.version'), 'w').write(REPORT['build_id'])
+    with open(os.path.join(OUT, 'knowledge.version'), 'w', encoding='utf-8') as _vf: _vf.write(REPORT['build_id'])
     REPORT['validation'] = validate(dbp)
     rp = os.path.join(HERE, '..', 'docs'); os.makedirs(rp, exist_ok=True)
-    json.dump(REPORT, open(os.path.join(rp, 'build_report.json'), 'w'), indent=1, ensure_ascii=False)
+    with open(os.path.join(rp, 'build_report.json'), 'w', encoding='utf-8') as _rf:
+        json.dump(REPORT, _rf, indent=1, ensure_ascii=False)
     build_cache.record(CACHE_MANIFEST, _fp, _outputs, {'build_id': REPORT['build_id']})
     print(json.dumps({'build_id': REPORT['build_id'], 'counts': REPORT['counts'], 'validation': REPORT['validation']}, indent=1)[:3500])
