@@ -100,7 +100,7 @@ class DatabaseUpdateTest {
         assertEquals(1, manifest.operationCount)
         assertEquals(1, delta.getJSONArray("operations").length())
 
-        val tamperedDelta = deltaJson().replace("CON:malaria", "CON:tampered")
+        val tamperedDelta = deltaJson().replace("CON:malaria", "CON:tamperX")
         val deltaBytes = tamperedDelta.toByteArray(Charsets.UTF_8)
         val bad = File.createTempFile("db-update-bad", ".zip")
         ZipOutputStream(bad.outputStream()).use { zip ->
