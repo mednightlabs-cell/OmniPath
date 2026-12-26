@@ -10,8 +10,12 @@ Part 2 compiles the derived trees through build_knowledge.write_paths() into an 
 database with the real path_* DDL and asserts referential integrity, review-status standing and
 the path_attr extension row.
 
-Part 3 (integration) validates the shipped assets/knowledge.db when present: every condition has
-a tree, no dangling references, every non-phase step has provenance, schema version = 7.
+Part 3 (integration) validates the shipped assets/knowledge.db: every condition has
+a tree, no dangling references, every non-phase step has provenance, schema version = 11.
+The database is a build artifact, not committed, so it must be built first
+(tools/build_knowledge.py + tools/build_v11.py, as both CI workflows do); a missing
+database fails this test instead of skipping it, so the suite can never report green
+while the shipped-database checks silently did not run.
 
 Run: python3 tests/test_paths.py
 """
@@ -222,12 +226,14 @@ class CompilationTests(unittest.TestCase):
 
 
 class ShippedDatabaseTests(unittest.TestCase):
-    """Integration: the rebuilt asset database (skipped when the build has not run)."""
+    """Integration: the rebuilt asset database. Fails, never skips, when unbuilt."""
 
     def setUp(self):
         self.db_path = os.path.join(ROOT, 'app', 'src', 'main', 'assets', 'knowledge.db')
-        if not os.path.exists(self.db_path):
-            self.skipTest('assets/knowledge.db not built yet (run tools/build_knowledge.py)')
+        self.assertTrue(
+            os.path.exists(self.db_path),
+            'assets/knowledge.db not built: run tools/build_knowledge.py then '
+            'tools/build_v11.py before the Python tests (both CI workflows do)')
 
     def test_schema_and_coverage(self):
         db = sqlite3.connect(self.db_path)
