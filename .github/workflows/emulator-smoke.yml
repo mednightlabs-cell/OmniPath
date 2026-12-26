@@ -52,6 +52,12 @@ jobs:
             adb logcat -d > logcat.txt || true
             adb logcat -d -s AndroidRuntime | head -n 100 || true
             test -s smoke.png
+            # Execute the instrumentation suite (cross-entity navigation,
+            # bookmark/user-data persistence, export/printing, screen-size,
+            # offline-after-update, main flows). Until now CI only compiled
+            # androidTest (via the unit-test task dependency); the tests
+            # themselves never ran anywhere.
+            gradle --no-daemon :app:connectedDebugAndroidTest
       - name: Upload smoke test artifacts
         if: always()
         uses: actions/upload-artifact@v4
@@ -60,4 +66,6 @@ jobs:
           path: |
             smoke.png
             logcat.txt
+            app/build/reports/androidTests/
+            app/build/outputs/androidTest-results/
           if-no-files-found: warn

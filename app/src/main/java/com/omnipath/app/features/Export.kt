@@ -54,6 +54,7 @@ import androidx.recyclerview.widget.RecyclerView
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.FileOutputStream
+import java.io.OutputStream
 import java.io.ByteArrayOutputStream
 import java.util.zip.ZipEntry
 import java.util.zip.ZipOutputStream
@@ -349,31 +350,33 @@ internal class TextPrintAdapter(private val title: String, private val text: Str
             callback?.onLayoutCancelled()
             return
         }
-        val pages = max(1, ceil(wrappedLines.size / linesPerPage.toDouble()).toInt())
-        callback?.onLayoutFinished(
-            PrintDocumentInfo.Builder(title)
-                .setContentType(PrintDocumentInfo.CONTENT_TYPE_DOCUMENT)
-                .setPageCount(pages)
-                .build(),
-            true
-        )
+        callback?.onLayoutFinished(documentInfo(), true)
     }
 
-    override fun onWrite(
+    // Layout/write cores, split out because PrintDocumentAdapter's result
+    // callbacks have package-private constructors: nothing outside
+    // android.print can subclass them, so tests cannot drive onLayout /
+    // onWrite with fake callbacks. These are what the callbacks delegate to.
+    internal fun documentInfo(): PrintDocumentInfo {
+        val pages = max(1, ceil(wrappedLines.size / linesPerPage.toDouble()).toInt())
+        return PrintDocumentInfo.Builder(title)
+            .setContentType(PrintDocumentInfo.CONTENT_TYPE_DOCUMENT)
+            .setPageCount(pages)
+            .build()
+    }
+
+    /** Writes the PDF to [out]; false if cancelled before finishing. */
+    internal fun writePdf(
+        out: OutputStream,
         pages: Array<out android.print.PageRange>?,
-        destination: ParcelFileDescriptor?,
-        cancellationSignal: CancellationSignal?,
-        callback: WriteResultCallback?
-    ) {
-        if (destination == null) { callback?.onWriteFailed("No destination"); return }
+        cancellationSignal: CancellationSignal?
+    ): Boolean {
+        val totalPages = max(1, ceil(wrappedLines.size / linesPerPage.toDouble()).toInt())
+        val ranges = pages ?: arrayOf(android.print.PageRange.ALL_PAGES)
+        val pdf = PdfDocument()
         try {
-            val totalPages = max(1, ceil(wrappedLines.size / linesPerPage.toDouble()).toInt())
-            val ranges = pages ?: arrayOf(android.print.PageRange.ALL_PAGES)
-            val pdf = PdfDocument()
             for (pageNumber in 0 until totalPages) {
-                if (cancellationSignal?.isCanceled == true) {
-                    pdf.close(); callback?.onWriteCancelled(); return
-                }
+                if (cancellationSignal?.isCanceled == true) return false
                 if (!ranges.any { pageNumber in it.start..it.end }) continue
                 val page = pdf.startPage(PdfDocument.PageInfo.Builder(595, 842, pageNumber + 1).create())
                 val canvas = page.canvas
@@ -387,9 +390,29 @@ internal class TextPrintAdapter(private val title: String, private val text: Str
                 }
                 pdf.finishPage(page)
             }
-            FileOutputStream(destination.fileDescriptor).use { pdf.writeTo(it) }
+            pdf.writeTo(out)
+            return true
+        } finally {
             pdf.close()
-            callback?.onWriteFinished(arrayOf(android.print.PageRange.ALL_PAGES))
+        }
+    }
+
+    override fun onWrite(
+        pages: Array<out android.print.PageRange>?,
+        destination: ParcelFileDescriptor?,
+        cancellationSignal: CancellationSignal?,
+        callback: WriteResultCallback?
+    ) {
+        if (destination == null) { callback?.onWriteFailed("No destination"); return }
+        try {
+            val finished = FileOutputStream(destination.fileDescriptor).use { out ->
+                writePdf(out, pages, cancellationSignal)
+            }
+            if (finished) {
+                callback?.onWriteFinished(arrayOf(android.print.PageRange.ALL_PAGES))
+            } else {
+                callback?.onWriteCancelled()
+            }
         } catch (e: Exception) {
             callback?.onWriteFailed(e.message ?: "Unable to create PDF")
         } finally {
