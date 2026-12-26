@@ -11,10 +11,7 @@ import android.content.Context
 import android.content.pm.PackageManager
 import android.database.sqlite.SQLiteDatabase
 import android.os.CancellationSignal
-import android.os.ParcelFileDescriptor
 import android.print.PageRange
-import android.print.PrintAttributes
-import android.print.PrintDocumentAdapter
 import android.print.PrintDocumentInfo
 import androidx.test.core.app.ActivityScenario
 import androidx.test.core.app.ApplicationProvider
@@ -242,53 +239,24 @@ class ExpandedCoverageTest {
 
     @Test fun print_adapter_lays_out_and_writes_a_pdf() {
         // The Print / save as PDF path (TextPrintAdapter) had no test at all.
-        // Drive its layout/write callbacks directly: a long document must
-        // paginate, and onWrite must produce a real PDF file offline.
+        // PrintDocumentAdapter's result callbacks have package-private
+        // constructors, so they cannot be subclassed outside android.print
+        // (that is what broke compileDebugAndroidTestKotlin on CI). Drive
+        // the layout/write cores onLayout/onWrite delegate to instead: a
+        // long document must paginate, and writePdf must produce a real
+        // PDF file offline.
         val text = (1..200).joinToString("\n") { "Line $it of the care path" }
         val adapter = TextPrintAdapter("Malaria", text)
-        var layoutInfo: PrintDocumentInfo? = null
-        var layoutFailure: String? = null
-        adapter.onLayout(
-            null,
-            PrintAttributes.Builder()
-                .setMediaSize(PrintAttributes.MediaSize.ISO_A4).build(),
-            CancellationSignal(),
-            object : PrintDocumentAdapter.LayoutResultCallback() {
-                override fun onLayoutFinished(info: PrintDocumentInfo?, changed: Boolean) {
-                    layoutInfo = info
-                }
-                override fun onLayoutFailed(error: CharSequence?) {
-                    layoutFailure = error?.toString()
-                }
-            },
-            null)
-        assertEquals(null, layoutFailure)
-        assertNotNull(layoutInfo)
-        assertEquals(PrintDocumentInfo.CONTENT_TYPE_DOCUMENT, layoutInfo!!.contentType)
-        assertTrue("200 lines paginate beyond one page", layoutInfo!!.pageCount > 1)
+        val layoutInfo = adapter.documentInfo()
+        assertEquals(PrintDocumentInfo.CONTENT_TYPE_DOCUMENT, layoutInfo.contentType)
+        assertTrue("200 lines paginate beyond one page", layoutInfo.pageCount > 1)
 
         val out = File(context.cacheDir, "print-adapter-test.pdf")
         if (out.exists()) out.delete()
-        var writeFinished = false
-        var writeFailure: String? = null
-        adapter.onWrite(
-            arrayOf(PageRange.ALL_PAGES),
-            ParcelFileDescriptor.open(
-                out,
-                ParcelFileDescriptor.MODE_READ_WRITE or
-                    ParcelFileDescriptor.MODE_CREATE or
-                    ParcelFileDescriptor.MODE_TRUNCATE),
-            CancellationSignal(),
-            object : PrintDocumentAdapter.WriteResultCallback() {
-                override fun onWriteFinished(pages: Array<out PageRange>?) {
-                    writeFinished = true
-                }
-                override fun onWriteFailed(error: CharSequence?) {
-                    writeFailure = error?.toString()
-                }
-            })
-        assertEquals(null, writeFailure)
-        assertTrue(writeFinished)
+        val finished = out.outputStream().use { stream ->
+            adapter.writePdf(stream, arrayOf(PageRange.ALL_PAGES), CancellationSignal())
+        }
+        assertTrue(finished)
         assertTrue(out.length() > 0)
         val header = ByteArray(4)
         out.inputStream().use { stream ->
