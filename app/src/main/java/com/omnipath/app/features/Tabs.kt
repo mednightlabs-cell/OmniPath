@@ -187,10 +187,18 @@ private fun MainActivity.panelFor(tab: String): View = when (tab) {
     // PathModel and re-derived mind-tree stages on every tab switch. Reuse while
     // it still shows the selected condition; a new omniId (openCarePath) rebuilds.
     TAB_COMPARE -> {
-        val panel = if (omniPanel != null && omniPanelForId == omniId) {
+        val currentRevision = omniId?.let { PathStore.localPathRevision(it) } ?: -1L
+        val panel = if (omniPanelAction(
+                omniPanel != null, omniPanelForId, omniId,
+                omniPanelRevision, currentRevision, omniPanelLoaded
+            ) == TabPanelAction.REUSE
+        ) {
             omniPanel!!
         } else {
-            buildOmniPathPanel().also { omniPanel = it; omniPanelForId = omniId }
+            omniPanelLoaded = false
+            buildOmniPathPanel().also {
+                omniPanel = it; omniPanelForId = omniId; omniPanelRevision = currentRevision
+            }
         }
         if (panel.parent !== panelHolder) (panel.parent as? ViewGroup)?.removeView(panel)
         panel

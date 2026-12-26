@@ -110,6 +110,7 @@ internal fun MainActivity.buildOmniPathPanel(): View {
     // Empty/select state: shown after Clear map, and on entry when the map was cleared
     // and nothing new has been selected since (mtStartId).
     fun showEmptyMap() {
+        omniPanelLoaded = true
         bar.removeAllViews()
         host.removeAllViews()
         host.addView(
@@ -125,6 +126,7 @@ internal fun MainActivity.buildOmniPathPanel(): View {
         loadSeq++
         omniId = null
         omniPanelForId = null
+        omniPanelRevision = -1L
         title.text = ""
         titleRow.visibility = View.GONE
         input.setText("")
@@ -137,6 +139,12 @@ internal fun MainActivity.buildOmniPathPanel(): View {
         val entity = k.entity(id) ?: return
         omniId = entity.id
         omniPanelForId = entity.id
+        // Not loaded until renderMindTree actually runs: if the user switches
+        // tab mid-load, the render is dropped and the panel must rebuild (and
+        // reload) on return rather than reuse the stuck placeholder.
+        omniPanelLoaded = false
+        val loadRevision = PathStore.localPathRevision(entity.id)
+        omniPanelRevision = loadRevision
         title.text = entity.name
         titleRow.visibility = View.VISIBLE
         val seq = ++loadSeq
@@ -159,6 +167,8 @@ internal fun MainActivity.buildOmniPathPanel(): View {
                 bar.removeAllViews()
                 host.removeAllViews()
                 renderMindTree(host, model, bar) { clearMap() }
+                omniPanelRevision = loadRevision
+                omniPanelLoaded = true
             }
         }
     }

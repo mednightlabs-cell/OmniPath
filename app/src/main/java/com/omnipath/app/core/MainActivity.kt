@@ -98,6 +98,10 @@ class MainActivity : AppCompatActivity() {
     internal var toolsPanel: View? = null
     internal var omniPanel: View? = null
     internal var omniPanelForId: String? = null
+    // Cache key beyond the id: local-path revision the panel rendered, and
+    // whether its async load actually rendered (see omniPanelAction).
+    internal var omniPanelRevision: Long = -1L
+    internal var omniPanelLoaded: Boolean = false
     internal var optionsPanel: View? = null
     internal var optionsPanelDirty = true
     internal var navSignature: String? = null
@@ -394,6 +398,8 @@ class MainActivity : AppCompatActivity() {
         toolsPanel = null
         omniPanel = null
         omniPanelForId = null
+        omniPanelRevision = -1L
+        omniPanelLoaded = false
         optionsPanel = null
         optionsPanelDirty = true
         navSignature = null
