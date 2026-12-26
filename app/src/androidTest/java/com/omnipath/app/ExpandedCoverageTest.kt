@@ -10,6 +10,12 @@ import android.Manifest
 import android.content.Context
 import android.content.pm.PackageManager
 import android.database.sqlite.SQLiteDatabase
+import android.os.CancellationSignal
+import android.os.ParcelFileDescriptor
+import android.print.PageRange
+import android.print.PrintAttributes
+import android.print.PrintDocumentAdapter
+import android.print.PrintDocumentInfo
 import androidx.test.core.app.ActivityScenario
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -173,19 +179,39 @@ class ExpandedCoverageTest {
     }
 
     @Test fun bookmark_and_user_data_persistence_survives_recreate() {
+        // Exercise the app's own state, not a test-only preferences file:
+        // add to the activity's bookmarks/history, persist through the real
+        // persist() path, recreate, and require restoreUserState() to bring
+        // them back. Test ids are removed afterwards so real user data on
+        // the device is left as found.
+        val bookmarkId = "CON:expanded-coverage-bookmark"
+        val historyEntry = "expanded-coverage-history"
+        ActivityScenario.launch(MainActivity::class.java).use { scenario ->
+            UiTestSupport.awaitMainUi()
+            scenario.onActivity { activity ->
+                activity.bookmarks.add(bookmarkId)
+                if (historyEntry !in activity.history) activity.history.add(historyEntry)
+                activity.persist()
+            }
+            scenario.recreate()
+            UiTestSupport.awaitMainUi()
+            scenario.onActivity { activity ->
+                assertTrue("bookmark restored after recreate",
+                    bookmarkId in activity.bookmarks)
+                assertTrue("history restored after recreate",
+                    historyEntry in activity.history)
+                activity.bookmarks.remove(bookmarkId)
+                activity.history.remove(historyEntry)
+                activity.persist()
+            }
+        }
+        // The ordered-list storage itself round-trips in order.
         val prefs = context.getSharedPreferences("expanded-coverage", Context.MODE_PRIVATE)
         prefs.edit()
             .putOrderedList("bookmarks", listOf("CON:malaria", "DRG:amoxicillin"))
-            .putOrderedList("history", listOf("malaria"))
             .commit()
-        ActivityScenario.launch(MainActivity::class.java).use { scenario ->
-            UiTestSupport.awaitMainUi()
-            scenario.recreate()
-            UiTestSupport.awaitMainUi()
-        }
         assertEquals(
             listOf("CON:malaria", "DRG:amoxicillin"), prefs.getOrderedList("bookmarks"))
-        assertEquals(listOf("malaria"), prefs.getOrderedList("history"))
         prefs.edit().clear().commit()
     }
 
@@ -212,6 +238,70 @@ class ExpandedCoverageTest {
         assertTrue(html.contains("Malaria"))
         assertFalse("exported HTML must work offline", html.contains("https://"))
         assertFalse(html.contains("http://"))
+    }
+
+    @Test fun print_adapter_lays_out_and_writes_a_pdf() {
+        // The Print / save as PDF path (TextPrintAdapter) had no test at all.
+        // Drive its layout/write callbacks directly: a long document must
+        // paginate, and onWrite must produce a real PDF file offline.
+        val text = (1..200).joinToString("\n") { "Line $it of the care path" }
+        val adapter = TextPrintAdapter("Malaria", text)
+        var layoutInfo: PrintDocumentInfo? = null
+        var layoutFailure: String? = null
+        adapter.onLayout(
+            null,
+            PrintAttributes.Builder()
+                .setMediaSize(PrintAttributes.MediaSize.ISO_A4).build(),
+            CancellationSignal(),
+            object : PrintDocumentAdapter.LayoutResultCallback() {
+                override fun onLayoutFinished(info: PrintDocumentInfo?, changed: Boolean) {
+                    layoutInfo = info
+                }
+                override fun onLayoutFailed(error: CharSequence?) {
+                    layoutFailure = error?.toString()
+                }
+            },
+            null)
+        assertEquals(null, layoutFailure)
+        assertNotNull(layoutInfo)
+        assertEquals(PrintDocumentInfo.CONTENT_TYPE_DOCUMENT, layoutInfo!!.contentType)
+        assertTrue("200 lines paginate beyond one page", layoutInfo!!.pageCount > 1)
+
+        val out = File(context.cacheDir, "print-adapter-test.pdf")
+        if (out.exists()) out.delete()
+        var writeFinished = false
+        var writeFailure: String? = null
+        adapter.onWrite(
+            arrayOf(PageRange.ALL_PAGES),
+            ParcelFileDescriptor.open(
+                out,
+                ParcelFileDescriptor.MODE_READ_WRITE or
+                    ParcelFileDescriptor.MODE_CREATE or
+                    ParcelFileDescriptor.MODE_TRUNCATE),
+            CancellationSignal(),
+            object : PrintDocumentAdapter.WriteResultCallback() {
+                override fun onWriteFinished(pages: Array<out PageRange>?) {
+                    writeFinished = true
+                }
+                override fun onWriteFailed(error: CharSequence?) {
+                    writeFailure = error?.toString()
+                }
+            })
+        assertEquals(null, writeFailure)
+        assertTrue(writeFinished)
+        assertTrue(out.length() > 0)
+        val header = ByteArray(4)
+        out.inputStream().use { stream ->
+            var read = 0
+            while (read < header.size) {
+                val n = stream.read(header, read, header.size - read)
+                if (n < 0) break
+                read += n
+            }
+            assertEquals(header.size, read)
+        }
+        assertEquals("%PDF", String(header, Charsets.US_ASCII))
+        out.delete()
     }
 
     @Test fun low_memory_paged_browsing_stays_bounded() {
