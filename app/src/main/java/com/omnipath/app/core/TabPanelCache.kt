@@ -21,6 +21,27 @@ internal fun tabPanelAction(hasCachedPanel: Boolean, dirty: Boolean): TabPanelAc
     if (hasCachedPanel && !dirty) TabPanelAction.REUSE else TabPanelAction.REBUILD
 
 /**
+ * Omni path panel reuse: the cached panel is only valid for the same condition,
+ * at the same local-path revision (a local step edit bumps the revision, so the
+ * pre-edit map is never shown again), and only once its async map load actually
+ * rendered — a load abandoned by a tab switch leaves a placeholder that must
+ * rebuild (and reload) on return instead of being reused by id match.
+ */
+internal fun omniPanelAction(
+    hasCachedPanel: Boolean,
+    cachedForId: String?,
+    omniId: String?,
+    cachedRevision: Long,
+    currentRevision: Long,
+    loaded: Boolean
+): TabPanelAction =
+    if (hasCachedPanel && loaded && cachedForId == omniId && cachedRevision == currentRevision) {
+        TabPanelAction.REUSE
+    } else {
+        TabPanelAction.REBUILD
+    }
+
+/**
  * Everything the bottom nav's appearance depends on. renderNav() rebuilds five
  * items (plus a selection animation) on every tab switch and selection change;
  * when the signature is unchanged that work is skipped entirely. Theme changes

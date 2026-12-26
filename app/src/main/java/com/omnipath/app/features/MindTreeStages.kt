@@ -123,7 +123,10 @@ private val mtStageCache = android.util.LruCache<String, List<MtStage>>(3)
 internal fun buildMindStagesCached(model: PathModel): List<MtStage> =
     mtStageCache.get(model.e.id) ?: buildMindStages(model).also { mtStageCache.put(model.e.id, it) }
 
-internal fun invalidateMindStages(conditionId: String) { mtStageCache.remove(conditionId) }
+internal fun invalidateMindStages(conditionId: String) {
+    mtStageCache.remove(conditionId)
+    PathStore.bumpLocalPathRevision(conditionId)
+}
 
 internal fun MtBuildCtx.srcOf(s: PathStep, body: String): String =
     if (attr(s, "added") == "1") "Needs review" else ""

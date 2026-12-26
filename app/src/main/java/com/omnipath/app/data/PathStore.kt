@@ -75,6 +75,21 @@ class PathStore private constructor(private val db: SQLiteDatabase) {
 
     companion object {
         private const val TAG = "PathStore"
+
+        // Per-condition local-path revision, bumped on every overlay write (via
+        // invalidateMindStages). The Omni panel cache key includes it, so editing
+        // a local step anywhere rebuilds the cached map instead of showing the
+        // pre-edit tree. Process-lifetime only: panels are process-lifetime too.
+        private val localPathRevisions = HashMap<String, Long>()
+
+        @Synchronized
+        fun localPathRevision(entityId: String): Long = localPathRevisions[entityId] ?: 0L
+
+        @Synchronized
+        fun bumpLocalPathRevision(entityId: String) {
+            localPathRevisions[entityId] = (localPathRevisions[entityId] ?: 0L) + 1L
+        }
+
         private const val FILE = "paths.db"
         const val SCHEMA_VERSION = 7
 
