@@ -10,6 +10,9 @@ import android.Manifest
 import android.content.Context
 import android.content.pm.PackageManager
 import android.database.sqlite.SQLiteDatabase
+import android.os.CancellationSignal
+import android.print.PageRange
+import android.print.PrintDocumentInfo
 import androidx.test.core.app.ActivityScenario
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -173,19 +176,39 @@ class ExpandedCoverageTest {
     }
 
     @Test fun bookmark_and_user_data_persistence_survives_recreate() {
+        // Exercise the app's own state, not a test-only preferences file:
+        // add to the activity's bookmarks/history, persist through the real
+        // persist() path, recreate, and require restoreUserState() to bring
+        // them back. Test ids are removed afterwards so real user data on
+        // the device is left as found.
+        val bookmarkId = "CON:expanded-coverage-bookmark"
+        val historyEntry = "expanded-coverage-history"
+        ActivityScenario.launch(MainActivity::class.java).use { scenario ->
+            UiTestSupport.awaitMainUi()
+            scenario.onActivity { activity ->
+                activity.bookmarks.add(bookmarkId)
+                if (historyEntry !in activity.history) activity.history.add(historyEntry)
+                activity.persist()
+            }
+            scenario.recreate()
+            UiTestSupport.awaitMainUi()
+            scenario.onActivity { activity ->
+                assertTrue("bookmark restored after recreate",
+                    bookmarkId in activity.bookmarks)
+                assertTrue("history restored after recreate",
+                    historyEntry in activity.history)
+                activity.bookmarks.remove(bookmarkId)
+                activity.history.remove(historyEntry)
+                activity.persist()
+            }
+        }
+        // The ordered-list storage itself round-trips in order.
         val prefs = context.getSharedPreferences("expanded-coverage", Context.MODE_PRIVATE)
         prefs.edit()
             .putOrderedList("bookmarks", listOf("CON:malaria", "DRG:amoxicillin"))
-            .putOrderedList("history", listOf("malaria"))
             .commit()
-        ActivityScenario.launch(MainActivity::class.java).use { scenario ->
-            UiTestSupport.awaitMainUi()
-            scenario.recreate()
-            UiTestSupport.awaitMainUi()
-        }
         assertEquals(
             listOf("CON:malaria", "DRG:amoxicillin"), prefs.getOrderedList("bookmarks"))
-        assertEquals(listOf("malaria"), prefs.getOrderedList("history"))
         prefs.edit().clear().commit()
     }
 
@@ -212,6 +235,41 @@ class ExpandedCoverageTest {
         assertTrue(html.contains("Malaria"))
         assertFalse("exported HTML must work offline", html.contains("https://"))
         assertFalse(html.contains("http://"))
+    }
+
+    @Test fun print_adapter_lays_out_and_writes_a_pdf() {
+        // The Print / save as PDF path (TextPrintAdapter) had no test at all.
+        // PrintDocumentAdapter's result callbacks have package-private
+        // constructors, so they cannot be subclassed outside android.print
+        // (that is what broke compileDebugAndroidTestKotlin on CI). Drive
+        // the layout/write cores onLayout/onWrite delegate to instead: a
+        // long document must paginate, and writePdf must produce a real
+        // PDF file offline.
+        val text = (1..200).joinToString("\n") { "Line $it of the care path" }
+        val adapter = TextPrintAdapter("Malaria", text)
+        val layoutInfo = adapter.documentInfo()
+        assertEquals(PrintDocumentInfo.CONTENT_TYPE_DOCUMENT, layoutInfo.contentType)
+        assertTrue("200 lines paginate beyond one page", layoutInfo.pageCount > 1)
+
+        val out = File(context.cacheDir, "print-adapter-test.pdf")
+        if (out.exists()) out.delete()
+        val finished = out.outputStream().use { stream ->
+            adapter.writePdf(stream, arrayOf(PageRange.ALL_PAGES), CancellationSignal())
+        }
+        assertTrue(finished)
+        assertTrue(out.length() > 0)
+        val header = ByteArray(4)
+        out.inputStream().use { stream ->
+            var read = 0
+            while (read < header.size) {
+                val n = stream.read(header, read, header.size - read)
+                if (n < 0) break
+                read += n
+            }
+            assertEquals(header.size, read)
+        }
+        assertEquals("%PDF", String(header, Charsets.US_ASCII))
+        out.delete()
     }
 
     @Test fun low_memory_paged_browsing_stays_bounded() {
