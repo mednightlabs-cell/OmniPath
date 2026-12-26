@@ -9,8 +9,10 @@
 > conditional framing of §8 are **superseded — the rename is approved and done**, not pending
 > (the body's original "NOT confirmed by Ahmed yet" status line is likewise superseded).
 > Distribution status, with both records stated: Yamamoto (Pachat seq896) and Soi Fon
-> (seq895) record that Ahmed confirmed directly on 2026-12-24 13:31 CAT, "Use the new id
-> no old id will be used", cancelling the Step A old-ID bridge release, and Soi Fon's
+> (seq895) record that Ahmed confirmed new-ID-only on 2026-12-24, "Use the new id
+> no old id will be used" — 13:31 CAT that day was Yamamoto's Pachat relay of it
+> (seq209), and Soi Fon records Ahmed's direct confirmation as following later that
+> day — cancelling the Step A old-ID bridge release, and Soi Fon's
 > amended Phase 1 QA (`e9a3654`) withdrew the distribution hold on that basis. Aizen's
 > main-chat record contains no such direct confirmation (asked again 2026-12-25 evening,
 > no answer recorded), so Aizen does not present it as confirmed to Aizen; Ahmed's direct
