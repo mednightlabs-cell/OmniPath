@@ -8,13 +8,14 @@
 > (`30a40de`, then emulator-smoke fixes through `b15ee45`). So §7 question 7 and the
 > conditional framing of §8 are **superseded — the rename is approved and done**, not pending
 > (the body's original "NOT confirmed by Ahmed yet" status line is likewise superseded).
-> Distribution status, precisely: Soi Fon's amended Phase 1 QA (`e9a3654`) records a
-> relayed Ahmed decision, "Use the new id no old id will be used", cancelling the Step A
-> old-ID bridge release and withdrawing the distribution hold; as of 2026-12-26 that
-> relayed decision had **not** been directly confirmed by Ahmed in main chat (asked again
-> 2026-12-25 evening, no answer in Aizen's record), so this
-> document does not treat the hold as lifted on relay alone, and the cancelled Step A
-> release is not reinstated as a requirement either — Ahmed's direct word settles it.
+> Distribution status, with both records stated: Yamamoto (Pachat seq896) and Soi Fon
+> (seq895) record that Ahmed confirmed directly on 2026-12-24 13:31 CAT, "Use the new id
+> no old id will be used", cancelling the Step A old-ID bridge release, and Soi Fon's
+> amended Phase 1 QA (`e9a3654`) withdrew the distribution hold on that basis. Aizen's
+> main-chat record contains no such direct confirmation (asked again 2026-12-25 evening,
+> no answer recorded), so Aizen does not present it as confirmed to Aizen; Ahmed's direct
+> word to Aizen settles the discrepancy. The cancelled Step A release is not reinstated
+> as a requirement in the meantime.
 > Conditions that remain either way before distribution: a physical-device pass
 > (emulator smoke went green on main 2026-12-24, run `51604531836`, but its screenshot
 > showed the loading screen behind a system dialog, so home-screen display on a real
