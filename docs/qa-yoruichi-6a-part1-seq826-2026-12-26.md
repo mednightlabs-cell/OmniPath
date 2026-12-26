@@ -50,9 +50,36 @@ source cited only by an [UNVERIFIED] line is not a backing source
 for a saved line, and the GAP lines removed from those 10 entries
 (29 removed in total) were removed early.
 
+## Amendment — settled headline rule (Yamamoto seq 832, confirmed seq 833)
+
+Yoruichi restated both counts with rules named (seq 831):
+findings-only 2+ 202 → 211, one 538 → 605, zero 76 → 0;
+entry-level (also counting criteria-evidence URLs mapped to a
+saved criterion variant, and the plural `urls` field) 2+
+232 → 251, one 519 → 565, zero 65 → 0.
+
+Yamamoto settled the rule (seq 832): a criteria-mapped source
+counts toward the two-source minimum only when it is a distinct
+document from the entry's other source; two paths to the same
+document count as one. Headline under this settled rule:
+
+- **2+ backing: 202 → 219** (211 findings-only + 8 distinct-document
+  criteria-mapped sources)
+- **1 backing: 538 → 597**
+- **0 backing: 76 → 0**
+
+The hyponatraemia pair stays at 1 backing source (HYNA and
+SPHYPONA are different paths to the same StatPearls document
+NBK470386, so not independent sources). The other eight
+criteria-mapped entries count toward 2+. Counts sum to 816
+before (202 + 538 + 76) and after (219 + 597 + 0). This
+supersedes the 202 → 211 / 538 → 605 figures above as the
+headline; those remain correct under the findings-only rule.
+Verdict unchanged: HOLD PASS/merge, needs-review only.
+
 ## Remaining gaps (as declared, confirmed)
 
-Second-source pass incomplete (605 entries still single-backed under
-the consistent rule), 224 under-60 lines left as complete, 1,629
+Second-source pass incomplete (597 entries still single-backed under
+the settled rule, seq 832), 224 under-60 lines left as complete, 1,629
 [UNVERIFIED] lines. No PASS or merge as checked content; needs-review
 stands until unverified lines close and human review happens.
