@@ -11,5 +11,5 @@ Verdict: PASS WITH CONDITIONS — merge cleared for Yamamoto. No merge performed
 - Tests: new `omniPanelReusedOnlyWhenSameConditionRevisionAndLoaded` covers reuse, revision bump, abandoned placeholder, different condition, no panel, cleared map. CI green exact head.
 
 ## Conditions
-- Device check on Redmi 13C still pending: edit a local step elsewhere, return to Omni tab, confirm fresh map; switch away mid-load and return, confirm map loads (not placeholder). Bookmark changes do not affect the omni map and need no invalidation.
+- Device check (edit-return fresh map; mid-load switch-return loads) skipped per owner direction relayed seq 857/862 — not blocking; verify opportunistically on next device pass. Bookmark changes do not affect the omni map and need no invalidation.
 - Edit made while staying on the Omni tab refreshes on next tab return, not live — accepted, matches prior panel behaviour.
