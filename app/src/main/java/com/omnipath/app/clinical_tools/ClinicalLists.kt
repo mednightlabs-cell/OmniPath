@@ -111,21 +111,19 @@ internal fun MainActivity.addToolCard(
  * Search box, category chips and the grouped cards of one tab. [noun] is the singular item name
  * ("calculator", "score"); [footer] may add blocks after the cards (called with `searching`).
  */
-internal fun <D> MainActivity.fillToolList(
+internal fun <D : ClinicalToolDef> MainActivity.fillToolList(
     body: LinearLayout,
     noun: String,
     intro: String,
-    defs: List<D>,
-    groups: List<String>,
-    groupOf: (D) -> String,
-    nameOf: (D) -> String,
-    purposeOf: (D) -> String,
+    catalogue: ClinicalToolCatalogue<D>,
     selected: String?,
     query: String,
     reopen: (String?, String) -> Unit,
     addCard: (LinearLayout, D) -> Unit,
     footer: (cards: LinearLayout, searching: Boolean) -> Unit = { _, _ -> }
 ) {
+    val defs = catalogue.definitions
+    val groups = catalogue.groups
     body.addView(TextView(this).apply {
         text = intro
         textSize = ts(TypeScale.SP_BODY_SM)
@@ -134,6 +132,7 @@ internal fun <D> MainActivity.fillToolList(
         setPadding(0, 0, 0, dp(10))
     })
     val search = EditText(this).apply {
+        highlightColor = highlight()
         hint = "Search ${noun}s…"
         isSingleLine = true
         setText(query)
@@ -147,7 +146,7 @@ internal fun <D> MainActivity.fillToolList(
     val chips = ArrayList<View>()
     chips.add(categoryChip("All  ${defs.size}", selected == null) { reopen(null, search.text.toString()) })
     groups.forEach { g ->
-        val n = defs.count { groupOf(it) == g }
+        val n = defs.count { it.toolGroup == g }
         if (n > 0) chips.add(categoryChip("$g  $n", selected == g) { reopen(g, "") })
     }
     body.addView(chipFlow(chips), LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(10); bottomMargin = dp(8) })
@@ -161,7 +160,7 @@ internal fun <D> MainActivity.fillToolList(
         var shown = 0
         groups.filter { searching || selected == null || it == selected }.forEach { g ->
             val inGroup = defs.filter { d ->
-                groupOf(d) == g && (!searching || nameOf(d).lowercase(Locale.ROOT).contains(q) || purposeOf(d).lowercase(Locale.ROOT).contains(q))
+                d.toolGroup == g && (!searching || d.toolName.lowercase(Locale.ROOT).contains(q) || d.toolPurpose.lowercase(Locale.ROOT).contains(q))
             }
             if (inGroup.isEmpty()) return@forEach
             cards.addView(groupLabel(g))
