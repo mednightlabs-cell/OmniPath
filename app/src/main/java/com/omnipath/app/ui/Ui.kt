@@ -470,6 +470,13 @@ internal fun MainActivity.fg(): Int = cp.fg
 internal fun MainActivity.muted(): Int = blend(cp.fg, cp.bg, 0.28f)
 internal fun MainActivity.primary(): Int = cp.primary
 internal fun MainActivity.accent(): Int = cp.accent
+
+/**
+ * Text-selection highlight: the theme's Highlight role (the palette accent, labelled
+ * "Highlight" in the theme studio), so selection follows the chosen theme instead of the
+ * single system grey. Applied by the text-field factories and selectable result text.
+ */
+internal fun MainActivity.highlight(): Int = accent()
 internal fun MainActivity.lineColor(): Int = blend(cp.bg, cp.fg, 0.18f)
 internal fun MainActivity.toolbarBg(): Int = blend(cp.bg, cp.card, 0.68f)
 internal fun MainActivity.onPrimaryAlt(): Int = Color.rgb(15, 23, 22)

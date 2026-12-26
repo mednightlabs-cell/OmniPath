@@ -39,6 +39,7 @@ internal fun MainActivity.fillBasicCalculators(content: LinearLayout) {
     })
 
     fun field(hintText: String): EditText = EditText(this).apply {
+        highlightColor = highlight()
         hint = hintText
         isSingleLine = true
         textSize = ts(TypeScale.SP_BODY_MD)

@@ -38,7 +38,11 @@ internal class ScoreDef(
     val caution: String,
     val formula: String? = null,
     val compute: (List<Double>) -> ScoreOutcome
-)
+) : ClinicalToolDef {
+    override val toolGroup: String get() = group
+    override val toolName: String get() = name
+    override val toolPurpose: String get() = purpose
+}
 
 internal fun fmtScore(v: Double): String =
     if (v == v.toLong().toDouble()) v.toLong().toString() else String.format(Locale.US, "%.1f", v)
@@ -649,8 +653,8 @@ internal fun MainActivity.addScoreCard(parent: LinearLayout, def: ScoreDef) = ad
 /** Fills the Scores tab: search box, specialty chips, then the score cards and local-chart references. */
 internal fun MainActivity.fillScores(body: LinearLayout, group: String?, query: String, reopen: (String?, String) -> Unit) = fillToolList(
     body, "score",
-    "${clinicalScoreDefs.size} scores. Tap one, enter the criteria and press Calculate: the score, interpretation and formula appear in a box below.",
-    clinicalScoreDefs, clinicalScoreGroups, { it.group }, { it.name }, { it.purpose },
+    "${ClinicalScores.definitions.size} scores. Tap one, enter the criteria and press Calculate: the score, interpretation and formula appear in a box below.",
+    ClinicalScores,
     group, query, reopen, { cards, def -> addScoreCard(cards, def) },
     footer = { cards, _ -> addLocalChartReferences(cards) }
 )
