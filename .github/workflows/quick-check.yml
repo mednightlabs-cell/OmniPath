@@ -16,6 +16,14 @@ jobs:
           python-version: '3.12'
       - name: Validate Python tooling
         run: python -m compileall -q tools
+      # The shipped-database tests (test_paths, test_v60_explore_ui) read the
+      # packaged asset, which is a build artifact, not committed. Build it
+      # first, as Android CI does, so those tests execute instead of
+      # skipping/erroring on a missing file.
+      - name: Rebuild the intermediate knowledge database
+        run: python tools/build_knowledge.py
+      - name: Package the v11 asset
+        run: python tools/build_v11.py
       - name: Python tests
         run: python -m unittest discover -s tests
       - name: Compile Kotlin only (no APK)
