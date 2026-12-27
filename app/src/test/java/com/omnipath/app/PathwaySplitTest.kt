@@ -213,8 +213,11 @@ class PathwaySplitTest {
                 ref("DRG:second", PathwayRefKind.TREATMENT, TreatmentLine.SECOND),
                 ref("CON:fever", PathwayRefKind.FINDING)
             ),
-            // Shares the rare organism only.
-            "CON:rare-sharer" to listOf(ref("ORG:rare", PathwayRefKind.ORGANISM)),
+            // Shares the rare organism (fever is in every condition: IDF 0).
+            "CON:rare-sharer" to listOf(
+                ref("ORG:rare", PathwayRefKind.ORGANISM),
+                ref("CON:fever", PathwayRefKind.FINDING)
+            ),
             // Shares first-line treatment; also carries the ubiquitous finding.
             "CON:first-line" to listOf(
                 ref("DRG:first", PathwayRefKind.TREATMENT, TreatmentLine.FIRST),
@@ -225,7 +228,10 @@ class PathwaySplitTest {
                 ref("DRG:second", PathwayRefKind.TREATMENT, TreatmentLine.SECOND),
                 ref("CON:fever", PathwayRefKind.FINDING)
             ),
-            "CON:unrelated" to listOf(ref("ORG:other", PathwayRefKind.ORGANISM)),
+            "CON:unrelated" to listOf(
+                ref("ORG:other", PathwayRefKind.ORGANISM),
+                ref("CON:fever", PathwayRefKind.FINDING)
+            ),
             "CON:filler1" to listOf(ref("CON:fever", PathwayRefKind.FINDING)),
             "CON:filler2" to listOf(ref("CON:fever", PathwayRefKind.FINDING))
         )
