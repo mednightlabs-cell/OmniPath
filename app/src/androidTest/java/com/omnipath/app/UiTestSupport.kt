@@ -10,7 +10,9 @@ import androidx.test.espresso.IdlingPolicies
 import androidx.test.espresso.IdlingRegistry
 import androidx.test.espresso.IdlingResource
 import androidx.test.espresso.action.ViewActions.click
+import androidx.test.espresso.NoMatchingRootException
 import androidx.test.espresso.assertion.ViewAssertions.matches
+import androidx.test.espresso.matcher.RootMatchers.isDialog
 import androidx.test.espresso.matcher.ViewMatchers.isClickable
 import androidx.test.espresso.matcher.ViewMatchers.isDisplayed
 import androidx.test.espresso.matcher.ViewMatchers.withContentDescription
@@ -49,7 +51,9 @@ import org.hamcrest.Matchers.allOf
  */
 object UiTestSupport {
 
-    private const val TIMEOUT_MS = 30_000L
+    // Generous: the CI emulator is slow enough to skip hundreds of frames
+    // and pause seconds in GC while the main UI builds (Smoke run 36).
+    private const val TIMEOUT_MS = 60_000L
     private const val POLL_MS = 250L
 
     /** Busy until MainActivity's start-up data load has built the main UI. */
@@ -120,12 +124,38 @@ object UiTestSupport {
     fun waitForDescription(description: String) =
         waitFor(withContentDescription(description), "content description \"$description\"")
 
-    /** Clicks a displayed view with exactly [text]; false when there is none. */
-    private fun clickIfDisplayed(text: String): Boolean = try {
-        onView(allOf(withText(text), isDisplayed())).perform(click())
-        true
-    } catch (t: Throwable) {
-        false
+    /**
+     * Clicks a displayed view with exactly [text]; false when there is none.
+     *
+     * The first-run blockers are dialogs (AlertDialog migration prompt,
+     * Dialog tour), and a dialog window takes window focus from the
+     * activity. Searching the default (activity) root then never finds
+     * the button: Espresso waits 10 s for the activity root to regain
+     * focus and throws RootViewWithoutFocusException — that is exactly
+     * how all 12 UI tests timed out waiting for "Explore" in Emulator
+     * Smoke run 36, with the dialog up the whole time. So search the
+     * dialog root first. NoMatchingRootException means no dialog is up,
+     * and only then is the activity root worth searching; any other
+     * failure means a dialog is up without this button, and searching
+     * the unfocused activity root would just burn the 10 s focus wait.
+     */
+    private fun clickIfDisplayed(text: String): Boolean {
+        try {
+            onView(allOf(withText(text), isDisplayed()))
+                .inRoot(isDialog())
+                .perform(click())
+            return true
+        } catch (t: NoMatchingRootException) {
+            // No dialog window: fall through to the activity root.
+        } catch (t: Throwable) {
+            return false
+        }
+        return try {
+            onView(allOf(withText(text), isDisplayed())).perform(click())
+            true
+        } catch (t: Throwable) {
+            false
+        }
     }
 
     private fun isExploreDisplayed(): Boolean = try {
