@@ -13,7 +13,6 @@ import android.database.sqlite.SQLiteDatabase
 import android.os.CancellationSignal
 import android.print.PageRange
 import android.print.PrintDocumentInfo
-import androidx.test.core.app.ActivityScenario
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import org.junit.Assert.assertEquals
@@ -67,7 +66,7 @@ class ExpandedCoverageTest {
             db.close()
         }
         // And through the UI: search opens the condition detail.
-        ActivityScenario.launch(MainActivity::class.java).use {
+        UiTestSupport.launchMain().use {
             UiTestSupport.awaitMainUi()
             UiTestSupport.openTab("Search")
             UiTestSupport.waitForTextContaining("Search")
@@ -107,7 +106,7 @@ class ExpandedCoverageTest {
         } finally {
             db.close()
         }
-        ActivityScenario.launch(MainActivity::class.java).use {
+        UiTestSupport.launchMain().use {
             UiTestSupport.awaitMainUi()
             UiTestSupport.openTab("Explore")
             UiTestSupport.waitForTextContaining("Filters")
@@ -115,7 +114,7 @@ class ExpandedCoverageTest {
     }
 
     @Test fun mind_map_renders_and_interaction_state_cycles() {
-        ActivityScenario.launch(MainActivity::class.java).use {
+        UiTestSupport.launchMain().use {
             UiTestSupport.awaitMainUi()
             UiTestSupport.openTab("Omni path")
             UiTestSupport.waitForTextContaining("Search a condition")
@@ -183,7 +182,7 @@ class ExpandedCoverageTest {
         // the device is left as found.
         val bookmarkId = "CON:expanded-coverage-bookmark"
         val historyEntry = "expanded-coverage-history"
-        ActivityScenario.launch(MainActivity::class.java).use { scenario ->
+        UiTestSupport.launchMain().use { scenario ->
             UiTestSupport.awaitMainUi()
             scenario.onActivity { activity ->
                 activity.bookmarks.add(bookmarkId)
@@ -301,7 +300,7 @@ class ExpandedCoverageTest {
         }
         val metrics = context.resources.displayMetrics
         assertTrue(metrics.widthPixels > 0 && metrics.heightPixels > 0)
-        ActivityScenario.launch(MainActivity::class.java).use {
+        UiTestSupport.launchMain().use {
             UiTestSupport.awaitMainUi()
             for (label in listOf("Explore", "Search", "Omni path", "Tools", "Settings")) {
                 UiTestSupport.waitForDescription(label)
