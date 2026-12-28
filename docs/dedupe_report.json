@@ -1,0 +1,561 @@
+{
+ "build_id": "s11-00149c42d8e4ccd4134685d9",
+ "drug_candidates": [
+  {
+   "kind": "identical name",
+   "dosing_first_line_identical": true,
+   "members": [
+    {
+     "id": "DRG:beclometasone-dipropionate",
+     "name": "Beclometasone Dipropionate",
+     "class": "Corticosteroid — Glucocorticoid",
+     "dosing_sample": []
+    },
+    {
+     "id": "DRG:beclometasone-dipropionate-2",
+     "name": "Beclometasone dipropionate",
+     "class": "Corticosteroid — Glucocorticoid activity",
+     "dosing_sample": []
+    }
+   ],
+   "ruling": "UNDECIDED"
+  },
+  {
+   "kind": "identical name",
+   "dosing_first_line_identical": true,
+   "members": [
+    {
+     "id": "DRG:inositol-nicotinate",
+     "name": "Inositol nicotinate",
+     "class": "Lipid-modifying Drug — Nicotinic Acid Derivative",
+     "dosing_sample": []
+    },
+    {
+     "id": "DRG:inositol-nicotinate-2",
+     "name": "Inositol Nicotinate",
+     "class": "Lipid-modifying Drug — Nicotinic Acid Derivative",
+     "dosing_sample": []
+    }
+   ],
+   "ruling": "UNDECIDED"
+  },
+  {
+   "kind": "identical name",
+   "dosing_first_line_identical": true,
+   "members": [
+    {
+     "id": "DRG:mometasone-furoate",
+     "name": "Mometasone Furoate",
+     "class": "Corticosteroid — Inhaled",
+     "dosing_sample": []
+    },
+    {
+     "id": "DRG:mometasone-furoate-2",
+     "name": "Mometasone furoate",
+     "class": "Corticosteroid — Glucocorticoid activity",
+     "dosing_sample": []
+    }
+   ],
+   "ruling": "UNDECIDED"
+  },
+  {
+   "kind": "base name vs salt entry",
+   "dosing_first_line_identical": true,
+   "members": [
+    {
+     "id": "DRG:dantrolene",
+     "name": "Dantrolene",
+     "class": "Muscle Relaxant — Ryanodine Receptor Antagonist",
+     "dosing_sample": []
+    },
+    {
+     "id": "DRG:dantrolene-sodium",
+     "name": "Dantrolene sodium",
+     "class": "Muscle Relaxant / Antispasticity Drug — Muscle Relaxant / Antispasticity Drug",
+     "dosing_sample": []
+    }
+   ],
+   "ruling": "UNDECIDED"
+  },
+  {
+   "kind": "base name vs salt entry",
+   "dosing_first_line_identical": true,
+   "members": [
+    {
+     "id": "DRG:hydroxyzine",
+     "name": "Hydroxyzine",
+     "class": "Anxiolytic — Antihistamine",
+     "dosing_sample": []
+    },
+    {
+     "id": "DRG:hydroxyzine-hydrochloride",
+     "name": "Hydroxyzine Hydrochloride",
+     "class": "Antihistamine — Sedating",
+     "dosing_sample": []
+    }
+   ],
+   "ruling": "UNDECIDED"
+  },
+  {
+   "kind": "base name vs salt entry",
+   "dosing_first_line_identical": true,
+   "members": [
+    {
+     "id": "DRG:metoprolol",
+     "name": "Metoprolol",
+     "class": "Antimigraine and Antihypertensive — Beta-blocker",
+     "dosing_sample": []
+    },
+    {
+     "id": "DRG:metoprolol-tartrate",
+     "name": "Metoprolol Tartrate",
+     "class": "Antihypertensive — Cardioselective Beta-Blocker",
+     "dosing_sample": []
+    }
+   ],
+   "ruling": "UNDECIDED"
+  },
+  {
+   "kind": "base name vs salt entry",
+   "dosing_first_line_identical": true,
+   "members": [
+    {
+     "id": "DRG:promethazine",
+     "name": "Promethazine",
+     "class": "Antiemetic and Antihistamine — H1 Receptor Antagonist",
+     "dosing_sample": []
+    },
+    {
+     "id": "DRG:promethazine-hydrochloride",
+     "name": "Promethazine Hydrochloride",
+     "class": "Antihistamine — Sedating",
+     "dosing_sample": []
+    }
+   ],
+   "ruling": "UNDECIDED"
+  }
+ ],
+ "paediatric_near_matches_not_merged": [
+  {
+   "paediatric": "Cardio6 Acute Rheumatic Fever",
+   "adult": "Rheumatic fever carditis",
+   "overlap": 0.5
+  },
+  {
+   "paediatric": "Cardio13 Long QT Syndrome (LQTS)",
+   "adult": "Short QT syndrome",
+   "overlap": 0.5
+  },
+  {
+   "paediatric": "Cardio14 Heart Failure",
+   "adult": "Acute heart failure",
+   "overlap": 0.67
+  },
+  {
+   "paediatric": "Cardio18 Atrioventricular Septal Defect (AVSD)",
+   "adult": "Atrial Septal Defect (ASD)",
+   "overlap": 0.5
+  },
+  {
+   "paediatric": "Cardio27 Rheumatic Heart Disease",
+   "adult": "Carcinoid heart disease",
+   "overlap": 0.5
+  },
+  {
+   "paediatric": "Cardio30 Ventricular Tachycardia (VT)",
+   "adult": "Catecholaminergic polymorphic ventricular tachycardia",
+   "overlap": 0.5
+  },
+  {
+   "paediatric": "CNS24 Juvenile Myasthenia Gravis",
+   "adult": "Myasthenia Gravis",
+   "overlap": 0.67
+  },
+  {
+   "paediatric": "CNS27 Bacterial Meningitis",
+   "adult": "Acute Bacterial Meningitis",
+   "overlap": 0.67
+  },
+  {
+   "paediatric": "CNS32 Tension-Type Headache",
+   "adult": "Tension Headache",
+   "overlap": 0.67
+  },
+  {
+   "paediatric": "CNS41 Mitochondrial Disorders",
+   "adult": "Mitochondrial Inheritance Disorders",
+   "overlap": 0.67
+  },
+  {
+   "paediatric": "EXP7-acute-flaccid-myelitis Acute flaccid myelitis",
+   "adult": "Acute flaccid paralysis",
+   "overlap": 0.5
+  },
+  {
+   "paediatric": "ENDO3 Syndrome of Inappropriate Antidiuretic Hormone",
+   "adult": "Syndrome of Inappropriate ADH (SIADH)",
+   "overlap": 0.5
+  },
+  {
+   "paediatric": "ENDO14 Acute Thyroiditis",
+   "adult": "Acute suppurative thyroiditis",
+   "overlap": 0.67
+  },
+  {
+   "paediatric": "ENDO17 Thyroid Carcinoma",
+   "adult": "Papillary Thyroid Carcinoma",
+   "overlap": 0.67
+  },
+  {
+   "paediatric": "ENDO25 Vitamin D Deficiency",
+   "adult": "Vitamin D intoxication",
+   "overlap": 0.5
+  },
+  {
+   "paediatric": "ENDO46 Von Gierke Disease",
+   "adult": "von Willebrand Disease (vWD)",
+   "overlap": 0.5
+  },
+  {
+   "paediatric": "ENDO54 Autoimmune Polyglandular Syndromes",
+   "adult": "Autoimmune Polyendocrine Syndromes (APS)",
+   "overlap": 0.5
+  },
+  {
+   "paediatric": "NUT7 Vitamin C Deficiency",
+   "adult": "Vitamin K Deficiency",
+   "overlap": 0.5
+  },
+  {
+   "paediatric": "NUT8 Vitamin A Deficiency",
+   "adult": "Vitamin K Deficiency",
+   "overlap": 0.5
+  },
+  {
+   "paediatric": "NUT9 Vitamin B1 Deficiency",
+   "adult": "Vitamin K Deficiency",
+   "overlap": 0.5
+  },
+  {
+   "paediatric": "NUT10 Vitamin B3 Deficiency",
+   "adult": "Vitamin K Deficiency",
+   "overlap": 0.5
+  },
+  {
+   "paediatric": "INF4 Bacterial Pneumonia",
+   "adult": "Community-Acquired Bacterial Pneumonia (Streptococcus pneumoniae)",
+   "overlap": 0.5
+  },
+  {
+   "paediatric": "INF10 Mycoplasma pneumoniae Infection",
+   "adult": "Mycoplasma pneumoniae Pneumonia",
+   "overlap": 0.5
+  },
+  {
+   "paediatric": "INF12 Respiratory Syncytial Virus Bronchiolitis",
+   "adult": "Respiratory Syncytial Virus (RSV) Pneumonia",
+   "overlap": 0.6
+  },
+  {
+   "paediatric": "GIT14 Meconium Plug Syndrome",
+   "adult": "Meconium aspiration syndrome",
+   "overlap": 0.5
+  },
+  {
+   "paediatric": "GIT28 Portal Hypertension",
+   "adult": "Schistosomal portal hypertension",
+   "overlap": 0.67
+  },
+  {
+   "paediatric": "GIT36 Short Bowel Syndrome",
+   "adult": "Short QT syndrome",
+   "overlap": 0.5
+  },
+  {
+   "paediatric": "HEME8 Sickle Cell Anemia (HbSS)",
+   "adult": "Sickle Cell Disease",
+   "overlap": 0.5
+  },
+  {
+   "paediatric": "HEME9 Sickle Cell Trait",
+   "adult": "Sickle Cell Disease",
+   "overlap": 0.5
+  },
+  {
+   "paediatric": "HEME11 Sickle Beta-Thalassemia",
+   "adult": "Beta-Thalassemia",
+   "overlap": 0.67
+  },
+  {
+   "paediatric": "HEME14 Beta-Thalassemia Major (Cooley's Anemia)",
+   "adult": "Beta-Thalassemia",
+   "overlap": 0.67
+  },
+  {
+   "paediatric": "HEME15 Beta-Thalassemia Intermedia",
+   "adult": "Beta-Thalassemia",
+   "overlap": 0.67
+  },
+  {
+   "paediatric": "HEME16 Beta-Thalassemia Trait/Minor",
+   "adult": "Beta-Thalassemia",
+   "overlap": 0.5
+  },
+  {
+   "paediatric": "HEME19 Vitamin B12 Deficiency",
+   "adult": "Vitamin K Deficiency",
+   "overlap": 0.5
+  },
+  {
+   "paediatric": "HEME48 Factor XI Deficiency",
+   "adult": "Factor X deficiency",
+   "overlap": 0.5
+  },
+  {
+   "paediatric": "HEME49 Factor VII Deficiency",
+   "adult": "Factor X deficiency",
+   "overlap": 0.5
+  },
+  {
+   "paediatric": "HEME50 Factor XIII Deficiency",
+   "adult": "Factor X deficiency",
+   "overlap": 0.5
+  },
+  {
+   "paediatric": "HEME53 Prothrombin Gene Mutation (G20210A)",
+   "adult": "Prothrombin G20210A Mutation",
+   "overlap": 0.5
+  },
+  {
+   "paediatric": "HEME67 Transfusion Reactions",
+   "adult": "Hemolytic Transfusion Reactions",
+   "overlap": 0.67
+  },
+  {
+   "paediatric": "HEME68 Iron Overload (Hemosiderosis)",
+   "adult": "Iron overload cardiomyopathy",
+   "overlap": 0.67
+  },
+  {
+   "paediatric": "EXP9-silent-cerebral-infarct-in-sickle-cell-disease Silent cerebral infarct in sickle cell disease",
+   "adult": "Sickle cell disease in pregnancy",
+   "overlap": 0.5
+  },
+  {
+   "paediatric": "RESPA14 Foreign Body Aspiration (Upper Airway)",
+   "adult": "Eye foreign body",
+   "overlap": 0.5
+  },
+  {
+   "paediatric": "RESPA28 Chronic Lung Disease of Infancy (CLD)",
+   "adult": "Anemia of Chronic Disease",
+   "overlap": 0.5
+  },
+  {
+   "paediatric": "RESPA30 Pleural Effusion/Empyema",
+   "adult": "Pleural Effusion",
+   "overlap": 0.67
+  },
+  {
+   "paediatric": "RHEUM4 Juvenile Idiopathic Arthritis (JIA) - Systemic-Onset",
+   "adult": "Juvenile Idiopathic Arthritis",
+   "overlap": 0.6
+  },
+  {
+   "paediatric": "RHEUM5 Juvenile Idiopathic Arthritis (JIA) - Enthesitis-Related Arthritis (ERA)",
+   "adult": "Juvenile Idiopathic Arthritis",
+   "overlap": 0.6
+  },
+  {
+   "paediatric": "RHEUM17 Familial Mediterranean Fever (FMF)",
+   "adult": "Mediterranean spotted fever",
+   "overlap": 0.5
+  },
+  {
+   "paediatric": "RHEUM18 Mevalonate Kinase Deficiency (MKD / Hyper-IgD Syndrome)",
+   "adult": "Pyruvate Kinase Deficiency",
+   "overlap": 0.5
+  },
+  {
+   "paediatric": "RHEUM19 TNF Receptor-Associated Periodic Syndrome (TRAPS)",
+   "adult": "Tumour necrosis factor receptor-associated periodic syndrome",
+   "overlap": 0.5
+  },
+  {
+   "paediatric": "RHEUM27 Childhood Polyarteritis Nodosa (PAN)",
+   "adult": "Polyarteritis Nodosa (PAN)",
+   "overlap": 0.67
+  },
+  {
+   "paediatric": "RHEUM32 Hypocomplementemic Urticarial Vasculitis (HUV)",
+   "adult": "Urticarial vasculitis",
+   "overlap": 0.67
+  },
+  {
+   "paediatric": "RHEUM38 Post-infectious / Reactive Arthritis",
+   "adult": "Post-streptococcal reactive arthritis",
+   "overlap": 0.6
+  },
+  {
+   "paediatric": "EXP7-autoinflammatory-bone-disease Autoinflammatory bone disease",
+   "adult": "Hyperparathyroid Bone Disease (Osteitis Fibrosa Cystica)",
+   "overlap": 0.5
+  },
+  {
+   "paediatric": "EXP4-supracondylar-humerus-fracture Supracondylar humerus fracture",
+   "adult": "Proximal humerus fracture",
+   "overlap": 0.5
+  },
+  {
+   "paediatric": "EXP7-sickle-cell-dactylitis Sickle cell dactylitis",
+   "adult": "Sickle Cell Disease",
+   "overlap": 0.5
+  },
+  {
+   "paediatric": "EXP8-salmonella-osteomyelitis-in-sickle-cell-disease Salmonella osteomyelitis in sickle cell disease",
+   "adult": "Sickle cell disease in pregnancy",
+   "overlap": 0.57
+  },
+  {
+   "paediatric": "EXP6-shiga-toxin-haemolytic-uraemic-syndrome Shiga toxin haemolytic uraemic syndrome",
+   "adult": "Atypical haemolytic uraemic syndrome",
+   "overlap": 0.5
+  },
+  {
+   "paediatric": "EXP8-orbital-cellulitis-in-children Orbital cellulitis in children",
+   "adult": "Orbital cellulitis",
+   "overlap": 0.5
+  },
+  {
+   "paediatric": "EXP7-autosomal-recessive-agammaglobulinaemia Autosomal recessive agammaglobulinaemia",
+   "adult": "Autosomal Recessive Disorders",
+   "overlap": 0.5
+  }
+ ],
+ "paediatric_ambiguous_matches": [
+  {
+   "paediatric": "EXP2-folate-deficiency-PAEDS Folate deficiency",
+   "candidates": [
+    "CON:folate-deficiency",
+    "CON:megaloblastic-anemia"
+   ],
+   "chosen": "CON:folate-deficiency"
+  },
+  {
+   "paediatric": "RHEUM12 Localized Scleroderma (Morphea)",
+   "candidates": [
+    "CON:morphea",
+    "CON:scleroderma-systemic-sclerosis"
+   ],
+   "chosen": "CON:morphea"
+  },
+  {
+   "paediatric": "RHEUM25 IgA Vasculitis (Henoch-Schönlein Purpura - HSP)",
+   "candidates": [
+    "CON:henoch-schonlein-purpura",
+    "CON:iga-vasculitis"
+   ],
+   "chosen": "CON:henoch-schonlein-purpura"
+  },
+  {
+   "paediatric": "EXP2-morphea-PAEDS Morphea",
+   "candidates": [
+    "CON:morphea",
+    "CON:scleroderma-systemic-sclerosis"
+   ],
+   "chosen": "CON:morphea"
+  }
+ ],
+ "repeated_section_text": {
+  "distinct_repeated_texts": 0,
+  "raw_bytes_saved_if_stored_once": 0,
+  "top": []
+ },
+ "organism_condition_overlap": {
+  "structured_organism_to_condition_links": 1016,
+  "pairs_where_both_pages_have_diagnosis_or_treatment_text": 1016,
+  "sample": [
+   {
+    "organism": "Acanthamoeba spp.",
+    "condition": "Encephalitis"
+   },
+   {
+    "organism": "Acanthamoeba spp.",
+    "condition": "Keratitis"
+   },
+   {
+    "organism": "Acanthamoeba spp.",
+    "condition": "Keratitis"
+   },
+   {
+    "organism": "Achromobacter xylosoxidans",
+    "condition": "Bacterial Meningitis"
+   },
+   {
+    "organism": "Achromobacter xylosoxidans",
+    "condition": "Bacterial Pneumonia"
+   },
+   {
+    "organism": "Achromobacter xylosoxidans",
+    "condition": "Bronchiectasis"
+   },
+   {
+    "organism": "Achromobacter xylosoxidans",
+    "condition": "Cystic Fibrosis"
+   },
+   {
+    "organism": "Achromobacter xylosoxidans",
+    "condition": "Cystic Fibrosis"
+   },
+   {
+    "organism": "Achromobacter xylosoxidans",
+    "condition": "Dialysis vascular access infection"
+   },
+   {
+    "organism": "Achromobacter xylosoxidans",
+    "condition": "Hospital-acquired pneumonia (HAP)"
+   },
+   {
+    "organism": "Achromobacter xylosoxidans",
+    "condition": "Infective Endocarditis (IE)"
+   },
+   {
+    "organism": "Achromobacter xylosoxidans",
+    "condition": "Infective Endocarditis (IE)"
+   }
+  ]
+ },
+ "organism_double_storage": {
+  "organism_section_rows": 4593,
+  "organism_section_bytes": 0,
+  "organism_doc_rows": 405,
+  "organism_doc_bytes": 1676470,
+  "db_bytes": 166273024,
+  "organism_doc_share_of_db_pct": 1.0
+ },
+ "heading_vocabulary": {
+  "distinct_headings_by_type": {
+   "CLS": 1,
+   "CON": 18,
+   "DRG": 11,
+   "ORG": 23
+  },
+  "overlapping_families": {
+   "diagnosis": [
+    "CON:Diagnosis",
+    "ORG:Diagnosis",
+    "ORG:Diagnostic Approach",
+    "ORG:Laboratory Diagnosis"
+   ],
+   "treatment": [
+    "CON:Management",
+    "CON:Non-pharmacological treatment",
+    "CON:Pharmacological treatment",
+    "CON:Treatment",
+    "ORG:Management",
+    "ORG:Treatment",
+    "ORG:Treatment Guidelines"
+   ]
+  }
+ }
+}
