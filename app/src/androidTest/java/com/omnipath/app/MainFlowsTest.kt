@@ -1,8 +1,6 @@
 package com.omnipath.app
 
-import com.omnipath.app.core.MainActivity
 
-import androidx.test.core.app.ActivityScenario
 import androidx.test.espresso.Espresso.onView
 import androidx.test.espresso.action.ViewActions.click
 import androidx.test.espresso.action.ViewActions.closeSoftKeyboard
@@ -39,7 +37,7 @@ import org.junit.runner.RunWith
 class MainFlowsTest {
 
     @Test fun explore_categories_render_and_switch() {
-        ActivityScenario.launch(MainActivity::class.java).use {
+        UiTestSupport.launchMain().use {
             UiTestSupport.awaitMainUi()
             UiTestSupport.openTab("Explore")
             UiTestSupport.waitForTextContaining("Browse")
@@ -60,7 +58,7 @@ class MainFlowsTest {
     }
 
     @Test fun search_opens_condition_detail_with_care_path() {
-        ActivityScenario.launch(MainActivity::class.java).use {
+        UiTestSupport.launchMain().use {
             UiTestSupport.awaitMainUi()
             UiTestSupport.openTab("Search")
             UiTestSupport.waitFor(
@@ -77,7 +75,7 @@ class MainFlowsTest {
     }
 
     @Test fun omni_path_search_loads_mind_tree() {
-        ActivityScenario.launch(MainActivity::class.java).use {
+        UiTestSupport.launchMain().use {
             UiTestSupport.awaitMainUi()
             UiTestSupport.openTab("Omni path")
             UiTestSupport.waitFor(
@@ -93,7 +91,7 @@ class MainFlowsTest {
     }
 
     @Test fun tools_tabs_render_and_switch() {
-        ActivityScenario.launch(MainActivity::class.java).use {
+        UiTestSupport.launchMain().use {
             UiTestSupport.awaitMainUi()
             UiTestSupport.openTab("Tools")
             UiTestSupport.waitForText("Clinical decision support")
@@ -113,7 +111,7 @@ class MainFlowsTest {
     }
 
     @Test fun settings_sections_render() {
-        ActivityScenario.launch(MainActivity::class.java).use {
+        UiTestSupport.launchMain().use {
             UiTestSupport.awaitMainUi()
             UiTestSupport.openTab("Settings")
             UiTestSupport.waitForText("Appearance")
@@ -124,7 +122,7 @@ class MainFlowsTest {
     }
 
     @Test fun bottom_navigation_reaches_every_tab() {
-        ActivityScenario.launch(MainActivity::class.java).use {
+        UiTestSupport.launchMain().use {
             UiTestSupport.awaitMainUi()
             for (label in listOf("Explore", "Search", "Omni path", "Tools", "Settings")) {
                 UiTestSupport.openTab(label)

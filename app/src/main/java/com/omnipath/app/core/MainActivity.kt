@@ -64,6 +64,16 @@ import kotlin.math.ceil
 import kotlin.math.max
 import kotlin.math.min
 
+/**
+ * Intent extra (Boolean): skip the animated splash and go straight to the
+ * loading placeholder. Set by the instrumentation tests (UiTestSupport):
+ * the splash's per-frame Choreographer callbacks keep the main looper
+ * non-idle, so Espresso's onView waits for idle before it ever looks for
+ * a view and the first-run dialogs are never dismissed (AppNotIdle).
+ * Normal launches never set it and see the splash as before.
+ */
+const val EXTRA_SKIP_SPLASH = "com.omnipath.app.extra.SKIP_SPLASH"
+
 class MainActivity : AppCompatActivity() {
     // v40 (item 3): one ViewModel per screen; state lives there, view/Job handles stay below.
     private val searchVm: SearchViewModel by viewModels()
@@ -241,7 +251,9 @@ class MainActivity : AppCompatActivity() {
         // Recreation (process death, theme/font-scale change, multi-window): restore
         // where the user was instead of replaying the splash and landing on Explore.
         val restoring = savedInstanceState != null
-        showLoading(skipSplash = restoring)
+        val skipSplash = restoring || intent?.getBooleanExtra(EXTRA_SKIP_SPLASH, false) == true
+        AppIdleState.reset()
+        showLoading(skipSplash = skipSplash)
         lifecycleScope.launch {
             try {
                 appData = loader.data.await()
@@ -249,13 +261,15 @@ class MainActivity : AppCompatActivity() {
                 throw e
             } catch (e: Exception) {
                 showLoading("Could not load the reference data (${e.message}).")
+                AppIdleState.markLoaded()
                 return@launch
             }
             if (appData.knowledge == null) {
                 showLoading("Could not open the knowledge database.")
+                AppIdleState.markLoaded()
                 return@launch
             }
-            if (!restoring) {
+            if (!skipSplash) {
                 // Let the splash sequence finish (about 3 s at 1.5×) before the UI replaces it.
                 // Bounded wait: if the splash never draws or advances, the app must still open.
                 kotlinx.coroutines.withTimeoutOrNull(5000) { splashView?.finished?.await() }
@@ -273,6 +287,9 @@ class MainActivity : AppCompatActivity() {
                 if (!maybeShowMigrationImport()) maybeShowFirstRunDemo()
                 onTabFirstShown(TAB_EXPLORE)
             }
+            // Main UI (and any first-run dialog over it) is up: Espresso's
+            // data-load IdlingResource may now report idle.
+            AppIdleState.markLoaded()
         }
     }
 
