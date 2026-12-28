@@ -1,0 +1,1677 @@
+{
+ "schema_version": 1,
+ "graph_schema": "6B-pilot-1",
+ "review_status": "needs-review",
+ "entries": [
+  {
+   "id": "COND:acute-pancreatitis",
+   "name": "Acute pancreatitis",
+   "specialty": "General Surgery",
+   "population": "Adults (children: NG104 1.2.15 asks for specialist advice)",
+   "scope": "Acute pancreatitis (NICE NG104 with StatPearls). Chronic pancreatitis is not covered.",
+   "app_condition_ids": [
+    "gastro61",
+    "GIT29"
+   ],
+   "review_status": "needs-review",
+   "references": [
+    {
+     "ref_id": "NG104",
+     "title": "Pancreatitis",
+     "publisher": "NICE",
+     "version": "NG104",
+     "published": "2018-09-05",
+     "updated": "2020-12-16",
+     "url": "https://www.nice.org.uk/guidance/ng104/resources/pancreatitis-pdf-66141537952453",
+     "accessed": "2026-12-26"
+    },
+    {
+     "ref_id": "SP-NBK431068",
+     "title": "Acute Mesenteric Ischemia",
+     "publisher": "StatPearls (NCBI Bookshelf)",
+     "version": "last update 2026-05-13",
+     "published": null,
+     "updated": "2026-05-13",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK431068/",
+     "accessed": "2026-12-26"
+    },
+    {
+     "ref_id": "SP-NBK448079",
+     "title": "Small Bowel Obstruction",
+     "publisher": "StatPearls (NCBI Bookshelf)",
+     "version": "last update 2025-01-19",
+     "published": null,
+     "updated": "2025-01-19",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK448079/",
+     "accessed": "2026-12-26"
+    },
+    {
+     "ref_id": "SP-NBK459157",
+     "title": "Acute Coronary Syndrome",
+     "publisher": "StatPearls (NCBI Bookshelf)",
+     "version": "last update 2023-07-10",
+     "published": null,
+     "updated": "2023-07-10",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK459157/",
+     "accessed": "2026-12-26"
+    },
+    {
+     "ref_id": "SP-NBK459171",
+     "title": "Acute Cholecystitis",
+     "publisher": "StatPearls (NCBI Bookshelf)",
+     "version": "last update 2025-07-06",
+     "published": null,
+     "updated": "2025-07-06",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK459171/",
+     "accessed": "2026-12-26"
+    },
+    {
+     "ref_id": "SP-NBK470237",
+     "title": "Abdominal Aortic Aneurysm",
+     "publisher": "StatPearls (NCBI Bookshelf)",
+     "version": "last update 2025-01-19",
+     "published": null,
+     "updated": "2025-01-19",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK470237/",
+     "accessed": "2026-12-26"
+    },
+    {
+     "ref_id": "SP-NBK482468",
+     "title": "Acute Pancreatitis",
+     "publisher": "StatPearls (NCBI Bookshelf)",
+     "version": "last update 2025-08-02",
+     "published": null,
+     "updated": "2025-08-02",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK482468/",
+     "accessed": "2026-12-26"
+    },
+    {
+     "ref_id": "SP-NBK553084",
+     "title": "Duodenal Perforation",
+     "publisher": "StatPearls (NCBI Bookshelf)",
+     "version": "last update 2023-03-13",
+     "published": null,
+     "updated": "2023-03-13",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK553084/",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "causes": [
+    {
+     "name": "Gallstones",
+     "explanation": "Gallstones and sludge are the largest cause; a stone briefly blocking the ampulla leads to reflux and early activation of enzymes.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "SP-NBK482468",
+       "locator": "Etiology",
+       "version": "last update 2025-08-02",
+       "published": null,
+       "updated": "2025-08-02",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK482468/",
+       "supporting_sentences": [
+        "Gallstones and biliary sludge cause the largest proportion of acute pancreatitis cases in the United States (see Image."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK482468/",
+       "supporting_sentences": [
+        "These entities trigger pancreatic inflammation when a stone transiently obstructs the ampulla of Vater, resulting in the reflux of bile alongside pancreatic secretions into the pancreatic duct."
+       ]
+      }
+     ],
+     "id": "acute-pancreatitis:01"
+    },
+    {
+     "name": "Alcohol",
+     "explanation": "Alcohol accounts for roughly 17% to 25% of cases in the United States, but do not assume it is the cause just because someone drinks.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "SP-NBK482468",
+       "locator": "Etiology",
+       "version": "last update 2025-08-02",
+       "published": null,
+       "updated": "2025-08-02",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "NG104",
+       "locator": "1.2.1",
+       "version": "NG104",
+       "published": "2018-09-05",
+       "updated": "2020-12-16",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK482468/",
+       "supporting_sentences": [
+        "Gallstones and alcohol use account for approximately 35% to 40% and 17% to 25% of acute pancreatitis cases in the United States (US), respectively."
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng104/resources/pancreatitis-pdf-66141537952453",
+       "supporting_sentences": [
+        "Do not assume that a person's acute pancreatitis is alcohol-related just because they drink alcohol."
+       ]
+      }
+     ],
+     "id": "acute-pancreatitis:02"
+    },
+    {
+     "name": "Metabolic, drug, genetic, autoimmune and structural causes",
+     "explanation": "Once gallstones and alcohol are excluded, look for hypercalcaemia, hyperlipidaemia, drugs, microlithiasis, hereditary, autoimmune, tumour and anatomical causes.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "NG104",
+       "locator": "1.2.2",
+       "version": "NG104",
+       "published": "2018-09-05",
+       "updated": "2020-12-16",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng104/resources/pancreatitis-pdf-66141537952453",
+       "supporting_sentences": [
+        "If gallstones and alcohol have been excluded as potential causes of a person's acute pancreatitis, investigate other possible causes such as:"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng104/resources/pancreatitis-pdf-66141537952453",
+       "supporting_sentences": [
+        "• metabolic causes (such as hypercalcaemia or hyperlipidaemia)"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng104/resources/pancreatitis-pdf-66141537952453",
+       "supporting_sentences": [
+        "• autoimmune pancreatitis"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng104/resources/pancreatitis-pdf-66141537952453",
+       "supporting_sentences": [
+        "• ampullary or pancreatic tumours"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng104/resources/pancreatitis-pdf-66141537952453",
+       "supporting_sentences": [
+        "• prescription drugs"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng104/resources/pancreatitis-pdf-66141537952453",
+       "supporting_sentences": [
+        "• microlithiasis"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng104/resources/pancreatitis-pdf-66141537952453",
+       "supporting_sentences": [
+        "• hereditary causes"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng104/resources/pancreatitis-pdf-66141537952453",
+       "supporting_sentences": [
+        "• anatomical anomalies (pancreas divisum)."
+       ]
+      }
+     ],
+     "id": "acute-pancreatitis:03"
+    }
+   ],
+   "presentation": [
+    {
+     "name": "Epigastric pain radiating to the back",
+     "explanation": "Moderate to severe deep epigastric pain radiating to the back, usually sudden; alcohol-related pain can build more slowly.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "SP-NBK482468",
+       "locator": "History and Physical",
+       "version": "last update 2025-08-02",
+       "published": null,
+       "updated": "2025-08-02",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK482468/",
+       "supporting_sentences": [
+        "The classic clinical presentation of acute pancreatitis involves moderate-to-severe epigastric abdominal pain, often described as deep, burning, or stabbing, with radiation to the back."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK482468/",
+       "supporting_sentences": [
+        "Pain onset is typically sudden, although it may develop more gradually and with less localization in alcohol-induced pancreatitis."
+       ]
+      }
+     ],
+     "id": "acute-pancreatitis:04"
+    },
+    {
+     "name": "Nausea, vomiting and anorexia",
+     "explanation": "Nausea, vomiting and loss of appetite commonly accompany the abdominal pain of acute pancreatitis.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "SP-NBK482468",
+       "locator": "History and Physical",
+       "version": "last update 2025-08-02",
+       "published": null,
+       "updated": "2025-08-02",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK482468/",
+       "supporting_sentences": [
+        "Nausea, vomiting, and anorexia commonly accompany the pain, while fever and systemic signs, such as malaise or hemodynamic instability, may occur in more severe cases."
+       ]
+      }
+     ],
+     "id": "acute-pancreatitis:05"
+    },
+    {
+     "name": "Fever and instability in severe disease",
+     "explanation": "Fever, malaise or haemodynamic instability may appear and point towards a more severe attack of pancreatitis.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "SP-NBK482468",
+       "locator": "History and Physical",
+       "version": "last update 2025-08-02",
+       "published": null,
+       "updated": "2025-08-02",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK482468/",
+       "supporting_sentences": [
+        "Nausea, vomiting, and anorexia commonly accompany the pain, while fever and systemic signs, such as malaise or hemodynamic instability, may occur in more severe cases."
+       ]
+      }
+     ],
+     "id": "acute-pancreatitis:06"
+    }
+   ],
+   "differentials": [
+    {
+     "name": "Acute cholecystitis",
+     "features_of_alternative": "Right upper quadrant pain and fever, with inspiratory arrest on palpation (Murphy sign); shares features with biliary pancreatitis.",
+     "distinguishing": "Murphy sign and ultrasound findings favour cholecystitis; a lipase or amylase at 3 times the upper limit favours pancreatitis.",
+     "basis": "synthesis",
+     "sources": [
+      {
+       "ref_id": "SP-NBK482468",
+       "locator": "Differential Diagnosis",
+       "version": "last update 2025-08-02",
+       "published": null,
+       "updated": "2025-08-02",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "SP-NBK459171",
+       "locator": "History and Physical",
+       "version": "last update 2025-07-06",
+       "published": null,
+       "updated": "2025-07-06",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "SP-NBK459171",
+       "locator": "Evaluation",
+       "version": "last update 2025-07-06",
+       "published": null,
+       "updated": "2025-07-06",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "SP-NBK482468",
+       "locator": "Evaluation",
+       "version": "last update 2025-08-02",
+       "published": null,
+       "updated": "2025-08-02",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK482468/",
+       "supporting_sentences": [
+        "Acute cholecystitis shares overlapping features with biliary pancreatitis, including right upper quadrant pain and fever."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK459171/",
+       "supporting_sentences": [
+        "A hallmark finding of acute cholecystitis is inspiratory arrest during palpation of the right upper quadrant, commonly referred to as Murphy's sign."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK459171/",
+       "supporting_sentences": [
+        "When gallbladder pathology is suspected, abdominal ultrasound remains the preferred imaging method (see Images."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK482468/",
+       "supporting_sentences": [
+        "- Serum amylase or lipase level 3 or more times the upper limit of normal"
+       ]
+      }
+     ],
+     "id": "acute-pancreatitis:07"
+    },
+    {
+     "name": "Perforated peptic ulcer",
+     "features_of_alternative": "Sudden abdominal pain with tachycardia and rigidity; free air under the diaphragm on an erect chest film.",
+     "distinguishing": "A rigid abdomen and free air favour perforation; the film can be normal, since free air is seen in about three quarters.",
+     "basis": "synthesis",
+     "sources": [
+      {
+       "ref_id": "SP-NBK553084",
+       "locator": "History and Physical",
+       "version": "last update 2023-03-13",
+       "published": null,
+       "updated": "2023-03-13",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "SP-NBK482468",
+       "locator": "Differential Diagnosis",
+       "version": "last update 2025-08-02",
+       "published": null,
+       "updated": "2025-08-02",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK553084/",
+       "supporting_sentences": [
+        "The classic triad in PPU patients is tachycardia, sudden onset of abdominal pain, and abdominal rigidity."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK553084/",
+       "supporting_sentences": [
+        "Upright CXR shows free air below the diaphragm in 75% of patients."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK482468/",
+       "supporting_sentences": [
+        "Peptic ulcer disease may present with epigastric pain similar to pancreatitis, and perforation can result in peritonitis."
+       ]
+      }
+     ],
+     "id": "acute-pancreatitis:08"
+    },
+    {
+     "name": "Acute mesenteric ischaemia",
+     "features_of_alternative": "Severe abdominal pain out of proportion to the examination, often with risk factors for embolism or thrombosis.",
+     "distinguishing": "Pain far worse than the findings, with vascular risk, favours ischaemia; CT angiography is needed.",
+     "basis": "synthesis",
+     "sources": [
+      {
+       "ref_id": "SP-NBK431068",
+       "locator": "Differential Diagnosis",
+       "version": "last update 2026-05-13",
+       "published": null,
+       "updated": "2026-05-13",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "SP-NBK482468",
+       "locator": "Differential Diagnosis",
+       "version": "last update 2025-08-02",
+       "published": null,
+       "updated": "2025-08-02",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK431068/",
+       "supporting_sentences": [
+        "Findings of abdominal pain out of proportion to a physical exam and cardiovascular risk factors that predispose a patient to embolism and peripheral thrombosis should alert the clinician to consider AMI."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK482468/",
+       "supporting_sentences": [
+        "Mesenteric ischemia should be suspected when pain is severe and disproportionate to physical findings."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK482468/",
+       "supporting_sentences": [
+        "CT angiography is required for diagnosis."
+       ]
+      }
+     ],
+     "id": "acute-pancreatitis:09"
+    },
+    {
+     "name": "Small bowel obstruction",
+     "features_of_alternative": "Abdominal pain, vomiting, distension and obstipation.",
+     "distinguishing": "Distension with no passage of stool or gas favours obstruction rather than pancreatitis.",
+     "basis": "synthesis",
+     "sources": [
+      {
+       "ref_id": "SP-NBK448079",
+       "locator": "Continuing Education Activity",
+       "version": "last update 2025-01-19",
+       "published": null,
+       "updated": "2025-01-19",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK448079/",
+       "supporting_sentences": [
+        "SBO presents with hallmark symptoms of abdominal pain, vomiting, distension, and obstipation."
+       ]
+      }
+     ],
+     "id": "acute-pancreatitis:10"
+    },
+    {
+     "name": "Ruptured abdominal aortic aneurysm",
+     "features_of_alternative": "Shock with diffuse abdominal pain and distension, usually with a non-tender pulsatile mass.",
+     "distinguishing": "Sudden shock with a pulsatile mass points to rupture.",
+     "basis": "synthesis",
+     "sources": [
+      {
+       "ref_id": "SP-NBK470237",
+       "locator": "History and Physical",
+       "version": "last update 2025-01-19",
+       "published": null,
+       "updated": "2025-01-19",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK470237/",
+       "supporting_sentences": [
+        "Most patients may present in shock, often exhibiting diffuse abdominal pain and distension."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK470237/",
+       "supporting_sentences": [
+        "Palpation of the abdomen usually reveals a nontender, pulsatile abdominal mass."
+       ]
+      }
+     ],
+     "id": "acute-pancreatitis:11"
+    },
+    {
+     "name": "Acute coronary syndrome",
+     "features_of_alternative": "Can present with epigastric pain, nausea and sweating instead of classic chest pain.",
+     "distinguishing": "An ECG and troponin separate it; upper abdominal pain with sweating in an older or diabetic person needs both.",
+     "basis": "synthesis",
+     "sources": [
+      {
+       "ref_id": "SP-NBK459157",
+       "locator": "History and Physical",
+       "version": "last update 2023-07-10",
+       "published": null,
+       "updated": "2023-07-10",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "SP-NBK459157",
+       "locator": "Evaluation",
+       "version": "last update 2023-07-10",
+       "published": null,
+       "updated": "2023-07-10",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK459157/",
+       "supporting_sentences": [
+        "This classic presentation is not seen always, and the presenting complaint can be very vague and subtle with chief complaints often being difficulty breathing, lightheadedness, isolated jaw or left arm pain, nausea, epigastric pain, diaphoresis, and weakness."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK459157/",
+       "supporting_sentences": [
+        "The first step of evaluation is an ECG, which helps differentiate between STEMI and NSTEMI unstable angina."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK459157/",
+       "supporting_sentences": [
+        "Female gender, patients with diabetes, and older age are all associated with ACS presenting with vague symptoms."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK459157/",
+       "supporting_sentences": [
+        "Cardiac enzymes especially troponin, CK-MB/CK ratio is important in assessing the NSTEMI versus myocardial ischemia without tissue destruction."
+       ]
+      }
+     ],
+     "id": "acute-pancreatitis:12"
+    }
+   ],
+   "investigations": [
+    {
+     "name": "Amylase and lipase",
+     "link": {
+      "index_6a": 36,
+      "inv_id": "INV:amylase-and-lipase",
+      "condition_match_6a": [
+       "Acute pancreatitis"
+      ]
+     },
+     "role": "Confirms the diagnosis",
+     "diagnosis_basis": "Diagnosis basis: two of three are needed: typical pain, amylase or lipase at least 3 times the upper limit, or compatible imaging.",
+     "status": "linked",
+     "gap_reason": null,
+     "findings_6a": [
+      {
+       "condition": "Acute pancreatitis",
+       "findings": [
+        "Read with symptoms; lipase preferred as more specific",
+        "Normal amylase does not exclude: early or late, acute on chronic, alcohol, high triglycerides",
+        "Organ failure means intensive care; infected necrosis can follow",
+        "What it means: raised blood pancreatic enzymes are a surrogate for pancreatic cell injury [IAPAP]",
+        "Why it happens: the most common causes are gallstones and alcohol [ACGAP]",
+        "Distinguish: early CT may help rule out bowel ischaemia, acute cholecystitis, obstruction, perforation and other emergencies when the diagnosis is uncertain [IAPAP]",
+        "Diagnosis basis: diagnosed when two of the three criteria are met: typical pain, enzyme rise and imaging [IAPAP]"
+       ],
+       "criteria_variants": [
+        {
+         "group": "Diagnostic level",
+         "criterion": "above 3 times upper limit"
+        },
+        {
+         "group": "Lipase to amylase ratio",
+         "criterion": "above 2 linked with alcohol rather than gallstones"
+        },
+        {
+         "group": "Revised Atlanta",
+         "criterion": "Amylase or lipase 3 or more times upper limit counts as one of two needed criteria [SPPANC]"
+        }
+       ],
+       "sources_6a": [
+        {
+         "ref": "AMYSP",
+         "title": "StatPearls, Amylase",
+         "url": "https://www.ncbi.nlm.nih.gov/books/NBK557738/",
+         "accessed": "2026-12-25",
+         "published": null,
+         "updated": "2023-11-12",
+         "date_basis": "page text"
+        },
+        {
+         "ref": "ACGAP",
+         "title": "ACG guideline, acute pancreatitis",
+         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13221274/",
+         "accessed": "2026-12-25",
+         "published": "2023-11-07",
+         "updated": null,
+         "date_basis": "page text"
+        },
+        {
+         "ref": "IAEMAP",
+         "title": "IAEM clinical guideline, acute pancreatitis",
+         "url": "https://iaem.ie/download/198/adult/102198/acute-pancreatitis.pdf",
+         "accessed": "2026-12-25",
+         "published": null,
+         "updated": null,
+         "date_basis": "not found"
+        },
+        {
+         "ref": "IAPAP",
+         "title": "IAP/APA acute pancreatitis guideline (2025)",
+         "url": "https://discovery.ucl.ac.uk/id/eprint/10215469/3/Davidson_IAP%20AP-Guidelines%20Final%20Submitted.pdf",
+         "accessed": "2026-12-25",
+         "published": null,
+         "updated": null,
+         "date_basis": "not found"
+        }
+       ],
+       "evidence_6a": [
+        {
+         "line": "Why it happens: the most common causes are gallstones and alcohol [ACGAP]",
+         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13221274/",
+         "supporting_sentences": [
+          "The most common causes include gallstones (40%–70%) and alcohol (25%–35%) (21–23)."
+         ]
+        },
+        {
+         "line": "Diagnosis basis: diagnosed when two of the three criteria are met: typical pain, enzyme rise and imaging [IAPAP]",
+         "url": "https://discovery.ucl.ac.uk/id/eprint/10215469/3/Davidson_IAP%20AP-Guidelines%20Final%20Submitted.pdf",
+         "supporting_sentences": [
+          "**Recommendation**: Acute pancreatitis (AP) should be diagnosed based on the fulfillment of two out of three criteria: (i) clinical- acute upper abdominal pain, (ii) biochemical- elevated pancreatic enzymes (serum lipase or amylase concentration >3 times upper limit of normal) and (iii)"
+         ]
+        },
+        {
+         "line": "What it means: raised blood pancreatic enzymes are a surrogate for pancreatic cell injury [IAPAP]",
+         "url": "https://discovery.ucl.ac.uk/id/eprint/10215469/3/Davidson_IAP%20AP-Guidelines%20Final%20Submitted.pdf",
+         "supporting_sentences": [
+          "Raised blood levels of pancreatic enzymes are a surrogate for pancreatic cellular injury."
+         ]
+        },
+        {
+         "line": "Distinguish: early CT may help rule out bowel ischaemia, acute cholecystitis, obstruction, perforation and other emergencies when the diagnosis is uncertain [IAPAP]",
+         "url": "https://discovery.ucl.ac.uk/id/eprint/10215469/3/Davidson_IAP%20AP-Guidelines%20Final%20Submitted.pdf",
+         "supporting_sentences": [
+          "Early CT may be helpful to rule out bowel ischemia, acute cholecystitis, trauma-related pancreatic injury, cancer-related pancreatitis, vascular emergencies, or bowel obstruction and perforation in patients presenting with acute abdomen, and the diagnosis of AP is uncertain."
+         ]
+        }
+       ]
+      }
+     ],
+     "sources": [
+      {
+       "ref_id": "SP-NBK482468",
+       "locator": "Evaluation",
+       "version": "last update 2025-08-02",
+       "published": null,
+       "updated": "2025-08-02",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK482468/",
+       "supporting_sentences": [
+        "The diagnosis of acute pancreatitis is based on the Revised Atlanta Classification, which requires the presence of at least 2 of the following criteria:"
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK482468/",
+       "supporting_sentences": [
+        "- Serum amylase or lipase level 3 or more times the upper limit of normal"
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK482468/",
+       "supporting_sentences": [
+        "- Imaging findings consistent with acute pancreatitis on ultrasound, computed tomography, or magnetic resonance imaging scans"
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK482468/",
+       "supporting_sentences": [
+        "- Characteristic abdominal pain, defined as epigastric discomfort that often radiates to the back"
+       ]
+      }
+     ],
+     "id": "acute-pancreatitis:13"
+    },
+    {
+     "name": "Ultrasound: abdomen and biliary",
+     "link": {
+      "index_6a": 134,
+      "inv_id": "INV:ultrasound-abdomen-and-biliary",
+      "condition_match_6a": [
+       "Pancreatitis"
+      ]
+     },
+     "role": "Finds gallstones and supports diagnosis",
+     "diagnosis_basis": "Diagnosis basis: ultrasound, CT or MRI findings can count as one of the diagnostic criteria, mainly when the picture is uncertain.",
+     "status": "linked",
+     "gap_reason": null,
+     "findings_6a": [
+      {
+       "condition": "Pancreatitis",
+       "findings": [
+        "Check amylase or lipase with imaging",
+        "What it means: failure to treat a biliary cause such as gallstones is a common cause of recurrent acute pancreatitis [ACGAP]",
+        "Why it happens: gallstones migrating into the bile duct can lead to biliary obstruction or acute pancreatitis [CHOL]",
+        "Diagnosis basis: acute pancreatitis is usually diagnosed when at least two of these are present: typical abdominal pain, serum amylase or lipase over three times the upper limit of normal, or characteristic abdominal imaging findings [ACGAP]",
+        "Why it happens: Gallstones that migrate into the bile duct can cause biliary obstruction or acute pancreatitis [CHOL]",
+        "Diagnosis basis: acute pancreatitis needs two of three: consistent pain, amylase or lipase over three times the upper limit, and characteristic imaging [R4N138]",
+        "GAP: see batch 4 pancreatitis source."
+       ],
+       "criteria_variants": [
+        {
+         "group": "Severe acute pancreatitis (severity, not diagnosis)",
+         "criterion": "Persistent organ failure lasting more than 48 hours [APREV]"
+        }
+       ],
+       "sources_6a": [
+        {
+         "ref": "CHOL",
+         "title": "StatPearls, Acute cholecystitis",
+         "url": "https://www.ncbi.nlm.nih.gov/books/NBK459171/",
+         "accessed": "2026-12-25",
+         "published": null,
+         "updated": "2025-07-06",
+         "date_basis": "page text"
+        },
+        {
+         "ref": "APREV",
+         "title": "Acute Pancreatitis Review",
+         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10544623/",
+         "published": "2023-08-01",
+         "updated": null,
+         "date_basis": "fetch tool metadata (unverified)",
+         "accessed": "2026-12-26"
+        },
+        {
+         "ref": "R4N138",
+         "title": "2019 WSES guidelines for the management of severe acute pancreatitis",
+         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6567462/",
+         "accessed": "2026-12-26",
+         "version": null,
+         "published": "2019-06-13",
+         "updated": null
+        },
+        {
+         "ref": "ACGAP",
+         "title": "American College of Gastroenterology Guidelines: Management of Acute Pancreatitis",
+         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13221274/",
+         "accessed": "2026-12-26",
+         "published": null,
+         "updated": null,
+         "date_basis": "not found"
+        }
+       ],
+       "evidence_6a": [
+        {
+         "line": "Why it happens: Gallstones that migrate into the bile duct can cause biliary obstruction or acute pancreatitis [CHOL]",
+         "url": "https://www.ncbi.nlm.nih.gov/books/NBK459171/",
+         "supporting_sentences": [
+          "Additional complications may arise when gallstones migrate into the bile duct, leading to biliary obstruction or acute pancreatitis—conditions that warrant prompt recognition and treatment."
+         ]
+        },
+        {
+         "line": "Diagnosis basis: acute pancreatitis needs two of three: consistent pain, amylase or lipase over three times the upper limit, and characteristic imaging [R4N138]",
+         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6567462/",
+         "supporting_sentences": [
+          "The diagnosis of AP requires at least the presence of two of the three following criteria: (i) abdominal pain consistent with the disease, (ii) biochemical evidence of pancreatitis (serum amylase and/or lipase greater than three times the upper limit of normal), and (iii) characteristic findings from abdominal imaging [2]."
+         ]
+        },
+        {
+         "line": "Why it happens: gallstones migrating into the bile duct can lead to biliary obstruction or acute pancreatitis [CHOL]",
+         "url": "https://www.ncbi.nlm.nih.gov/books/NBK459171/",
+         "supporting_sentences": [
+          "Additional complications may arise when gallstones migrate into the bile duct, leading to biliary obstruction or acute pancreatitis—conditions that warrant prompt recognition and treatment."
+         ]
+        },
+        {
+         "line": "Diagnosis basis: acute pancreatitis is usually diagnosed when at least two of these are present: typical abdominal pain, serum amylase or lipase over three times the upper limit of normal, or characteristic abdominal imaging findings [ACGAP]",
+         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13221274/",
+         "supporting_sentences": [
+          "The diagnosis of AP most often is established by identification of 2 of the 3 following criteria: (i) abdominal pain consistent with the disease, (ii) serum amylase and/or lipase greater than 3 times the upper limit of normal, and/or (iii) characteristic findings from abdominal imaging (5)."
+         ]
+        },
+        {
+         "line": "What it means: failure to treat a biliary cause such as gallstones is a common cause of recurrent acute pancreatitis [ACGAP]",
+         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13221274/",
+         "supporting_sentences": [
+          "In addition, failure to treat a biliary etiology, such as gallstones, is a common cause of recurrent AP (52)."
+         ]
+        }
+       ]
+      }
+     ],
+     "sources": [
+      {
+       "ref_id": "SP-NBK482468",
+       "locator": "Evaluation",
+       "version": "last update 2025-08-02",
+       "published": null,
+       "updated": "2025-08-02",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK482468/",
+       "supporting_sentences": [
+        "- Imaging findings consistent with acute pancreatitis on ultrasound, computed tomography, or magnetic resonance imaging scans"
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK482468/",
+       "supporting_sentences": [
+        "Imaging is typically reserved for patients with diagnostic uncertainty or a clinical course that is severe or worsening."
+       ]
+      }
+     ],
+     "id": "acute-pancreatitis:14"
+    },
+    {
+     "name": "Procalcitonin",
+     "link": {
+      "index_6a": 33,
+      "inv_id": "INV:procalcitonin",
+      "condition_match_6a": [
+       "Acute pancreatitis"
+      ]
+     },
+     "role": "Infected necrosis assessment",
+     "diagnosis_basis": "Infected necrosis presents with systemic sepsis; 6A records procalcitonin as a predictor of infection in confirmed necrosis.",
+     "status": "linked",
+     "gap_reason": null,
+     "findings_6a": [
+      {
+       "condition": "Acute pancreatitis",
+       "findings": [
+        "Infection assessment",
+        "What it means: pancreatic or peripancreatic necrosis becomes infected in about 20% to 40% of patients with severe acute pancreatitis, and infection is associated with worsening organ dysfunction [R4N138]",
+        "Diagnosis basis: procalcitonin is used to predict infected necrosis in patients with confirmed pancreatic necrosis [R4N138]",
+        "Diagnosis basis: In acute pancreatitis within 48 hours of onset, procalcitonin below 4 ng/mL suggests bacterial infection is unlikely [GPCT]",
+        "Distinguish: infected pancreatitis is hard to diagnose because it cannot be told apart clinically from other infections or the inflammation of acute pancreatitis [R4N138]"
+       ],
+       "criteria_variants": [
+        {
+         "group": "Within 48 h of onset (one trust)",
+         "criterion": "below 4 ng/mL suggests infection unlikely"
+        }
+       ],
+       "sources_6a": [
+        {
+         "ref": "GPCT",
+         "title": "Gloucestershire Hospitals, Procalcitonin",
+         "url": "https://www.gloshospitals.nhs.uk/our-services/services-we-offer/pathology/tests-and-investigations/procalcitonin-pct/",
+         "accessed": "2026-12-25",
+         "published": null,
+         "updated": "2026-07-09",
+         "date_basis": "page text"
+        },
+        {
+         "ref": "R4N138",
+         "title": "2019 WSES guidelines for the management of severe acute pancreatitis",
+         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6567462/",
+         "accessed": "2026-12-26",
+         "version": null,
+         "published": "2019-06-13",
+         "updated": null
+        }
+       ],
+       "evidence_6a": [
+        {
+         "line": "Diagnosis basis: In acute pancreatitis within 48 hours of onset, procalcitonin below 4 ng/mL suggests bacterial infection is unlikely [GPCT]",
+         "url": "https://www.gloshospitals.nhs.uk/our-services/services-we-offer/pathology/tests-and-investigations/procalcitonin-pct/",
+         "supporting_sentences": [
+          "A PCT of < 4ng/ml in patients with acute pancreatitis (within 48h of onset) suggest bacterial infection is unlikely."
+         ]
+        },
+        {
+         "line": "Distinguish: infected pancreatitis is hard to diagnose because it cannot be told apart clinically from other infections or the inflammation of acute pancreatitis [R4N138]",
+         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6567462/",
+         "supporting_sentences": [
+          "However, diagnosis of infected pancreatitis is challenging due to the clinical picture that cannot be distinguished from other infectious complications or from the inflammatory status caused by acute pancreatitis."
+         ]
+        },
+        {
+         "line": "What it means: pancreatic or peripancreatic necrosis becomes infected in about 20% to 40% of patients with severe acute pancreatitis, and infection is associated with worsening organ dysfunction [R4N138]",
+         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6567462/",
+         "supporting_sentences": [
+          "Infection of the pancreatic and peripancreatic necrosis occurs in about 20–40% of patients with severe acute pancreatitis, and is associated with worsening organ dysfunctions."
+         ]
+        },
+        {
+         "line": "Diagnosis basis: procalcitonin is used to predict infected necrosis in patients with confirmed pancreatic necrosis [R4N138]",
+         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6567462/",
+         "supporting_sentences": [
+          "Other laboratory findings used to characterize an episode of SAP are BUN > 20 mg/dl (> 7.14 mmol/l) or rising BUN, hematocrit (HCT) > 44% or rising HCT, lactate dehydrogenase (LDH), and procalcitonin for predicting infected necrosis in patients with confirmed pancreatic necrosis [36, 40–43]."
+         ]
+        }
+       ]
+      }
+     ],
+     "sources": [
+      {
+       "ref_id": "SP-NBK482468",
+       "locator": "Complications",
+       "version": "last update 2025-08-02",
+       "published": null,
+       "updated": "2025-08-02",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK482468/",
+       "supporting_sentences": [
+        "Infected necrosis presents with systemic signs of sepsis and may necessitate intensive care, image-guided drainage, or surgical debridement, depending on clinical severity and response to antibiotics."
+       ]
+      }
+     ],
+     "id": "acute-pancreatitis:15"
+    },
+    {
+     "name": "Liver blood tests",
+     "link": {
+      "index_6a": 24,
+      "inv_id": null,
+      "condition_match_6a": []
+     },
+     "role": "Points to a biliary cause",
+     "diagnosis_basis": "A markedly raised alanine aminotransferase early on points to gallstones; jaundice may reflect biliary obstruction.",
+     "status": "gap",
+     "gap_reason": "The 6A entry has no findings for this condition. It has liver disease entries only.",
+     "findings_6a": [],
+     "sources": [
+      {
+       "ref_id": "SP-NBK482468",
+       "locator": "Evaluation",
+       "version": "last update 2025-08-02",
+       "published": null,
+       "updated": "2025-08-02",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "SP-NBK482468",
+       "locator": "History and Physical",
+       "version": "last update 2025-08-02",
+       "published": null,
+       "updated": "2025-08-02",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK482468/",
+       "supporting_sentences": [
+        "A biliary etiology should be suspected in patients with a history of gallstones, recent biliary colic, or biochemical signs of liver involvement."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK482468/",
+       "supporting_sentences": [
+        "An alanine aminotransferase (ALT) level greater than 150 U/L within the first 48 hours of symptom onset has a positive predictive value exceeding 85% for gallstone pancreatitis."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK482468/",
+       "supporting_sentences": [
+        "[16] Jaundice may reflect biliary obstruction or concomitant cholangitis."
+       ]
+      }
+     ],
+     "id": "acute-pancreatitis:16"
+    },
+    {
+     "name": "Bone profile (calcium, phosphate, albumin, ALP)",
+     "link": {
+      "index_6a": 25,
+      "inv_id": null,
+      "condition_match_6a": []
+     },
+     "role": "Metabolic cause",
+     "diagnosis_basis": "Check for hypercalcaemia when gallstones and alcohol are excluded.",
+     "status": "gap",
+     "gap_reason": "The 6A entry has no findings for this condition.",
+     "findings_6a": [],
+     "sources": [
+      {
+       "ref_id": "NG104",
+       "locator": "1.2.2",
+       "version": "NG104",
+       "published": "2018-09-05",
+       "updated": "2020-12-16",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng104/resources/pancreatitis-pdf-66141537952453",
+       "supporting_sentences": [
+        "• metabolic causes (such as hypercalcaemia or hyperlipidaemia)"
+       ]
+      }
+     ],
+     "id": "acute-pancreatitis:17"
+    },
+    {
+     "name": "Urea and electrolytes with creatinine and eGFR",
+     "link": {
+      "index_6a": 22,
+      "inv_id": null,
+      "condition_match_6a": []
+     },
+     "role": "Kidney injury",
+     "diagnosis_basis": "Acute kidney injury is frequent in severe cases, which is why creatinine matters here.",
+     "status": "gap",
+     "gap_reason": "The 6A entry has no findings for this condition. It has general kidney injury entries only.",
+     "findings_6a": [],
+     "sources": [
+      {
+       "ref_id": "SP-NBK482468",
+       "locator": "Complications",
+       "version": "last update 2025-08-02",
+       "published": null,
+       "updated": "2025-08-02",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK482468/",
+       "supporting_sentences": [
+        "Acute kidney injury occurs frequently in severe cases and may be attributed to hypovolemia or widespread inflammation."
+       ]
+      }
+     ],
+     "id": "acute-pancreatitis:18"
+    },
+    {
+     "name": "CT abdomen and pelvis (including CT KUB)",
+     "link": {
+      "index_6a": 143,
+      "inv_id": null,
+      "condition_match_6a": []
+     },
+     "role": "Necrosis and collections",
+     "diagnosis_basis": "Contrast CT is used to look for necrosis, pseudocyst or infection.",
+     "status": "gap",
+     "gap_reason": "The 6A entry has no findings for this condition.",
+     "findings_6a": [],
+     "sources": [
+      {
+       "ref_id": "SP-NBK482468",
+       "locator": "Evaluation",
+       "version": "last update 2025-08-02",
+       "published": null,
+       "updated": "2025-08-02",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK482468/",
+       "supporting_sentences": [
+        "Computed tomography (CT) with intravenous contrast is commonly used to evaluate for pancreatic necrosis, pseudocyst formation, or infection (see Image."
+       ]
+      }
+     ],
+     "id": "acute-pancreatitis:19"
+    },
+    {
+     "name": "MRCP",
+     "link": {
+      "index_6a": 149,
+      "inv_id": null,
+      "condition_match_6a": []
+     },
+     "role": "Occult biliary stones",
+     "diagnosis_basis": "MRCP or endoscopic ultrasound helps when stones are suspected but not seen on ultrasound.",
+     "status": "gap",
+     "gap_reason": "The 6A entry has no findings for this condition. It has bile duct entries only.",
+     "findings_6a": [],
+     "sources": [
+      {
+       "ref_id": "SP-NBK482468",
+       "locator": "Treatment / Management",
+       "version": "last update 2025-08-02",
+       "published": null,
+       "updated": "2025-08-02",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK482468/",
+       "supporting_sentences": [
+        "Further evaluation with MRCP or EUS can confirm the diagnosis and guide management in suspected microlithiasis or biliary sludge, but no stones are visualized on ultrasound."
+       ]
+      }
+     ],
+     "id": "acute-pancreatitis:20"
+    }
+   ],
+   "clinical_scores": [
+    {
+     "name": "Revised Atlanta severity",
+     "explanation": "Mild has no organ failure or complications; moderately severe has organ failure under 48 hours or complications; severe has persistent organ failure.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "SP-NBK482468",
+       "locator": "Table",
+       "version": "last update 2025-08-02",
+       "published": null,
+       "updated": "2025-08-02",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK482468/",
+       "supporting_sentences": [
+        "Mild acute pancreatitis is defined by the absence of organ failure and local or systemic complications."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK482468/",
+       "supporting_sentences": [
+        "Moderately severe disease involves transient organ failure lasting less than 48 hours or local or systemic complications such as peripancreatic fluid collections."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK482468/",
+       "supporting_sentences": [
+        "Severe acute pancreatitis is marked by persistent organ failure exceeding 48 hours, often involving multiple organ systems."
+       ]
+      }
+     ],
+     "id": "acute-pancreatitis:21"
+    },
+    {
+     "name": "BISAP score",
+     "explanation": "Five variables available at presentation; a score of 3 to 5 carries much higher mortality, though sensitivity is limited.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "SP-NBK482468",
+       "locator": "Prognosis",
+       "version": "last update 2025-08-02",
+       "published": null,
+       "updated": "2025-08-02",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK482468/",
+       "supporting_sentences": [
+        "A more recent and user-friendly scoring system is the bedside index for severity in acute pancreatitis, BISAP, which incorporates 5 simple clinical variables available at initial presentation:"
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK482468/",
+       "supporting_sentences": [
+        "A BISAP score of 0 to 2 is associated with a mortality rate of less than 2%, whereas a score of 3 to 5 corresponds to a mortality rate exceeding 15%."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK482468/",
+       "supporting_sentences": [
+        "While BISAP is convenient and specific, it has lower sensitivity than more complex models."
+       ]
+      }
+     ],
+     "id": "acute-pancreatitis:22"
+    }
+   ],
+   "treatment": {
+    "drugs": [
+     {
+      "name": "No prophylactic antibiotics",
+      "explanation": "NG104 says not to offer prophylactic antimicrobials to people who have acute pancreatitis.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "NG104",
+        "locator": "1.2.3",
+        "version": "NG104",
+        "published": "2018-09-05",
+        "updated": "2020-12-16",
+        "checked": "2026-12-26"
+       }
+      ],
+      "review_status": "needs-review",
+      "evidence": [
+       {
+        "url": "https://www.nice.org.uk/guidance/ng104/resources/pancreatitis-pdf-66141537952453",
+        "supporting_sentences": [
+         "Do not offer prophylactic antimicrobials to people with acute pancreatitis."
+        ]
+       }
+      ],
+      "id": "acute-pancreatitis:29"
+     }
+    ],
+    "procedures": [
+     {
+      "name": "Endoscopic then percutaneous drainage of infected necrosis",
+      "explanation": "Use an endoscopic approach for infected or suspected infected necrosis when possible, and a percutaneous one when it is not.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "NG104",
+        "locator": "1.2.8",
+        "version": "NG104",
+        "published": "2018-09-05",
+        "updated": "2020-12-16",
+        "checked": "2026-12-26"
+       },
+       {
+        "ref_id": "NG104",
+        "locator": "1.2.9",
+        "version": "NG104",
+        "published": "2018-09-05",
+        "updated": "2020-12-16",
+        "checked": "2026-12-26"
+       }
+      ],
+      "review_status": "needs-review",
+      "evidence": [
+       {
+        "url": "https://www.nice.org.uk/guidance/ng104/resources/pancreatitis-pdf-66141537952453",
+        "supporting_sentences": [
+         "Offer people with acute pancreatitis an endoscopic approach for managing infected or suspected infected pancreatic necrosis when anatomically possible."
+        ]
+       },
+       {
+        "url": "https://www.nice.org.uk/guidance/ng104/resources/pancreatitis-pdf-66141537952453",
+        "supporting_sentences": [
+         "Offer a percutaneous approach when an endoscopic approach is not anatomically possible."
+        ]
+       }
+      ],
+      "id": "acute-pancreatitis:30"
+     },
+     {
+      "name": "Cholecystectomy for gallstone pancreatitis",
+      "explanation": "For most patients with gallstone pancreatitis, remove the gallbladder during the same admission; surgery may be deferred with ongoing organ failure or local complications.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "SP-NBK482468",
+        "locator": "Treatment / Management",
+        "version": "last update 2025-08-02",
+        "published": null,
+        "updated": "2025-08-02",
+        "checked": "2026-12-26"
+       }
+      ],
+      "review_status": "needs-review",
+      "evidence": [
+       {
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK482468/",
+        "supporting_sentences": [
+         "Laparoscopic cholecystectomy should be performed during the index hospitalization for most patients with gallstone-induced pancreatitis to reduce the risk of recurrence."
+        ]
+       },
+       {
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK482468/",
+        "supporting_sentences": [
+         "Surgery may be deferred if the patient has ongoing organ failure or local complications, such as necrosis or fluid collections."
+        ]
+       }
+      ],
+      "id": "acute-pancreatitis:31"
+     },
+     {
+      "name": "Urgent ERCP for obstruction or cholangitis",
+      "explanation": "ERCP is urgent when fever, jaundice and raised bilirubin or enzymes suggest biliary obstruction or cholangitis.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "SP-NBK482468",
+        "locator": "Treatment / Management",
+        "version": "last update 2025-08-02",
+        "published": null,
+        "updated": "2025-08-02",
+        "checked": "2026-12-26"
+       }
+      ],
+      "review_status": "needs-review",
+      "evidence": [
+       {
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK482468/",
+        "supporting_sentences": [
+         "Urgent ERCP is indicated when clinical or diagnostic findings, including fever, jaundice, and elevated bilirubin or transaminases, suggest biliary obstruction or cholangitis."
+        ]
+       }
+      ],
+      "id": "acute-pancreatitis:32"
+     }
+    ],
+    "supportive": [
+     {
+      "name": "Moderate, reassessed fluid resuscitation",
+      "explanation": "Resuscitate with fluids at a moderate, individualised rate with frequent reassessment, in place of the earlier aggressive approach.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "SP-NBK482468",
+        "locator": "Treatment / Management",
+        "version": "last update 2025-08-02",
+        "published": null,
+        "updated": "2025-08-02",
+        "checked": "2026-12-26"
+       }
+      ],
+      "review_status": "needs-review",
+      "evidence": [
+       {
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK482468/",
+        "supporting_sentences": [
+         "[22] [23] This finding prompted a paradigm shift toward moderate, individualized resuscitation guided by frequent reassessment."
+        ]
+       }
+      ],
+      "id": "acute-pancreatitis:33"
+     },
+     {
+      "name": "Eating and enteral nutrition",
+      "explanation": "Do not keep people nil by mouth without reason; in severe or moderately severe disease start enteral feeding within 72 hours.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "NG104",
+        "locator": "1.2.5",
+        "version": "NG104",
+        "published": "2018-09-05",
+        "updated": "2020-12-16",
+        "checked": "2026-12-26"
+       },
+       {
+        "ref_id": "NG104",
+        "locator": "1.2.6",
+        "version": "NG104",
+        "published": "2018-09-05",
+        "updated": "2020-12-16",
+        "checked": "2026-12-26"
+       }
+      ],
+      "review_status": "needs-review",
+      "evidence": [
+       {
+        "url": "https://www.nice.org.uk/guidance/ng104/resources/pancreatitis-pdf-66141537952453",
+        "supporting_sentences": [
+         "Ensure that people with acute pancreatitis are not made 'nil‑by‑mouth' and do not have food withheld unless there is a clear reason for this (for example, vomiting)."
+        ]
+       },
+       {
+        "url": "https://www.nice.org.uk/guidance/ng104/resources/pancreatitis-pdf-66141537952453",
+        "supporting_sentences": [
+         "Offer enteral nutrition to anyone with severe or moderately severe acute pancreatitis."
+        ]
+       },
+       {
+        "url": "https://www.nice.org.uk/guidance/ng104/resources/pancreatitis-pdf-66141537952453",
+        "supporting_sentences": [
+         "Start within 72 hours of presentation and aim to meet their nutritional requirements as soon as possible."
+        ]
+       }
+      ],
+      "id": "acute-pancreatitis:34"
+     },
+     {
+      "name": "Specialist centre advice",
+      "explanation": "Seek specialist pancreatic centre advice for necrotic, infective, haemorrhagic or systemic complications.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "NG104",
+        "locator": "1.2.14",
+        "version": "NG104",
+        "published": "2018-09-05",
+        "updated": "2020-12-16",
+        "checked": "2026-12-26"
+       }
+      ],
+      "review_status": "needs-review",
+      "evidence": [
+       {
+        "url": "https://www.nice.org.uk/guidance/ng104/resources/pancreatitis-pdf-66141537952453",
+        "supporting_sentences": [
+         "• seek advice from a specialist pancreatic centre within the referral network and"
+        ]
+       },
+       {
+        "url": "https://www.nice.org.uk/guidance/ng104/resources/pancreatitis-pdf-66141537952453",
+        "supporting_sentences": [
+         "If a person develops necrotic, infective, haemorrhagic or systemic complications of acute pancreatitis:"
+        ]
+       }
+      ],
+      "id": "acute-pancreatitis:35"
+     }
+    ]
+   },
+   "complications": [
+    {
+     "name": "Organ failure, ARDS and kidney injury",
+     "explanation": "The inflammatory response can progress to multiple organ dysfunction, ARDS and acute kidney injury.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "SP-NBK482468",
+       "locator": "Complications",
+       "version": "last update 2025-08-02",
+       "published": null,
+       "updated": "2025-08-02",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK482468/",
+       "supporting_sentences": [
+        "SIRS can progress to multiple organ dysfunction syndrome and septic shock."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK482468/",
+       "supporting_sentences": [
+        "Cytokine-mediated pulmonary injury may precipitate ARDS, which presents with hypoxemia and radiographic changes."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK482468/",
+       "supporting_sentences": [
+        "Acute kidney injury occurs frequently in severe cases and may be attributed to hypovolemia or widespread inflammation."
+       ]
+      }
+     ],
+     "id": "acute-pancreatitis:23"
+    },
+    {
+     "name": "Necrosis and collections",
+     "explanation": "Necrotising disease carries more complications; fluid collections and pseudocysts can form, and necrosis can become infected.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "SP-NBK482468",
+       "locator": "Introduction",
+       "version": "last update 2025-08-02",
+       "published": null,
+       "updated": "2025-08-02",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "SP-NBK482468",
+       "locator": "Table",
+       "version": "last update 2025-08-02",
+       "published": null,
+       "updated": "2025-08-02",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "SP-NBK482468",
+       "locator": "Complications",
+       "version": "last update 2025-08-02",
+       "published": null,
+       "updated": "2025-08-02",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK482468/",
+       "supporting_sentences": [
+        "In contrast, necrotizing pancreatitis includes varying degrees of pancreatic parenchymal or peripancreatic necrosis and is associated with a higher risk of complications and poorer clinical outcomes (see Image."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK482468/",
+       "supporting_sentences": [
+        "Moderately severe disease involves transient organ failure lasting less than 48 hours or local or systemic complications such as peripancreatic fluid collections."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK482468/",
+       "supporting_sentences": [
+        "Infected necrosis presents with systemic signs of sepsis and may necessitate intensive care, image-guided drainage, or surgical debridement, depending on clinical severity and response to antibiotics."
+       ]
+      }
+     ],
+     "id": "acute-pancreatitis:24"
+    },
+    {
+     "name": "Chronic disease after recurrence",
+     "explanation": "Recurrent attacks can progress to chronic pancreatitis with exocrine and endocrine insufficiency and diabetes.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "SP-NBK482468",
+       "locator": "Etiology",
+       "version": "last update 2025-08-02",
+       "published": null,
+       "updated": "2025-08-02",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK482468/",
+       "supporting_sentences": [
+        "Still, those who do are at risk for recurrent episodes and progression to chronic pancreatitis with endocrine and exocrine insufficiency, diabetes mellitus, and increased pancreatic cancer risk."
+       ]
+      }
+     ],
+     "id": "acute-pancreatitis:25"
+    }
+   ],
+   "prognosis_follow_up": [
+    {
+     "name": "Overall mortality",
+     "explanation": "Overall mortality is about 1% to 2% and rises substantially with pancreatic necrosis or organ failure.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "SP-NBK482468",
+       "locator": "Epidemiology",
+       "version": "last update 2025-08-02",
+       "published": null,
+       "updated": "2025-08-02",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK482468/",
+       "supporting_sentences": [
+        "The overall mortality rate ranges from 1% to 2%, but increases substantially in cases involving pancreatic necrosis or systemic organ failure."
+       ]
+      }
+     ],
+     "id": "acute-pancreatitis:26"
+    },
+    {
+     "name": "Persistent systemic inflammation",
+     "explanation": "Inflammatory response persisting beyond 48 hours carries much higher mortality than a transient one.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "SP-NBK482468",
+       "locator": "Prognosis",
+       "version": "last update 2025-08-02",
+       "published": null,
+       "updated": "2025-08-02",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK482468/",
+       "supporting_sentences": [
+        "[31] Patients with persistent SIRS have an estimated mortality rate of 25%, compared to approximately 8% in those with transient SIRS."
+       ]
+      }
+     ],
+     "id": "acute-pancreatitis:27"
+    },
+    {
+     "name": "Alcohol counselling",
+     "explanation": "Provide structured alcohol counselling in alcohol-related pancreatitis; brief inpatient interventions reduce the risk of recurrence.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "SP-NBK482468",
+       "locator": "Treatment / Management",
+       "version": "last update 2025-08-02",
+       "published": null,
+       "updated": "2025-08-02",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK482468/",
+       "supporting_sentences": [
+        "Inpatient brief interventions have been shown to reduce the risk of recurrent pancreatitis, hospital readmissions, and progression to chronic disease."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK482468/",
+       "supporting_sentences": [
+        "Supportive care is central to the management of alcohol-related pancreatitis, but structured counseling for alcohol use should also be provided."
+       ]
+      }
+     ],
+     "id": "acute-pancreatitis:28"
+    }
+   ],
+   "gaps": [
+    "NG104 refers fluid resuscitation to separate NICE intravenous fluid guidance, which was not read.",
+    "No 6A findings for this condition on liver blood tests, urea and electrolytes, bone profile, CRP, blood gas, CT or MRCP.",
+    "Analgesia and antibiotic drug choices are not itemised: no guideline passage read for them."
+   ]
+  }
+ ]
+}

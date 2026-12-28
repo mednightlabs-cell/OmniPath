@@ -1,0 +1,1130 @@
+{
+ "schema_version": 1,
+ "graph_schema": "6B-pilot-1",
+ "review_status": "needs-review",
+ "entries": [
+  {
+   "id": "COND:postpartum-haemorrhage",
+   "name": "Postpartum haemorrhage",
+   "specialty": "Obstetrics and Gynaecology",
+   "population": "Women after birth",
+   "scope": "Primary postpartum haemorrhage (NICE NG235 intrapartum care with StatPearls). Secondary postpartum haemorrhage is only mentioned.",
+   "app_condition_ids": [
+    "V44-postpartum-haemorrhage"
+   ],
+   "review_status": "needs-review",
+   "references": [
+    {
+     "ref_id": "NG235",
+     "title": "Intrapartum care",
+     "publisher": "NICE",
+     "version": "NG235",
+     "published": "2023-09-29",
+     "updated": "2026-06-09",
+     "url": "https://www.nice.org.uk/guidance/ng235/chapter/Recommendations",
+     "accessed": "2026-12-26"
+    },
+    {
+     "ref_id": "SP-NBK499988",
+     "title": "Postpartum Hemorrhage",
+     "publisher": "StatPearls (NCBI Bookshelf)",
+     "version": "last update 2024-07-19",
+     "published": null,
+     "updated": "2024-07-19",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK499988/",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "causes": [
+    {
+     "name": "Uterine atony",
+     "explanation": "Poor uterine tone is the most common cause, about 70% of cases; a soft uterus that does not contract after birth indicates atony.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "SP-NBK499988",
+       "locator": "Etiology",
+       "version": "last update 2024-07-19",
+       "published": null,
+       "updated": "2024-07-19",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "SP-NBK499988",
+       "locator": "Evaluation",
+       "version": "last update 2024-07-19",
+       "published": null,
+       "updated": "2024-07-19",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK499988/",
+       "supporting_sentences": [
+        "Uterine atony is the most common cause of PPH, accounting for approximately 70% of cases."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK499988/",
+       "supporting_sentences": [
+        "A soft uterus without physiologic contraction following delivery indicates uterine atony."
+       ]
+      }
+     ],
+     "id": "postpartum-haemorrhage:01"
+    },
+    {
+     "name": "Trauma, retained tissue and coagulation problems",
+     "explanation": "The other causes are trauma such as lacerations or uterine rupture, retained placenta or clots, and coagulation deficiency (the four Ts with tone).",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "SP-NBK499988",
+       "locator": "Etiology",
+       "version": "last update 2024-07-19",
+       "published": null,
+       "updated": "2024-07-19",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK499988/",
+       "supporting_sentences": [
+        "The primary causes of PPH are the 4 “T’s”: tone (uterine atony), trauma (lacerations or uterine rupture), tissue (retained placenta or clots), and thrombin (coagulation deficiency)."
+       ]
+      }
+     ],
+     "id": "postpartum-haemorrhage:02"
+    },
+    {
+     "name": "Antenatal risk factors",
+     "explanation": "Previous large haemorrhage, placenta accreta spectrum, pre-eclampsia, anaemia, high BMI, parity of 4 or more, antepartum bleeding, overdistension, fibroids or low placenta.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "NG235",
+       "locator": "1.10.29",
+       "version": "NG235",
+       "published": "2023-09-29",
+       "updated": "2026-06-09",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "NG235",
+       "locator": "1.3.9",
+       "version": "NG235",
+       "published": "2023-09-29",
+       "updated": "2026-06-09",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "NG235",
+       "locator": "1.7.1",
+       "version": "NG235",
+       "published": "2023-09-29",
+       "updated": "2026-06-09",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng235/chapter/Recommendations",
+       "supporting_sentences": [
+        "previous postpartum haemorrhage over 1,000 mL or requiring blood transfusion"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng235/chapter/Recommendations",
+       "supporting_sentences": [
+        "placenta accreta spectrum"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng235/chapter/Recommendations",
+       "supporting_sentences": [
+        "pre-eclampsia"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng235/chapter/Recommendations",
+       "supporting_sentences": [
+        "maternal haemoglobin level below 85 g/litre at onset of labour"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng235/chapter/Recommendations",
+       "supporting_sentences": [
+        "BMI greater than 35 kg/m2"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng235/chapter/Recommendations",
+       "supporting_sentences": [
+        "Grand multiparity (parity 4 or more)"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng235/chapter/Recommendations",
+       "supporting_sentences": [
+        "antepartum haemorrhage or placental abruption"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng235/chapter/Recommendations",
+       "supporting_sentences": [
+        "overdistention of the uterus (for example, multiple pregnancy, polyhydramnios)"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng235/chapter/Recommendations",
+       "supporting_sentences": [
+        "existing uterine abnormalities (for example, fibroids)"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng235/chapter/Recommendations",
+       "supporting_sentences": [
+        "low-lying placenta."
+       ]
+      }
+     ],
+     "id": "postpartum-haemorrhage:03"
+    },
+    {
+     "name": "Risk factors arising in labour",
+     "explanation": "Keep assessing risk in labour: induction or augmentation, prolonged or precipitate labour, sepsis, forceps or ventouse, caesarean, shoulder dystocia or a delayed placenta.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "NG235",
+       "locator": "1.10.30",
+       "version": "NG235",
+       "published": "2023-09-29",
+       "updated": "2026-06-09",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "NG235",
+       "locator": "1.3.7",
+       "version": "NG235",
+       "published": "2023-09-29",
+       "updated": "2026-06-09",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "NG235",
+       "locator": "1.3.9",
+       "version": "NG235",
+       "published": "2023-09-29",
+       "updated": "2026-06-09",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng235/chapter/Recommendations",
+       "supporting_sentences": [
+        "Continue to assess risk factors for postpartum haemorrhage during labour, taking into account antenatal risk factors and any risk factors that have arisen during labour."
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng235/chapter/Recommendations",
+       "supporting_sentences": [
+        "induction or augmentation of labour with oxytocin or prostaglandins"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng235/chapter/Recommendations",
+       "supporting_sentences": [
+        "prolonged first or second stage of labour"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng235/chapter/Recommendations",
+       "supporting_sentences": [
+        "sepsis"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng235/chapter/Recommendations",
+       "supporting_sentences": [
+        "precipitate labour"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng235/chapter/Recommendations",
+       "supporting_sentences": [
+        "Birth with forceps or ventouse"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng235/chapter/Recommendations",
+       "supporting_sentences": [
+        "Caesarean birth"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng235/chapter/Recommendations",
+       "supporting_sentences": [
+        "Shoulder dystocia"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng235/chapter/Recommendations",
+       "supporting_sentences": [
+        "delay in delivery of the placenta."
+       ]
+      }
+     ],
+     "id": "postpartum-haemorrhage:04"
+    }
+   ],
+   "presentation": [
+    {
+     "name": "Signs of hypovolaemia",
+     "explanation": "After about 20% blood loss there is tachycardia, fast breathing, narrowed pulse pressure and delayed capillary refill, with a risk of shock.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "SP-NBK499988",
+       "locator": "Complications",
+       "version": "last update 2024-07-19",
+       "published": null,
+       "updated": "2024-07-19",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK499988/",
+       "supporting_sentences": [
+        "When patients lose 20% of blood, they develop tachycardia, tachypnea, narrowed pulse pressure, and delayed capillary refill."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK499988/",
+       "supporting_sentences": [
+        "Blood loss occurs in PPH, putting the patient at risk of hypovolemic shock."
+       ]
+      }
+     ],
+     "id": "postpartum-haemorrhage:05"
+    },
+    {
+     "name": "Soft, poorly contracted uterus",
+     "explanation": "A soft uterus without its normal contraction after delivery points to atony as the source of the bleeding.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "SP-NBK499988",
+       "locator": "Evaluation",
+       "version": "last update 2024-07-19",
+       "published": null,
+       "updated": "2024-07-19",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK499988/",
+       "supporting_sentences": [
+        "A soft uterus without physiologic contraction following delivery indicates uterine atony."
+       ]
+      }
+     ],
+     "id": "postpartum-haemorrhage:06"
+    }
+   ],
+   "differentials": [
+    {
+     "name": "Genital tract lacerations or haematoma (as the cause)",
+     "features_of_alternative": "Bleeding from a tear, or a haematoma suggested by deterioration without other findings or by genital pressure.",
+     "distinguishing": "Deterioration or pressure without visible atony suggests a haematoma; identified tears are repaired quickly.",
+     "basis": "synthesis",
+     "sources": [
+      {
+       "ref_id": "SP-NBK499988",
+       "locator": "Evaluation",
+       "version": "last update 2024-07-19",
+       "published": null,
+       "updated": "2024-07-19",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK499988/",
+       "supporting_sentences": [
+        "If lacerations are identified as the source of bleeding, they should be repaired quickly and bleeding should be reassessed."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK499988/",
+       "supporting_sentences": [
+        "Genital tract hematomas may be suggested by clinical deterioration in the absence of other findings or genital pressure."
+       ]
+      }
+     ],
+     "id": "postpartum-haemorrhage:07"
+    },
+    {
+     "name": "Retained placenta or products (as the cause)",
+     "features_of_alternative": "Retained products, seen on exploration or as an echogenic mass in the cavity on ultrasound straight after delivery.",
+     "distinguishing": "Exploration or ultrasound showing material in the cavity points to retained tissue.",
+     "basis": "synthesis",
+     "sources": [
+      {
+       "ref_id": "SP-NBK499988",
+       "locator": "Evaluation",
+       "version": "last update 2024-07-19",
+       "published": null,
+       "updated": "2024-07-19",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK499988/",
+       "supporting_sentences": [
+        "In patients suspected to have retained products of conception, manual intrauterine exploration or uterine ultrasonography is typically sufficient to diagnose retained products of conception (eg, succenturiate lobe)."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK499988/",
+       "supporting_sentences": [
+        "An ultrasound finding of an echogenic mass within the endometrial cavity immediately after delivery is consistent with a retained placenta."
+       ]
+      }
+     ],
+     "id": "postpartum-haemorrhage:08"
+    },
+    {
+     "name": "Uterine inversion (as the cause)",
+     "features_of_alternative": "The uterus protrudes after delivery, often as a blue-grey mass, with low blood pressure out of proportion to the bleeding.",
+     "distinguishing": "Hypotension disproportionate to blood loss, with a mass at the vagina, points to inversion.",
+     "basis": "synthesis",
+     "sources": [
+      {
+       "ref_id": "SP-NBK499988",
+       "locator": "Evaluation",
+       "version": "last update 2024-07-19",
+       "published": null,
+       "updated": "2024-07-19",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK499988/",
+       "supporting_sentences": [
+        "Uterine inversion, when the uterus protrudes through the introitus following delivery, is characterized by hypotension disproportionate to the amount of bleeding."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK499988/",
+       "supporting_sentences": [
+        "Uterine inversion typically appears as a blue-gray mass protruding from the vagina."
+       ]
+      }
+     ],
+     "id": "postpartum-haemorrhage:09"
+    },
+    {
+     "name": "Coagulopathy (as the cause)",
+     "features_of_alternative": "Bleeding linked to severe pre-eclampsia, HELLP, fetal death, abruption, amniotic fluid embolism or an inherited disorder.",
+     "distinguishing": "Clotting tests and fibrinogen help when disseminated intravascular coagulation is suspected.",
+     "basis": "synthesis",
+     "sources": [
+      {
+       "ref_id": "SP-NBK499988",
+       "locator": "Etiology",
+       "version": "last update 2024-07-19",
+       "published": null,
+       "updated": "2024-07-19",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "SP-NBK499988",
+       "locator": "Evaluation",
+       "version": "last update 2024-07-19",
+       "published": null,
+       "updated": "2024-07-19",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK499988/",
+       "supporting_sentences": [
+        "- Coagulopathy: Severe preeclampsia and eclampsia, HELLP (hemolysis, elevated liver-enzyme level, and low platelet count) syndrome, intrauterine fetal death, placental abruption, amniotic fluid embolism, or inherited coagulopathies (eg, von Willebrand disease) [4] [5] [10] [11]"
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK499988/",
+       "supporting_sentences": [
+        "Coagulation studies and fibrinogen are useful in patients with suspected disseminated intravascular coagulation, including patients with secondary PPH, placental abruption, or preeclampsia."
+       ]
+      }
+     ],
+     "id": "postpartum-haemorrhage:10"
+    }
+   ],
+   "investigations": [
+    {
+     "name": "Fibrinogen",
+     "link": {
+      "index_6a": 13,
+      "inv_id": "INV:fibrinogen",
+      "condition_match_6a": [
+       "Obstetric haemorrhage"
+      ]
+     },
+     "role": "Fibrinogen and clotting",
+     "diagnosis_basis": "Diagnosis basis: fibrinogen and coagulation studies are useful when disseminated intravascular coagulation is suspected, including abruption or pre-eclampsia.",
+     "status": "linked",
+     "gap_reason": null,
+     "findings_6a": [
+      {
+       "condition": "Obstetric haemorrhage",
+       "findings": [
+        "Coagulopathy lets bleeding progress; rapid detection needed",
+        "What it means: during active bleeding, falling fibrinogen tracks worsening haemorrhage, but the size of the fall depends on cause, baseline fibrinogen, timing, resuscitation and the assay [MDPIF]",
+        "Why it happens: the main causes are uterine tone, trauma, retained tissue and thrombin problems [SPPPH]",
+        "Distinguish: uterine atony is the most common cause of primary postpartum haemorrhage [MDPIF]",
+        "Diagnosis basis: patients who continue to bleed should be monitored with point-of-care and/or laboratory tests of coagulation, fibrinogen and platelets [AA25]"
+       ],
+       "criteria_variants": [
+        {
+         "group": "Obstetric threshold",
+         "criterion": "Replace below 2.0 g/L"
+        },
+        {
+         "group": "Pregnancy",
+         "criterion": "Fibrinogen rises, so a fall means more than the same value outside pregnancy"
+        }
+       ],
+       "sources_6a": [
+        {
+         "ref": "AA25",
+         "title": "Association of Anaesthetists, blood components and alternatives (2025)",
+         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11885198/",
+         "accessed": "2026-12-25",
+         "published": "2025-01-09",
+         "updated": null,
+         "date_basis": "page text"
+        },
+        {
+         "ref": "NWPPH",
+         "title": "NHS England North West postpartum haemorrhage guideline v2",
+         "url": "https://www.england.nhs.uk/north-west/wp-content/uploads/sites/48/2026/09/NW_PPH_Guideline_V2_FINAL.pdf",
+         "accessed": "2026-12-25",
+         "published": "2025-07",
+         "updated": null,
+         "date_basis": "page text"
+        },
+        {
+         "ref": "MDPIF",
+         "title": "Fibrinogen deficiency in postpartum haemorrhage, J Clin Med 15:7565",
+         "url": "https://www.mdpi.com/2077-0383/15/19/7565",
+         "accessed": "2026-12-25",
+         "published": "2026-09-29",
+         "updated": null,
+         "date_basis": "fetch metadata, unverified"
+        },
+        {
+         "ref": "SPPPH",
+         "title": "StatPearls, Postpartum Hemorrhage",
+         "url": "https://www.ncbi.nlm.nih.gov/books/NBK499988/",
+         "version": "last update 2024-07-19",
+         "published": null,
+         "updated": "2024-07-19",
+         "accessed": "2026-12-25"
+        }
+       ],
+       "evidence_6a": [
+        {
+         "line": "Why it happens: the main causes are uterine tone, trauma, retained tissue and thrombin problems [SPPPH]",
+         "url": "https://www.ncbi.nlm.nih.gov/books/NBK499988/",
+         "supporting_sentences": [
+          "The primary causes of PPH are the 4 “T’s”: tone (uterine atony), trauma (lacerations or uterine rupture), tissue (retained placenta or clots), and thrombin (coagulation deficiency)."
+         ]
+        },
+        {
+         "line": "What it means: during active bleeding, falling fibrinogen tracks worsening haemorrhage, but the size of the fall depends on cause, baseline fibrinogen, timing, resuscitation and the assay [MDPIF]",
+         "url": "https://www.mdpi.com/2077-0383/15/19/7565",
+         "supporting_sentences": [
+          "During active bleeding, a decline in fibrinogen tracks worsening hemorrhage, but its magnitude depends on cause, baseline concentration, timing, resuscitation, and assay."
+         ]
+        },
+        {
+         "line": "Distinguish: uterine atony is the most common cause of primary postpartum haemorrhage [MDPIF]",
+         "url": "https://www.mdpi.com/2077-0383/15/19/7565",
+         "supporting_sentences": [
+          "Uterine atony is the most common cause of primary PPH [1, 17, 18]."
+         ]
+        },
+        {
+         "line": "Diagnosis basis: patients who continue to bleed should be monitored with point-of-care and/or laboratory tests of coagulation, fibrinogen and platelets [AA25]",
+         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11885198/",
+         "supporting_sentences": [
+          "Patients who continue to bleed actively should be monitored by point‐of‐care and/or regular laboratory tests for coagulation, fibrinogen and platelet counts and/or function."
+         ]
+        }
+       ]
+      }
+     ],
+     "sources": [
+      {
+       "ref_id": "SP-NBK499988",
+       "locator": "Evaluation",
+       "version": "last update 2024-07-19",
+       "published": null,
+       "updated": "2024-07-19",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK499988/",
+       "supporting_sentences": [
+        "Coagulation studies and fibrinogen are useful in patients with suspected disseminated intravascular coagulation, including patients with secondary PPH, placental abruption, or preeclampsia."
+       ]
+      }
+     ],
+     "id": "postpartum-haemorrhage:11"
+    },
+    {
+     "name": "Full blood count with differential",
+     "link": {
+      "index_6a": 1,
+      "inv_id": null,
+      "condition_match_6a": []
+     },
+     "role": "Haemoglobin and platelets",
+     "diagnosis_basis": "A blood count can be repeated at intervals, but laboratory values lag behind the clinical picture, so do not wait for them to act.",
+     "status": "gap",
+     "gap_reason": "The 6A entry has no findings for this condition.",
+     "findings_6a": [],
+     "sources": [
+      {
+       "ref_id": "SP-NBK499988",
+       "locator": "Evaluation",
+       "version": "last update 2024-07-19",
+       "published": null,
+       "updated": "2024-07-19",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK499988/",
+       "supporting_sentences": [
+        "Complete blood count to assess hemoglobin, hematocrit, and platelets can be evaluated at intervals, although lab values lag behind the clinical presentation."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK499988/",
+       "supporting_sentences": [
+        "[19] However, some interventions should not be withheld pending the results of these studies."
+       ]
+      }
+     ],
+     "id": "postpartum-haemorrhage:12"
+    },
+    {
+     "name": "Blood group and antibody screen",
+     "link": {
+      "index_6a": 18,
+      "inv_id": null,
+      "condition_match_6a": []
+     },
+     "role": "Blood group and antibody screen",
+     "diagnosis_basis": "Confirm blood type and antibody screen as soon as haemorrhage is identified, in anticipation of further corrective measures and transfusion.",
+     "status": "gap",
+     "gap_reason": "The 6A entry has no findings for this condition.",
+     "findings_6a": [],
+     "sources": [
+      {
+       "ref_id": "SP-NBK499988",
+       "locator": "Evaluation",
+       "version": "last update 2024-07-19",
+       "published": null,
+       "updated": "2024-07-19",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK499988/",
+       "supporting_sentences": [
+        "As soon as PPH is identified, 2 large bore peripheral intravenous (IV) catheters (14- or 16G) should be placed, and maternal blood type and antibody screen should be confirmed in anticipation of aggressive corrective measures."
+       ]
+      }
+     ],
+     "id": "postpartum-haemorrhage:13"
+    },
+    {
+     "name": "Ultrasound: pelvis",
+     "link": {
+      "index_6a": 136,
+      "inv_id": null,
+      "condition_match_6a": []
+     },
+     "role": "Retained products",
+     "diagnosis_basis": "Ultrasound of the uterus helps diagnose retained products of conception when they are suspected as the cause of bleeding.",
+     "status": "gap",
+     "gap_reason": "The 6A entry has no findings for this condition.",
+     "findings_6a": [],
+     "sources": [
+      {
+       "ref_id": "SP-NBK499988",
+       "locator": "Evaluation",
+       "version": "last update 2024-07-19",
+       "published": null,
+       "updated": "2024-07-19",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK499988/",
+       "supporting_sentences": [
+        "In patients suspected to have retained products of conception, manual intrauterine exploration or uterine ultrasonography is typically sufficient to diagnose retained products of conception (eg, succenturiate lobe)."
+       ]
+      }
+     ],
+     "id": "postpartum-haemorrhage:14"
+    }
+   ],
+   "clinical_scores": [],
+   "treatment": {
+    "drugs": [
+     {
+      "name": "First-line uterotonic",
+      "explanation": "Give one of the first-line uterotonics from NG235 table 12, allowing for what was already given in the third stage, and offer further treatment if needed.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "NG235",
+        "locator": "1.10.34",
+        "version": "NG235",
+        "published": "2023-09-29",
+        "updated": "2026-06-09",
+        "checked": "2026-12-26"
+       }
+      ],
+      "review_status": "needs-review",
+      "evidence": [
+       {
+        "url": "https://www.nice.org.uk/guidance/ng235/chapter/Recommendations",
+        "supporting_sentences": [
+         "Administer 1 of the following (see table 12) as first-line treatment for postpartum haemorrhage, taking into account which uterotonics have already been administered as part of active management of the third stage of labour."
+        ]
+       }
+      ],
+      "id": "postpartum-haemorrhage:18"
+     },
+     {
+      "name": "Tranexamic acid",
+      "explanation": "Give tranexamic acid intravenously in addition to uterotonics; it can be repeated for continuing bleeding, at the interval and dose in NG235. StatPearls adds that it is given within 3 hours of delivery.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "NG235",
+        "locator": "1.10.35",
+        "version": "NG235",
+        "published": "2023-09-29",
+        "updated": "2026-06-09",
+        "checked": "2026-12-26"
+       },
+       {
+        "ref_id": "SP-NBK499988",
+        "locator": "Evaluation",
+        "version": "last update 2024-07-19",
+        "published": null,
+        "updated": "2024-07-19",
+        "checked": "2026-12-26"
+       }
+      ],
+      "review_status": "needs-review",
+      "evidence": [
+       {
+        "url": "https://www.nice.org.uk/guidance/ng235/chapter/Recommendations",
+        "supporting_sentences": [
+         "In addition to uterotonic drugs, give tranexamic acid (1 g by intravenous injection over 10 minutes)."
+        ]
+       },
+       {
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK499988/",
+        "supporting_sentences": [
+         "The recommended dosage is 1 g of tranexamic acid IV over 10 minutes within 3 hours of delivery after a PPH diagnosis."
+        ]
+       }
+      ],
+      "id": "postpartum-haemorrhage:19"
+     }
+    ],
+    "procedures": [
+     {
+      "name": "Surgical options",
+      "explanation": "No particular surgical procedure can be recommended over another; compression sutures are one option, with possible uterine necrosis and adhesions.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "NG235",
+        "locator": "1.10.38",
+        "version": "NG235",
+        "published": "2023-09-29",
+        "updated": "2026-06-09",
+        "checked": "2026-12-26"
+       },
+       {
+        "ref_id": "SP-NBK499988",
+        "locator": "Evaluation",
+        "version": "last update 2024-07-19",
+        "published": null,
+        "updated": "2024-07-19",
+        "checked": "2026-12-26"
+       }
+      ],
+      "review_status": "needs-review",
+      "evidence": [
+       {
+        "url": "https://www.nice.org.uk/guidance/ng235/chapter/Recommendations",
+        "supporting_sentences": [
+         "Be aware that no particular surgical procedure can be recommended over any other for treating postpartum haemorrhage."
+        ]
+       },
+       {
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK499988/",
+        "supporting_sentences": [
+         "Compression sutures with a rapidly absorbing suture (eg, chromic) may also be considered, as they are effective in 90% of cases, according to current literature on protocols for PPH."
+        ]
+       },
+       {
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK499988/",
+        "supporting_sentences": [
+         "Complications include uterine necrosis and intrauterine synechiae."
+        ]
+       }
+      ],
+      "id": "postpartum-haemorrhage:20"
+     },
+     {
+      "name": "Manual replacement of an inverted uterus",
+      "explanation": "Replace an inverted uterus manually at once; if it cannot be replaced, relax it with a tocolytic, and proceed to laparotomy if still unsuccessful.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "SP-NBK499988",
+        "locator": "Evaluation",
+        "version": "last update 2024-07-19",
+        "published": null,
+        "updated": "2024-07-19",
+        "checked": "2026-12-26"
+       }
+      ],
+      "review_status": "needs-review",
+      "evidence": [
+       {
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK499988/",
+        "supporting_sentences": [
+         "Immediate manual replacement of the uterus with the placenta in place (if not already detached) should be performed by pushing the protruding fundus with a steady pressure back through the vagina into the pelvis."
+        ]
+       },
+       {
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK499988/",
+        "supporting_sentences": [
+         "However, if the uterus cannot be replaced, tocolytic agents (eg, nitroglycerin, terbutaline, magnesium sulfate, or halothane) should be administered to relax the uterus and cervix."
+        ]
+       },
+       {
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK499988/",
+        "supporting_sentences": [
+         "If the uterus is still unable to be replaced, a laparotomy is performed, and the uterus can be replaced by gentle upward traction; the cervical ring may have to be incised to allow uterine replacement."
+        ]
+       }
+      ],
+      "id": "postpartum-haemorrhage:21"
+     }
+    ],
+    "supportive": [
+     {
+      "name": "Call for help and start immediate treatment",
+      "explanation": "Call for help, empty the bladder, massage the uterus, give uterotonics and fluids, use controlled cord traction if the placenta is undelivered, and keep assessing blood loss.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "NG235",
+        "locator": "1.10.33",
+        "version": "NG235",
+        "published": "2023-09-29",
+        "updated": "2026-06-09",
+        "checked": "2026-12-26"
+       }
+      ],
+      "review_status": "needs-review",
+      "evidence": [
+       {
+        "url": "https://www.nice.org.uk/guidance/ng235/chapter/Recommendations",
+        "supporting_sentences": [
+         "call for help"
+        ]
+       },
+       {
+        "url": "https://www.nice.org.uk/guidance/ng235/chapter/Recommendations",
+        "supporting_sentences": [
+         "emptying of the bladder and"
+        ]
+       },
+       {
+        "url": "https://www.nice.org.uk/guidance/ng235/chapter/Recommendations",
+        "supporting_sentences": [
+         "uterine massage and"
+        ]
+       },
+       {
+        "url": "https://www.nice.org.uk/guidance/ng235/chapter/Recommendations",
+        "supporting_sentences": [
+         "uterotonic drugs and"
+        ]
+       },
+       {
+        "url": "https://www.nice.org.uk/guidance/ng235/chapter/Recommendations",
+        "supporting_sentences": [
+         "intravenous fluids and"
+        ]
+       },
+       {
+        "url": "https://www.nice.org.uk/guidance/ng235/chapter/Recommendations",
+        "supporting_sentences": [
+         "controlled cord traction if the placenta has not yet been delivered"
+        ]
+       },
+       {
+        "url": "https://www.nice.org.uk/guidance/ng235/chapter/Recommendations",
+        "supporting_sentences": [
+         "continuously assess blood loss and the woman's condition, and identify the source of the bleeding"
+        ]
+       }
+      ],
+      "id": "postpartum-haemorrhage:22"
+     },
+     {
+      "name": "If bleeding continues",
+      "explanation": "Consider near-patient clotting tests and blood products, examine under anaesthetic, make sure the uterus is empty and trauma repaired, and try balloon tamponade before surgery.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "NG235",
+        "locator": "1.10.37",
+        "version": "NG235",
+        "published": "2023-09-29",
+        "updated": "2026-06-09",
+        "checked": "2026-12-26"
+       }
+      ],
+      "review_status": "needs-review",
+      "evidence": [
+       {
+        "url": "https://www.nice.org.uk/guidance/ng235/chapter/Recommendations",
+        "supporting_sentences": [
+         "If the haemorrhage continues:"
+        ]
+       },
+       {
+        "url": "https://www.nice.org.uk/guidance/ng235/chapter/Recommendations",
+        "supporting_sentences": [
+         "consider near-patient coagulation testing, if available"
+        ]
+       },
+       {
+        "url": "https://www.nice.org.uk/guidance/ng235/chapter/Recommendations",
+        "supporting_sentences": [
+         "consider administration of blood products (for example, packed red cells and clotting products)"
+        ]
+       },
+       {
+        "url": "https://www.nice.org.uk/guidance/ng235/chapter/Recommendations",
+        "supporting_sentences": [
+         "perform examination under anaesthetic"
+        ]
+       },
+       {
+        "url": "https://www.nice.org.uk/guidance/ng235/chapter/Recommendations",
+        "supporting_sentences": [
+         "ensure that the uterus is empty and repair any trauma"
+        ]
+       },
+       {
+        "url": "https://www.nice.org.uk/guidance/ng235/chapter/Recommendations",
+        "supporting_sentences": [
+         "consider balloon tamponade before surgical options."
+        ]
+       }
+      ],
+      "id": "postpartum-haemorrhage:23"
+     }
+    ]
+   },
+   "complications": [
+    {
+     "name": "Organ injury and Sheehan syndrome",
+     "explanation": "Severe loss can injure the liver, brain, heart and kidneys, and can cause postpartum hypopituitarism (Sheehan syndrome).",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "SP-NBK499988",
+       "locator": "Complications",
+       "version": "last update 2024-07-19",
+       "published": null,
+       "updated": "2024-07-19",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK499988/",
+       "supporting_sentences": [
+        "This may lead to ischemic injury to the liver, brain, heart, and kidneys."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK499988/",
+       "supporting_sentences": [
+        "Sheehan syndrome, or postpartum hypopituitarism, is also a complication of excessive blood loss seen in postpartum hemorrhage."
+       ]
+      }
+     ],
+     "id": "postpartum-haemorrhage:15"
+    },
+    {
+     "name": "Complications of treatment",
+     "explanation": "Treatment can bring transfusion lung injury, haemolytic reactions, infection, pulmonary oedema, intrauterine adhesions and infertility.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "SP-NBK499988",
+       "locator": "Complications",
+       "version": "last update 2024-07-19",
+       "published": null,
+       "updated": "2024-07-19",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK499988/",
+       "supporting_sentences": [
+        "Complications related to PPH management include the following:"
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK499988/",
+       "supporting_sentences": [
+        "- Transfusion-related acute lung injury"
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK499988/",
+       "supporting_sentences": [
+        "- Infection"
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK499988/",
+       "supporting_sentences": [
+        "- Pulmonary edema"
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK499988/",
+       "supporting_sentences": [
+        "- Hemolytic transfusion reactions"
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK499988/",
+       "supporting_sentences": [
+        "- Intrauterine synechiae"
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK499988/",
+       "supporting_sentences": [
+        "- Infertility"
+       ]
+      }
+     ],
+     "id": "postpartum-haemorrhage:16"
+    }
+   ],
+   "prognosis_follow_up": [
+    {
+     "name": "Recurrence in later births",
+     "explanation": "People who have had a postpartum haemorrhage are at risk of it again in later deliveries, so record it and plan the next third stage.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "SP-NBK499988",
+       "locator": "Prognosis",
+       "version": "last update 2024-07-19",
+       "published": null,
+       "updated": "2024-07-19",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "NG235",
+       "locator": "1.10.32",
+       "version": "NG235",
+       "published": "2023-09-29",
+       "updated": "2026-06-09",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK499988/",
+       "supporting_sentences": [
+        "Patients who had PPH in a previous delivery are at risk of having PPH in subsequent deliveries."
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng235/chapter/Recommendations",
+       "supporting_sentences": [
+        "If a woman has risk factors for postpartum haemorrhage, highlight these in her notes, and agree with her a care plan covering the third stage of labour."
+       ]
+      }
+     ],
+     "id": "postpartum-haemorrhage:17"
+    }
+   ],
+   "gaps": [
+    "NG235 table 12 (choice of uterotonics) is not itemised: drug choice and doses are left to the guideline.",
+    "The WHO consolidated postpartum haemorrhage guideline was not read and may differ.",
+    "No 6A findings for this condition on full blood count, clotting tests, blood group or pelvic ultrasound.",
+    "No validated severity score is itemised: none was read in these sources.",
+    "Secondary postpartum haemorrhage management is not itemised."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,2637 @@
+{
+ "schema_version": 1,
+ "graph_schema": "6B-pilot-1",
+ "review_status": "needs-review",
+ "entries": [
+  {
+   "id": "COND:chronic-heart-failure",
+   "name": "Chronic heart failure",
+   "specialty": "Internal Medicine",
+   "population": "Adults",
+   "scope": "Chronic heart failure as covered by NICE NG106. Acute heart failure is not covered.",
+   "app_condition_ids": [
+    "Cardio14"
+   ],
+   "review_status": "needs-review",
+   "references": [
+    {
+     "ref_id": "CKS-HF",
+     "title": "Heart failure - chronic: when should I suspect chronic heart failure?",
+     "publisher": "NICE CKS",
+     "version": "revision of August 2026",
+     "published": null,
+     "updated": "2026-08",
+     "url": "https://cks.nice.org.uk/topics/heart-failure-chronic/diagnosis/when-to-suspect/",
+     "accessed": "2026-12-25"
+    },
+    {
+     "ref_id": "NG106",
+     "title": "Chronic heart failure in adults: diagnosis and management",
+     "publisher": "NICE",
+     "version": "NG106",
+     "published": "2018-09-12",
+     "updated": "2025-09-03",
+     "url": "https://www.nice.org.uk/guidance/ng106/chapter/Recommendations",
+     "accessed": "2026-12-25"
+    },
+    {
+     "ref_id": "NYHA",
+     "title": "Clinical review report: dapagliflozin, Table 12 (NYHA functional classification)",
+     "publisher": "CADTH (NCBI Bookshelf)",
+     "version": "2021 report",
+     "published": "2021-03",
+     "updated": null,
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK572289/table/cl4.tab8/",
+     "accessed": "2026-12-25"
+    },
+    {
+     "ref_id": "spAS",
+     "title": "Aortic Stenosis",
+     "publisher": "StatPearls (NCBI Bookshelf)",
+     "version": "last update 2023-04-16",
+     "published": null,
+     "updated": "2023-04-16",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK557628/",
+     "accessed": "2026-12-26"
+    },
+    {
+     "ref_id": "spCIRR",
+     "title": "Hepatic Cirrhosis",
+     "publisher": "StatPearls (NCBI Bookshelf)",
+     "version": "last update 2022-10-31",
+     "published": null,
+     "updated": "2022-10-31",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK482419/",
+     "accessed": "2026-12-25"
+    },
+    {
+     "ref_id": "spCKD",
+     "title": "Chronic Kidney Disease",
+     "publisher": "StatPearls (NCBI Bookshelf)",
+     "version": "last update 2024-07-31",
+     "published": null,
+     "updated": "2024-07-31",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK535404/",
+     "accessed": "2026-12-26"
+    },
+    {
+     "ref_id": "spCOPD",
+     "title": "Chronic Obstructive Pulmonary Disease",
+     "publisher": "StatPearls (NCBI Bookshelf)",
+     "version": "last update 2023-08-07",
+     "published": null,
+     "updated": "2023-08-07",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK559281/",
+     "accessed": "2026-12-25"
+    },
+    {
+     "ref_id": "spCP",
+     "title": "Constrictive Pericarditis",
+     "publisher": "StatPearls (NCBI Bookshelf)",
+     "version": "last update 2023-02-13",
+     "published": null,
+     "updated": "2023-02-13",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK459314/",
+     "accessed": "2026-12-26"
+    },
+    {
+     "ref_id": "spHF",
+     "title": "Heart Failure (Congestive Heart Failure)",
+     "publisher": "StatPearls (NCBI Bookshelf)",
+     "version": "last update 2025-02-26",
+     "published": null,
+     "updated": "2025-02-26",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/",
+     "accessed": "2026-12-25"
+    },
+    {
+     "ref_id": "spIPF",
+     "title": "Idiopathic Pulmonary Fibrosis",
+     "publisher": "StatPearls (NCBI Bookshelf)",
+     "version": "last update 2024-04-23",
+     "published": null,
+     "updated": "2024-04-23",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK448162/",
+     "accessed": "2026-12-26"
+    },
+    {
+     "ref_id": "spMR",
+     "title": "Mitral Regurgitation",
+     "publisher": "StatPearls (NCBI Bookshelf)",
+     "version": "last update 2024-04-30",
+     "published": null,
+     "updated": "2024-04-30",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK553135/",
+     "accessed": "2026-12-26"
+    },
+    {
+     "ref_id": "spNEPHR",
+     "title": "Nephrotic Syndrome",
+     "publisher": "StatPearls (NCBI Bookshelf)",
+     "version": "last update 2023-05-29",
+     "published": null,
+     "updated": "2023-05-29",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK470444/",
+     "accessed": "2026-12-25"
+    },
+    {
+     "ref_id": "spPE",
+     "title": "Acute Pulmonary Embolism",
+     "publisher": "StatPearls (NCBI Bookshelf)",
+     "version": "last update 2024-12-11",
+     "published": null,
+     "updated": "2024-12-11",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK560551/",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "causes": [
+    {
+     "name": "Ischaemic heart disease (coronary artery disease)",
+     "explanation": "The most common cause of heart failure worldwide. Ischaemia reduces blood flow to the heart muscle and lowers the ejection fraction.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "spHF",
+       "locator": "Introduction",
+       "version": "last update 2025-02-26",
+       "published": null,
+       "updated": "2025-02-26",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "chronic-heart-failure:01",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/",
+       "supporting_sentences": [
+        "Ischemic heart disease is by far the most common cause of HF worldwide.",
+        "Ischemia leads to a lack of blood flow to heart muscles, reducing the EF."
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Hypertensive heart disease",
+     "explanation": "High blood pressure increases afterload and ventricular mass, and can cause heart failure even without coronary artery disease.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "spHF",
+       "locator": "Introduction",
+       "version": "last update 2025-02-26",
+       "published": null,
+       "updated": "2025-02-26",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "chronic-heart-failure:02",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/",
+       "supporting_sentences": [
+        "Hypertension causes HF even in the absence of CAD or ischemic heart disease.",
+        "High blood pressure causes mechanical stress by increased afterload and neurohormonal changes that increase ventricular mass."
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Rheumatic and other valve disease",
+     "explanation": "Valve disease is another common intrinsic cause. Rheumatic heart disease is one of the four commonest causes of heart failure and is seen more in lower-income countries. NG106 asks for specialist assessment when heart failure is due to valve disease.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "spHF",
+       "locator": "Introduction",
+       "version": "last update 2025-02-26",
+       "published": null,
+       "updated": "2025-02-26",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "NG106",
+       "locator": "1.2.15",
+       "version": "NG106",
+       "published": "2018-09-12",
+       "updated": "2025-09-03",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "chronic-heart-failure:03",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/",
+       "supporting_sentences": [
+        "Valvular heart disease is another common intrinsic heart condition that can cause HF.",
+        "The 4 most common etiologies responsible for about two-thirds of HF cases are ischemic heart disease, chronic obstructive pulmonary disease (COPD), hypertensive heart disease, and rheumatic heart disease.",
+        "Higher-income countries have higher rates of ischemic heart disease and COPD; lower-income countries have higher rates of hypertensive heart disease, cardiomyopathy, rheumatic heart disease, and myocarditis."
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng106/chapter/Recommendations",
+       "supporting_sentences": [
+        "Refer people with heart failure caused by valve disease for specialist assessment and advice regarding follow-up. See the section on referral for echocardiography and specialist assessment in NICE's guideline on heart valve disease. [2003]"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Chronic obstructive pulmonary disease",
+     "explanation": "StatPearls counts COPD among the four commonest causes of heart failure. It also appears among the differentials in this graph.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "spHF",
+       "locator": "Introduction",
+       "version": "last update 2025-02-26",
+       "published": null,
+       "updated": "2025-02-26",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "chronic-heart-failure:04",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/",
+       "supporting_sentences": [
+        "The 4 most common etiologies responsible for about two-thirds of HF cases are ischemic heart disease, chronic obstructive pulmonary disease (COPD), hypertensive heart disease, and rheumatic heart disease."
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Other causes: cardiomyopathy and infiltration, myocarditis, congenital disease, high-output states, systemic disease",
+     "explanation": "Infiltrative, congenital, myocarditis-related, high-output and systemic causes, with significant overlap between groups; cardiomyopathy is a further group. NG106 asks that aetiology, precipitating factors and correctable causes are assessed once heart failure is diagnosed.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "spHF",
+       "locator": "Introduction",
+       "version": "last update 2025-02-26",
+       "published": null,
+       "updated": "2025-02-26",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "NG106",
+       "locator": "1.2.14",
+       "version": "NG106",
+       "published": "2018-09-12",
+       "updated": "2025-09-03",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "chronic-heart-failure:05",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/",
+       "supporting_sentences": [
+        "The etiologies can be broadly classified as intrinsic heart disease and pathologies that are infiltrative, congenital, valvular, myocarditis-related, high-output failure, and secondary to systemic disease.",
+        "Cardiomyopathy is a heterogeneous group of diseases characterized by enlarged ventricles with impaired function not related to secondary causes such as ischemic heart disease, valvular heart disease, hypertension, or congenital heart disease."
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng106/chapter/Recommendations",
+       "supporting_sentences": [
+        "When a diagnosis of heart failure has been made, assess severity, aetiology, precipitating factors, type of cardiac dysfunction and correctable causes. [2010]"
+       ]
+      }
+     ]
+    }
+   ],
+   "presentation": [
+    {
+     "name": "Breathlessness",
+     "explanation": "On exertion, at rest, on lying flat (orthopnoea), or waking from sleep (paroxysmal nocturnal dyspnoea), sometimes with nocturnal cough.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "CKS-HF",
+       "locator": "Typical symptoms",
+       "version": "revision of August 2026",
+       "published": null,
+       "updated": "2026-08",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "chronic-heart-failure:06",
+     "evidence": [
+      {
+       "url": "https://cks.nice.org.uk/topics/heart-failure-chronic/diagnosis/when-to-suspect/",
+       "supporting_sentences": [
+        "Breathlessness (on exertion, at rest, on lying flat [orthopnoea], nocturnal cough, or waking from sleep with breathlessness [paroxysmal nocturnal dyspnoea])."
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Fluid retention",
+     "explanation": "Fluid retention can show as ankle swelling, a bloated feeling, abdominal swelling or weight gain.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "CKS-HF",
+       "locator": "Typical symptoms",
+       "version": "revision of August 2026",
+       "published": null,
+       "updated": "2026-08",
+       "checked": "2026-12-25"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "chronic-heart-failure:07",
+     "evidence": [
+      {
+       "url": "https://cks.nice.org.uk/topics/heart-failure-chronic/diagnosis/when-to-suspect/",
+       "supporting_sentences": [
+        "- Fluid retention (ankle swelling, bloated feeling, abdominal swelling, or weight gain)."
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Fatigue and reduced exercise tolerance",
+     "explanation": "Including slow recovery after exercise. Light-headedness or syncope can also occur.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "CKS-HF",
+       "locator": "Typical symptoms",
+       "version": "revision of August 2026",
+       "published": null,
+       "updated": "2026-08",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "chronic-heart-failure:08",
+     "evidence": [
+      {
+       "url": "https://cks.nice.org.uk/topics/heart-failure-chronic/diagnosis/when-to-suspect/",
+       "supporting_sentences": [
+        "Fatigue, reduced exercise tolerance, or prolonged recovery time after exercise.",
+        "Light-headedness or a history of syncope."
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Cardiac signs",
+     "explanation": "Tachycardia or irregular pulse, laterally displaced apex beat, murmurs, third or fourth heart sounds.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "CKS-HF",
+       "locator": "Typical signs",
+       "version": "revision of August 2026",
+       "published": null,
+       "updated": "2026-08",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "chronic-heart-failure:09",
+     "evidence": [
+      {
+       "url": "https://cks.nice.org.uk/topics/heart-failure-chronic/diagnosis/when-to-suspect/",
+       "supporting_sentences": [
+        "Tachycardia (heart rate greater than 100 beats per minute) or an irregular pulse rhythm.",
+        "A laterally displaced apex beat, heart murmurs, and third or fourth heart sounds (gallop rhythm)."
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Congestion signs",
+     "explanation": "Raised jugular venous pressure, basal crepitations, tachypnoea, pleural effusion, hepatomegaly, peripheral or sacral oedema and ascites. Cachexia in advanced disease.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "CKS-HF",
+       "locator": "Typical signs",
+       "version": "revision of August 2026",
+       "published": null,
+       "updated": "2026-08",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "chronic-heart-failure:10",
+     "evidence": [
+      {
+       "url": "https://cks.nice.org.uk/topics/heart-failure-chronic/diagnosis/when-to-suspect/",
+       "supporting_sentences": [
+        "Raised jugular venous pressure.",
+        "Hepatomegaly due to venous congestion.",
+        "Respiratory signs, such as tachypnoea, basal crepitations, and pleural effusions.",
+        "Peripheral oedema (including the legs and sacrum) and ascites.",
+        "Cachexia (unintentional weight loss and muscle wasting), particularly in advanced heart failure."
+       ]
+      }
+     ]
+    }
+   ],
+   "differentials": [
+    {
+     "name": "COPD",
+     "features_of_alternative": "Chronic progressive breathlessness with cough and sputum, usually with a smoking or exposure history; wheeze and chest tightness.",
+     "distinguishing": "Sputum-producing cough and airflow obstruction on spirometry point to COPD. A raised NT-proBNP does not settle it, because COPD itself can raise natriuretic peptides.",
+     "basis": "synthesis",
+     "sources": [
+      {
+       "ref_id": "spCOPD",
+       "locator": "History and Physical",
+       "version": "last update 2023-08-07",
+       "published": null,
+       "updated": "2023-08-07",
+       "checked": "2026-12-25"
+      },
+      {
+       "ref_id": "NG106",
+       "locator": "1.2.7",
+       "version": "NG106",
+       "published": "2018-09-12",
+       "updated": "2025-09-03",
+       "checked": "2026-12-25"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "chronic-heart-failure:11",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK559281/",
+       "supporting_sentences": [
+        "Patients usually present with complaints of chronic and progressive dyspnea, cough, and sputum production."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK559281/",
+       "supporting_sentences": [
+        "Patients may also have wheezing and chest tightness."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK559281/",
+       "supporting_sentences": [
+        "While a smoking history is present in most cases, there are many without such history."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK559281/",
+       "supporting_sentences": [
+        "The diagnosis is confirmed by spirometry."
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng106/chapter/Recommendations",
+       "supporting_sentences": [
+        "high levels of serum natriuretic peptides can have causes other than heart failure (for example, pulmonary, renal, liver and systemic pathologies, sepsis, chronic obstructive pulmonary disease, diabetes, or cirrhosis of the liver)."
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Nephrotic syndrome",
+     "features_of_alternative": "Oedema with heavy proteinuria and low albumin.",
+     "distinguishing": "Heavy proteinuria with hypoalbuminaemia points to nephrotic syndrome as the cause of the oedema, rather than heart failure.",
+     "basis": "synthesis",
+     "sources": [
+      {
+       "ref_id": "spNEPHR",
+       "locator": "History and Physical",
+       "version": "last update 2023-05-29",
+       "published": null,
+       "updated": "2023-05-29",
+       "checked": "2026-12-25"
+      },
+      {
+       "ref_id": "spHF",
+       "locator": "Differential Diagnosis",
+       "version": "last update 2025-02-26",
+       "published": null,
+       "updated": "2025-02-26",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "chronic-heart-failure:12",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK470444/",
+       "supporting_sentences": [
+        "Nephrotic syndrome (NS) is a clinical syndrome defined by massive proteinuria responsible for hypoalbuminemia, with resulting hyperlipidemia, edema, and various complications."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK470444/",
+       "supporting_sentences": [
+        "Edema is the most prominent feature of nephrotic syndrome, and in the beginning, it develops around the eyes and legs."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/",
+       "supporting_sentences": [
+        "Differential diagnoses for HF include:",
+        "Nephrotic syndrome"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Cirrhosis",
+     "features_of_alternative": "Ascites and oedema with signs of liver dysfunction and portal hypertension (jaundice, encephalopathy, varices, enlarged liver or spleen).",
+     "distinguishing": "Liver stigmata, abnormal liver tests and ascites out of proportion to lung signs suggest liver disease. Cirrhosis can raise natriuretic peptides, so a raised level does not by itself point to heart failure.",
+     "basis": "synthesis",
+     "sources": [
+      {
+       "ref_id": "spCIRR",
+       "locator": "History and Physical",
+       "version": "last update 2022-10-31",
+       "published": null,
+       "updated": "2022-10-31",
+       "checked": "2026-12-25"
+      },
+      {
+       "ref_id": "NG106",
+       "locator": "1.2.7",
+       "version": "NG106",
+       "published": "2018-09-12",
+       "updated": "2025-09-03",
+       "checked": "2026-12-25"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "chronic-heart-failure:13",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK482419/",
+       "supporting_sentences": [
+        "On the other hand, patients with decompensated cirrhosis usually present with a wide range of signs and symptoms arising from a combination of liver dysfunction and portal hypertension."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK482419/",
+       "supporting_sentences": [
+        "The diagnosis of ascites, jaundice, hepatic encephalopathy, variceal bleeding, or hepatocellular carcinoma in a patient with cirrhosis signifies the transition from a compensated to a decompensated phase of cirrhosis."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK482419/",
+       "supporting_sentences": [
+        "Portal hypertension can cause ascites, hepatosplenomegaly, and prominence of the periumbilical abdominal veins, resulting in caput medusa."
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng106/chapter/Recommendations",
+       "supporting_sentences": [
+        "high levels of serum natriuretic peptides can have causes other than heart failure (for example, pulmonary, renal, liver and systemic pathologies, sepsis, chronic obstructive pulmonary disease, diabetes, or cirrhosis of the liver)."
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Pulmonary embolism",
+     "features_of_alternative": "Breathlessness, pleuritic chest pain, cough, haemoptysis or fainting, sometimes with calf swelling; risks include immobility, surgery and cancer.",
+     "distinguishing": "Pleuritic pain, haemoptysis, a swollen calf, or recent immobility, surgery or cancer point to embolism rather than heart failure congestion alone.",
+     "basis": "synthesis",
+     "sources": [
+      {
+       "ref_id": "spPE",
+       "locator": "Introduction",
+       "version": "last update 2024-12-11",
+       "published": null,
+       "updated": "2024-12-11",
+       "checked": "2026-12-25"
+      },
+      {
+       "ref_id": "spHF",
+       "locator": "Differential Diagnosis",
+       "version": "last update 2025-02-26",
+       "published": null,
+       "updated": "2025-02-26",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "chronic-heart-failure:14",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK560551/",
+       "supporting_sentences": [
+        "The most common symptoms of PE include dyspnea, pleuritic chest pain, cough, hemoptysis, presyncope, and syncope."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK560551/",
+       "supporting_sentences": [
+        "On examination, patients with PE might have tachypnea and tachycardia, which are common but nonspecific findings."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK560551/",
+       "supporting_sentences": [
+        "Other examination findings include calf swelling, tenderness, erythema, palpable cords, pedal edema, rales, decreased breath sounds, signs of pulmonary hypertension, eg, elevated neck veins, a loud P2 component of the second heart sound, a right-sided gallop, and a right ventricular parasternal lift."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK560551/",
+       "supporting_sentences": [
+        "Risk factors for PE include genetic predispositions like thrombophilia and acquired conditions, including prolonged immobility, surgery, and malignancy."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/",
+       "supporting_sentences": [
+        "Differential diagnoses for HF include:",
+        "Pulmonary embolism"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Renal failure",
+     "features_of_alternative": "Early chronic kidney disease has no symptoms; later stages can cause ankle swelling, breathlessness from fluid overload, oliguria, nausea, fatigue and itching.",
+     "distinguishing": "Reduced eGFR with kidney damage lasting 3 months or more identifies kidney disease; both cause swelling and breathlessness, so check renal function and the heart.",
+     "basis": "synthesis",
+     "sources": [
+      {
+       "ref_id": "spCKD",
+       "locator": "History and Physical",
+       "version": "last update 2024-07-31",
+       "published": null,
+       "updated": "2024-07-31",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "spHF",
+       "locator": "Differential Diagnosis",
+       "version": "last update 2025-02-26",
+       "published": null,
+       "updated": "2025-02-26",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "chronic-heart-failure:15",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK535404/",
+       "supporting_sentences": [
+        "Early CKD stages are asymptomatic, and symptoms manifest in stages 4 or 5."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK535404/",
+       "supporting_sentences": [
+        "Oliguria"
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK535404/",
+       "supporting_sentences": [
+        "Swelling of feet and ankles"
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK535404/",
+       "supporting_sentences": [
+        "Nausea"
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK535404/",
+       "supporting_sentences": [
+        "Fatigue and weakness"
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK535404/",
+       "supporting_sentences": [
+        "Persistent pruritus"
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK535404/",
+       "supporting_sentences": [
+        "Shortness of breath due to pulmonary edema from fluid overload"
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK535404/",
+       "supporting_sentences": [
+        "Chronic kidney disease (CKD) is characterized by the presence of kidney damage or an estimated glomerular filtration rate (eGFR) of less than 60 mL/min/1.73 m², persisting for 3 months or more."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/",
+       "supporting_sentences": [
+        "Differential diagnoses for HF include:",
+        "Renal failure"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Pericardial disease",
+     "features_of_alternative": "Constrictive pericarditis causes swelling, weight gain, ascites, fatigue and breathlessness on exertion, usually with a raised jugular venous pressure.",
+     "distinguishing": "A thickened or calcified pericardium on echocardiography or other imaging points to constriction; its symptoms and raised venous pressure overlap with heart failure.",
+     "basis": "synthesis",
+     "sources": [
+      {
+       "ref_id": "spCP",
+       "locator": "History and Physical",
+       "version": "last update 2023-02-13",
+       "published": null,
+       "updated": "2023-02-13",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "spHF",
+       "locator": "Differential Diagnosis",
+       "version": "last update 2025-02-26",
+       "published": null,
+       "updated": "2025-02-26",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "chronic-heart-failure:53",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK459314/",
+       "supporting_sentences": [
+        "Their symptoms may be related to volume overload like weight gain and swelling or may be related to decreased cardiac output like progressive fatigue and dyspnea on exertion."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK459314/",
+       "supporting_sentences": [
+        "They may also complain of increasing abdominal girth or abdominal discomfort."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK459314/",
+       "supporting_sentences": [
+        "On physical examination, the jugular venous pressure (JVP) is usually elevated, however, may be normal in early constrictive pericarditis."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK459314/",
+       "supporting_sentences": [
+        "Two-dimensional echocardiography may show increased pericardial thickness without or without calcification."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/",
+       "supporting_sentences": [
+        "Differential diagnoses for HF include:",
+        "Pericardial diseases"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Pulmonary fibrosis",
+     "features_of_alternative": "Idiopathic pulmonary fibrosis typically starts at 60 or older with exertional breathlessness, cough, fatigue and fine inspiratory crackles at both lung bases.",
+     "distinguishing": "Fine basal \"velcro\" crackles and a usual interstitial pneumonia pattern on high-resolution CT point to fibrosis rather than congestion from heart failure.",
+     "basis": "synthesis",
+     "sources": [
+      {
+       "ref_id": "spIPF",
+       "locator": "History and Physical",
+       "version": "last update 2024-04-23",
+       "published": null,
+       "updated": "2024-04-23",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "spHF",
+       "locator": "Differential Diagnosis",
+       "version": "last update 2025-02-26",
+       "published": null,
+       "updated": "2025-02-26",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "chronic-heart-failure:54",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK448162/",
+       "supporting_sentences": [
+        "The typical age range for the onset of IPF in individuals is 60 and older."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK448162/",
+       "supporting_sentences": [
+        "The most common presenting symptoms of IPF include dyspnea on exertion and cough, often accompanied by fatigue."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK448162/",
+       "supporting_sentences": [
+        "Classic pulmonary findings typically include fine bibasilar “velcro” crackles heard during inspiration."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK448162/",
+       "supporting_sentences": [
+        "[5] The characteristic feature of HRCT is a UIP pattern, which, on imaging, is characterized by bilateral subpleural basal predominant honeycombing or traction bronchiectasis or bronchiectasis (see Image."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/",
+       "supporting_sentences": [
+        "Differential diagnoses for HF include:",
+        "Pulmonary fibrosis"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Isolated valve disease",
+     "features_of_alternative": "For example, aortic stenosis causes exertional breathlessness, syncope and angina; mitral regurgitation causes fatigue, breathlessness and an apical systolic murmur.",
+     "distinguishing": "Echocardiography and the murmur identify the valve lesion; valve disease can itself lead to heart failure, so finding it does not exclude heart failure.",
+     "basis": "synthesis",
+     "sources": [
+      {
+       "ref_id": "spAS",
+       "locator": "History and Physical",
+       "version": "last update 2023-04-16",
+       "published": null,
+       "updated": "2023-04-16",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "spMR",
+       "locator": "History and Physical",
+       "version": "last update 2024-04-30",
+       "published": null,
+       "updated": "2024-04-30",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "spHF",
+       "locator": "Differential Diagnosis",
+       "version": "last update 2025-02-26",
+       "published": null,
+       "updated": "2025-02-26",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "chronic-heart-failure:55",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK557628/",
+       "supporting_sentences": [
+        "The acquired aortic stenosis manifests with exertional dyspnea, syncope, angina, and, ultimately, heart failure."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK557628/",
+       "supporting_sentences": [
+        "A mid-systolic ejection murmur, heard best over the right second intercostal space, with radiation into the right neck."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK557628/",
+       "supporting_sentences": [
+        "Echocardiography remains the standard approach method to evaluate and follow-up patients with aortic stenosis and stratify them for surgery."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK553135/",
+       "supporting_sentences": [
+        "Clinical findings common to all etiologies include fatigue, dyspnea on exertion, orthopnea, paroxysmal nocturnal dyspnea, dependent edema, weight gain, jugular venous distension, widening of pulse pressure, displaced apical impulse and apical holosystolic murmur with radiation to the axilla."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/",
+       "supporting_sentences": [
+        "Differential diagnoses for HF include:",
+        "Valvular heart diseases"
+       ]
+      }
+     ]
+    }
+   ],
+   "investigations": [
+    {
+     "name": "BNP / NT-proBNP",
+     "link": {
+      "index_6a": 113,
+      "inv_id": "INV:bnp-nt-probnp",
+      "condition_match_6a": [
+       "Possible heart failure",
+       "Falsely reassuring values",
+       "Other causes of raised natriuretic peptides",
+       "BNP (non-acute, European thresholds)"
+      ]
+     },
+     "role": "First test when heart failure is suspected",
+     "diagnosis_basis": "Diagnosis basis: NT-proBNP guides referral for specialist assessment and echocardiography (over 2,000 ng per litre within 2 weeks; 400 to 2,000 within 6 weeks). Below 400 in an untreated person makes heart failure less likely; if concern remains, discuss with a heart failure subspecialist. The level does not separate the ejection fraction types.",
+     "status": "linked",
+     "gap_reason": null,
+     "findings_6a": [
+      {
+       "condition": "Possible heart failure",
+       "findings": [
+        "Specialist assessment with echocardiogram",
+        "What it means: heart failure is a clinical syndrome in which the heart cannot pump blood effectively because of structural or functional impairment [SPHF]",
+        "Why it happens: volume overload and stretch of heart muscle upregulate proBNP [SPBNP]",
+        "Diagnosis basis: take a history and perform a clinical examination and tests to confirm heart failure [P1-044]",
+        "Diagnosis basis: refer suspected heart failure with NT-proBNP 400 to 2,000 ng/L for specialist assessment and echocardiography within 6 weeks [NG106]"
+       ],
+       "criteria_variants": [
+        {
+         "group": "400 to 2000 ng/L",
+         "criterion": "Within 6 weeks"
+        },
+        {
+         "group": "Above 2000",
+         "criterion": "Urgent: assessment and echocardiogram within 2 weeks; poor prognosis"
+        }
+       ],
+       "sources_6a": [
+        {
+         "ref": "NG106",
+         "title": "NICE NG106, Chronic heart failure",
+         "url": "https://www.nice.org.uk/guidance/ng106/chapter/Recommendations",
+         "accessed": "2026-12-25",
+         "published": "2018-09-12",
+         "updated": "2025-09-03",
+         "date_basis": "page text"
+        },
+        {
+         "ref": "SPHF",
+         "title": "StatPearls, Heart Failure (Congestive Heart Failure)",
+         "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/",
+         "version": "last update 2025-02-26",
+         "published": null,
+         "updated": "2025-02-26",
+         "accessed": "2026-12-25"
+        },
+        {
+         "ref": "SPBNP",
+         "title": "StatPearls, Natriuretic Peptide B Type Test",
+         "url": "https://ncbi.nlm.nih.gov/books/NBK556136/",
+         "version": "last update 2023-04-23",
+         "published": null,
+         "updated": "2023-04-23",
+         "accessed": "2026-12-25"
+        },
+        {
+         "ref": "P1-044",
+         "title": "Recommendations | Chronic heart failure in adults: diagnosis and management | Guidance | NICE",
+         "url": "https://www.nice.org.uk/guidance/ng106/chapter/recommendations",
+         "accessed": "2026-12-26",
+         "version": null,
+         "published": "2018-09-12",
+         "updated": null,
+         "date_basis": "fetch metadata"
+        }
+       ],
+       "evidence_6a": [
+        {
+         "line": "Why it happens: volume overload and stretch of heart muscle upregulate proBNP [SPBNP]",
+         "url": "https://ncbi.nlm.nih.gov/books/NBK556136/",
+         "supporting_sentences": [
+          "Human ANP and BNP are encoded by genes located on chromosome 1.[8] In situations of volume overload and myocardial muscle stretching, proBNP is upregulated at the genomic level.[9]"
+         ]
+        },
+        {
+         "line": "Diagnosis basis: refer suspected heart failure with NT-proBNP 400 to 2,000 ng/L for specialist assessment and echocardiography within 6 weeks [NG106]",
+         "url": "https://www.nice.org.uk/guidance/ng106/chapter/Recommendations",
+         "supporting_sentences": [
+          "Refer people with suspected heart failure and an NT‑proBNP level between 400 and 2,000 nanogram per litre (47 to 236 pmol per litre) to have specialist assessment and transthoracic echocardiography within 6 weeks. [2018]"
+         ]
+        },
+        {
+         "line": "What it means: heart failure is a clinical syndrome in which the heart cannot pump blood effectively because of structural or functional impairment [SPHF]",
+         "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/",
+         "supporting_sentences": [
+          "Heart failure (HF), also known as congestive heart failure (CHF), is a complex clinical syndrome characterized by the heart's inability to pump blood effectively due to structural or functional impairments."
+         ]
+        },
+        {
+         "line": "Diagnosis basis: take a history and perform a clinical examination and tests to confirm heart failure [P1-044]",
+         "url": "https://www.nice.org.uk/guidance/ng106/chapter/recommendations",
+         "supporting_sentences": [
+          "Take a history and perform a clinical examination and tests to confirm the presence of heart failure. [2010]"
+         ]
+        }
+       ]
+      },
+      {
+       "condition": "Falsely reassuring values",
+       "findings": [
+        "Obesity, African or African-Caribbean background, heart failure medicines lower levels",
+        "What it means: when heart failure arises upstream of the left ventricle, such as mitral stenosis or acute mitral regurgitation, natriuretic peptides may at first be low despite severe symptoms [ESCNP]",
+        "Why it happens: obesity or some treatments can reduce natriuretic peptide levels [NG106]",
+        "Distinguish: if heart failure is still suspected, seek specialist advice [NG106]",
+        "Why it happens: people with obesity have lower natriuretic peptide concentrations; the ESC Heart Failure Association guidance says to consider reducing the cut-offs by 50% [ESCNP]"
+       ],
+       "criteria_variants": [
+        {
+         "group": "Untreated people",
+         "criterion": "NT-proBNP below 400 ng/L (47 pmol/L) makes heart failure less likely [NG106]"
+        }
+       ],
+       "sources_6a": [
+        {
+         "ref": "NG106",
+         "title": "NICE NG106, Chronic heart failure",
+         "url": "https://www.nice.org.uk/guidance/ng106/chapter/Recommendations",
+         "accessed": "2026-12-25",
+         "published": "2018-09-12",
+         "updated": "2025-09-03",
+         "date_basis": "page text"
+        },
+        {
+         "ref": "SPBNP",
+         "title": "StatPearls, Natriuretic Peptide B Type Test",
+         "url": "https://ncbi.nlm.nih.gov/books/NBK556136/",
+         "version": "last update 2023-04-23",
+         "published": null,
+         "updated": "2023-04-23",
+         "accessed": "2026-12-25"
+        },
+        {
+         "ref": "ESCNP",
+         "title": "Heart Failure Association of the European Society of Cardiology Practical Guidance on the Use of Natriuretic Peptide Concentrations | European Journal of Heart Failure | Oxford Academic",
+         "url": "https://academic.oup.com/eurjhf/article/21/6/715/8408040",
+         "accessed": "2026-12-26",
+         "published": null,
+         "updated": null,
+         "date_basis": "not found"
+        }
+       ],
+       "evidence_6a": [
+        {
+         "line": "Why it happens: obesity or some treatments can reduce natriuretic peptide levels [NG106]",
+         "url": "https://www.nice.org.uk/guidance/ng106/chapter/Recommendations",
+         "supporting_sentences": [
+          "- obesity, African or African–Caribbean ethnic background, or treatment with the following can reduce levels of serum natriuretic peptides:"
+         ]
+        },
+        {
+         "line": "Distinguish: if heart failure is still suspected, seek specialist advice [NG106]",
+         "url": "https://www.nice.org.uk/guidance/ng106/chapter/Recommendations",
+         "supporting_sentences": [
+          "If there is still concern that the symptoms might be related to heart failure, discuss with a physician with subspeciality training in heart failure."
+         ]
+        },
+        {
+         "line": "Why it happens: people with obesity have lower natriuretic peptide concentrations; the ESC Heart Failure Association guidance says to consider reducing the cut-offs by 50% [ESCNP]",
+         "url": "https://academic.oup.com/eurjhf/article/21/6/715/8408040",
+         "supporting_sentences": [
+          "Obese patients have lower NP concentrations, mandating the use of lower cut-off concentrations (about 50% lower).",
+          "Consider reducing the cut-off levels in obese patients by 50%."
+         ]
+        },
+        {
+         "line": "What it means: when heart failure arises upstream of the left ventricle, such as mitral stenosis or acute mitral regurgitation, natriuretic peptides may at first be low despite severe symptoms [ESCNP]",
+         "url": "https://academic.oup.com/eurjhf/article/21/6/715/8408040",
+         "supporting_sentences": [
+          "When HF is due to a cause upstream from the left ventricle, for example in mitral stenosis or acute mitral regurgitation, NP concentrations may be initially low despite severe symptoms."
+         ]
+        }
+       ]
+      },
+      {
+       "condition": "Other causes of raised natriuretic peptides",
+       "findings": [
+        "Lung, kidney, liver and systemic disease, sepsis, COPD, diabetes, cirrhosis",
+        "What it means: raised natriuretic peptides also occur with lung, kidney, liver and systemic disease, sepsis, COPD, diabetes and cirrhosis [NG106Q]",
+        "Why it happens: for example renal dysfunction, sepsis or anaemia, through increased volume and wall stress [SPBNP]",
+        "Distinguish: raised BNP does not identify the cause of heart failure and can also occur in other cardiac and noncardiac diseases [SPBNP]"
+       ],
+       "criteria_variants": [
+        {
+         "group": "No criterion found",
+         "criterion": "No numeric or formal criterion taken from the passages read. This does not show that none exists; needs a further source."
+        }
+       ],
+       "sources_6a": [
+        {
+         "ref": "NG106Q",
+         "title": "NICE NG106, Chronic heart failure in adults",
+         "url": "https://www.nice.org.uk/guidance/ng106/chapter/Recommendations",
+         "accessed": "2026-12-25",
+         "published": "2018-09-12",
+         "updated": "2025-09-03",
+         "date_basis": "page text"
+        },
+        {
+         "ref": "SPBNP",
+         "title": "StatPearls, Natriuretic Peptide B Type Test",
+         "url": "https://ncbi.nlm.nih.gov/books/NBK556136/",
+         "version": "last update 2023-04-23",
+         "published": null,
+         "updated": "2023-04-23",
+         "accessed": "2026-12-25"
+        }
+       ],
+       "evidence_6a": [
+        {
+         "line": "What it means: raised natriuretic peptides also occur with lung, kidney, liver and systemic disease, sepsis, COPD, diabetes and cirrhosis [NG106Q]",
+         "url": "https://www.nice.org.uk/guidance/ng106/chapter/Recommendations",
+         "supporting_sentences": [
+          "- high levels of serum natriuretic peptides can have causes other than heart failure (for example, pulmonary, renal, liver and systemic pathologies, sepsis, chronic obstructive pulmonary disease, diabetes, or cirrhosis of the liver)."
+         ]
+        },
+        {
+         "line": "Why it happens: for example renal dysfunction, sepsis or anaemia, through increased volume and wall stress [SPBNP]",
+         "url": "https://ncbi.nlm.nih.gov/books/NBK556136/",
+         "supporting_sentences": [
+          "Other situations in which natriuretic peptides are elevated include any disease that increases blood volume and thus wall stress, such as sepsis, anemia, renal dysfunction, Cushing syndrome, hyperaldosteronism, hypertension with left ventricular hypertrophy, and cirrhosis.[49] In healthy individuals, BNP levels vary by age and genetic sex; levels increase with age and are higher on average in females than males.[34]"
+         ]
+        },
+        {
+         "line": "Distinguish: raised BNP does not identify the cause of heart failure and can also occur in other cardiac and noncardiac diseases [SPBNP]",
+         "url": "https://ncbi.nlm.nih.gov/books/NBK556136/",
+         "supporting_sentences": [
+          "Furthermore, while elevated BNP levels are highly sensitive to heart failure, they are not specific to its cause; elevated BNPs may be seen in various cardiac and noncardiac diseases, as previously mentioned."
+         ]
+        }
+       ]
+      },
+      {
+       "condition": "BNP (non-acute, European thresholds)",
+       "findings": [
+        "BNP under 35 pg/mL or NT-proBNP under 125 pg/mL makes heart failure unlikely; differs from NICE NT-proBNP 400",
+        "Diagnosis basis: In the non-acute setting the upper limit of normal is 35 pg/mL for BNP and 125 pg/mL for NT-proBNP, with higher values used in the acute setting [R3N001]",
+        "Distinguish: The low ESC cut-offs of 35 pg/mL for BNP and 125 pg/mL for NT-proBNP favour keeping false-negative results to a minimum [R3N002]",
+        "GAP: threshold numbers not re-checked in this pass."
+       ],
+       "criteria_variants": [
+        {
+         "group": "No criterion found",
+         "criterion": "No numeric or formal criterion taken from the passages read. This does not show that none exists; needs a further source."
+        }
+       ],
+       "sources_6a": [
+        {
+         "ref": "ESCHF",
+         "title": "ESC 2021 heart failure guideline",
+         "url": "https://onlinelibrary.wiley.com/doi/full/10.1002/ejhf.2333",
+         "accessed": "2026-12-25",
+         "published": "2022-01-27",
+         "updated": null,
+         "date_basis": "page text"
+        },
+        {
+         "ref": "SPBNP",
+         "title": "StatPearls, Natriuretic Peptide B Type Test",
+         "url": "https://ncbi.nlm.nih.gov/books/NBK556136/",
+         "version": "last update 2023-04-23",
+         "published": null,
+         "updated": "2023-04-23",
+         "accessed": "2026-12-25"
+        },
+        {
+         "ref": "R3N001",
+         "title": "2016 ESC Guidelines for the diagnosis and treatment of acute and chronic heart failure | European Heart Journal | Oxford Academic",
+         "url": "https://academic.oup.com/eurheartj/article/37/27/2129/1748921?login=false",
+         "accessed": "2026-12-26",
+         "version": null,
+         "published": "2016-05-20",
+         "updated": null
+        },
+        {
+         "ref": "R3N002",
+         "title": "Heart Failure Association of the European Society of Cardiology Practical Guidance on the Use of Natriuretic Peptide Concentrations | European Journal of Heart Failure | Oxford Academic",
+         "url": "https://academic.oup.com/eurjhf/article/21/6/715/8408040",
+         "accessed": "2026-12-26",
+         "version": null,
+         "published": "2019-06-01",
+         "updated": null
+        }
+       ],
+       "evidence_6a": [
+        {
+         "line": "Diagnosis basis: In the non-acute setting the upper limit of normal is 35 pg/mL for BNP and 125 pg/mL for NT-proBNP, with higher values used in the acute setting [R3N001]",
+         "url": "https://academic.oup.com/eurheartj/article/37/27/2129/1748921?login=false",
+         "supporting_sentences": [
+          "The upper limit of normal in the non-acute setting for B-type natriuretic peptide (BNP) is 35 pg/mL and for N-terminal pro-BNP (NT-proBNP) it is 125 pg/mL; in the acute setting, higher values should be used [BNP < 100 pg/mL, NT-proBNP < 300 pg/mL and mid-regional pro A-type natriuretic peptide (MR-proANP) < 120 pmol/L]."
+         ]
+        },
+        {
+         "line": "Distinguish: The low ESC cut-offs of 35 pg/mL for BNP and 125 pg/mL for NT-proBNP favour keeping false-negative results to a minimum [R3N002]",
+         "url": "https://academic.oup.com/eurjhf/article/21/6/715/8408040",
+         "supporting_sentences": [
+          "At present, the European Society of Cardiology (ESC) guidelines recommend a cut-off concentration of 35 and 125 pg/mL for BNP and NT-proBNP respectively, a strategy that favours minimizing false-negative results."
+         ]
+        }
+       ]
+      }
+     ],
+     "sources": [
+      {
+       "ref_id": "NG106",
+       "locator": "1.2.2",
+       "version": "NG106",
+       "published": "2018-09-12",
+       "updated": "2025-09-03",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "NG106",
+       "locator": "1.2.3",
+       "version": "NG106",
+       "published": "2018-09-12",
+       "updated": "2025-09-03",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "NG106",
+       "locator": "1.2.4",
+       "version": "NG106",
+       "published": "2018-09-12",
+       "updated": "2025-09-03",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "NG106",
+       "locator": "1.2.5",
+       "version": "NG106",
+       "published": "2018-09-12",
+       "updated": "2025-09-03",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "NG106",
+       "locator": "1.2.6",
+       "version": "NG106",
+       "published": "2018-09-12",
+       "updated": "2025-09-03",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "chronic-heart-failure:16",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng106/chapter/Recommendations",
+       "supporting_sentences": [
+        "Measure N-terminal pro-B-type natriuretic peptide (NT‑proBNP) in people with suspected heart failure. [2018]",
+        "Because very high levels of NT‑proBNP carry a poor prognosis, refer people with suspected heart failure and an NT‑proBNP level more than 2,000 nanogram per litre (236 picomole per litre) urgently, to have specialist assessment and transthoracic echocardiography within 2 weeks. [2018]",
+        "Refer people with suspected heart failure and an NT‑proBNP level between 400 and 2,000 nanogram per litre (47 to 236 pmol per litre) to have specialist assessment and transthoracic echocardiography within 6 weeks. [2018]",
+        "an NT‑proBNP level of less than 400 nanogram per litre (47 pmol per litre) in an untreated person makes a diagnosis of heart failure less likely",
+        "the level of serum natriuretic peptide does not differentiate between heart failure with preserved, mildly reduced and reduced ejection fraction. [2018, amended 2025]",
+        "Review alternative causes for symptoms of heart failure in people with NT-proBNP levels of less than 400 nanogram per litre. If there is still concern that the symptoms might be related to heart failure, discuss with a physician with subspeciality training in heart failure. [2018]"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Echocardiogram",
+     "link": {
+      "index_6a": 114,
+      "inv_id": "INV:echocardiogram",
+      "condition_match_6a": []
+     },
+     "role": "Cardiac imaging for function, valves and shunts",
+     "diagnosis_basis": "Diagnosis basis: history, examination and tests confirm heart failure. Transthoracic echocardiography excludes important valve disease, assesses left ventricular systolic (and diastolic) function and detects shunts. A historical diagnosis is accepted only when confirmed by cardiac imaging.",
+     "status": "gap",
+     "gap_reason": "6A test 114 has rows for heart failure and valve disease but no echocardiographic result findings. The current package adds cited explanation lines, but none says what an echo shows in heart failure; the valve row marks individual lesions as not sourced.",
+     "findings_6a": [],
+     "sources": [
+      {
+       "ref_id": "NG106",
+       "locator": "1.2.1",
+       "version": "NG106",
+       "published": "2018-09-12",
+       "updated": "2025-09-03",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "NG106",
+       "locator": "1.2.8",
+       "version": "NG106",
+       "published": "2018-09-12",
+       "updated": "2025-09-03",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "NG106",
+       "locator": "1.2.16",
+       "version": "NG106",
+       "published": "2018-09-12",
+       "updated": "2025-09-03",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "chronic-heart-failure:17",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng106/chapter/Recommendations",
+       "supporting_sentences": [
+        "Take a history and perform a clinical examination and tests to confirm the presence of heart failure. [2010]",
+        "Perform transthoracic echocardiography to exclude important valve disease, assess the systolic (and diastolic) function of the left ventricle and detect intracardiac shunts. See the section on referral for echocardiography and specialist assessment in NICE's guideline on heart valve disease. [2003, amended 2018]",
+        "Review the basis for a historical diagnosis of heart failure and manage care in accordance with this guideline only if the diagnosis is confirmed with cardiac imaging. [2003]"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Chest X-ray",
+     "link": {
+      "index_6a": 131,
+      "inv_id": "INV:chest-x-ray",
+      "condition_match_6a": [
+       "Cardiomegaly / heart failure"
+      ]
+     },
+     "role": "Looks for alternative or aggravating causes",
+     "diagnosis_basis": "NG106 lists a chest X-ray among the tests to consider for aggravating factors or other diagnoses. StatPearls uses it to assess pulmonary congestion and heart size.",
+     "status": "linked",
+     "gap_reason": null,
+     "findings_6a": [
+      {
+       "condition": "Cardiomegaly / heart failure",
+       "findings": [
+        "Assess for failure and chamber enlargement",
+        "What it means: cardiomegaly is an umbrella term for conditions that enlarge the heart [CXRSP]",
+        "Why it happens: increased left ventricular volume and pressure cause pulmonary congestion [SPHF]",
+        "Diagnosis basis: Cardiomegaly is diagnosed on imaging, and the history helps find the cause of heart failure symptoms [CXRSP]",
+        "What it means: heart failure is a complex clinical syndrome from any structural or functional impairment of ventricular filling or ejection [SPHF]"
+       ],
+       "criteria_variants": [
+        {
+         "group": "Cardiothoracic ratio",
+         "criterion": "50% or more"
+        }
+       ],
+       "sources_6a": [
+        {
+         "ref": "CXRSP",
+         "title": "StatPearls, Cardiomegaly",
+         "url": "https://www.ncbi.nlm.nih.gov/books/NBK542296/",
+         "accessed": "2026-12-25",
+         "published": null,
+         "updated": "2022-11-20",
+         "date_basis": "page text"
+        },
+        {
+         "ref": "SPHF",
+         "title": "StatPearls, Heart Failure (Congestive Heart Failure)",
+         "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/",
+         "version": "last update 2025-02-26",
+         "published": null,
+         "updated": "2025-02-26",
+         "accessed": "2026-12-25"
+        }
+       ],
+       "evidence_6a": [
+        {
+         "line": "Diagnosis basis: Cardiomegaly is diagnosed on imaging, and the history helps find the cause of heart failure symptoms [CXRSP]",
+         "url": "https://www.ncbi.nlm.nih.gov/books/NBK542296/",
+         "supporting_sentences": [
+          "The diagnosis of cardiomegaly is based on imaging, and history is only helpful in determining the cause of heart failure symptoms, resulting in systemic congestion and impaired organ perfusion."
+         ]
+        },
+        {
+         "line": "What it means: heart failure is a complex clinical syndrome from any structural or functional impairment of ventricular filling or ejection [SPHF]",
+         "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/",
+         "supporting_sentences": [
+          "Heart failure (HF), as defined by the American College of Cardiology (ACC) and the American Heart Association (AHA), is a complex clinical syndrome that results from any structural or functional impairment of ventricular filling or ejection of blood."
+         ]
+        },
+        {
+         "line": "What it means: cardiomegaly is an umbrella term for conditions that enlarge the heart [CXRSP]",
+         "url": "https://www.ncbi.nlm.nih.gov/books/NBK542296/",
+         "supporting_sentences": [
+          "Cardiomegaly is an umbrella designation for various conditions leading to heart enlargement, which usually remains undiagnosed until the symptoms ensue."
+         ]
+        },
+        {
+         "line": "Why it happens: increased left ventricular volume and pressure cause pulmonary congestion [SPHF]",
+         "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/",
+         "supporting_sentences": [
+          "Increased LV volume and pressure cause pulmonary congestion."
+         ]
+        }
+       ]
+      }
+     ],
+     "sources": [
+      {
+       "ref_id": "NG106",
+       "locator": "1.2.12",
+       "version": "NG106",
+       "published": "2018-09-12",
+       "updated": "2025-09-03",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "spHF",
+       "locator": "Evaluation",
+       "version": "last update 2025-02-26",
+       "published": null,
+       "updated": "2025-02-26",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "chronic-heart-failure:18",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng106/chapter/Recommendations",
+       "supporting_sentences": [
+        "Perform an ECG and consider the following tests to evaluate possible aggravating factors or alternative diagnoses:",
+        "chest X-ray"
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/",
+       "supporting_sentences": [
+        "Chest radiographs are used to assess the degree of pulmonary congestion and cardiac contour (to determine the presence of cardiomegaly)."
+       ]
+      }
+     ]
+    },
+    {
+     "name": "12-lead ECG",
+     "link": {
+      "index_6a": 110,
+      "inv_id": "INV:ecg-12-lead",
+      "condition_match_6a": []
+     },
+     "role": "Rhythm, ischaemia and conduction",
+     "diagnosis_basis": "NG106 asks for an ECG to evaluate possible aggravating factors or alternative diagnoses.",
+     "status": "gap",
+     "gap_reason": "The 6A entry has no findings for this condition. It covers ischaemia, rhythm and conduction but nothing labelled heart failure.",
+     "findings_6a": [],
+     "sources": [
+      {
+       "ref_id": "NG106",
+       "locator": "1.2.12",
+       "version": "NG106",
+       "published": "2018-09-12",
+       "updated": "2025-09-03",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "chronic-heart-failure:19",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng106/chapter/Recommendations",
+       "supporting_sentences": [
+        "Perform an ECG and consider the following tests to evaluate possible aggravating factors or alternative diagnoses:"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Urea and electrolytes with creatinine and eGFR",
+     "link": {
+      "index_6a": 22,
+      "inv_id": null,
+      "condition_match_6a": []
+     },
+     "role": "Renal function and electrolytes",
+     "diagnosis_basis": "NG106 lists a renal function profile among tests to consider for aggravating factors or other diagnoses, and asks for renal function to be assessed at clinical review.",
+     "status": "gap",
+     "gap_reason": "The 6A entry has no findings for this condition.",
+     "findings_6a": [],
+     "sources": [
+      {
+       "ref_id": "NG106",
+       "locator": "1.2.12",
+       "version": "NG106",
+       "published": "2018-09-12",
+       "updated": "2025-09-03",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "NG106",
+       "locator": "1.8.1",
+       "version": "NG106",
+       "published": "2018-09-12",
+       "updated": "2025-09-03",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "chronic-heart-failure:20",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng106/chapter/Recommendations",
+       "supporting_sentences": [
+        "Perform an ECG and consider the following tests to evaluate possible aggravating factors or alternative diagnoses:",
+        "renal function profile",
+        "an assessment of renal function"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Thyroid function (TSH, free T4, free T3)",
+     "link": {
+      "index_6a": 52,
+      "inv_id": null,
+      "condition_match_6a": []
+     },
+     "role": "Thyroid function",
+     "diagnosis_basis": "NG106 lists a thyroid function profile among tests to consider for possible aggravating factors or alternative diagnoses.",
+     "status": "gap",
+     "gap_reason": "The 6A entry has no findings for this condition.",
+     "findings_6a": [],
+     "sources": [
+      {
+       "ref_id": "NG106",
+       "locator": "1.2.12",
+       "version": "NG106",
+       "published": "2018-09-12",
+       "updated": "2025-09-03",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "chronic-heart-failure:21",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng106/chapter/Recommendations",
+       "supporting_sentences": [
+        "Perform an ECG and consider the following tests to evaluate possible aggravating factors or alternative diagnoses:",
+        "thyroid function profile"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Liver blood tests",
+     "link": {
+      "index_6a": 24,
+      "inv_id": null,
+      "condition_match_6a": []
+     },
+     "role": "Liver function",
+     "diagnosis_basis": "NG106 lists a liver function profile among tests to consider for possible aggravating factors or alternative diagnoses.",
+     "status": "gap",
+     "gap_reason": "The 6A entry has no findings for this condition.",
+     "findings_6a": [],
+     "sources": [
+      {
+       "ref_id": "NG106",
+       "locator": "1.2.12",
+       "version": "NG106",
+       "published": "2018-09-12",
+       "updated": "2025-09-03",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "chronic-heart-failure:22",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng106/chapter/Recommendations",
+       "supporting_sentences": [
+        "Perform an ECG and consider the following tests to evaluate possible aggravating factors or alternative diagnoses:",
+        "liver function profile"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Full blood count with differential",
+     "link": {
+      "index_6a": 1,
+      "inv_id": null,
+      "condition_match_6a": []
+     },
+     "role": "Full blood count",
+     "diagnosis_basis": "NG106 lists a full blood count among tests for aggravating factors or other diagnoses; it asks for anaemia to be checked in reduced ejection fraction, and for haemoglobin at clinical review.",
+     "status": "gap",
+     "gap_reason": "The 6A entry has no findings for this condition.",
+     "findings_6a": [],
+     "sources": [
+      {
+       "ref_id": "NG106",
+       "locator": "1.2.12",
+       "version": "NG106",
+       "published": "2018-09-12",
+       "updated": "2025-09-03",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "NG106",
+       "locator": "1.4.5",
+       "version": "NG106",
+       "published": "2018-09-12",
+       "updated": "2025-09-03",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "NG106",
+       "locator": "1.8.1",
+       "version": "NG106",
+       "published": "2018-09-12",
+       "updated": "2025-09-03",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "chronic-heart-failure:23",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng106/chapter/Recommendations",
+       "supporting_sentences": [
+        "Perform an ECG and consider the following tests to evaluate possible aggravating factors or alternative diagnoses:",
+        "full blood count",
+        "In people with heart failure with reduced ejection fraction, assess iron status and check for anaemia with all of the following blood tests:",
+        "iron status and haemoglobin measurement."
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Iron studies and ferritin",
+     "link": {
+      "index_6a": 5,
+      "inv_id": null,
+      "condition_match_6a": []
+     },
+     "role": "Iron studies in reduced ejection fraction",
+     "diagnosis_basis": "In reduced ejection fraction NG106 asks for transferrin saturation, serum ferritin and haemoglobin to assess iron status and check for anaemia.",
+     "status": "gap",
+     "gap_reason": "The 6A entry has no findings for this condition.",
+     "findings_6a": [],
+     "sources": [
+      {
+       "ref_id": "NG106",
+       "locator": "1.4.5",
+       "version": "NG106",
+       "published": "2018-09-12",
+       "updated": "2025-09-03",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "chronic-heart-failure:24",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng106/chapter/Recommendations",
+       "supporting_sentences": [
+        "In people with heart failure with reduced ejection fraction, assess iron status and check for anaemia with all of the following blood tests:",
+        "transferrin saturation (TSAT)",
+        "serum ferritin",
+        "haemoglobin. [2025]"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Lipid profile",
+     "link": {
+      "index_6a": 31,
+      "inv_id": null,
+      "condition_match_6a": []
+     },
+     "role": "Lipid profile",
+     "diagnosis_basis": "NG106 lists a lipid profile among tests to consider for possible aggravating factors or alternative diagnoses.",
+     "status": "gap",
+     "gap_reason": "The 6A entry has no findings for this condition.",
+     "findings_6a": [],
+     "sources": [
+      {
+       "ref_id": "NG106",
+       "locator": "1.2.12",
+       "version": "NG106",
+       "published": "2018-09-12",
+       "updated": "2025-09-03",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "chronic-heart-failure:25",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng106/chapter/Recommendations",
+       "supporting_sentences": [
+        "Perform an ECG and consider the following tests to evaluate possible aggravating factors or alternative diagnoses:",
+        "lipid profile"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "HbA1c",
+     "link": {
+      "index_6a": 29,
+      "inv_id": null,
+      "condition_match_6a": []
+     },
+     "role": "HbA1c",
+     "diagnosis_basis": "NG106 lists HbA1c among tests to consider for possible aggravating factors or alternative diagnoses.",
+     "status": "gap",
+     "gap_reason": "The 6A entry has no findings for this condition.",
+     "findings_6a": [],
+     "sources": [
+      {
+       "ref_id": "NG106",
+       "locator": "1.2.12",
+       "version": "NG106",
+       "published": "2018-09-12",
+       "updated": "2025-09-03",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "chronic-heart-failure:26",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng106/chapter/Recommendations",
+       "supporting_sentences": [
+        "Perform an ECG and consider the following tests to evaluate possible aggravating factors or alternative diagnoses:",
+        "glycosylated haemoglobin (HbA1c)"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Urinalysis (dipstick and microscopy)",
+     "link": {
+      "index_6a": 179,
+      "inv_id": null,
+      "condition_match_6a": []
+     },
+     "role": "Urinalysis",
+     "diagnosis_basis": "NG106 lists urinalysis among tests to consider for possible aggravating factors or alternative diagnoses.",
+     "status": "gap",
+     "gap_reason": "The 6A entry has no findings for this condition.",
+     "findings_6a": [],
+     "sources": [
+      {
+       "ref_id": "NG106",
+       "locator": "1.2.12",
+       "version": "NG106",
+       "published": "2018-09-12",
+       "updated": "2025-09-03",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "chronic-heart-failure:27",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng106/chapter/Recommendations",
+       "supporting_sentences": [
+        "Perform an ECG and consider the following tests to evaluate possible aggravating factors or alternative diagnoses:",
+        "urinalysis"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Spirometry with reversibility",
+     "link": {
+      "index_6a": 124,
+      "inv_id": "INV:spirometry-with-reversibility",
+      "condition_match_6a": []
+     },
+     "role": "Spirometry or peak flow",
+     "diagnosis_basis": "NG106 lists peak flow or spirometry among tests to consider for possible aggravating factors or alternative diagnoses.",
+     "status": "gap",
+     "gap_reason": "The 6A entry has no findings for this condition.",
+     "findings_6a": [],
+     "sources": [
+      {
+       "ref_id": "NG106",
+       "locator": "1.2.12",
+       "version": "NG106",
+       "published": "2018-09-12",
+       "updated": "2025-09-03",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "chronic-heart-failure:28",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng106/chapter/Recommendations",
+       "supporting_sentences": [
+        "Perform an ECG and consider the following tests to evaluate possible aggravating factors or alternative diagnoses:",
+        "peak flow or spirometry. [2010, amended 2018]"
+       ]
+      }
+     ]
+    }
+   ],
+   "clinical_scores": [
+    {
+     "name": "NYHA functional classification",
+     "explanation": "Grades patient symptoms. I: no limitation. II: slight limitation, comfortable at rest. III: marked limitation, comfortable at rest. IV: unable to do any physical activity without discomfort, with symptoms at rest.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "NYHA",
+       "locator": "Table 12",
+       "version": "2021 report",
+       "published": "2021-03",
+       "updated": null,
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "chronic-heart-failure:29",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK572289/table/cl4.tab8/",
+       "supporting_sentences": [
+        "| I | No limitation of physical activity. Ordinary physical activity does not cause undue fatigue, palpitation, or dyspnea (shortness of breath). |",
+        "| II | Slight limitation of physical activity. Comfortable at rest. Ordinary physical activity results in fatigue, palpitation, or dyspnea (shortness of breath). |",
+        "| III | Marked limitation of physical activity. Comfortable at rest. Less than ordinary activity causes fatigue, palpitation, or dyspnea. |",
+        "| IV | Unable to carry on any physical activity without discomfort. Symptoms of heart failure at rest. If any physical activity is undertaken, discomfort increases. |"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "ACC/AHA stages A to D",
+     "explanation": "A: at risk, with no symptoms, structural disease or raised markers. B: no signs or symptoms, but structural disease, raised filling pressures or persistently raised cardiac markers. C: current or past symptoms. D: advanced, with refractory symptoms or recurrent admission despite therapy.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "spHF",
+       "locator": "Introduction",
+       "version": "last update 2025-02-26",
+       "published": null,
+       "updated": "2025-02-26",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "chronic-heart-failure:30",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/",
+       "supporting_sentences": [
+        "Stage A: At risk for HF.",
+        "No current or past symptoms, structural heart disease, or evidence of elevated cardiac biomarkers, but risk factors are present.",
+        "Patients have no signs or symptoms of HF but have risk factors and structural heart disease, evidence of elevated filling pressures (by invasive or noninvasive assessment), or persistently elevated cardiomarkers in the absence of other reasons for elevated markers, like chronic kidney disease or myocarditis.",
+        "Stage C: Symptomatic HF.",
+        "Patients with current or past history of HF symptoms.",
+        "Stage D: Advanced HF.",
+        "Patients with refractory symptoms that interfere with daily life or recurrent hospitalization despite targeted guideline-directed medical therapy."
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Ottawa Heart Failure Risk Score",
+     "explanation": "Emergency department score used to determine 14-day mortality risk, hospital readmission and acute coronary syndrome. Components are not reproduced here.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "spHF",
+       "locator": "Prognosis",
+       "version": "last update 2025-02-26",
+       "published": null,
+       "updated": "2025-02-26",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "chronic-heart-failure:31",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/",
+       "supporting_sentences": [
+        "The Ottawa Heart Failure Risk Score is a useful tool for determining prognosis in patients presenting to the emergency department with HF.",
+        "[49] This score is used to determine the 14-day mortality risk, hospital readmission, and acute coronary syndrome to help arrive at safe disposition planning."
+       ]
+      }
+     ]
+    }
+   ],
+   "treatment": {
+    "drugs": [
+     {
+      "name": "Reduced ejection fraction: four medicine classes",
+      "explanation": "Offer an ACE inhibitor, a beta-blocker, a mineralocorticoid receptor antagonist and an SGLT2 inhibitor. Order, timing and titration depend on the person, frailty and preferences.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "NG106",
+        "locator": "1.4.1",
+        "version": "NG106",
+        "published": "2018-09-12",
+        "updated": "2025-09-03",
+        "checked": "2026-12-26"
+       },
+       {
+        "ref_id": "NG106",
+        "locator": "1.7.1",
+        "version": "NG106",
+        "published": "2018-09-12",
+        "updated": "2025-09-03",
+        "checked": "2026-12-26"
+       }
+      ],
+      "review_status": "needs-review",
+      "id": "chronic-heart-failure:40",
+      "evidence": [
+       {
+        "url": "https://www.nice.org.uk/guidance/ng106/chapter/Recommendations",
+        "supporting_sentences": [
+         "Offer an angiotensin-converting enzyme (ACE) inhibitor, a beta-blocker, a mineralocorticoid receptor antagonist (MRA) and a sodium-glucose cotransporter-2 (SGLT2) inhibitor to people with heart failure with reduced ejection fraction. [2025]",
+         "the order and timing for introducing each medicine",
+         "Use the person's medical history and findings from their clinical assessment, their frailty status, prognosis and preferences when deciding:"
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Persisting symptoms: ARNI",
+      "explanation": "If symptoms continue on maximum tolerated doses of all four, consider switching the ACE inhibitor to an angiotensin receptor-neprilysin inhibitor.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "NG106",
+        "locator": "1.4.2",
+        "version": "NG106",
+        "published": "2018-09-12",
+        "updated": "2025-09-03",
+        "checked": "2026-12-26"
+       }
+      ],
+      "review_status": "needs-review",
+      "id": "chronic-heart-failure:41",
+      "evidence": [
+       {
+        "url": "https://www.nice.org.uk/guidance/ng106/chapter/Recommendations",
+        "supporting_sentences": [
+         "For people on the maximum tolerated dose of each of the 4 medicines who continue to have symptoms of heart failure, consider switching the ACE inhibitor to an angiotensin receptor-neprilysin inhibitor (ARNI). [2025]"
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Intolerance alternatives",
+      "explanation": "ACE inhibitor intolerance other than angioedema: ARNI with the other three classes. Angioedema on an ACE inhibitor or ARNI intolerance: beta-blocker, MRA and SGLT2 inhibitor, and consider an ARB.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "NG106",
+        "locator": "1.4.3",
+        "version": "NG106",
+        "published": "2018-09-12",
+        "updated": "2025-09-03",
+        "checked": "2026-12-26"
+       },
+       {
+        "ref_id": "NG106",
+        "locator": "1.4.4",
+        "version": "NG106",
+        "published": "2018-09-12",
+        "updated": "2025-09-03",
+        "checked": "2026-12-26"
+       }
+      ],
+      "review_status": "needs-review",
+      "id": "chronic-heart-failure:42",
+      "evidence": [
+       {
+        "url": "https://www.nice.org.uk/guidance/ng106/chapter/Recommendations",
+        "supporting_sentences": [
+         "For people with heart failure with reduced ejection fraction who have symptoms of intolerance to ACE inhibitors (other than angioedema), offer an ARNI, beta-blocker, MRA and SGLT2 inhibitor. [2025]",
+         "For people with angioedema after taking an ACE inhibitor, or who have symptoms of intolerance to ARNIs:",
+         "offer a beta-blocker, MRA and SGLT2 inhibitor and",
+         "consider an ARB. [2025]"
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Mildly reduced ejection fraction",
+      "explanation": "Consider an ACE inhibitor, beta-blocker, MRA and SGLT2 inhibitor; with ACE inhibitor intolerance, consider an ARB in place of the ACE inhibitor.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "NG106",
+        "locator": "1.5.1-1.5.2",
+        "version": "NG106",
+        "published": "2018-09-12",
+        "updated": "2025-09-03",
+        "checked": "2026-12-25"
+       }
+      ],
+      "review_status": "needs-review",
+      "id": "chronic-heart-failure:43",
+      "evidence": [
+       {
+        "url": "https://www.nice.org.uk/guidance/ng106/chapter/Recommendations",
+        "supporting_sentences": [
+         "Consider an angiotensin-converting enzyme (ACE) inhibitor, a beta-blocker, a mineralocorticoid receptor antagonist (MRA) and a sodium-glucose cotransporter-2 (SGLT2) inhibitor for treating heart failure with mildly reduced ejection fraction."
+        ]
+       },
+       {
+        "url": "https://www.nice.org.uk/guidance/ng106/chapter/Recommendations",
+        "supporting_sentences": [
+         "For people who have symptoms of intolerance to ACE inhibitors, consider an angiotensin-receptor blocker (ARB), a beta-blocker, an MRA and an SGLT2 inhibitor."
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Diuretics for congestion",
+      "explanation": "Used for relief of congestive symptoms and fluid retention, adjusted up and down at the lowest dose that works.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "NG106",
+        "locator": "1.9.1",
+        "version": "NG106",
+        "published": "2018-09-12",
+        "updated": "2025-09-03",
+        "checked": "2026-12-26"
+       }
+      ],
+      "review_status": "needs-review",
+      "id": "chronic-heart-failure:44",
+      "evidence": [
+       {
+        "url": "https://www.nice.org.uk/guidance/ng106/chapter/Recommendations",
+        "supporting_sentences": [
+         "Use diuretics for the relief of congestive symptoms and fluid retention in people with heart failure and titrate (up and down) according to need using the lowest dose required. [2003]"
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Intravenous iron",
+      "explanation": "Consider for reduced ejection fraction with haemoglobin under 150 g per litre and iron deficiency (TSAT under 20% or ferritin under 100 ng per ml).",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "NG106",
+        "locator": "1.4.6",
+        "version": "NG106",
+        "published": "2018-09-12",
+        "updated": "2025-09-03",
+        "checked": "2026-12-25"
+       }
+      ],
+      "review_status": "needs-review",
+      "id": "chronic-heart-failure:45",
+      "evidence": [
+       {
+        "url": "https://www.nice.org.uk/guidance/ng106/chapter/Recommendations",
+        "supporting_sentences": [
+         "Consider iron sucrose, ferric carboxymaltose or ferric derisomaltose for people with heart failure with reduced ejection fraction and haemoglobin of less than 150 g per litre if they have iron deficiency defined as:"
+        ]
+       },
+       {
+        "url": "https://www.nice.org.uk/guidance/ng106/chapter/Recommendations",
+        "supporting_sentences": [
+         "- TSAT of less than 20% or"
+        ]
+       },
+       {
+        "url": "https://www.nice.org.uk/guidance/ng106/chapter/Recommendations",
+        "supporting_sentences": [
+         "- serum ferritin of less than 100 nanogram per ml."
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Caution in kidney impairment",
+      "explanation": "With eGFR 45 ml/min/1.73 m2 or less, consider lower starting doses and smaller steps; below 30, the specialist heart failure team should consider liaising with a renal physician.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "NG106",
+        "locator": "1.6.1",
+        "version": "NG106",
+        "published": "2018-09-12",
+        "updated": "2025-09-03",
+        "checked": "2026-12-26"
+       },
+       {
+        "ref_id": "NG106",
+        "locator": "1.6.2",
+        "version": "NG106",
+        "published": "2018-09-12",
+        "updated": "2025-09-03",
+        "checked": "2026-12-26"
+       }
+      ],
+      "review_status": "needs-review",
+      "id": "chronic-heart-failure:46",
+      "evidence": [
+       {
+        "url": "https://www.nice.org.uk/guidance/ng106/chapter/Recommendations",
+        "supporting_sentences": [
+         "If the person's eGFR is 45 ml per minute per 1.73 m2 or less, consider lower starting doses and smaller dose increments for the medicine combinations covered by recommendations 1.4.1, 1.4.3, 1.4.4, and 1.5.1 to 1.5.7. [2018, amended 2025]",
+         "If the person's eGFR is less than 30 ml per minute per 1.73 m2, the specialist heart failure multidisciplinary team (MDT) should consider liaising with a renal physician. [2018, amended 2025]"
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Mildly reduced ejection fraction",
+      "explanation": "Consider an ACE inhibitor, a beta-blocker, a mineralocorticoid receptor antagonist and an SGLT2 inhibitor. If ACE inhibitors are not tolerated, consider an ARB in place of the ACE inhibitor.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "NG106",
+        "locator": "1.5.1",
+        "version": "NG106",
+        "published": "2018-09-12",
+        "updated": "2025-09-03",
+        "checked": "2026-12-26"
+       },
+       {
+        "ref_id": "NG106",
+        "locator": "1.5.2",
+        "version": "NG106",
+        "published": "2018-09-12",
+        "updated": "2025-09-03",
+        "checked": "2026-12-26"
+       }
+      ],
+      "review_status": "needs-review",
+      "id": "chronic-heart-failure:56",
+      "evidence": [
+       {
+        "url": "https://www.nice.org.uk/guidance/ng106/chapter/Recommendations",
+        "supporting_sentences": [
+         "Consider an angiotensin-converting enzyme (ACE) inhibitor, a beta-blocker, a mineralocorticoid receptor antagonist (MRA) and a sodium-glucose cotransporter-2 (SGLT2) inhibitor for treating heart failure with mildly reduced ejection fraction. See recommendations 1.5.3 and 1.5.4 for relevant technology appraisal guidance. [2025]",
+         "For people who have symptoms of intolerance to ACE inhibitors, consider an angiotensin-receptor blocker (ARB), a beta-blocker, an MRA and an SGLT2 inhibitor. See recommendations 1.5.3 and 1.5.4 for relevant technology appraisal guidance. [2025]"
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Preserved ejection fraction",
+      "explanation": "Consider a mineralocorticoid receptor antagonist and an SGLT2 inhibitor; NICE technology appraisal guidance covers the specific medicines.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "NG106",
+        "locator": "1.5.5",
+        "version": "NG106",
+        "published": "2018-09-12",
+        "updated": "2025-09-03",
+        "checked": "2026-12-26"
+       }
+      ],
+      "review_status": "needs-review",
+      "id": "chronic-heart-failure:57",
+      "evidence": [
+       {
+        "url": "https://www.nice.org.uk/guidance/ng106/chapter/Recommendations",
+        "supporting_sentences": [
+         "Consider an MRA and a sodium-glucose cotransporter-2 (SGLT2) inhibitor for treating heart failure with preserved ejection fraction. See recommendations 1.5.6 and 1.5.7 for relevant technology appraisal guidance. [2025]"
+        ]
+       }
+      ]
+     }
+    ],
+    "procedures": [
+     {
+      "name": "ICD and cardiac resynchronisation therapy",
+      "explanation": "Recommended as options for treating heart failure with reduced ejection fraction; NG106 refers to NICE technology appraisal guidance for the details.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "NG106",
+        "locator": "1.10.3",
+        "version": "NG106",
+        "published": "2018-09-12",
+        "updated": "2025-09-03",
+        "checked": "2026-12-26"
+       }
+      ],
+      "review_status": "needs-review",
+      "id": "chronic-heart-failure:47",
+      "evidence": [
+       {
+        "url": "https://www.nice.org.uk/guidance/ng106/chapter/Recommendations",
+        "supporting_sentences": [
+         "Implantable cardioverter defibrillators and cardiac resynchronisation therapy are recommended as options for treating heart failure with reduced ejection fraction. For full details, see NICE's technology appraisal guidance on implantable cardioverter defibrillators and cardiac resynchronisation therapy (TA314, 2014)."
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Transplant referral",
+      "explanation": "Consider specialist referral for transplantation in people with severe refractory symptoms or refractory cardiogenic shock.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "NG106",
+        "locator": "1.10.2",
+        "version": "NG106",
+        "published": "2018-09-12",
+        "updated": "2025-09-03",
+        "checked": "2026-12-25"
+       }
+      ],
+      "review_status": "needs-review",
+      "id": "chronic-heart-failure:48",
+      "evidence": [
+       {
+        "url": "https://www.nice.org.uk/guidance/ng106/chapter/Recommendations",
+        "supporting_sentences": [
+         "Consider specialist referral for transplantation for people with severe refractory symptoms or refractory cardiogenic shock."
+        ]
+       }
+      ]
+     },
+     {
+      "name": "No routine revascularisation",
+      "explanation": "Do not routinely offer coronary revascularisation in reduced ejection fraction with coronary disease.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "NG106",
+        "locator": "1.10.1",
+        "version": "NG106",
+        "published": "2018-09-12",
+        "updated": "2025-09-03",
+        "checked": "2026-12-26"
+       }
+      ],
+      "review_status": "needs-review",
+      "id": "chronic-heart-failure:49",
+      "evidence": [
+       {
+        "url": "https://www.nice.org.uk/guidance/ng106/chapter/Recommendations",
+        "supporting_sentences": [
+         "Do not routinely offer coronary revascularisation to people with heart failure with reduced ejection fraction and coronary artery disease. [2018]"
+        ]
+       }
+      ]
+     }
+    ],
+    "supportive": [
+     {
+      "name": "Cardiac rehabilitation",
+      "explanation": "Personalised exercise-based programme after assessment, with psychological and educational parts.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "NG106",
+        "locator": "1.11.1",
+        "version": "NG106",
+        "published": "2018-09-12",
+        "updated": "2025-09-03",
+        "checked": "2026-12-26"
+       }
+      ],
+      "review_status": "needs-review",
+      "id": "chronic-heart-failure:50",
+      "evidence": [
+       {
+        "url": "https://www.nice.org.uk/guidance/ng106/chapter/Recommendations",
+        "supporting_sentences": [
+         "Offer people with heart failure a personalised, exercise-based cardiac rehabilitation programme. The programme:",
+         "should be preceded by an assessment to ensure that it is suitable for the person",
+         "should include a psychological and educational component"
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Influenza vaccination",
+      "explanation": "Offer an annual vaccination against influenza to people with any type of heart failure.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "NG106",
+        "locator": "1.9.7",
+        "version": "NG106",
+        "published": "2018-09-12",
+        "updated": "2025-09-03",
+        "checked": "2026-12-25"
+       }
+      ],
+      "review_status": "needs-review",
+      "id": "chronic-heart-failure:51",
+      "evidence": [
+       {
+        "url": "https://www.nice.org.uk/guidance/ng106/chapter/Recommendations",
+        "supporting_sentences": [
+         "### 1.9 Other treatments and advice for all types of heart failure"
+        ]
+       },
+       {
+        "url": "https://www.nice.org.uk/guidance/ng106/chapter/Recommendations",
+        "supporting_sentences": [
+         "Offer people with heart failure an annual vaccination against influenza."
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Salt and fluid advice",
+      "explanation": "No routine restriction. Restrict fluid for dilutional hyponatraemia, reduce high intake, and avoid potassium-containing salt substitutes.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "NG106",
+        "locator": "1.9.10",
+        "version": "NG106",
+        "published": "2018-09-12",
+        "updated": "2025-09-03",
+        "checked": "2026-12-26"
+       },
+       {
+        "ref_id": "NG106",
+        "locator": "1.9.11",
+        "version": "NG106",
+        "published": "2018-09-12",
+        "updated": "2025-09-03",
+        "checked": "2026-12-26"
+       }
+      ],
+      "review_status": "needs-review",
+      "id": "chronic-heart-failure:52",
+      "evidence": [
+       {
+        "url": "https://www.nice.org.uk/guidance/ng106/chapter/Recommendations",
+        "supporting_sentences": [
+         "Do not routinely advise people with heart failure to restrict their sodium or fluid consumption. Ask about salt and fluid consumption and, if needed, advise as follows:",
+         "restricting fluids for people with dilutional hyponatraemia",
+         "reducing intake for people with high levels of salt or fluid consumption.",
+         "Advise people with heart failure to avoid salt substitutes that contain potassium. [2018]"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "complications": [
+    {
+     "name": "Arrhythmia and sudden cardiac death",
+     "explanation": "Arrhythmia and sudden cardiac death are both listed among the complications of heart failure.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "spHF",
+       "locator": "Complications",
+       "version": "last update 2025-02-26",
+       "published": null,
+       "updated": "2025-02-26",
+       "checked": "2026-12-25"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "chronic-heart-failure:32",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/",
+       "supporting_sentences": [
+        "Complications of HF include:"
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/",
+       "supporting_sentences": [
+        "- Arrhythmia and sudden cardiac death"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Thromboembolism",
+     "explanation": "Mural thrombi can form, with a risk of thromboembolism to the brain, kidney, lung or major limb vessels.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "spHF",
+       "locator": "Complications",
+       "version": "last update 2025-02-26",
+       "published": null,
+       "updated": "2025-02-26",
+       "checked": "2026-12-25"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "chronic-heart-failure:33",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/",
+       "supporting_sentences": [
+        "- Mural thrombi and risk of thromboembolism (brain, kidney, lung, major limb vessels)"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Cardiorenal disease and liver dysfunction",
+     "explanation": "Cardiorenal disease and liver dysfunction are both listed among the complications of heart failure.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "spHF",
+       "locator": "Complications",
+       "version": "last update 2025-02-26",
+       "published": null,
+       "updated": "2025-02-26",
+       "checked": "2026-12-25"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "chronic-heart-failure:34",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/",
+       "supporting_sentences": [
+        "Complications of HF include:"
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/",
+       "supporting_sentences": [
+        "- Cardiorenal disease"
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/",
+       "supporting_sentences": [
+        "- Liver dysfunction"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Functional valve regurgitation, cachexia, repeated admission, reduced quality of life",
+     "explanation": "Other listed complications are functional valve regurgitation, cardiac cachexia, repeated hospital admission and reduced quality of life.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "spHF",
+       "locator": "Complications",
+       "version": "last update 2025-02-26",
+       "published": null,
+       "updated": "2025-02-26",
+       "checked": "2026-12-25"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "chronic-heart-failure:35",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/",
+       "supporting_sentences": [
+        "Complications of HF include:"
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/",
+       "supporting_sentences": [
+        "- Functional valvular insufficiencies (eg, functional MR or TR)"
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/",
+       "supporting_sentences": [
+        "- Cardiac cachexia"
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/",
+       "supporting_sentences": [
+        "- Recurrent hospitalizations and nosocomial infection"
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/",
+       "supporting_sentences": [
+        "- Reduced quality of life"
+       ]
+      }
+     ]
+    }
+   ],
+   "prognosis_follow_up": [
+    {
+     "name": "Outlook after admission",
+     "explanation": "StatPearls quotes mortality after hospitalisation for heart failure of about 10% at 30 days, 22% at 1 year and 42% at 5 years, which can exceed 50% in stage D.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "spHF",
+       "locator": "Prognosis",
+       "version": "last update 2025-02-26",
+       "published": null,
+       "updated": "2025-02-26",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "chronic-heart-failure:36",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/",
+       "supporting_sentences": [
+        "The mortality rate following hospitalization for HF is estimated at around 10% at 30 days, 22% at 1 year, and 42% at 5 years.",
+        "This can increase to >50% for patients with stage D HF."
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Talking about prognosis",
+     "explanation": "Discuss it openly, be honest about uncertainty and revisit it as the condition changes.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "NG106",
+       "locator": "1.3.1",
+       "version": "NG106",
+       "published": "2018-09-12",
+       "updated": "2025-09-03",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "chronic-heart-failure:37",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng106/chapter/Recommendations",
+       "supporting_sentences": [
+        "Discuss the person's prognosis in a sensitive, open and honest manner. Be frank about the uncertainty in predicting the course of their heart failure. Revisit this discussion as the person's condition evolves. [2018]"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Monitoring content",
+     "explanation": "Functional capacity, fluid status, rhythm, cognition, nutrition, medicines, renal function, iron status and haemoglobin.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "NG106",
+       "locator": "1.8.1",
+       "version": "NG106",
+       "published": "2018-09-12",
+       "updated": "2025-09-03",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "chronic-heart-failure:38",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng106/chapter/Recommendations",
+       "supporting_sentences": [
+        "a clinical assessment of functional capacity, fluid status, cardiac rhythm (minimum of examining the pulse), cognitive status and nutritional status",
+        "a review of medication, including need for changes and possible side effects",
+        "an assessment of renal function",
+        "iron status and haemoglobin measurement."
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Monitoring frequency",
+     "explanation": "Days to 2 weeks after a change in condition or medicines; at least every 6 months when stable.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "NG106",
+       "locator": "1.8.3",
+       "version": "NG106",
+       "published": "2018-09-12",
+       "updated": "2025-09-03",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "chronic-heart-failure:39",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng106/chapter/Recommendations",
+       "supporting_sentences": [
+        "Determine the frequency of monitoring based on the person's clinical status and the stability of their condition. If the person's clinical condition or medication has changed, use a short timeframe for monitoring (days to every 2 weeks). For stable people with proven heart failure, monitor at least every 6 months. [2003]"
+       ]
+      }
+     ]
+    }
+   ],
+   "gaps": [
+    "ESC 2026 heart failure guideline: CKS (August 2026) cites it; it was not read. The linked 6A BNP entry cites ESC 2021, which needs checking against it.",
+    "Mildly reduced and preserved ejection fraction treatment is now itemised from NG106; the named technology appraisals were not read.",
+    "Causes, complications and prognosis figures rest on StatPearls, not a guideline.",
+    "6A gap: the 6A echocardiogram entry (114) has no result findings for heart failure. 6A is closed and was not changed."
+   ]
+  }
+ ]
+}

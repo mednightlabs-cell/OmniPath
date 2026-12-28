@@ -1,0 +1,1601 @@
+{
+ "schema_version": 1,
+ "graph_schema": "6B-pilot-1",
+ "review_status": "needs-review",
+ "entries": [
+  {
+   "id": "COND:pre-eclampsia",
+   "name": "Pre-eclampsia",
+   "specialty": "Obstetrics and Gynaecology",
+   "population": "Pregnant and postnatal women",
+   "scope": "Pre-eclampsia after 20 weeks, its severe features and eclampsia (NICE NG133). Chronic and gestational hypertension appear as differentials.",
+   "app_condition_ids": [
+    "V44-pre-eclampsia"
+   ],
+   "review_status": "needs-review",
+   "references": [
+    {
+     "ref_id": "NG133",
+     "title": "Hypertension in pregnancy: diagnosis and management",
+     "publisher": "NICE",
+     "version": "NG133",
+     "published": "2019-06-25",
+     "updated": "2023-04-17",
+     "url": "https://www.nice.org.uk/guidance/ng133/resources/hypertension-in-pregnancy-diagnosis-and-management-pdf-66141717671365",
+     "accessed": "2026-12-26"
+    },
+    {
+     "ref_id": "SP-NBK430721",
+     "title": "Thrombotic Thrombocytopenic Purpura",
+     "publisher": "StatPearls (NCBI Bookshelf)",
+     "version": "last update 2023-04-07",
+     "published": null,
+     "updated": "2023-04-07",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK430721/",
+     "accessed": "2026-12-26"
+    },
+    {
+     "ref_id": "SP-NBK430839",
+     "title": "Hypertension In Pregnancy",
+     "publisher": "StatPearls (NCBI Bookshelf)",
+     "version": "last update 2022-10-03",
+     "published": null,
+     "updated": "2022-10-03",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK430839/",
+     "accessed": "2026-12-26"
+    },
+    {
+     "ref_id": "SP-NBK499817",
+     "title": "Lupus Nephritis",
+     "publisher": "StatPearls (NCBI Bookshelf)",
+     "version": "last update 2025-01-16",
+     "published": null,
+     "updated": "2025-01-16",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK499817/",
+     "accessed": "2026-12-26"
+    },
+    {
+     "ref_id": "SP-NBK545315",
+     "title": "Fatty Liver in Pregnancy",
+     "publisher": "StatPearls (NCBI Bookshelf)",
+     "version": "last update 2023-07-04",
+     "published": null,
+     "updated": "2023-07-04",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK545315/",
+     "accessed": "2026-12-26"
+    },
+    {
+     "ref_id": "SP-NBK554392",
+     "title": "Eclampsia",
+     "publisher": "StatPearls (NCBI Bookshelf)",
+     "version": "last update 2024-10-06",
+     "published": null,
+     "updated": "2024-10-06",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK554392/",
+     "accessed": "2026-12-26"
+    },
+    {
+     "ref_id": "SP-NBK570611",
+     "title": "Preeclampsia",
+     "publisher": "StatPearls (NCBI Bookshelf)",
+     "version": "last update 2024-02-25",
+     "published": null,
+     "updated": "2024-02-25",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK570611/",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "causes": [
+    {
+     "name": "Uteroplacental ischaemia",
+     "explanation": "The cause is poorly understood; the main proposed mechanism is uteroplacental ischaemia leading to a widespread vasculopathy.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "SP-NBK570611",
+       "locator": "Etiology",
+       "version": "last update 2024-02-25",
+       "published": null,
+       "updated": "2024-02-25",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK570611/",
+       "supporting_sentences": [
+        "The principal mechanism of disease implicated in the etiology of preeclampsia and eclampsia is uteroplacental ischemia."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK570611/",
+       "supporting_sentences": [
+        "Although there is an extensive understanding of the clinical presentation, diagnostic criteria, and management of preeclampsia currently routinely utilized, the underlying etiology of preeclampsia is poorly understood."
+       ]
+      }
+     ],
+     "id": "pre-eclampsia:01"
+    },
+    {
+     "name": "High-risk factors",
+     "explanation": "Previous hypertensive disease in pregnancy, chronic kidney disease, autoimmune disease, type 1 or 2 diabetes or chronic hypertension.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "NG133",
+       "locator": "1.1.2",
+       "version": "NG133",
+       "published": "2019-06-25",
+       "updated": "2023-04-17",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng133/resources/hypertension-in-pregnancy-diagnosis-and-management-pdf-66141717671365",
+       "supporting_sentences": [
+        "Women at high risk are those with any of the following:"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng133/resources/hypertension-in-pregnancy-diagnosis-and-management-pdf-66141717671365",
+       "supporting_sentences": [
+        "• hypertensive disease during a previous pregnancy"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng133/resources/hypertension-in-pregnancy-diagnosis-and-management-pdf-66141717671365",
+       "supporting_sentences": [
+        "• chronic kidney disease"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng133/resources/hypertension-in-pregnancy-diagnosis-and-management-pdf-66141717671365",
+       "supporting_sentences": [
+        "• autoimmune disease such as systemic lupus erythematosus or antiphospholipid syndrome"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng133/resources/hypertension-in-pregnancy-diagnosis-and-management-pdf-66141717671365",
+       "supporting_sentences": [
+        "• type 1 or type 2 diabetes"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng133/resources/hypertension-in-pregnancy-diagnosis-and-management-pdf-66141717671365",
+       "supporting_sentences": [
+        "• chronic hypertension."
+       ]
+      }
+     ],
+     "id": "pre-eclampsia:02"
+    },
+    {
+     "name": "Moderate-risk factors",
+     "explanation": "First pregnancy, age 40 or over, interval over 10 years, body mass index 35 or more, family history or multi-fetal pregnancy.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "NG133",
+       "locator": "1.1.3",
+       "version": "NG133",
+       "published": "2019-06-25",
+       "updated": "2023-04-17",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng133/resources/hypertension-in-pregnancy-diagnosis-and-management-pdf-66141717671365",
+       "supporting_sentences": [
+        "Factors indicating moderate risk are:"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng133/resources/hypertension-in-pregnancy-diagnosis-and-management-pdf-66141717671365",
+       "supporting_sentences": [
+        "• nulliparity"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng133/resources/hypertension-in-pregnancy-diagnosis-and-management-pdf-66141717671365",
+       "supporting_sentences": [
+        "• age 40 years or older"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng133/resources/hypertension-in-pregnancy-diagnosis-and-management-pdf-66141717671365",
+       "supporting_sentences": [
+        "• pregnancy interval of more than 10 years"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng133/resources/hypertension-in-pregnancy-diagnosis-and-management-pdf-66141717671365",
+       "supporting_sentences": [
+        "• body mass index (BMI) of 35 kg/m2 or more at first visit"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng133/resources/hypertension-in-pregnancy-diagnosis-and-management-pdf-66141717671365",
+       "supporting_sentences": [
+        "• family history of pre-eclampsia"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng133/resources/hypertension-in-pregnancy-diagnosis-and-management-pdf-66141717671365",
+       "supporting_sentences": [
+        "• multi-fetal pregnancy"
+       ]
+      }
+     ],
+     "id": "pre-eclampsia:03"
+    }
+   ],
+   "presentation": [
+    {
+     "name": "Definition: new hypertension with proteinuria or organ dysfunction",
+     "explanation": "New hypertension over 140/90 after 20 weeks with proteinuria, maternal organ dysfunction or uteroplacental dysfunction.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "NG133",
+       "locator": "Terms used in this guideline",
+       "version": "NG133",
+       "published": "2019-06-25",
+       "updated": "2023-04-17",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng133/resources/hypertension-in-pregnancy-diagnosis-and-management-pdf-66141717671365",
+       "supporting_sentences": [
+        "Pre-eclampsia New onset of hypertension (over 140 mmHg systolic or over 90 mmHg diastolic) after 20 weeks of pregnancy and the coexistence of 1 or more of the following new-onset conditions:"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng133/resources/hypertension-in-pregnancy-diagnosis-and-management-pdf-66141717671365",
+       "supporting_sentences": [
+        "• other maternal organ dysfunction:"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng133/resources/hypertension-in-pregnancy-diagnosis-and-management-pdf-66141717671365",
+       "supporting_sentences": [
+        "• uteroplacental dysfunction such as fetal growth restriction, abnormal umbilical artery doppler waveform analysis, or stillbirth."
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng133/resources/hypertension-in-pregnancy-diagnosis-and-management-pdf-66141717671365",
+       "supporting_sentences": [
+        "• proteinuria (urine protein:creatinine ratio of 30 mg/mmol or more or albumin:creatinine ratio of 8 mg/mmol or more, or at least 1 g/litre [2+] on dipstick testing) or"
+       ]
+      }
+     ],
+     "id": "pre-eclampsia:04"
+    },
+    {
+     "name": "Headache and visual disturbance",
+     "explanation": "A new headache not explained otherwise and not eased by medication, sometimes with blurred or flashing vision.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "SP-NBK570611",
+       "locator": "History and Physical",
+       "version": "last update 2024-02-25",
+       "published": null,
+       "updated": "2024-02-25",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "NG133",
+       "locator": "1.1.1",
+       "version": "NG133",
+       "published": "2019-06-25",
+       "updated": "2023-04-17",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK570611/",
+       "supporting_sentences": [
+        "The most common history findings in patients with preeclampsia are patient complaints of a new-onset headache not accountable by any other alternative diagnosis (ie, history of headaches or migraines) that is unresponsive to medication."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK570611/",
+       "supporting_sentences": [
+        "Visual disturbances may accompany this complaint."
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng133/resources/hypertension-in-pregnancy-diagnosis-and-management-pdf-66141717671365",
+       "supporting_sentences": [
+        "• problems with vision, such as blurring or flashing before the eyes"
+       ]
+      }
+     ],
+     "id": "pre-eclampsia:05"
+    },
+    {
+     "name": "Upper abdominal pain, nausea and vomiting",
+     "explanation": "Right upper quadrant or epigastric pain with associated nausea or vomiting may also be reported by the patient.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "SP-NBK570611",
+       "locator": "History and Physical",
+       "version": "last update 2024-02-25",
+       "published": null,
+       "updated": "2024-02-25",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK570611/",
+       "supporting_sentences": [
+        "Patients may also endorse right upper quadrant or epigastric pain with associated nausea or vomiting."
+       ]
+      }
+     ],
+     "id": "pre-eclampsia:06"
+    },
+    {
+     "name": "Swelling and breathlessness",
+     "explanation": "Sudden swelling of face, hands or feet, or breathlessness and swelling worse than the usual pregnancy changes.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "NG133",
+       "locator": "1.1.1",
+       "version": "NG133",
+       "published": "2019-06-25",
+       "updated": "2023-04-17",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "SP-NBK570611",
+       "locator": "History and Physical",
+       "version": "last update 2024-02-25",
+       "published": null,
+       "updated": "2024-02-25",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng133/resources/hypertension-in-pregnancy-diagnosis-and-management-pdf-66141717671365",
+       "supporting_sentences": [
+        "• sudden swelling of the face, hands or feet."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK570611/",
+       "supporting_sentences": [
+        "Shortness of breath and a perceived increase in swelling, both worsening from baseline pregnancy-related symptoms, may also be reported."
+       ]
+      }
+     ],
+     "id": "pre-eclampsia:07"
+    }
+   ],
+   "differentials": [
+    {
+     "name": "Chronic hypertension",
+     "features_of_alternative": "High blood pressure present before pregnancy or found before 20 weeks.",
+     "distinguishing": "Hypertension already present before 20 weeks points to chronic hypertension; pre-eclampsia can still be superimposed on it.",
+     "basis": "synthesis",
+     "sources": [
+      {
+       "ref_id": "SP-NBK430839",
+       "locator": "Introduction",
+       "version": "last update 2022-10-03",
+       "published": null,
+       "updated": "2022-10-03",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "NG133",
+       "locator": "Terms used in this guideline",
+       "version": "NG133",
+       "published": "2019-06-25",
+       "updated": "2023-04-17",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "SP-NBK570611",
+       "locator": "Differential Diagnosis",
+       "version": "last update 2024-02-25",
+       "published": null,
+       "updated": "2024-02-25",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK430839/",
+       "supporting_sentences": [
+        "Hypertensive disorders of pregnancy, including chronic hypertension, with or without superimposed preeclampsia/eclampsia, gestational hypertension, HELLP syndrome, and preeclampsia with or without severe features or eclampsia, present a significant risk of morbidity to both mother and fetus."
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng133/resources/hypertension-in-pregnancy-diagnosis-and-management-pdf-66141717671365",
+       "supporting_sentences": [
+        "Terms used in this guideline Chronic hypertension Hypertension that is present at the booking visit, or before 20 weeks, or if the woman is already taking antihypertensive medication when referred to maternity services."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK570611/",
+       "supporting_sentences": [
+        "The differential diagnosis for preeclampsia may include chronic hypertension, gestational hypertension, antiphospholipid antibody syndrome, thrombotic microangiopathies, lupus, epilepsy or seizure disorder, chronic renal disease, chronic liver disease, or other significant medical conditions (ie, pheochromocytoma or other endocrinopathies)."
+       ]
+      }
+     ],
+     "id": "pre-eclampsia:08"
+    },
+    {
+     "name": "Gestational hypertension",
+     "features_of_alternative": "New hypertension after 20 weeks in someone previously normotensive, without significant proteinuria.",
+     "distinguishing": "Without proteinuria or organ or placental dysfunction it is gestational hypertension rather than pre-eclampsia.",
+     "basis": "synthesis",
+     "sources": [
+      {
+       "ref_id": "NG133",
+       "locator": "Terms used in this guideline",
+       "version": "NG133",
+       "published": "2019-06-25",
+       "updated": "2023-04-17",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "SP-NBK430839",
+       "locator": "Evaluation",
+       "version": "last update 2022-10-03",
+       "published": null,
+       "updated": "2022-10-03",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng133/resources/hypertension-in-pregnancy-diagnosis-and-management-pdf-66141717671365",
+       "supporting_sentences": [
+        "Gestational hypertension New hypertension presenting after 20 weeks of pregnancy without significant proteinuria."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK430839/",
+       "supporting_sentences": [
+        "Gestational hypertension is defined per ACOG guidelines as blood pressure greater than or equal to 140mmHg systolic or 90mmHg diastolic on 2 separate occasions at least 4 hours apart after 20 weeks of pregnancy when previous blood pressure was normal."
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng133/resources/hypertension-in-pregnancy-diagnosis-and-management-pdf-66141717671365",
+       "supporting_sentences": [
+        "Pre-eclampsia New onset of hypertension (over 140 mmHg systolic or over 90 mmHg diastolic) after 20 weeks of pregnancy and the coexistence of 1 or more of the following new-onset conditions:"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng133/resources/hypertension-in-pregnancy-diagnosis-and-management-pdf-66141717671365",
+       "supporting_sentences": [
+        "• other maternal organ dysfunction:"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng133/resources/hypertension-in-pregnancy-diagnosis-and-management-pdf-66141717671365",
+       "supporting_sentences": [
+        "• uteroplacental dysfunction such as fetal growth restriction, abnormal umbilical artery doppler waveform analysis, or stillbirth."
+       ]
+      }
+     ],
+     "id": "pre-eclampsia:09"
+    },
+    {
+     "name": "Acute fatty liver of pregnancy",
+     "features_of_alternative": "Third-trimester nausea, vomiting, anorexia and abdominal pain, then rapid liver failure with jaundice, coagulopathy and confusion.",
+     "distinguishing": "Jaundice, low glucose and coagulopathy favour fatty liver, though hypertension and proteinuria can coexist.",
+     "basis": "synthesis",
+     "sources": [
+      {
+       "ref_id": "SP-NBK545315",
+       "locator": "History and Physical",
+       "version": "last update 2023-07-04",
+       "published": null,
+       "updated": "2023-07-04",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "SP-NBK545315",
+       "locator": "Evaluation",
+       "version": "last update 2023-07-04",
+       "published": null,
+       "updated": "2023-07-04",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK545315/",
+       "supporting_sentences": [
+        "Pregnant women with acute fatty liver of pregnancy present in the third trimester, usually between 30 and 38 weeks of gestation."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK545315/",
+       "supporting_sentences": [
+        "[10] Symptoms include nausea, vomiting, anorexia, and abdominal pain — some patients present with hypertension and proteinuria, usually as a consequence of concurrent HELLP syndrome or pre-eclampsia."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK545315/",
+       "supporting_sentences": [
+        "Acute liver failure; characterized by jaundice, ascites, coagulation disorders, and confusion, develops rapidly and can result in multi-organ failure."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK545315/",
+       "supporting_sentences": [
+        "Other laboratory abnormalities can include elevated serum bilirubin, hypoglycemia, and low platelets."
+       ]
+      }
+     ],
+     "id": "pre-eclampsia:10"
+    },
+    {
+     "name": "Thrombotic thrombocytopenic purpura",
+     "features_of_alternative": "Haemolytic anaemia and thrombocytopenia with fever, kidney and neurological features, caused by low ADAMTS13 activity.",
+     "distinguishing": "Prominent neurological features with haemolysis and low ADAMTS13 activity point to TTP rather than pre-eclampsia or HELLP.",
+     "basis": "synthesis",
+     "sources": [
+      {
+       "ref_id": "SP-NBK430721",
+       "locator": "Continuing Education Activity",
+       "version": "last update 2023-04-07",
+       "published": null,
+       "updated": "2023-04-07",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "SP-NBK430721",
+       "locator": "History and Physical",
+       "version": "last update 2023-04-07",
+       "published": null,
+       "updated": "2023-04-07",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "SP-NBK570611",
+       "locator": "Differential Diagnosis",
+       "version": "last update 2024-02-25",
+       "published": null,
+       "updated": "2024-02-25",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK430721/",
+       "supporting_sentences": [
+        "Thrombotic thrombocytopenic purpura (TTP) is a microangiopathic hemolytic anemia classically characterized by the pentad of fever, hemolytic anemia, thrombocytopenia, and renal and neurologic dysfunction."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK430721/",
+       "supporting_sentences": [
+        "Neurologic symptoms dominate the clinical picture of TTP [18] and include headache, focal neurologic deficits, seizures, confusion, and vertigo."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK430721/",
+       "supporting_sentences": [
+        "TTP results from either a congenital or acquired absence/decrease of the von Willebrand factor-cleaving protease ADAMTS13 (a disintegrin and metalloproteinase with a thrombospondin type 1 motif member 13)."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK570611/",
+       "supporting_sentences": [
+        "The differential diagnosis for preeclampsia may include chronic hypertension, gestational hypertension, antiphospholipid antibody syndrome, thrombotic microangiopathies, lupus, epilepsy or seizure disorder, chronic renal disease, chronic liver disease, or other significant medical conditions (ie, pheochromocytoma or other endocrinopathies)."
+       ]
+      }
+     ],
+     "id": "pre-eclampsia:11"
+    },
+    {
+     "name": "Lupus nephritis",
+     "features_of_alternative": "Features of systemic lupus such as rash, fatigue, arthritis or cytopenias, with foamy urine, hypertension, oedema and blood or casts in urine.",
+     "distinguishing": "Lupus features and red cell casts favour a flare; lupus also raises the risk of pre-eclampsia, so both can be present.",
+     "basis": "synthesis",
+     "sources": [
+      {
+       "ref_id": "SP-NBK499817",
+       "locator": "History and Physical",
+       "version": "last update 2025-01-16",
+       "published": null,
+       "updated": "2025-01-16",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "NG133",
+       "locator": "1.1.2",
+       "version": "NG133",
+       "published": "2019-06-25",
+       "updated": "2023-04-17",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK499817/",
+       "supporting_sentences": [
+        "Patients with lupus nephritis typically exhibit various clinical manifestations of SLE, including malar or discoid rash, fatigue, fever, photosensitivity, serositis, oral ulcers, nonerosive arthritis, seizures, psychosis, or hematologic disorders."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK499817/",
+       "supporting_sentences": [
+        "Some may develop symptoms such as polyuria, nocturia, foamy urine, hypertension, and edema."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK499817/",
+       "supporting_sentences": [
+        "Urinalysis commonly reveals proteinuria, microscopic hematuria, or red blood cell casts, with proteinuria indicating glomerular damage."
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng133/resources/hypertension-in-pregnancy-diagnosis-and-management-pdf-66141717671365",
+       "supporting_sentences": [
+        "• autoimmune disease such as systemic lupus erythematosus or antiphospholipid syndrome"
+       ]
+      }
+     ],
+     "id": "pre-eclampsia:12"
+    }
+   ],
+   "investigations": [
+    {
+     "name": "Urine albumin:creatinine and protein:creatinine ratios",
+     "link": {
+      "index_6a": 43,
+      "inv_id": "INV:urine-protein-ratios",
+      "condition_match_6a": [
+       "Pre-eclampsia"
+      ]
+     },
+     "role": "Quantifies proteinuria",
+     "diagnosis_basis": "Diagnosis basis: protein:creatinine ratio of 30 mg/mmol or more, or albumin:creatinine ratio of 8 mg/mmol or more, counts as significant proteinuria.",
+     "status": "linked",
+     "gap_reason": null,
+     "findings_6a": [
+      {
+       "condition": "Pre-eclampsia",
+       "findings": [
+        "Read with full clinical review; severe headache, vision change, pain below ribs, vomiting or swelling need immediate assessment",
+        "Do not use a first morning void to quantify proteinuria in pregnancy",
+        "What it means: pre-eclampsia is new high blood pressure in pregnancy, usually with protein in the urine, mostly after 20 weeks [SPPREE]",
+        "Why it happens: it might be due to maternal endothelial dysfunction [SPPREE]",
+        "Distinguish: features found before 20 weeks of gestation are defined as pre-existing essential or chronic hypertension [SPPREE]",
+        "Diagnosis basis: new-onset hypertension in pregnancy, usually with proteinuria [SPPREE]",
+        "Diagnosis basis: offer placental growth factor testing to help rule out suspected pre-eclampsia between 20 weeks and 36 weeks 6 days [NG133]"
+       ],
+       "criteria_variants": [
+        {
+         "group": "Pregnancy",
+         "criterion": "Dipstick 1+ or more should be quantified; abnormal at PCR 30 or ACR 8 and over"
+        },
+        {
+         "group": "Pregnancy",
+         "criterion": "Protein:creatinine 0.3 or more, 300 mg in 24 h, or dipstick 2+ if nothing else [SPPREE]"
+        }
+       ],
+       "sources_6a": [
+        {
+         "ref": "NG133",
+         "title": "NICE NG133, Hypertension in pregnancy (updated Apr 2023)",
+         "url": "https://www.nice.org.uk/guidance/ng133/chapter/recommendations",
+         "accessed": "2026-12-25",
+         "published": "2019-06-25",
+         "updated": "2023-04-17",
+         "date_basis": "page text"
+        },
+        {
+         "ref": "NG133Q",
+         "title": "NICE NG133, Hypertension in pregnancy",
+         "url": "https://www.nice.org.uk/guidance/ng133/chapter/recommendations",
+         "accessed": "2026-12-25",
+         "published": "2019-06-25",
+         "updated": "2023-04-17",
+         "date_basis": "page text"
+        },
+        {
+         "ref": "SPPREE",
+         "title": "StatPearls, Preeclampsia",
+         "url": "https://ncbi.nlm.nih.gov/books/NBK570611/",
+         "version": "last update 2024-02-25",
+         "published": null,
+         "updated": "2024-02-25",
+         "accessed": "2026-12-25"
+        }
+       ],
+       "evidence_6a": [
+        {
+         "line": "What it means: pre-eclampsia is new high blood pressure in pregnancy, usually with protein in the urine, mostly after 20 weeks [SPPREE]",
+         "url": "https://ncbi.nlm.nih.gov/books/NBK570611/",
+         "supporting_sentences": [
+          "Preeclampsia, with or without severe features, is a disorder of pregnancy associated with new-onset hypertension, usually with accompanying proteinuria, which occurs most often after 20 weeks of gestation and frequently near term."
+         ]
+        },
+        {
+         "line": "Diagnosis basis: new-onset hypertension in pregnancy, usually with proteinuria [SPPREE]",
+         "url": "https://ncbi.nlm.nih.gov/books/NBK570611/",
+         "supporting_sentences": [
+          "Preeclampsia, with or without severe features, is a disorder of pregnancy associated with new-onset hypertension, usually with accompanying proteinuria, which occurs most often after 20 weeks of gestation and frequently near term."
+         ]
+        },
+        {
+         "line": "Diagnosis basis: offer placental growth factor testing to help rule out suspected pre-eclampsia between 20 weeks and 36 weeks 6 days [NG133]",
+         "url": "https://www.nice.org.uk/guidance/ng133/chapter/recommendations",
+         "supporting_sentences": [
+          "Offer placental growth factor (PLGF)-based testing to help rule out pre-eclampsia in women presenting with suspected pre-eclampsia (for example, with gestational hypertension) between 20 weeks and 36 weeks and 6 days of pregnancy."
+         ]
+        },
+        {
+         "line": "Why it happens: it might be due to maternal endothelial dysfunction [SPPREE]",
+         "url": "https://ncbi.nlm.nih.gov/books/NBK570611/",
+         "supporting_sentences": [
+          "This might be due to maternal endothelial dysfunction."
+         ]
+        },
+        {
+         "line": "Distinguish: features found before 20 weeks of gestation are defined as pre-existing essential or chronic hypertension [SPPREE]",
+         "url": "https://ncbi.nlm.nih.gov/books/NBK570611/",
+         "supporting_sentences": [
+          "Such criteria identified before 20 weeks of gestation would be defined as pre-existing essential hypertension or \"chronic hypertension.\"[3]"
+         ]
+        }
+       ]
+      }
+     ],
+     "sources": [
+      {
+       "ref_id": "NG133",
+       "locator": "Terms used in this guideline",
+       "version": "NG133",
+       "published": "2019-06-25",
+       "updated": "2023-04-17",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng133/resources/hypertension-in-pregnancy-diagnosis-and-management-pdf-66141717671365",
+       "supporting_sentences": [
+        "• proteinuria (urine protein:creatinine ratio of 30 mg/mmol or more or albumin:creatinine ratio of 8 mg/mmol or more, or at least 1 g/litre [2+] on dipstick testing) or"
+       ]
+      }
+     ],
+     "id": "pre-eclampsia:13"
+    },
+    {
+     "name": "Uric acid",
+     "link": {
+      "index_6a": 39,
+      "inv_id": "INV:uric-acid",
+      "condition_match_6a": [
+       "Pre-eclampsia"
+      ]
+     },
+     "role": "Not diagnostic",
+     "diagnosis_basis": "6A records urate as possibly rising early but too non-specific to diagnose; NG133 diagnoses on blood pressure with proteinuria or organ dysfunction.",
+     "status": "linked",
+     "gap_reason": null,
+     "findings_6a": [
+      {
+       "condition": "Pre-eclampsia",
+       "findings": [
+        "May rise early; not specific or sensitive enough to diagnose",
+        "What it means: high urate can be an early feature of pre-eclampsia but is not used diagnostically [NURA]",
+        "Distinguish: hyperuricaemia can be an early feature of pre-eclampsia but has poor specificity and sensitivity and is not used diagnostically [NURA]",
+        "Diagnosis basis: if urine protein:creatinine is 8 mg/mmol or above and pre-eclampsia is still uncertain, consider re-testing on a new sample alongside clinical review [P1-024]"
+       ],
+       "criteria_variants": [
+        {
+         "group": "Pregnancy (pre-eclampsia)",
+         "criterion": "Raised urate can be an early feature but has poor specificity and sensitivity and is not used diagnostically [NURA]"
+        }
+       ],
+       "sources_6a": [
+        {
+         "ref": "NURA",
+         "title": "Newcastle Hospitals Laboratories, Urate serum",
+         "url": "https://laboratories.newcastle-hospitals.nhs.uk/test-directory/urate-serum/",
+         "accessed": "2026-12-25",
+         "published": null,
+         "updated": "2025-11-28",
+         "date_basis": "page text"
+        },
+        {
+         "ref": "P1-024",
+         "title": "Hypertension in pregnancy: diagnosis and management",
+         "url": "https://www.nice.org.uk/guidance/ng133/resources/hypertension-in-pregnancy-diagnosis-and-management-pdf-66141717671365?UNLID=",
+         "accessed": "2026-12-26",
+         "version": null,
+         "published": null,
+         "updated": null,
+         "date_basis": "not found"
+        }
+       ],
+       "evidence_6a": [
+        {
+         "line": "What it means: high urate can be an early feature of pre-eclampsia but is not used diagnostically [NURA]",
+         "url": "https://laboratories.newcastle-hospitals.nhs.uk/test-directory/urate-serum/",
+         "supporting_sentences": [
+          "Pre-eclampsia: Hyperuricaemia can be an early feature of pre-eclampsia but has poor specificity and sensitivity and is not used diagnostically."
+         ]
+        },
+        {
+         "line": "Distinguish: hyperuricaemia can be an early feature of pre-eclampsia but has poor specificity and sensitivity and is not used diagnostically [NURA]",
+         "url": "https://laboratories.newcastle-hospitals.nhs.uk/test-directory/urate-serum/",
+         "supporting_sentences": [
+          "Pre-eclampsia: Hyperuricaemia can be an early feature of pre-eclampsia but has poor specificity and sensitivity and is not used diagnostically."
+         ]
+        },
+        {
+         "line": "Diagnosis basis: if urine protein:creatinine is 8 mg/mmol or above and pre-eclampsia is still uncertain, consider re-testing on a new sample alongside clinical review [P1-024]",
+         "url": "https://www.nice.org.uk/guidance/ng133/resources/hypertension-in-pregnancy-diagnosis-and-management-pdf-66141717671365?UNLID=",
+         "supporting_sentences": [
+          "if the result is 8 mg/mmol or above and there is still uncertainty about the diagnosis of pre-eclampsia, consider re-testing on a new sample, alongside clinical review. [2019]"
+         ]
+        }
+       ]
+      }
+     ],
+     "sources": [
+      {
+       "ref_id": "NG133",
+       "locator": "Terms used in this guideline",
+       "version": "NG133",
+       "published": "2019-06-25",
+       "updated": "2023-04-17",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng133/resources/hypertension-in-pregnancy-diagnosis-and-management-pdf-66141717671365",
+       "supporting_sentences": [
+        "Pre-eclampsia New onset of hypertension (over 140 mmHg systolic or over 90 mmHg diastolic) after 20 weeks of pregnancy and the coexistence of 1 or more of the following new-onset conditions:"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng133/resources/hypertension-in-pregnancy-diagnosis-and-management-pdf-66141717671365",
+       "supporting_sentences": [
+        "• proteinuria (urine protein:creatinine ratio of 30 mg/mmol or more or albumin:creatinine ratio of 8 mg/mmol or more, or at least 1 g/litre [2+] on dipstick testing) or"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng133/resources/hypertension-in-pregnancy-diagnosis-and-management-pdf-66141717671365",
+       "supporting_sentences": [
+        "• other maternal organ dysfunction:"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng133/resources/hypertension-in-pregnancy-diagnosis-and-management-pdf-66141717671365",
+       "supporting_sentences": [
+        "• uteroplacental dysfunction such as fetal growth restriction, abnormal umbilical artery doppler waveform analysis, or stillbirth."
+       ]
+      }
+     ],
+     "id": "pre-eclampsia:14"
+    },
+    {
+     "name": "Full blood count with differential",
+     "link": {
+      "index_6a": 1,
+      "inv_id": null,
+      "condition_match_6a": []
+     },
+     "role": "Platelets and haemolysis",
+     "diagnosis_basis": "A platelet count below 150,000 per microlitre is a haematological complication that supports the diagnosis.",
+     "status": "gap",
+     "gap_reason": "The 6A entry has no findings for this condition.",
+     "findings_6a": [],
+     "sources": [
+      {
+       "ref_id": "NG133",
+       "locator": "Terms used in this guideline",
+       "version": "NG133",
+       "published": "2019-06-25",
+       "updated": "2023-04-17",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng133/resources/hypertension-in-pregnancy-diagnosis-and-management-pdf-66141717671365",
+       "supporting_sentences": [
+        "－ haematological complications such as thrombocytopenia (platelet count below 150,000/microlitre), disseminated intravascular coagulation or haemolysis"
+       ]
+      }
+     ],
+     "id": "pre-eclampsia:15"
+    },
+    {
+     "name": "Urea and electrolytes with creatinine and eGFR",
+     "link": {
+      "index_6a": 22,
+      "inv_id": null,
+      "condition_match_6a": []
+     },
+     "role": "Renal involvement",
+     "diagnosis_basis": "Creatinine of 90 micromol per litre or more indicates renal insufficiency.",
+     "status": "gap",
+     "gap_reason": "The 6A entry has no findings for this condition.",
+     "findings_6a": [],
+     "sources": [
+      {
+       "ref_id": "NG133",
+       "locator": "Terms used in this guideline",
+       "version": "NG133",
+       "published": "2019-06-25",
+       "updated": "2023-04-17",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng133/resources/hypertension-in-pregnancy-diagnosis-and-management-pdf-66141717671365",
+       "supporting_sentences": [
+        "－ renal insufficiency (creatinine 90 micromol/litre or more, 1.02 mg/100 ml or more)"
+       ]
+      }
+     ],
+     "id": "pre-eclampsia:16"
+    },
+    {
+     "name": "Liver blood tests",
+     "link": {
+      "index_6a": 24,
+      "inv_id": null,
+      "condition_match_6a": []
+     },
+     "role": "Liver involvement",
+     "diagnosis_basis": "Raised transaminases over 40 IU per litre, with or without upper abdominal pain, indicate liver involvement.",
+     "status": "gap",
+     "gap_reason": "The 6A entry has no findings for this condition.",
+     "findings_6a": [],
+     "sources": [
+      {
+       "ref_id": "NG133",
+       "locator": "Terms used in this guideline",
+       "version": "NG133",
+       "published": "2019-06-25",
+       "updated": "2023-04-17",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng133/resources/hypertension-in-pregnancy-diagnosis-and-management-pdf-66141717671365",
+       "supporting_sentences": [
+        "－ liver involvement (elevated transaminases [alanine aminotransferase or aspartate aminotransferase over 40 IU/litre] with or without right upper quadrant or epigastric abdominal pain)"
+       ]
+      }
+     ],
+     "id": "pre-eclampsia:17"
+    },
+    {
+     "name": "Ultrasound: obstetric",
+     "link": {
+      "index_6a": 137,
+      "inv_id": null,
+      "condition_match_6a": []
+     },
+     "role": "Fetal growth and placental function",
+     "diagnosis_basis": "Carry out ultrasound assessment of the fetus at diagnosis and, if normal, repeat it every 2 weeks.",
+     "status": "gap",
+     "gap_reason": "The 6A entry has no findings for this condition.",
+     "findings_6a": [],
+     "sources": [
+      {
+       "ref_id": "NG133",
+       "locator": "Table 2 (rec 1.5.5)",
+       "version": "NG133",
+       "published": "2019-06-25",
+       "updated": "2023-04-17",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng133/resources/hypertension-in-pregnancy-diagnosis-and-management-pdf-66141717671365",
+       "supporting_sentences": [
+        "Carry out ultrasound assessment of the fetus at diagnosis and, if normal, repeat every 2 weeks Carry out a cardiotocography (CTG) at diagnosis and then only if clinically indicated (For advice, see the section on fetal monitoring)"
+       ]
+      }
+     ],
+     "id": "pre-eclampsia:18"
+    },
+    {
+     "name": "Cardiotocography (CTG)",
+     "link": {
+      "index_6a": 186,
+      "inv_id": "INV:cardiotocography",
+      "condition_match_6a": []
+     },
+     "role": "Fetal wellbeing when indicated",
+     "diagnosis_basis": "NG133 asks for cardiotocography at diagnosis of pre-eclampsia and then only if clinically indicated.",
+     "status": "gap",
+     "gap_reason": "The 6A entry has no findings for this condition. It has trace features only.",
+     "findings_6a": [],
+     "sources": [
+      {
+       "ref_id": "NG133",
+       "locator": "Table 2 (rec 1.5.5)",
+       "version": "NG133",
+       "published": "2019-06-25",
+       "updated": "2023-04-17",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng133/resources/hypertension-in-pregnancy-diagnosis-and-management-pdf-66141717671365",
+       "supporting_sentences": [
+        "Carry out ultrasound assessment of the fetus at diagnosis and, if normal, repeat every 2 weeks Carry out a cardiotocography (CTG) at diagnosis and then only if clinically indicated (For advice, see the section on fetal monitoring)"
+       ]
+      }
+     ],
+     "id": "pre-eclampsia:19"
+    }
+   ],
+   "clinical_scores": [
+    {
+     "name": "fullPIERS and PREP-S risk prediction",
+     "explanation": "Validated models help decide place of care and thresholds; PREP-S applies only up to 34 weeks and neither predicts outcomes for the baby.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "NG133",
+       "locator": "1.5.3",
+       "version": "NG133",
+       "published": "2019-06-25",
+       "updated": "2023-04-17",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "NG133",
+       "locator": "1.5.4",
+       "version": "NG133",
+       "published": "2019-06-25",
+       "updated": "2023-04-17",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng133/resources/hypertension-in-pregnancy-diagnosis-and-management-pdf-66141717671365",
+       "supporting_sentences": [
+        "Consider using either the fullPIERS or PREP-S validated risk prediction models to help guide decisions about the most appropriate place of care (such as the need for in utero transfer) and thresholds for intervention."
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng133/resources/hypertension-in-pregnancy-diagnosis-and-management-pdf-66141717671365",
+       "supporting_sentences": [
+        "• PREP-S is intended for use only up to 34 weeks of pregnancy"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng133/resources/hypertension-in-pregnancy-diagnosis-and-management-pdf-66141717671365",
+       "supporting_sentences": [
+        "• fullPIERS and PREP‑S models do not predict outcomes for babies."
+       ]
+      }
+     ],
+     "id": "pre-eclampsia:20"
+    }
+   ],
+   "treatment": {
+    "drugs": [
+     {
+      "name": "Aspirin prophylaxis for those at risk",
+      "explanation": "From 12 weeks until birth for anyone with a high-risk factor or more than one moderate-risk factor.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "NG133",
+        "locator": "1.1.2",
+        "version": "NG133",
+        "published": "2019-06-25",
+        "updated": "2023-04-17",
+        "checked": "2026-12-26"
+       },
+       {
+        "ref_id": "NG133",
+        "locator": "1.1.3",
+        "version": "NG133",
+        "published": "2019-06-25",
+        "updated": "2023-04-17",
+        "checked": "2026-12-26"
+       }
+      ],
+      "review_status": "needs-review",
+      "evidence": [
+       {
+        "url": "https://www.nice.org.uk/guidance/ng133/resources/hypertension-in-pregnancy-diagnosis-and-management-pdf-66141717671365",
+        "supporting_sentences": [
+         "Advise pregnant women at high risk of pre-eclampsia to take 75 mg to 150 mg of aspirin daily from 12 weeks until the birth of the baby."
+        ]
+       },
+       {
+        "url": "https://www.nice.org.uk/guidance/ng133/resources/hypertension-in-pregnancy-diagnosis-and-management-pdf-66141717671365",
+        "supporting_sentences": [
+         "Advise pregnant women with more than 1 moderate risk factor for pre-eclampsia to take 75 mg to 150 mg of aspirin daily from 12 weeks until the birth of the baby."
+        ]
+       }
+      ],
+      "id": "pre-eclampsia:27"
+     },
+     {
+      "name": "Antihypertensives",
+      "explanation": "Offer labetalol first, then nifedipine, then methyldopa if neither suits, aiming for 135/85 or lower.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "NG133",
+        "locator": "1.5.6",
+        "version": "NG133",
+        "published": "2019-06-25",
+        "updated": "2023-04-17",
+        "checked": "2026-12-26"
+       },
+       {
+        "ref_id": "NG133",
+        "locator": "Table 2 (rec 1.5.5)",
+        "version": "NG133",
+        "published": "2019-06-25",
+        "updated": "2023-04-17",
+        "checked": "2026-12-26"
+       }
+      ],
+      "review_status": "needs-review",
+      "evidence": [
+       {
+        "url": "https://www.nice.org.uk/guidance/ng133/resources/hypertension-in-pregnancy-diagnosis-and-management-pdf-66141717671365",
+        "supporting_sentences": [
+         "Offer labetalol to treat hypertension in pregnant women with pre-eclampsia."
+        ]
+       },
+       {
+        "url": "https://www.nice.org.uk/guidance/ng133/resources/hypertension-in-pregnancy-diagnosis-and-management-pdf-66141717671365",
+        "supporting_sentences": [
+         "Offer nifedipine for women in whom labetalol is not suitable, and methyldopa if labetalol or nifedipine are not suitable."
+        ]
+       },
+       {
+        "url": "https://www.nice.org.uk/guidance/ng133/resources/hypertension-in-pregnancy-diagnosis-and-management-pdf-66141717671365",
+        "supporting_sentences": [
+         "Aim for BP of 135/85 mmHg or less"
+        ]
+       }
+      ],
+      "id": "pre-eclampsia:28"
+     },
+     {
+      "name": "Magnesium sulfate",
+      "explanation": "In critical care, give it for severe disease with a current or past eclamptic fit; consider it in severe pre-eclampsia if birth is planned within 24 hours.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "NG133",
+        "locator": "1.8.1",
+        "version": "NG133",
+        "published": "2019-06-25",
+        "updated": "2023-04-17",
+        "checked": "2026-12-26"
+       },
+       {
+        "ref_id": "NG133",
+        "locator": "1.8.2",
+        "version": "NG133",
+        "published": "2019-06-25",
+        "updated": "2023-04-17",
+        "checked": "2026-12-26"
+       },
+       {
+        "ref_id": "SP-NBK554392",
+        "locator": "Continuing Education Activity",
+        "version": "last update 2024-10-06",
+        "published": null,
+        "updated": "2024-10-06",
+        "checked": "2026-12-26"
+       }
+      ],
+      "review_status": "needs-review",
+      "evidence": [
+       {
+        "url": "https://www.nice.org.uk/guidance/ng133/resources/hypertension-in-pregnancy-diagnosis-and-management-pdf-66141717671365",
+        "supporting_sentences": [
+         "If a woman in a critical care setting who has severe hypertension or severe preeclampsia has or previously had an eclamptic fit, give intravenous magnesium sulfate."
+        ]
+       },
+       {
+        "url": "https://www.nice.org.uk/guidance/ng133/resources/hypertension-in-pregnancy-diagnosis-and-management-pdf-66141717671365",
+        "supporting_sentences": [
+         "Consider giving intravenous magnesium sulfate to women with severe preeclampsia who are in a critical care setting if birth is planned within 24 hours."
+        ]
+       },
+       {
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK554392/",
+        "supporting_sentences": [
+         "Immediate management, including seizure control with magnesium sulfate and timely delivery, is critical to preventing maternal and fetal complications."
+        ]
+       }
+      ],
+      "id": "pre-eclampsia:29"
+     }
+    ],
+    "procedures": [
+     {
+      "name": "Planned birth and timing",
+      "explanation": "Agree thresholds for birth before 37 weeks and involve a senior obstetrician in timing decisions.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "NG133",
+        "locator": "1.5.7",
+        "version": "NG133",
+        "published": "2019-06-25",
+        "updated": "2023-04-17",
+        "checked": "2026-12-26"
+       },
+       {
+        "ref_id": "NG133",
+        "locator": "1.5.8",
+        "version": "NG133",
+        "published": "2019-06-25",
+        "updated": "2023-04-17",
+        "checked": "2026-12-26"
+       }
+      ],
+      "review_status": "needs-review",
+      "evidence": [
+       {
+        "url": "https://www.nice.org.uk/guidance/ng133/resources/hypertension-in-pregnancy-diagnosis-and-management-pdf-66141717671365",
+        "supporting_sentences": [
+         "Record maternal and fetal thresholds for planned early birth before 37 weeks in women with pre-eclampsia."
+        ]
+       },
+       {
+        "url": "https://www.nice.org.uk/guidance/ng133/resources/hypertension-in-pregnancy-diagnosis-and-management-pdf-66141717671365",
+        "supporting_sentences": [
+         "Involve a senior obstetrician in any decisions on timing of birth for women with pre-eclampsia."
+        ]
+       }
+      ],
+      "id": "pre-eclampsia:30"
+     },
+     {
+      "name": "Corticosteroids before preterm birth",
+      "explanation": "If early birth is planned for preterm disease, offer antenatal corticosteroids and magnesium sulfate where indicated.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "NG133",
+        "locator": "1.5.11",
+        "version": "NG133",
+        "published": "2019-06-25",
+        "updated": "2023-04-17",
+        "checked": "2026-12-26"
+       }
+      ],
+      "review_status": "needs-review",
+      "evidence": [
+       {
+        "url": "https://www.nice.org.uk/guidance/ng133/resources/hypertension-in-pregnancy-diagnosis-and-management-pdf-66141717671365",
+        "supporting_sentences": [
+         "Offer intravenous magnesium sulfate and a course of antenatal corticosteroids if indicated, if early birth is planned for women with preterm pre-eclampsia, in line with the NICE guideline on preterm labour and birth."
+        ]
+       }
+      ],
+      "id": "pre-eclampsia:31"
+     }
+    ],
+    "supportive": [
+     {
+      "name": "Specialist assessment and admission",
+      "explanation": "A clinician trained in hypertensive pregnancy does the assessment and offers admission if there is concern for the mother or baby.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "NG133",
+        "locator": "1.5.1",
+        "version": "NG133",
+        "published": "2019-06-25",
+        "updated": "2023-04-17",
+        "checked": "2026-12-26"
+       },
+       {
+        "ref_id": "NG133",
+        "locator": "1.5.2",
+        "version": "NG133",
+        "published": "2019-06-25",
+        "updated": "2023-04-17",
+        "checked": "2026-12-26"
+       }
+      ],
+      "review_status": "needs-review",
+      "evidence": [
+       {
+        "url": "https://www.nice.org.uk/guidance/ng133/resources/hypertension-in-pregnancy-diagnosis-and-management-pdf-66141717671365",
+        "supporting_sentences": [
+         "Assessment of women with pre-eclampsia should be performed by a healthcare professional trained in the management of hypertensive disorders of pregnancy."
+        ]
+       },
+       {
+        "url": "https://www.nice.org.uk/guidance/ng133/resources/hypertension-in-pregnancy-diagnosis-and-management-pdf-66141717671365",
+        "supporting_sentences": [
+         "with pre-eclampsia, and offer admission to hospital for surveillance and any interventions needed if there are concerns for the wellbeing of the woman or baby."
+        ]
+       }
+      ],
+      "id": "pre-eclampsia:32"
+     },
+     {
+      "name": "Blood monitoring",
+      "explanation": "Check full blood count, liver and renal function twice a week in pre-eclampsia, and 3 times a week with severe hypertension.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "NG133",
+        "locator": "Table 2 (rec 1.5.5)",
+        "version": "NG133",
+        "published": "2019-06-25",
+        "updated": "2023-04-17",
+        "checked": "2026-12-26"
+       }
+      ],
+      "review_status": "needs-review",
+      "evidence": [
+       {
+        "url": "https://www.nice.org.uk/guidance/ng133/resources/hypertension-in-pregnancy-diagnosis-and-management-pdf-66141717671365",
+        "supporting_sentences": [
+         "Measure full blood count, liver function and renal function twice a week"
+        ]
+       },
+       {
+        "url": "https://www.nice.org.uk/guidance/ng133/resources/hypertension-in-pregnancy-diagnosis-and-management-pdf-66141717671365",
+        "supporting_sentences": [
+         "Measure full blood count, liver function and renal function 3 times a week"
+        ]
+       }
+      ],
+      "id": "pre-eclampsia:33"
+     }
+    ]
+   },
+   "complications": [
+    {
+     "name": "Eclampsia",
+     "explanation": "New seizures without another neurological cause, with early signs that include severe headache and visual disturbance.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "SP-NBK554392",
+       "locator": "Continuing Education Activity",
+       "version": "last update 2024-10-06",
+       "published": null,
+       "updated": "2024-10-06",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK554392/",
+       "supporting_sentences": [
+        "Eclampsia is a life-threatening complication of hypertensive disorders in pregnancy, characterized by the sudden onset of seizures in the absence of other neurological causes."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK554392/",
+       "supporting_sentences": [
+        "- Identify the early signs and symptoms of eclampsia, including new-onset seizures, severe headaches, and visual disturbances."
+       ]
+      }
+     ],
+     "id": "pre-eclampsia:21"
+    },
+    {
+     "name": "HELLP, stroke and organ injury",
+     "explanation": "Delayed delivery in late preterm pre-eclampsia raises the risk of severe hypertension, HELLP syndrome, pulmonary oedema, stroke, lung, kidney and retinal injury or heart attack.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "SP-NBK570611",
+       "locator": "Complications",
+       "version": "last update 2024-02-25",
+       "published": null,
+       "updated": "2024-02-25",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK570611/",
+       "supporting_sentences": [
+        "Delayed delivery of the fetus in preeclamptic patients in the late preterm period increases the risk of severe hypertension, with severe consequences such as eclampsia, HELLP syndrome, pulmonary edema, myocardial infarction, acute respiratory distress syndrome, stroke, renal and retinal injury, and fetal complications including fetal growth restrictions, placental abruption, or fetal or maternal death."
+       ]
+      }
+     ],
+     "id": "pre-eclampsia:22"
+    },
+    {
+     "name": "Fetal complications and death",
+     "explanation": "Delayed delivery in late preterm pre-eclampsia can bring fetal growth restriction, placental abruption, and fetal or maternal death.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "SP-NBK570611",
+       "locator": "Complications",
+       "version": "last update 2024-02-25",
+       "published": null,
+       "updated": "2024-02-25",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK570611/",
+       "supporting_sentences": [
+        "Delayed delivery of the fetus in preeclamptic patients in the late preterm period increases the risk of severe hypertension, with severe consequences such as eclampsia, HELLP syndrome, pulmonary edema, myocardial infarction, acute respiratory distress syndrome, stroke, renal and retinal injury, and fetal complications including fetal growth restrictions, placental abruption, or fetal or maternal death."
+       ]
+      }
+     ],
+     "id": "pre-eclampsia:23"
+    }
+   ],
+   "prognosis_follow_up": [
+    {
+     "name": "Recurrence",
+     "explanation": "About 1 in 5 women with a hypertensive disorder of pregnancy have one again in a later pregnancy.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "NG133",
+       "locator": "1.10.1",
+       "version": "NG133",
+       "published": "2019-06-25",
+       "updated": "2023-04-17",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng133/resources/hypertension-in-pregnancy-diagnosis-and-management-pdf-66141717671365",
+       "supporting_sentences": [
+        "Advise women with hypertensive disorders of pregnancy that the overall risk of recurrence in future pregnancies is approximately 1 in 5 (see table 5)."
+       ]
+      }
+     ],
+     "id": "pre-eclampsia:24"
+    },
+    {
+     "name": "Later cardiovascular disease",
+     "explanation": "A hypertensive disorder of pregnancy is linked with later hypertension and cardiovascular disease.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "NG133",
+       "locator": "1.10.2",
+       "version": "NG133",
+       "published": "2019-06-25",
+       "updated": "2023-04-17",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng133/resources/hypertension-in-pregnancy-diagnosis-and-management-pdf-66141717671365",
+       "supporting_sentences": [
+        "Advise women who have had a hypertensive disorder of pregnancy that this is associated with an increased risk of hypertension and cardiovascular disease in later life (see table 6)."
+       ]
+      }
+     ],
+     "id": "pre-eclampsia:25"
+    },
+    {
+     "name": "Postnatal review",
+     "explanation": "Review 6 to 8 weeks after birth with a urine test; persisting proteinuria needs a kidney function review at 3 months.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "NG133",
+       "locator": "1.5.22",
+       "version": "NG133",
+       "published": "2019-06-25",
+       "updated": "2023-04-17",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "NG133",
+       "locator": "1.5.25",
+       "version": "NG133",
+       "published": "2019-06-25",
+       "updated": "2023-04-17",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "NG133",
+       "locator": "1.5.26",
+       "version": "NG133",
+       "published": "2019-06-25",
+       "updated": "2023-04-17",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng133/resources/hypertension-in-pregnancy-diagnosis-and-management-pdf-66141717671365",
+       "supporting_sentences": [
+        "Offer all women who have had pre-eclampsia a medical review with their GP or specialist 6 to 8 weeks after the birth."
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng133/resources/hypertension-in-pregnancy-diagnosis-and-management-pdf-66141717671365",
+       "supporting_sentences": [
+        "In women with pre-eclampsia who have given birth, carry out a urinary reagent-"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng133/resources/hypertension-in-pregnancy-diagnosis-and-management-pdf-66141717671365",
+       "supporting_sentences": [
+        "Offer women who had pre-eclampsia and still have proteinuria (1+ or more) at 6 to 8 weeks after the birth, a further review with their GP or specialist at 3 months after the birth to assess kidney function."
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng133/resources/hypertension-in-pregnancy-diagnosis-and-management-pdf-66141717671365",
+       "supporting_sentences": [
+        "strip test 6 to 8 weeks after the birth."
+       ]
+      }
+     ],
+     "id": "pre-eclampsia:26"
+    }
+   ],
+   "gaps": [
+    "Placental growth factor (PlGF) testing, offered by NG133 to help rule out pre-eclampsia, has no 6A entry.",
+    "No 6A findings for this condition on full blood count, urea and electrolytes, liver blood tests, obstetric ultrasound or CTG.",
+    "Antihypertensive and magnesium sulfate doses are left to the guideline.",
+    "Differentials listed by StatPearls but not given entries: antiphospholipid syndrome, epilepsy, chronic renal disease, chronic liver disease, phaeochromocytoma and other endocrine causes."
+   ]
+  }
+ ]
+}
