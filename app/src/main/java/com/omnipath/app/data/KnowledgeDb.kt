@@ -497,9 +497,22 @@ class KnowledgeDb private constructor(private val db: SQLiteDatabase) {
         fun sql(): String = if (clauses.isEmpty()) "1 = 1" else clauses.joinToString(" AND ")
     }
 
+    /**
+     * Restrict to [ids] without one giant IN list: chunked OR-IN groups of at most
+     * [ID_CHUNK] placeholders each (the same 500 cap the batched reads elsewhere in
+     * this file use), so no single IN list grows with the set. The groups are
+     * parenthesised as one clause, keeping the surrounding AND semantics.
+     */
+    private fun addIdFilter(where: Where, ids: Collection<String>) {
+        if (ids.isEmpty()) return
+        val clause = ids.chunked(ID_CHUNK)
+            .joinToString(" OR ") { "e.id IN (${placeholders(it.size)})" }
+        where.add("($clause)", *ids.toTypedArray())
+    }
+
     private fun addFilters(where: Where, spec: BrowseSpec) {
         if (spec.types.isNotEmpty()) where.add("e.type IN (${placeholders(spec.types.size)})", *spec.types.toTypedArray())
-        if (spec.entityIds.isNotEmpty()) where.add("e.id IN (${placeholders(spec.entityIds.size)})", *spec.entityIds.toTypedArray())
+        addIdFilter(where, spec.entityIds)
         addTextFilter(where, normalize(spec.text), if (spec.deep) "organism_fts" else "entity_fts")
         spec.system?.let {
             where.add("(e.system = ? OR e.id IN (SELECT entity_id FROM facet WHERE kind = 'system' AND value = ?))", it, it)
@@ -525,11 +538,25 @@ class KnowledgeDb private constructor(private val db: SQLiteDatabase) {
             }
         }
         spec.classId?.let { classId ->
-            // A class contains its subclasses' drugs too: membership is the descendant closure
-            // (see classIndex), so browsing a class and the count on its chip always agree.
-            val drugIds = classIndex.drugsByClass[classId].orEmpty()
-            if (drugIds.isEmpty()) where.add("1 = 0")
-            else where.add("e.id IN (${placeholders(drugIds.size)})", *drugIds.toTypedArray())
+            // A class contains its subclasses' drugs too: membership is the descendant
+            // closure. Expand it in SQL with a recursive CTE over the MEMBER_OF edges
+            // (one bound variable) instead of binding every drug id of the closure as
+            // its own placeholder. UNION dedups the class set, so a cycle in the class
+            // graph terminates, matching classIndex's visited-set closure; an unknown
+            // or empty class yields no rows, as the old empty-set branch did.
+            where.add(
+                "e.id IN (" +
+                    "WITH RECURSIVE cls(id) AS (" +
+                    "SELECT ? " +
+                    "UNION " +
+                    "SELECT l.src FROM link l JOIN cls ON l.dst = cls.id " +
+                    "WHERE l.rel = 'MEMBER_OF' AND l.src LIKE 'CLS:%'" +
+                    ") " +
+                    "SELECT m.src FROM link m JOIN cls ON m.dst = cls.id " +
+                    "WHERE m.rel = 'MEMBER_OF' AND m.src LIKE 'DRG:%'" +
+                    ")",
+                classId
+            )
         }
         spec.filters.forEach { (kind, values) ->
             if (values.isEmpty()) return@forEach
@@ -897,6 +924,9 @@ class KnowledgeDb private constructor(private val db: SQLiteDatabase) {
         // unbounded FTS/LIKE clause on every debounced keystroke.
         private const val MAX_QUERY_WORDS = 12
         private const val MIN_SUBSTRING_WORD = 3
+        // Largest single IN list addIdFilter builds; matches the take(500) caps on
+        // the batched reads in this file.
+        private const val ID_CHUNK = 500
         // Organism profiles are large JSON trees; 24 covers a browsing session while keeping
         // the retained memory in the low tens of megabytes instead of ~10 MB+ per 64 entries.
         private const val DOC_CACHE_SIZE = 24
