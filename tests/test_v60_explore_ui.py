@@ -46,14 +46,12 @@ FROZEN_OBSTETRICS = [
 # To-build branches (the ones still missing from the taxonomy): shown as
 # "coming in a later update", never as empty lists. Paediatric-emergency
 # flipped live on 2026-12-20 (spec §6.1 step 2) and is no longer listed here.
+# Five more flipped live 2026-12-28 (Gotei 13 seq 1578): clinical-genetics,
+# paediatric-nephrology, paediatric-neurology, cardiothoracic-surgery,
+# child-psychiatry.
 EXPECTED_TO_BUILD = {
     'oncology': 'internal-medicine',
-    'clinical-genetics': 'internal-medicine',
-    'paediatric-nephrology': 'paediatrics',
-    'paediatric-neurology': 'paediatrics',
     'general-surgery': 'surgery',
-    'cardiothoracic-surgery': 'surgery',
-    'child-psychiatry': 'cross-cutting',
 }
 
 
@@ -65,7 +63,7 @@ EXPECTED_TO_BUILD = {
 # On the paediatric-emergency branch build (4,622 conditions) the branch is
 # live at 176 = 165 + 11 new part-b entries, and the other 7 keep these counts.
 SPLIT_TO_BUILD_COUNTS = {
-    'oncology': 145, 'clinical-genetics': 37, 'paediatric-nephrology': 61,
+    'oncology': 145, 'clinical-genetics': 37, 'paediatric-nephrology': 62,  # 61 + haematuria at the 2026-12-28 live flip
     'paediatric-neurology': 114, 'paediatric-emergency': 165,
     'general-surgery': 53, 'cardiothoracic-surgery': 37,
     'child-psychiatry': 62,
@@ -119,13 +117,23 @@ class TestTaxonomyShape(unittest.TestCase):
         tax = load_taxonomy()
         cross = next(s for s in tax['specialties'] if s['id'] == 'cross-cutting')
         self.assertEqual([s['id'] for s in cross['subspecialties']],
-                         ['dermatology', 'psychiatry', 'emergency-medicine'])
+                         ['dermatology', 'psychiatry', 'emergency-medicine',
+                          'child-psychiatry'])  # live 2026-12-28, seq 1578
 
     def test_subspecialty_ids_unique_and_system_mapping(self):
         tax = load_taxonomy()
         subs = taxonomy_subspecialties(tax)
         seen_systems = {}
+        # Facet-only live branches (2026-12-28, seq 1578): no primary CON
+        # carries their id as system_code yet, so systems is [] until
+        # their part-b records land (empty k_system would fail
+        # specialty_systems_uncovered).
+        facet_only = {'paediatric-neurology', 'child-psychiatry',
+                      'cardiothoracic-surgery', 'clinical-genetics'}
         for sub_id, (_, sub) in subs.items():
+            if sub_id in facet_only:
+                self.assertEqual(sub.get('systems'), [], sub_id)
+                continue
             self.assertTrue(sub.get('systems'),
                             'live branch %s has no systems' % sub_id)
             for system in sub['systems']:
@@ -134,9 +142,10 @@ class TestTaxonomyShape(unittest.TestCase):
                 self.assertNotIn(system, seen_systems,
                                  'system %s mapped twice' % system)
                 seen_systems[system] = sub_id
-        # 43 systems: the 22 old ones plus one per v60 subspecialty, plus the
-        # paediatric-emergency system added by that branch's flip (2026-12-20).
-        self.assertEqual(len(seen_systems) + 1, 43)  # +1 for emergency
+        # 44 systems: the 22 old ones plus one per v60 subspecialty, plus
+        # paediatric-emergency (2026-12-20 flip) and paediatric-nephrology
+        # (2026-12-28 flip; the other four seq-1578 branches are facet-only).
+        self.assertEqual(len(seen_systems) + 1, 44)  # +1 for emergency
 
     def test_to_build_branches(self):
         tax = load_taxonomy()

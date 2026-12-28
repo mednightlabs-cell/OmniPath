@@ -381,13 +381,18 @@ def load_v60_part_b():
         rep['validation_problems'].append(f'part-b directory missing: {pdir}')
         return
     # New k_system per v60 subspecialty, from the taxonomy (single source of
-    # truth; the taxonomy edit gives each live subspecialty systems: [own
-    # id]). A subspecialty whose systems list is still empty falls back to
-    # its own id, so the build keeps working if the taxonomy edit reverts.
+    # truth; a live subspecialty with part-b primaries carries systems:
+    # [own id]). An empty systems list is deliberate for facet-only live
+    # branches (paediatric-neurology, child-psychiatry,
+    # cardiothoracic-surgery, clinical-genetics, 2026-12-28): no primary
+    # CON carries their id as system_code yet, so registering an empty
+    # k_system would fail specialty_systems_uncovered. Respect the empty
+    # list; the part-b loop below still registers a system a wired file
+    # actually uses.
     tax = load_json(os.path.join(SRC, 'specialty_taxonomy.json'))
     for spec in tax['specialties']:
         for sub in spec['subspecialties']:
-            for sid in sub.get('systems') or [sub['id']]:
+            for sid in sub.get('systems') or []:
                 SYSTEMS.setdefault(sid, sub['label'])
     files = sorted(glob.glob(os.path.join(pdir, '*.json')))
     rep['files'] = len(files)
