@@ -376,9 +376,12 @@ APPENDIX_B_EXCEPTIONS = {
 # Expected branch sizes (entity counts, twin ids where shared) — §3.4.
 # paediatric-emergency grows 165 -> 176 when it flips live (2026-12-20):
 # 165 existing + 11 new part-b entries (10 primary + haematuria cross-tag).
+# paediatric-nephrology 61 -> 62 at its 2026-12-28 live flip (Gotei 13
+# seq 1578): haematuria, already in part-b with that primary branch, joins
+# the facet count once the branch is live (see apply_tagging).
 RULE_BRANCH_EXPECTED_SIZES = {'paediatric-emergency': 176,
                               'paediatric-neurology': 114,
-                              'paediatric-nephrology': 61,
+                              'paediatric-nephrology': 62,
                               'child-psychiatry': 62}
 
 
