@@ -28,7 +28,7 @@ jobs:
       - run: gradle --no-daemon :app:assembleDebug
       - name: Run emulator smoke test
         uses: reactivecircus/android-emulator-runner@v2
-with:
+        with:
           emulator-boot-timeout: 600
           api-level: 34
           target: google_apis
