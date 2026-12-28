@@ -413,7 +413,7 @@ internal fun MainActivity.renderEntity(keepScroll: Boolean) {
 }
 
 /** All queries and zlib inflations for one entity page, off the main thread. */
-private fun MainActivity.loadEntityPageData(k: KnowledgeDb, id: String): EntityPageData? {
+private fun MainActivity.loadEntityPageData(k: KnowledgeRepository, id: String): EntityPageData? {
     val e = k.entity(id) ?: return null
     val crumbNames = navStack.dropLast(1).map { sid -> k.entity(sid)?.name ?: sid }
     val persps = k.perspectives(id)
@@ -934,7 +934,7 @@ internal fun MainActivity.showEntityMenu(anchor: View, e: KnowledgeDb.Entity) {
     popup.show()
 }
 
-internal fun MainActivity.entityPlainText(k: KnowledgeDb, e: KnowledgeDb.Entity): String = buildString {
+internal fun MainActivity.entityPlainText(k: KnowledgeRepository, e: KnowledgeDb.Entity): String = buildString {
     append(e.name).append('\n')
     append(typeLabel(e.type))
     if (e.subtitle.isNotBlank()) append(" · ").append(e.subtitle)

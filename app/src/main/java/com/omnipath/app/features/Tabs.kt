@@ -620,13 +620,13 @@ internal fun MainActivity.runDifferential(debounce: Boolean) {
 private class SymptomDoc(val row: KnowledgeDb.Row, val name: String, val tags: String, val summary: String, val clinical: String)
 private class SymptomResult(val rows: List<KnowledgeDb.Row>, val matchedAll: Boolean, val best: Int)
 
-@Volatile private var symptomIndex: Pair<KnowledgeDb, List<SymptomDoc>>? = null
+@Volatile private var symptomIndex: Pair<KnowledgeRepository, List<SymptomDoc>>? = null
 
 /** British/American spellings meet in the middle (dyspnoea/dyspnea, oedema/edema, anaemia/anemia). */
 private fun symptomNorm(value: String): String = value.lowercase(Locale.ROOT).replace("oe", "e").replace("ae", "e")
 
 /** Every condition is lower-cased and indexed once; later searches only run precompiled patterns over it. */
-private fun symptomDocs(db: KnowledgeDb): List<SymptomDoc> {
+private fun symptomDocs(db: KnowledgeRepository): List<SymptomDoc> {
     symptomIndex?.takeIf { it.first === db }?.let { return it.second }
     val docs = db.browse(KnowledgeDb.BrowseSpec(listOf("CON")), 5000, 0).map { r ->
         SymptomDoc(r, symptomNorm(r.name), symptomNorm(r.tags), symptomNorm(r.summary), symptomNorm(db.clinicalFeatures(r.id).joinToString(" | ")))
@@ -645,7 +645,7 @@ private fun symptomPattern(term: String): Regex? {
  * Conditions whose clinical features, name, tags or summary mention the symptoms (word-start match).
  * Conditions matching every symptom come first; if none do, the best partial tier is shown instead of an empty list.
  */
-private fun differentialRows(db: KnowledgeDb, terms: List<String>): SymptomResult {
+private fun differentialRows(db: KnowledgeRepository, terms: List<String>): SymptomResult {
     val patterns = terms.mapNotNull { symptomPattern(it) }
     if (patterns.isEmpty()) return SymptomResult(emptyList(), false, 0)
     class Scored(val row: KnowledgeDb.Row, val score: Int, val matched: Int)

@@ -62,7 +62,7 @@ internal class PathModel(
  * shipped steps (findings, dosing, provenance, attributes) and the names of referenced entities.
  * Blocking: call it from a background thread. Without a [store] there is no local layer.
  */
-internal fun loadPathModel(k: KnowledgeDb, store: PathStore?, e: KnowledgeDb.Entity): PathModel {
+internal fun loadPathModel(k: KnowledgeRepository, store: PathStore?, e: KnowledgeDb.Entity): PathModel {
     val shipped = k.pathSteps(e.id)
     val local = store?.localSteps(e.id) ?: emptyList()
     // Batched: one IN query for referenced names and two for drug formulations,
