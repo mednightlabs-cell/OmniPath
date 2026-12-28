@@ -11,12 +11,19 @@ import org.json.JSONObject
  * [KnowledgeDb] so UI/feature code can depend on the interface instead
  * of the concrete SQLite-backed class.
  *
- * Additive only: no behaviour change. Wiring step (next slice, for
- * Soi Fon QA): make KnowledgeDb implement this interface (add
- * `override` to the mirrored methods) and type MainActivity's db
- * holder as KnowledgeRepository. No clinical content change.
+ * Wired (v61, Yamamoto Goti 13 seq 1423): [KnowledgeDb] implements
+ * this interface and the holder ([com.omnipath.app.core.AppData.knowledge],
+ * MainActivity.knowledge()/knowledgeOrToast()) is typed as
+ * KnowledgeRepository, so UI/feature code depends on the interface
+ * instead of the concrete SQLite-backed class. The interface is
+ * public (not internal) because its implementor and holders
+ * (KnowledgeDb, AppData, PathStore) are public; an internal
+ * supertype/parameter type would not compile there. Default argument
+ * values live here only (Kotlin forbids them on overrides); callers
+ * through the interface keep the same defaults. No behaviour or
+ * clinical content change.
  */
-internal interface KnowledgeRepository {
+interface KnowledgeRepository {
     fun entity(id: String): KnowledgeDb.Entity?
     fun entityNames(ids: Collection<String>): Map<String, String>
     fun formulationSections(ids: Collection<String>): Map<String, List<Pair<String, String>>>
@@ -33,6 +40,7 @@ internal interface KnowledgeRepository {
     fun counterpart(id: String): KnowledgeDb.Related?
     fun expandTwins(ids: Set<String>): Set<String>
     fun emergencyIds(age: String, systemIds: Set<String>, subsystem: String?): Set<String>
+    val interactionCoverage: KnowledgeDb.InteractionCoverage
     fun classParents(drugId: String): List<KnowledgeDb.NamedRef>
     fun classLabels(drugIds: Collection<String>): Map<String, List<String>>
     fun mentionLinkedDrugs(drugId: String, limit: Int = 200): List<KnowledgeDb.NamedRef>

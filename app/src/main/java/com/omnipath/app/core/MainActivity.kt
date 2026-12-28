@@ -849,7 +849,7 @@ class MainActivity : AppCompatActivity() {
      * so the two lists load fully on the first page and there is nothing to page in
      * (see loadMoreCards). A to-build branch has no topics and loads nothing.
      */
-    internal fun loadSpecialtyBranchItems(db: KnowledgeDb): Pair<List<HomeItem>, Int> {
+    internal fun loadSpecialtyBranchItems(db: KnowledgeRepository): Pair<List<HomeItem>, Int> {
         if (isSpecialtyComingBranch()) return Pair(emptyList(), 0)
         val base = browseSpec()
         val items = ArrayList<HomeItem>()
@@ -931,14 +931,14 @@ class MainActivity : AppCompatActivity() {
     }
 
     /** One page of home cards; organism rows are paired with their full profile so they keep the classic organism card. */
-    internal fun loadHomePage(db: KnowledgeDb, spec: KnowledgeDb.BrowseSpec, offset: Int): List<HomeItem> {
+    internal fun loadHomePage(db: KnowledgeRepository, spec: KnowledgeDb.BrowseSpec, offset: Int): List<HomeItem> {
         val rows = db.browse(spec, HOME_PAGE_SIZE, offset)
         val docs = db.organismDocs(rows.filter { it.type == "ORG" }.map { it.id })
         return rows.map { HomeItem(docs[it.id], it) }
     }
 
     /** First home/search page plus its total, from one browse query (no separate count). */
-    internal fun loadHomePageWithCount(db: KnowledgeDb, spec: KnowledgeDb.BrowseSpec): Pair<List<HomeItem>, Int> {
+    internal fun loadHomePageWithCount(db: KnowledgeRepository, spec: KnowledgeDb.BrowseSpec): Pair<List<HomeItem>, Int> {
         val (rows, total) = db.browseWithCount(spec, HOME_PAGE_SIZE, 0)
         val docs = db.organismDocs(rows.filter { it.type == "ORG" }.map { it.id })
         return rows.map { HomeItem(docs[it.id], it) } to total
@@ -1188,10 +1188,10 @@ class MainActivity : AppCompatActivity() {
     // pathRerender above stays the reload path for edits (move/delete/save).
     internal var pathToggleRerender: () -> Unit = { pathRerender() }
 
-    internal fun knowledge(): KnowledgeDb? = appData.knowledge
+    internal fun knowledge(): KnowledgeRepository? = appData.knowledge
 
     /** The knowledge database, or null after telling the user it is unavailable. */
-    internal fun knowledgeOrToast(): KnowledgeDb? = knowledge() ?: run { toast("The knowledge database is not available."); null }
+    internal fun knowledgeOrToast(): KnowledgeRepository? = knowledge() ?: run { toast("The knowledge database is not available."); null }
 
     /** Writable care-path store (paths.db); opened with the assets on the background thread. */
     internal fun paths(): PathStore? = if (::appData.isInitialized) appData.paths else null

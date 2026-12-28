@@ -274,7 +274,7 @@ class PathStore private constructor(private val db: SQLiteDatabase) {
      * care-path trees (tools/carepath.py), and [ensureDraft] keeps the local layer empty while
      * shipped rows exist, so this rarely runs.
      */
-    fun deriveDraft(k: KnowledgeDb, entityId: String): List<DraftStep> {
+    fun deriveDraft(k: KnowledgeRepository, entityId: String): List<DraftStep> {
         val phases = mutableListOf<DraftStep>()
         val orgs = k.related(entityId, "CAUSED_BY", 8)
         if (orgs.isNotEmpty()) {
@@ -304,14 +304,14 @@ class PathStore private constructor(private val db: SQLiteDatabase) {
      * Creates the draft for [entityId] unless rows already exist locally or shipped rows are
      * present (the shipped tree replaces the need for a thin local derivation).
      */
-    fun ensureDraft(k: KnowledgeDb, entityId: String) {
+    fun ensureDraft(k: KnowledgeRepository, entityId: String) {
         if (hasAny(entityId)) return
         if (k.pathSteps(entityId).isNotEmpty()) return
         replaceDraft(k, entityId)
     }
 
     /** Replaces all local rows of the condition with a freshly derived draft (user rows are lost). */
-    fun replaceDraft(k: KnowledgeDb, entityId: String) {
+    fun replaceDraft(k: KnowledgeRepository, entityId: String) {
         val draft = deriveDraft(k, entityId)
         val now = System.currentTimeMillis() / 1000
         db.beginTransaction()

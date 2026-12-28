@@ -21,7 +21,7 @@ import org.json.JSONObject
  */
 class AppData private constructor(
     val vocab: JSONObject,
-    val knowledge: KnowledgeDb?,
+    val knowledge: KnowledgeRepository?,
     val paths: PathStore?,
     /** The parsed specialty taxonomy (v60 Explore). Empty when the asset is missing or malformed. */
     val specialtyTaxonomy: SpecialtyTaxonomy

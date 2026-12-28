@@ -36,7 +36,7 @@ internal const val CONTENT_UNAVAILABLE =
  * Section text is read from per-entity packs (see [TextPack]); care paths (path_* views) are read by the timeline layer. All queries are safe to
  * run on a background thread.
  */
-class KnowledgeDb private constructor(private val db: SQLiteDatabase) {
+class KnowledgeDb private constructor(private val db: SQLiteDatabase) : KnowledgeRepository {
 
     data class Entity(val id: String, val type: String, val name: String, val subtitle: String, val system: String, val summary: String)
     data class Perspective(val key: String, val label: String)
@@ -104,12 +104,12 @@ class KnowledgeDb private constructor(private val db: SQLiteDatabase) {
 
     // ───────────── single entity ─────────────
 
-    fun entity(id: String): Entity? = query(
+    override fun entity(id: String): Entity? = query(
         "SELECT id, type, name, subtitle, system, summary FROM entity WHERE id = ?", listOf(id)
     ) { c -> Entity(str(c, 0), str(c, 1), str(c, 2), str(c, 3), str(c, 4), str(c, 5)) }.firstOrNull()
 
     /** Names for many entities in one query (care-path referenced entities). */
-    fun entityNames(ids: Collection<String>): Map<String, String> {
+    override fun entityNames(ids: Collection<String>): Map<String, String> {
         val distinct = ids.distinct()
         if (distinct.isEmpty()) return emptyMap()
         return query(
@@ -122,7 +122,7 @@ class KnowledgeDb private constructor(private val db: SQLiteDatabase) {
      * instead of unpacking every section of every drug on a care path. Only the
      * headings [parseDrugFormulations] reads are returned, in source order.
      */
-    fun formulationSections(ids: Collection<String>): Map<String, List<Pair<String, String>>> {
+    override fun formulationSections(ids: Collection<String>): Map<String, List<Pair<String, String>>> {
         val distinct = ids.distinct()
         if (distinct.isEmpty()) return emptyMap()
         val packs = query(
@@ -142,14 +142,14 @@ class KnowledgeDb private constructor(private val db: SQLiteDatabase) {
         }.groupBy({ it.first }, { it.second })
     }
 
-    fun perspectives(id: String): List<Perspective> = query(
+    override fun perspectives(id: String): List<Perspective> = query(
         "SELECT key, label FROM perspective WHERE entity_id = ? ORDER BY ord", listOf(id)
     ) { c -> Perspective(str(c, 0), str(c, 1)) }
 
-    fun sections(id: String, perspective: String): List<Section> = loadSections(id, perspective)
+    override fun sections(id: String, perspective: String): List<Section> = loadSections(id, perspective)
 
     /** All sections of an entity, ordered by perspective and source order. */
-    fun allSections(id: String): List<Section> = loadSections(id, null)
+    override fun allSections(id: String): List<Section> = loadSections(id, null)
 
     /**
      * The one place section text is read. Since schema v11 the text lives in one packed, dictionary-
@@ -181,7 +181,7 @@ class KnowledgeDb private constructor(private val db: SQLiteDatabase) {
      * Structured references packed for the end of a detail page. These are existing
      * source tags/locators only; no bibliographic detail is invented.
      */
-    fun entityReferences(id: String): List<String> {
+    override fun entityReferences(id: String): List<String> {
         val refs = LinkedHashSet<String>()
         runCatching {
             query(
@@ -204,7 +204,7 @@ class KnowledgeDb private constructor(private val db: SQLiteDatabase) {
     }
 
     /** Severity and timing of a condition (facet kinds written from data-src/condition_profile.txt); empty for concepts. */
-    fun profile(id: String): Map<String, String> = query(
+    override fun profile(id: String): Map<String, String> = query(
         "SELECT kind, value FROM facet WHERE entity_id = ? AND kind IN ('severity','onset','urgency','course','window')", listOf(id)
     ) { c -> str(c, 0) to str(c, 1) }.toMap()
 
@@ -215,10 +215,10 @@ class KnowledgeDb private constructor(private val db: SQLiteDatabase) {
     private val docCache = LruCache<String, JSONObject>(DOC_CACHE_SIZE)
 
     /** The full profile of an organism by entity id ("ORG:…"), or null if unknown. */
-    fun organismDoc(entityId: String): JSONObject? = organismDocs(listOf(entityId))[entityId]
+    override fun organismDoc(entityId: String): JSONObject? = organismDocs(listOf(entityId))[entityId]
 
     /** Profiles for several organisms in one query. Ids that are not organisms are ignored. */
-    fun organismDocs(entityIds: List<String>): Map<String, JSONObject> {
+    override fun organismDocs(entityIds: List<String>): Map<String, JSONObject> {
         if (entityIds.isEmpty()) return emptyMap()
         val found = mutableMapOf<String, JSONObject>()
         val missing = mutableListOf<String>()
@@ -236,11 +236,11 @@ class KnowledgeDb private constructor(private val db: SQLiteDatabase) {
     }
 
     /** Relations present for an entity as (relation, count). */
-    fun relationCounts(id: String): Map<String, Int> =
+    override fun relationCounts(id: String): Map<String, Int> =
         query("SELECT rel, COUNT(*) FROM link WHERE src = ? GROUP BY rel", listOf(id)) { c -> str(c, 0) to c.getInt(1) }.toMap()
 
     /** Linked entities for one relation. Structured/indication-based links sort before plain text mentions. */
-    fun related(id: String, rel: String, limit: Int): List<Related> = query(
+    override fun related(id: String, rel: String, limit: Int): List<Related> = query(
         "SELECT e.id, e.name, e.type, x.how FROM link x JOIN entity e ON e.id = x.dst " +
             "WHERE x.src = ? AND x.rel = ? " +
             "ORDER BY CASE x.how WHEN 'structured' THEN 0 WHEN 'indication' THEN 1 ELSE 2 END, e.name_norm LIMIT $limit",
@@ -253,7 +253,7 @@ class KnowledgeDb private constructor(private val db: SQLiteDatabase) {
      * Never infer age from the entity id: 550 paediatric-only entities keep bare ids
      * and only the paediatric twin carries the `-paediatric` suffix.
      */
-    fun ageFacetValues(id: String): List<String> = query(
+    override fun ageFacetValues(id: String): List<String> = query(
         "SELECT value FROM facet WHERE entity_id = ? AND kind = 'age'", listOf(id)
     ) { c -> str(c, 0) }
 
@@ -267,7 +267,7 @@ class KnowledgeDb private constructor(private val db: SQLiteDatabase) {
      * Edges the loader marked as counterpart links sort first; other same-name MENTIONS
      * targets only match when they also carry the opposite single age facet.
      */
-    fun counterpart(id: String): Related? {
+    override fun counterpart(id: String): Related? {
         val age = ageFacetValues(id).firstOrNull() ?: return null
         val otherAge = if (age.equals("Paediatric", ignoreCase = true)) "Adult" else "Paediatric"
         return query(
@@ -291,7 +291,7 @@ class KnowledgeDb private constructor(private val db: SQLiteDatabase) {
      * expansion, but expanding them is a no-op, so this is safe to apply to a
      * merged set.
      */
-    fun expandTwins(ids: Set<String>): Set<String> {
+    override fun expandTwins(ids: Set<String>): Set<String> {
         val out = ids.toMutableSet()
         for (id in ids) {
             counterpart(id)?.let { out.add(it.id) }
@@ -301,7 +301,7 @@ class KnowledgeDb private constructor(private val db: SQLiteDatabase) {
 
     /** Merged Emergency field ids for [age] (see mergedEmergencyConditionIds),
      * twin-expanded so the curated emergencies survive the age filter. */
-    fun emergencyIds(age: String, systemIds: Set<String>, subsystem: String?): Set<String> =
+    override fun emergencyIds(age: String, systemIds: Set<String>, subsystem: String?): Set<String> =
         expandTwins(mergedEmergencyConditionIds(age, systemIds, subsystem))
 
     // ───────────── v43: drug interaction reads ─────────────
@@ -319,14 +319,14 @@ class KnowledgeDb private constructor(private val db: SQLiteDatabase) {
     )
 
     /** Class parents of a drug (MEMBER_OF → CLS), alphabetical. Empty for a drug with no class. */
-    fun classParents(drugId: String): List<NamedRef> = query(
+    override fun classParents(drugId: String): List<NamedRef> = query(
         "SELECT DISTINCT e.id, e.name FROM link x JOIN entity e ON e.id = x.dst " +
             "WHERE x.src = ? AND x.rel = 'MEMBER_OF' AND e.type = 'CLS' ORDER BY e.name_norm",
         listOf(drugId)
     ) { c -> NamedRef(str(c, 0), str(c, 1)) }
 
     /** Batched class labels for drugs on a care path, used by the mind-tree caution safeguard. */
-    fun classLabels(drugIds: Collection<String>): Map<String, List<String>> {
+    override fun classLabels(drugIds: Collection<String>): Map<String, List<String>> {
         val ids = drugIds.distinct().take(500)
         if (ids.isEmpty()) return emptyMap()
         return query(
@@ -341,14 +341,14 @@ class KnowledgeDb private constructor(private val db: SQLiteDatabase) {
      * Drugs joined to this one by an INTERACTS_WITH edge. These are mention-derived links built from
      * interaction text, not severity-graded interaction records, and the UI must label them as such.
      */
-    fun mentionLinkedDrugs(drugId: String, limit: Int = 200): List<NamedRef> = query(
+    override fun mentionLinkedDrugs(drugId: String, limit: Int): List<NamedRef> = query(
         "SELECT DISTINCT e.id, e.name FROM link x JOIN entity e ON e.id = x.dst " +
             "WHERE x.src = ? AND x.rel = 'INTERACTS_WITH' AND e.type = 'DRG' ORDER BY e.name_norm LIMIT $limit",
         listOf(drugId)
     ) { c -> NamedRef(str(c, 0), str(c, 1)) }
 
     /** Normalised aliases of an entity, used to name-match it inside another entity's text. */
-    fun aliases(id: String, limit: Int = 32): List<String> = query(
+    override fun aliases(id: String, limit: Int): List<String> = query(
         "SELECT DISTINCT alias_norm FROM alias WHERE entity_id = ? LIMIT $limit", listOf(id)
     ) { c -> str(c, 0) }.filter { it.isNotBlank() }
 
@@ -356,7 +356,7 @@ class KnowledgeDb private constructor(private val db: SQLiteDatabase) {
      * Counted once per process. Section bodies live in section_pack, but `heading` is a plain column,
      * so presence of a heading can be counted in SQL without decoding any text.
      */
-    val interactionCoverage: InteractionCoverage by lazy {
+    override val interactionCoverage: InteractionCoverage by lazy {
         fun one(sql: String): Int = query(sql) { c -> c.getInt(0) }.firstOrNull() ?: 0
         InteractionCoverage(
             totalDrugs = one("SELECT COUNT(*) FROM entity WHERE type = 'DRG'"),
@@ -412,7 +412,7 @@ class KnowledgeDb private constructor(private val db: SQLiteDatabase) {
 
     /** One page of [spec] results. Blank text browses alphabetically; otherwise best matches first,
      *  with FTS5 bm25 relevance breaking ties inside each name-match tier (v40). */
-    fun browse(spec: BrowseSpec, limit: Int, offset: Int): List<Row> =
+    override fun browse(spec: BrowseSpec, limit: Int, offset: Int): List<Row> =
         browsePage(spec, limit, offset, withTotal = false).first
 
     /**
@@ -420,7 +420,7 @@ class KnowledgeDb private constructor(private val db: SQLiteDatabase) {
      * replacing the browse()+count() pair every search used to run. An empty page
      * past the end carries no window count, so only then does it fall back to count().
      */
-    fun browseWithCount(spec: BrowseSpec, limit: Int, offset: Int): Pair<List<Row>, Int> {
+    override fun browseWithCount(spec: BrowseSpec, limit: Int, offset: Int): Pair<List<Row>, Int> {
         val (rows, total) = browsePage(spec, limit, offset, withTotal = true)
         return rows to (total ?: if (offset == 0) 0 else count(spec))
     }
@@ -473,7 +473,7 @@ class KnowledgeDb private constructor(private val db: SQLiteDatabase) {
      * (so the options of one filter show what choosing them would add to the others).
      * Specialty/subspecialty counts read `v_facet_resolved`: those facets live in the overlay layer.
      */
-    fun facetCounts(spec: BrowseSpec, kind: String): Map<String, Int> {
+    override fun facetCounts(spec: BrowseSpec, kind: String): Map<String, Int> {
         val where = Where().also { addFilters(it, spec.copy(filters = spec.filters - kind)) }
         val facetTable = if (kind == "specialty" || kind == "subspecialty") "v_facet_resolved" else "facet"
         return query(
@@ -484,7 +484,7 @@ class KnowledgeDb private constructor(private val db: SQLiteDatabase) {
     }
 
     /** Total number of results for [spec], for the result counter. */
-    fun count(spec: BrowseSpec): Int {
+    override fun count(spec: BrowseSpec): Int {
         if (spec.isEmptyQuery()) return 0
         val where = Where().also { addFilters(it, spec) }
         return query("SELECT COUNT(*) FROM entity e WHERE ${where.sql()}", where.args) { c -> c.getInt(0) }.first()
@@ -679,7 +679,7 @@ class KnowledgeDb private constructor(private val db: SQLiteDatabase) {
             .sortedWith(compareByDescending<Count> { it.n }.thenBy { it.name.lowercase(Locale.US) })
     }
 
-    fun systems(): List<Pair<String, String>> = systemList
+    override fun systems(): List<Pair<String, String>> = systemList
 
     private val systemIdCache = HashMap<String, Set<String>>()
 
@@ -690,7 +690,7 @@ class KnowledgeDb private constructor(private val db: SQLiteDatabase) {
      * the curated emergency map on every browse-spec build, including on the main
      * thread, so it must not re-query. Callers warm it from Dispatchers.IO first.
      */
-    fun systemEntityIds(system: String): Set<String> = synchronized(systemIdCache) {
+    override fun systemEntityIds(system: String): Set<String> = synchronized(systemIdCache) {
         systemIdCache.getOrPut(system) {
             query(
                 "SELECT DISTINCT entity_id FROM facet WHERE kind = 'system' AND value = ?",
@@ -699,10 +699,10 @@ class KnowledgeDb private constructor(private val db: SQLiteDatabase) {
         }
     }
 
-    fun counts(): Map<String, Int> = typeCounts
+    override fun counts(): Map<String, Int> = typeCounts
 
     /** Top-level drug classes with the number of drugs in each (subclasses included), largest first. */
-    fun topClasses(): List<Count> = topClassList
+    override fun topClasses(): List<Count> = topClassList
 
     /**
      * Contextual drug counts per class under [spec]'s other constraints (its own classId is
@@ -710,7 +710,7 @@ class KnowledgeDb private constructor(private val db: SQLiteDatabase) {
      * class or its subclasses. One filtered-id query plus the cached closure, instead of one
      * count query per class.
      */
-    fun classCounts(spec: BrowseSpec): Map<String, Int> {
+    override fun classCounts(spec: BrowseSpec): Map<String, Int> {
         val where = Where().also { addFilters(it, spec.copy(classId = null)) }
         val counts = HashMap<String, Int>()
         query("SELECT e.id FROM entity e WHERE ${where.sql()}", where.args) { c -> str(c, 0) }
@@ -723,7 +723,7 @@ class KnowledgeDb private constructor(private val db: SQLiteDatabase) {
     }
 
     /** Organism category id → pathogen-group id, from the facet co-occurrence in the data. Cached. */
-    fun organismCategoryParents(): Map<String, String> = organismCategoryParentMap
+    override fun organismCategoryParents(): Map<String, String> = organismCategoryParentMap
 
     private val organismCategoryParentMap: Map<String, String> by lazy { query(
         "SELECT DISTINCT cat.value, typ.value FROM entity e " +
@@ -737,7 +737,7 @@ class KnowledgeDb private constructor(private val db: SQLiteDatabase) {
         }
     }
 
-    fun systemCounts(type: String): List<Count> = query(
+    override fun systemCounts(type: String): List<Count> = query(
         "SELECT s.id, s.name, COUNT(DISTINCT f.entity_id) FROM system s " +
             "JOIN facet f ON f.kind = 'system' AND f.value = s.id " +
             "JOIN entity e ON e.id = f.entity_id WHERE e.type = ? GROUP BY s.id ORDER BY s.ord",
@@ -745,17 +745,17 @@ class KnowledgeDb private constructor(private val db: SQLiteDatabase) {
     ) { c -> Count(str(c, 0), str(c, 1), c.getInt(2)) }
 
     /** Direct subclasses of a class, each with its descendant-inclusive drug count. */
-    fun subclasses(classId: String): List<Count> = query(
+    override fun subclasses(classId: String): List<Count> = query(
         "SELECT c.id, c.name FROM entity c JOIN link x ON x.src = c.id AND x.rel = 'MEMBER_OF' AND x.dst = ? " +
             "WHERE c.type = 'CLS' ORDER BY c.name_norm",
         listOf(classId)
     ) { c -> Count(str(c, 0), str(c, 1), classIndex.drugsByClass[str(c, 0)]?.size ?: 0) }
 
-    fun facetKinds(type: String): List<String> = query(
+    override fun facetKinds(type: String): List<String> = query(
         "SELECT DISTINCT f.kind FROM facet f JOIN entity e ON e.id = f.entity_id WHERE e.type = ?", listOf(type)
     ) { c -> str(c, 0) }
 
-    fun facetValues(type: String, kind: String): List<Count> = query(
+    override fun facetValues(type: String, kind: String): List<Count> = query(
         "SELECT f.value, f.value, COUNT(*) FROM facet f JOIN entity e ON e.id = f.entity_id " +
             "WHERE e.type = ? AND f.kind = ? GROUP BY f.value ORDER BY COUNT(*) DESC, f.value",
         listOf(type, kind)
@@ -769,10 +769,10 @@ class KnowledgeDb private constructor(private val db: SQLiteDatabase) {
         map as Map<String, List<String>>
     }
 
-    fun clinicalFeatures(id: String): List<String> = clinicalByCondition[id].orEmpty()
+    override fun clinicalFeatures(id: String): List<String> = clinicalByCondition[id].orEmpty()
 
     /** Search drug entities and return their full indexed detail sections for prescribing support. */
-    fun searchDrugs(text: String, limit: Int = 30): List<Row> = browse(BrowseSpec(types = listOf("DRG"), text = text), limit, 0)
+    override fun searchDrugs(text: String, limit: Int): List<Row> = browse(BrowseSpec(types = listOf("DRG"), text = text), limit, 0)
 
     // ───────────── care paths (schema v5 base + v6 content + v7 attrs) ─────────────
 
@@ -784,7 +784,7 @@ class KnowledgeDb private constructor(private val db: SQLiteDatabase) {
      * a clinically reviewed guideline. Empty when the path-schema migration did not run, so a
      * failed migration can never break this query.
      */
-    fun pathSteps(entityId: String): List<PathStep> {
+    override fun pathSteps(entityId: String): List<PathStep> {
         if (db.version < PATH_SCHEMA_VERSION) return emptyList()
         return query(
             "SELECT id, entity_id, parent_id, kind, title, detail, ref_entity_id, ref_relation, timing_label, timing_sort, line, review_status, " +
@@ -828,7 +828,7 @@ class KnowledgeDb private constructor(private val db: SQLiteDatabase) {
     data class PathAttr(val stepId: Long, val key: String, val value: String)
 
     /** Findings of several steps in one query (batched for the timeline screens). */
-    fun pathFindings(stepIds: Collection<Long>): Map<Long, List<PathFinding>> {
+    override fun pathFindings(stepIds: Collection<Long>): Map<Long, List<PathFinding>> {
         if (stepIds.isEmpty() || db.version < PATH_SCHEMA_VERSION) return emptyMap()
         val ids = stepIds.take(500)
         return query(
@@ -846,7 +846,7 @@ class KnowledgeDb private constructor(private val db: SQLiteDatabase) {
      * showing every unrelated condition. Optional [text] filters by condition
      * name; empty text lists the drug's conditions A–Z, capped at [limit].
      */
-    fun conditionsForDrug(drugId: String, text: String = "", limit: Int = 8): List<Row> {
+    override fun conditionsForDrug(drugId: String, text: String, limit: Int): List<Row> {
         // Single string literal: build_v11.py extracts each literal as a query for
         // its app-query gate, so a concatenated fragment would be gated on its own.
         val sql = "SELECT DISTINCT e.id, e.name, e.type, e.subtitle, e.system, e.summary, '' FROM entity e JOIN path_step s ON s.entity_id = e.id JOIN path_step_dose d ON d.step_id = s.id WHERE d.agent_ref = ? AND e.type = 'CON' AND e.name LIKE ? ORDER BY e.name LIMIT ?"
@@ -854,13 +854,13 @@ class KnowledgeDb private constructor(private val db: SQLiteDatabase) {
     }
 
     /** v59: true when a condition's care path prescribes this drug (see [conditionsForDrug]). */
-    fun isConditionRelatedToDrug(drugId: String, conditionId: String): Boolean = query(
+    override fun isConditionRelatedToDrug(drugId: String, conditionId: String): Boolean = query(
         "SELECT 1 FROM path_step s JOIN path_step_dose d ON d.step_id = s.id WHERE s.entity_id = ? AND d.agent_ref = ? LIMIT 1",
         listOf(conditionId, drugId)
     ) { c -> c.getInt(0) }.isNotEmpty()
 
     /** Dosage rows of several treatment steps in one query, in display order. */
-    fun pathDoses(stepIds: Collection<Long>): Map<Long, List<PathDose>> {
+    override fun pathDoses(stepIds: Collection<Long>): Map<Long, List<PathDose>> {
         if (stepIds.isEmpty() || db.version < PATH_SCHEMA_VERSION) return emptyMap()
         val ids = stepIds.take(500)
         // Single string literal so build_v11.py's app-query gate validates the
@@ -881,7 +881,7 @@ class KnowledgeDb private constructor(private val db: SQLiteDatabase) {
     }
 
     /** Provenance rows of several steps in one query, in order. */
-    fun pathSources(stepIds: Collection<Long>): Map<Long, List<PathSource>> {
+    override fun pathSources(stepIds: Collection<Long>): Map<Long, List<PathSource>> {
         if (stepIds.isEmpty() || db.version < PATH_SCHEMA_VERSION) return emptyMap()
         val ids = stepIds.take(500)
         return query(
@@ -892,7 +892,7 @@ class KnowledgeDb private constructor(private val db: SQLiteDatabase) {
     }
 
     /** Generic attributes of several steps in one query, ordered by key (schema v7). */
-    fun pathAttrs(stepIds: Collection<Long>): Map<Long, List<PathAttr>> {
+    override fun pathAttrs(stepIds: Collection<Long>): Map<Long, List<PathAttr>> {
         if (stepIds.isEmpty() || db.version < PATH_SCHEMA_VERSION) return emptyMap()
         val ids = stepIds.take(500)
         return query(
@@ -903,13 +903,13 @@ class KnowledgeDb private constructor(private val db: SQLiteDatabase) {
     }
 
     /** Care-path content pack metadata (path_pack): which derivation generation the DB carries. */
-    fun pathPack(): Triple<String, Int, String>? = query(
+    override fun pathPack(): Triple<String, Int, String>? = query(
         "SELECT id, version, content_hash FROM path_pack ORDER BY id LIMIT 1"
     ) { c -> Triple(str(c, 0), c.getInt(1), str(c, 2)) }.firstOrNull()
 
-    fun meta(key: String): String = query("SELECT value FROM meta WHERE key = ?", listOf(key)) { c -> str(c, 0) }.firstOrNull() ?: ""
+    override fun meta(key: String): String = query("SELECT value FROM meta WHERE key = ?", listOf(key)) { c -> str(c, 0) }.firstOrNull() ?: ""
 
-    fun close() = db.close()
+    override fun close() = db.close()
 
     private fun placeholders(n: Int) = List(n) { "?" }.joinToString(",")
 
