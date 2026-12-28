@@ -1,0 +1,1715 @@
+{
+ "schema_version": 1,
+ "graph_schema": "6B-pilot-1",
+ "review_status": "needs-review",
+ "entries": [
+  {
+   "id": "COND:bronchiolitis",
+   "name": "Bronchiolitis",
+   "specialty": "Paediatrics",
+   "population": "Babies and children under 2 years",
+   "scope": "As covered by NICE NG9. Palivizumab, nirsevimab and vaccination policy are not covered.",
+   "app_condition_ids": [
+    "RESPA15",
+    "INF12"
+   ],
+   "review_status": "needs-review",
+   "references": [
+    {
+     "ref_id": "NG1",
+     "title": "Gastro-oesophageal reflux disease in children and young people: diagnosis and management",
+     "publisher": "NICE",
+     "version": "NG1",
+     "published": "2015-01-14",
+     "updated": "2019-10-09",
+     "url": "https://www.nice.org.uk/guidance/ng1/chapter/Recommendations",
+     "accessed": "2026-12-26"
+    },
+    {
+     "ref_id": "NG9",
+     "title": "Bronchiolitis in children: diagnosis and management",
+     "publisher": "NICE",
+     "version": "NG9",
+     "published": "2015-06-01",
+     "updated": "2021-08-09",
+     "url": "https://www.nice.org.uk/guidance/ng9/chapter/Recommendations",
+     "accessed": "2026-12-25"
+    },
+    {
+     "ref_id": "spANA",
+     "title": "Anaphylaxis",
+     "publisher": "StatPearls (NCBI Bookshelf)",
+     "version": "last update 2023-01-26",
+     "published": null,
+     "updated": "2023-01-26",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK482124/",
+     "accessed": "2026-12-26"
+    },
+    {
+     "ref_id": "spASP",
+     "title": "Aspiration Pneumonia",
+     "publisher": "StatPearls (NCBI Bookshelf)",
+     "version": "last update 2024-03-20",
+     "published": null,
+     "updated": "2024-03-20",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK470459/",
+     "accessed": "2026-12-26"
+    },
+    {
+     "ref_id": "spBRON",
+     "title": "Pediatric Bronchiolitis",
+     "publisher": "StatPearls (NCBI Bookshelf)",
+     "version": "last update 2025-01-12",
+     "published": null,
+     "updated": "2025-01-12",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK519506/",
+     "accessed": "2026-12-25"
+    },
+    {
+     "ref_id": "spFB",
+     "title": "Foreign Body Aspiration(Archived)",
+     "publisher": "StatPearls (NCBI Bookshelf)",
+     "version": "last update 2023-07-31",
+     "published": null,
+     "updated": "2023-07-31",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK531480/",
+     "accessed": "2026-12-25"
+    },
+    {
+     "ref_id": "spPERT",
+     "title": "Pertussis",
+     "publisher": "StatPearls (NCBI Bookshelf)",
+     "version": "last update 2022-10-07",
+     "published": null,
+     "updated": "2022-10-07",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK519008/",
+     "accessed": "2026-12-25"
+    },
+    {
+     "ref_id": "spVASC",
+     "title": "Vascular Ring Double Aortic Arch",
+     "publisher": "StatPearls (NCBI Bookshelf)",
+     "version": "last update 2022-09-19",
+     "published": null,
+     "updated": "2022-09-19",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK558938/",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "causes": [
+    {
+     "name": "Respiratory syncytial virus",
+     "explanation": "The main organism, up to two thirds of cases. Viral infection of the small airways causes oedema and mucus plugging.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "spBRON",
+       "locator": "Etiology",
+       "version": "last update 2025-01-12",
+       "published": null,
+       "updated": "2025-01-12",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "spBRON",
+       "locator": "Pathophysiology",
+       "version": "last update 2025-01-12",
+       "published": null,
+       "updated": "2025-01-12",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "organism": true,
+     "id": "bronchiolitis:01",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK519506/",
+       "supporting_sentences": [
+        "RSV is the leading infectious agent in acute bronchiolitis among children, accounting for up to two-thirds of cases.",
+        "The virus-induced inflammation triggers the release of cytokines and chemokines, resulting in edema, increased mucus production, and the recruitment of additional inflammatory cells to the respiratory tract.",
+        "Dead bronchial epithelial and inflammatory cells slough into the inflamed, mucus-filled airways, further exacerbating small airway obstruction."
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Human metapneumovirus and parainfluenza type 3",
+     "explanation": "Human metapneumovirus and parainfluenza virus type 3 together account for nearly half of the cases not caused by RSV.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "spBRON",
+       "locator": "Etiology",
+       "version": "last update 2025-01-12",
+       "published": null,
+       "updated": "2025-01-12",
+       "checked": "2026-12-25"
+      }
+     ],
+     "review_status": "needs-review",
+     "organism": true,
+     "id": "bronchiolitis:02",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK519506/",
+       "supporting_sentences": [
+        "Human metapneumovirus and parainfluenza virus type 3 contribute to nearly half of the remaining cases."
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Other respiratory viruses, including SARS-CoV-2",
+     "explanation": "Adenoviruses, bocaviruses, coronaviruses including SARS-CoV-2, enteroviruses, influenza, measles and rhinoviruses can also cause it.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "spBRON",
+       "locator": "Etiology",
+       "version": "last update 2025-01-12",
+       "published": null,
+       "updated": "2025-01-12",
+       "checked": "2026-12-25"
+      }
+     ],
+     "review_status": "needs-review",
+     "organism": true,
+     "id": "bronchiolitis:03",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK519506/",
+       "supporting_sentences": [
+        "These include adenoviruses, bocaviruses, coronaviruses (such as SARS-CoV-2), enteroviruses, human metapneumovirus, influenza, measles, and rhinoviruses."
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Risk factors for severe disease",
+     "explanation": "Chronic lung disease including bronchopulmonary dysplasia, haemodynamically significant congenital heart disease, age under 3 months, prematurity (particularly under 32 weeks), neuromuscular disorders, immunodeficiency.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "NG9",
+       "locator": "1.3.3",
+       "version": "NG9",
+       "published": "2015-06-01",
+       "updated": "2021-08-09",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "bronchiolitis:04",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng9/chapter/Recommendations",
+       "supporting_sentences": [
+        "chronic lung disease (including bronchopulmonary dysplasia)",
+        "haemodynamically significant congenital heart disease",
+        "age in young infants (under 3 months)",
+        "premature birth, particularly under 32 weeks",
+        "neuromuscular disorders",
+        "immunodeficiency. [2015]"
+       ]
+      }
+     ]
+    }
+   ],
+   "presentation": [
+    {
+     "name": "Coryzal prodrome then cough",
+     "explanation": "1 to 3 days of coryza, then persistent cough with tachypnoea and/or recession and wheeze and/or crackles. This pattern is the diagnostic definition.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "NG9",
+       "locator": "1.1.3",
+       "version": "NG9",
+       "published": "2015-06-01",
+       "updated": "2021-08-09",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "bronchiolitis:05",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng9/chapter/Recommendations",
+       "supporting_sentences": [
+        "Diagnose bronchiolitis if the baby or child has a coryzal prodrome lasting 1 to 3 days, followed by:",
+        "persistent cough and",
+        "either tachypnoea or chest recession (or both) and",
+        "either wheeze or crackles on chest auscultation (or both). [2015]"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Age and time course",
+     "explanation": "Under 2 years, mostly in the first year with a peak at 3 to 6 months. Symptoms peak at 3 to 5 days; cough settles within 3 weeks in 90%.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "NG9",
+       "locator": "1.1.1",
+       "version": "NG9",
+       "published": "2015-06-01",
+       "updated": "2021-08-09",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "NG9",
+       "locator": "1.1.2",
+       "version": "NG9",
+       "published": "2015-06-01",
+       "updated": "2021-08-09",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "bronchiolitis:06",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng9/chapter/Recommendations",
+       "supporting_sentences": [
+        "When diagnosing bronchiolitis, take into account that it occurs in babies and children under 2 years of age and most commonly in the first year of life, peaking between 3 and 6 months. [2015]",
+        "When diagnosing bronchiolitis, take into account that symptoms usually peak between 3 and 5 days, and that cough resolves in 90% of infants within 3 weeks. [2015]"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Fever and poor feeding",
+     "explanation": "Fever in about 30%, usually under 39 C. Poor feeding typically after 3 to 5 days.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "NG9",
+       "locator": "1.1.4",
+       "version": "NG9",
+       "published": "2015-06-01",
+       "updated": "2021-08-09",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "bronchiolitis:07",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng9/chapter/Recommendations",
+       "supporting_sentences": [
+        "fever (in around 30% of cases, usually of less than 39°C)",
+        "poor feeding (typically after 3 to 5 days of illness). [2015]"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Apnoea in young infants",
+     "explanation": "Young infants, in particular those under 6 weeks, may present with apnoea and no other clinical signs of bronchiolitis.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "NG9",
+       "locator": "1.1.5",
+       "version": "NG9",
+       "published": "2015-06-01",
+       "updated": "2021-08-09",
+       "checked": "2026-12-25"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "bronchiolitis:08",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng9/chapter/Recommendations",
+       "supporting_sentences": [
+        "When diagnosing bronchiolitis, take into account that young infants with this disease (in particular those under 6 weeks of age) may present with apnoea without other clinical signs."
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Impending respiratory failure",
+     "explanation": "Suspect it with exhaustion (listlessness or reduced breathing effort), recurrent apnoea, or saturation not maintained despite oxygen.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "NG9",
+       "locator": "1.1.10",
+       "version": "NG9",
+       "published": "2015-06-01",
+       "updated": "2021-08-09",
+       "checked": "2026-12-25"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "bronchiolitis:09",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng9/chapter/Recommendations",
+       "supporting_sentences": [
+        "Suspect impending respiratory failure, and take appropriate action as these babies and children may need intensive care (see recommendation 1.2.1 and recommendation 1.4.5), if any of the following are present:"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng9/chapter/Recommendations",
+       "supporting_sentences": [
+        "- signs of exhaustion, for example listlessness or decreased respiratory effort"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng9/chapter/Recommendations",
+       "supporting_sentences": [
+        "- recurrent apnoea"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng9/chapter/Recommendations",
+       "supporting_sentences": [
+        "- failure to maintain adequate oxygen saturation despite oxygen supplementation."
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Emergency referral features",
+     "explanation": "Apnoea, looks seriously unwell, severe distress (grunting, marked recession, rate over 70 per minute) or central cyanosis.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "NG9",
+       "locator": "1.2.1",
+       "version": "NG9",
+       "published": "2015-06-01",
+       "updated": "2021-08-09",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "bronchiolitis:10",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng9/chapter/Recommendations",
+       "supporting_sentences": [
+        "Immediately refer babies and children with bronchiolitis for emergency hospital care (usually by 999 ambulance) if they have any of the following:",
+        "apnoea (observed or reported)",
+        "baby or child looks seriously unwell to a healthcare professional",
+        "severe respiratory distress, for example grunting, marked chest recession, or a respiratory rate of over 70 breaths/minute",
+        "central cyanosis. [2015]"
+       ]
+      }
+     ]
+    }
+   ],
+   "differentials": [
+    {
+     "name": "Pneumonia",
+     "features_of_alternative": "High fever and persistently focal crackles.",
+     "distinguishing": "Fever over 39 C or persistently focal crackles favour pneumonia; fever in bronchiolitis is usually under 39 C, and the illness follows a coryzal prodrome.",
+     "basis": "synthesis",
+     "sources": [
+      {
+       "ref_id": "NG9",
+       "locator": "1.1.6",
+       "version": "NG9",
+       "published": "2015-06-01",
+       "updated": "2021-08-09",
+       "checked": "2026-12-25"
+      },
+      {
+       "ref_id": "NG9",
+       "locator": "1.1.3-1.1.4",
+       "version": "NG9",
+       "published": "2015-06-01",
+       "updated": "2021-08-09",
+       "checked": "2026-12-25"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "bronchiolitis:11",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng9/chapter/Recommendations",
+       "supporting_sentences": [
+        "Consider a diagnosis of pneumonia if the baby or child has:"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng9/chapter/Recommendations",
+       "supporting_sentences": [
+        "- high fever (over 39°C) and/or"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng9/chapter/Recommendations",
+       "supporting_sentences": [
+        "- persistently focal crackles."
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng9/chapter/Recommendations",
+       "supporting_sentences": [
+        "- fever (in around 30% of cases, usually of less than 39°C)"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng9/chapter/Recommendations",
+       "supporting_sentences": [
+        "Diagnose bronchiolitis if the baby or child has a coryzal prodrome lasting 1 to 3 days, followed by:"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Viral-induced wheeze or early-onset asthma",
+     "features_of_alternative": "Persistent wheeze without crackles, recurrent episodic wheeze, or personal or family atopy, mostly in older infants.",
+     "distinguishing": "A first illness in an infant under 1 year with crackles favours bronchiolitis; recurrence, atopy and wheeze without crackles favour wheeze or asthma.",
+     "basis": "synthesis",
+     "sources": [
+      {
+       "ref_id": "NG9",
+       "locator": "1.1.7",
+       "version": "NG9",
+       "published": "2015-06-01",
+       "updated": "2021-08-09",
+       "checked": "2026-12-25"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "bronchiolitis:12",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng9/chapter/Recommendations",
+       "supporting_sentences": [
+        "Think about a diagnosis of viral‑induced wheeze or early‑onset asthma rather than bronchiolitis in older infants and young children if they have:"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng9/chapter/Recommendations",
+       "supporting_sentences": [
+        "- persistent wheeze without crackles or"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng9/chapter/Recommendations",
+       "supporting_sentences": [
+        "- recurrent episodic wheeze or"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng9/chapter/Recommendations",
+       "supporting_sentences": [
+        "- a personal or family history of atopy."
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng9/chapter/Recommendations",
+       "supporting_sentences": [
+        "Take into account that these conditions are unusual in children under 1 year of age."
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Pertussis",
+     "features_of_alternative": "Catarrhal phase then paroxysms of staccato cough with whoop and vomiting; young infants may have apnoea and cyanosis.",
+     "distinguishing": "Paroxysms with whoop or post-tussive vomiting over weeks suggest pertussis, not wheeze and crackles with recession. Apnoea in a young infant fits both.",
+     "basis": "synthesis",
+     "sources": [
+      {
+       "ref_id": "spPERT",
+       "locator": "History and Physical",
+       "version": "last update 2022-10-07",
+       "published": null,
+       "updated": "2022-10-07",
+       "checked": "2026-12-25"
+      },
+      {
+       "ref_id": "NG9",
+       "locator": "1.1.5",
+       "version": "NG9",
+       "published": "2015-06-01",
+       "updated": "2021-08-09",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "bronchiolitis:13",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK519008/",
+       "supporting_sentences": [
+        "The paroxysmal phase follows the catarrhal phase and is characterized by paroxysms of a staccato cough and the resolution of fever."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK519008/",
+       "supporting_sentences": [
+        "The patient typically coughs repeatedly, followed by forceful inspiration, which creates the characteristic “whoop.” These episodes may be triggered by cold or noise and are more common at night."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK519008/",
+       "supporting_sentences": [
+        "Patients are nontoxic-appearing between paroxysms, but may exhibit cyanosis, diaphoresis, or apnea during coughing episodes."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK519008/",
+       "supporting_sentences": [
+        "Immediately following a paroxysm, patients may develop post-tussive emesis, syncope, or apnea."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK519008/",
+       "supporting_sentences": [
+        "Finally, during the convalescent phase, a residual cough persists for weeks to months, usually triggered by exposure to another upper respiratory infection or irritant."
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng9/chapter/Recommendations",
+       "supporting_sentences": [
+        "When diagnosing bronchiolitis, take into account that young infants with this disease (in particular those under 6 weeks of age) may present with apnoea without other clinical signs. [2015]"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Foreign body aspiration",
+     "features_of_alternative": "Sudden choking, cough or breathlessness, asymmetric wheeze or breath sounds.",
+     "distinguishing": "A sudden start with choking and one-sided signs, without a coryzal prodrome, suggests a foreign body.",
+     "basis": "synthesis",
+     "sources": [
+      {
+       "ref_id": "spFB",
+       "locator": "History and Physical",
+       "version": "last update 2023-07-31",
+       "published": null,
+       "updated": "2023-07-31",
+       "checked": "2026-12-25"
+      },
+      {
+       "ref_id": "NG9",
+       "locator": "1.1.3",
+       "version": "NG9",
+       "published": "2015-06-01",
+       "updated": "2021-08-09",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "bronchiolitis:14",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK531480/",
+       "supporting_sentences": [
+        "However, sudden onset of cough, choking, and/or dyspnea have been found to be the most common symptoms."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK531480/",
+       "supporting_sentences": [
+        "Wheeze on auscultation has been found to be a major physical finding and in one study was documented in 60% of cases."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK531480/",
+       "supporting_sentences": [
+        "In the same study, 32% of patients had asymmetric breath sounds."
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng9/chapter/Recommendations",
+       "supporting_sentences": [
+        "Diagnose bronchiolitis if the baby or child has a coryzal prodrome lasting 1 to 3 days, followed by:",
+        "persistent cough and",
+        "either tachypnoea or chest recession (or both) and",
+        "either wheeze or crackles on chest auscultation (or both). [2015]"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Vascular ring or other congenital airway compression",
+     "features_of_alternative": "Stridor, wheeze, cough or choking, often presenting in early infancy, sometimes with feeding or swallowing difficulty.",
+     "distinguishing": "Symptoms present from early infancy, stridor or trouble swallowing are not what one short viral illness would explain.",
+     "basis": "synthesis",
+     "sources": [
+      {
+       "ref_id": "spVASC",
+       "locator": "History and Physical",
+       "version": "last update 2022-09-19",
+       "published": null,
+       "updated": "2022-09-19",
+       "checked": "2026-12-25"
+      },
+      {
+       "ref_id": "spBRON",
+       "locator": "Differential Diagnosis",
+       "version": "last update 2025-01-12",
+       "published": null,
+       "updated": "2025-01-12",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "bronchiolitis:15",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK558938/",
+       "supporting_sentences": [
+        "Many patients with DAA have earlier presentations as compared to patients with other types of Vascular rings, most of them presenting in early infancy and almost all of them before 3 years of age."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK558938/",
+       "supporting_sentences": [
+        "[7] [10] The most common presentation is respiratory, seen in around 91% of the patients, and includes symptoms of stridor, wheezing, coughing, or choking."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK558938/",
+       "supporting_sentences": [
+        "[7] Around 40% of patients presented with gastrointestinal symptoms like choking with feeds, dysphagia, and failure to thrive."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK519506/",
+       "supporting_sentences": [
+        "Congenital malformations, such as vascular rings or slings"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Gastro-oesophageal reflux",
+     "features_of_alternative": "Often visible regurgitation of feeds, which is common and normal in infants; reflux disease means symptoms or complications, including pulmonary aspiration, that merit treatment.",
+     "distinguishing": "Effortless regurgitation of feeds in a well infant points to reflux, whereas bronchiolitis is a respiratory illness; reflux disease can also cause pulmonary aspiration.",
+     "basis": "synthesis",
+     "sources": [
+      {
+       "ref_id": "NG1",
+       "locator": "Terms used in this guideline",
+       "version": "NG1",
+       "published": "2015-01-14",
+       "updated": "2019-10-09",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "NG1",
+       "locator": "1.1.1",
+       "version": "NG1",
+       "published": "2015-01-14",
+       "updated": "2019-10-09",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "NG1",
+       "locator": "1.1.3",
+       "version": "NG1",
+       "published": "2015-01-14",
+       "updated": "2019-10-09",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "spBRON",
+       "locator": "Differential Diagnosis",
+       "version": "last update 2025-01-12",
+       "published": null,
+       "updated": "2025-01-12",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "bronchiolitis:16",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng1/chapter/Recommendations",
+       "supporting_sentences": [
+        "In many infants, GOR is associated with a tendency to 'overt regurgitation' – the visible regurgitation of feeds."
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng1/chapter/Recommendations",
+       "supporting_sentences": [
+        "Gastro‑oesophageal reflux disease (GORD) refers to gastro‑oesophageal reflux that causes symptoms (for example, discomfort or pain) severe enough to merit medical treatment, or to gastro‑oesophageal reflux‑associated complications (such as oesophagitis or pulmonary aspiration)."
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng1/chapter/Recommendations",
+       "supporting_sentences": [
+        "Recognise regurgitation of feeds as a common and normal occurrence in infants that:"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng1/chapter/Recommendations",
+       "supporting_sentences": [
+        "Give advice about GOR and reassure parents and carers that in well infants, effortless regurgitation of feeds:"
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK519506/",
+       "supporting_sentences": [
+        "Gastroesophageal reflux"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Aspiration pneumonia",
+     "features_of_alternative": "Cough, fever and malaise as in other pneumonia; a history of swallowing difficulty, witnessed aspiration or coughing while eating or drinking helps identify it.",
+     "distinguishing": "A history of aspiration, swallowing difficulty or coughing during feeds favours aspiration pneumonia. The source describes this mainly in adults, not infants.",
+     "basis": "synthesis",
+     "sources": [
+      {
+       "ref_id": "spASP",
+       "locator": "History and Physical",
+       "version": "last update 2024-03-20",
+       "published": null,
+       "updated": "2024-03-20",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "spBRON",
+       "locator": "Differential Diagnosis",
+       "version": "last update 2025-01-12",
+       "published": null,
+       "updated": "2025-01-12",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "bronchiolitis:37",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK470459/",
+       "supporting_sentences": [
+        "Patients with aspiration pneumonia commonly exhibit clinical symptoms associated with CAP, including cough, fever, and malaise, which can obscure the distinction between the 2 conditions."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK470459/",
+       "supporting_sentences": [
+        "In cases where CAP is suspected, obtaining a comprehensive history regarding current or previous dysphagia, instances of aspiration, coughing during eating or drinking, and other medical conditions predisposing to overt or silent aspiration aids in diagnosing aspiration pneumonia.[5]"
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK470459/",
+       "supporting_sentences": [
+        "Broadly, patients with aspiration pneumonia typically exhibit characteristics such as older age, frailty, malnutrition, and bedridden status, often accompanied by multiple comorbidities, especially cerebrovascular disease.[5]"
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK519506/",
+       "supporting_sentences": [
+        "Aspiration pneumonia"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Anaphylaxis",
+     "features_of_alternative": "Rapidly evolving, usually within an hour of exposure: flushing, itching and urticaria, hoarseness, wheeze, stridor or difficulty breathing.",
+     "distinguishing": "Sudden onset after an exposure, with urticaria, flushing or stridor, favours anaphylaxis over a viral illness; skin signs can appear after the breathing symptoms.",
+     "basis": "synthesis",
+     "sources": [
+      {
+       "ref_id": "spANA",
+       "locator": "History and Physical",
+       "version": "last update 2023-01-26",
+       "published": null,
+       "updated": "2023-01-26",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "spBRON",
+       "locator": "Differential Diagnosis",
+       "version": "last update 2025-01-12",
+       "published": null,
+       "updated": "2025-01-12",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "bronchiolitis:38",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK482124/",
+       "supporting_sentences": [
+        "Anaphylaxis is a rapidly evolving presentation, usually within 1 hour of exposure."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK482124/",
+       "supporting_sentences": [
+        "While cutaneous flushing with pruritus and urticaria are common, they may not develop until after respiratory symptoms occur, which is common in oral exposures."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK482124/",
+       "supporting_sentences": [
+        "Fullness or a \"lump in the throat,\" persistent clearing of the throat, or difficulty breathing are all concerning symptoms of anaphylaxis and should be treated aggressively."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK482124/",
+       "supporting_sentences": [
+        "Other respiratory symptoms include hoarseness, wheezing, and stridor."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK519506/",
+       "supporting_sentences": [
+        "Acute anaphylaxis"
+       ]
+      }
+     ]
+    }
+   ],
+   "investigations": [
+    {
+     "name": "Pulse oximetry",
+     "link": {
+      "index_6a": 122,
+      "inv_id": "INV:pulse-oximetry",
+      "condition_match_6a": []
+     },
+     "role": "Measure in every child",
+     "diagnosis_basis": "Diagnosis basis: bronchiolitis is diagnosed clinically (coryzal prodrome, then cough with tachypnoea or recession and wheeze or crackles). Measure oxygen saturation in every suspected case. Persistent saturation in air under 90% (6 weeks and over) or under 92% (under 6 weeks or underlying condition) is a reason to admit.",
+     "status": "gap",
+     "gap_reason": "The 6A entry has no findings for this condition. It has general hypoxaemia entries but not the bronchiolitis age-based thresholds.",
+     "findings_6a": [],
+     "sources": [
+      {
+       "ref_id": "NG9",
+       "locator": "1.1.8",
+       "version": "NG9",
+       "published": "2015-06-01",
+       "updated": "2021-08-09",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "NG9",
+       "locator": "1.3.2",
+       "version": "NG9",
+       "published": "2015-06-01",
+       "updated": "2021-08-09",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "NG9",
+       "locator": "1.1.3",
+       "version": "NG9",
+       "published": "2015-06-01",
+       "updated": "2021-08-09",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "bronchiolitis:17",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng9/chapter/Recommendations",
+       "supporting_sentences": [
+        "Measure oxygen saturation in every baby and child presenting with suspected bronchiolitis, including those presenting to primary care if pulse oximetry is available. [2015]",
+        "persistent oxygen saturation (when breathing air) of:",
+        "less than 90%, for children aged 6 weeks and over",
+        "less than 92%, for babies under 6 weeks or children of any age with underlying health conditions [2021]",
+        "Diagnose bronchiolitis if the baby or child has a coryzal prodrome lasting 1 to 3 days, followed by:"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Respiratory viral PCR / antigen",
+     "link": {
+      "index_6a": 104,
+      "inv_id": null,
+      "condition_match_6a": [
+       "RSV"
+      ]
+     },
+     "role": "Optional organism identification",
+     "diagnosis_basis": "StatPearls says laboratory investigations should include viral identification when possible. NG9 diagnoses bronchiolitis on clinical features.",
+     "status": "linked",
+     "gap_reason": null,
+     "findings_6a": [
+      {
+       "condition": "RSV",
+       "findings": [
+        "Included in confirmatory multiplex",
+        "Upper respiratory illness that can progress to bronchiolitis or apnoea in young infants; NAAT is highly sensitive, antigen tests less so",
+        "What it means: usually an upper respiratory infection that often progresses to bronchiolitis in young infants [RSVSP]",
+        "Why it happens: spreads by respiratory droplets, with an incubation period of 2 to 8 days [RSVSP]",
+        "Distinguish: bronchiolitis from other viruses (rhinovirus, metapneumovirus, influenza, parainfluenza) is part of the differential [RSVSP]",
+        "Diagnosis basis: mostly clinical; testing when it matters [RSVSP]",
+        "Diagnosis basis: nucleic acid amplification tests such as PCR are highly sensitive and can diagnose RSV in anyone [CDCRSV]"
+       ],
+       "criteria_variants": [
+        {
+         "group": "One UK laboratory",
+         "criterion": "Extended panel for immunocompromised or critical care"
+        }
+       ],
+       "sources_6a": [
+        {
+         "ref": "TS8",
+         "title": "Batch 10 source S8 (www.ouh.nhs.uk)",
+         "url": "https://www.ouh.nhs.uk/microbiology/a-z/respiratory-virus-testing.aspx",
+         "accessed": "2026-12-25",
+         "published": null,
+         "updated": "2024-12-02",
+         "date_basis": "page text"
+        },
+        {
+         "ref": "RSVSP",
+         "title": "StatPearls, Respiratory syncytial virus",
+         "url": "https://www.ncbi.nlm.nih.gov/books/NBK459215/",
+         "accessed": "2026-12-25",
+         "published": null,
+         "updated": "2025-12-14",
+         "date_basis": "page text"
+        },
+        {
+         "ref": "CDCRSV",
+         "title": "CDC, RSV diagnostic testing",
+         "url": "https://www.cdc.gov/rsv/hcp/clinical-overview/diagnostic-testing.html",
+         "accessed": "2026-12-25",
+         "published": "2024-06-13",
+         "updated": null,
+         "date_basis": "fetch metadata, unverified"
+        }
+       ],
+       "evidence_6a": [
+        {
+         "line": "Why it happens: spreads by respiratory droplets, with an incubation period of 2 to 8 days [RSVSP]",
+         "url": "https://www.ncbi.nlm.nih.gov/books/NBK459215/",
+         "supporting_sentences": [
+          "RSV spreads through respiratory droplets and follows an incubation period of 2 to 8 days."
+         ]
+        },
+        {
+         "line": "Distinguish: bronchiolitis from other viruses (rhinovirus, metapneumovirus, influenza, parainfluenza) is part of the differential [RSVSP]",
+         "url": "https://www.ncbi.nlm.nih.gov/books/NBK459215/",
+         "supporting_sentences": [
+          "- Viral bronchiolitis caused by other respiratory viruses (rhinovirus, metapneumovirus, influenza, parainfluenza)"
+         ]
+        },
+        {
+         "line": "Diagnosis basis: mostly clinical; testing when it matters [RSVSP]",
+         "url": "https://www.ncbi.nlm.nih.gov/books/NBK459215/",
+         "supporting_sentences": [
+          "The diagnosis of RSV bronchiolitis relies primarily on clinical evaluation, with confirmatory testing generally reserved for situations where results would influence patient management, eg, cohorting or infection-control measures."
+         ]
+        },
+        {
+         "line": "What it means: usually an upper respiratory infection that often progresses to bronchiolitis in young infants [RSVSP]",
+         "url": "https://www.ncbi.nlm.nih.gov/books/NBK459215/",
+         "supporting_sentences": [
+          "RSV most commonly presents as an upper respiratory tract infection but frequently progresses to bronchiolitis in young infants—a lower respiratory tract illness characterized by small airway obstruction that may lead to respiratory failure, apnea, or death."
+         ]
+        },
+        {
+         "line": "Diagnosis basis: nucleic acid amplification tests such as PCR are highly sensitive and can diagnose RSV in anyone [CDCRSV]",
+         "url": "https://www.cdc.gov/rsv/hcp/clinical-overview/diagnostic-testing.html",
+         "supporting_sentences": [
+          "Nucleic acid amplification tests (NAATs), such as PCR tests, are highly sensitive and can be used to diagnose anyone with RSV."
+         ]
+        }
+       ]
+      }
+     ],
+     "sources": [
+      {
+       "ref_id": "spBRON",
+       "locator": "Evaluation",
+       "version": "last update 2025-01-12",
+       "published": null,
+       "updated": "2025-01-12",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "NG9",
+       "locator": "1.1.3",
+       "version": "NG9",
+       "published": "2015-06-01",
+       "updated": "2021-08-09",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "bronchiolitis:18",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK519506/",
+       "supporting_sentences": [
+        "Laboratory investigations for patients with bronchiolitis should include viral identification when possible."
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng9/chapter/Recommendations",
+       "supporting_sentences": [
+        "Diagnose bronchiolitis if the baby or child has a coryzal prodrome lasting 1 to 3 days, followed by:"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Chest X-ray",
+     "link": {
+      "index_6a": 131,
+      "inv_id": "INV:chest-x-ray",
+      "condition_match_6a": []
+     },
+     "role": "Not routine",
+     "diagnosis_basis": "Do not do it routinely: changes can mimic pneumonia and should not decide antibiotics. Consider if intensive care is proposed.",
+     "status": "gap",
+     "gap_reason": "The 6A entry has no findings for this condition. Nothing bronchiolitis-specific.",
+     "findings_6a": [],
+     "sources": [
+      {
+       "ref_id": "NG9",
+       "locator": "1.3.7",
+       "version": "NG9",
+       "published": "2015-06-01",
+       "updated": "2021-08-09",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "NG9",
+       "locator": "1.3.8",
+       "version": "NG9",
+       "published": "2015-06-01",
+       "updated": "2021-08-09",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "bronchiolitis:19",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng9/chapter/Recommendations",
+       "supporting_sentences": [
+        "Do not routinely perform a chest X‑ray in babies or children with bronchiolitis, because changes on X‑ray may mimic pneumonia and should not be used to determine the need for antibiotics. [2015]",
+        "Consider performing a chest X‑ray if intensive care is being proposed for a baby or child. [2015]"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Arterial / venous blood gas",
+     "link": {
+      "index_6a": 35,
+      "inv_id": "INV:blood-gas",
+      "condition_match_6a": []
+     },
+     "role": "Capillary gas only when severe",
+     "diagnosis_basis": "Not routine. Consider with severe worsening distress (oxygen concentration over 50%) or impending respiratory failure.",
+     "status": "gap",
+     "gap_reason": "The 6A entry has no findings for this condition.",
+     "findings_6a": [],
+     "sources": [
+      {
+       "ref_id": "NG9",
+       "locator": "1.4.9",
+       "version": "NG9",
+       "published": "2015-06-01",
+       "updated": "2021-08-09",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "NG9",
+       "locator": "1.4.10",
+       "version": "NG9",
+       "published": "2015-06-01",
+       "updated": "2021-08-09",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "bronchiolitis:20",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng9/chapter/Recommendations",
+       "supporting_sentences": [
+        "Do not routinely carry out blood gas testing in babies or children with bronchiolitis. [2015]",
+        "Consider carrying out capillary blood gas testing in babies and children with severe worsening respiratory distress (when supplemental oxygen concentration is greater than 50%) or suspected impending respiratory failure (see recommendation 1.1.10). [2015]"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Full blood count with differential",
+     "link": {
+      "index_6a": 1,
+      "inv_id": null,
+      "condition_match_6a": []
+     },
+     "role": "Not routine",
+     "diagnosis_basis": "NG9 says do not routinely do blood tests.",
+     "status": "gap",
+     "gap_reason": "The 6A entry has no findings for this condition.",
+     "findings_6a": [],
+     "sources": [
+      {
+       "ref_id": "NG9",
+       "locator": "1.3.6",
+       "version": "NG9",
+       "published": "2015-06-01",
+       "updated": "2021-08-09",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "bronchiolitis:21",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng9/chapter/Recommendations",
+       "supporting_sentences": [
+        "Do not routinely perform blood tests in the assessment of a baby or child with bronchiolitis. [2015]"
+       ]
+      }
+     ]
+    }
+   ],
+   "clinical_scores": [],
+   "treatment": {
+    "drugs": [
+     {
+      "name": "No routine drug treatment",
+      "explanation": "Do not use antibiotics, hypertonic saline, nebulised adrenaline, salbutamol, montelukast, ipratropium, systemic or inhaled corticosteroids, or steroids combined with adrenaline.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "NG9",
+        "locator": "1.4.3",
+        "version": "NG9",
+        "published": "2015-06-01",
+        "updated": "2021-08-09",
+        "checked": "2026-12-26"
+       }
+      ],
+      "review_status": "needs-review",
+      "id": "bronchiolitis:30",
+      "evidence": [
+       {
+        "url": "https://www.nice.org.uk/guidance/ng9/chapter/Recommendations",
+        "supporting_sentences": [
+         "Do not use any of the following to treat bronchiolitis in babies or children:",
+         "antibiotics",
+         "hypertonic saline",
+         "adrenaline (nebulised)",
+         "salbutamol",
+         "montelukast",
+         "ipratropium bromide",
+         "systemic or inhaled corticosteroids",
+         "a combination of systemic corticosteroids and nebulised adrenaline. [2015]"
+        ]
+       }
+      ]
+     }
+    ],
+    "procedures": [
+     {
+      "name": "CPAP",
+      "explanation": "Consider continuous positive airway pressure in babies and children with bronchiolitis who have impending respiratory failure.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "NG9",
+        "locator": "1.4.5",
+        "version": "NG9",
+        "published": "2015-06-01",
+        "updated": "2021-08-09",
+        "checked": "2026-12-25"
+       }
+      ],
+      "review_status": "needs-review",
+      "id": "bronchiolitis:31",
+      "evidence": [
+       {
+        "url": "https://www.nice.org.uk/guidance/ng9/chapter/Recommendations",
+        "supporting_sentences": [
+         "Consider continuous positive airway pressure (CPAP) in babies and children with bronchiolitis who have impending respiratory failure (see recommendation 1.1.10)."
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Upper airway suction",
+      "explanation": "Do not suction routinely; consider it for distress or feeding difficulty from secretions, and perform it if the child presents with apnoea.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "NG9",
+        "locator": "1.4.6-1.4.8",
+        "version": "NG9",
+        "published": "2015-06-01",
+        "updated": "2021-08-09",
+        "checked": "2026-12-25"
+       }
+      ],
+      "review_status": "needs-review",
+      "id": "bronchiolitis:32",
+      "evidence": [
+       {
+        "url": "https://www.nice.org.uk/guidance/ng9/chapter/Recommendations",
+        "supporting_sentences": [
+         "Do not routinely perform upper airway suctioning in babies or children with bronchiolitis."
+        ]
+       },
+       {
+        "url": "https://www.nice.org.uk/guidance/ng9/chapter/Recommendations",
+        "supporting_sentences": [
+         "Consider upper airway suctioning in babies and children who have respiratory distress or feeding difficulties because of upper airway secretions."
+        ]
+       },
+       {
+        "url": "https://www.nice.org.uk/guidance/ng9/chapter/Recommendations",
+        "supporting_sentences": [
+         "Perform upper airway suctioning in babies and children with bronchiolitis presenting with apnoea even if there are no obvious upper airway secretions."
+        ]
+       }
+      ]
+     },
+     {
+      "name": "No routine chest physiotherapy",
+      "explanation": "Do not perform it without relevant comorbidities; consider an assessment where a comorbidity makes clearing secretions harder.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "NG9",
+        "locator": "1.4.1-1.4.2",
+        "version": "NG9",
+        "published": "2015-06-01",
+        "updated": "2021-08-09",
+        "checked": "2026-12-25"
+       }
+      ],
+      "review_status": "needs-review",
+      "id": "bronchiolitis:33",
+      "evidence": [
+       {
+        "url": "https://www.nice.org.uk/guidance/ng9/chapter/Recommendations",
+        "supporting_sentences": [
+         "Do not perform chest physiotherapy on babies and children with bronchiolitis who do not have relevant comorbidities (for example spinal muscular atrophy, severe tracheomalacia)."
+        ]
+       },
+       {
+        "url": "https://www.nice.org.uk/guidance/ng9/chapter/Recommendations",
+        "supporting_sentences": [
+         "Consider requesting a chest physiotherapy assessment in babies and children who have relevant comorbidities (for example spinal muscular atrophy, severe tracheomalacia) when there may be additional difficulty clearing secretions."
+        ]
+       }
+      ]
+     }
+    ],
+    "supportive": [
+     {
+      "name": "Oxygen",
+      "explanation": "For persistent saturation under 90% (6 weeks and over) or under 92% (under 6 weeks or underlying condition).",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "NG9",
+        "locator": "1.4.4",
+        "version": "NG9",
+        "published": "2015-06-01",
+        "updated": "2021-08-09",
+        "checked": "2026-12-26"
+       }
+      ],
+      "review_status": "needs-review",
+      "id": "bronchiolitis:34",
+      "evidence": [
+       {
+        "url": "https://www.nice.org.uk/guidance/ng9/chapter/Recommendations",
+        "supporting_sentences": [
+         "Give oxygen supplementation to babies and children with bronchiolitis if their oxygen saturation is:",
+         "persistently less than 90%, for children aged 6 weeks and over",
+         "persistently less than 92%, for babies under 6 weeks or children of any age with underlying health conditions. [2021]"
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Fluids",
+      "explanation": "Nasogastric or orogastric if oral intake is not enough; intravenous isotonic fluid if not tolerated or in impending respiratory failure.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "NG9",
+        "locator": "1.4.11",
+        "version": "NG9",
+        "published": "2015-06-01",
+        "updated": "2021-08-09",
+        "checked": "2026-12-26"
+       },
+       {
+        "ref_id": "NG9",
+        "locator": "1.4.12",
+        "version": "NG9",
+        "published": "2015-06-01",
+        "updated": "2021-08-09",
+        "checked": "2026-12-26"
+       }
+      ],
+      "review_status": "needs-review",
+      "id": "bronchiolitis:35",
+      "evidence": [
+       {
+        "url": "https://www.nice.org.uk/guidance/ng9/chapter/Recommendations",
+        "supporting_sentences": [
+         "Give fluids by nasogastric or orogastric tube in babies and children with bronchiolitis if they cannot take enough fluid by mouth. [2015]",
+         "Give intravenous isotonic fluids (see the NICE guideline on intravenous fluid therapy in children) to babies and children who:",
+         "do not tolerate nasogastric or orogastric fluids or",
+         "have impending respiratory failure. [2015]"
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Safety information for carers",
+      "explanation": "Red flags: worsening work of breathing, intake 50% to 75% of normal or no wet nappy for 12 hours, apnoea or cyanosis, exhaustion. No smoking in the home.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "NG9",
+        "locator": "1.6.1",
+        "version": "NG9",
+        "published": "2015-06-01",
+        "updated": "2021-08-09",
+        "checked": "2026-12-26"
+       }
+      ],
+      "review_status": "needs-review",
+      "id": "bronchiolitis:36",
+      "evidence": [
+       {
+        "url": "https://www.nice.org.uk/guidance/ng9/chapter/Recommendations",
+        "supporting_sentences": [
+         "worsening work of breathing (for example grunting, nasal flaring, marked chest recession)",
+         "fluid intake is 50% to 75% of normal or no wet nappy for 12 hours",
+         "apnoea or cyanosis",
+         "exhaustion (for example, not responding normally to social cues, wakes only with prolonged stimulation).",
+         "that people should not smoke in the baby or child's home because it increases the risk of more severe symptoms in bronchiolitis"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "complications": [
+    {
+     "name": "Respiratory failure and apnoea",
+     "explanation": "Respiratory failure and apnoea are acute complications; complications are uncommon but more severe with prematurity or heart, lung or immune disease.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "spBRON",
+       "locator": "Complications",
+       "version": "last update 2025-01-12",
+       "published": null,
+       "updated": "2025-01-12",
+       "checked": "2026-12-25"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "bronchiolitis:22",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK519506/",
+       "supporting_sentences": [
+        "Complications from bronchiolitis are uncommon but can be severe, particularly in infants who are premature or have underlying pulmonary, cardiac, or immunocompromised conditions."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK519506/",
+       "supporting_sentences": [
+        "- Respiratory failure"
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK519506/",
+       "supporting_sentences": [
+        "- Apnea"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Aspiration and secondary bacterial infection",
+     "explanation": "Aspiration and secondary bacterial infection are listed acute complications, which are uncommon but can be severe.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "spBRON",
+       "locator": "Complications",
+       "version": "last update 2025-01-12",
+       "published": null,
+       "updated": "2025-01-12",
+       "checked": "2026-12-25"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "bronchiolitis:23",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK519506/",
+       "supporting_sentences": [
+        "Acute complications of bronchiolitis include:"
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK519506/",
+       "supporting_sentences": [
+        "- Aspiration"
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK519506/",
+       "supporting_sentences": [
+        "- Secondary bacterial infections"
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK519506/",
+       "supporting_sentences": [
+        "Complications from bronchiolitis are uncommon but can be severe, particularly in infants who are premature or have underlying pulmonary, cardiac, or immunocompromised conditions."
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Recurrent wheeze and bronchiolitis obliterans",
+     "explanation": "Longer-term complications include recurrent episodes of wheezing and bronchiolitis obliterans; most children recover without incident.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "spBRON",
+       "locator": "Complications",
+       "version": "last update 2025-01-12",
+       "published": null,
+       "updated": "2025-01-12",
+       "checked": "2026-12-25"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "bronchiolitis:24",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK519506/",
+       "supporting_sentences": [
+        "Chronic complications of bronchiolitis include:"
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK519506/",
+       "supporting_sentences": [
+        "- Recurrent episodes of wheezing"
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK519506/",
+       "supporting_sentences": [
+        "- Bronchiolitis obliterans"
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK519506/",
+       "supporting_sentences": [
+        "Even healthy infants may experience acute or chronic complications, although most recover without incident."
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Death",
+     "explanation": "Death is a listed acute complication; half of bronchiolitis deaths occur before 6 months of age, and 97% of infant deaths are in low and middle-income countries.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "spBRON",
+       "locator": "Complications",
+       "version": "last update 2025-01-12",
+       "published": null,
+       "updated": "2025-01-12",
+       "checked": "2026-12-25"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "bronchiolitis:25",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK519506/",
+       "supporting_sentences": [
+        "- Death"
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK519506/",
+       "supporting_sentences": [
+        "Unfortunately, half of these deaths occur within the first 6 months of life, and 97% of all infant deaths from bronchiolitis are reported in low- and middle-income countries."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK519506/",
+       "supporting_sentences": [
+        "Unfortunately, half of these deaths occur within the first 6 months of life, and 97% of all infant deaths from bronchiolitis are reported in low- and middle-income countries."
+       ]
+      }
+     ]
+    }
+   ],
+   "prognosis_follow_up": [
+    {
+     "name": "Usual course",
+     "explanation": "Generally favourable; most infants recover within 5 to 7 days. Cough resolves within 3 weeks in 90% of infants.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "spBRON",
+       "locator": "Prognosis",
+       "version": "last update 2025-01-12",
+       "published": null,
+       "updated": "2025-01-12",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "NG9",
+       "locator": "1.1.2",
+       "version": "NG9",
+       "published": "2015-06-01",
+       "updated": "2021-08-09",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "bronchiolitis:26",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK519506/",
+       "supporting_sentences": [
+        "The prognosis of bronchiolitis is generally favorable, with most infants recovering within 5 to 7 days."
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng9/chapter/Recommendations",
+       "supporting_sentences": [
+        "When diagnosing bronchiolitis, take into account that symptoms usually peak between 3 and 5 days, and that cough resolves in 90% of infants within 3 weeks. [2015]"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Later asthma",
+     "explanation": "Some studies show higher risk; family atopy and recurrent wheeze raise the likelihood.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "spBRON",
+       "locator": "Prognosis",
+       "version": "last update 2025-01-12",
+       "published": null,
+       "updated": "2025-01-12",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "bronchiolitis:27",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK519506/",
+       "supporting_sentences": [
+        "Although some studies suggest an increased risk of asthma following bronchiolitis, only a small percentage of affected children develop asthma.",
+        "A history of recurrent wheezing and a positive family history of asthma, allergies, or atopic dermatitis may increase the likelihood of asthma development in these patients in the future."
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Discharge criteria",
+     "explanation": "Clinically stable, adequate oral fluids, and saturation in air held for 4 hours including sleep (over 90% at 6 weeks and over; over 92% under 6 weeks or with underlying conditions).",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "NG9",
+       "locator": "1.5.1",
+       "version": "NG9",
+       "published": "2015-06-01",
+       "updated": "2021-08-09",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "bronchiolitis:28",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng9/chapter/Recommendations",
+       "supporting_sentences": [
+        "are clinically stable [2015]",
+        "are taking adequate oral fluids [2015]",
+        "have maintained an oxygen saturation in air at the following levels for 4 hours, including a period of sleep:",
+        "over 90%, for children aged 6 weeks and over",
+        "over 92%, for babies under 6 weeks or children of any age with underlying health conditions. [2021]"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Follow-up",
+     "explanation": "Safety information for carers covers red flag symptoms, how to get immediate help if they develop, and follow-up arrangements if necessary.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "NG9",
+       "locator": "1.6.1",
+       "version": "NG9",
+       "published": "2015-06-01",
+       "updated": "2021-08-09",
+       "checked": "2026-12-25"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "bronchiolitis:29",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng9/chapter/Recommendations",
+       "supporting_sentences": [
+        "Provide key safety information for parents and carers to take away for reference for babies and children who will be looked after at home."
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng9/chapter/Recommendations",
+       "supporting_sentences": [
+        "- how to recognise developing 'red flag' symptoms:"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng9/chapter/Recommendations",
+       "supporting_sentences": [
+        "- how to get immediate help from an appropriate professional if any red flag symptoms develop"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng9/chapter/Recommendations",
+       "supporting_sentences": [
+        "- arrangements for follow‑up if necessary."
+       ]
+      }
+     ]
+    }
+   ],
+   "gaps": [
+    "The NG9 recommendations read name no clinical severity score, so clinical_scores is empty.",
+    "The NG9 recommendations read give no instruction on routine viral testing; StatPearls says to identify the virus when possible.",
+    "6A gap: the 6A pulse oximetry entry lacks the NG9 bronchiolitis thresholds. 6A is closed and was not changed.",
+    "Two app records match (RESPA15 and INF12); which is canonical is an app decision, no source settles it.",
+    "The foreign body aspiration source is marked Archived by StatPearls; no replacement has been read.",
+    "Causes, later asthma and several differentials rest on StatPearls, not a guideline."
+   ]
+  }
+ ]
+}

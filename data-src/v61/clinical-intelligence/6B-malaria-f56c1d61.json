@@ -1,0 +1,1631 @@
+{
+ "schema_version": 1,
+ "graph_schema": "6B-pilot-1",
+ "review_status": "needs-review",
+ "entries": [
+  {
+   "id": "COND:malaria",
+   "name": "Malaria",
+   "specialty": "Infectious Diseases",
+   "population": "Adults and children, including pregnancy",
+   "scope": "Diagnosis and treatment of uncomplicated and severe malaria (WHO guidelines with NICE CKS and StatPearls). Prophylaxis and public-health programmes are not covered.",
+   "app_condition_ids": [
+    "INF23",
+    "V44-severe-malaria"
+   ],
+   "review_status": "needs-review",
+   "references": [
+    {
+     "ref_id": "CKS-MAL",
+     "title": "Malaria: assessment",
+     "publisher": "NICE CKS",
+     "version": "last revised January 2024",
+     "published": null,
+     "updated": "2024-01",
+     "url": "https://cks.nice.org.uk/topics/malaria/diagnosis/assessment/",
+     "accessed": "2026-12-26"
+    },
+    {
+     "ref_id": "SP-NBK430732",
+     "title": "Dengue Fever",
+     "publisher": "StatPearls (NCBI Bookshelf)",
+     "version": "last update 2024-03-06",
+     "published": null,
+     "updated": "2024-03-06",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK430732/",
+     "accessed": "2026-12-26"
+    },
+    {
+     "ref_id": "SP-NBK441858",
+     "title": "Leptospirosis",
+     "publisher": "StatPearls (NCBI Bookshelf)",
+     "version": "last update 2024-09-10",
+     "published": null,
+     "updated": "2024-09-10",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK441858/",
+     "accessed": "2026-12-26"
+    },
+    {
+     "ref_id": "SP-NBK459363",
+     "title": "Influenza",
+     "publisher": "StatPearls (NCBI Bookshelf)",
+     "version": "last update 2023-01-23",
+     "published": null,
+     "updated": "2023-01-23",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK459363/",
+     "accessed": "2026-12-26"
+    },
+    {
+     "ref_id": "SP-NBK551711",
+     "title": "Malaria",
+     "publisher": "StatPearls (NCBI Bookshelf)",
+     "version": "last update 2023-07-31",
+     "published": null,
+     "updated": "2023-07-31",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK551711/",
+     "accessed": "2026-12-26"
+    },
+    {
+     "ref_id": "SP-NBK555962",
+     "title": "Plasmodium falciparum Malaria",
+     "publisher": "StatPearls (NCBI Bookshelf)",
+     "version": "last update 2023-08-08",
+     "published": null,
+     "updated": "2023-08-08",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK555962/",
+     "accessed": "2026-12-26"
+    },
+    {
+     "ref_id": "SP-NBK557513",
+     "title": "Typhoid Fever",
+     "publisher": "StatPearls (NCBI Bookshelf)",
+     "version": "last update 2024-04-19",
+     "published": null,
+     "updated": "2024-04-19",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK557513/",
+     "accessed": "2026-12-26"
+    },
+    {
+     "ref_id": "WHO-MAL",
+     "title": "WHO guidelines for malaria",
+     "publisher": "World Health Organization",
+     "version": "10 September 2026",
+     "published": "2026-09-10",
+     "updated": null,
+     "url": "https://iris.who.int/server/api/core/bitstreams/d3c6488b-3ee6-41cb-960f-ddf0202cd74d/content",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "causes": [
+    {
+     "name": "Plasmodium species",
+     "explanation": "Caused by Plasmodium parasites; incubation varies by species, about 8 to 11 days for falciparum and differs for the other species.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "SP-NBK551711",
+       "locator": "Etiology",
+       "version": "last update 2023-07-31",
+       "published": null,
+       "updated": "2023-07-31",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK551711/",
+       "supporting_sentences": [
+        "The incubation period, and therefore time to symptom development, varies by species: 8 to 11 days for P. falciparum, 8 to 17 days for P. vivax, 10 to 17 days for P. ovale, 18 to 40 days for P. malariae (though possibly up to several years), and 9 to 12 days for P. knowlesi."
+       ]
+      }
+     ],
+     "organism": true,
+     "id": "malaria:01"
+    },
+    {
+     "name": "Falciparum malaria",
+     "explanation": "Plasmodium falciparum carries the highest illness and death rates and is present in sub-Saharan and western Africa.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "SP-NBK551711",
+       "locator": "Epidemiology",
+       "version": "last update 2023-07-31",
+       "published": null,
+       "updated": "2023-07-31",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK551711/",
+       "supporting_sentences": [
+        "[1] P. falciparum is present in Western and sub-Saharan Africa and displays the highest morbidity and mortality of the Plasmodia species."
+       ]
+      }
+     ],
+     "organism": true,
+     "id": "malaria:02"
+    },
+    {
+     "name": "Travel to or residence in an endemic area",
+     "explanation": "Take a travel and residence history in anyone with fever, and ask about chemoprophylaxis and previous malaria.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "SP-NBK555962",
+       "locator": "History and Physical",
+       "version": "last update 2023-08-08",
+       "published": null,
+       "updated": "2023-08-08",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "SP-NBK551711",
+       "locator": "History and Physical",
+       "version": "last update 2023-07-31",
+       "published": null,
+       "updated": "2023-07-31",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK555962/",
+       "supporting_sentences": [
+        "[21] [22] It is key to take a detailed travel history in any patient with fever or history of fever, as malaria is a crucial diagnosis to consider in any individual who has traveled to a malaria-endemic area."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK551711/",
+       "supporting_sentences": [
+        "In taking a history, it is essential to inquire about the location of residence, recent travel and use of chemoprophylaxis, exposures (including sick contacts, fresh water, caves, farm/wild animals, insects/arthropods), HIV status, history of current or recent pregnancy, history of G6PD deficiency, history of sickle cell disease, history of anemia, history of blood or other cancers, and history of prior malarial infections (including successful or failed treatments)."
+       ]
+      }
+     ],
+     "id": "malaria:03"
+    }
+   ],
+   "presentation": [
+    {
+     "name": "Fever",
+     "explanation": "Fever is the dominant symptom; the classic cycle of rigors, fever and sweating is now seen less often.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "SP-NBK551711",
+       "locator": "History and Physical",
+       "version": "last update 2023-07-31",
+       "published": null,
+       "updated": "2023-07-31",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "SP-NBK551711",
+       "locator": "Etiology",
+       "version": "last update 2023-07-31",
+       "published": null,
+       "updated": "2023-07-31",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK551711/",
+       "supporting_sentences": [
+        "Fever is the dominant symptom of malaria—fever, especially for seven or more days, in a patient residing in or with recent travel to an endemic region is highly suspicious and should prompt evaluation."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK551711/",
+       "supporting_sentences": [
+        "[1] The periodicity of the Plasmodium lifecycle creates the classic \"malarial paroxysm\" of rigors, followed by several hours of fever, followed by diaphoresis, and a drop to normal body temperature (P. vivax infection establishes a 48-hour cycle), though this is less commonly seen today due to rapid identification and treatment."
+       ]
+      }
+     ],
+     "id": "malaria:04"
+    },
+    {
+     "name": "Non-specific symptoms",
+     "explanation": "Headache, chills, muscle aches, cough, gut upset and malaise make clinical diagnosis unreliable without a test.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "SP-NBK555962",
+       "locator": "History and Physical",
+       "version": "last update 2023-08-08",
+       "published": null,
+       "updated": "2023-08-08",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "SP-NBK551711",
+       "locator": "History and Physical",
+       "version": "last update 2023-07-31",
+       "published": null,
+       "updated": "2023-07-31",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK555962/",
+       "supporting_sentences": [
+        "[6] Symptoms are generally non-specific, including fever, chills, myalgia, headache, anorexia, and cough, making clinical diagnosis unreliable."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK551711/",
+       "supporting_sentences": [
+        "[3] Adults may exhibit headaches, malaise, weakness, gastrointestinal distress, upper respiratory symptoms, and muscle aches; severe cases may include jaundice, confusion, seizures, and dark urine."
+       ]
+      }
+     ],
+     "id": "malaria:05"
+    },
+    {
+     "name": "Children",
+     "explanation": "Children more often have non-specific or gut symptoms such as fever, lethargy, vomiting, cramps and sleepiness.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "SP-NBK551711",
+       "locator": "History and Physical",
+       "version": "last update 2023-07-31",
+       "published": null,
+       "updated": "2023-07-31",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK551711/",
+       "supporting_sentences": [
+        "[2] [1] Children are more likely to present with non-specific or gastrointestinal symptoms such as fever, lethargy, malaise, nausea, vomiting, abdominal cramps, and somnolence."
+       ]
+      }
+     ],
+     "id": "malaria:06"
+    },
+    {
+     "name": "Features of severe disease",
+     "explanation": "Jaundice, confusion, seizures, dark urine, severe anaemia, low glucose, acidosis, kidney impairment or heavy parasitaemia.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "SP-NBK551711",
+       "locator": "History and Physical",
+       "version": "last update 2023-07-31",
+       "published": null,
+       "updated": "2023-07-31",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "SP-NBK555962",
+       "locator": "History and Physical",
+       "version": "last update 2023-08-08",
+       "published": null,
+       "updated": "2023-08-08",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK551711/",
+       "supporting_sentences": [
+        "[3] Adults may exhibit headaches, malaise, weakness, gastrointestinal distress, upper respiratory symptoms, and muscle aches; severe cases may include jaundice, confusion, seizures, and dark urine."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK555962/",
+       "supporting_sentences": [
+        "[4] [21] [13] Laboratory features in severe malaria can show severe anemia, hypoglycemia, acidosis, hyperlactatemia, renal impairment, and hyperparasitemia."
+       ]
+      }
+     ],
+     "id": "malaria:07"
+    }
+   ],
+   "differentials": [
+    {
+     "name": "Enteric (typhoid) fever",
+     "features_of_alternative": "Insidious onset with a stepwise rise in fever and fatigue after 10 to 14 days, sometimes rose spots.",
+     "distinguishing": "A stepwise, slowly rising fever favours enteric fever; films or an antigen test and blood cultures are needed, as they look alike.",
+     "basis": "synthesis",
+     "sources": [
+      {
+       "ref_id": "SP-NBK557513",
+       "locator": "History and Physical",
+       "version": "last update 2024-04-19",
+       "published": null,
+       "updated": "2024-04-19",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "SP-NBK551711",
+       "locator": "Differential Diagnosis",
+       "version": "last update 2023-07-31",
+       "published": null,
+       "updated": "2023-07-31",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "SP-NBK557513",
+       "locator": "Evaluation",
+       "version": "last update 2024-04-19",
+       "published": null,
+       "updated": "2024-04-19",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "WHO-MAL",
+       "locator": "Diagnosing malaria (2015)",
+       "version": "10 September 2026",
+       "published": "2026-09-10",
+       "updated": null,
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK557513/",
+       "supporting_sentences": [
+        "After an incubation period of 10 to 14 days (range 6-30), enteric fever has an insidious onset, with a stepwise increase in fever and fatigue, reaching 38 to 40 °C by the third or fourth day of illness.[CDC."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK557513/",
+       "supporting_sentences": [
+        "Rose spots, such as blanching and 2 to 4 mm erythematous maculopapular lesions, are present in less than a quarter of enteric fever patients (see Image."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK557513/",
+       "supporting_sentences": [
+        "Typhoid and paratyphoid present with febrile, nonspecific illnesses indistinguishable from each other, as well as other febrile illnesses in travelers and endemic areas."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK551711/",
+       "supporting_sentences": [
+        "In a 2017 review of fever in returning travelers, 77% had protozoal malaria, 18% had a bacterial enteric fever (Salmonella enterica, typhi, or paratyphi), and 5% had another infection."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK557513/",
+       "supporting_sentences": [
+        "The preferred and most common culture method, a single blood culture, is positive in only about 50% to 66% of cases in endemic areas."
+       ]
+      },
+      {
+       "url": "https://iris.who.int/server/api/core/bitstreams/d3c6488b-3ee6-41cb-960f-ddf0202cd74d/content",
+       "supporting_sentences": [
+        "Diagnosing malaria (2015) All cases of suspected malaria should have a parasitological test (microscopy or RDT) to confirm the diagnosis."
+       ]
+      }
+     ],
+     "id": "malaria:08"
+    },
+    {
+     "name": "Dengue",
+     "features_of_alternative": "Sudden high fever for 2 to 7 days with flushing, muscle and joint pain and headache; low platelets and white cells.",
+     "distinguishing": "Flushing, joint pain and a low white count favour dengue; both lower platelets, so test for malaria parasites.",
+     "basis": "synthesis",
+     "sources": [
+      {
+       "ref_id": "SP-NBK430732",
+       "locator": "History and Physical",
+       "version": "last update 2024-03-06",
+       "published": null,
+       "updated": "2024-03-06",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "SP-NBK430732",
+       "locator": "Evaluation",
+       "version": "last update 2024-03-06",
+       "published": null,
+       "updated": "2024-03-06",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "SP-NBK551711",
+       "locator": "Evaluation",
+       "version": "last update 2023-07-31",
+       "published": null,
+       "updated": "2023-07-31",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "WHO-MAL",
+       "locator": "Diagnosing malaria (2015)",
+       "version": "10 September 2026",
+       "published": "2026-09-10",
+       "updated": null,
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK430732/",
+       "supporting_sentences": [
+        "The febrile phase: During the febrile phase, individuals typically experience a sudden onset of high-grade fever, reaching approximately 40 °C, which usually lasts for 2 to 7 days."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK430732/",
+       "supporting_sentences": [
+        "[10] Associated symptoms during this phase include facial flushing, skin erythema, myalgias, arthralgias, headache, sore throat, conjunctival injection, anorexia, nausea, and vomiting."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK430732/",
+       "supporting_sentences": [
+        "Common laboratory findings include thrombocytopenia, leukopenia, and elevated levels of aspartate aminotransferase."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK551711/",
+       "supporting_sentences": [
+        "In patients with malaria, complete blood count reveals thrombocytopenia in 60-70% of all cases and varying degrees of anemia in 29% of adults and 78% of children."
+       ]
+      },
+      {
+       "url": "https://iris.who.int/server/api/core/bitstreams/d3c6488b-3ee6-41cb-960f-ddf0202cd74d/content",
+       "supporting_sentences": [
+        "Diagnosing malaria (2015) All cases of suspected malaria should have a parasitological test (microscopy or RDT) to confirm the diagnosis."
+       ]
+      }
+     ],
+     "id": "malaria:09"
+    },
+    {
+     "name": "Leptospirosis",
+     "features_of_alternative": "Sudden flu-like illness with headache, rigors and muscle pain after contact with water or soil contaminated by animal urine.",
+     "distinguishing": "Exposure to contaminated water or animal urine favours leptospirosis; fever and rigors alone do not separate it from malaria.",
+     "basis": "synthesis",
+     "sources": [
+      {
+       "ref_id": "SP-NBK441858",
+       "locator": "History and Physical",
+       "version": "last update 2024-09-10",
+       "published": null,
+       "updated": "2024-09-10",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "SP-NBK441858",
+       "locator": "Etiology",
+       "version": "last update 2024-09-10",
+       "published": null,
+       "updated": "2024-09-10",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK441858/",
+       "supporting_sentences": [
+        "- The anicteric syndrome is self-limited and presents with a nonspecific flu-like illness."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK441858/",
+       "supporting_sentences": [
+        "The onset is usually sudden and can include a headache, cough, non-pruritic rash, fever, rigors, muscle pain, anorexia, and diarrhea."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK441858/",
+       "supporting_sentences": [
+        "This disease is most often spread through exposure to the urine of infected animals either from direct contact or from contact with soil or water contaminated by the urine."
+       ]
+      }
+     ],
+     "id": "malaria:10"
+    },
+    {
+     "name": "Influenza",
+     "features_of_alternative": "Cough, fever, sore throat, muscle aches, headache, runny nose and congested eyes, spreading in seasonal epidemics.",
+     "distinguishing": "Prominent sore throat and runny nose during an outbreak favour influenza, but any fever after exposure still needs a malaria test.",
+     "basis": "synthesis",
+     "sources": [
+      {
+       "ref_id": "SP-NBK459363",
+       "locator": "History and Physical",
+       "version": "last update 2023-01-23",
+       "published": null,
+       "updated": "2023-01-23",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "SP-NBK459363",
+       "locator": "Introduction",
+       "version": "last update 2023-01-23",
+       "published": null,
+       "updated": "2023-01-23",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "WHO-MAL",
+       "locator": "Diagnosing malaria (2015)",
+       "version": "10 September 2026",
+       "published": "2026-09-10",
+       "updated": null,
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK459363/",
+       "supporting_sentences": [
+        "Signs and symptoms of influenza in mild cases include a cough, fever, sore throat, myalgia, headache, runny nose, and congested eyes."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK459363/",
+       "supporting_sentences": [
+        "Influenza spreads rapidly and efficiently in seasonal epidemics."
+       ]
+      },
+      {
+       "url": "https://iris.who.int/server/api/core/bitstreams/d3c6488b-3ee6-41cb-960f-ddf0202cd74d/content",
+       "supporting_sentences": [
+        "Diagnosing malaria (2015) All cases of suspected malaria should have a parasitological test (microscopy or RDT) to confirm the diagnosis."
+       ]
+      }
+     ],
+     "id": "malaria:11"
+    },
+    {
+     "name": "Bacterial or viral meningitis and meningoencephalitis",
+     "features_of_alternative": "Fever with marked sleepiness or seizures.",
+     "distinguishing": "Drowsiness or seizures can be cerebral malaria or meningitis; keep both in view and consider lumbar puncture.",
+     "basis": "synthesis",
+     "sources": [
+      {
+       "ref_id": "SP-NBK551711",
+       "locator": "Differential Diagnosis",
+       "version": "last update 2023-07-31",
+       "published": null,
+       "updated": "2023-07-31",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK551711/",
+       "supporting_sentences": [
+        "In patients presenting with fever and significant somnolence or seizures, viral or bacterial meningitis or meningoencephalitis must remain on the differential and prompt consideration of lumbar puncture."
+       ]
+      }
+     ],
+     "id": "malaria:12"
+    }
+   ],
+   "investigations": [
+    {
+     "name": "Malaria film and rapid antigen",
+     "link": {
+      "index_6a": 107,
+      "inv_id": null,
+      "condition_match_6a": [
+       "Falciparum malaria",
+       "Non-falciparum malaria",
+       "Severe malaria",
+       "Malaria in pregnancy"
+      ]
+     },
+     "role": "Essential diagnostic test",
+     "diagnosis_basis": "Diagnosis basis: all suspected cases need a parasitological test, by microscopy or a rapid diagnostic test.",
+     "status": "linked",
+     "gap_reason": null,
+     "findings_6a": [
+      {
+       "condition": "Falciparum malaria",
+       "findings": [
+        "Most UK cases; can become severe quickly; emergency, test without delay; mixed infections occur",
+        "What it means: Plasmodium falciparum can invade a high proportion of red cells and rapidly cause severe or life-threatening multi-organ disease [TS11]",
+        "Diagnosis basis: diagnosis is only possible with thick and thin blood films, the gold standard, or an antigen test [TS10]",
+        "What it means: Plasmodium falciparum causes about three quarters of UK malaria cases and can rapidly lead to life-threatening multi-organ disease [TS11]"
+       ],
+       "criteria_variants": [
+        {
+         "group": "Negatives needed",
+         "criterion": "Three over 24 to 48 h"
+        },
+        {
+         "group": "Repeat",
+         "criterion": "12 to 24 h, then 24 h later"
+        }
+       ],
+       "sources_6a": [
+        {
+         "ref": "TS10",
+         "title": "Batch 10 source S10 (cks.nice.org.uk)",
+         "url": "https://cks.nice.org.uk/topics/malaria/diagnosis/assessment/",
+         "accessed": "2026-12-25",
+         "published": null,
+         "updated": "2024-01",
+         "date_basis": "page text"
+        },
+        {
+         "ref": "TS11",
+         "title": "Batch 10 source S11 (www.journalofinfection.com)",
+         "url": "https://www.journalofinfection.com/article/S0163-4453%2816%2900047-5/fulltext",
+         "accessed": "2026-12-25",
+         "published": "2016-02-12",
+         "updated": null,
+         "date_basis": "fetch metadata, unverified"
+        }
+       ],
+       "evidence_6a": [
+        {
+         "line": "Diagnosis basis: diagnosis is only possible with thick and thin blood films, the gold standard, or an antigen test [TS10]",
+         "url": "https://cks.nice.org.uk/topics/malaria/diagnosis/assessment/",
+         "supporting_sentences": [
+          "- Diagnosis of malaria is only possible with microscopy of thick and thin blood films (the gold standard) or an antigen detection test."
+         ]
+        },
+        {
+         "line": "What it means: Plasmodium falciparum causes about three quarters of UK malaria cases and can rapidly lead to life-threatening multi-organ disease [TS11]",
+         "url": "https://www.journalofinfection.com/article/S0163-4453%2816%2900047-5/fulltext",
+         "supporting_sentences": [
+          "Approximately three quarters of reported malaria cases in the UK are caused by Plasmodium falciparum, which is capable of invading a high proportion of red blood cells and rapidly leading to severe or life-threatening multi-organ disease."
+         ]
+        },
+        {
+         "line": "What it means: Plasmodium falciparum can invade a high proportion of red cells and rapidly cause severe or life-threatening multi-organ disease [TS11]",
+         "url": "https://www.journalofinfection.com/article/S0163-4453%2816%2900047-5/fulltext",
+         "supporting_sentences": [
+          "Approximately three quarters of reported malaria cases in the UK are caused by Plasmodium falciparum, which is capable of invading a high proportion of red blood cells and rapidly leading to severe or life-threatening multi-organ disease."
+         ]
+        }
+       ]
+      },
+      {
+       "condition": "Non-falciparum malaria",
+       "findings": [
+        "Rapid tests less sensitive",
+        "What it means: mostly Plasmodium vivax, with a few cases from other species such as ovale and malariae [TS11]",
+        "Distinguish: rapid diagnostic testing is available in resource poor settings but has low sensitivity for any species other than P. falciparum [CKSMAL]",
+        "Diagnosis basis: the optimum diagnostic procedure is expert examination of thick and thin blood films to detect and speciate the parasites [TS11]",
+        "Distinguish: rapid diagnostic tests have low sensitivity for species other than P. falciparum [CKSMAL]"
+       ],
+       "criteria_variants": [
+        {
+         "group": "No criterion found",
+         "criterion": "No numeric or formal criterion taken from the passages read. This does not show that none exists; needs a further source."
+        }
+       ],
+       "sources_6a": [
+        {
+         "ref": "TS11",
+         "title": "Batch 10 source S11 (www.journalofinfection.com)",
+         "url": "https://www.journalofinfection.com/article/S0163-4453%2816%2900047-5/fulltext",
+         "accessed": "2026-12-25",
+         "published": "2016-02-12",
+         "updated": null,
+         "date_basis": "fetch metadata, unverified"
+        },
+        {
+         "ref": "CKSMAL",
+         "title": "NICE CKS Malaria, assessment (last revised Jan 2024)",
+         "url": "https://cks.nice.org.uk/topics/malaria/diagnosis/assessment/",
+         "accessed": "2026-12-25",
+         "published": null,
+         "updated": "2024-01",
+         "date_basis": "page text"
+        }
+       ],
+       "evidence_6a": [
+        {
+         "line": "What it means: mostly Plasmodium vivax, with a few cases from other species such as ovale and malariae [TS11]",
+         "url": "https://www.journalofinfection.com/article/S0163-4453%2816%2900047-5/fulltext",
+         "supporting_sentences": [
+          "Most non-falciparum malaria cases are caused by Plasmodium vivax; a few cases are caused by the other species of plasmodium: Plasmodium ovale, Plasmodium malariae or Plasmodium knowlesi."
+         ]
+        },
+        {
+         "line": "Distinguish: rapid diagnostic tests have low sensitivity for species other than P. falciparum [CKSMAL]",
+         "url": "https://cks.nice.org.uk/topics/malaria/diagnosis/assessment/",
+         "supporting_sentences": [
+          "Rapid diagnostic testing (looking for malaria antigen or enzyme) is available in resource poor settings but has low sensivity for any species other than P. falciparum [Orish, 2018; Nolder, 2021]."
+         ]
+        },
+        {
+         "line": "Distinguish: rapid diagnostic testing is available in resource poor settings but has low sensitivity for any species other than P. falciparum [CKSMAL]",
+         "url": "https://cks.nice.org.uk/topics/malaria/diagnosis/assessment/",
+         "supporting_sentences": [
+          "- Rapid diagnostic testing (looking for malaria antigen or enzyme) is available in resource poor settings but has low sensivity for any species other than P. falciparum [Orish, 2018; Nolder, 2021]."
+         ]
+        },
+        {
+         "line": "Diagnosis basis: the optimum diagnostic procedure is expert examination of thick and thin blood films to detect and speciate the parasites [TS11]",
+         "url": "https://www.journalofinfection.com/article/S0163-4453%2816%2900047-5/fulltext",
+         "supporting_sentences": [
+          "The optimum diagnostic procedure is examination of thick and thin blood films by an expert to detect and speciate the malarial parasites."
+         ]
+        }
+       ]
+      },
+      {
+       "condition": "Severe malaria",
+       "findings": [
+        "Intensive care; ARDS, DIC, kidney injury",
+        "What it means: falciparum malaria can rapidly lead to severe or life-threatening multi-organ disease [TS11]",
+        "Diagnosis basis: the optimum test is expert examination of thick and thin blood films to detect and speciate the parasites [TS11]",
+        "What it means: Severe malaria in pregnancy carries high case fatality and pregnancy loss, with hypoglycaemia and pulmonary oedema particularly common [TS11]",
+        "What it means: P. knowlesi is hard to tell from P. malariae on morphology and can rapidly cause severe or fatal malaria [CKSMAL]"
+       ],
+       "criteria_variants": [
+        {
+         "group": "Parasitaemia",
+         "criterion": "over 2%"
+        },
+        {
+         "group": "Other",
+         "criterion": "Impaired consciousness, seizures, glucose under 2.2 mmol/L, pulmonary oedema"
+        }
+       ],
+       "sources_6a": [
+        {
+         "ref": "TS11",
+         "title": "Batch 10 source S11 (www.journalofinfection.com)",
+         "url": "https://www.journalofinfection.com/article/S0163-4453%2816%2900047-5/fulltext",
+         "accessed": "2026-12-25",
+         "published": "2016-02-12",
+         "updated": null,
+         "date_basis": "fetch metadata, unverified"
+        },
+        {
+         "ref": "CKSMAL",
+         "title": "NICE CKS Malaria, assessment (last revised Jan 2024)",
+         "url": "https://cks.nice.org.uk/topics/malaria/diagnosis/assessment/",
+         "accessed": "2026-12-25",
+         "published": null,
+         "updated": "2024-01",
+         "date_basis": "page text"
+        }
+       ],
+       "evidence_6a": [
+        {
+         "line": "What it means: Severe malaria in pregnancy carries high case fatality and pregnancy loss, with hypoglycaemia and pulmonary oedema particularly common [TS11]",
+         "url": "https://www.journalofinfection.com/article/S0163-4453%2816%2900047-5/fulltext",
+         "supporting_sentences": [
+          "Severe malaria in pregnancy is associated with high case fatality rates, pregnancy loss and hypoglycemia and pulmonary oedema are particularly common.<sup>6</sup> There is little published evidence of the use or safety of intravenous artesunate in pregnant women, particularly in the first trimester."
+         ]
+        },
+        {
+         "line": "What it means: P. knowlesi is hard to tell from P. malariae on morphology and can rapidly cause severe or fatal malaria [CKSMAL]",
+         "url": "https://cks.nice.org.uk/topics/malaria/diagnosis/assessment/",
+         "supporting_sentences": [
+          "If P. malariae is suspected in a person returning from travel in South-East Asia, urgent referral should be made to the Malaria Reference Laboratory to exclude P. knowlesi infections as these two species are difficult to distinguish by morphology and P. knowlesi can rapidly cause severe or fatal malaria."
+         ]
+        },
+        {
+         "line": "What it means: falciparum malaria can rapidly lead to severe or life-threatening multi-organ disease [TS11]",
+         "url": "https://www.journalofinfection.com/article/S0163-4453%2816%2900047-5/fulltext",
+         "supporting_sentences": [
+          "Approximately three quarters of reported malaria cases in the UK are caused by Plasmodium falciparum, which is capable of invading a high proportion of red blood cells and rapidly leading to severe or life-threatening multi-organ disease."
+         ]
+        },
+        {
+         "line": "Diagnosis basis: the optimum test is expert examination of thick and thin blood films to detect and speciate the parasites [TS11]",
+         "url": "https://www.journalofinfection.com/article/S0163-4453%2816%2900047-5/fulltext",
+         "supporting_sentences": [
+          "The optimum diagnostic procedure is examination of thick and thin blood films by an expert to detect and speciate the malarial parasites."
+         ]
+        }
+       ]
+      },
+      {
+       "condition": "Malaria in pregnancy",
+       "findings": [
+        "Films can be negative despite placental parasites; expert advice",
+        "What it means: malaria in pregnancy carries a higher risk of severe disease and is associated with miscarriage or stillbirth [TS11]",
+        "Why it happens: in falciparum malaria during pregnancy, parasites can be concentrated in the placenta and scant in the blood, making the infection harder to diagnose [TS11]",
+        "Distinguish: thick films can be negative in pregnancy despite parasites in the placenta [TS10]",
+        "Diagnosis basis: if suspicion remains after negative films, repeat films (with or without a rapid test) after 12 to 24 hours and again after a further 24 hours [TS11]",
+        "What it means: falciparum malaria in pregnancy is more likely to be complicated, with placental parasites, stillbirth or early delivery and difficult diagnosis [TS11]",
+        "GAP: pregnancy detail not quoted."
+       ],
+       "criteria_variants": [
+        {
+         "group": "No criterion found",
+         "criterion": "No numeric or formal criterion taken from the passages read. This does not show that none exists; needs a further source."
+        }
+       ],
+       "sources_6a": [
+        {
+         "ref": "TS10",
+         "title": "Batch 10 source S10 (cks.nice.org.uk)",
+         "url": "https://cks.nice.org.uk/topics/malaria/diagnosis/assessment/",
+         "accessed": "2026-12-25",
+         "published": null,
+         "updated": "2024-01",
+         "date_basis": "page text"
+        },
+        {
+         "ref": "TS11",
+         "title": "Batch 10 source S11 (www.journalofinfection.com)",
+         "url": "https://www.journalofinfection.com/article/S0163-4453%2816%2900047-5/fulltext",
+         "accessed": "2026-12-25",
+         "published": "2016-02-12",
+         "updated": null,
+         "date_basis": "fetch metadata, unverified"
+        }
+       ],
+       "evidence_6a": [
+        {
+         "line": "Distinguish: thick films can be negative in pregnancy despite parasites in the placenta [TS10]",
+         "url": "https://cks.nice.org.uk/topics/malaria/diagnosis/assessment/",
+         "supporting_sentences": [
+          "- In pregnancy, thick films can be negative, despite the presence of parasites in the placenta."
+         ]
+        },
+        {
+         "line": "What it means: falciparum malaria in pregnancy is more likely to be complicated, with placental parasites, stillbirth or early delivery and difficult diagnosis [TS11]",
+         "url": "https://www.journalofinfection.com/article/S0163-4453%2816%2900047-5/fulltext",
+         "supporting_sentences": [
+          "Falciparum malaria in pregnancy is more likely to be complicated: the placenta contains high levels of parasites, stillbirth or early delivery may occur and diagnosis can be difficult if parasites are concentrated in the placenta and scanty in the blood."
+         ]
+        },
+        {
+         "line": "What it means: malaria in pregnancy carries a higher risk of severe disease and is associated with miscarriage or stillbirth [TS11]",
+         "url": "https://www.journalofinfection.com/article/S0163-4453%2816%2900047-5/fulltext",
+         "supporting_sentences": [
+          "Malaria in pregnancy carries a higher risk of severe disease and is also associated with miscarriages or stillbirths."
+         ]
+        },
+        {
+         "line": "Why it happens: in falciparum malaria during pregnancy, parasites can be concentrated in the placenta and scant in the blood, making the infection harder to diagnose [TS11]",
+         "url": "https://www.journalofinfection.com/article/S0163-4453%2816%2900047-5/fulltext",
+         "supporting_sentences": [
+          "Falciparum malaria in pregnancy is more likely to be complicated: the placenta contains high levels of parasites, stillbirth or early delivery may occur and diagnosis can be difficult if parasites are concentrated in the placenta and scanty in the blood."
+         ]
+        },
+        {
+         "line": "Diagnosis basis: if suspicion remains after negative films, repeat films (with or without a rapid test) after 12 to 24 hours and again after a further 24 hours [TS11]",
+         "url": "https://www.journalofinfection.com/article/S0163-4453%2816%2900047-5/fulltext",
+         "supporting_sentences": [
+          "If there is clinical suspicion of malaria, but initial blood films are negative, repeat films, with or without RDT, should be examined after 12–24 h and again after a further 24 h."
+         ]
+        }
+       ]
+      }
+     ],
+     "sources": [
+      {
+       "ref_id": "WHO-MAL",
+       "locator": "Diagnosing malaria (2015)",
+       "version": "10 September 2026",
+       "published": "2026-09-10",
+       "updated": null,
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "CKS-MAL",
+       "locator": "How should I assess a person with suspected malaria?",
+       "version": "last revised January 2024",
+       "published": null,
+       "updated": "2024-01",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://iris.who.int/server/api/core/bitstreams/d3c6488b-3ee6-41cb-960f-ddf0202cd74d/content",
+       "supporting_sentences": [
+        "Diagnosing malaria (2015) All cases of suspected malaria should have a parasitological test (microscopy or RDT) to confirm the diagnosis."
+       ]
+      },
+      {
+       "url": "https://cks.nice.org.uk/topics/malaria/diagnosis/assessment/",
+       "supporting_sentences": [
+        "- Diagnosis of malaria is only possible with microscopy of thick and thin blood films (the gold standard) or an antigen detection test."
+       ]
+      }
+     ],
+     "id": "malaria:13"
+    },
+    {
+     "name": "Peripheral blood film",
+     "link": {
+      "index_6a": 2,
+      "inv_id": "INV:peripheral-blood-film",
+      "condition_match_6a": [
+       "Malaria"
+      ]
+     },
+     "role": "Species and parasite density",
+     "diagnosis_basis": "Diagnosis basis: thick and thin films identify the species and parasite density, which shape prognosis and treatment.",
+     "status": "linked",
+     "gap_reason": null,
+     "findings_6a": [
+      {
+       "condition": "Malaria",
+       "findings": [
+        "Thick film detects parasites; thin film gives species and parasite density",
+        "Not excluded until three negative samples over 24 to 48 hours",
+        "Fever after travel to a malaria area needs an urgent film without waiting for a fever spike",
+        "What it means: in an active infection the parasites re-enter the bloodstream and invade red cells [SPMALARIA]",
+        "Why it happens: a parasitic infection spread by the Anopheles mosquito that causes acute, life-threatening disease [SPMALARIA]",
+        "Distinguish: thick and thin films identify the species and parasite density [CKSMAL]",
+        "Diagnosis basis: microscopy of films or an antigen test is needed for diagnosis [CKSMAL]"
+       ],
+       "criteria_variants": [
+        {
+         "group": "No criterion found",
+         "criterion": "No numeric or formal criterion taken from the passages read. This does not show that none exists; needs a further source."
+        }
+       ],
+       "sources_6a": [
+        {
+         "ref": "CKSMAL",
+         "title": "NICE CKS Malaria, assessment (last revised Jan 2024)",
+         "url": "https://cks.nice.org.uk/topics/malaria/diagnosis/assessment/",
+         "accessed": "2026-12-25",
+         "published": null,
+         "updated": "2024-01",
+         "date_basis": "page text"
+        },
+        {
+         "ref": "GOVMAL",
+         "title": "GOV.UK malaria prevention guidelines, Diagnosis (updated 17 Dec 2026)",
+         "url": "https://www.gov.uk/government/publications/malaria-prevention-guidelines-for-travellers-from-the-uk-2026/diagnosis",
+         "accessed": "2026-12-25",
+         "published": "2022-03",
+         "updated": "2026-12-17",
+         "date_basis": "page text"
+        },
+        {
+         "ref": "SPMALARIA",
+         "title": "StatPearls, Malaria",
+         "url": "https://www.ncbi.nlm.nih.gov/books/NBK551711/",
+         "version": "last update 2023-07-31",
+         "published": null,
+         "updated": "2023-07-31",
+         "accessed": "2026-12-25"
+        }
+       ],
+       "evidence_6a": [
+        {
+         "line": "Distinguish: thick and thin films identify the species and parasite density [CKSMAL]",
+         "url": "https://cks.nice.org.uk/topics/malaria/diagnosis/assessment/",
+         "supporting_sentences": [
+          "- Giemsa stained thick and thin blood films are the tests of choice to identify the causative Plasmodium species and parasite density — these have important implications for prognosis and treatment decisions [Behrens, 2021]."
+         ]
+        },
+        {
+         "line": "Diagnosis basis: microscopy of films or an antigen test is needed for diagnosis [CKSMAL]",
+         "url": "https://cks.nice.org.uk/topics/malaria/diagnosis/assessment/",
+         "supporting_sentences": [
+          "- Diagnosis of malaria is only possible with microscopy of thick and thin blood films (the gold standard) or an antigen detection test."
+         ]
+        },
+        {
+         "line": "Why it happens: a parasitic infection spread by the Anopheles mosquito that causes acute, life-threatening disease [SPMALARIA]",
+         "url": "https://www.ncbi.nlm.nih.gov/books/NBK551711/",
+         "supporting_sentences": [
+          "Malaria is a parasitic infection transmitted by the Anopheles mosquito that leads to acute life-threatening disease and poses a significant global health threat."
+         ]
+        },
+        {
+         "line": "What it means: in an active infection the parasites re-enter the bloodstream and invade red cells [SPMALARIA]",
+         "url": "https://www.ncbi.nlm.nih.gov/books/NBK551711/",
+         "supporting_sentences": [
+          "In an active infection, organisms reenter the bloodstream and invade erythrocytes."
+         ]
+        }
+       ]
+      }
+     ],
+     "sources": [
+      {
+       "ref_id": "CKS-MAL",
+       "locator": "Blood films are essential to confirm a diagnosis of malaria",
+       "version": "last revised January 2024",
+       "published": null,
+       "updated": "2024-01",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://cks.nice.org.uk/topics/malaria/diagnosis/assessment/",
+       "supporting_sentences": [
+        "- Giemsa stained thick and thin blood films are the tests of choice to identify the causative Plasmodium species and parasite density — these have important implications for prognosis and treatment decisions [Behrens, 2021]."
+       ]
+      }
+     ],
+     "id": "malaria:14"
+    },
+    {
+     "name": "Full blood count with differential",
+     "link": {
+      "index_6a": 1,
+      "inv_id": null,
+      "condition_match_6a": []
+     },
+     "role": "Anaemia and platelets",
+     "diagnosis_basis": "Thrombocytopenia is common and anaemia varies, being more severe with falciparum malaria.",
+     "status": "gap",
+     "gap_reason": "The 6A entry has no findings for this condition.",
+     "findings_6a": [],
+     "sources": [
+      {
+       "ref_id": "SP-NBK551711",
+       "locator": "Evaluation",
+       "version": "last update 2023-07-31",
+       "published": null,
+       "updated": "2023-07-31",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK551711/",
+       "supporting_sentences": [
+        "In patients with malaria, complete blood count reveals thrombocytopenia in 60-70% of all cases and varying degrees of anemia in 29% of adults and 78% of children."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK551711/",
+       "supporting_sentences": [
+        "[2] Anemia is more severe in P. falciparum due to invasion of all aged erythrocytes and capillary and splenic erythrocyte sequestration secondary to decreased flexibility and cytoadherence."
+       ]
+      }
+     ],
+     "id": "malaria:15"
+    },
+    {
+     "name": "Glucose (fasting, random)",
+     "link": {
+      "index_6a": 27,
+      "inv_id": null,
+      "condition_match_6a": []
+     },
+     "role": "Hypoglycaemia",
+     "diagnosis_basis": "Low glucose is a laboratory feature of severe malaria.",
+     "status": "gap",
+     "gap_reason": "The 6A entry has no findings for this condition.",
+     "findings_6a": [],
+     "sources": [
+      {
+       "ref_id": "SP-NBK555962",
+       "locator": "History and Physical",
+       "version": "last update 2023-08-08",
+       "published": null,
+       "updated": "2023-08-08",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK555962/",
+       "supporting_sentences": [
+        "[4] [21] [13] Laboratory features in severe malaria can show severe anemia, hypoglycemia, acidosis, hyperlactatemia, renal impairment, and hyperparasitemia."
+       ]
+      }
+     ],
+     "id": "malaria:16"
+    },
+    {
+     "name": "Urea and electrolytes with creatinine and eGFR",
+     "link": {
+      "index_6a": 22,
+      "inv_id": null,
+      "condition_match_6a": []
+     },
+     "role": "Kidney injury",
+     "diagnosis_basis": "Acute kidney injury complicates up to 40% of falciparum malaria.",
+     "status": "gap",
+     "gap_reason": "The 6A entry has no findings for this condition.",
+     "findings_6a": [],
+     "sources": [
+      {
+       "ref_id": "SP-NBK555962",
+       "locator": "Complications",
+       "version": "last update 2023-08-08",
+       "published": null,
+       "updated": "2023-08-08",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK555962/",
+       "supporting_sentences": [
+        "- Acute kidney injury complicates up to 40% of P. falciparum malaria."
+       ]
+      }
+     ],
+     "id": "malaria:17"
+    },
+    {
+     "name": "Arterial / venous blood gas",
+     "link": {
+      "index_6a": 35,
+      "inv_id": null,
+      "condition_match_6a": []
+     },
+     "role": "Acidosis",
+     "diagnosis_basis": "Acidosis and raised lactate are among the listed complications of malaria.",
+     "status": "gap",
+     "gap_reason": "The 6A entry has no findings for this condition.",
+     "findings_6a": [],
+     "sources": [
+      {
+       "ref_id": "SP-NBK555962",
+       "locator": "Complications",
+       "version": "last update 2023-08-08",
+       "published": null,
+       "updated": "2023-08-08",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK555962/",
+       "supporting_sentences": [
+        "- Acid-base disturbances – mostly acidosis and hyperlactatemia [13]"
+       ]
+      }
+     ],
+     "id": "malaria:18"
+    },
+    {
+     "name": "CSF analysis and culture",
+     "link": {
+      "index_6a": 101,
+      "inv_id": null,
+      "condition_match_6a": []
+     },
+     "role": "Exclude meningitis in cerebral presentations",
+     "diagnosis_basis": "With altered mental state, lumbar puncture, lactate and blood gas may be indicated.",
+     "status": "gap",
+     "gap_reason": "The 6A entry has no findings for this condition. It has meningitis and haemorrhage entries only.",
+     "findings_6a": [],
+     "sources": [
+      {
+       "ref_id": "SP-NBK551711",
+       "locator": "Evaluation",
+       "version": "last update 2023-07-31",
+       "published": null,
+       "updated": "2023-07-31",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK551711/",
+       "supporting_sentences": [
+        "In patients with altered mental status, when cerebral malaria is suspected, a lactate level, arterial blood gas, and lumbar puncture may also be indicated."
+       ]
+      }
+     ],
+     "id": "malaria:19"
+    },
+    {
+     "name": "G6PD assay",
+     "link": {
+      "index_6a": 10,
+      "inv_id": null,
+      "condition_match_6a": []
+     },
+     "role": "Before primaquine or tafenoquine",
+     "diagnosis_basis": "G6PD status should guide primaquine or tafenoquine used to prevent relapse.",
+     "status": "gap",
+     "gap_reason": "The 6A entry has no findings for this condition.",
+     "findings_6a": [],
+     "sources": [
+      {
+       "ref_id": "WHO-MAL",
+       "locator": "Blood stage infection (2024)",
+       "version": "10 September 2026",
+       "published": "2026-09-10",
+       "updated": null,
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://iris.who.int/server/api/core/bitstreams/d3c6488b-3ee6-41cb-960f-ddf0202cd74d/content",
+       "supporting_sentences": [
+        "Blood stage infection (2024) The G6PD status of patients should be used to guide administration of either primaquine or tafenoquine for preventing relapse."
+       ]
+      }
+     ],
+     "id": "malaria:20"
+    }
+   ],
+   "clinical_scores": [
+    {
+     "name": "Uncomplicated or severe",
+     "explanation": "Uncomplicated malaria has symptoms without clinical or laboratory signs of severity or vital organ dysfunction.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "SP-NBK555962",
+       "locator": "History and Physical",
+       "version": "last update 2023-08-08",
+       "published": null,
+       "updated": "2023-08-08",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK555962/",
+       "supporting_sentences": [
+        "[4] The WHO defines the presence of symptoms without clinical or laboratory signs to indicate severity or vital organ dysfunction as uncomplicated malaria."
+       ]
+      }
+     ],
+     "id": "malaria:21"
+    }
+   ],
+   "treatment": {
+    "drugs": [
+     {
+      "name": "Artemether-lumefantrine in the first trimester",
+      "explanation": "For uncomplicated falciparum malaria in the first trimester of pregnancy, WHO advises artemether-lumefantrine.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "WHO-MAL",
+        "locator": "Treatment in the first trimester of pregnancy (2022)",
+        "version": "10 September 2026",
+        "published": "2026-09-10",
+        "updated": null,
+        "checked": "2026-12-26"
+       }
+      ],
+      "review_status": "needs-review",
+      "evidence": [
+       {
+        "url": "https://iris.who.int/server/api/core/bitstreams/d3c6488b-3ee6-41cb-960f-ddf0202cd74d/content",
+        "supporting_sentences": [
+         "Treatment in the first trimester of pregnancy (2022) Pregnant women with uncomplicated P. falciparum malaria should be treated with artemether-lumefantrine during the first trimester."
+        ]
+       }
+      ],
+      "id": "malaria:27"
+     },
+     {
+      "name": "Parenteral artesunate for severe malaria",
+      "explanation": "Give intravenous or intramuscular artesunate to adults and children, including in all trimesters, for at least 24 hours and until oral medicine is tolerated.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "WHO-MAL",
+        "locator": "Treating severe malaria (2015)",
+        "version": "10 September 2026",
+        "published": "2026-09-10",
+        "updated": null,
+        "checked": "2026-12-26"
+       }
+      ],
+      "review_status": "needs-review",
+      "evidence": [
+       {
+        "url": "https://iris.who.int/server/api/core/bitstreams/d3c6488b-3ee6-41cb-960f-ddf0202cd74d/content",
+        "supporting_sentences": [
+         "Treating severe malaria (2015) Adults and children with severe malaria (including infants, pregnant women in all trimesters and lactating women) should be treated with intravenous or intramuscular artesunate for at least 24 h and until they can tolerate oral medication."
+        ]
+       }
+      ],
+      "id": "malaria:28"
+     },
+     {
+      "name": "Complete with an artemisinin combination",
+      "explanation": "After at least 24 hours of parenteral treatment and once oral drugs are tolerated, finish with 3 days of an ACT.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "WHO-MAL",
+        "locator": "Treating severe malaria (2015)",
+        "version": "10 September 2026",
+        "published": "2026-09-10",
+        "updated": null,
+        "checked": "2026-12-26"
+       }
+      ],
+      "review_status": "needs-review",
+      "evidence": [
+       {
+        "url": "https://iris.who.int/server/api/core/bitstreams/d3c6488b-3ee6-41cb-960f-ddf0202cd74d/content",
+        "supporting_sentences": [
+         "Once a patient has received at least 24 h of parenteral therapy and can tolerate oral therapy, treatment should be completed with 3 days of an ACT."
+        ]
+       }
+      ],
+      "id": "malaria:29"
+     },
+     {
+      "name": "Primaquine or tafenoquine against relapse",
+      "explanation": "Used to prevent relapse of malaria; the patient's G6PD status guides which of the two is given, if either.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "WHO-MAL",
+        "locator": "Blood stage infection (2024)",
+        "version": "10 September 2026",
+        "published": "2026-09-10",
+        "updated": null,
+        "checked": "2026-12-26"
+       }
+      ],
+      "review_status": "needs-review",
+      "evidence": [
+       {
+        "url": "https://iris.who.int/server/api/core/bitstreams/d3c6488b-3ee6-41cb-960f-ddf0202cd74d/content",
+        "supporting_sentences": [
+         "Blood stage infection (2024) The G6PD status of patients should be used to guide administration of either primaquine or tafenoquine for preventing relapse."
+        ]
+       }
+      ],
+      "id": "malaria:30"
+     }
+    ],
+    "procedures": [
+     {
+      "name": "Pre-referral artesunate",
+      "explanation": "Where full treatment of severe malaria is not possible but injections are available, give one intramuscular artesunate dose and refer.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "WHO-MAL",
+        "locator": "Pre-referral treatment options (2015)",
+        "version": "10 September 2026",
+        "published": "2026-09-10",
+        "updated": null,
+        "checked": "2026-12-26"
+       }
+      ],
+      "review_status": "needs-review",
+      "evidence": [
+       {
+        "url": "https://iris.who.int/server/api/core/bitstreams/d3c6488b-3ee6-41cb-960f-ddf0202cd74d/content",
+        "supporting_sentences": [
+         "Pre-referral treatment options (2015) Where complete treatment of severe malaria is not possible, but injections are available, adults and children should be given a single intramuscular dose of artesunate, and referred to an appropriate facility for further care."
+        ]
+       }
+      ],
+      "id": "malaria:31"
+     }
+    ],
+    "supportive": [
+     {
+      "name": "Watch high parasitaemia closely",
+      "explanation": "Heavy falciparum parasitaemia raises the risk of treatment failure, severe disease and death, so monitor closely while they also receive an artemisinin combination.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "WHO-MAL",
+        "locator": "Hyperparasitaemia (2015)",
+        "version": "10 September 2026",
+        "published": "2026-09-10",
+        "updated": null,
+        "checked": "2026-12-26"
+       }
+      ],
+      "review_status": "needs-review",
+      "evidence": [
+       {
+        "url": "https://iris.who.int/server/api/core/bitstreams/d3c6488b-3ee6-41cb-960f-ddf0202cd74d/content",
+        "supporting_sentences": [
+         "Hyperparasitaemia (2015) People with P. falciparum hyperparasitaemia are at increased risk for treatment failure, severe malaria and death and should be closely monitored, in addition to receiving an ACT."
+        ]
+       }
+      ],
+      "id": "malaria:32"
+     }
+    ]
+   },
+   "complications": [
+    {
+     "name": "Cerebral malaria",
+     "explanation": "Impaired consciousness not explained by another cause, with proven malaria; it accounts for most fatal cases.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "SP-NBK555962",
+       "locator": "Complications",
+       "version": "last update 2023-08-08",
+       "published": null,
+       "updated": "2023-08-08",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "SP-NBK551711",
+       "locator": "Complications",
+       "version": "last update 2023-07-31",
+       "published": null,
+       "updated": "2023-07-31",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK555962/",
+       "supporting_sentences": [
+        "[16] It is a clinical syndrome defined as an impaired consciousness (clinically determined as stated in Table 1) that cannot be attributed to other causes such as convulsions, hypoglycemia, sedative drugs, or other non-malarial causes and is associated with an unequivocal diagnosis of malarial infection."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK551711/",
+       "supporting_sentences": [
+        "Cerebral malaria accounts for 80% of fatal malaria cases, most often occurring with P. falciparum infection."
+       ]
+      }
+     ],
+     "id": "malaria:22"
+    },
+    {
+     "name": "Severe anaemia, kidney and lung injury",
+     "explanation": "Severe anaemia, acute kidney injury, non-cardiogenic pulmonary oedema and acute respiratory distress.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "SP-NBK551711",
+       "locator": "Complications",
+       "version": "last update 2023-07-31",
+       "published": null,
+       "updated": "2023-07-31",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "SP-NBK555962",
+       "locator": "Complications",
+       "version": "last update 2023-08-08",
+       "published": null,
+       "updated": "2023-08-08",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK551711/",
+       "supporting_sentences": [
+        "The significant complications of malaria are cerebral malaria, severe malarial anemia, and nephrotic syndrome (NS)."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK555962/",
+       "supporting_sentences": [
+        "- Acute kidney injury complicates up to 40% of P. falciparum malaria."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK555962/",
+       "supporting_sentences": [
+        "- Non-cardiogenic pulmonary edema, acute respiratory distress syndrome (ARDS), and hypoxia [13]"
+       ]
+      }
+     ],
+     "id": "malaria:23"
+    },
+    {
+     "name": "Harm in pregnancy",
+     "explanation": "Severe disease is more likely in later pregnancy, and infection is linked with low birth weight and infant death.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "SP-NBK555962",
+       "locator": "History and Physical",
+       "version": "last update 2023-08-08",
+       "published": null,
+       "updated": "2023-08-08",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK555962/",
+       "supporting_sentences": [
+        "[6] [15] It is more likely for a pregnant woman in the second or third trimester to develop severe malaria with complications such as hypoglycemia and pulmonary edema, compared to non-pregnant adults."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK555962/",
+       "supporting_sentences": [
+        "[15] Malaria in pregnancy has a devastating effect not only on maternal health but has been associated with increased infant mortality due to low birth weight caused by either intrauterine growth restriction or preterm labor or both."
+       ]
+      }
+     ],
+     "id": "malaria:24"
+    }
+   ],
+   "prognosis_follow_up": [
+    {
+     "name": "Recovery with complete treatment",
+     "explanation": "With appropriate and complete antimalarial treatment, symptoms usually resolve fully.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "SP-NBK551711",
+       "locator": "Prognosis",
+       "version": "last update 2023-07-31",
+       "published": null,
+       "updated": "2023-07-31",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK551711/",
+       "supporting_sentences": [
+        "[2] [1] Appropriate, complete treatment usually results in a full resolution of symptoms."
+       ]
+      }
+     ],
+     "id": "malaria:25"
+    },
+    {
+     "name": "Relapse and recrudescence",
+     "explanation": "Symptoms can return months to years later through reinfection or dormant liver forms, or within weeks if treatment was incomplete.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "SP-NBK551711",
+       "locator": "Prognosis",
+       "version": "last update 2023-07-31",
+       "published": null,
+       "updated": "2023-07-31",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK551711/",
+       "supporting_sentences": [
+        "Relapse is a case of recurrent symptoms months to years after the resolution of erythrocytic organisms due to reinfection or hypnozoite activation."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK551711/",
+       "supporting_sentences": [
+        "[2] [1] Recrudescence is defined as recurrent symptoms within days to weeks of acute illness due to remaining parasitemia after ineffective or incomplete treatment or failed host immune response, more commonly in P. falciparum."
+       ]
+      }
+     ],
+     "id": "malaria:26"
+    }
+   ],
+   "gaps": [
+    "WHO guidance is global; Sudan national treatment protocol was not read and may differ.",
+    "No 6A findings for this condition on full blood count, urea and electrolytes, liver blood tests, glucose, blood gas, blood culture, CSF or G6PD testing.",
+    "Antimalarial doses are left to the guideline.",
+    "Differentials listed by StatPearls but not given entries include viral haemorrhagic fevers, yellow fever, hepatitis and other bacterial and viral fevers."
+   ]
+  }
+ ]
+}

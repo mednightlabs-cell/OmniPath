@@ -1,0 +1,2098 @@
+{
+ "schema_version": 1,
+ "graph_schema": "6B-pilot-1",
+ "review_status": "needs-review",
+ "entries": [
+  {
+   "id": "COND:acute-appendicitis",
+   "name": "Acute appendicitis",
+   "specialty": "Surgery",
+   "population": "Adults and children; pregnancy and paediatric differences are stated per item",
+   "scope": "Diagnosis and management as covered by the WSES 2020 guideline.",
+   "app_condition_ids": [
+    "gastro30",
+    "GIT20"
+   ],
+   "review_status": "needs-review",
+   "references": [
+    {
+     "ref_id": "NG126",
+     "title": "Ectopic pregnancy and miscarriage: diagnosis and initial management",
+     "publisher": "NICE",
+     "version": "NG126",
+     "published": "2019-04-17",
+     "updated": "2026-06-17",
+     "url": "https://www.nice.org.uk/guidance/ng126/resources/ectopic-pregnancy-and-miscarriage-diagnosis-and-initial-management-pdf-66141662244037",
+     "accessed": "2026-12-25"
+    },
+    {
+     "ref_id": "WSES2020",
+     "title": "Diagnosis and treatment of acute appendicitis: 2020 update of the WSES Jerusalem guidelines",
+     "publisher": "World Journal of Emergency Surgery 15:27",
+     "version": "2020 update",
+     "published": "2020-04-15",
+     "updated": null,
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7386163/",
+     "accessed": "2026-12-25"
+    },
+    {
+     "ref_id": "pmcRSD",
+     "title": "Current Recommendations on Diagnosis and Management of Right-Sided Diverticulitis",
+     "publisher": "Gastroenterology Research and Practice (PMC2659845)",
+     "version": "2009:359485",
+     "published": "2009-03-24",
+     "updated": null,
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2659845/",
+     "accessed": "2026-12-26"
+    },
+    {
+     "ref_id": "spAPP",
+     "title": "Appendicitis",
+     "publisher": "StatPearls (NCBI Bookshelf)",
+     "version": "last update 2024-02-12",
+     "published": null,
+     "updated": "2024-02-12",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK493193/",
+     "accessed": "2026-12-25"
+    },
+    {
+     "ref_id": "spGE",
+     "title": "Viral Gastroenteritis",
+     "publisher": "StatPearls (NCBI Bookshelf)",
+     "version": "last update 2025-05-04",
+     "published": null,
+     "updated": "2025-05-04",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK518995/",
+     "accessed": "2026-12-25"
+    },
+    {
+     "ref_id": "spMAD",
+     "title": "Mesenteric Adenitis",
+     "publisher": "StatPearls (NCBI Bookshelf)",
+     "version": "last update 2023-08-08",
+     "published": null,
+     "updated": "2023-08-08",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK560822/",
+     "accessed": "2026-12-25"
+    },
+    {
+     "ref_id": "spPAPP",
+     "title": "Pediatric Appendicitis",
+     "publisher": "StatPearls (NCBI Bookshelf)",
+     "version": "last update 2025-06-17",
+     "published": null,
+     "updated": "2025-06-17",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK441864/",
+     "accessed": "2026-12-25"
+    },
+    {
+     "ref_id": "spPID",
+     "title": "Pelvic Inflammatory Disease",
+     "publisher": "StatPearls (NCBI Bookshelf)",
+     "version": "last update 2025-06-02",
+     "published": null,
+     "updated": "2025-06-02",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK499959/",
+     "accessed": "2026-12-25"
+    },
+    {
+     "ref_id": "spRENAL",
+     "title": "Ureterolithiasis",
+     "publisher": "StatPearls (NCBI Bookshelf)",
+     "version": "last update 2024-04-20",
+     "published": null,
+     "updated": "2024-04-20",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK560674/",
+     "accessed": "2026-12-25"
+    },
+    {
+     "ref_id": "spTORS",
+     "title": "Ovarian Torsion",
+     "publisher": "StatPearls (NCBI Bookshelf)",
+     "version": "last update 2023-07-17",
+     "published": null,
+     "updated": "2023-07-17",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK560675/",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "causes": [
+    {
+     "name": "Obstruction of the appendiceal lumen",
+     "explanation": "Obstruction raises pressure inside the appendix, bacteria overgrow, the wall becomes ischaemic and inflamed, and it can perforate.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "spAPP",
+       "locator": "Etiology",
+       "version": "last update 2024-02-12",
+       "published": null,
+       "updated": "2024-02-12",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "spAPP",
+       "locator": "Pathophysiology",
+       "version": "last update 2024-02-12",
+       "published": null,
+       "updated": "2024-02-12",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "acute-appendicitis:01",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK493193/",
+       "supporting_sentences": [
+        "Appendicitis is primarily caused by obstruction of the appendiceal lumen leading to inflammation.",
+        "Regardless of its cause, appendiceal luminal obstruction causes a rise in both intraluminal and intramural pressure.",
+        "As lymphatic and vascular compromise continues to progress, the wall of the appendix undergoes ischemia and necrosis.",
+        "In addition, bacterial overgrowth occurs within the obstructed appendix, initially dominated by aerobic organisms during the early stages of appendicitis and later transitioning to a mixture of aerobic and anaerobic bacteria as the disease progresses.",
+        "Once significant inflammation and necrosis develop, the appendix becomes susceptible to perforation, which can form a localized abscess."
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Appendicolith (faecolith)",
+     "explanation": "A common cause of obstruction in adults. It matters for treatment: WSES recommends discussing antibiotics instead of surgery when the disease is uncomplicated and there is no appendicolith.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "spAPP",
+       "locator": "Etiology",
+       "version": "last update 2024-02-12",
+       "published": null,
+       "updated": "2024-02-12",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "WSES2020",
+       "locator": "Recommendation 2.1.1",
+       "version": "2020 update",
+       "published": "2020-04-15",
+       "updated": null,
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "acute-appendicitis:02",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK493193/",
+       "supporting_sentences": [
+        "The obstruction can be due to various factors such as appendicoliths, appendiceal tumors, intestinal parasites, or hypertrophied lymphatic tissues.",
+        "In adults, acute appendicitis is commonly attributed to various causes, including infections, fecaliths, or tumors."
+       ]
+      },
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7386163/",
+       "supporting_sentences": [
+        "Recommendation 2.1.1 We recommend discussing NOM with antibiotics as a safe alternative to surgery in selected patients with uncomplicated acute appendicitis and absence of appendicolith, advising of the possibility of failure and misdiagnosing complicated appendicitis [QoE: High; Strength of Recommendation: Strong; 1A]."
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Lymphoid hyperplasia",
+     "explanation": "Especially in children and adolescents, whose appendix is rich in lymphoid tissue.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "spPAPP",
+       "locator": "Etiology",
+       "version": "last update 2025-06-17",
+       "published": null,
+       "updated": "2025-06-17",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "acute-appendicitis:03",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK441864/",
+       "supporting_sentences": [
+        "Appendicitis most commonly results from obstruction of the appendiceal lumen, which may be caused by lymphoid hyperplasia, fecaliths, foreign bodies, or, less commonly, tumors.[4][5] The appendix contains abundant lymphoid tissue in the mucosa and submucosa, especially in children and adolescents, making it particularly susceptible to lymphoid hyperplasia."
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Tumour, parasite or foreign body",
+     "explanation": "Appendiceal tumours, intestinal parasites or enlarged lymphoid tissue can block the lumen; in children lymphoid hyperplasia is the most common cause.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "spAPP",
+       "locator": "Etiology",
+       "version": "last update 2024-02-12",
+       "published": null,
+       "updated": "2024-02-12",
+       "checked": "2026-12-25"
+      },
+      {
+       "ref_id": "spPAPP",
+       "locator": "Etiology",
+       "version": "last update 2025-06-17",
+       "published": null,
+       "updated": "2025-06-17",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "acute-appendicitis:04",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK493193/",
+       "supporting_sentences": [
+        "The obstruction can be due to various factors such as appendicoliths, appendiceal tumors, intestinal parasites, or hypertrophied lymphatic tissues."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK493193/",
+       "supporting_sentences": [
+        "In the pediatric population, acute appendicitis is most commonly caused by lymphoid hyperplasia."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK441864/",
+       "supporting_sentences": [
+        "Appendicitis most commonly results from obstruction of the appendiceal lumen, which may be caused by lymphoid hyperplasia, fecaliths, foreign bodies, or, less commonly, tumors.[4][5] The appendix contains abundant lymphoid tissue in the mucosa and submucosa, especially in children and adolescents, making it particularly susceptible to lymphoid hyperplasia."
+       ]
+      }
+     ]
+    }
+   ],
+   "presentation": [
+    {
+     "name": "Migrating abdominal pain",
+     "explanation": "Pain typically begins as diffuse or periumbilical and later localises to the right lower quadrant. It may intensify on walking or coughing.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "spAPP",
+       "locator": "History and Physical",
+       "version": "last update 2024-02-12",
+       "published": null,
+       "updated": "2024-02-12",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "acute-appendicitis:05",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK493193/",
+       "supporting_sentences": [
+        "The primary symptom of acute appendicitis typically begins as a diffuse or periumbilical abdominal pain that eventually becomes localized to the right lower quadrant.",
+        "Patients may experience pain that awakens them from sleep or intensifies when walking or coughing."
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Anorexia, nausea, vomiting",
+     "explanation": "Pain often comes before vomiting. Diarrhoea, malaise or urinary symptoms can occur.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "spPAPP",
+       "locator": "History and Physical",
+       "version": "last update 2025-06-17",
+       "published": null,
+       "updated": "2025-06-17",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "spAPP",
+       "locator": "History and Physical",
+       "version": "last update 2024-02-12",
+       "published": null,
+       "updated": "2024-02-12",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "acute-appendicitis:06",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK441864/",
+       "supporting_sentences": [
+        "Abdominal pain often precedes vomiting and may be accompanied by anorexia and fever."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK493193/",
+       "supporting_sentences": [
+        "Alongside abdominal pain, individuals may also present with anorexia, nausea with or without vomiting, diarrhea, malaise, and urinary frequency or urgency."
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Fever",
+     "explanation": "Only about 40% of patients with acute appendicitis are febrile when they present, so a normal temperature is common.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "spAPP",
+       "locator": "History and Physical",
+       "version": "last update 2024-02-12",
+       "published": null,
+       "updated": "2024-02-12",
+       "checked": "2026-12-25"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "acute-appendicitis:07",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK493193/",
+       "supporting_sentences": [
+        "[18] Approximately 40% of patients with acute appendicitis are febrile at the time of presentation."
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Right iliac fossa guarding and rebound",
+     "explanation": "Guarding in the right lower quadrant and rebound tenderness at McBurney point are frequent, but signs are often subtle early on.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "spAPP",
+       "locator": "History and Physical",
+       "version": "last update 2024-02-12",
+       "published": null,
+       "updated": "2024-02-12",
+       "checked": "2026-12-25"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "acute-appendicitis:08",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK493193/",
+       "supporting_sentences": [
+        "Localized guarding of the right lower abdominal quadrant and rebound tenderness of McBurney point, approximately 1.5 to 2 inches from the anterior superior iliac spine (ASIS) on a straight imaginary line to the umbilicus, are frequently observed in cases of acute appendicitis."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK493193/",
+       "supporting_sentences": [
+        "Physical examination findings are often subtle, especially in early appendicitis."
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Atypical presentation in young children",
+     "explanation": "Many children start with nonspecific symptoms, especially younger ones, so appendicitis can be under-recognised in them.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "spPAPP",
+       "locator": "History and Physical",
+       "version": "last update 2025-06-17",
+       "published": null,
+       "updated": "2025-06-17",
+       "checked": "2026-12-25"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "acute-appendicitis:09",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK441864/",
+       "supporting_sentences": [
+        "While the classic presentation includes periumbilical pain migrating to the right lower quadrant, many pediatric cases begin with nonspecific symptoms, especially in younger children, where anatomical variation may obscure the diagnosis."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK441864/",
+       "supporting_sentences": [
+        "These various presentations can result in underrecognition of pediatric appendicitis, particularly in younger children with nonspecific or atypical symptoms."
+       ]
+      }
+     ]
+    }
+   ],
+   "differentials": [
+    {
+     "name": "Mesenteric adenitis",
+     "features_of_alternative": "Right lower quadrant pain, often after recent gastroenteritis or upper respiratory infection, mostly in children; tenderness is usually less marked.",
+     "distinguishing": "A recent viral illness and milder tenderness favour adenitis; ultrasound showing enlarged nodes with a normal appendix supports it. Appendicitis pain typically migrates and tenderness is more marked.",
+     "basis": "synthesis",
+     "sources": [
+      {
+       "ref_id": "spMAD",
+       "locator": "History and Physical",
+       "version": "last update 2023-08-08",
+       "published": null,
+       "updated": "2023-08-08",
+       "checked": "2026-12-25"
+      },
+      {
+       "ref_id": "spAPP",
+       "locator": "Differential Diagnosis",
+       "version": "last update 2024-02-12",
+       "published": null,
+       "updated": "2024-02-12",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "acute-appendicitis:10",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK560822/",
+       "supporting_sentences": [
+        "Mesenteric adenitis commonly follows recent gastroenteritis or upper respiratory infection."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK560822/",
+       "supporting_sentences": [
+        "A child under ten years of age who presents with acute onset right lower quadrant abdominal pain is more likely to have mesenteric adenitis rather than acute appendicitis."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK560822/",
+       "supporting_sentences": [
+        "Many surgeons will note that pain from palpation during a physical exam is notably less in the presentation of mesenteric adenitis when compared to acute appendicitis."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK560822/",
+       "supporting_sentences": [
+        "Ultrasound that shows enlarged, hypoechoic mesenteric lymph nodes and the absence of a thickened blind-ending tubular structure (inflamed appendix) is diagnostic of mesenteric adenitis."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK493193/",
+       "supporting_sentences": [
+        "The differential diagnosis of acute appendicitis includes but is not limited to Crohn ileitis, mesenteric adenitis, complicated cecal diverticulum, mittelschmerz, salpingitis, ruptured ovarian cyst, ectopic pregnancy, tubo-ovarian abscess, musculoskeletal disorders, endometriosis, pelvic inflammatory disease, gastroenteritis, right-sided colitis, renal colic, kidney stones, irritable bowel disease, testicular torsion, ovarian torsion, round ligament syndrome, and epididymitis."
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Gastroenteritis",
+     "features_of_alternative": "Relatively sudden vomiting and watery diarrhoea, often with affected contacts; mild pain and fever.",
+     "distinguishing": "Diarrhoea and vomiting dominate and pain is usually mild. Localised right iliac fossa tenderness is against it. Diarrhoea can mislead in young children with appendicitis.",
+     "basis": "synthesis",
+     "sources": [
+      {
+       "ref_id": "spGE",
+       "locator": "History and Physical",
+       "version": "last update 2025-05-04",
+       "published": null,
+       "updated": "2025-05-04",
+       "checked": "2026-12-25"
+      },
+      {
+       "ref_id": "spPAPP",
+       "locator": "History and Physical",
+       "version": "last update 2025-06-17",
+       "published": null,
+       "updated": "2025-06-17",
+       "checked": "2026-12-25"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "acute-appendicitis:11",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK518995/",
+       "supporting_sentences": [
+        "Acute gastroenteritis is defined by loose or watery diarrhea that consists of 3 or more bowel movements in a day."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK518995/",
+       "supporting_sentences": [
+        "Patients often present with complaints of a relatively sudden onset of symptoms, usually over 1 to 2 hours."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK518995/",
+       "supporting_sentences": [
+        "Other people in the family or close contacts may have similar complaints."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK518995/",
+       "supporting_sentences": [
+        "Mild fever and mild abdominal pain are common."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK441864/",
+       "supporting_sentences": [
+        "Diarrhea may also be present and can lead to misdiagnosis as gastroenteritis, particularly in younger children."
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Ureteric colic",
+     "features_of_alternative": "Sudden severe flank pain radiating to the groin, restlessness, usually haematuria.",
+     "distinguishing": "Colicky flank-to-groin pain in a restless patient favours a stone over appendicitis.",
+     "basis": "synthesis",
+     "sources": [
+      {
+       "ref_id": "spRENAL",
+       "locator": "History and Physical",
+       "version": "last update 2024-04-20",
+       "published": null,
+       "updated": "2024-04-20",
+       "checked": "2026-12-25"
+      },
+      {
+       "ref_id": "spAPP",
+       "locator": "Differential Diagnosis",
+       "version": "last update 2024-02-12",
+       "published": null,
+       "updated": "2024-02-12",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "acute-appendicitis:12",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK560674/",
+       "supporting_sentences": [
+        "Patients often report sudden, extremely severe, colicky, unilateral flank pain radiating anteriorly and inferiorly toward the groin, medial lower abdomen, or testicle."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK560674/",
+       "supporting_sentences": [
+        "Unlike patients with an acute abdomen who wish to remain still, patients with ureterolithiasis typically want to move constantly, which is characteristic of colicky pain."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK560674/",
+       "supporting_sentences": [
+        "This unique clinical presentation, usually accompanied by hematuria (85%), makes it a relatively easy presumptive diagnosis to make in the emergency department."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK493193/",
+       "supporting_sentences": [
+        "The differential diagnosis of acute appendicitis includes but is not limited to Crohn ileitis, mesenteric adenitis, complicated cecal diverticulum, mittelschmerz, salpingitis, ruptured ovarian cyst, ectopic pregnancy, tubo-ovarian abscess, musculoskeletal disorders, endometriosis, pelvic inflammatory disease, gastroenteritis, right-sided colitis, renal colic, kidney stones, irritable bowel disease, testicular torsion, ovarian torsion, round ligament syndrome, and epididymitis."
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Ectopic pregnancy",
+     "features_of_alternative": "Pain, missed period and vaginal bleeding in a woman of reproductive age.",
+     "distinguishing": "A pregnancy test is the separating step. A positive test with an empty uterus or adnexal mass points to ectopic pregnancy.",
+     "basis": "synthesis",
+     "sources": [
+      {
+       "ref_id": "NG126",
+       "locator": "1.4.3-1.4.5",
+       "version": "NG126",
+       "published": "2019-04-17",
+       "updated": "2026-06-17",
+       "checked": "2026-12-25"
+      },
+      {
+       "ref_id": "NG126",
+       "locator": "1.7.1-1.7.3",
+       "version": "NG126",
+       "published": "2019-04-17",
+       "updated": "2026-06-17",
+       "checked": "2026-12-25"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "acute-appendicitis:13",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng126/resources/ectopic-pregnancy-and-miscarriage-diagnosis-and-initial-management-pdf-66141662244037",
+       "supporting_sentences": [
+        "－ amenorrhoea or missed period"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng126/resources/ectopic-pregnancy-and-miscarriage-diagnosis-and-initial-management-pdf-66141662244037",
+       "supporting_sentences": [
+        "－ vaginal bleeding with or without clots"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng126/resources/ectopic-pregnancy-and-miscarriage-diagnosis-and-initial-management-pdf-66141662244037",
+       "supporting_sentences": [
+        "• they may be pregnant, and think about offering a pregnancy test even when symptoms are non-specific and"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng126/resources/ectopic-pregnancy-and-miscarriage-diagnosis-and-initial-management-pdf-66141662244037",
+       "supporting_sentences": [
+        "• an empty uterus or"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng126/resources/ectopic-pregnancy-and-miscarriage-diagnosis-and-initial-management-pdf-66141662244037",
+       "supporting_sentences": [
+        "• an adnexal mass, moving separate to the ovary (sometimes called the 'sliding sign'), comprising a gestational sac containing a yolk sac or"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Ovarian torsion",
+     "features_of_alternative": "Lower abdominal or pelvic pain, often with nausea and vomiting; there may or may not be a known adnexal mass.",
+     "distinguishing": "Pelvic pain with vomiting and an adnexal mass on Doppler ultrasound favours torsion; it is a surgical emergency in its own right.",
+     "basis": "synthesis",
+     "sources": [
+      {
+       "ref_id": "spTORS",
+       "locator": "History and Physical",
+       "version": "last update 2023-07-17",
+       "published": null,
+       "updated": "2023-07-17",
+       "checked": "2026-12-25"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "acute-appendicitis:14",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK560675/",
+       "supporting_sentences": [
+        "The patient most commonly will present with lower abdominal pain or pelvic pain."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK560675/",
+       "supporting_sentences": [
+        "The patient may also have associated nausea and vomiting."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK560675/",
+       "supporting_sentences": [
+        "[6] The patient may or may not already have a known adnexal mass, which predisposes them to torsion."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK560675/",
+       "supporting_sentences": [
+        "This is a true surgical emergency that can lead to necrosis, loss of ovary, and infertility if not identified promptly."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK560675/",
+       "supporting_sentences": [
+        "The imaging study of choice is ultrasound with doppler."
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Pelvic inflammatory disease",
+     "features_of_alternative": "Often bilateral lower abdominal pain, discharge, dyspareunia, abnormal bleeding; marked cervical motion tenderness.",
+     "distinguishing": "Bilateral pain, discharge and cervical motion tenderness favour pelvic infection over appendicitis.",
+     "basis": "synthesis",
+     "sources": [
+      {
+       "ref_id": "spPID",
+       "locator": "History and Physical",
+       "version": "last update 2025-06-02",
+       "published": null,
+       "updated": "2025-06-02",
+       "checked": "2026-12-25"
+      },
+      {
+       "ref_id": "spAPP",
+       "locator": "Differential Diagnosis",
+       "version": "last update 2024-02-12",
+       "published": null,
+       "updated": "2024-02-12",
+       "checked": "2026-12-25"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "acute-appendicitis:15",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK499959/",
+       "supporting_sentences": [
+        "Pelvic inflammatory disease may present with lower abdominal or pelvic pain, vaginal discharge, dyspareunia, and abnormal vaginal bleeding.[11][1][2] Clarification of the onset and character of the pain should be obtained while also exploring possible alternative diagnoses."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK499959/",
+       "supporting_sentences": [
+        "With pelvic inflammatory disease, the pain is often bilateral and can range from mild to severe.[1] However, patients may also be entirely asymptomatic or have only subtle symptoms, such as pain only during intercourse or menses."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK499959/",
+       "supporting_sentences": [
+        "Patients with suspected pelvic inflammatory disease should undergo a comprehensive evaluation, including abdominal, speculum, and bimanual pelvic examination.[1][3] Pelvic inflammatory disease is classically characterized by cervical motion, uterine, and adnexal tenderness on bimanual examination."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK493193/",
+       "supporting_sentences": [
+        "[47] Severe cervical motion tenderness during the bimanual pelvic examination may indicate pelvic inflammatory disease."
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Crohn ileitis",
+     "features_of_alternative": "Acute Crohn disease can mimic appendicitis closely.",
+     "distinguishing": "A history of Crohn disease, or ileal inflammation seen at operation, raises it; acute Crohn disease can otherwise look like appendicitis.",
+     "basis": "synthesis",
+     "sources": [
+      {
+       "ref_id": "spAPP",
+       "locator": "Differential Diagnosis, paragraph on acute presentation of Crohn disease",
+       "version": "last update 2024-02-12",
+       "published": null,
+       "updated": "2024-02-12",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "acute-appendicitis:16",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK493193/",
+       "supporting_sentences": [
+        "One of the most challenging differential diagnoses of acute appendicitis is the acute presentation of Crohn disease."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK493193/",
+       "supporting_sentences": [
+        "While a past medical history significant for Crohn disease can prevent unnecessary surgical procedures in the setting of acute abdominal pain, Crohn disease can initially present acutely, mimicking acute appendicitis."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK493193/",
+       "supporting_sentences": [
+        "Intraoperatively, ileal inflammation should raise the suspicion of Crohn disease."
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Caecal diverticulitis",
+     "features_of_alternative": "Right-sided abdominal pain that often mimics appendicitis, with a low incidence of nausea, vomiting and anorexia and a variable point of maximum tenderness.",
+     "distinguishing": "Little nausea, vomiting or anorexia and a variable tender point favour right-sided diverticulitis; CT can help tell them apart but can still mistake one for the other.",
+     "basis": "synthesis",
+     "sources": [
+      {
+       "ref_id": "pmcRSD",
+       "locator": "text",
+       "version": "2009:359485",
+       "published": "2009-03-24",
+       "updated": null,
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "spAPP",
+       "locator": "Differential Diagnosis",
+       "version": "last update 2024-02-12",
+       "published": null,
+       "updated": "2024-02-12",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "acute-appendicitis:41",
+     "evidence": [
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2659845/",
+       "supporting_sentences": [
+        "When an inflammatory process occurs, right-sided diverticulitis often mimics appendicitis."
+       ]
+      },
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2659845/",
+       "supporting_sentences": [
+        "Significant clinical findings suggestive of right-sided diverticulitis versus appendicitis include a low incidence of nausea, emesis, and anorexia accompanying the abdominal pain as well as variable point of maximum tenderness to palpation on abdominal exam [6]."
+       ]
+      },
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2659845/",
+       "supporting_sentences": [
+        "Currently, CT scan, ultrasound (US), and magnetic resonance (MR) imaging have all been described as effective modalities to preoperatively differentiate right-sided diverticulitis from other intra-abdominal pathology."
+       ]
+      },
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2659845/",
+       "supporting_sentences": [
+        "Though CT scan has a documented diagnostic accuracy rate of 90% to 95%, right-sided diverticulitis may still be radiographically mistaken for appendicitis with abscess, Crohn's disease, omental infarction, or colon cancer [9–11]."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK493193/",
+       "supporting_sentences": [
+        "The differential diagnosis of acute appendicitis includes but is not limited to Crohn ileitis, mesenteric adenitis, complicated cecal diverticulum, mittelschmerz, salpingitis, ruptured ovarian cyst, ectopic pregnancy, tubo-ovarian abscess, musculoskeletal disorders, endometriosis, pelvic inflammatory disease, gastroenteritis, right-sided colitis, renal colic, kidney stones, irritable bowel disease, testicular torsion, ovarian torsion, round ligament syndrome, and epididymitis."
+       ]
+      }
+     ]
+    }
+   ],
+   "investigations": [
+    {
+     "name": "Full blood count with differential",
+     "link": {
+      "index_6a": 1,
+      "inv_id": null,
+      "condition_match_6a": []
+     },
+     "role": "White cell and neutrophil count",
+     "diagnosis_basis": "Diagnosis basis: WSES recommends a stepwise diagnostic pathway tailored to the patient's age, sex, symptoms and signs. In children it recommends routine laboratory tests and inflammatory markers.",
+     "status": "gap",
+     "gap_reason": "The 6A entry has no findings for this condition.",
+     "findings_6a": [],
+     "sources": [
+      {
+       "ref_id": "WSES2020",
+       "locator": "Recommendation 1.1",
+       "version": "2020 update",
+       "published": "2020-04-15",
+       "updated": null,
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "WSES2020",
+       "locator": "Recommendation 1.6.1",
+       "version": "2020 update",
+       "published": "2020-04-15",
+       "updated": null,
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "acute-appendicitis:17",
+     "evidence": [
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7386163/",
+       "supporting_sentences": [
+        "Recommendation 1.1 We recommend to adopt a tailored individualized diagnostic approach for stratifying the risk and disease probability and planning an appropriate stepwise diagnostic pathway in patients with suspected acute appendicitis, depending on age, sex and clinical signs and symptoms of the patient [QoE: Moderate; Strength of recommendation: Strong; 1B].",
+        "Recommendation 1.6.1 In evaluating children with suspected appendicitis, we recommend to request routinely laboratory tests and serum inflammatory biomarkers [QoE: Very Low; Strength of recommendation: Strong: 1D]."
+       ]
+      }
+     ]
+    },
+    {
+     "name": "C-reactive protein",
+     "link": {
+      "index_6a": 32,
+      "inv_id": null,
+      "condition_match_6a": []
+     },
+     "role": "Inflammatory marker",
+     "diagnosis_basis": "In children, white cell tests and CRP help predict appendicitis; CRP of 10 mg per litre or more on admission with leucocytosis of 16,000 per mL or more is strongly predictive.",
+     "status": "gap",
+     "gap_reason": "The 6A entry has no findings for this condition.",
+     "findings_6a": [],
+     "sources": [
+      {
+       "ref_id": "WSES2020",
+       "locator": "Statement 1.7",
+       "version": "2020 update",
+       "published": "2020-04-15",
+       "updated": null,
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "acute-appendicitis:18",
+     "evidence": [
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7386163/",
+       "supporting_sentences": [
+        "Statement 1.7 White blood cell count, the differential with the calculation of the absolute neutrophil count, and the CRP are useful lab tests in predicting acute appendicitis in children; moreover, CRP level on admission ≥ 10 mg/L and leucocytosis ≥ 16,000/mL are strong predictive factors for appendicitis in pediatric patients."
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Ultrasound: abdomen and biliary",
+     "link": {
+      "index_6a": 134,
+      "inv_id": null,
+      "condition_match_6a": []
+     },
+     "role": "First-line imaging: point-of-care or formal ultrasound",
+     "diagnosis_basis": "WSES: point-of-care ultrasound is the most appropriate first-line imaging in adults and children when imaging is indicated; ultrasound is first line in children and pregnancy.",
+     "status": "gap",
+     "gap_reason": "The 6A entry has no findings for this condition. The abdominal ultrasound entry covers biliary and abdominal disease; no 6A ultrasound entry carries appendix findings.",
+     "findings_6a": [],
+     "sources": [
+      {
+       "ref_id": "WSES2020",
+       "locator": "Recommendation 1.10",
+       "version": "2020 update",
+       "published": "2020-04-15",
+       "updated": null,
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "WSES2020",
+       "locator": "Recommendation 1.14.1",
+       "version": "2020 update",
+       "published": "2020-04-15",
+       "updated": null,
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "WSES2020",
+       "locator": "Recommendation 1.13.1",
+       "version": "2020 update",
+       "published": "2020-04-15",
+       "updated": null,
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "acute-appendicitis:19",
+     "evidence": [
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7386163/",
+       "supporting_sentences": [
+        "Recommendation 1.10 We recommend POCUS as the most appropriate first-line diagnostic tool in both adults and children, if an imaging investigation is indicated based on clinical assessment [QoE: Moderate; Strength of recommendation: Strong; 1B].",
+        "Recommendation 1.14.1 In pediatric patients with suspected appendicitis, we suggest the use of US as first-line imaging.",
+        "Recommendation 1.13.1 We suggest graded compression trans-abdominal ultrasound as the preferred initial imaging method for suspected acute appendicitis during pregnancy [QoE: Very Low; Strength of Recommendation: Weak; 2C]."
+       ]
+      }
+     ]
+    },
+    {
+     "name": "CT abdomen and pelvis (including CT KUB)",
+     "link": {
+      "index_6a": 143,
+      "inv_id": null,
+      "condition_match_6a": [
+       "Appendicitis"
+      ]
+     },
+     "role": "CT when ultrasound is negative or doubt persists",
+     "diagnosis_basis": "Diagnosis basis on imaging: an enlarged appendix with wall thickening and enhancement and surrounding fat stranding. After negative ultrasound in adolescents and young adults, WSES recommends low-dose rather than standard-dose contrast CT. It suggests against routine CT as first-line imaging in children with right iliac fossa pain.",
+     "status": "linked",
+     "gap_reason": null,
+     "findings_6a": [
+      {
+       "condition": "Appendicitis",
+       "findings": [
+        "Enlarged appendix, thick enhancing wall, periappendiceal fat stranding or free fluid; faecolith may be present but its absence does not exclude",
+        "What it means: caused mainly by obstruction of the appendix lumen, leading to inflammation [SPAPPY]",
+        "Why it happens: in adults acute appendicitis is commonly attributed to infections, faecaliths or tumours [SPAPPY]",
+        "Distinguish: the differential includes Crohn ileitis, mesenteric adenitis, ruptured ovarian cyst, ectopic pregnancy, tubo-ovarian abscess and pelvic inflammatory disease [SPAPPY]",
+        "Diagnosis basis: mainly a clinical diagnosis; CT is the preferred imaging when appendicitis is suspected [SPAPPY]",
+        "Diagnosis basis: appendicitis is classically diagnosed by an enlarged appendix over 6 mm with wall thickening, wall enhancement and surrounding inflammation [APXI]"
+       ],
+       "criteria_variants": [
+        {
+         "group": "Diameter",
+         "criterion": "over 7 mm (some use over 6 mm)"
+        },
+        {
+         "group": "Wall",
+         "criterion": "over 2 to 3 mm"
+        }
+       ],
+       "sources_6a": [
+        {
+         "ref": "R-APPX",
+         "title": "Batch 14 retrofit source (www.ncbi.nlm.nih.gov)",
+         "url": "https://www.ncbi.nlm.nih.gov/books/NBK543792/",
+         "accessed": "2026-12-25",
+         "published": "2018-03-21",
+         "updated": null,
+         "date_basis": "fetch metadata, unverified"
+        },
+        {
+         "ref": "APXI",
+         "title": "StatPearls, Appendix imaging",
+         "url": "https://www.ncbi.nlm.nih.gov/books/NBK549903/",
+         "accessed": "2026-12-25",
+         "published": null,
+         "updated": "2023-04-17",
+         "date_basis": "page text"
+        },
+        {
+         "ref": "SPAPPY",
+         "title": "StatPearls, Appendicitis",
+         "url": "https://ncbi.nlm.nih.gov/books/NBK493193/",
+         "version": "last update 2024-02-12",
+         "published": null,
+         "updated": "2024-02-12",
+         "accessed": "2026-12-25"
+        }
+       ],
+       "evidence_6a": [
+        {
+         "line": "What it means: caused mainly by obstruction of the appendix lumen, leading to inflammation [SPAPPY]",
+         "url": "https://ncbi.nlm.nih.gov/books/NBK493193/",
+         "supporting_sentences": [
+          "Appendicitis is primarily caused by obstruction of the appendiceal lumen leading to inflammation."
+         ]
+        },
+        {
+         "line": "Distinguish: the differential includes Crohn ileitis, mesenteric adenitis, ruptured ovarian cyst, ectopic pregnancy, tubo-ovarian abscess and pelvic inflammatory disease [SPAPPY]",
+         "url": "https://ncbi.nlm.nih.gov/books/NBK493193/",
+         "supporting_sentences": [
+          "The differential diagnosis of acute appendicitis includes but is not limited to Crohn ileitis, mesenteric adenitis, complicated cecal diverticulum, mittelschmerz, salpingitis, ruptured ovarian cyst, ectopic pregnancy, tubo-ovarian abscess, musculoskeletal disorders, endometriosis, pelvic inflammatory disease, gastroenteritis, right-sided colitis, renal colic, kidney stones, irritable bowel disease, testicular torsion, ovarian torsion, round ligament syndrome, and epididymitis."
+         ]
+        },
+        {
+         "line": "Diagnosis basis: mainly a clinical diagnosis; CT is the preferred imaging when appendicitis is suspected [SPAPPY]",
+         "url": "https://ncbi.nlm.nih.gov/books/NBK493193/",
+         "supporting_sentences": [
+          "Appendicitis is primarily diagnosed based on clinical evaluation and examination.",
+          "CT is the preferred imaging modality in patients with suspected acute appendicitis."
+         ]
+        },
+        {
+         "line": "Diagnosis basis: appendicitis is classically diagnosed by an enlarged appendix over 6 mm with wall thickening, wall enhancement and surrounding inflammation [APXI]",
+         "url": "https://www.ncbi.nlm.nih.gov/books/NBK549903/",
+         "supporting_sentences": [
+          "Classically, diagnosis of acute appendicitis is by identifying an enlarged appendix (greater than 6 mm in diameter) with wall thickening over 2 or 3 mm, wall enhancement, and surrounding inflammation evidenced by periappendiceal fat stranding or free fluid."
+         ]
+        },
+        {
+         "line": "Why it happens: in adults acute appendicitis is commonly attributed to infections, faecaliths or tumours [SPAPPY]",
+         "url": "https://ncbi.nlm.nih.gov/books/NBK493193/",
+         "supporting_sentences": [
+          "In adults, acute appendicitis is commonly attributed to various causes, including infections, fecaliths, or tumors."
+         ]
+        }
+       ]
+      }
+     ],
+     "sources": [
+      {
+       "ref_id": "spAPP",
+       "locator": "History and Physical",
+       "version": "last update 2024-02-12",
+       "published": null,
+       "updated": "2024-02-12",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "WSES2020",
+       "locator": "Recommendation 1.11",
+       "version": "2020 update",
+       "published": "2020-04-15",
+       "updated": null,
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "WSES2020",
+       "locator": "Recommendation 1.14.2",
+       "version": "2020 update",
+       "published": "2020-04-15",
+       "updated": null,
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "acute-appendicitis:20",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK493193/",
+       "supporting_sentences": [
+        "These criteria encompass an enlarged appendix with an outer diameter of >6 mm to 8 or 9 mm, thickening of the appendiceal wall measuring >2 mm to 3 mm, periappendiceal fat stranding, enhancement of the appendiceal wall, the presence of inflamed soft tissue at the appendiceal base separating the appendix from the cecum, and the existence of an appendicolith."
+       ]
+      },
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7386163/",
+       "supporting_sentences": [
+        "Recommendation 1.11 We recommend the use of contrast-enhanced low-dose CT scan over contrast-enhanced standard-dose CT scan for adolescents and young adults with suspected acute appendicitis and negative US findings [QoE: High; Strength of recommendation: Strong; 1A].",
+        "Recommendation 1.14.2 Since in pediatric patients with equivocal CT finding the prevalence of true acute appendicitis is not negligible, we suggest against the routine use of CT as first-line imaging in children with right iliac fossa pain [QoE: Moderate; Strength of recommendation: Weak; 2B]."
+       ]
+      }
+     ]
+    },
+    {
+     "name": "MRI abdomen and pelvis (no 6A entry)",
+     "link": {
+      "index_6a": null,
+      "inv_id": null,
+      "condition_match_6a": []
+     },
+     "role": "Imaging in pregnancy if ultrasound is inconclusive",
+     "diagnosis_basis": "WSES suggests MRI in pregnancy, where available, after inconclusive ultrasound. A negative or inconclusive MRI does not exclude appendicitis.",
+     "status": "gap",
+     "gap_reason": "6A has MRI brain, spine and joints entries but none for abdominal or pelvic MRI.",
+     "findings_6a": [],
+     "sources": [
+      {
+       "ref_id": "WSES2020",
+       "locator": "Recommendation 1.13.2",
+       "version": "2020 update",
+       "published": "2020-04-15",
+       "updated": null,
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "WSES2020",
+       "locator": "Statement 1.14",
+       "version": "2020 update",
+       "published": "2020-04-15",
+       "updated": null,
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "acute-appendicitis:21",
+     "evidence": [
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7386163/",
+       "supporting_sentences": [
+        "Recommendation 1.13.2 We suggest MRI in pregnant patients with suspected appendicitis, if this resource is available, after inconclusive US [QoE: Moderate; Strength of recommendation: Weak; 2B].",
+        "However, a negative or inconclusive MRI does not exclude appendicitis and surgery should be still considered if high clinical suspicion."
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Laparoscopy (diagnostic)",
+     "link": {
+      "index_6a": 162,
+      "inv_id": null,
+      "condition_match_6a": [
+       "Appendicitis"
+      ]
+     },
+     "role": "Diagnostic and therapeutic",
+     "diagnosis_basis": "For persistent or progressive right iliac fossa pain despite negative imaging, WSES recommends exploratory laparoscopy to establish or exclude appendicitis or another diagnosis.",
+     "status": "linked",
+     "gap_reason": null,
+     "findings_6a": [
+      {
+       "condition": "Appendicitis",
+       "findings": [
+        "Listed use",
+        "Dilated serosal vessels and dull serosa early; friable purple or green wall if gangrenous; a normal-looking serosa does not exclude it",
+        "What it means: caused primarily by obstruction of the appendix lumen, leading to inflammation [SPAPPY]",
+        "Why it happens: obstruction of the lumen by appendicoliths, tumours, parasites or enlarged lymphoid tissue causes inflammation [SPAPPY]",
+        "Distinguish: the differential diagnosis includes ruptured ovarian cyst, ectopic pregnancy, tubo-ovarian abscess, endometriosis and pelvic inflammatory disease, among others [APPXSP]",
+        "Diagnosis basis: on histopathology, acute appendicitis is classified as suppurative (phlegmonous), gangrenous or periappendicitis [APPXSP]",
+        "Diagnosis basis: histological diagnosis requires transmural inflammation with granulocytes in all layers of the appendix wall [R4N048]"
+       ],
+       "criteria_variants": [
+        {
+         "group": "No criterion found",
+         "criterion": "No numeric or formal criterion taken from the passages read. This does not show that none exists; needs a further source."
+        }
+       ],
+       "sources_6a": [
+        {
+         "ref": "JS3",
+         "title": "Batch 16 source S3 (pmc.ncbi.nlm.nih.gov)",
+         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4613419/",
+         "accessed": "2026-12-25",
+         "published": null,
+         "updated": null,
+         "date_basis": "not found"
+        },
+        {
+         "ref": "APPXSP",
+         "title": "StatPearls, appendicitis pathology",
+         "url": "https://www.ncbi.nlm.nih.gov/books/NBK493193/",
+         "accessed": "2026-12-25",
+         "published": null,
+         "updated": "2024-02-12",
+         "date_basis": "page text"
+        },
+        {
+         "ref": "SPAPPY",
+         "title": "StatPearls, Appendicitis",
+         "url": "https://ncbi.nlm.nih.gov/books/NBK493193/",
+         "version": "last update 2024-02-12",
+         "published": null,
+         "updated": "2024-02-12",
+         "accessed": "2026-12-25"
+        },
+        {
+         "ref": "R4N048",
+         "title": "Swedish national guidelines for diagnosis and management of acute appendicitis in adults and children",
+         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11980984/",
+         "accessed": "2026-12-26",
+         "version": null,
+         "published": "2025-04-09",
+         "updated": null
+        }
+       ],
+       "evidence_6a": [
+        {
+         "line": "What it means: caused primarily by obstruction of the appendix lumen, leading to inflammation [SPAPPY]",
+         "url": "https://ncbi.nlm.nih.gov/books/NBK493193/",
+         "supporting_sentences": [
+          "Appendicitis is primarily caused by obstruction of the appendiceal lumen leading to inflammation."
+         ]
+        },
+        {
+         "line": "Why it happens: obstruction of the lumen by appendicoliths, tumours, parasites or enlarged lymphoid tissue causes inflammation [SPAPPY]",
+         "url": "https://ncbi.nlm.nih.gov/books/NBK493193/",
+         "supporting_sentences": [
+          "Appendicitis is primarily caused by obstruction of the appendiceal lumen leading to inflammation.",
+          "The obstruction can be due to various factors such as appendicoliths, appendiceal tumors, intestinal parasites, or hypertrophied lymphatic tissues."
+         ]
+        },
+        {
+         "line": "Diagnosis basis: histological diagnosis requires transmural inflammation with granulocytes in all layers of the appendix wall [R4N048]",
+         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11980984/",
+         "supporting_sentences": [
+          "Criteria for the histological diagnosis are transmural inflammation, with the presence of white blood cells (granulocytes) in all wall layers of the appendix."
+         ]
+        },
+        {
+         "line": "Distinguish: the differential diagnosis includes ruptured ovarian cyst, ectopic pregnancy, tubo-ovarian abscess, endometriosis and pelvic inflammatory disease, among others [APPXSP]",
+         "url": "https://www.ncbi.nlm.nih.gov/books/NBK493193/",
+         "supporting_sentences": [
+          "The differential diagnosis of acute appendicitis includes but is not limited to Crohn ileitis, mesenteric adenitis, complicated cecal diverticulum, mittelschmerz, salpingitis, ruptured ovarian cyst, ectopic pregnancy, tubo-ovarian abscess, musculoskeletal disorders, endometriosis, pelvic inflammatory disease, gastroenteritis, right-sided colitis, renal colic, kidney stones, irritable bowel disease, testicular torsion, ovarian torsion, round ligament syndrome, and epididymitis."
+         ]
+        },
+        {
+         "line": "Diagnosis basis: on histopathology, acute appendicitis is classified as suppurative (phlegmonous), gangrenous or periappendicitis [APPXSP]",
+         "url": "https://www.ncbi.nlm.nih.gov/books/NBK493193/",
+         "supporting_sentences": [
+          "Based on histopathological findings, acute appendicitis is classified into three main categories: suppurative or phlegmonous, gangrenous, and periappendicitis."
+         ]
+        }
+       ]
+      }
+     ],
+     "sources": [
+      {
+       "ref_id": "WSES2020",
+       "locator": "Recommendation 1.12",
+       "version": "2020 update",
+       "published": "2020-04-15",
+       "updated": null,
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "acute-appendicitis:22",
+     "evidence": [
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7386163/",
+       "supporting_sentences": [
+        "However, in patients with progressive or persistent pain, explorative laparoscopy is recommended to establish/exclude the diagnosis of acute appendicitis or alternative diagnoses [QoE: High; Strength of recommendation: Strong; 1A]."
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Pregnancy test (hCG, urine or serum)",
+     "link": {
+      "index_6a": 69,
+      "inv_id": null,
+      "condition_match_6a": []
+     },
+     "role": "Exclude pregnancy",
+     "diagnosis_basis": "In women of reproductive age, be aware they may be pregnant and think about a pregnancy test even when symptoms are non-specific; ectopic pregnancy can resemble other conditions, for example gastrointestinal ones.",
+     "status": "gap",
+     "gap_reason": "The 6A entry has no findings for this condition. It has pregnancy entries but nothing for appendicitis.",
+     "findings_6a": [],
+     "sources": [
+      {
+       "ref_id": "NG126",
+       "locator": "1.4.5",
+       "version": "NG126",
+       "published": "2019-04-17",
+       "updated": "2026-06-17",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "acute-appendicitis:23",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng126/resources/ectopic-pregnancy-and-miscarriage-diagnosis-and-initial-management-pdf-66141662244037",
+       "supporting_sentences": [
+        "• they may be pregnant, and think about offering a pregnancy test even when symptoms are non-specific and",
+        "• the symptoms and signs of ectopic pregnancy can resemble the common symptoms and signs of other conditions – for example, gastrointestinal conditions or urinary tract infection. [2012]"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Urinalysis (dipstick and microscopy)",
+     "link": {
+      "index_6a": 179,
+      "inv_id": null,
+      "condition_match_6a": []
+     },
+     "role": "Exclude urinary causes",
+     "diagnosis_basis": "Dysuria or haematuria can occur because the appendix lies near the urinary tract. In children urinalysis is typically normal but may show pyuria.",
+     "status": "gap",
+     "gap_reason": "The 6A entry has no findings for this condition.",
+     "findings_6a": [],
+     "sources": [
+      {
+       "ref_id": "spPAPP",
+       "locator": "History and Physical",
+       "version": "last update 2025-06-17",
+       "published": null,
+       "updated": "2025-06-17",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "spPAPP",
+       "locator": "Evaluation",
+       "version": "last update 2025-06-17",
+       "published": null,
+       "updated": "2025-06-17",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "acute-appendicitis:24",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK441864/",
+       "supporting_sentences": [
+        "Dysuria or hematuria can occur due to the appendix’s proximity to the urinary tract.",
+        "Urinalysis is typically normal but may show pyuria in 7% to 25% of pediatric cases.[18] This finding may be due to an inflamed appendix irritating the adjacent ureter or bladder."
+       ]
+      }
+     ]
+    }
+   ],
+   "clinical_scores": [
+    {
+     "name": "Modified Alvarado score",
+     "explanation": "2 points each: right lower quadrant tenderness, leucocytosis. 1 point each: migratory pain, rebound tenderness, fever, nausea or vomiting, anorexia. Maximum 9; 7 or more is strongly associated with appendicitis. WSES suggests against using Alvarado to confirm the diagnosis in adults.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "spAPP",
+       "locator": "History and Physical",
+       "version": "last update 2024-02-12",
+       "published": null,
+       "updated": "2024-02-12",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "WSES2020",
+       "locator": "Recommendation 1.3",
+       "version": "2020 update",
+       "published": "2020-04-15",
+       "updated": null,
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "acute-appendicitis:25",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK493193/",
+       "supporting_sentences": [
+        "2 points each: tenderness in the right lower quadrant and leukocytosis",
+        "1 point each: migratory right lower quadrant pain, rebound tenderness in the right lower quadrant, fever, nausea or vomiting, and anorexia",
+        "The highest score an individual with suspected acute appendicitis can receive is 9 points.",
+        "An Alvarado score of 7 points or higher is significantly associated with acute appendicitis."
+       ]
+      },
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7386163/",
+       "supporting_sentences": [
+        "Recommendation 1.3 We suggest against the use of Alvarado score to positively confirm the clinical suspicion of acute appendicitis in adults [QoE: Moderate; Strength of recommendation: Weak; 2B]."
+       ]
+      }
+     ]
+    },
+    {
+     "name": "AIR score and Adult Appendicitis Score",
+     "explanation": "WSES recommends these as the best performing adult scores, to exclude appendicitis and pick who needs imaging. Components are not reproduced here.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "WSES2020",
+       "locator": "Recommendation 1.4",
+       "version": "2020 update",
+       "published": "2020-04-15",
+       "updated": null,
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "WSES2020",
+       "locator": "Statement 1.4",
+       "version": "2020 update",
+       "published": "2020-04-15",
+       "updated": null,
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "WSES2020",
+       "locator": "Recommendation 1.2.1",
+       "version": "2020 update",
+       "published": "2020-04-15",
+       "updated": null,
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "acute-appendicitis:26",
+     "evidence": [
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7386163/",
+       "supporting_sentences": [
+        "Recommendation 1.4 We recommend the use of AIR score and AAS score as clinical predictors of acute appendicitis [QoE: High; Strength of recommendation: Strong; 1A].",
+        "Statement 1.4 The AIR score and the AAS score seem currently to be the best performing clinical prediction scores and have the highest discriminating power in adults with suspected acute appendicitis.",
+        "Recommendation 1.2.1 We recommend the use of clinical scores to exclude acute appendicitis and identify intermediate-risk patients needing of imaging diagnostics [QoE: High; Strength of recommendation: Strong; 1A]."
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Paediatric scores",
+     "explanation": "Alvarado and the Paediatric Appendicitis Score help exclude appendicitis in children; do not diagnose on a score alone.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "WSES2020",
+       "locator": "Statement 1.5",
+       "version": "2020 update",
+       "published": "2020-04-15",
+       "updated": null,
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "WSES2020",
+       "locator": "Recommendation 1.5",
+       "version": "2020 update",
+       "published": "2020-04-15",
+       "updated": null,
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "acute-appendicitis:27",
+     "evidence": [
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7386163/",
+       "supporting_sentences": [
+        "Statement 1.5 In pediatric patients with suspected acute appendicitis, the Alvarado score and Pediatric Appendicitis Score are useful tools in excluding acute appendicitis.",
+        "Recommendation 1.5 In pediatric patients with suspected acute appendicitis, we suggest against making a diagnosis based on clinical scores alone [QoE: Low; Strength of recommendation: Weak: 2C]."
+       ]
+      }
+     ]
+    }
+   ],
+   "treatment": {
+    "drugs": [
+     {
+      "name": "Antibiotics instead of surgery in selected patients",
+      "explanation": "For uncomplicated appendicitis without an appendicolith, discuss non-operative management, warning of failure and of missed complicated disease. Recurrence risk is quoted as up to 39% at 5 years.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "WSES2020",
+        "locator": "Recommendation 2.1.1",
+        "version": "2020 update",
+        "published": "2020-04-15",
+        "updated": null,
+        "checked": "2026-12-26"
+       },
+       {
+        "ref_id": "WSES2020",
+        "locator": "Statement 2.1",
+        "version": "2020 update",
+        "published": "2020-04-15",
+        "updated": null,
+        "checked": "2026-12-26"
+       }
+      ],
+      "review_status": "needs-review",
+      "id": "acute-appendicitis:34",
+      "evidence": [
+       {
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7386163/",
+        "supporting_sentences": [
+         "Recommendation 2.1.1 We recommend discussing NOM with antibiotics as a safe alternative to surgery in selected patients with uncomplicated acute appendicitis and absence of appendicolith, advising of the possibility of failure and misdiagnosing complicated appendicitis [QoE: High; Strength of Recommendation: Strong; 1A].",
+         "Patients who wish to avoid surgery must be aware of a risk of recurrence of up to 39% after 5 years."
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Children",
+      "explanation": "The same option may be discussed for uncomplicated disease without an appendicolith.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "WSES2020",
+        "locator": "Recommendation 2.2",
+        "version": "2020 update",
+        "published": "2020-04-15",
+        "updated": null,
+        "checked": "2026-12-26"
+       }
+      ],
+      "review_status": "needs-review",
+      "id": "acute-appendicitis:35",
+      "evidence": [
+       {
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7386163/",
+        "supporting_sentences": [
+         "Recommendation 2.2 We suggest discussing NOM with antibiotics as a safe and effective alternative to surgery in children with uncomplicated acute appendicitis in the absence of an appendicolith, advising of the possibility of failure and misdiagnosing complicated appendicitis [QoE: Moderate; Strength of recommendation: Weak; 2B]."
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Route",
+      "explanation": "In non-operative management, start antibiotics intravenously and switch to oral according to the clinical condition of the patient.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "WSES2020",
+        "locator": "Recommendation 2.3",
+        "version": "2020 update",
+        "published": "2020-04-15",
+        "updated": null,
+        "checked": "2026-12-25"
+       }
+      ],
+      "review_status": "needs-review",
+      "id": "acute-appendicitis:36",
+      "evidence": [
+       {
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7386163/",
+        "supporting_sentences": [
+         "| Recommendation 2.3 In the case of NOM, we recommend initial intravenous antibiotics with a subsequent switch to oral antibiotics based on patient's clinical conditions [QoE: Moderate; Strength of recommendation: Strong; 1B]."
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Antibiotics around appendicectomy",
+      "explanation": "A single preoperative dose of a broad-spectrum antibiotic is recommended, with none afterwards for uncomplicated appendicitis. For complicated disease with adequate source control, do not go beyond 3 to 5 days after surgery.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "WSES2020",
+        "locator": "Recommendation 7.1",
+        "version": "2020 update",
+        "published": "2020-04-15",
+        "updated": null,
+        "checked": "2026-12-26"
+       },
+       {
+        "ref_id": "WSES2020",
+        "locator": "Recommendation 7.2",
+        "version": "2020 update",
+        "published": "2020-04-15",
+        "updated": null,
+        "checked": "2026-12-26"
+       }
+      ],
+      "review_status": "needs-review",
+      "id": "acute-appendicitis:44",
+      "evidence": [
+       {
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7386163/",
+        "supporting_sentences": [
+         "Recommendation 7.1 We recommend a single preoperative dose of broad-spectrum antibiotics in patients with acute appendicitis undergoing appendectomy.",
+         "We recommend against postoperative antibiotics for patients with uncomplicated appendicitis [QoE: High; Strength of recommendation: Strong; 1A].",
+         "Recommendation 7.2 We recommend against prolonging antibiotics longer than 3–5 days postoperatively in case of complicated appendicitis with adequate source-control [QoE: High; Strength of recommendation: Strong; 1A]."
+        ]
+       }
+      ]
+     }
+    ],
+    "procedures": [
+     {
+      "name": "Laparoscopic appendicectomy",
+      "explanation": "Preferred over open surgery for uncomplicated and complicated disease, including children, older or obese patients and pregnancy, where skills and equipment exist.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "WSES2020",
+        "locator": "Recommendation 4.1",
+        "version": "2020 update",
+        "published": "2020-04-15",
+        "updated": null,
+        "checked": "2026-12-26"
+       },
+       {
+        "ref_id": "WSES2020",
+        "locator": "Recommendation 4.2",
+        "version": "2020 update",
+        "published": "2020-04-15",
+        "updated": null,
+        "checked": "2026-12-26"
+       },
+       {
+        "ref_id": "WSES2020",
+        "locator": "Recommendation 4.6",
+        "version": "2020 update",
+        "published": "2020-04-15",
+        "updated": null,
+        "checked": "2026-12-26"
+       },
+       {
+        "ref_id": "WSES2020",
+        "locator": "Recommendation 4.7",
+        "version": "2020 update",
+        "published": "2020-04-15",
+        "updated": null,
+        "checked": "2026-12-26"
+       }
+      ],
+      "review_status": "needs-review",
+      "id": "acute-appendicitis:37",
+      "evidence": [
+       {
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7386163/",
+        "supporting_sentences": [
+         "Recommendation 4.1 We recommend laparoscopic appendectomy as the preferred approach over open appendectomy for both uncomplicated and complicated acute appendicitis, where laparoscopic equipment and expertise are available [QoE: High; Strength of recommendation: Strong; 1A].",
+         "Recommendation 4.2 We recommend laparoscopic appendectomy should be preferred over open appendectomy in children where laparoscopic equipment and expertise are available [QoE: Moderate; Strength of recommendation: Strong; 1B].",
+         "Recommendation 4.6 We suggest laparoscopic appendectomy in obese patients, older patients and patients with high peri- and postoperative risk factors [QoE: Moderate; Strength of recommendation: Weak; 2B].",
+         "Recommendation 4.7 We suggest laparoscopic appendectomy should be preferred to open appendectomy in pregnant patients when surgery is indicated."
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Timing",
+      "explanation": "Plan the next available list within 24 hours for uncomplicated disease; do not delay beyond 24 hours. In children with complicated disease operate early, within 8 hours.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "WSES2020",
+        "locator": "Recommendation 3.1",
+        "version": "2020 update",
+        "published": "2020-04-15",
+        "updated": null,
+        "checked": "2026-12-26"
+       },
+       {
+        "ref_id": "WSES2020",
+        "locator": "Recommendation 3.2",
+        "version": "2020 update",
+        "published": "2020-04-15",
+        "updated": null,
+        "checked": "2026-12-26"
+       },
+       {
+        "ref_id": "WSES2020",
+        "locator": "Recommendation 3.3",
+        "version": "2020 update",
+        "published": "2020-04-15",
+        "updated": null,
+        "checked": "2026-12-26"
+       }
+      ],
+      "review_status": "needs-review",
+      "id": "acute-appendicitis:38",
+      "evidence": [
+       {
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7386163/",
+        "supporting_sentences": [
+         "Recommendation 3.1 We recommend planning laparoscopic appendectomy for the next available operating list within 24 h in case of uncomplicated acute appendicitis, minimizing the delay wherever possible [QoE: Moderate; Strength of recommendation: Strong; 1B].",
+         "Recommendation 3.2 We recommend against delaying appendectomy for acute appendicitis needing surgery beyond 24 h from the admission [QoE: Moderate; Strength of recommendation: Strong; 1B].",
+         "Early appendectomy within 8 h should be performed in case of complicated appendicitis [QoE: Low; Strength of Recommendation: Weak; 2C]."
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Suction without irrigation",
+      "explanation": "In complicated appendicitis with intra-abdominal collections at laparoscopy, use suction alone: irrigation has shown no advantage over it in adults or children.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "WSES2020",
+        "locator": "Recommendation 4.8",
+        "version": "2020 update",
+        "published": "2020-04-15",
+        "updated": null,
+        "checked": "2026-12-25"
+       }
+      ],
+      "review_status": "needs-review",
+      "id": "acute-appendicitis:39",
+      "evidence": [
+       {
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7386163/",
+        "supporting_sentences": [
+         "| Recommendation 4.8 We recommend performing suction alone in complicated appendicitis patients with intra-abdominal collections undergoing laparoscopic appendectomy [QoE: Moderate; Strength of recommendation: Strong; 1B]."
+        ]
+       },
+       {
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7386163/",
+        "supporting_sentences": [
+         "| Statement 4.8 Peritoneal irrigation does not have any advantage over suction alone in complicated appendicitis in both adults and children."
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Periappendicular abscess",
+      "explanation": "Where laparoscopic expertise is not available, WSES suggests antibiotics with percutaneous drainage if available. Where advanced laparoscopic expertise is available, it suggests laparoscopy for phlegmon or abscess, with a low threshold to convert.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "WSES2020",
+        "locator": "Recommendation 6.1",
+        "version": "2020 update",
+        "published": "2020-04-15",
+        "updated": null,
+        "checked": "2026-12-26"
+       },
+       {
+        "ref_id": "WSES2020",
+        "locator": "Recommendation 6.2",
+        "version": "2020 update",
+        "published": "2020-04-15",
+        "updated": null,
+        "checked": "2026-12-26"
+       }
+      ],
+      "review_status": "needs-review",
+      "id": "acute-appendicitis:42",
+      "evidence": [
+       {
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7386163/",
+        "supporting_sentences": [
+         "Recommendation 6.1 We suggest non-operative management with antibiotics and—if available—percutaneous drainage for complicated appendicitis with periappendicular abscess, in settings where laparoscopic expertise is not available [QoE: Moderate; Strength of recommendation: Weak; 2B].",
+         "Recommendation 6.2 We suggest the laparoscopic approach as treatment of choice for patients with complicated appendicitis with phlegmon or abscess where advanced laparoscopic expertise is available, with a low threshold for conversion."
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Interval appendicectomy",
+      "explanation": "WSES recommends against routine interval appendicectomy after non-operative treatment of complicated appendicitis in adults under 40 and in children; operate if symptoms recur.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "WSES2020",
+        "locator": "Recommendation 6.3",
+        "version": "2020 update",
+        "published": "2020-04-15",
+        "updated": null,
+        "checked": "2026-12-26"
+       }
+      ],
+      "review_status": "needs-review",
+      "id": "acute-appendicitis:43",
+      "evidence": [
+       {
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7386163/",
+        "supporting_sentences": [
+         "Recommendation 6.3 We recommend against routine interval appendectomy after NOM for complicated appendicitis in young adults (< 40 years old) and children.",
+         "Interval appendectomy is recommended for those patients with recurrent symptoms [QoE: Moderate; Strength of recommendation: Strong; 1B]."
+        ]
+       }
+      ]
+     }
+    ],
+    "supportive": [
+     {
+      "name": "Observation and repeat assessment",
+      "explanation": "Intermediate-risk patients are likely to benefit from observation and timely, systematic diagnostic imaging before a decision.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "WSES2020",
+        "locator": "Statement 1.9",
+        "version": "2020 update",
+        "published": "2020-04-15",
+        "updated": null,
+        "checked": "2026-12-25"
+       },
+       {
+        "ref_id": "WSES2020",
+        "locator": "Recommendation 1.8",
+        "version": "2020 update",
+        "published": "2020-04-15",
+        "updated": null,
+        "checked": "2026-12-25"
+       }
+      ],
+      "review_status": "needs-review",
+      "id": "acute-appendicitis:40",
+      "evidence": [
+       {
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7386163/",
+        "supporting_sentences": [
+         "| Statement 1.9 Intermediate-risk classification identifies patients likely to benefit from observation and systematic diagnostic imaging."
+        ]
+       },
+       {
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7386163/",
+        "supporting_sentences": [
+         "| Recommendation 1.8 We suggest proceeding with timely and systematic diagnostic imaging in patients with intermediate-risk of acute appendicitis [QoE: Moderate; Strength of recommendation: Weak; 2B]."
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Nil by mouth and intravenous fluid",
+      "explanation": "Keep the patient nil by mouth and give intravenous crystalloid fluid while the diagnosis is being worked out.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "spAPP",
+        "locator": "History and Physical",
+        "version": "last update 2024-02-12",
+        "published": null,
+        "updated": "2024-02-12",
+        "checked": "2026-12-26"
+       },
+       {
+        "ref_id": "spAPP",
+        "locator": "Enhancing Healthcare Team Outcomes",
+        "version": "last update 2024-02-12",
+        "published": null,
+        "updated": "2024-02-12",
+        "checked": "2026-12-26"
+       }
+      ],
+      "review_status": "needs-review",
+      "id": "acute-appendicitis:46",
+      "evidence": [
+       {
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK493193/",
+        "supporting_sentences": [
+         "The patient must be kept nil per os (NPO) in the emergency department and hydrated intravenously with crystalloid fluid.",
+         "While the patient is undergoing investigation, intravenous access should be contained and fluids administered; the patient should be kept NPO until a definitive diagnosis is made."
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "complications": [
+    {
+     "name": "Perforation, peritonitis and sepsis",
+     "explanation": "Untreated or late-diagnosed appendicitis risks perforation, abscess, peritonitis, sepsis and death.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "spAPP",
+       "locator": "Complications",
+       "version": "last update 2024-02-12",
+       "published": null,
+       "updated": "2024-02-12",
+       "checked": "2026-12-25"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "acute-appendicitis:28",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK493193/",
+       "supporting_sentences": [
+        "However, if left untreated or the diagnosis is delayed, patients are at risk for appendiceal perforation, abscess formation, peritonitis, sepsis, and death."
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Surgical site infection and abscess",
+     "explanation": "Surgical site infection, including wound infection and abscess, is the commonest complication after appendicectomy, highest after perforation.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "spAPP",
+       "locator": "Complications",
+       "version": "last update 2024-02-12",
+       "published": null,
+       "updated": "2024-02-12",
+       "checked": "2026-12-25"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "acute-appendicitis:29",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK493193/",
+       "supporting_sentences": [
+        "The most common complication of appendectomy is an infection of the surgical site; this risk is highest in patients with complicated appendicitis with perforation."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK493193/",
+       "supporting_sentences": [
+        "Surgical site infections include postoperative abscesses and wound infections."
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Recurrence after non-operative treatment",
+     "explanation": "With antibiotics first, patients need to know the recurrence risk, reported as up to 39% after 5 years for uncomplicated disease.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "WSES2020",
+       "locator": "Statement 2.1",
+       "version": "2020 update",
+       "published": "2020-04-15",
+       "updated": null,
+       "checked": "2026-12-25"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "acute-appendicitis:30",
+     "evidence": [
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7386163/",
+       "supporting_sentences": [
+        "| Statement 2.1 The antibiotic-first strategy can be considered safe and effective in selected patients with uncomplicated acute appendicitis."
+       ]
+      },
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7386163/",
+       "supporting_sentences": [
+        "Patients who wish to avoid surgery must be aware of a risk of recurrence of up to 39% after 5 years."
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Stump appendicitis",
+     "explanation": "Stump appendicitis is inflammation of the stump left by an incomplete appendicectomy; a stump of 5 mm or less minimises the risk.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "spAPP",
+       "locator": "Complications",
+       "version": "last update 2024-02-12",
+       "published": null,
+       "updated": "2024-02-12",
+       "checked": "2026-12-25"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "acute-appendicitis:31",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK493193/",
+       "supporting_sentences": [
+        "Another form of recurrent appendicitis is stump appendicitis, resulting from an incomplete appendectomy and subsequent inflammation in the residual appendiceal stump."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK493193/",
+       "supporting_sentences": [
+        "A stump size ≤5 mm minimizes the risk of stump appendicitis."
+       ]
+      }
+     ]
+    }
+   ],
+   "prognosis_follow_up": [
+    {
+     "name": "Mortality",
+     "explanation": "About 0.28% overall in a global study; higher with age over 80, immunosuppression, serious comorbidity and in less industrialised settings.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "spAPP",
+       "locator": "Prognosis",
+       "version": "last update 2024-02-12",
+       "published": null,
+       "updated": "2024-02-12",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "acute-appendicitis:32",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK493193/",
+       "supporting_sentences": [
+        "In a global observational study, the overall mortality rate for appendicitis was 0.28%.",
+        "[53] The mortality rate for appendicitis is higher in under-industrialized countries and ranges from 1% to 4%, whereas in industrialized countries, the mortality rate is 0.24%.",
+        "The following factors are associated with increased mortality rates in appendicitis: age greater than 80 years, immunosuppression, severe cardiovascular disease or the presence of other comorbidities, previous episodes of suspected appendicitis, and prior antimicrobial therapy."
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Recovery",
+     "explanation": "With early diagnosis and definitive treatment, recovery is expected within 24 to 48 hours; advanced abscess, peritonitis or sepsis may mean a longer, complicated course.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "spAPP",
+       "locator": "Prognosis",
+       "version": "last update 2024-02-12",
+       "published": null,
+       "updated": "2024-02-12",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "acute-appendicitis:33",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK493193/",
+       "supporting_sentences": [
+        "If acute appendicitis is diagnosed and definitively treated early in the course of the disease, recovery is expected within 24 to 48 hours.",
+        "However, patients that present with advanced abscesses, peritonitis, or sepsis may have a more prolonged and complicated course, possibly requiring additional surgery."
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Histology and follow-up of treated patients aged 40 or over",
+     "explanation": "Send every removed appendix for histopathology. In people aged 40 or over treated without surgery, WSES suggests colonoscopy and an interval full-dose contrast CT.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "WSES2020",
+       "locator": "Recommendation 5.1",
+       "version": "2020 update",
+       "published": "2020-04-15",
+       "updated": null,
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "WSES2020",
+       "locator": "Recommendation 6.4",
+       "version": "2020 update",
+       "published": "2020-04-15",
+       "updated": null,
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "acute-appendicitis:45",
+     "evidence": [
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7386163/",
+       "supporting_sentences": [
+        "Recommendation 5.1 We recommend routine histopathology after appendectomy [QoE: Moderate; Strength of recommendation: Strong; 1B].",
+        "Recommendation 6.4 We suggest both colonic screening with colonoscopy and interval full-dose contrast-enhanced CT scan for patients with appendicitis treated non-operatively if ≥ 40 years old [QoE: Low; Strength of recommendation: Weak; 2C]."
+       ]
+      }
+     ]
+    }
+   ],
+   "gaps": [
+    "Analgesia is not itemised: no passage is carried for it. Nil by mouth and intravenous fluid are now itemised from StatPearls.",
+    "Antibiotic drug choice is not itemised. Timing and length of antibiotics, abscess management, interval appendicectomy and histology follow-up are now itemised from WSES 2020.",
+    "No organism list: no passage read gives one for this graph.",
+    "Only selected WSES 2020 recommendations are used. A newer guideline than 2020 was not searched for exhaustively.",
+    "6A gap: no 6A ultrasound entry has appendix findings, although ultrasound is the first-line imaging. 6A is closed and was not changed.",
+    "Two app records match (gastro30 and GIT20); which is canonical is an app decision, no source settles it.",
+    "StatPearls lists further differential causes beyond those given separate entries here; they are not itemised."
+   ]
+  }
+ ]
+}
