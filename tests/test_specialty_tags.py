@@ -36,6 +36,10 @@ V60_SYSTEMS = V59_SYSTEMS | {
     # Paediatric-emergency branch flip (2026-12-20): the branch's own
     # system id, like every other v60 branch above.
     'paediatric-emergency',
+    # Seq 1578 flips (2026-12-28): only paediatric-nephrology adds a
+    # system (haematuria primary). The other four are facet-only live
+    # branches with systems [] until their part-b records land.
+    'paediatric-nephrology',
 }
 
 
@@ -169,7 +173,10 @@ class TaxonomyValidationTests(unittest.TestCase):
         # 1 more promoted by Phase 3 Batch 7 (2026-12-16).
         # 1 more promoted by Phase 3 Batch 9 (2026-12-16).
         # 1 more promoted by the paediatric-emergency branch (2026-12-20).
-        self.assertEqual(len(tax['missing_subspecialties']), 7)
+        # 5 more promoted 2026-12-28 (Gotei 13 seq 1578): paediatric-
+        # neurology, paediatric-nephrology, child-psychiatry,
+        # cardiothoracic-surgery, clinical-genetics.
+        self.assertEqual(len(tax['missing_subspecialties']), 2)
         for m in tax['missing_subspecialties']:
             self.assertEqual(m['status'], 'to-build')
 
@@ -251,6 +258,37 @@ class TaxonomyValidationTests(unittest.TestCase):
                       [s['id'] for s in paeds['subspecialties']])
         missing = {m['id'] for m in tax['missing_subspecialties']}
         self.assertNotIn('paediatric-emergency', missing)
+
+    def test_seq1578_branches_are_live(self):
+        # Gotei 13 seq 1578 (2026-12-28, Yamamoto): the five branch
+        # mappings go live so the v11 specialty gate passes for branch
+        # records; each carries its staged entity list under its taxonomy
+        # parent specialty. Only paediatric-nephrology carries its own
+        # system id (haematuria primary); the other four are facet-only
+        # (systems []) until their part-b records land — an empty
+        # k_system fails specialty_systems_uncovered (CI 52304607138).
+        tax = st.load_taxonomy()
+        live = {sub['id']: (spec_id, sub)
+                for spec_id, sub in st._subspecialties(tax)}
+        parents = {'paediatric-neurology': 'paediatrics',
+                   'paediatric-nephrology': 'paediatrics',
+                   'child-psychiatry': 'cross-cutting',
+                   'cardiothoracic-surgery': 'surgery',
+                   'clinical-genetics': 'internal-medicine'}
+        for bid, parent in parents.items():
+            spec_id, entry = live[bid]
+            self.assertEqual(spec_id, parent)
+            self.assertEqual(entry.get('status', 'live'), 'live')
+            self.assertEqual(entry.get('systems'),
+                             [bid] if bid == 'paediatric-nephrology' else [])
+        self.assertEqual(
+            set(live['paediatric-neurology'][1].get('entities', [])),
+            st.APPENDIX_B_EXCEPTIONS['paediatric-neurology'])
+        self.assertEqual(
+            set(live['child-psychiatry'][1].get('entities', [])),
+            st.APPENDIX_B_EXCEPTIONS['child-psychiatry'])
+        missing = {m['id'] for m in tax['missing_subspecialties']}
+        self.assertTrue(missing.isdisjoint(parents))
 
     def test_to_build_branch_system_present_in_db_is_mapped(self):
         # A part-b entity whose primary branch is still to-build carries
