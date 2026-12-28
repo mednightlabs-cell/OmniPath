@@ -378,10 +378,11 @@ APPENDIX_B_EXCEPTIONS = {
 # 165 existing + 11 new part-b entries (10 primary + haematuria cross-tag).
 # paediatric-nephrology 61 -> 62 at its 2026-12-28 live flip (Gotei 13
 # seq 1578): haematuria, already in part-b with that primary branch, joins
-# the facet count once the branch is live (see apply_tagging).
+# the facet count once the branch is live (see apply_tagging); 62 -> 72
+# when Branch 3's 10 new part-b entries land (PR #25).
 RULE_BRANCH_EXPECTED_SIZES = {'paediatric-emergency': 176,
                               'paediatric-neurology': 114,
-                              'paediatric-nephrology': 62,
+                              'paediatric-nephrology': 72,
                               'child-psychiatry': 62}
 
 
