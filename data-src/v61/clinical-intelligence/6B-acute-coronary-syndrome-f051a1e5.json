@@ -1,0 +1,2120 @@
+{
+ "schema_version": 1,
+ "graph_schema": "6B-pilot-1",
+ "review_status": "needs-review",
+ "entries": [
+  {
+   "id": "COND:acute-coronary-syndrome",
+   "name": "Acute coronary syndrome",
+   "specialty": "Internal Medicine",
+   "population": "Adults",
+   "scope": "Initial diagnosis and management of STEMI, NSTEMI and unstable angina (NICE NG185). Stable angina is not covered.",
+   "app_condition_ids": [
+    "EXP1-acute-coronary-syndrome",
+    "Cardio10",
+    "V44-st-elevation-myocardial-infarction",
+    "V44-non-st-elevation-myocardial-infarction"
+   ],
+   "review_status": "needs-review",
+   "references": [
+    {
+     "ref_id": "NG185",
+     "title": "Acute coronary syndromes",
+     "publisher": "NICE",
+     "version": "NG185",
+     "published": "2020-11-18",
+     "updated": null,
+     "url": "https://www.nice.org.uk/guidance/ng185/resources/acute-coronary-syndromes-pdf-66142023361477",
+     "accessed": "2026-12-26"
+    },
+    {
+     "ref_id": "SP-NBK431080",
+     "title": "Pericarditis",
+     "publisher": "StatPearls (NCBI Bookshelf)",
+     "version": "last update 2025-07-06",
+     "published": null,
+     "updated": "2025-07-06",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK431080/",
+     "accessed": "2026-12-26"
+    },
+    {
+     "ref_id": "SP-NBK441963",
+     "title": "Aortic Dissection",
+     "publisher": "StatPearls (NCBI Bookshelf)",
+     "version": "last update 2024-10-06",
+     "published": null,
+     "updated": "2024-10-06",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK441963/",
+     "accessed": "2026-12-26"
+    },
+    {
+     "ref_id": "SP-NBK459157",
+     "title": "Acute Coronary Syndrome",
+     "publisher": "StatPearls (NCBI Bookshelf)",
+     "version": "last update 2023-07-10",
+     "published": null,
+     "updated": "2023-07-10",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK459157/",
+     "accessed": "2026-12-26"
+    },
+    {
+     "ref_id": "SP-NBK459302",
+     "title": "Spontaneous Pneumothorax",
+     "publisher": "StatPearls (NCBI Bookshelf)",
+     "version": "last update 2025-07-22",
+     "published": null,
+     "updated": "2025-07-22",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK459302/",
+     "accessed": "2026-12-26"
+    },
+    {
+     "ref_id": "SP-NBK532281",
+     "title": "Acute ST-Segment Elevation Myocardial Infarction (STEMI)",
+     "publisher": "StatPearls (NCBI Bookshelf)",
+     "version": "last update 2024-10-06",
+     "published": null,
+     "updated": "2024-10-06",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK532281/",
+     "accessed": "2026-12-26"
+    },
+    {
+     "ref_id": "SP-NBK532931",
+     "title": "Costochondritis",
+     "publisher": "StatPearls (NCBI Bookshelf)",
+     "version": "last update 2024-04-20",
+     "published": null,
+     "updated": "2024-04-20",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK532931/",
+     "accessed": "2026-12-26"
+    },
+    {
+     "ref_id": "SP-NBK554462",
+     "title": "Gastroesophageal Reflux Disease (GERD)",
+     "publisher": "StatPearls (NCBI Bookshelf)",
+     "version": "last update 2025-07-06",
+     "published": null,
+     "updated": "2025-07-06",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK554462/",
+     "accessed": "2026-12-26"
+    },
+    {
+     "ref_id": "SP-NBK560551",
+     "title": "Acute Pulmonary Embolism",
+     "publisher": "StatPearls (NCBI Bookshelf)",
+     "version": "last update 2024-12-11",
+     "published": null,
+     "updated": "2024-12-11",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK560551/",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "causes": [
+    {
+     "name": "Atherosclerotic plaque rupture with thrombosis",
+     "explanation": "The usual mechanism: a coronary plaque ruptures and thrombus forms, cutting blood flow so that muscle becomes ischaemic and then infarcts.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "SP-NBK459157",
+       "locator": "Pathophysiology",
+       "version": "last update 2023-07-10",
+       "published": null,
+       "updated": "2023-07-10",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK459157/",
+       "supporting_sentences": [
+        "The underlying pathophysiology in ACS is decreased blood flow to part of heart musculature which is usually secondary to plaque rupture and formation of thrombus."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK459157/",
+       "supporting_sentences": [
+        "The result is decreased blood flow to a part of heart musculature resulting first in ischemia and then infarction of that part of the heart."
+       ]
+      }
+     ],
+     "id": "acute-coronary-syndrome:01"
+    },
+    {
+     "name": "Coronary vasospasm",
+     "explanation": "Less often the cause is vasospasm, with or without underlying atherosclerosis; cocaine use can also provoke it.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "SP-NBK459157",
+       "locator": "Pathophysiology",
+       "version": "last update 2023-07-10",
+       "published": null,
+       "updated": "2023-07-10",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "SP-NBK459157",
+       "locator": "Etiology",
+       "version": "last update 2023-07-10",
+       "published": null,
+       "updated": "2023-07-10",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK459157/",
+       "supporting_sentences": [
+        "Sometimes ACS can be secondary to vasospasm with or without underlying atherosclerosis."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK459157/",
+       "supporting_sentences": [
+        "Cocaine abuse can also lead to vasospasm."
+       ]
+      }
+     ],
+     "id": "acute-coronary-syndrome:02"
+    },
+    {
+     "name": "Oxygen supply and demand mismatch (type 2 infarction)",
+     "explanation": "Type 2 infarction is an imbalance between myocardial oxygen supply and demand without acute coronary atherothrombosis.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "SP-NBK532281",
+       "locator": "Etiology",
+       "version": "last update 2024-10-06",
+       "published": null,
+       "updated": "2024-10-06",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK532281/",
+       "supporting_sentences": [
+        "Type 2 myocardial infarction is characterized by an imbalance in myocardial oxygen supply and demand unrelated to acute coronary atherothrombosis."
+       ]
+      }
+     ],
+     "id": "acute-coronary-syndrome:03"
+    },
+    {
+     "name": "Major risk factors",
+     "explanation": "Dyslipidaemia, diabetes, hypertension, smoking and a family history of coronary disease are the major risk factors.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "SP-NBK532281",
+       "locator": "Etiology",
+       "version": "last update 2024-10-06",
+       "published": null,
+       "updated": "2024-10-06",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK532281/",
+       "supporting_sentences": [
+        "The major STEMI risk factors are dyslipidemia, diabetes, hypertension, smoking, and a family history of coronary artery disease."
+       ]
+      }
+     ],
+     "id": "acute-coronary-syndrome:04"
+    }
+   ],
+   "presentation": [
+    {
+     "name": "Typical chest pain",
+     "explanation": "Substernal crushing or pressure-like pain, often radiating to the jaw or left arm; it may also be described as tightness, heaviness or burning.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "SP-NBK459157",
+       "locator": "History and Physical",
+       "version": "last update 2023-07-10",
+       "published": null,
+       "updated": "2023-07-10",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "SP-NBK532281",
+       "locator": "History and Physical",
+       "version": "last update 2024-10-06",
+       "published": null,
+       "updated": "2024-10-06",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK459157/",
+       "supporting_sentences": [
+        "The classic symptom of ACS is substernal chest pain, often described as crushing or pressure-like feeling, radiating to the jaw and/or left arm."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK532281/",
+       "supporting_sentences": [
+        "Acute chest discomfort, which patients may describe as pain, pressure, tightness, heaviness, or a burning sensation, is the most common symptom that leads healthcare professionals to consider the diagnosis of ACS and initiate appropriate diagnostic testing."
+       ]
+      }
+     ],
+     "id": "acute-coronary-syndrome:05"
+    },
+    {
+     "name": "Atypical presentation",
+     "explanation": "Breathlessness, light-headedness, jaw or arm pain alone, nausea, epigastric pain, sweating or weakness can be the main complaint.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "SP-NBK459157",
+       "locator": "History and Physical",
+       "version": "last update 2023-07-10",
+       "published": null,
+       "updated": "2023-07-10",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK459157/",
+       "supporting_sentences": [
+        "This classic presentation is not seen always, and the presenting complaint can be very vague and subtle with chief complaints often being difficulty breathing, lightheadedness, isolated jaw or left arm pain, nausea, epigastric pain, diaphoresis, and weakness."
+       ]
+      }
+     ],
+     "id": "acute-coronary-syndrome:06"
+    },
+    {
+     "name": "Who presents atypically",
+     "explanation": "Women, people with diabetes and older people are all associated with vague presentations of acute coronary syndrome.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "SP-NBK459157",
+       "locator": "History and Physical",
+       "version": "last update 2023-07-10",
+       "published": null,
+       "updated": "2023-07-10",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK459157/",
+       "supporting_sentences": [
+        "Female gender, patients with diabetes, and older age are all associated with ACS presenting with vague symptoms."
+       ]
+      }
+     ],
+     "id": "acute-coronary-syndrome:07"
+    },
+    {
+     "name": "Signs",
+     "explanation": "Distress and sweating are common and heart sounds are often normal; crackles or leg oedema point to associated heart failure.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "SP-NBK459157",
+       "locator": "History and Physical",
+       "version": "last update 2023-07-10",
+       "published": null,
+       "updated": "2023-07-10",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK459157/",
+       "supporting_sentences": [
+        "In the physical exam, general distress and diaphoresis are often seen."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK459157/",
+       "supporting_sentences": [
+        "Lung exam is normal, although at times crackles may be heard pointing toward associated congestive heart failure (CHF)."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK459157/",
+       "supporting_sentences": [
+        "Bilateral leg edema may be present indicating CHF."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK459157/",
+       "supporting_sentences": [
+        "Heart sounds are frequently normal."
+       ]
+      }
+     ],
+     "id": "acute-coronary-syndrome:08"
+    }
+   ],
+   "differentials": [
+    {
+     "name": "Pulmonary embolism",
+     "features_of_alternative": "Breathlessness, pleuritic chest pain, cough, haemoptysis or fainting, sometimes with calf swelling.",
+     "distinguishing": "Pleuritic pain, haemoptysis or a swollen calf favour embolism; unilateral leg swelling should prompt a work-up for it.",
+     "basis": "synthesis",
+     "sources": [
+      {
+       "ref_id": "SP-NBK560551",
+       "locator": "Pathophysiology",
+       "version": "last update 2024-12-11",
+       "published": null,
+       "updated": "2024-12-11",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "SP-NBK459157",
+       "locator": "History and Physical",
+       "version": "last update 2023-07-10",
+       "published": null,
+       "updated": "2023-07-10",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK560551/",
+       "supporting_sentences": [
+        "The most common symptoms of PE include dyspnea, pleuritic chest pain, cough, hemoptysis, presyncope, and syncope."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK560551/",
+       "supporting_sentences": [
+        "Other examination findings include calf swelling, tenderness, erythema, palpable cords, pedal edema, rales, decreased breath sounds, signs of pulmonary hypertension, eg, elevated neck veins, a loud P2 component of the second heart sound, a right-sided gallop, and a right ventricular parasternal lift."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK459157/",
+       "supporting_sentences": [
+        "The presence of unilateral leg swelling should warrant work-up for pulmonary emboli."
+       ]
+      }
+     ],
+     "id": "acute-coronary-syndrome:09"
+    },
+    {
+     "name": "Aortic dissection",
+     "features_of_alternative": "Sudden, severe, tearing chest or back pain reaching maximum intensity within minutes, which may migrate.",
+     "distinguishing": "Instant tearing pain that moves, or unequal pulses, favours dissection, which can be mistaken for acute coronary syndrome.",
+     "basis": "synthesis",
+     "sources": [
+      {
+       "ref_id": "SP-NBK441963",
+       "locator": "History and Physical",
+       "version": "last update 2024-10-06",
+       "published": null,
+       "updated": "2024-10-06",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "SP-NBK459157",
+       "locator": "History and Physical",
+       "version": "last update 2023-07-10",
+       "published": null,
+       "updated": "2023-07-10",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "SP-NBK441963",
+       "locator": "Pearls and Other Issues",
+       "version": "last update 2024-10-06",
+       "published": null,
+       "updated": "2024-10-06",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK441963/",
+       "supporting_sentences": [
+        "The classic presentation is a sudden, severe, tearing pain that often reaches maximum intensity within minutes."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK441963/",
+       "supporting_sentences": [
+        "Additionally, the pain may migrate as the dissection extends distally."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK459157/",
+       "supporting_sentences": [
+        "The presence of unequal pulses warrants consideration of aortic dissection."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK441963/",
+       "supporting_sentences": [
+        "The clinical presentation and laboratory findings may also mimic other conditions, such as acute coronary syndrome, leading to misdiagnosis."
+       ]
+      }
+     ],
+     "id": "acute-coronary-syndrome:10"
+    },
+    {
+     "name": "Acute pericarditis",
+     "features_of_alternative": "Sharp pleuritic chest pain that is worse lying flat and eased by sitting forward, sometimes with a friction rub.",
+     "distinguishing": "Positional, pleuritic pain and a rub favour pericarditis; it can also follow infarction.",
+     "basis": "synthesis",
+     "sources": [
+      {
+       "ref_id": "SP-NBK431080",
+       "locator": "Pathophysiology",
+       "version": "last update 2025-07-06",
+       "published": null,
+       "updated": "2025-07-06",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "SP-NBK532281",
+       "locator": "Complications",
+       "version": "last update 2024-10-06",
+       "published": null,
+       "updated": "2024-10-06",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK431080/",
+       "supporting_sentences": [
+        "[27] The classical presentation involves central, severe chest pain that is pleuritic (worsens with deep inspiration) and positional (improves with sitting up and leaning forward)."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK431080/",
+       "supporting_sentences": [
+        "Auscultation typically reveals a left parasternal pericardial friction rub, characterized by a rasping, scratchy triphasic sound that corresponds to friction between the pericardial layers during atrial systole, ventricular systole, and early ventricular diastole."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK532281/",
+       "supporting_sentences": [
+        "Inflammation of the pericardium, known as pericarditis, and pericardial effusion resulting from pericardial injury are collectively referred to as postcardiac injury syndrome."
+       ]
+      }
+     ],
+     "id": "acute-coronary-syndrome:11"
+    },
+    {
+     "name": "Gastro-oesophageal reflux disease",
+     "features_of_alternative": "Heartburn behind the sternum, typically after eating or lying down, with acid regurgitation; chest pain is also common.",
+     "distinguishing": "A burning pain tied to meals and lying flat with regurgitation favours reflux, but only after cardiac causes have been excluded.",
+     "basis": "synthesis",
+     "sources": [
+      {
+       "ref_id": "SP-NBK554462",
+       "locator": "History and Physical",
+       "version": "last update 2025-07-06",
+       "published": null,
+       "updated": "2025-07-06",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "SP-NBK554462",
+       "locator": "Evaluation",
+       "version": "last update 2025-07-06",
+       "published": null,
+       "updated": "2025-07-06",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK554462/",
+       "supporting_sentences": [
+        "The most common symptoms of GERD are heartburn, regurgitation, and chest pain."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK554462/",
+       "supporting_sentences": [
+        "Heartburn is a burning sensation primarily felt behind the sternum within 60 minutes of eating, typically precipitated by exercising or lying in a recumbent position."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK554462/",
+       "supporting_sentences": [
+        "Sour or burning fluid in the throat or mouth typically characterizes acid regurgitation."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK554462/",
+       "supporting_sentences": [
+        "The diagnosis of GERD is based on clinical features, patient response to a PPI trial regimen, and diagnostic studies.[38] When the presenting symptom is chest pain, cardiac disease must first be excluded before performing gastrointestinal evaluation or planning for a prolonged trial of medication for GERD."
+       ]
+      }
+     ],
+     "id": "acute-coronary-syndrome:12"
+    },
+    {
+     "name": "Costochondritis",
+     "features_of_alternative": "Upper anterior chest wall pain that worsens with movement, deep breathing, coughing or stretching.",
+     "distinguishing": "Pain brought on by movement favours a chest wall cause, but it can mimic acute coronary syndrome, which must be ruled out first.",
+     "basis": "synthesis",
+     "sources": [
+      {
+       "ref_id": "SP-NBK532931",
+       "locator": "History and Physical",
+       "version": "last update 2024-04-20",
+       "published": null,
+       "updated": "2024-04-20",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK532931/",
+       "supporting_sentences": [
+        "Patients with costochondritis commonly report pain in the upper anterior chest wall that worsens with movement, including deep breaths, coughing, and stretching."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK532931/",
+       "supporting_sentences": [
+        "Costochondritis can mimic acute coronary syndrome, pulmonary embolism, aortic dissection, pneumonia, esophageal injury, pneumothorax, and trauma, which must all be ruled out."
+       ]
+      }
+     ],
+     "id": "acute-coronary-syndrome:13"
+    },
+    {
+     "name": "Spontaneous pneumothorax",
+     "features_of_alternative": "Sudden sharp pleuritic chest pain on one side with acute breathlessness; reduced breath sounds and hyperresonance if large.",
+     "distinguishing": "One-sided reduced breath sounds with hyperresonance favour pneumothorax, and a chest X-ray helps find it.",
+     "basis": "synthesis",
+     "sources": [
+      {
+       "ref_id": "SP-NBK459302",
+       "locator": "History and Physical",
+       "version": "last update 2025-07-22",
+       "published": null,
+       "updated": "2025-07-22",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "SP-NBK459157",
+       "locator": "Evaluation",
+       "version": "last update 2023-07-10",
+       "published": null,
+       "updated": "2023-07-10",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK459302/",
+       "supporting_sentences": [
+        "Patients typically present with sudden-onset, sharp, pleuritic chest pain on the affected side and acute dyspnea."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK459302/",
+       "supporting_sentences": [
+        "In larger cases (over 15%), clinicians may observe reduced chest wall movement, ipsilateral decreased or absent breath sounds, hyperresonance to percussion, decreased tactile fremitus, jugular venous distension, and pulsus paradoxus."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK459157/",
+       "supporting_sentences": [
+        "A chest x-ray is useful in diagnosing causes other than MI presenting with chest pain like pneumonia and pneumothorax."
+       ]
+      }
+     ],
+     "id": "acute-coronary-syndrome:14"
+    }
+   ],
+   "investigations": [
+    {
+     "name": "12-lead ECG",
+     "link": {
+      "index_6a": 110,
+      "inv_id": "INV:ecg-12-lead",
+      "condition_match_6a": [
+       "Acute coronary syndrome and myocardial infarction"
+      ]
+     },
+     "role": "First-line, on arrival",
+     "diagnosis_basis": "Diagnosis basis: an ECG separates STEMI from non-ST-elevation syndromes and should be obtained within 10 minutes of arrival.",
+     "status": "linked",
+     "gap_reason": null,
+     "findings_6a": [
+      {
+       "condition": "Acute coronary syndrome and myocardial infarction",
+       "findings": [
+        "ST elevation in a territory with reciprocal depression; ECG and high-sensitivity troponin on arrival; normal ECG does not exclude",
+        "What it means: reduced blood flow to part of the heart muscle causes ischaemia and then infarction [SPACS]",
+        "Why it happens: reduced coronary blood flow, usually from plaque rupture and thrombus formation [SPACS]",
+        "Distinguish: an ACS is not excluded by a normal resting 12-lead ECG [CG95]",
+        "Diagnosis basis: a resting 12-lead ECG and high-sensitivity troponin are taken [CG95]"
+       ],
+       "criteria_variants": [
+        {
+         "group": "No criterion found",
+         "criterion": "No numeric or formal criterion taken from the passages read. This does not show that none exists; needs a further source."
+        }
+       ],
+       "sources_6a": [
+        {
+         "ref": "ECGSP",
+         "title": "StatPearls, Electrocardiogram",
+         "url": "https://www.ncbi.nlm.nih.gov/books/NBK549803/",
+         "accessed": "2026-12-25",
+         "published": null,
+         "updated": "2023-06-05",
+         "date_basis": "page text"
+        },
+        {
+         "ref": "CG95",
+         "title": "NICE CG95, Chest pain of recent onset",
+         "url": "https://www.nice.org.uk/guidance/cg95/resources/chest-pain-of-recent-onset-assessment-and-diagnosis-975751034821",
+         "accessed": "2026-12-25",
+         "published": "2010-03-24",
+         "updated": "2016-11-30",
+         "date_basis": "page text"
+        },
+        {
+         "ref": "SPACS",
+         "title": "StatPearls, Acute Coronary Syndrome",
+         "url": "https://ncbi.nlm.nih.gov/books/NBK459157/",
+         "version": "last update 2023-07-10",
+         "published": null,
+         "updated": "2023-07-10",
+         "accessed": "2026-12-25"
+        }
+       ],
+       "evidence_6a": [
+        {
+         "line": "What it means: reduced blood flow to part of the heart muscle causes ischaemia and then infarction [SPACS]",
+         "url": "https://ncbi.nlm.nih.gov/books/NBK459157/",
+         "supporting_sentences": [
+          "The result is decreased blood flow to a part of heart musculature resulting first in ischemia and then infarction of that part of the heart."
+         ]
+        },
+        {
+         "line": "Why it happens: reduced coronary blood flow, usually from plaque rupture and thrombus formation [SPACS]",
+         "url": "https://ncbi.nlm.nih.gov/books/NBK459157/",
+         "supporting_sentences": [
+          "The underlying pathophysiology in ACS is decreased blood flow to part of heart musculature which is usually secondary to plaque rupture and formation of thrombus."
+         ]
+        },
+        {
+         "line": "Distinguish: an ACS is not excluded by a normal resting 12-lead ECG [CG95]",
+         "url": "https://www.nice.org.uk/guidance/cg95/resources/chest-pain-of-recent-onset-assessment-and-diagnosis-975751034821",
+         "supporting_sentences": [
+          "1.2.2.5 Do not exclude an ACS when people have a normal resting 12-lead ECG."
+         ]
+        },
+        {
+         "line": "Diagnosis basis: a resting 12-lead ECG and high-sensitivity troponin are taken [CG95]",
+         "url": "https://www.nice.org.uk/guidance/cg95/resources/chest-pain-of-recent-onset-assessment-and-diagnosis-975751034821",
+         "supporting_sentences": [
+          "1.2.4.1 Take a resting 12-lead ECG and a blood sample for high-sensitivity troponin I or T measurement (see the section on use of biochemical markers for diagnosis of an acute coronary syndrome) on arrival in hospital."
+         ]
+        }
+       ]
+      }
+     ],
+     "sources": [
+      {
+       "ref_id": "SP-NBK459157",
+       "locator": "Evaluation",
+       "version": "last update 2023-07-10",
+       "published": null,
+       "updated": "2023-07-10",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK459157/",
+       "supporting_sentences": [
+        "The first step of evaluation is an ECG, which helps differentiate between STEMI and NSTEMI unstable angina."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK459157/",
+       "supporting_sentences": [
+        "American Heart Association guidelines maintain that any patient with complaints suspicious of ACS should get an ECG within 10 minutes of arrival."
+       ]
+      }
+     ],
+     "id": "acute-coronary-syndrome:15"
+    },
+    {
+     "name": "Troponin",
+     "link": {
+      "index_6a": 112,
+      "inv_id": null,
+      "condition_match_6a": [
+       "Type 1 myocardial infarction",
+       "Type 2 myocardial infarction"
+      ]
+     },
+     "role": "Confirms myocardial injury",
+     "diagnosis_basis": "Diagnosis basis: troponin is important in separating NSTEMI from ischaemia without tissue damage.",
+     "status": "linked",
+     "gap_reason": null,
+     "findings_6a": [
+      {
+       "condition": "Type 1 myocardial infarction",
+       "findings": [
+        "Rise/fall with a value above the limit plus symptoms, ECG changes, Q waves, imaging loss or thrombus",
+        "What it means: MI from atherothrombotic coronary disease, usually started by plaque rupture or erosion [P51]",
+        "Diagnosis basis: rise and/or fall of troponin above the 99th percentile with clinical evidence of myocardial ischaemia [P51]",
+        "Diagnosis basis: myocardial injury is a troponin above the 99th percentile upper reference limit, acute when serial values rise and/or fall [R4N012]"
+       ],
+       "criteria_variants": [
+        {
+         "group": "No criterion found",
+         "criterion": "No numeric or formal criterion taken from the passages read. This does not show that none exists; needs a further source."
+        }
+       ],
+       "sources_6a": [
+        {
+         "ref": "P51",
+         "title": "Fourth Universal Definition of Myocardial Infarction. Circulation",
+         "url": "https://www.ahajournals.org/doi/full/10.1161/CIR.0000000000000617",
+         "accessed": "2026-12-25",
+         "published": "2018-08-24",
+         "updated": null,
+         "date_basis": "page text"
+        },
+        {
+         "ref": "SPMI",
+         "title": "StatPearls, Myocardial Infarction",
+         "url": "https://www.ncbi.nlm.nih.gov/books/NBK537076/",
+         "version": "last update 2023-08-08",
+         "published": null,
+         "updated": "2023-08-08",
+         "accessed": "2026-12-25"
+        },
+        {
+         "ref": "R4N012",
+         "title": "Analytical and Clinical Aspects of Troponin Testing - StatPearls - NCBI Bookshelf",
+         "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK507805/",
+         "accessed": "2026-12-26",
+         "version": null,
+         "published": "2026-01-10",
+         "updated": null
+        }
+       ],
+       "evidence_6a": [
+        {
+         "line": "What it means: MI from atherothrombotic coronary disease, usually started by plaque rupture or erosion [P51]",
+         "url": "https://www.ahajournals.org/doi/full/10.1161/CIR.0000000000000617",
+         "supporting_sentences": [
+          "MI caused by atherothrombotic coronary artery disease (CAD) and usually precipitated by atherosclerotic plaque disruption (rupture or erosion) is designated as a type 1 MI."
+         ]
+        },
+        {
+         "line": "Diagnosis basis: rise and/or fall of troponin above the 99th percentile with clinical evidence of myocardial ischaemia [P51]",
+         "url": "https://www.ahajournals.org/doi/full/10.1161/CIR.0000000000000617",
+         "supporting_sentences": [
+          "‡Myocardial infarction, clinical evidence of myocardial ischemia and a rise and/or fall of cTn values >99th percentile URL."
+         ]
+        },
+        {
+         "line": "Diagnosis basis: myocardial injury is a troponin above the 99th percentile upper reference limit, acute when serial values rise and/or fall [R4N012]",
+         "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK507805/",
+         "supporting_sentences": [
+          "According to the Fourth Universal Definition of Myocardial Infarction, myocardial injury is defined by a cTn concentration above the 99th percentile upper reference limit (URL), characterized as acute when serial measurements demonstrate a rise, fall, or rise-and-fall pattern. [21]"
+         ]
+        }
+       ]
+      },
+      {
+       "condition": "Type 2 myocardial infarction",
+       "findings": [
+        "Supply/demand mismatch: tachyarrhythmia, hypertension, shock, respiratory failure, severe anaemia, spasm, embolism, dissection",
+        "What it means: imbalance between oxygen supply and demand causes myocardial ischaemia and sometimes infarction [SPMI]",
+        "Why it happens: oxygen supply and demand mismatch, for example an acute gastrointestinal bleed with a fall in haemoglobin or a sustained tachyarrhythmia [P51]",
+        "Distinguish: an acute stressor such as bleeding or sustained tachyarrhythmia in a patient with coronary disease [P51]",
+        "Diagnosis basis: the context and mechanisms of type 2 infarction should be considered when making the diagnosis [P51]"
+       ],
+       "criteria_variants": [
+        {
+         "group": "No criterion found",
+         "criterion": "No numeric or formal criterion taken from the passages read. This does not show that none exists; needs a further source."
+        }
+       ],
+       "sources_6a": [
+        {
+         "ref": "P51",
+         "title": "Fourth Universal Definition of Myocardial Infarction. Circulation",
+         "url": "https://www.ahajournals.org/doi/full/10.1161/CIR.0000000000000617",
+         "accessed": "2026-12-25",
+         "published": "2018-08-24",
+         "updated": null,
+         "date_basis": "page text"
+        },
+        {
+         "ref": "SPMI",
+         "title": "StatPearls, Myocardial Infarction",
+         "url": "https://www.ncbi.nlm.nih.gov/books/NBK537076/",
+         "version": "last update 2023-08-08",
+         "published": null,
+         "updated": "2023-08-08",
+         "accessed": "2026-12-25"
+        }
+       ],
+       "evidence_6a": [
+        {
+         "line": "What it means: imbalance between oxygen supply and demand causes myocardial ischaemia and sometimes infarction [SPMI]",
+         "url": "https://www.ncbi.nlm.nih.gov/books/NBK537076/",
+         "supporting_sentences": [
+          "The imbalance between oxygen supply and the demand leads to myocardial ischemia and can sometimes lead to myocardial infarction."
+         ]
+        },
+        {
+         "line": "Why it happens: oxygen supply and demand mismatch, for example an acute gastrointestinal bleed with a fall in haemoglobin or a sustained tachyarrhythmia [P51]",
+         "url": "https://www.ahajournals.org/doi/full/10.1161/CIR.0000000000000617",
+         "supporting_sentences": [
+          "The pathophysiological mechanism leading to ischemic myocardial injury in the context of a mismatch between oxygen supply and demand has been classified as type 2 MI.<sup>10, 12</sup> By definition, acute atherothrombotic plaque disruption is not a feature of type 2 MI.",
+          "In patients with stable known or presumed CAD, an acute stressor such as an acute gastrointestinal bleed with a precipitous drop in hemoglobin or a sustained tachyarrhythmia with clinical manifestations of myocardial ischemia, may result in myocardial injury and a type 2 MI."
+         ]
+        },
+        {
+         "line": "Distinguish: an acute stressor such as bleeding or sustained tachyarrhythmia in a patient with coronary disease [P51]",
+         "url": "https://www.ahajournals.org/doi/full/10.1161/CIR.0000000000000617",
+         "supporting_sentences": [
+          "In patients with stable known or presumed CAD, an acute stressor such as an acute gastrointestinal bleed with a precipitous drop in hemoglobin or a sustained tachyarrhythmia with clinical manifestations of myocardial ischemia, may result in myocardial injury and a type 2 MI."
+         ]
+        },
+        {
+         "line": "Diagnosis basis: the context and mechanisms of type 2 infarction should be considered when making the diagnosis [P51]",
+         "url": "https://www.ahajournals.org/doi/full/10.1161/CIR.0000000000000617",
+         "supporting_sentences": [
+          "The context and mechanisms of type 2 MI should be considered when establishing this diagnosis (Figure 5)."
+         ]
+        }
+       ]
+      }
+     ],
+     "sources": [
+      {
+       "ref_id": "SP-NBK459157",
+       "locator": "Evaluation",
+       "version": "last update 2023-07-10",
+       "published": null,
+       "updated": "2023-07-10",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK459157/",
+       "supporting_sentences": [
+        "Cardiac enzymes especially troponin, CK-MB/CK ratio is important in assessing the NSTEMI versus myocardial ischemia without tissue destruction."
+       ]
+      }
+     ],
+     "id": "acute-coronary-syndrome:16"
+    },
+    {
+     "name": "Invasive coronary angiography",
+     "link": {
+      "index_6a": 117,
+      "inv_id": null,
+      "condition_match_6a": [
+       "Acute coronary syndrome"
+      ]
+     },
+     "role": "Defines anatomy and allows intervention",
+     "diagnosis_basis": "Diagnosis basis: angiography with follow-on PCI is the preferred reperfusion route in eligible STEMI, and is used by risk in NSTEMI.",
+     "status": "linked",
+     "gap_reason": null,
+     "findings_6a": [
+      {
+       "condition": "Acute coronary syndrome",
+       "findings": [
+        "Defines anatomy for intervention",
+        "Why it happens: reduced coronary blood flow, usually from plaque rupture and thrombus formation [SPACS]",
+        "Diagnosis basis: with suspected acute coronary syndrome, an angiogram is likely to be offered, with coronary intervention if needed [LTHCOR]",
+        "Why it happens: in non-ST-elevation myocardial infarction, a coronary clot reduces blood flow and damages heart muscle, which is detected by a rise in troponin [LTHCOR]"
+       ],
+       "criteria_variants": [
+        {
+         "group": "No criterion found",
+         "criterion": "No numeric or formal criterion taken from the passages read. This does not show that none exists; needs a further source."
+        }
+       ],
+       "sources_6a": [
+        {
+         "ref": "ES7",
+         "title": "Batch 11 source S7 (www.ncbi.nlm.nih.gov)",
+         "url": "https://www.ncbi.nlm.nih.gov/books/NBK531461/",
+         "accessed": "2026-12-25",
+         "published": null,
+         "updated": "2023-06-05",
+         "date_basis": "page text"
+        },
+        {
+         "ref": "SPACS",
+         "title": "StatPearls, Acute Coronary Syndrome",
+         "url": "https://ncbi.nlm.nih.gov/books/NBK459157/",
+         "version": "last update 2023-07-10",
+         "published": null,
+         "updated": "2023-07-10",
+         "accessed": "2026-12-25"
+        },
+        {
+         "ref": "LTHCOR",
+         "title": "Leeds Teaching Hospitals, Understanding coronary angiography and coronary intervention",
+         "url": "https://www.leedsth.nhs.uk/patients/resources/understanding-coronary-angiography-and-coronary-intervention/",
+         "accessed": "2026-12-26",
+         "published": null,
+         "updated": null,
+         "date_basis": "not found"
+        }
+       ],
+       "evidence_6a": [
+        {
+         "line": "Why it happens: reduced coronary blood flow, usually from plaque rupture and thrombus formation [SPACS]",
+         "url": "https://ncbi.nlm.nih.gov/books/NBK459157/",
+         "supporting_sentences": [
+          "The underlying pathophysiology in ACS is decreased blood flow to part of heart musculature which is usually secondary to plaque rupture and formation of thrombus."
+         ]
+        },
+        {
+         "line": "Why it happens: in non-ST-elevation myocardial infarction, a coronary clot reduces blood flow and damages heart muscle, which is detected by a rise in troponin [LTHCOR]",
+         "url": "https://www.leedsth.nhs.uk/patients/resources/understanding-coronary-angiography-and-coronary-intervention/",
+         "supporting_sentences": [
+          "The presence of clot in the artery reduces the blood flow and causes some degree of heart muscle damage, which is detected as elevated levels of troponin on your blood tests."
+         ]
+        },
+        {
+         "line": "Diagnosis basis: with suspected acute coronary syndrome, an angiogram is likely to be offered, with coronary intervention if needed [LTHCOR]",
+         "url": "https://www.leedsth.nhs.uk/patients/resources/understanding-coronary-angiography-and-coronary-intervention/",
+         "supporting_sentences": [
+          "If you are suspected to have had an acute coronary syndrome (ACS) you are likely to be offered an angiogram with the option of coronary intervention if needed as part of your investigations."
+         ]
+        }
+       ]
+      }
+     ],
+     "sources": [
+      {
+       "ref_id": "NG185",
+       "locator": "1.1.6",
+       "version": "NG185",
+       "published": "2020-11-18",
+       "updated": null,
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "NG185",
+       "locator": "1.1.21",
+       "version": "NG185",
+       "published": "2020-11-18",
+       "updated": null,
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "NG185",
+       "locator": "1.2.13",
+       "version": "NG185",
+       "published": "2020-11-18",
+       "updated": null,
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "NG185",
+       "locator": "1.2.12",
+       "version": "NG185",
+       "published": "2020-11-18",
+       "updated": null,
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng185/resources/acute-coronary-syndromes-pdf-66142023361477",
+       "supporting_sentences": [
+        "Offer coronary angiography, with follow‑on primary PCI if indicated, as the preferred coronary reperfusion strategy for people with acute STEMI, if:"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng185/resources/acute-coronary-syndromes-pdf-66142023361477",
+       "supporting_sentences": [
+        "• offer immediate coronary angiography, with follow‑on PCI if indicated"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng185/resources/acute-coronary-syndromes-pdf-66142023361477",
+       "supporting_sentences": [
+        "Consider coronary angiography (with follow‑on PCI if indicated) within 72 hours of first admission for people with unstable angina or NSTEMI who have an intermediate or higher risk of adverse cardiovascular events (predicted 6‑month mortality above 3.0%) and no contraindications to angiography (such as active bleeding or comorbidity)."
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng185/resources/acute-coronary-syndromes-pdf-66142023361477",
+       "supporting_sentences": [
+        "Offer immediate coronary angiography to people with unstable angina or NSTEMI if their clinical condition is unstable."
+       ]
+      }
+     ],
+     "id": "acute-coronary-syndrome:17"
+    },
+    {
+     "name": "CT coronary angiography",
+     "link": {
+      "index_6a": 116,
+      "inv_id": null,
+      "condition_match_6a": [
+       "Suspected acute coronary syndrome (exclusion)"
+      ]
+     },
+     "role": "Not part of the emergency pathway",
+     "diagnosis_basis": "Recorded in 6A as not assessed on the stable pathway: in suspected acute coronary syndrome the first step of evaluation is an ECG.",
+     "status": "linked",
+     "gap_reason": null,
+     "findings_6a": [
+      {
+       "condition": "Suspected acute coronary syndrome (exclusion)",
+       "findings": [
+        "Emergency; not assessed on the stable pathway",
+        "What it means: CT angiography has a central role in low-to-intermediate pretest probability of coronary disease [SPCTCA]",
+        "Diagnosis basis: for suspected acute coronary syndrome, take a resting 12-lead ECG and a high-sensitivity troponin I or T blood sample on arrival in hospital; a normal resting ECG does not exclude the syndrome [CG95]"
+       ],
+       "criteria_variants": [
+        {
+         "group": "No criterion found",
+         "criterion": "No numeric or formal criterion taken from the passages read. This does not show that none exists; needs a further source."
+        }
+       ],
+       "sources_6a": [
+        {
+         "ref": "ES6",
+         "title": "Batch 11 source S6 (www.nice.org.uk)",
+         "url": "https://www.nice.org.uk/guidance/cg95/resources/chest-pain-of-recent-onset-assessment-and-diagnosis-975751034821",
+         "accessed": "2026-12-25",
+         "published": "2010-03-24",
+         "updated": "2016-11-30",
+         "date_basis": "page text"
+        },
+        {
+         "ref": "SPACS",
+         "title": "StatPearls, Acute Coronary Syndrome",
+         "url": "https://ncbi.nlm.nih.gov/books/NBK459157/",
+         "version": "last update 2023-07-10",
+         "published": null,
+         "updated": "2023-07-10",
+         "accessed": "2026-12-25"
+        },
+        {
+         "ref": "SPCTCA",
+         "title": "StatPearls, Coronary CT Angiography",
+         "url": "https://www.ncbi.nlm.nih.gov/books/NBK470279/",
+         "version": "last update 2026-01-23",
+         "published": null,
+         "updated": "2026-01-23",
+         "accessed": "2026-12-25"
+        },
+        {
+         "ref": "CG95",
+         "title": "Recommendations | Recent-onset chest pain of suspected cardiac origin: assessment and diagnosis | Guidance | NICE",
+         "url": "https://www.nice.org.uk/guidance/cg95/chapter/Recommendations",
+         "accessed": "2026-12-26",
+         "published": null,
+         "updated": null,
+         "date_basis": "not found"
+        }
+       ],
+       "evidence_6a": [
+        {
+         "line": "What it means: CT angiography has a central role in low-to-intermediate pretest probability of coronary disease [SPCTCA]",
+         "url": "https://www.ncbi.nlm.nih.gov/books/NBK470279/",
+         "supporting_sentences": [
+          "CCTA plays a central role in evaluating patients with stable chest pain, equivocal stress testing, or low-to-intermediate pretest probability of coronary artery disease, offering an excellent negative predictive value and facilitating early diagnosis, risk stratification, and preventive management."
+         ]
+        },
+        {
+         "line": "Diagnosis basis: for suspected acute coronary syndrome, take a resting 12-lead ECG and a high-sensitivity troponin I or T blood sample on arrival in hospital; a normal resting ECG does not exclude the syndrome [CG95]",
+         "url": "https://www.nice.org.uk/guidance/cg95/chapter/Recommendations",
+         "supporting_sentences": [
+          "Take a resting 12‑lead ECG and a blood sample for high-sensitivity troponin I or T measurement (see the section on use of biochemical markers for diagnosis of an acute coronary syndrome) on arrival in hospital.",
+          "Do not exclude an ACS when people have a normal resting 12‑lead ECG."
+         ]
+        }
+       ]
+      }
+     ],
+     "sources": [
+      {
+       "ref_id": "SP-NBK459157",
+       "locator": "Evaluation",
+       "version": "last update 2023-07-10",
+       "published": null,
+       "updated": "2023-07-10",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK459157/",
+       "supporting_sentences": [
+        "The first step of evaluation is an ECG, which helps differentiate between STEMI and NSTEMI unstable angina."
+       ]
+      }
+     ],
+     "id": "acute-coronary-syndrome:18"
+    },
+    {
+     "name": "Echocardiogram",
+     "link": {
+      "index_6a": 114,
+      "inv_id": null,
+      "condition_match_6a": []
+     },
+     "role": "Left ventricular function",
+     "diagnosis_basis": "Assess left ventricular function in all people who have had an NSTEMI.",
+     "status": "gap",
+     "gap_reason": "The 6A entry has no findings for this condition. It has heart failure and valve entries only.",
+     "findings_6a": [],
+     "sources": [
+      {
+       "ref_id": "NG185",
+       "locator": "1.2.27",
+       "version": "NG185",
+       "published": "2020-11-18",
+       "updated": null,
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng185/resources/acute-coronary-syndromes-pdf-66142023361477",
+       "supporting_sentences": [
+        "Assess left ventricular function in all people who have had an NSTEMI."
+       ]
+      }
+     ],
+     "id": "acute-coronary-syndrome:19"
+    },
+    {
+     "name": "Chest X-ray",
+     "link": {
+      "index_6a": 131,
+      "inv_id": "INV:chest-x-ray",
+      "condition_match_6a": []
+     },
+     "role": "Alternative causes of chest pain",
+     "diagnosis_basis": "A chest X-ray helps diagnose causes of chest pain other than infarction, such as pneumonia and pneumothorax.",
+     "status": "gap",
+     "gap_reason": "The 6A entry has no findings for this condition.",
+     "findings_6a": [],
+     "sources": [
+      {
+       "ref_id": "SP-NBK459157",
+       "locator": "Evaluation",
+       "version": "last update 2023-07-10",
+       "published": null,
+       "updated": "2023-07-10",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK459157/",
+       "supporting_sentences": [
+        "A chest x-ray is useful in diagnosing causes other than MI presenting with chest pain like pneumonia and pneumothorax."
+       ]
+      }
+     ],
+     "id": "acute-coronary-syndrome:20"
+    },
+    {
+     "name": "Glucose (fasting, random)",
+     "link": {
+      "index_6a": 27,
+      "inv_id": null,
+      "condition_match_6a": []
+     },
+     "role": "Hyperglycaemia",
+     "diagnosis_basis": "Hyperglycaemia during an acute coronary syndrome is managed and, without known diabetes, followed up with fasting glucose.",
+     "status": "gap",
+     "gap_reason": "The 6A entry has no findings for this condition.",
+     "findings_6a": [],
+     "sources": [
+      {
+       "ref_id": "NG185",
+       "locator": "1.3.1",
+       "version": "NG185",
+       "published": "2020-11-18",
+       "updated": null,
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "NG185",
+       "locator": "1.3.3",
+       "version": "NG185",
+       "published": "2020-11-18",
+       "updated": null,
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng185/resources/acute-coronary-syndromes-pdf-66142023361477",
+       "supporting_sentences": [
+        "Manage hyperglycaemia in people admitted to hospital for an acute coronary syndrome by keeping blood glucose levels below 11.0 mmol/litre while avoiding hypoglycaemia."
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng185/resources/acute-coronary-syndromes-pdf-66142023361477",
+       "supporting_sentences": [
+        "• fasting blood glucose levels no earlier than 4 days after the onset of acute coronary syndrome."
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng185/resources/acute-coronary-syndromes-pdf-66142023361477",
+       "supporting_sentences": [
+        "Offer all people with hyperglycaemia after acute coronary syndrome and without known diabetes tests for:"
+       ]
+      }
+     ],
+     "id": "acute-coronary-syndrome:21"
+    },
+    {
+     "name": "HbA1c",
+     "link": {
+      "index_6a": 29,
+      "inv_id": null,
+      "condition_match_6a": []
+     },
+     "role": "Screen for diabetes",
+     "diagnosis_basis": "Offer HbA1c before discharge to people with hyperglycaemia after an acute coronary syndrome and no known diabetes.",
+     "status": "gap",
+     "gap_reason": "The 6A entry has no findings for this condition.",
+     "findings_6a": [],
+     "sources": [
+      {
+       "ref_id": "NG185",
+       "locator": "1.3.3",
+       "version": "NG185",
+       "published": "2020-11-18",
+       "updated": null,
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng185/resources/acute-coronary-syndromes-pdf-66142023361477",
+       "supporting_sentences": [
+        "• HbA1c levels before discharge"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng185/resources/acute-coronary-syndromes-pdf-66142023361477",
+       "supporting_sentences": [
+        "Offer all people with hyperglycaemia after acute coronary syndrome and without known diabetes tests for:"
+       ]
+      }
+     ],
+     "id": "acute-coronary-syndrome:22"
+    },
+    {
+     "name": "Urea and electrolytes with creatinine and eGFR",
+     "link": {
+      "index_6a": 22,
+      "inv_id": null,
+      "condition_match_6a": []
+     },
+     "role": "Safety before ACE inhibitor",
+     "diagnosis_basis": "Measure renal function, electrolytes and blood pressure before starting an ACE inhibitor or ARB and again within 1 or 2 weeks.",
+     "status": "gap",
+     "gap_reason": "The 6A entry has no findings for this condition.",
+     "findings_6a": [],
+     "sources": [
+      {
+       "ref_id": "NG185",
+       "locator": "1.4.10",
+       "version": "NG185",
+       "published": "2020-11-18",
+       "updated": null,
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng185/resources/acute-coronary-syndromes-pdf-66142023361477",
+       "supporting_sentences": [
+        "Renal function, serum electrolytes and blood pressure should be measured before starting an ACE inhibitor or ARB and again within 1 or 2 weeks of starting treatment."
+       ]
+      }
+     ],
+     "id": "acute-coronary-syndrome:23"
+    }
+   ],
+   "clinical_scores": [
+    {
+     "name": "Six-month mortality risk in unstable angina and NSTEMI",
+     "explanation": "Once diagnosed, assess 6-month mortality risk with an established scoring system; above 3% counts as intermediate or higher risk.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "NG185",
+       "locator": "1.2.7",
+       "version": "NG185",
+       "published": "2020-11-18",
+       "updated": null,
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "NG185",
+       "locator": "1.2.13",
+       "version": "NG185",
+       "published": "2020-11-18",
+       "updated": null,
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng185/resources/acute-coronary-syndromes-pdf-66142023361477",
+       "supporting_sentences": [
+        "As soon as the diagnosis of unstable angina or NSTEMI is made, and aspirin and antithrombin therapy have been offered, formally assess individual risk of future adverse cardiovascular events using an established risk scoring system that predicts 6‑month mortality (for example, Global Registry of Acute Cardiac Events [GRACE])."
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng185/resources/acute-coronary-syndromes-pdf-66142023361477",
+       "supporting_sentences": [
+        "Consider coronary angiography (with follow‑on PCI if indicated) within 72 hours of first admission for people with unstable angina or NSTEMI who have an intermediate or higher risk of adverse cardiovascular events (predicted 6‑month mortality above 3.0%) and no contraindications to angiography (such as active bleeding or comorbidity)."
+       ]
+      }
+     ],
+     "id": "acute-coronary-syndrome:24"
+    },
+    {
+     "name": "TIMI risk score for STEMI",
+     "explanation": "A bedside score of 8 prognostic factors for STEMI, widely used to estimate 30-day mortality.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "SP-NBK532281",
+       "locator": "Prognosis",
+       "version": "last update 2024-10-06",
+       "published": null,
+       "updated": "2024-10-06",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK532281/",
+       "supporting_sentences": [
+        "The Thrombolysis in Myocardial Infarction (TIMI) risk score is a straightforward tool that uses 8 prognostic factors to evaluate the risk associated with STEMI at the bedside."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK532281/",
+       "supporting_sentences": [
+        "The TIMI risk score is the most commonly used scoring system for 30-day mortality."
+       ]
+      }
+     ],
+     "id": "acute-coronary-syndrome:25"
+    }
+   ],
+   "treatment": {
+    "drugs": [
+     {
+      "name": "Aspirin loading",
+      "explanation": "Give a single loading dose of aspirin as soon as possible unless there is clear evidence of allergy, in STEMI and in NSTEMI.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "NG185",
+        "locator": "1.1.4",
+        "version": "NG185",
+        "published": "2020-11-18",
+        "updated": null,
+        "checked": "2026-12-26"
+       },
+       {
+        "ref_id": "NG185",
+        "locator": "1.2.2",
+        "version": "NG185",
+        "published": "2020-11-18",
+        "updated": null,
+        "checked": "2026-12-26"
+       }
+      ],
+      "review_status": "needs-review",
+      "evidence": [
+       {
+        "url": "https://www.nice.org.uk/guidance/ng185/resources/acute-coronary-syndromes-pdf-66142023361477",
+        "supporting_sentences": [
+         "Offer people with acute STEMI a single loading dose of 300 mg aspirin as soon as possible unless there is clear evidence that they are allergic to it."
+        ]
+       },
+       {
+        "url": "https://www.nice.org.uk/guidance/ng185/resources/acute-coronary-syndromes-pdf-66142023361477",
+        "supporting_sentences": [
+         "Offer people with unstable angina or NSTEMI a single loading dose of 300-mg aspirin as soon as possible unless there is clear evidence that they are allergic to it."
+        ]
+       }
+      ],
+      "id": "acute-coronary-syndrome:32"
+     },
+     {
+      "name": "Second antiplatelet for primary PCI",
+      "explanation": "Offer prasugrel with aspirin if not already on an oral anticoagulant, and clopidogrel with aspirin if already on one. At 75 and over, weigh prasugrel bleeding risk against benefit; ticagrelor or clopidogrel are alternatives.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "NG185",
+        "locator": "1.1.11",
+        "version": "NG185",
+        "published": "2020-11-18",
+        "updated": null,
+        "checked": "2026-12-26"
+       }
+      ],
+      "review_status": "needs-review",
+      "evidence": [
+       {
+        "url": "https://www.nice.org.uk/guidance/ng185/resources/acute-coronary-syndromes-pdf-66142023361477",
+        "supporting_sentences": [
+         "• prasugrel, as part of dual antiplatelet therapy with aspirin, if they are not already taking an oral anticoagulant (for people aged 75 and over, think about whether the person's risk of bleeding with prasugrel outweighs its effectiveness, in which case offer ticagrelor or clopidogrel as alternatives)"
+        ]
+       },
+       {
+        "url": "https://www.nice.org.uk/guidance/ng185/resources/acute-coronary-syndromes-pdf-66142023361477",
+        "supporting_sentences": [
+         "• clopidogrel, as part of dual antiplatelet therapy with aspirin, if they are"
+        ]
+       },
+       {
+        "url": "https://www.nice.org.uk/guidance/ng185/resources/acute-coronary-syndromes-pdf-66142023361477",
+        "supporting_sentences": [
+         "already taking an oral anticoagulant."
+        ]
+       }
+      ],
+      "id": "acute-coronary-syndrome:33"
+     },
+     {
+      "name": "Antithrombin in unstable angina and NSTEMI",
+      "explanation": "Offer fondaparinux if bleeding risk is not high and immediate angiography is not planned; with significant renal impairment consider unfractionated heparin, adjusting it by clotting monitoring.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "NG185",
+        "locator": "1.2.3",
+        "version": "NG185",
+        "published": "2020-11-18",
+        "updated": null,
+        "checked": "2026-12-26"
+       },
+       {
+        "ref_id": "NG185",
+        "locator": "1.2.4",
+        "version": "NG185",
+        "published": "2020-11-18",
+        "updated": null,
+        "checked": "2026-12-26"
+       }
+      ],
+      "review_status": "needs-review",
+      "evidence": [
+       {
+        "url": "https://www.nice.org.uk/guidance/ng185/resources/acute-coronary-syndromes-pdf-66142023361477",
+        "supporting_sentences": [
+         "Offer fondaparinux to people with unstable angina or NSTEMI who do not have a high bleeding risk, unless they are undergoing immediate coronary angiography."
+        ]
+       },
+       {
+        "url": "https://www.nice.org.uk/guidance/ng185/resources/acute-coronary-syndromes-pdf-66142023361477",
+        "supporting_sentences": [
+         "Consider unfractionated heparin, with dose adjustment guided by monitoring of clotting function, as an alternative to fondaparinux for people with unstable angina or NSTEMI and significant renal impairment (creatinine above 265 micromoles per litre)."
+        ]
+       }
+      ],
+      "id": "acute-coronary-syndrome:34"
+     },
+     {
+      "name": "ACE inhibitor after infarction",
+      "explanation": "Offer an ACE inhibitor once haemodynamically stable and continue indefinitely; use an ARB if ACE inhibitors are not tolerated.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "NG185",
+        "locator": "1.4.6",
+        "version": "NG185",
+        "published": "2020-11-18",
+        "updated": null,
+        "checked": "2026-12-26"
+       },
+       {
+        "ref_id": "NG185",
+        "locator": "1.4.9",
+        "version": "NG185",
+        "published": "2020-11-18",
+        "updated": null,
+        "checked": "2026-12-26"
+       }
+      ],
+      "review_status": "needs-review",
+      "evidence": [
+       {
+        "url": "https://www.nice.org.uk/guidance/ng185/resources/acute-coronary-syndromes-pdf-66142023361477",
+        "supporting_sentences": [
+         "Offer people who present acutely with an MI an ACE inhibitor as soon as they are haemodynamically stable."
+        ]
+       },
+       {
+        "url": "https://www.nice.org.uk/guidance/ng185/resources/acute-coronary-syndromes-pdf-66142023361477",
+        "supporting_sentences": [
+         "After an MI, offer people who are intolerant to ACE inhibitors, an ARB instead of an ACE inhibitor."
+        ]
+       },
+       {
+        "url": "https://www.nice.org.uk/guidance/ng185/resources/acute-coronary-syndromes-pdf-66142023361477",
+        "supporting_sentences": [
+         "Continue the ACE inhibitor indefinitely."
+        ]
+       }
+      ],
+      "id": "acute-coronary-syndrome:35"
+     },
+     {
+      "name": "Beta-blocker after infarction",
+      "explanation": "Offer a beta-blocker once stable; continue indefinitely with reduced ejection fraction, and consider continuing for 12 months if ejection fraction is not reduced.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "NG185",
+        "locator": "1.4.27",
+        "version": "NG185",
+        "published": "2020-11-18",
+        "updated": null,
+        "checked": "2026-12-26"
+       },
+       {
+        "ref_id": "NG185",
+        "locator": "1.4.31",
+        "version": "NG185",
+        "published": "2020-11-18",
+        "updated": null,
+        "checked": "2026-12-26"
+       },
+       {
+        "ref_id": "NG185",
+        "locator": "1.4.29",
+        "version": "NG185",
+        "published": "2020-11-18",
+        "updated": null,
+        "checked": "2026-12-26"
+       }
+      ],
+      "review_status": "needs-review",
+      "evidence": [
+       {
+        "url": "https://www.nice.org.uk/guidance/ng185/resources/acute-coronary-syndromes-pdf-66142023361477",
+        "supporting_sentences": [
+         "Offer people a beta-blocker as soon as possible after an MI, when the person is haemodynamically stable."
+        ]
+       },
+       {
+        "url": "https://www.nice.org.uk/guidance/ng185/resources/acute-coronary-syndromes-pdf-66142023361477",
+        "supporting_sentences": [
+         "Continue a beta-blocker indefinitely in people with reduced left ventricular ejection fraction."
+        ]
+       },
+       {
+        "url": "https://www.nice.org.uk/guidance/ng185/resources/acute-coronary-syndromes-pdf-66142023361477",
+        "supporting_sentences": [
+         "Consider continuing a beta-blocker for 12 months after an MI for people without reduced left ventricular ejection fraction."
+        ]
+       }
+      ],
+      "id": "acute-coronary-syndrome:36"
+     },
+     {
+      "name": "Statin therapy",
+      "explanation": "Statin therapy is recommended for adults with clinical evidence of cardiovascular disease, as secondary prevention.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "NG185",
+        "locator": "1.4.42",
+        "version": "NG185",
+        "published": "2020-11-18",
+        "updated": null,
+        "checked": "2026-12-26"
+       }
+      ],
+      "review_status": "needs-review",
+      "evidence": [
+       {
+        "url": "https://www.nice.org.uk/guidance/ng185/resources/acute-coronary-syndromes-pdf-66142023361477",
+        "supporting_sentences": [
+         "Statin therapy is recommended for adults with clinical evidence of cardiovascular disease in line with recommendations on lipid-lowering treatment for secondary prevention in the NICE guideline on cardiovascular disease: risk assessment and"
+        ]
+       }
+      ],
+      "id": "acute-coronary-syndrome:37"
+     }
+    ],
+    "procedures": [
+     {
+      "name": "Primary PCI for STEMI",
+      "explanation": "Preferred if symptoms began within 12 hours and PCI can be delivered within 120 minutes of when fibrinolysis could have been given.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "NG185",
+        "locator": "1.1.6",
+        "version": "NG185",
+        "published": "2020-11-18",
+        "updated": null,
+        "checked": "2026-12-26"
+       }
+      ],
+      "review_status": "needs-review",
+      "evidence": [
+       {
+        "url": "https://www.nice.org.uk/guidance/ng185/resources/acute-coronary-syndromes-pdf-66142023361477",
+        "supporting_sentences": [
+         "Offer coronary angiography, with follow‑on primary PCI if indicated, as the preferred coronary reperfusion strategy for people with acute STEMI, if:"
+        ]
+       },
+       {
+        "url": "https://www.nice.org.uk/guidance/ng185/resources/acute-coronary-syndromes-pdf-66142023361477",
+        "supporting_sentences": [
+         "• presentation is within 12 hours of onset of symptoms and"
+        ]
+       },
+       {
+        "url": "https://www.nice.org.uk/guidance/ng185/resources/acute-coronary-syndromes-pdf-66142023361477",
+        "supporting_sentences": [
+         "• primary PCI can be delivered within 120 minutes of the time when fibrinolysis could have been given."
+        ]
+       }
+      ],
+      "id": "acute-coronary-syndrome:38"
+     },
+     {
+      "name": "Fibrinolysis when PCI is delayed",
+      "explanation": "If PCI is not possible within 120 minutes, start fibrinolysis promptly and transfer to a PCI centre; rescue PCI if it fails.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "SP-NBK532281",
+        "locator": "Treatment / Management",
+        "version": "last update 2024-10-06",
+        "published": null,
+        "updated": "2024-10-06",
+        "checked": "2026-12-26"
+       }
+      ],
+      "review_status": "needs-review",
+      "evidence": [
+       {
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK532281/",
+        "supporting_sentences": [
+         "If PCI is not possible within 120 minutes of first medical contact, fibrinolytic therapy should be initiated within 30 minutes of the patient's arrival at the hospital."
+        ]
+       },
+       {
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK532281/",
+        "supporting_sentences": [
+         "[29] Patients should be promptly transferred to a PCI center after starting lytic therapy."
+        ]
+       },
+       {
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK532281/",
+        "supporting_sentences": [
+         "If fibrinolysis fails or signs of reocclusion or reinfarction, such as recurring ST-segment elevation, emerge, immediate angiography and rescue PCI is necessary."
+        ]
+       }
+      ],
+      "id": "acute-coronary-syndrome:39"
+     },
+     {
+      "name": "Angiography by risk in unstable angina and NSTEMI",
+      "explanation": "Immediate angiography if clinically unstable; consider it within 72 hours if predicted 6-month mortality is above 3% and there is no contraindication.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "NG185",
+        "locator": "1.1.21",
+        "version": "NG185",
+        "published": "2020-11-18",
+        "updated": null,
+        "checked": "2026-12-26"
+       },
+       {
+        "ref_id": "NG185",
+        "locator": "1.2.13",
+        "version": "NG185",
+        "published": "2020-11-18",
+        "updated": null,
+        "checked": "2026-12-26"
+       }
+      ],
+      "review_status": "needs-review",
+      "evidence": [
+       {
+        "url": "https://www.nice.org.uk/guidance/ng185/resources/acute-coronary-syndromes-pdf-66142023361477",
+        "supporting_sentences": [
+         "• offer immediate coronary angiography, with follow‑on PCI if indicated"
+        ]
+       },
+       {
+        "url": "https://www.nice.org.uk/guidance/ng185/resources/acute-coronary-syndromes-pdf-66142023361477",
+        "supporting_sentences": [
+         "Consider coronary angiography (with follow‑on PCI if indicated) within 72 hours of first admission for people with unstable angina or NSTEMI who have an intermediate or higher risk of adverse cardiovascular events (predicted 6‑month mortality above 3.0%) and no contraindications to angiography (such as active bleeding or comorbidity)."
+        ]
+       }
+      ],
+      "id": "acute-coronary-syndrome:40"
+     }
+    ],
+    "supportive": [
+     {
+      "name": "Oxygen only when hypoxaemic",
+      "explanation": "Give oxygen to people who are hypoxaemic or at risk of it; studies suggest possible harm when saturation is normal.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "SP-NBK532281",
+        "locator": "Treatment / Management",
+        "version": "last update 2024-10-06",
+        "published": null,
+        "updated": "2024-10-06",
+        "checked": "2026-12-26"
+       }
+      ],
+      "review_status": "needs-review",
+      "evidence": [
+       {
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK532281/",
+        "supporting_sentences": [
+         "Patients who are hypoxemic or at risk for hypoxemia benefit from oxygen therapy."
+        ]
+       },
+       {
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK532281/",
+        "supporting_sentences": [
+         "However, results from recent studies show possible harmful effects in patients who are normoxic."
+        ]
+       }
+      ],
+      "id": "acute-coronary-syndrome:41"
+     },
+     {
+      "name": "Cardiac rehabilitation",
+      "explanation": "Offer everyone a rehabilitation programme with an exercise component, starting before discharge where possible.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "NG185",
+        "locator": "1.8.1",
+        "version": "NG185",
+        "published": "2020-11-18",
+        "updated": null,
+        "checked": "2026-12-26"
+       },
+       {
+        "ref_id": "NG185",
+        "locator": "1.8.13",
+        "version": "NG185",
+        "published": "2020-11-18",
+        "updated": null,
+        "checked": "2026-12-26"
+       }
+      ],
+      "review_status": "needs-review",
+      "evidence": [
+       {
+        "url": "https://www.nice.org.uk/guidance/ng185/resources/acute-coronary-syndromes-pdf-66142023361477",
+        "supporting_sentences": [
+         "All people (regardless of their age) should be given advice about and offered a cardiac rehabilitation programme with an exercise component."
+        ]
+       },
+       {
+        "url": "https://www.nice.org.uk/guidance/ng185/resources/acute-coronary-syndromes-pdf-66142023361477",
+        "supporting_sentences": [
+         "Begin cardiac rehabilitation as soon as possible after admission before discharge from hospital, and invite the person to a cardiac rehabilitation session."
+        ]
+       }
+      ],
+      "id": "acute-coronary-syndrome:42"
+     }
+    ]
+   },
+   "complications": [
+    {
+     "name": "Ventricular free wall or septal rupture",
+     "explanation": "Mechanical complications with high mortality that typically occur within days of infarction and need prompt surgery.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "SP-NBK532281",
+       "locator": "Complications",
+       "version": "last update 2024-10-06",
+       "published": null,
+       "updated": "2024-10-06",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK532281/",
+       "supporting_sentences": [
+        "Myocardial infarction has 3 life-threatening mechanical complications: ventricular free wall rupture, interventricular septum rupture, and acute mitral regurgitation."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK532281/",
+       "supporting_sentences": [
+        "[63] [64] Interventricular septum rupture is reported about half as often as free wall rupture and typically occurs in 3 to 5 days, with an overall mortality rate greater than 70%."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK532281/",
+       "supporting_sentences": [
+        "[65] [66] Prompt surgery reduces the mortality rate in both conditions."
+       ]
+      }
+     ],
+     "id": "acute-coronary-syndrome:26"
+    },
+    {
+     "name": "Acute mitral regurgitation",
+     "explanation": "Usually from papillary muscle displacement or rupture or left ventricular dilatation; in STEMI it is usually severe.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "SP-NBK532281",
+       "locator": "Complications",
+       "version": "last update 2024-10-06",
+       "published": null,
+       "updated": "2024-10-06",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK532281/",
+       "supporting_sentences": [
+        "Acute mitral regurgitation following a myocardial infarction is most commonly due to ischemic papillary muscle displacement, left ventricular dilatation, or rupture of the papillary muscle or chordae."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK532281/",
+       "supporting_sentences": [
+        "In STEMI, the degree of mitral regurgitation is usually severe and associated with a 30-day survival of 24%."
+       ]
+      }
+     ],
+     "id": "acute-coronary-syndrome:27"
+    },
+    {
+     "name": "Pericarditis and post-cardiac injury syndrome",
+     "explanation": "Pericardial injury can cause pericarditis and effusion, including Dressler syndrome after infarction.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "SP-NBK532281",
+       "locator": "Complications",
+       "version": "last update 2024-10-06",
+       "published": null,
+       "updated": "2024-10-06",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK532281/",
+       "supporting_sentences": [
+        "Inflammation of the pericardium, known as pericarditis, and pericardial effusion resulting from pericardial injury are collectively referred to as postcardiac injury syndrome."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK532281/",
+       "supporting_sentences": [
+        "This syndrome includes conditions such as postmyocardial infarction, pericarditis (Dressler syndrome), postpericardiotomy syndrome, and posttraumatic pericarditis."
+       ]
+      }
+     ],
+     "id": "acute-coronary-syndrome:28"
+    }
+   ],
+   "prognosis_follow_up": [
+    {
+     "name": "Reperfusion timing and mortality",
+     "explanation": "Prompt primary PCI within 120 minutes of STEMI lowers mortality, reported as a fall from 9% to 7%.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "SP-NBK532281",
+       "locator": "Introduction",
+       "version": "last update 2024-10-06",
+       "published": null,
+       "updated": "2024-10-06",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK532281/",
+       "supporting_sentences": [
+        "If electrocardiography indicates STEMI, prompt reperfusion through primary percutaneous coronary intervention (PCI) within 120 minutes can lower mortality from 9% to 7% (see Image."
+       ]
+      }
+     ],
+     "id": "acute-coronary-syndrome:29"
+    },
+    {
+     "name": "Secondary prevention drugs",
+     "explanation": "After infarction, offer an ACE inhibitor, dual antiplatelet therapy (unless there is a separate indication for anticoagulation), a beta-blocker and a statin.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "NG185",
+       "locator": "1.4.1",
+       "version": "NG185",
+       "published": "2020-11-18",
+       "updated": null,
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng185/resources/acute-coronary-syndromes-pdf-66142023361477",
+       "supporting_sentences": [
+        "For secondary prevention, offer people who have had MI treatment with the following drugs:"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng185/resources/acute-coronary-syndromes-pdf-66142023361477",
+       "supporting_sentences": [
+        "• dual antiplatelet therapy (aspirin plus a second antiplatelet) unless they have a separate indication for anticoagulation (see the section on antiplatelet therapy for people with an ongoing separate indication for anticoagulation)"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng185/resources/acute-coronary-syndromes-pdf-66142023361477",
+       "supporting_sentences": [
+        "• angiotensin-converting enzyme (ACE) inhibitor"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng185/resources/acute-coronary-syndromes-pdf-66142023361477",
+       "supporting_sentences": [
+        "• beta-blocker"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng185/resources/acute-coronary-syndromes-pdf-66142023361477",
+       "supporting_sentences": [
+        "• statin."
+       ]
+      }
+     ],
+     "id": "acute-coronary-syndrome:30"
+    },
+    {
+     "name": "Lifestyle change",
+     "explanation": "Advise stopping smoking with service support, regular physical activity and a Mediterranean-style diet.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "NG185",
+       "locator": "1.9.13",
+       "version": "NG185",
+       "published": "2020-11-18",
+       "updated": null,
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "NG185",
+       "locator": "1.9.1",
+       "version": "NG185",
+       "published": "2020-11-18",
+       "updated": null,
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "NG185",
+       "locator": "1.9.11",
+       "version": "NG185",
+       "published": "2020-11-18",
+       "updated": null,
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng185/resources/acute-coronary-syndromes-pdf-66142023361477",
+       "supporting_sentences": [
+        "Advise all people who smoke to stop and offer assistance from a smoking cessation service in line with the NICE guideline on tobacco."
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng185/resources/acute-coronary-syndromes-pdf-66142023361477",
+       "supporting_sentences": [
+        "Advise people to eat a Mediterranean-style diet (more bread, fruit, vegetables and fish; less meat; and replace butter and cheese with products based on plant"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng185/resources/acute-coronary-syndromes-pdf-66142023361477",
+       "supporting_sentences": [
+        "Advise people to be physically active for 20 to 30 minutes a day to the point of slight breathlessness."
+       ]
+      }
+     ],
+     "id": "acute-coronary-syndrome:31"
+    }
+   ],
+   "gaps": [
+    "Sex-, age- and diabetes-specific troponin thresholds and serial-sampling timing are not carried here (see NICE diagnostic guidance on troponin assays; not read).",
+    "No 6A findings for this condition on echocardiogram, chest X-ray, lipid profile, glucose or HbA1c.",
+    "Antiplatelet and anticoagulant doses are left to the guideline."
+   ]
+  }
+ ]
+}

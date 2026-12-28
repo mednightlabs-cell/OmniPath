@@ -1,0 +1,1608 @@
+{
+ "schema_version": 1,
+ "graph_schema": "6B-pilot-1",
+ "review_status": "needs-review",
+ "entries": [
+  {
+   "id": "COND:asthma-children",
+   "name": "Asthma in children and young people",
+   "specialty": "Paediatrics",
+   "population": "Children aged 5 to 16 (under-5s noted where stated)",
+   "scope": "Diagnosis and long-term management (NICE/BTS/SIGN NG245). Acute attacks are outside NG245 diagnosis/chronic scope and are only touched on.",
+   "app_condition_ids": [
+    "Resp7",
+    "RESPA20"
+   ],
+   "review_status": "needs-review",
+   "references": [
+    {
+     "ref_id": "NG1",
+     "title": "Gastro-oesophageal reflux disease in children and young people: diagnosis and management",
+     "publisher": "NICE",
+     "version": "NG1",
+     "published": "2015-01-14",
+     "updated": "2019-10-09",
+     "url": "https://www.nice.org.uk/guidance/ng1/chapter/Recommendations",
+     "accessed": "2026-12-26"
+    },
+    {
+     "ref_id": "NG245",
+     "title": "Asthma: diagnosis, monitoring and chronic asthma management (BTS, NICE, SIGN)",
+     "publisher": "NICE",
+     "version": "NG245",
+     "published": "2024-11-27",
+     "updated": null,
+     "url": "https://www.nice.org.uk/guidance/ng245/resources/asthma-diagnosis-monitoring-and-chronic-asthma-management-bts-nice-sign-pdf-66143958279109",
+     "accessed": "2026-12-26"
+    },
+    {
+     "ref_id": "NG9",
+     "title": "Bronchiolitis in children: diagnosis and management",
+     "publisher": "NICE",
+     "version": "NG9",
+     "published": "2015-06-01",
+     "updated": "2021-08-09",
+     "url": "https://www.nice.org.uk/guidance/ng9/chapter/Recommendations",
+     "accessed": "2026-12-26"
+    },
+    {
+     "ref_id": "SP-NBK493206",
+     "title": "Cystic Fibrosis",
+     "publisher": "StatPearls (NCBI Bookshelf)",
+     "version": "last update 2024-12-11",
+     "published": null,
+     "updated": "2024-12-11",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK493206/",
+     "accessed": "2026-12-26"
+    },
+    {
+     "ref_id": "SP-NBK531480",
+     "title": "Foreign Body Aspiration (archived)",
+     "publisher": "StatPearls (NCBI Bookshelf)",
+     "version": "last update 2023-07-31",
+     "published": null,
+     "updated": "2023-07-31",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK531480/",
+     "accessed": "2026-12-26"
+    },
+    {
+     "ref_id": "SP-NBK551631",
+     "title": "Pediatric Asthma",
+     "publisher": "StatPearls (NCBI Bookshelf)",
+     "version": "last update 2024-05-04",
+     "published": null,
+     "updated": "2024-05-04",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK551631/",
+     "accessed": "2026-12-26"
+    },
+    {
+     "ref_id": "SP-NBK556148",
+     "title": "Exercise-Induced Laryngeal Obstruction",
+     "publisher": "StatPearls (NCBI Bookshelf)",
+     "version": "last update 2023-01-02",
+     "published": null,
+     "updated": "2023-01-02",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK556148/",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "causes": [
+    {
+     "name": "Airway inflammation and hyper-responsiveness",
+     "explanation": "Airway inflammation with intermittent obstruction and bronchial hyper-responsiveness produces the variable symptoms.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "SP-NBK551631",
+       "locator": "Pathophysiology",
+       "version": "last update 2024-05-04",
+       "published": null,
+       "updated": "2024-05-04",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK551631/",
+       "supporting_sentences": [
+        "These mechanisms result in airway inflammation, intermittent airflow obstruction, and bronchial hyperresponsiveness (see Image."
+       ]
+      }
+     ],
+     "id": "asthma-children:01"
+    },
+    {
+     "name": "Atopy and indoor allergen sensitisation",
+     "explanation": "Atopy, low lung function, raised airway hyper-responsiveness and indoor allergen exposure are associated with asthma that persists.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "SP-NBK551631",
+       "locator": "Prognosis",
+       "version": "last update 2024-05-04",
+       "published": null,
+       "updated": "2024-05-04",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK551631/",
+       "supporting_sentences": [
+        "Persistent asthma is associated with factors such as atopy, low lung function, and increased airway hyperresponsiveness, with sensitization and exposure to indoor allergens posing a 3-fold higher risk."
+       ]
+      }
+     ],
+     "id": "asthma-children:02"
+    },
+    {
+     "name": "Environmental triggers and exposures",
+     "explanation": "In under-5s whose symptoms do not resolve on a treatment trial, check for triggers such as mould, cold housing, smokers or indoor air pollution.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "NG245",
+       "locator": "1.9.2",
+       "version": "NG245",
+       "published": "2024-11-27",
+       "updated": null,
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng245/resources/asthma-diagnosis-monitoring-and-chronic-asthma-management-bts-nice-sign-pdf-66143958279109",
+       "supporting_sentences": [
+        "• check whether there is an environmental source of their symptoms (for example mould in the home, cold housing, smokers or indoor air pollution)"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng245/resources/asthma-diagnosis-monitoring-and-chronic-asthma-management-bts-nice-sign-pdf-66143958279109",
+       "supporting_sentences": [
+        "If symptoms do not resolve during the trial period, take the following sequential steps:"
+       ]
+      }
+     ],
+     "id": "asthma-children:03"
+    }
+   ],
+   "presentation": [
+    {
+     "name": "Cough",
+     "explanation": "Cough may be the only symptom; consider asthma when it is mainly at night or set off by cold air or exercise.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "SP-NBK551631",
+       "locator": "History and Physical",
+       "version": "last update 2024-05-04",
+       "published": null,
+       "updated": "2024-05-04",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK551631/",
+       "supporting_sentences": [
+        "Cough and wheezing are frequently reported symptoms in children, with cough often being the sole presenting symptom."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK551631/",
+       "supporting_sentences": [
+        "[29] Clinicians should consider asthma when evaluating a child with a cough, particularly if it primarily occurs at night or in response to specific triggers like cold air or exercise."
+       ]
+      }
+     ],
+     "id": "asthma-children:04"
+    },
+    {
+     "name": "Wheeze, breathlessness and chest tightness",
+     "explanation": "Wheeze is common; older children may also describe shortness of breath and chest tightness.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "SP-NBK551631",
+       "locator": "History and Physical",
+       "version": "last update 2024-05-04",
+       "published": null,
+       "updated": "2024-05-04",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK551631/",
+       "supporting_sentences": [
+        "Cough and wheezing are frequently reported symptoms in children, with cough often being the sole presenting symptom."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK551631/",
+       "supporting_sentences": [
+        "Depending on the child's age, they may describe additional symptoms such as shortness of breath and chest tightness."
+       ]
+      }
+     ],
+     "id": "asthma-children:05"
+    },
+    {
+     "name": "Normal examination between episodes",
+     "explanation": "Examination may be entirely normal when the child has no symptoms, so a normal chest does not exclude asthma.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "SP-NBK551631",
+       "locator": "History and Physical",
+       "version": "last update 2024-05-04",
+       "published": null,
+       "updated": "2024-05-04",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK551631/",
+       "supporting_sentences": [
+        "Physical examination may appear normal if the child is not currently symptomatic."
+       ]
+      }
+     ],
+     "id": "asthma-children:06"
+    },
+    {
+     "name": "Signs of impending respiratory failure",
+     "explanation": "A child who tires, breathes at an apparently normal rate, becomes drowsy or stops wheezing may be about to fail.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "SP-NBK551631",
+       "locator": "History and Physical",
+       "version": "last update 2024-05-04",
+       "published": null,
+       "updated": "2024-05-04",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK551631/",
+       "supporting_sentences": [
+        "Notably, a child who initially exhibits significantly increased work of breathing but subsequently \"tires out,\" appears to breathe at a normal rate, becomes lethargic, or no longer exhibits wheezing may be at risk of impending respiratory failure."
+       ]
+      }
+     ],
+     "id": "asthma-children:07"
+    }
+   ],
+   "differentials": [
+    {
+     "name": "Bronchiolitis or viral wheeze",
+     "features_of_alternative": "Cough, wheeze or crackles in infants and young children with a viral respiratory infection; bronchiolitis follows a coryzal prodrome.",
+     "distinguishing": "A first wheezy illness in an infant after a cold points to bronchiolitis; recurrence and atopy make asthma more likely.",
+     "basis": "synthesis",
+     "sources": [
+      {
+       "ref_id": "NG9",
+       "locator": "1.1.3",
+       "version": "NG9",
+       "published": "2015-06-01",
+       "updated": "2021-08-09",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "NG9",
+       "locator": "1.1.7",
+       "version": "NG9",
+       "published": "2015-06-01",
+       "updated": "2021-08-09",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "SP-NBK551631",
+       "locator": "Differential Diagnosis",
+       "version": "last update 2024-05-04",
+       "published": null,
+       "updated": "2024-05-04",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng9/chapter/Recommendations",
+       "supporting_sentences": [
+        "Diagnose bronchiolitis if the baby or child has a coryzal prodrome lasting 1 to 3 days, followed by:"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng9/chapter/Recommendations",
+       "supporting_sentences": [
+        "Think about a diagnosis of viral‑induced wheeze or early‑onset asthma rather than bronchiolitis in older infants and young children if they have:"
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK551631/",
+       "supporting_sentences": [
+        "- Bronchiolitis or wheezing associated with respiratory infections"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng9/chapter/Recommendations",
+       "supporting_sentences": [
+        "- persistent wheeze without crackles or"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng9/chapter/Recommendations",
+       "supporting_sentences": [
+        "- recurrent episodic wheeze or"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng9/chapter/Recommendations",
+       "supporting_sentences": [
+        "- a personal or family history of atopy."
+       ]
+      }
+     ],
+     "id": "asthma-children:08"
+    },
+    {
+     "name": "Foreign body aspiration",
+     "features_of_alternative": "Sudden cough, choking or breathlessness, sometimes with asymmetric breath sounds.",
+     "distinguishing": "A sudden start with choking and one-sided findings suggests a foreign body rather than variable, recurrent asthma.",
+     "basis": "synthesis",
+     "sources": [
+      {
+       "ref_id": "SP-NBK531480",
+       "locator": "History and Physical",
+       "version": "last update 2023-07-31",
+       "published": null,
+       "updated": "2023-07-31",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "SP-NBK551631",
+       "locator": "Differential Diagnosis",
+       "version": "last update 2024-05-04",
+       "published": null,
+       "updated": "2024-05-04",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK531480/",
+       "supporting_sentences": [
+        "However, sudden onset of cough, choking, and/or dyspnea have been found to be the most common symptoms."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK531480/",
+       "supporting_sentences": [
+        "In the same study, 32% of patients had asymmetric breath sounds."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK551631/",
+       "supporting_sentences": [
+        "- Foreign body aspiration"
+       ]
+      }
+     ],
+     "id": "asthma-children:09"
+    },
+    {
+     "name": "Cystic fibrosis",
+     "features_of_alternative": "Failure to thrive, recurrent sinus and chest infections and gut problems, with or without pancreatic insufficiency.",
+     "distinguishing": "Poor weight gain or recurrent infections are not expected from asthma alone; a sweat chloride test is the first step.",
+     "basis": "synthesis",
+     "sources": [
+      {
+       "ref_id": "SP-NBK493206",
+       "locator": "History and Physical",
+       "version": "last update 2024-12-11",
+       "published": null,
+       "updated": "2024-12-11",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "SP-NBK493206",
+       "locator": "Evaluation",
+       "version": "last update 2024-12-11",
+       "published": null,
+       "updated": "2024-12-11",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK493206/",
+       "supporting_sentences": [
+        "[20] Infants and children with cystic fibrosis may present with failure to thrive and poor weight gain, anemia, undescended testicles in boys, recurrent sinopulmonary infections, and a distal intestinal obstructive syndrome with or without pancreatic insufficiency."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK493206/",
+       "supporting_sentences": [
+        "The diagnostic approach for cystic fibrosis begins with a sweat chloride test."
+       ]
+      }
+     ],
+     "id": "asthma-children:10"
+    },
+    {
+     "name": "Inducible laryngeal obstruction (vocal cord dysfunction)",
+     "features_of_alternative": "Breathlessness and stridor, mainly inspiratory, at peak exercise, settling within minutes and typically not helped by bronchodilators.",
+     "distinguishing": "Inspiratory noise at peak exercise that settles quickly and ignores bronchodilators favours a laryngeal cause over asthma.",
+     "basis": "synthesis",
+     "sources": [
+      {
+       "ref_id": "SP-NBK556148",
+       "locator": "History and Physical",
+       "version": "last update 2023-01-02",
+       "published": null,
+       "updated": "2023-01-02",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "SP-NBK551631",
+       "locator": "Differential Diagnosis",
+       "version": "last update 2024-05-04",
+       "published": null,
+       "updated": "2024-05-04",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK556148/",
+       "supporting_sentences": [
+        "Dyspnea and stridor are the most common."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK556148/",
+       "supporting_sentences": [
+        "In contrast to exercise-induced bronchospasm (EIB), which tends to occur after completing exercise, EILO symptoms are usually inspiratory, occur at peak exercise, and resolve within minutes."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK556148/",
+       "supporting_sentences": [
+        "[19] Response to bronchodilators is not typical."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK551631/",
+       "supporting_sentences": [
+        "- Vocal cord dysfunction [49]"
+       ]
+      }
+     ],
+     "id": "asthma-children:11"
+    },
+    {
+     "name": "Gastro-oesophageal reflux",
+     "features_of_alternative": "Regurgitation of feeds is common in infants; reflux disease means symptoms or complications, including pulmonary aspiration.",
+     "distinguishing": "Visible regurgitation or feed-related symptoms suggest reflux, which can also cause pulmonary aspiration.",
+     "basis": "synthesis",
+     "sources": [
+      {
+       "ref_id": "NG1",
+       "locator": "Terms used in this guideline",
+       "version": "NG1",
+       "published": "2015-01-14",
+       "updated": "2019-10-09",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "SP-NBK551631",
+       "locator": "Differential Diagnosis",
+       "version": "last update 2024-05-04",
+       "published": null,
+       "updated": "2024-05-04",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "NG1",
+       "locator": "1.1.1",
+       "version": "NG1",
+       "published": "2015-01-14",
+       "updated": "2019-10-09",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng1/chapter/Recommendations",
+       "supporting_sentences": [
+        "In many infants, GOR is associated with a tendency to 'overt regurgitation' – the visible regurgitation of feeds."
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng1/chapter/Recommendations",
+       "supporting_sentences": [
+        "Gastro‑oesophageal reflux disease (GORD) refers to gastro‑oesophageal reflux that causes symptoms (for example, discomfort or pain) severe enough to merit medical treatment, or to gastro‑oesophageal reflux‑associated complications (such as oesophagitis or pulmonary aspiration)."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK551631/",
+       "supporting_sentences": [
+        "- Gastroesophageal reflux disease"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng1/chapter/Recommendations",
+       "supporting_sentences": [
+        "Recognise regurgitation of feeds as a common and normal occurrence in infants that:"
+       ]
+      }
+     ],
+     "id": "asthma-children:12"
+    }
+   ],
+   "investigations": [
+    {
+     "name": "Spirometry with reversibility",
+     "link": {
+      "index_6a": 124,
+      "inv_id": "INV:spirometry-with-reversibility",
+      "condition_match_6a": [
+       "Asthma"
+      ]
+     },
+     "role": "Primary lung function test",
+     "diagnosis_basis": "Diagnosis basis: for ages 5 to 16, measure bronchodilator reversibility with spirometry if FeNO is not raised or unavailable; a 12% or greater FEV1 rise supports asthma.",
+     "status": "linked",
+     "gap_reason": null,
+     "findings_6a": [
+      {
+       "condition": "Asthma",
+       "findings": [
+        "Reversible obstruction; inhaled steroids can normalise",
+        "What it means: reversibility means airway obstruction that bronchodilators can reverse [NG245]",
+        "Why it happens: airway inflammation and bronchial hyper-responsiveness cause intermittent airflow obstruction [SPASTH]",
+        "Distinguish: normal result between attacks does not exclude [SPASTH]",
+        "Diagnosis basis: spirometry with a post-bronchodilator response is the primary diagnostic test [SPASTH]"
+       ],
+       "criteria_variants": [
+        {
+         "group": "Adults, bronchodilator response",
+         "criterion": "FEV1 rise of 12% and 200 ml or more"
+        }
+       ],
+       "sources_6a": [
+        {
+         "ref": "NG245",
+         "title": "NICE NG245, Asthma",
+         "url": "https://www.nice.org.uk/guidance/ng245/chapter/recommendations",
+         "accessed": "2026-12-25",
+         "published": "2024-11-27",
+         "updated": null,
+         "date_basis": "page text"
+        },
+        {
+         "ref": "SPASTH",
+         "title": "StatPearls, Asthma",
+         "url": "https://ncbi.nlm.nih.gov/books/NBK430901/",
+         "version": "last update 2024-05-03",
+         "published": null,
+         "updated": "2024-05-03",
+         "accessed": "2026-12-25"
+        }
+       ],
+       "evidence_6a": [
+        {
+         "line": "Why it happens: airway inflammation and bronchial hyper-responsiveness cause intermittent airflow obstruction [SPASTH]",
+         "url": "https://ncbi.nlm.nih.gov/books/NBK430901/",
+         "supporting_sentences": [
+          "These mechanisms lead to airway inflammation, intermittent airflow obstruction, and bronchial hyperresponsiveness (see Image."
+         ]
+        },
+        {
+         "line": "Distinguish: normal result between attacks does not exclude [SPASTH]",
+         "url": "https://ncbi.nlm.nih.gov/books/NBK430901/",
+         "supporting_sentences": [
+          "Spirometry results may be normal in asymptomatic individuals or those with cough-variant asthma."
+         ]
+        },
+        {
+         "line": "What it means: reversibility means airway obstruction that bronchodilators can reverse [NG245]",
+         "url": "https://www.nice.org.uk/guidance/ng245/chapter/recommendations",
+         "supporting_sentences": [
+          "A measure of the ability to reverse obstruction in the airways using medicines that widen the airways (bronchodilators)."
+         ]
+        },
+        {
+         "line": "Diagnosis basis: spirometry with a post-bronchodilator response is the primary diagnostic test [SPASTH]",
+         "url": "https://ncbi.nlm.nih.gov/books/NBK430901/",
+         "supporting_sentences": [
+          "Spirometry with a post-bronchodilator response (BDR) is the primary diagnostic test."
+         ]
+        }
+       ]
+      }
+     ],
+     "sources": [
+      {
+       "ref_id": "NG245",
+       "locator": "1.2.6",
+       "version": "NG245",
+       "published": "2024-11-27",
+       "updated": null,
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "NG245",
+       "locator": "1.2.5",
+       "version": "NG245",
+       "published": "2024-11-27",
+       "updated": null,
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng245/resources/asthma-diagnosis-monitoring-and-chronic-asthma-management-bts-nice-sign-pdf-66143958279109",
+       "supporting_sentences": [
+        "If the FeNO level is not raised, or if FeNO testing is not available, measure BDR with spirometry."
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng245/resources/asthma-diagnosis-monitoring-and-chronic-asthma-management-bts-nice-sign-pdf-66143958279109",
+       "supporting_sentences": [
+        "Diagnose asthma if the FEV1 increase is 12% or more from baseline (or if the FEV1 increase is 10% or more of the predicted normal FEV1)."
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng245/resources/asthma-diagnosis-monitoring-and-chronic-asthma-management-bts-nice-sign-pdf-66143958279109",
+       "supporting_sentences": [
+        "Children aged 5 to 16 See also algorithm B for a summary of objective tests for diagnosing asthma in children aged 5 to 16 with a history suggesting asthma."
+       ]
+      }
+     ],
+     "id": "asthma-children:13"
+    },
+    {
+     "name": "Exhaled nitric oxide (FeNO)",
+     "link": {
+      "index_6a": 126,
+      "inv_id": "INV:feno",
+      "condition_match_6a": [
+       "Asthma with eosinophilic inflammation"
+      ]
+     },
+     "role": "First objective test",
+     "diagnosis_basis": "Diagnosis basis: for ages 5 to 16, confirm with a suggestive history plus a supporting objective test; a FeNO level of 35 ppb or more is one such test.",
+     "status": "linked",
+     "gap_reason": null,
+     "findings_6a": [
+      {
+       "condition": "Asthma with eosinophilic inflammation",
+       "findings": [
+        "Suggestive history needed; treat first if acutely unwell",
+        "What it means: asthma is often, though not always, driven by eosinophilic airway inflammation [SPFENO]",
+        "Diagnosis basis: FeNO is an adjunct to history, physical examination and lung function assessment [SPFENO]",
+        "Diagnosis basis: a positive FeNO test suggests eosinophilic inflammation and supports, but does not prove, an asthma diagnosis [SIGN158]"
+       ],
+       "criteria_variants": [
+        {
+         "group": "Adults",
+         "criterion": "50 ppb or more"
+        },
+        {
+         "group": "Children",
+         "criterion": "35 ppb or more"
+        },
+        {
+         "group": "ATS 2011",
+         "criterion": "Adults: below 25 ppb eosinophilic inflammation less likely, above 50 ppb likely (children: below 20 and above 35); guideline is from 2011 [SPFENO]"
+        }
+       ],
+       "sources_6a": [
+        {
+         "ref": "NG245",
+         "title": "NICE NG245, Asthma",
+         "url": "https://www.nice.org.uk/guidance/ng245/chapter/recommendations",
+         "accessed": "2026-12-25",
+         "published": "2024-11-27",
+         "updated": null,
+         "date_basis": "page text"
+        },
+        {
+         "ref": "SPFENO",
+         "title": "ATS Clinical Practice Guideline: Interpretation of FeNO for Clinical Applications (2011; not the StatPearls series)",
+         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4408724/",
+         "version": "last update 2011-09-01",
+         "published": null,
+         "updated": "2011-09-01",
+         "accessed": "2026-12-25"
+        },
+        {
+         "ref": "SPASTH",
+         "title": "StatPearls, Asthma",
+         "url": "https://ncbi.nlm.nih.gov/books/NBK430901/",
+         "version": "last update 2024-05-03",
+         "published": null,
+         "updated": "2024-05-03",
+         "accessed": "2026-12-25"
+        },
+        {
+         "ref": "SIGN158",
+         "title": "SIGN 158 asthma guideline",
+         "url": "https://www.sign.ac.uk/media/1773/sign158-updated.pdf",
+         "accessed": "2026-12-25",
+         "published": "2019-07",
+         "updated": null,
+         "date_basis": "page text"
+        }
+       ],
+       "evidence_6a": [
+        {
+         "line": "What it means: asthma is often, though not always, driven by eosinophilic airway inflammation [SPFENO]",
+         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4408724/",
+         "supporting_sentences": [
+          "The background pathology of asthma is often but not always due to eosinophilic airway inflammation."
+         ]
+        },
+        {
+         "line": "Diagnosis basis: a positive FeNO test suggests eosinophilic inflammation and supports, but does not prove, an asthma diagnosis [SIGN158]",
+         "url": "https://www.sign.ac.uk/media/1773/sign158-updated.pdf",
+         "supporting_sentences": [
+          "A positive FeNO test suggests eosinophilic inflammation and provides supportive, but not conclusive, evidence for an asthma diagnosis."
+         ]
+        },
+        {
+         "line": "Diagnosis basis: FeNO is an adjunct to history, physical examination and lung function assessment [SPFENO]",
+         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4408724/",
+         "supporting_sentences": [
+          "The interpretation of F e<sub>NO</sub> is an adjunct measure to history, physical exam, and lung function assessment."
+         ]
+        }
+       ]
+      }
+     ],
+     "sources": [
+      {
+       "ref_id": "NG245",
+       "locator": "1.1.2",
+       "version": "NG245",
+       "published": "2024-11-27",
+       "updated": null,
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "NG245",
+       "locator": "1.2.5",
+       "version": "NG245",
+       "published": "2024-11-27",
+       "updated": null,
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng245/resources/asthma-diagnosis-monitoring-and-chronic-asthma-management-bts-nice-sign-pdf-66143958279109",
+       "supporting_sentences": [
+        "Do not confirm a diagnosis of asthma without a suggestive clinical history and a supporting objective test."
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng245/resources/asthma-diagnosis-monitoring-and-chronic-asthma-management-bts-nice-sign-pdf-66143958279109",
+       "supporting_sentences": [
+        "Diagnose asthma if the FeNO level is 35 ppb or more."
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng245/resources/asthma-diagnosis-monitoring-and-chronic-asthma-management-bts-nice-sign-pdf-66143958279109",
+       "supporting_sentences": [
+        "Children aged 5 to 16 See also algorithm B for a summary of objective tests for diagnosing asthma in children aged 5 to 16 with a history suggesting asthma."
+       ]
+      }
+     ],
+     "id": "asthma-children:14"
+    },
+    {
+     "name": "Peak expiratory flow",
+     "link": {
+      "index_6a": 123,
+      "inv_id": "INV:peak-expiratory-flow",
+      "condition_match_6a": [
+       "Asthma"
+      ]
+     },
+     "role": "When spirometry is unavailable",
+     "diagnosis_basis": "Diagnosis basis: for ages 5 to 16, if spirometry is unavailable or delayed, measure peak flow twice daily for 2 weeks and look for variability of 20% or more.",
+     "status": "linked",
+     "gap_reason": null,
+     "findings_6a": [
+      {
+       "condition": "Asthma",
+       "findings": [
+        "Supports diagnosis when spirometry unavailable; negative test alone does not exclude; if acutely unwell treat first",
+        "What it means: asthma is confirmed by consistent respiratory symptoms plus variable expiratory airflow obstruction on spirometry [SPASTH]",
+        "Why it happens: airway inflammation, intermittent obstruction and bronchial hyper-responsiveness [SPASTH]",
+        "Diagnosis basis: serial peak flows, at least four a day, are the first investigation in suspected occupational asthma [SIGN158]"
+       ],
+       "criteria_variants": [
+        {
+         "group": "Diagnostic",
+         "criterion": "variability 20% or more"
+        },
+        {
+         "group": "Monitoring",
+         "criterion": "No routine peak flow unless there is a personal reason such as an action plan"
+        }
+       ],
+       "sources_6a": [
+        {
+         "ref": "NG245",
+         "title": "NICE NG245, Asthma",
+         "url": "https://www.nice.org.uk/guidance/ng245/chapter/recommendations",
+         "accessed": "2026-12-25",
+         "published": "2024-11-27",
+         "updated": null,
+         "date_basis": "page text"
+        },
+        {
+         "ref": "SIGN158",
+         "title": "SIGN 158 asthma guideline",
+         "url": "https://www.sign.ac.uk/media/1773/sign158-updated.pdf",
+         "accessed": "2026-12-25",
+         "published": "2019-07",
+         "updated": null,
+         "date_basis": "page text"
+        },
+        {
+         "ref": "SPASTH",
+         "title": "StatPearls, Asthma",
+         "url": "https://ncbi.nlm.nih.gov/books/NBK430901/",
+         "version": "last update 2024-05-03",
+         "published": null,
+         "updated": "2024-05-03",
+         "accessed": "2026-12-25"
+        }
+       ],
+       "evidence_6a": [
+        {
+         "line": "What it means: asthma is confirmed by consistent respiratory symptoms plus variable expiratory airflow obstruction on spirometry [SPASTH]",
+         "url": "https://ncbi.nlm.nih.gov/books/NBK430901/",
+         "supporting_sentences": [
+          "A confirmed diagnosis of asthma relies on consistent respiratory symptoms and the identification of variable expiratory airflow obstruction documented on spirometry."
+         ]
+        },
+        {
+         "line": "Why it happens: airway inflammation, intermittent obstruction and bronchial hyper-responsiveness [SPASTH]",
+         "url": "https://ncbi.nlm.nih.gov/books/NBK430901/",
+         "supporting_sentences": [
+          "These mechanisms lead to airway inflammation, intermittent airflow obstruction, and bronchial hyperresponsiveness (see Image."
+         ]
+        },
+        {
+         "line": "Diagnosis basis: serial peak flows, at least four a day, are the first investigation in suspected occupational asthma [SIGN158]",
+         "url": "https://www.sign.ac.uk/media/1773/sign158-updated.pdf",
+         "supporting_sentences": [
+          " Serial peak flows (at least four readings a day) are the initial investigation of choice in suspected occupational asthma."
+         ]
+        }
+       ]
+      }
+     ],
+     "sources": [
+      {
+       "ref_id": "NG245",
+       "locator": "1.2.7",
+       "version": "NG245",
+       "published": "2024-11-27",
+       "updated": null,
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "NG245",
+       "locator": "1.2.5",
+       "version": "NG245",
+       "published": "2024-11-27",
+       "updated": null,
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng245/resources/asthma-diagnosis-monitoring-and-chronic-asthma-management-bts-nice-sign-pdf-66143958279109",
+       "supporting_sentences": [
+        "If spirometry is not available or it is delayed, measure PEF twice daily for 2 weeks."
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng245/resources/asthma-diagnosis-monitoring-and-chronic-asthma-management-bts-nice-sign-pdf-66143958279109",
+       "supporting_sentences": [
+        "Diagnose asthma if PEF variability (expressed as amplitude percentage mean) is 20% or more."
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng245/resources/asthma-diagnosis-monitoring-and-chronic-asthma-management-bts-nice-sign-pdf-66143958279109",
+       "supporting_sentences": [
+        "Children aged 5 to 16 See also algorithm B for a summary of objective tests for diagnosing asthma in children aged 5 to 16 with a history suggesting asthma."
+       ]
+      }
+     ],
+     "id": "asthma-children:15"
+    },
+    {
+     "name": "Bronchial challenge test",
+     "link": {
+      "index_6a": 127,
+      "inv_id": "INV:bronchial-challenge",
+      "condition_match_6a": [
+       "Airway hyper-responsiveness (asthma)"
+      ]
+     },
+     "role": "Specialist test when still unclear",
+     "diagnosis_basis": "Diagnosis basis: for ages 5 to 16, if there is still doubt, refer to a paediatric specialist for a second opinion, including consideration of a bronchial challenge test.",
+     "status": "linked",
+     "gap_reason": null,
+     "findings_6a": [
+      {
+       "condition": "Airway hyper-responsiveness (asthma)",
+       "findings": [
+        "For normal baseline tests or atypical symptoms",
+        "What it means: airway hyper-responsiveness may be the only measurable sign of asthma [MCH]",
+        "Why it happens: airway hyper-responsiveness is central to the pathophysiology of asthma [MCH]",
+        "Distinguish: false positives occur in COPD, heart failure, bronchitis, allergic rhinitis and cystic fibrosis [MCH]",
+        "Diagnosis basis: the challenge test is highly sensitive with strong negative predictive value, so a negative result is useful for ruling out asthma [MCH]",
+        "Diagnosis basis: diagnose asthma if bronchial hyper-responsiveness is present [NG245]"
+       ],
+       "criteria_variants": [
+        {
+         "group": "Positive",
+         "criterion": "FEV1 fall 20% or more at PC20 8 mg/mL or less, or PD20 200 ug or less"
+        },
+        {
+         "group": "Negative",
+         "criterion": "PD20 above 400 ug"
+        }
+       ],
+       "sources_6a": [
+        {
+         "ref": "MCH",
+         "title": "StatPearls, Methacholine challenge test",
+         "url": "https://www.ncbi.nlm.nih.gov/books/NBK547716/",
+         "accessed": "2026-12-25",
+         "published": null,
+         "updated": "2025-09-14",
+         "date_basis": "page text"
+        },
+        {
+         "ref": "NG245",
+         "title": "NICE NG245, Asthma",
+         "url": "https://www.nice.org.uk/guidance/ng245/chapter/recommendations",
+         "accessed": "2026-12-25",
+         "published": "2024-11-27",
+         "updated": null,
+         "date_basis": "page text"
+        }
+       ],
+       "evidence_6a": [
+        {
+         "line": "What it means: airway hyper-responsiveness may be the only measurable sign of asthma [MCH]",
+         "url": "https://www.ncbi.nlm.nih.gov/books/NBK547716/",
+         "supporting_sentences": [
+          "[1] In some cases, airway hyperresponsiveness may be the only measurable indicator of asthma."
+         ]
+        },
+        {
+         "line": "Why it happens: airway hyper-responsiveness is central to the pathophysiology of asthma [MCH]",
+         "url": "https://www.ncbi.nlm.nih.gov/books/NBK547716/",
+         "supporting_sentences": [
+          "Airway hyperresponsiveness is a central component of the underlying pathophysiology of asthma."
+         ]
+        },
+        {
+         "line": "Distinguish: false positives occur in COPD, heart failure, bronchitis, allergic rhinitis and cystic fibrosis [MCH]",
+         "url": "https://www.ncbi.nlm.nih.gov/books/NBK547716/",
+         "supporting_sentences": [
+          "Clinicians should be cautious, as false positives can occur in other conditions, such as chronic obstructive pulmonary disease, heart failure, bronchitis, allergic rhinitis, and cystic fibrosis."
+         ]
+        },
+        {
+         "line": "Diagnosis basis: the challenge test is highly sensitive with strong negative predictive value, so a negative result is useful for ruling out asthma [MCH]",
+         "url": "https://www.ncbi.nlm.nih.gov/books/NBK547716/",
+         "supporting_sentences": [
+          "This highly sensitive test has a strong negative predictive value, making it especially useful for ruling out asthma."
+         ]
+        },
+        {
+         "line": "Diagnosis basis: diagnose asthma if bronchial hyper-responsiveness is present [NG245]",
+         "url": "https://www.nice.org.uk/guidance/ng245/chapter/recommendations",
+         "supporting_sentences": [
+          "Diagnose asthma if bronchial hyper-responsiveness is present. [BTS/NICE/SIGN 2024]"
+         ]
+        }
+       ]
+      }
+     ],
+     "sources": [
+      {
+       "ref_id": "NG245",
+       "locator": "1.2.9",
+       "version": "NG245",
+       "published": "2024-11-27",
+       "updated": null,
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "NG245",
+       "locator": "1.2.5",
+       "version": "NG245",
+       "published": "2024-11-27",
+       "updated": null,
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng245/resources/asthma-diagnosis-monitoring-and-chronic-asthma-management-bts-nice-sign-pdf-66143958279109",
+       "supporting_sentences": [
+        "If there is still doubt about the diagnosis, refer to a paediatric specialist for a second opinion, including consideration of a bronchial challenge test."
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng245/resources/asthma-diagnosis-monitoring-and-chronic-asthma-management-bts-nice-sign-pdf-66143958279109",
+       "supporting_sentences": [
+        "Children aged 5 to 16 See also algorithm B for a summary of objective tests for diagnosing asthma in children aged 5 to 16 with a history suggesting asthma."
+       ]
+      }
+     ],
+     "id": "asthma-children:16"
+    },
+    {
+     "name": "Pulse oximetry",
+     "link": {
+      "index_6a": 122,
+      "inv_id": "INV:pulse-oximetry",
+      "condition_match_6a": []
+     },
+     "role": "Acute assessment",
+     "diagnosis_basis": "Assess a child with an acute exacerbation rapidly, including vital signs and oxygen saturation.",
+     "status": "gap",
+     "gap_reason": "The 6A entry has no findings for this condition. It has general hypoxaemia entries only.",
+     "findings_6a": [],
+     "sources": [
+      {
+       "ref_id": "SP-NBK551631",
+       "locator": "Evaluation",
+       "version": "last update 2024-05-04",
+       "published": null,
+       "updated": "2024-05-04",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK551631/",
+       "supporting_sentences": [
+        "Children presenting with an acute exacerbation should undergo a rapid assessment, including a complete set of vital signs and oxygen saturation."
+       ]
+      }
+     ],
+     "id": "asthma-children:17"
+    },
+    {
+     "name": "Chest X-ray",
+     "link": {
+      "index_6a": 131,
+      "inv_id": "INV:chest-x-ray",
+      "condition_match_6a": []
+     },
+     "role": "Not a routine asthma test",
+     "diagnosis_basis": "6A holds no asthma finding for chest X-ray; it is kept here only for looking for complications such as pneumothorax.",
+     "status": "gap",
+     "gap_reason": "The 6A entry has no findings for this condition.",
+     "findings_6a": [],
+     "sources": [
+      {
+       "ref_id": "SP-NBK551631",
+       "locator": "Complications",
+       "version": "last update 2024-05-04",
+       "published": null,
+       "updated": "2024-05-04",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK551631/",
+       "supporting_sentences": [
+        "- Pneumothorax (also a complication of asthma)"
+       ]
+      }
+     ],
+     "id": "asthma-children:18"
+    }
+   ],
+   "clinical_scores": [
+    {
+     "name": "Validated symptom control questionnaires",
+     "explanation": "Consider the Asthma Control Questionnaire, Asthma Control Test or Childhood Asthma Control Test at any review.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "NG245",
+       "locator": "1.5.2",
+       "version": "NG245",
+       "published": "2024-11-27",
+       "updated": null,
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng245/resources/asthma-diagnosis-monitoring-and-chronic-asthma-management-bts-nice-sign-pdf-66143958279109",
+       "supporting_sentences": [
+        "Consider using a validated symptom questionnaire (for example, the Asthma Control Questionnaire, the Asthma Control Test or the Childhood Asthma Control Test) at any asthma review."
+       ]
+      }
+     ],
+     "id": "asthma-children:19"
+    }
+   ],
+   "treatment": {
+    "drugs": [
+     {
+      "name": "No reliever without inhaled corticosteroid",
+      "explanation": "Do not prescribe a short-acting beta2 agonist to anyone with asthma without also prescribing an inhaled corticosteroid.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "NG245",
+        "locator": "1.6.3",
+        "version": "NG245",
+        "published": "2024-11-27",
+        "updated": null,
+        "checked": "2026-12-26"
+       }
+      ],
+      "review_status": "needs-review",
+      "evidence": [
+       {
+        "url": "https://www.nice.org.uk/guidance/ng245/resources/asthma-diagnosis-monitoring-and-chronic-asthma-management-bts-nice-sign-pdf-66143958279109",
+        "supporting_sentences": [
+         "Do not prescribe short-acting beta2 agonists to people of any age with asthma without a concomitant prescription of an ICS."
+        ]
+       }
+      ],
+      "id": "asthma-children:25"
+     },
+     {
+      "name": "MART from age 12",
+      "explanation": "From age 12, offer low-dose MART if as-needed treatment does not control asthma, then moderate-dose MART if still uncontrolled.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "NG245",
+        "locator": "1.7.4",
+        "version": "NG245",
+        "published": "2024-11-27",
+        "updated": null,
+        "checked": "2026-12-26"
+       },
+       {
+        "ref_id": "NG245",
+        "locator": "1.7.3",
+        "version": "NG245",
+        "published": "2024-11-27",
+        "updated": null,
+        "checked": "2026-12-26"
+       }
+      ],
+      "review_status": "needs-review",
+      "evidence": [
+       {
+        "url": "https://www.nice.org.uk/guidance/ng245/resources/asthma-diagnosis-monitoring-and-chronic-asthma-management-bts-nice-sign-pdf-66143958279109",
+        "supporting_sentences": [
+         "Offer moderate-dose MART to people aged 12 and over with asthma that is not controlled on low-dose MART."
+        ]
+       },
+       {
+        "url": "https://www.nice.org.uk/guidance/ng245/resources/asthma-diagnosis-monitoring-and-chronic-asthma-management-bts-nice-sign-pdf-66143958279109",
+        "supporting_sentences": [
+         "Offer low-dose MART to people aged 12 and over with asthma that is not controlled on a low-dose ICS/formoterol combination inhaler used only as needed."
+        ]
+       }
+      ],
+      "id": "asthma-children:26"
+     },
+     {
+      "name": "Paediatric ICS/LABA when MART is not manageable",
+      "explanation": "For children unable to manage the MART regimen, offer a twice daily paediatric low-dose ICS/LABA with a SABA as needed, if asthma is not controlled on paediatric low-dose inhaled steroid plus SABA.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "NG245",
+        "locator": "1.8.5",
+        "version": "NG245",
+        "published": "2024-11-27",
+        "updated": null,
+        "checked": "2026-12-26"
+       }
+      ],
+      "review_status": "needs-review",
+      "evidence": [
+       {
+        "url": "https://www.nice.org.uk/guidance/ng245/resources/asthma-diagnosis-monitoring-and-chronic-asthma-management-bts-nice-sign-pdf-66143958279109",
+        "supporting_sentences": [
+         "Offer a twice daily paediatric low-dose ICS/LABA (long-acting beta2 agonist) combination inhaler plus SABA as needed to children assessed as unable to manage the MART regimen if their asthma is not controlled on paediatric lowdose ICS plus SABA as needed (with or without an LTRA depending on previous response)."
+        ]
+       }
+      ],
+      "id": "asthma-children:27"
+     },
+     {
+      "name": "Leukotriene receptor antagonist under age 5",
+      "explanation": "In under-5s uncontrolled on a paediatric moderate inhaled steroid dose, consider adding a leukotriene receptor antagonist.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "NG245",
+        "locator": "1.9.5",
+        "version": "NG245",
+        "published": "2024-11-27",
+        "updated": null,
+        "checked": "2026-12-26"
+       }
+      ],
+      "review_status": "needs-review",
+      "evidence": [
+       {
+        "url": "https://www.nice.org.uk/guidance/ng245/resources/asthma-diagnosis-monitoring-and-chronic-asthma-management-bts-nice-sign-pdf-66143958279109",
+        "supporting_sentences": [
+         "If suspected asthma is uncontrolled in children under 5 on a paediatric moderate dose of ICS as maintenance therapy (with SABA as needed), consider a leukotriene receptor antagonist (LTRA) in addition to the ICS."
+        ]
+       }
+      ],
+      "id": "asthma-children:28"
+     },
+     {
+      "name": "Systemic corticosteroid and bronchodilator for acute attacks",
+      "explanation": "Give glucocorticoids promptly in moderate to severe attacks; send a child to the emergency department if 3 bronchodilator doses fail or oxygen is still needed after the first or second.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "SP-NBK551631",
+        "locator": "Table",
+        "version": "last update 2024-05-04",
+        "published": null,
+        "updated": "2024-05-04",
+        "checked": "2026-12-26"
+       }
+      ],
+      "review_status": "needs-review",
+      "evidence": [
+       {
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK551631/",
+        "supporting_sentences": [
+         "Patients who do not respond to 3 doses or who continue to require oxygen after the first or second bronchodilator dose should be transferred to the emergency department."
+        ]
+       },
+       {
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK551631/",
+        "supporting_sentences": [
+         "As with outpatient therapy, clinicians should administer glucocorticoids promptly to children with moderate-to-severe asthma exacerbations, as their early administration reduces hospital admission rates."
+        ]
+       }
+      ],
+      "id": "asthma-children:29"
+     }
+    ],
+    "procedures": [
+     {
+      "name": "Inhaler technique check",
+      "explanation": "Watch the person use the inhaler and spacer at every asthma review to confirm they can use it properly.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "NG245",
+        "locator": "1.6.7",
+        "version": "NG245",
+        "published": "2024-11-27",
+        "updated": null,
+        "checked": "2026-12-26"
+       }
+      ],
+      "review_status": "needs-review",
+      "evidence": [
+       {
+        "url": "https://www.nice.org.uk/guidance/ng245/resources/asthma-diagnosis-monitoring-and-chronic-asthma-management-bts-nice-sign-pdf-66143958279109",
+        "supporting_sentences": [
+         "Observe the person using their inhaler device (and spacer if used) to check they can use it properly:"
+        ]
+       },
+       {
+        "url": "https://www.nice.org.uk/guidance/ng245/resources/asthma-diagnosis-monitoring-and-chronic-asthma-management-bts-nice-sign-pdf-66143958279109",
+        "supporting_sentences": [
+         "• at every asthma review, either routine or unscheduled"
+        ]
+       }
+      ],
+      "id": "asthma-children:30"
+     }
+    ],
+    "supportive": [
+     {
+      "name": "Oxygen in acute attacks",
+      "explanation": "During an acute asthma attack, all patients should receive oxygen to keep saturation above 92%.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "SP-NBK551631",
+        "locator": "Table",
+        "version": "last update 2024-05-04",
+        "published": null,
+        "updated": "2024-05-04",
+        "checked": "2026-12-26"
+       }
+      ],
+      "review_status": "needs-review",
+      "evidence": [
+       {
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK551631/",
+        "supporting_sentences": [
+         "All patients should receive oxygen to maintain saturations above 92%."
+        ]
+       }
+      ],
+      "id": "asthma-children:31"
+     },
+     {
+      "name": "Review after any change of treatment",
+      "explanation": "After starting or adjusting asthma medicines, review the response in 8 to 12 weeks.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "NG245",
+        "locator": "1.6.4",
+        "version": "NG245",
+        "published": "2024-11-27",
+        "updated": null,
+        "checked": "2026-12-26"
+       }
+      ],
+      "review_status": "needs-review",
+      "evidence": [
+       {
+        "url": "https://www.nice.org.uk/guidance/ng245/resources/asthma-diagnosis-monitoring-and-chronic-asthma-management-bts-nice-sign-pdf-66143958279109",
+        "supporting_sentences": [
+         "After starting or adjusting medicines for asthma, review the response to treatment in 8 to 12 weeks (see the recommendations on monitoring asthma control)."
+        ]
+       }
+      ],
+      "id": "asthma-children:32"
+     },
+     {
+      "name": "Smoking and vaping in adolescents",
+      "explanation": "Ask adolescents whether they smoke or vape, encourage them to stop and signpost stop smoking services.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "NG245",
+        "locator": "1.13.2",
+        "version": "NG245",
+        "published": "2024-11-27",
+        "updated": null,
+        "checked": "2026-12-26"
+       }
+      ],
+      "review_status": "needs-review",
+      "evidence": [
+       {
+        "url": "https://www.nice.org.uk/guidance/ng245/resources/asthma-diagnosis-monitoring-and-chronic-asthma-management-bts-nice-sign-pdf-66143958279109",
+        "supporting_sentences": [
+         "Ask adolescents with asthma if they vape or smoke and encourage them to stop."
+        ]
+       },
+       {
+        "url": "https://www.nice.org.uk/guidance/ng245/resources/asthma-diagnosis-monitoring-and-chronic-asthma-management-bts-nice-sign-pdf-66143958279109",
+        "supporting_sentences": [
+         "If they smoke, give them advice and signpost them to local NHS stop smoking services."
+        ]
+       }
+      ],
+      "id": "asthma-children:33"
+     }
+    ]
+   },
+   "complications": [
+    {
+     "name": "Poor sleep, fatigue and missed activity",
+     "explanation": "Uncontrolled asthma can disturb sleep, cause daytime fatigue and interfere with school and sport.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "SP-NBK551631",
+       "locator": "Complications",
+       "version": "last update 2024-05-04",
+       "published": null,
+       "updated": "2024-05-04",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK551631/",
+       "supporting_sentences": [
+        "- Interference with school and sports"
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK551631/",
+       "supporting_sentences": [
+        "- Poor sleep and fatigue"
+       ]
+      }
+     ],
+     "id": "asthma-children:20"
+    },
+    {
+     "name": "Pneumonia, air leak and death",
+     "explanation": "Listed complications include pneumonia, pneumothorax, pneumomediastinum and death.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "SP-NBK551631",
+       "locator": "Complications",
+       "version": "last update 2024-05-04",
+       "published": null,
+       "updated": "2024-05-04",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK551631/",
+       "supporting_sentences": [
+        "- Pneumonia"
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK551631/",
+       "supporting_sentences": [
+        "- Pneumothorax (also a complication of asthma)"
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK551631/",
+       "supporting_sentences": [
+        "- Pneumomediastinum (also a complication of asthma)"
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK551631/",
+       "supporting_sentences": [
+        "- Death"
+       ]
+      }
+     ],
+     "id": "asthma-children:21"
+    },
+    {
+     "name": "Medicine side effects",
+     "explanation": "Inhaled steroids can cause hoarseness and oral thrush; montelukast has been associated with neuropsychiatric symptoms.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "SP-NBK551631",
+       "locator": "Complications",
+       "version": "last update 2024-05-04",
+       "published": null,
+       "updated": "2024-05-04",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK551631/",
+       "supporting_sentences": [
+        "- Dysphonia and oral candidiasis resulting from ICS"
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK551631/",
+       "supporting_sentences": [
+        "- Potential neuropsychiatric symptoms such as agitation, depression, insomnia, and suicidal thoughts or actions associated with montelukast, which is a LTRA"
+       ]
+      }
+     ],
+     "id": "asthma-children:22"
+    }
+   ],
+   "prognosis_follow_up": [
+    {
+     "name": "Outlook into adulthood",
+     "explanation": "An estimated 30% to 70% of children improve markedly or become symptom-free by early adulthood; persistent asthma more often continues.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "SP-NBK551631",
+       "locator": "Prognosis",
+       "version": "last update 2024-05-04",
+       "published": null,
+       "updated": "2024-05-04",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK551631/",
+       "supporting_sentences": [
+        "Research suggests that 30% to 70% of children with asthma experience significant improvement or become symptom-free by early adulthood."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK551631/",
+       "supporting_sentences": [
+        "Episodic asthma tends to result in better adult outcomes, whereas persistent childhood asthma often leads to ongoing symptoms and modest lung function impairment in adulthood."
+       ]
+      }
+     ],
+     "id": "asthma-children:23"
+    },
+    {
+     "name": "Adolescent wheeze often persists",
+     "explanation": "Nearly 75% of those with asthma and wheeze in adolescence still have symptoms in adulthood.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "SP-NBK551631",
+       "locator": "Prognosis",
+       "version": "last update 2024-05-04",
+       "published": null,
+       "updated": "2024-05-04",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK551631/",
+       "supporting_sentences": [
+        "[50] However, nearly 75% of those with asthma and wheezing during adolescence continue to experience symptoms into adulthood."
+       ]
+      }
+     ],
+     "id": "asthma-children:24"
+    }
+   ],
+   "gaps": [
+    "NG245 does not cover acute asthma attacks in the recommendations used here; acute management rests on StatPearls only and needs a guideline source (BTS/SIGN acute or local protocol; not read).",
+    "Differentials listed by StatPearls but not given entries: rhinitis and sinusitis, vascular ring, laryngomalacia, tracheomalacia, masses, epiglottitis, primary ciliary dyskinesia, bronchopulmonary dysplasia and others.",
+    "No validated severity score is itemised; symptom questionnaires are listed under clinical scores.",
+    "Inhaler doses are left to the guideline."
+   ]
+  }
+ ]
+}

@@ -4,6 +4,8 @@ import com.omnipath.app.core.*
 import com.omnipath.app.data.*
 import com.omnipath.app.clinical_tools.*
 import com.omnipath.app.ui.*
+import com.omnipath.app.features.presentation.PathwayLayout
+import com.omnipath.app.features.presentation.PathwayPresentationEngine
 
 import android.content.Context
 import android.graphics.Canvas
@@ -650,6 +652,10 @@ internal fun MainActivity.renderMindTree(
     container: LinearLayout, model: PathModel, toolbarHost: LinearLayout? = null,
     onClearMap: () -> Unit = {}
 ) {
+    // Presentation layer: the mind tree is the MIND_MAP layout; chain/graph
+    // resolve here too once their investigation-data timing gate lifts.
+    val presentation = PathwayPresentationEngine.resolve(PathwayLayout.MIND_MAP)
+    check(presentation.layout == PathwayLayout.MIND_MAP) { "mind tree requires the MIND_MAP layout" }
     val stages = buildMindStagesCached(model)
     if (stages.isEmpty()) {
         container.addView(emptyCard("No mind map yet", "This condition has no care-path steps to draw. Switch to Full tree to add steps."),

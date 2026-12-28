@@ -1,0 +1,2255 @@
+{
+ "schema_version": 1,
+ "graph_schema": "6B-pilot-1",
+ "review_status": "needs-review",
+ "entries": [
+  {
+   "id": "COND:bacterial-meningitis",
+   "name": "Acute bacterial meningitis",
+   "specialty": "Infectious disease (chosen fifth specialty)",
+   "population": "All ages; neonatal management is in a separate NICE guideline",
+   "scope": "Community presentation and initial hospital care as covered by NICE NG240. Meningococcal septicaemia and tuberculous meningitis are not covered.",
+   "app_condition_ids": [
+    "neuro26",
+    "CNS27",
+    "INF5"
+   ],
+   "review_status": "needs-review",
+   "references": [
+    {
+     "ref_id": "NG240",
+     "title": "Meningitis (bacterial) and meningococcal disease: recognition, diagnosis and management",
+     "publisher": "NICE",
+     "version": "NG240",
+     "published": "2024-03-19",
+     "updated": null,
+     "url": "https://www.nice.org.uk/guidance/ng240/chapter/recommendations",
+     "accessed": "2026-12-25"
+    },
+    {
+     "ref_id": "spASEP",
+     "title": "Aseptic Meningitis",
+     "publisher": "StatPearls (NCBI Bookshelf)",
+     "version": "last update 2025-12-13",
+     "published": null,
+     "updated": "2025-12-13",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK557412/",
+     "accessed": "2026-12-26"
+    },
+    {
+     "ref_id": "spAW",
+     "title": "Alcohol Withdrawal Syndrome",
+     "publisher": "StatPearls (NCBI Bookshelf)",
+     "version": "last update 2024-02-14",
+     "published": null,
+     "updated": "2024-02-14",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK441882/",
+     "accessed": "2026-12-26"
+    },
+    {
+     "ref_id": "spBABS",
+     "title": "Brain Abscess",
+     "publisher": "StatPearls (NCBI Bookshelf)",
+     "version": "last update 2024-09-21",
+     "published": null,
+     "updated": "2024-09-21",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK441841/",
+     "accessed": "2026-12-25"
+    },
+    {
+     "ref_id": "spCNSV",
+     "title": "Primary Central Nervous System Vasculitis",
+     "publisher": "StatPearls (NCBI Bookshelf)",
+     "version": "last update 2025-12-01",
+     "published": null,
+     "updated": "2025-12-01",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK482476/",
+     "accessed": "2026-12-26"
+    },
+    {
+     "ref_id": "spENC",
+     "title": "Viral Encephalitis",
+     "publisher": "StatPearls (NCBI Bookshelf)",
+     "version": "last update 2023-08-08",
+     "published": null,
+     "updated": "2023-08-08",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK470162/",
+     "accessed": "2026-12-25"
+    },
+    {
+     "ref_id": "spLMC",
+     "title": "Leptomeningeal Carcinomatosis",
+     "publisher": "StatPearls (NCBI Bookshelf)",
+     "version": "last update 2023-03-27",
+     "published": null,
+     "updated": "2023-03-27",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK499862/",
+     "accessed": "2026-12-26"
+    },
+    {
+     "ref_id": "spMEN",
+     "title": "Bacterial Meningitis",
+     "publisher": "StatPearls (NCBI Bookshelf)",
+     "version": "last update 2023-08-08",
+     "published": null,
+     "updated": "2023-08-08",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK470351/",
+     "accessed": "2026-12-25"
+    },
+    {
+     "ref_id": "spSAH",
+     "title": "Subarachnoid Hemorrhage",
+     "publisher": "StatPearls (NCBI Bookshelf)",
+     "version": "last update 2023-06-01",
+     "published": null,
+     "updated": "2023-06-01",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK441958/",
+     "accessed": "2026-12-25"
+    },
+    {
+     "ref_id": "spSDE",
+     "title": "Subdural Empyema",
+     "publisher": "StatPearls (NCBI Bookshelf)",
+     "version": "last update 2024-10-06",
+     "published": null,
+     "updated": "2024-10-06",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK557829/",
+     "accessed": "2026-12-26"
+    },
+    {
+     "ref_id": "spSTR",
+     "title": "Acute Stroke",
+     "publisher": "StatPearls (NCBI Bookshelf)",
+     "version": "last update 2023-08-17",
+     "published": null,
+     "updated": "2023-08-17",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK535369/",
+     "accessed": "2026-12-26"
+    },
+    {
+     "ref_id": "spVIRM",
+     "title": "Viral Meningitis",
+     "publisher": "StatPearls (NCBI Bookshelf)",
+     "version": "last update 2023-08-07",
+     "published": null,
+     "updated": "2023-08-07",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK545217/",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "causes": [
+    {
+     "name": "Streptococcus pneumoniae",
+     "explanation": "The commonest organism in all age groups outside early infancy and ages 11 to 17, in the source.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "spMEN",
+       "locator": "Etiology",
+       "version": "last update 2023-08-08",
+       "published": null,
+       "updated": "2023-08-08",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "organism": true,
+     "id": "bacterial-meningitis:01",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK470351/",
+       "supporting_sentences": [
+        "Group B Streptococcus is common in infants less than 2 months of age while Streptococcus pneumoniae is the most common in all other age groups, with the exception of 11 - 17 year old, where Neisseria meningitidis is still the most common cause."
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Neisseria meningitidis",
+     "explanation": "It is still the most common cause in ages 11 to 17, whereas Streptococcus pneumoniae leads in most other age groups.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "spMEN",
+       "locator": "Etiology",
+       "version": "last update 2023-08-08",
+       "published": null,
+       "updated": "2023-08-08",
+       "checked": "2026-12-25"
+      }
+     ],
+     "review_status": "needs-review",
+     "organism": true,
+     "id": "bacterial-meningitis:02",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK470351/",
+       "supporting_sentences": [
+        "Group B Streptococcus is common in infants less than 2 months of age while Streptococcus pneumoniae is the most common in all other age groups, with the exception of 11 - 17 year old, where Neisseria meningitidis is still the most common cause."
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Group B streptococcus",
+     "explanation": "Group B streptococcus is common in infants under 2 months of age; Streptococcus pneumoniae leads in most other age groups.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "spMEN",
+       "locator": "Etiology",
+       "version": "last update 2023-08-08",
+       "published": null,
+       "updated": "2023-08-08",
+       "checked": "2026-12-25"
+      }
+     ],
+     "review_status": "needs-review",
+     "organism": true,
+     "id": "bacterial-meningitis:03",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK470351/",
+       "supporting_sentences": [
+        "Group B Streptococcus is common in infants less than 2 months of age while Streptococcus pneumoniae is the most common in all other age groups, with the exception of 11 - 17 year old, where Neisseria meningitidis is still the most common cause."
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Listeria monocytogenes",
+     "explanation": "A less common cause; people with risk factors for Listeria need intravenous amoxicillin as well as ceftriaxone or cefotaxime.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "spMEN",
+       "locator": "Etiology",
+       "version": "last update 2023-08-08",
+       "published": null,
+       "updated": "2023-08-08",
+       "checked": "2026-12-25"
+      },
+      {
+       "ref_id": "NG240",
+       "locator": "1.6.6",
+       "version": "NG240",
+       "published": "2024-03-19",
+       "updated": null,
+       "checked": "2026-12-25"
+      }
+     ],
+     "review_status": "needs-review",
+     "organism": true,
+     "id": "bacterial-meningitis:04",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK470351/",
+       "supporting_sentences": [
+        "Listeria monocytogenes and gram-negative bacteria such as Escherichia coli, Klebsiella, Enterobacter, Pseudomonas aeruginosa are other less common causes."
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng240/chapter/recommendations",
+       "supporting_sentences": [
+        "Give intravenous amoxicillin in addition to ceftriaxone or cefotaxime for people with risk factors for Listeria monocytogenes."
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Gram-negative bacilli (E. coli, Klebsiella, Enterobacter, Pseudomonas) and Haemophilus influenzae",
+     "explanation": "Gram-negative bacilli are less common causes; Haemophilus influenzae is still occasionally seen in unvaccinated people.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "spMEN",
+       "locator": "Etiology",
+       "version": "last update 2023-08-08",
+       "published": null,
+       "updated": "2023-08-08",
+       "checked": "2026-12-25"
+      }
+     ],
+     "review_status": "needs-review",
+     "organism": true,
+     "id": "bacterial-meningitis:05",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK470351/",
+       "supporting_sentences": [
+        "Listeria monocytogenes and gram-negative bacteria such as Escherichia coli, Klebsiella, Enterobacter, Pseudomonas aeruginosa are other less common causes."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK470351/",
+       "supporting_sentences": [
+        "Hemophilus influenzae is still occasionally encountered in nonvaccinated individuals."
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Risk factors for bacterial meningitis",
+     "explanation": "Missed immunisations, reduced or absent spleen function, complement deficiency, being a student in shared accommodation, family history or contact with disease, a previous episode, CSF leak or cochlear implant.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "NG240",
+       "locator": "1.1.8",
+       "version": "NG240",
+       "published": "2024-03-19",
+       "updated": null,
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "bacterial-meningitis:45",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng240/chapter/recommendations",
+       "supporting_sentences": [
+        "Be on heightened alert to the possibility of bacterial meningitis (including meningococcal meningitis) in people with any of these risk factors:",
+        "missed relevant immunisations, such as meningococcal, Haemophilus influenzae type b (Hib) or pneumococcal vaccines",
+        "reduced or absent spleen function",
+        "congenital complement deficiency or acquired inhibition",
+        "they are a student in further or higher education, particularly if they are in large shared accommodation (such as halls of residence)",
+        "a family history of meningococcal disease",
+        "they have been in contact with someone with Hib disease or meningococcal disease, or have been in an area with an outbreak of meningococcal disease",
+        "a previous episode of bacterial meningitis or meningococcal disease",
+        "a cerebrospinal fluid leak",
+        "a cochlear implant."
+       ]
+      }
+     ]
+    }
+   ],
+   "presentation": [
+    {
+     "name": "Red flag combination",
+     "explanation": "Fever, headache, neck stiffness and altered consciousness or cognition. All four mean strongly suspect; fewer do not exclude.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "NG240",
+       "locator": "1.1.4",
+       "version": "NG240",
+       "published": "2024-03-19",
+       "updated": null,
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "NG240",
+       "locator": "1.1.5",
+       "version": "NG240",
+       "published": "2024-03-19",
+       "updated": null,
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "bacterial-meningitis:06",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng240/chapter/recommendations",
+       "supporting_sentences": [
+        "Strongly suspect bacterial meningitis in people with all the symptoms in the red flag combination:",
+        "fever",
+        "headache",
+        "neck stiffness",
+        "altered level of consciousness or cognition (including confusion or delirium).",
+        "Bacterial meningitis can still be strongly suspected based on clinical assessment, even in people who do not have all the symptoms in the red flag combination."
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Non-specific presentation",
+     "explanation": "Especially in young babies and older adults; meningitis and sepsis can coexist, particularly with a rash.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "NG240",
+       "locator": "1.1.1",
+       "version": "NG240",
+       "published": "2024-03-19",
+       "updated": null,
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "bacterial-meningitis:07",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng240/chapter/recommendations",
+       "supporting_sentences": [
+        "they can present with non-specific symptoms and signs (without the red flag combination for bacterial meningitis in recommendation 1.1.4 or any of the red flag symptoms for meningococcal disease in recommendation 1.1.9), particularly in young babies and older adults",
+        "meningitis and sepsis can occur at the same time, particularly in people with a rash."
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Babies",
+     "explanation": "In babies, fever and neck stiffness are less common; look for a bulging fontanelle where the fontanelle is still open.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "NG240",
+       "locator": "Table 1",
+       "version": "NG240",
+       "published": "2024-03-19",
+       "updated": null,
+       "checked": "2026-12-25"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "bacterial-meningitis:08",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng240/chapter/recommendations",
+       "supporting_sentences": [
+        "| Fever, headache, neck stiffness, and altered level of consciousness or cognition (including confusion or delirium) | Fever and neck stiffness are less common in babies."
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng240/chapter/recommendations",
+       "supporting_sentences": [
+        "| Bulging fontanelle | In babies and young children with an open fontanelle."
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Meningeal signs",
+     "explanation": "Examination may show neck rigidity or a positive Kernig or Brudzinski sign. Fever, neck stiffness and altered mental status are all present in only 41% of bacterial cases.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "spMEN",
+       "locator": "History and Physical",
+       "version": "last update 2023-08-08",
+       "published": null,
+       "updated": "2023-08-08",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "bacterial-meningitis:09",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK470351/",
+       "supporting_sentences": [
+        "A physical exam may reveal nuchal rigidity or positive Kernig's or Brudzinski's signs.",
+        "Fever, neck stiffness, and altered mental status are the classic triad of symptoms for meningitis; however, all three are only present in 41% of cases of bacterial meningitis."
+       ]
+      }
+     ]
+    }
+   ],
+   "differentials": [
+    {
+     "name": "Viral meningitis",
+     "features_of_alternative": "Acute fever, headache, photophobia, neck stiffness, nausea.",
+     "distinguishing": "Cannot be told apart reliably at the bedside. CSF analysis is the separating step: viral meningitis characteristically shows mononuclear cells, though neutrophils can predominate early.",
+     "basis": "synthesis",
+     "sources": [
+      {
+       "ref_id": "spVIRM",
+       "locator": "History and Physical",
+       "version": "last update 2023-08-07",
+       "published": null,
+       "updated": "2023-08-07",
+       "checked": "2026-12-25"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "bacterial-meningitis:10",
+     "also_relies_on_6a": {
+      "index_6a": 101,
+      "conditions": [
+       "Bacterial meningitis",
+       "Viral meningitis"
+      ]
+     },
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK545217/",
+       "supporting_sentences": [
+        "[9] Viral meningitis typically presents with acute onset of fever, headache, photophobia, neck stiffness, and nausea/vomiting."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK545217/",
+       "supporting_sentences": [
+        "In the initial presentation, there are no reliable clinical indicators to differentiate viral versus bacterial meningitis."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK545217/",
+       "supporting_sentences": [
+        "Viral meningitis characteristically has a CSF mononuclear pleocytosis, although there may initially be a neutrophilic predominance."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK545217/",
+       "supporting_sentences": [
+        "[1] [13] Polymerase chain reaction (PCR) tests can be used to diagnose some causes of viral meningitis, such as enterovirus, VZV, and HSV."
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Encephalitis",
+     "features_of_alternative": "Fever, headache, seizures and altered mental status, with behavioural change, hallucinations or cognitive decline.",
+     "distinguishing": "Prominent behaviour change or focal brain features suggest encephalitis; NG240 adds aciclovir only when herpes simplex encephalitis is strongly suspected.",
+     "basis": "synthesis",
+     "sources": [
+      {
+       "ref_id": "spENC",
+       "locator": "History and Physical",
+       "version": "last update 2023-08-08",
+       "published": null,
+       "updated": "2023-08-08",
+       "checked": "2026-12-25"
+      },
+      {
+       "ref_id": "NG240",
+       "locator": "1.6.7",
+       "version": "NG240",
+       "published": "2024-03-19",
+       "updated": null,
+       "checked": "2026-12-25"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "bacterial-meningitis:11",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK470162/",
+       "supporting_sentences": [
+        "The most common sign and symptoms are fever, headache, seizures, and altered mental status."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK470162/",
+       "supporting_sentences": [
+        "Neuropsychiatric features such as behavioral changes, hallucinations, and/or cognitive decline are often seen."
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng240/chapter/recommendations",
+       "supporting_sentences": [
+        "Do not routinely give intravenous aciclovir unless herpes simplex encephalitis is strongly suspected."
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Subarachnoid haemorrhage",
+     "features_of_alternative": "Thunderclap headache, vomiting, neck stiffness, photophobia.",
+     "distinguishing": "Instant maximal headache without an infective picture suggests bleeding; head CT first, and lumbar puncture if CT is negative and suspicion remains.",
+     "basis": "synthesis",
+     "sources": [
+      {
+       "ref_id": "spSAH",
+       "locator": "History and Physical",
+       "version": "last update 2023-06-01",
+       "published": null,
+       "updated": "2023-06-01",
+       "checked": "2026-12-25"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "bacterial-meningitis:12",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK441958/",
+       "supporting_sentences": [
+        "A typical presenting symptom is a thunderclap headache."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK441958/",
+       "supporting_sentences": [
+        "A headache is frequently associated with nausea, vomiting (often projectile), nuchal rigidity, and photophobia."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK441958/",
+       "supporting_sentences": [
+        "However, if the initial Head CT is negative, a lumbar puncture is performed in case of strong suspicion."
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Brain abscess",
+     "features_of_alternative": "Headache, fever and focal deficit (full triad in under half), often developing over days to weeks.",
+     "distinguishing": "Focal signs and a slower course suggest a space-occupying lesion: image before any lumbar puncture.",
+     "basis": "synthesis",
+     "sources": [
+      {
+       "ref_id": "spBABS",
+       "locator": "History and Physical",
+       "version": "last update 2024-09-21",
+       "published": null,
+       "updated": "2024-09-21",
+       "checked": "2026-12-25"
+      },
+      {
+       "ref_id": "NG240",
+       "locator": "1.4.7",
+       "version": "NG240",
+       "published": "2024-03-19",
+       "updated": null,
+       "checked": "2026-12-25"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "bacterial-meningitis:13",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK441841/",
+       "supporting_sentences": [
+        "The classic triad of fever, headache, and focal neurologic deficit is observed in fewer than half of patients."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK441841/",
+       "supporting_sentences": [
+        "- Focal neurological deficits (50%-65%) typically appear days to weeks after the onset of a headache."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK441841/",
+       "supporting_sentences": [
+        "Symptoms are present in about two-thirds of patients for 2 weeks or less, with diagnosis typically established approximately 8 days after symptom onset."
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng240/chapter/recommendations",
+       "supporting_sentences": [
+        "new focal neurological features (including seizures or posturing)"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng240/chapter/recommendations",
+       "supporting_sentences": [
+        "Do not perform a lumbar puncture until these factors have been resolved."
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Stroke",
+     "features_of_alternative": "Acute onset of focal neurological dysfunction.",
+     "distinguishing": "Sudden focal neurological deficit favours stroke; fever with neck stiffness favours meningitis. Brain imaging and, where safe, CSF separate them.",
+     "basis": "synthesis",
+     "sources": [
+      {
+       "ref_id": "spSTR",
+       "locator": "History and Physical",
+       "version": "last update 2023-08-17",
+       "published": null,
+       "updated": "2023-08-17",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "spMEN",
+       "locator": "Differential Diagnosis",
+       "version": "last update 2023-08-08",
+       "published": null,
+       "updated": "2023-08-08",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "bacterial-meningitis:14",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK535369/",
+       "supporting_sentences": [
+        "A rapid, focused history and physical examination are essential for evaluating a patient presenting with acute-onset focal neurological dysfunction."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK470351/",
+       "supporting_sentences": [
+        "Stroke"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Subdural empyema",
+     "features_of_alternative": "Fever, headache, vomiting, focal deficits, seizures and mental status change, often after recent head or neck infection, trauma or surgery.",
+     "distinguishing": "A recent sinus, ear or head infection, trauma or surgery with focal signs points to empyema; MRI with contrast shows the collection.",
+     "basis": "synthesis",
+     "sources": [
+      {
+       "ref_id": "spSDE",
+       "locator": "History and Physical",
+       "version": "last update 2024-10-06",
+       "published": null,
+       "updated": "2024-10-06",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "spMEN",
+       "locator": "Differential Diagnosis",
+       "version": "last update 2023-08-08",
+       "published": null,
+       "updated": "2023-08-08",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "bacterial-meningitis:40",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK557829/",
+       "supporting_sentences": [
+        "[18] Manifestations may include fever, headache, nausea, vomiting, focal neurological deficits, seizures, and mental status changes."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK557829/",
+       "supporting_sentences": [
+        "A recent head and neck infection, trauma, or surgery is often elicited."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK557829/",
+       "supporting_sentences": [
+        "However, the diagnostic imaging study of choice for intracranial subdural empyema is magnetic resonance imaging (MRI) with intravenous gadolinium enhancement."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK470351/",
+       "supporting_sentences": [
+        "Subdural empyema"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Central nervous system vasculitis",
+     "features_of_alternative": "Primary CNS vasculitis presents with varied, nonspecific features, most often focal neurological deficits, severe persistent headache and cognitive impairment.",
+     "distinguishing": "Persistent headache with focal deficits or cognitive decline, without an infective picture, raises vasculitis; symptoms alone do not separate it from infection.",
+     "basis": "synthesis",
+     "sources": [
+      {
+       "ref_id": "spCNSV",
+       "locator": "text",
+       "version": "last update 2025-12-01",
+       "published": null,
+       "updated": "2025-12-01",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "spMEN",
+       "locator": "Differential Diagnosis",
+       "version": "last update 2023-08-08",
+       "published": null,
+       "updated": "2023-08-08",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "bacterial-meningitis:41",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK482476/",
+       "supporting_sentences": [
+        "PACNS presents with a wide range of nonspecific symptoms, most commonly focal neurologic deficits, severe persistent headaches, and cognitive impairment."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK470351/",
+       "supporting_sentences": [
+        "Central nervous system (CNS) vasculitis"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Drug-induced meningitis",
+     "features_of_alternative": "An aseptic meningitis after drugs such as NSAIDs, some antibiotics or intravenous immunoglobulin, with headache, fever, neck stiffness and photophobia.",
+     "distinguishing": "A recent culprit drug and a usually milder course suggest it, but history alone cannot make the diagnosis, so CSF testing and exclusion of infection are needed.",
+     "basis": "synthesis",
+     "sources": [
+      {
+       "ref_id": "spASEP",
+       "locator": "History and Physical",
+       "version": "last update 2025-12-13",
+       "published": null,
+       "updated": "2025-12-13",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "bacterial-meningitis:42",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK557412/",
+       "supporting_sentences": [
+        "- Drug-induced aseptic meningitis is most commonly associated with NSAIDs, antibiotics (sulfamides, penicillins), intravenous immunoglobulin (IVIG), and monoclonal antibodies."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK557412/",
+       "supporting_sentences": [
+        "In general, patients present with an acute to subacute onset of headache, fever, neck stiffness, and photophobia, often with a more benign course than bacterial meningitis."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK557412/",
+       "supporting_sentences": [
+        "No aspect of the clinical history possesses sufficient sensitivity or specificity to establish a definitive diagnosis of aseptic meningitis."
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Malignant meningitis",
+     "features_of_alternative": "Leptomeningeal spread of cancer: headache, confusion, seizures, cranial nerve deficits or limb weakness, often in a person with metastatic cancer.",
+     "distinguishing": "Known cancer with deficits at several levels of the nervous system raises it; MRI of brain and spine with CSF studies separates it from infection.",
+     "basis": "synthesis",
+     "sources": [
+      {
+       "ref_id": "spLMC",
+       "locator": "History and Physical",
+       "version": "last update 2023-03-27",
+       "published": null,
+       "updated": "2023-03-27",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "bacterial-meningitis:43",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK499862/",
+       "supporting_sentences": [
+        "Signs and symptoms may initially be nonspecific and may not prompt evaluation in a sick patient with metastatic cancer."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK499862/",
+       "supporting_sentences": [
+        "- Cerebral: headache, confusion, cognitive impairment, psychiatric disorders, seizures."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK499862/",
+       "supporting_sentences": [
+        "- Posterior fossa: cranial nerve deficits, especially cranial nerve VI, VII, and VIII (diplopia, facial weakness, hearing loss), ataxia."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK499862/",
+       "supporting_sentences": [
+        "- Spinal cord: limb weakness, dermatomal sensory loss, radicular pain, bladder, and bowel dysfunction."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK499862/",
+       "supporting_sentences": [
+        "The initial diagnostic evaluation includes at least a high-quality MRI of the brain and spine and CSF studies."
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Delirium tremens",
+     "features_of_alternative": "The most severe alcohol withdrawal state: fever, fast heart rate, agitation, sweating, hallucinations, disorientation and high blood pressure.",
+     "distinguishing": "Onset within days of stopping or cutting down alcohol favours withdrawal delirium; fever and confusion also occur in meningitis, so do not assume one excludes the other.",
+     "basis": "synthesis",
+     "sources": [
+      {
+       "ref_id": "spAW",
+       "locator": "text",
+       "version": "last update 2024-02-14",
+       "published": null,
+       "updated": "2024-02-14",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "spMEN",
+       "locator": "Differential Diagnosis",
+       "version": "last update 2023-08-08",
+       "published": null,
+       "updated": "2023-08-08",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "bacterial-meningitis:44",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK441882/",
+       "supporting_sentences": [
+        "Alcohol withdrawal delirium, formerly known as delirium tremens, is the most severe manifestation of alcohol withdrawal syndrome, characterized by symptoms such as fever, tachycardia, agitation, diaphoresis, hallucinations, disorientation, and hypertension."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK441882/",
+       "supporting_sentences": [
+        "Alcohol withdrawal delirium (formerly delirium tremens): Alcohol withdrawal delirium can occur at any point up to 3 to 5 days after alcohol cessation or reduction."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK470351/",
+       "supporting_sentences": [
+        "Delirium Tremens (DTs)"
+       ]
+      }
+     ]
+    }
+   ],
+   "investigations": [
+    {
+     "name": "CSF analysis and culture",
+     "link": {
+      "index_6a": 101,
+      "inv_id": "INV:csf-analysis-and-culture",
+      "condition_match_6a": [
+       "Bacterial meningitis"
+      ]
+     },
+     "role": "Key diagnostic test",
+     "diagnosis_basis": "Diagnosis basis: NG240 confirms bacterial meningitis on clinical features, blood test results and lumbar puncture results. CSF is examined for cell counts, protein, glucose, Gram stain, culture and PCR. Puncture before antibiotics unless it is unsafe or would significantly delay them, and not where NG240 1.4.12 lists a contraindication.",
+     "status": "linked",
+     "gap_reason": null,
+     "findings_6a": [
+      {
+       "condition": "Bacterial meningitis",
+       "findings": [
+        "Moderate or marked protein rise, low glucose",
+        "Emergency transfer; non-blanching rash (check conjunctivae on brown or black skin); infarction can follow",
+        "What it means: a serious, life-threatening bacterial infection and inflammation of the membranes covering the brain and spinal cord [SPBMEN]",
+        "Distinguish: glucose is usually normal in viral infections of the central nervous system [GCSFB]",
+        "Diagnosis basis: diagnosis is confirmed by identifying bacteria on Gram stain or culture [SPBMEN]"
+       ],
+       "criteria_variants": [
+        {
+         "group": "Under 28 days",
+         "criterion": "Normal white cells 0 to 30"
+        },
+        {
+         "group": "1 to 12 months",
+         "criterion": "Normal 0 to 15"
+        },
+        {
+         "group": "GCS 9 or less or falling",
+         "criterion": "Do not perform lumbar puncture"
+        }
+       ],
+       "sources_6a": [
+        {
+         "ref": "GCSFB",
+         "title": "Gloucestershire Hospitals, CSF protein and glucose",
+         "url": "https://www.gloshospitals.nhs.uk/our-services/services-we-offer/pathology/tests-and-investigations/cerebral-spinal-fluids-csf-protein-and-glucose/",
+         "accessed": "2026-12-25",
+         "published": null,
+         "updated": "2024-04-29",
+         "date_basis": "page text"
+        },
+        {
+         "ref": "NG240",
+         "title": "NICE NG240, Bacterial meningitis and meningococcal disease",
+         "url": "https://www.nice.org.uk/guidance/ng240/chapter/recommendations",
+         "accessed": "2026-12-25",
+         "published": "2024-03-19",
+         "updated": null,
+         "date_basis": "page text"
+        },
+        {
+         "ref": "CKSMEN",
+         "title": "NICE CKS, bacterial meningitis complications",
+         "url": "https://cks.nice.org.uk/topics/meningitis-bacterial-meningitis-meningococcal-disease/background-information/complications/",
+         "accessed": "2026-12-25",
+         "published": null,
+         "updated": "2025-08",
+         "date_basis": "page text"
+        },
+        {
+         "ref": "SPBMEN",
+         "title": "StatPearls, Bacterial Meningitis",
+         "url": "https://ncbi.nlm.nih.gov/books/NBK470351/",
+         "version": "last update 2023-08-08",
+         "published": null,
+         "updated": "2023-08-08",
+         "accessed": "2026-12-25"
+        }
+       ],
+       "evidence_6a": [
+        {
+         "line": "What it means: a serious, life-threatening bacterial infection and inflammation of the membranes covering the brain and spinal cord [SPBMEN]",
+         "url": "https://ncbi.nlm.nih.gov/books/NBK470351/",
+         "supporting_sentences": [
+          "Bacterial meningitis is a bacterial infection of the meninges, which is the protective covering for the brain and spinal cord resulting in inflammation."
+         ]
+        },
+        {
+         "line": "Diagnosis basis: diagnosis is confirmed by identifying bacteria on Gram stain or culture [SPBMEN]",
+         "url": "https://ncbi.nlm.nih.gov/books/NBK470351/",
+         "supporting_sentences": [
+          "The diagnosis would be confirmed with bacteria identified on gram stain or culture."
+         ]
+        },
+        {
+         "line": "Distinguish: glucose is usually normal in viral infections of the central nervous system [GCSFB]",
+         "url": "https://www.gloshospitals.nhs.uk/our-services/services-we-offer/pathology/tests-and-investigations/cerebral-spinal-fluids-csf-protein-and-glucose/",
+         "supporting_sentences": [
+          "- Glucose levels are usually normal in viral infections of the CNS."
+         ]
+        }
+       ]
+      }
+     ],
+     "sources": [
+      {
+       "ref_id": "NG240",
+       "locator": "1.4.2",
+       "version": "NG240",
+       "published": "2024-03-19",
+       "updated": null,
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "NG240",
+       "locator": "1.4.14",
+       "version": "NG240",
+       "published": "2024-03-19",
+       "updated": null,
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "NG240",
+       "locator": "1.4.9",
+       "version": "NG240",
+       "published": "2024-03-19",
+       "updated": null,
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "NG240",
+       "locator": "1.4.12",
+       "version": "NG240",
+       "published": "2024-03-19",
+       "updated": null,
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "bacterial-meningitis:15",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng240/chapter/recommendations",
+       "supporting_sentences": [
+        "Confirm a diagnosis of bacterial meningitis based on:",
+        "clinical features and",
+        "blood test results and",
+        "lumbar puncture results.",
+        "red and white cell count and cell type (including differential white cell count)",
+        "total protein",
+        "glucose concentration (to calculate cerebrospinal fluid to blood glucose ratio)",
+        "microscopy for bacteria (using gram stain)",
+        "microbiological culture and sensitivities",
+        "PCR for relevant pathogens.",
+        "Perform the lumbar puncture before starting antibiotics, unless it is not safe to do so or it will cause a clinically significant delay to starting antibiotics.",
+        "Do not perform lumbar puncture if there is:"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Blood culture",
+     "link": {
+      "index_6a": 92,
+      "inv_id": null,
+      "condition_match_6a": []
+     },
+     "role": "Before antibiotics",
+     "diagnosis_basis": "NG240 lists blood culture among the blood tests for suspected bacterial meningitis and asks for blood samples to be taken before antibiotics are given.",
+     "status": "gap",
+     "gap_reason": "The 6A entry has no findings for this condition. No meningitis entry.",
+     "findings_6a": [],
+     "sources": [
+      {
+       "ref_id": "NG240",
+       "locator": "1.4.4",
+       "version": "NG240",
+       "published": "2024-03-19",
+       "updated": null,
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "NG240",
+       "locator": "1.6.1",
+       "version": "NG240",
+       "published": "2024-03-19",
+       "updated": null,
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "bacterial-meningitis:16",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng240/chapter/recommendations",
+       "supporting_sentences": [
+        "Perform the following blood tests for people with suspected bacterial meningitis:",
+        "blood culture",
+        "Take blood samples before giving antibiotics (see the section on blood tests)."
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Full blood count with differential",
+     "link": {
+      "index_6a": 1,
+      "inv_id": null,
+      "condition_match_6a": []
+     },
+     "role": "White cell count",
+     "diagnosis_basis": "NG240 includes white cell count with neutrophils; a normal white cell count alone does not rule out bacterial meningitis.",
+     "status": "gap",
+     "gap_reason": "The 6A entry has no findings for this condition.",
+     "findings_6a": [],
+     "sources": [
+      {
+       "ref_id": "NG240",
+       "locator": "1.4.4",
+       "version": "NG240",
+       "published": "2024-03-19",
+       "updated": null,
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "NG240",
+       "locator": "1.4.5",
+       "version": "NG240",
+       "published": "2024-03-19",
+       "updated": null,
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "bacterial-meningitis:17",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng240/chapter/recommendations",
+       "supporting_sentences": [
+        "Perform the following blood tests for people with suspected bacterial meningitis:",
+        "white blood cell count (including neutrophils)",
+        "Do not rule out bacterial meningitis based only on a normal CRP, PCT, or white blood cell count."
+       ]
+      }
+     ]
+    },
+    {
+     "name": "C-reactive protein",
+     "link": {
+      "index_6a": 32,
+      "inv_id": null,
+      "condition_match_6a": []
+     },
+     "role": "CRP",
+     "diagnosis_basis": "CRP is among the NG240 blood tests for suspected bacterial meningitis; a normal value alone does not rule the disease out.",
+     "status": "gap",
+     "gap_reason": "The 6A entry has no findings for this condition.",
+     "findings_6a": [],
+     "sources": [
+      {
+       "ref_id": "NG240",
+       "locator": "1.4.4",
+       "version": "NG240",
+       "published": "2024-03-19",
+       "updated": null,
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "NG240",
+       "locator": "1.4.5",
+       "version": "NG240",
+       "published": "2024-03-19",
+       "updated": null,
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "bacterial-meningitis:18",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng240/chapter/recommendations",
+       "supporting_sentences": [
+        "Perform the following blood tests for people with suspected bacterial meningitis:",
+        "blood C-reactive protein (CRP), or procalcitonin (PCT) if CRP is not available",
+        "Do not rule out bacterial meningitis based only on a normal CRP, PCT, or white blood cell count."
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Procalcitonin",
+     "link": {
+      "index_6a": 33,
+      "inv_id": "INV:procalcitonin",
+      "condition_match_6a": []
+     },
+     "role": "Procalcitonin if CRP unavailable",
+     "diagnosis_basis": "NG240 asks for procalcitonin if CRP is not available; a normal value alone does not rule out bacterial meningitis.",
+     "status": "gap",
+     "gap_reason": "The 6A entry has no findings for this condition. It has bacterial sepsis but no meningitis entry.",
+     "findings_6a": [],
+     "sources": [
+      {
+       "ref_id": "NG240",
+       "locator": "1.4.4",
+       "version": "NG240",
+       "published": "2024-03-19",
+       "updated": null,
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "NG240",
+       "locator": "1.4.5",
+       "version": "NG240",
+       "published": "2024-03-19",
+       "updated": null,
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "bacterial-meningitis:19",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng240/chapter/recommendations",
+       "supporting_sentences": [
+        "Perform the following blood tests for people with suspected bacterial meningitis:",
+        "blood C-reactive protein (CRP), or procalcitonin (PCT) if CRP is not available",
+        "Do not rule out bacterial meningitis based only on a normal CRP, PCT, or white blood cell count."
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Lactate",
+     "link": {
+      "index_6a": 34,
+      "inv_id": "INV:lactate",
+      "condition_match_6a": []
+     },
+     "role": "Lactate",
+     "diagnosis_basis": "NG240 lists lactate among the blood tests for suspected meningococcal disease. Its blood test list for suspected bacterial meningitis (1.4.4) does not include lactate.",
+     "status": "gap",
+     "gap_reason": "The 6A entry has no findings for this condition. It has sepsis entries but no meningitis entry.",
+     "findings_6a": [],
+     "sources": [
+      {
+       "ref_id": "NG240",
+       "locator": "1.5.3",
+       "version": "NG240",
+       "published": "2024-03-19",
+       "updated": null,
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "NG240",
+       "locator": "1.4.4",
+       "version": "NG240",
+       "published": "2024-03-19",
+       "updated": null,
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "bacterial-meningitis:20",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng240/chapter/recommendations",
+       "supporting_sentences": [
+        "Perform the following blood tests for people with suspected meningococcal disease:",
+        "lactate",
+        "Perform the following blood tests for people with suspected bacterial meningitis:"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Glucose (fasting, random)",
+     "link": {
+      "index_6a": 27,
+      "inv_id": null,
+      "condition_match_6a": []
+     },
+     "role": "Blood glucose immediately before lumbar puncture",
+     "diagnosis_basis": "Measure blood glucose immediately before lumbar puncture, so that the CSF to blood glucose ratio can be calculated.",
+     "status": "gap",
+     "gap_reason": "The 6A entry has no findings for this condition.",
+     "findings_6a": [],
+     "sources": [
+      {
+       "ref_id": "NG240",
+       "locator": "1.4.13",
+       "version": "NG240",
+       "published": "2024-03-19",
+       "updated": null,
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "bacterial-meningitis:21",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng240/chapter/recommendations",
+       "supporting_sentences": [
+        "Measure blood glucose in people immediately before lumbar puncture, so that the cerebrospinal fluid to blood glucose ratio can be calculated."
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Whole-blood bacterial PCR (no 6A entry matched)",
+     "link": {
+      "index_6a": null,
+      "inv_id": null,
+      "condition_match_6a": []
+     },
+     "role": "Whole-blood PCR",
+     "diagnosis_basis": "NG240 lists whole-blood diagnostic PCR, including meningococcal and pneumococcal, among the blood tests for suspected bacterial meningitis.",
+     "status": "gap",
+     "gap_reason": "No 6A entry was identified for whole-blood bacterial PCR.",
+     "findings_6a": [],
+     "sources": [
+      {
+       "ref_id": "NG240",
+       "locator": "1.4.4",
+       "version": "NG240",
+       "published": "2024-03-19",
+       "updated": null,
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "bacterial-meningitis:22",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng240/chapter/recommendations",
+       "supporting_sentences": [
+        "Perform the following blood tests for people with suspected bacterial meningitis:",
+        "whole-blood diagnostic polymerase chain reaction (PCR), including meningococcal and pneumococcal"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "CT head",
+     "link": {
+      "index_6a": 141,
+      "inv_id": null,
+      "condition_match_6a": []
+     },
+     "role": "Only when indicated",
+     "diagnosis_basis": "No routine imaging before lumbar puncture. Image for risk of a space-occupying lesion, new focal signs, abnormal pupils or GCS 9 or less or falling, after bloods, antibiotics and stabilisation.",
+     "status": "gap",
+     "gap_reason": "The 6A entry has no findings for this condition.",
+     "findings_6a": [],
+     "sources": [
+      {
+       "ref_id": "NG240",
+       "locator": "1.4.6",
+       "version": "NG240",
+       "published": "2024-03-19",
+       "updated": null,
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "NG240",
+       "locator": "1.4.7",
+       "version": "NG240",
+       "published": "2024-03-19",
+       "updated": null,
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "NG240",
+       "locator": "1.4.8",
+       "version": "NG240",
+       "published": "2024-03-19",
+       "updated": null,
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "bacterial-meningitis:23",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng240/chapter/recommendations",
+       "supporting_sentences": [
+        "Do not routinely perform neuroimaging before lumbar puncture.",
+        "Perform imaging if the person has:",
+        "risk factors for an evolving space-occupying lesion or",
+        "new focal neurological features (including seizures or posturing)",
+        "abnormal pupillary reactions",
+        "a Glasgow Coma Scale (GCS) score of 9 or less, or a progressive and sustained or rapid fall in level of consciousness.",
+        "Take bloods, give antibiotics and stabilise the person before imaging."
+       ]
+      }
+     ]
+    }
+   ],
+   "clinical_scores": [
+    {
+     "name": "Glasgow Coma Scale",
+     "explanation": "NG240 uses it as a safety threshold: a score of 9 or less, or a progressive and sustained or rapid fall in consciousness, means imaging, with no lumbar puncture until resolved.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "NG240",
+       "locator": "1.4.7",
+       "version": "NG240",
+       "published": "2024-03-19",
+       "updated": null,
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "bacterial-meningitis:24",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng240/chapter/recommendations",
+       "supporting_sentences": [
+        "a Glasgow Coma Scale (GCS) score of 9 or less, or a progressive and sustained or rapid fall in level of consciousness.",
+        "Do not perform a lumbar puncture until these factors have been resolved."
+       ]
+      }
+     ]
+    }
+   ],
+   "treatment": {
+    "drugs": [
+     {
+      "name": "Ceftriaxone when the organism is unknown",
+      "explanation": "Consider cefotaxime if ceftriaxone is contraindicated. Take dosing from the BNF, BNFC or local antimicrobial guidance.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "NG240",
+        "locator": "1.6.5",
+        "version": "NG240",
+        "published": "2024-03-19",
+        "updated": null,
+        "checked": "2026-12-26"
+       }
+      ],
+      "review_status": "needs-review",
+      "id": "bacterial-meningitis:32",
+      "evidence": [
+       {
+        "url": "https://www.nice.org.uk/guidance/ng240/chapter/recommendations",
+        "supporting_sentences": [
+         "For suspected bacterial meningitis when the causative organism has not been identified:",
+         "give ceftriaxone (use the highest doses recommended by the BNF or BNFC or refer to local antimicrobial guidance)",
+         "if ceftriaxone is contraindicated, consider cefotaxime (see the BNFC for contraindications to ceftriaxone for pre-term babies under 41 weeks corrected gestational age)."
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Add amoxicillin for Listeria risk",
+      "explanation": "Add intravenous amoxicillin to ceftriaxone or cefotaxime for anyone with risk factors for Listeria monocytogenes.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "NG240",
+        "locator": "1.6.6",
+        "version": "NG240",
+        "published": "2024-03-19",
+        "updated": null,
+        "checked": "2026-12-25"
+       }
+      ],
+      "review_status": "needs-review",
+      "id": "bacterial-meningitis:33",
+      "evidence": [
+       {
+        "url": "https://www.nice.org.uk/guidance/ng240/chapter/recommendations",
+        "supporting_sentences": [
+         "Give intravenous amoxicillin in addition to ceftriaxone or cefotaxime for people with risk factors for Listeria monocytogenes."
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Dexamethasone",
+      "explanation": "Intravenous for people over 3 months with strongly suspected or confirmed disease; specialist advice from 28 days to 3 months. Give the first dose with or before antibiotics if possible, without delaying them. Continue only for pneumococcus or H. influenzae type b; if no organism is found, get specialist advice.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "NG240",
+        "locator": "1.8.1",
+        "version": "NG240",
+        "published": "2024-03-19",
+        "updated": null,
+        "checked": "2026-12-26"
+       },
+       {
+        "ref_id": "NG240",
+        "locator": "1.8.2",
+        "version": "NG240",
+        "published": "2024-03-19",
+        "updated": null,
+        "checked": "2026-12-26"
+       },
+       {
+        "ref_id": "NG240",
+        "locator": "1.8.3",
+        "version": "NG240",
+        "published": "2024-03-19",
+        "updated": null,
+        "checked": "2026-12-26"
+       },
+       {
+        "ref_id": "NG240",
+        "locator": "1.8.4",
+        "version": "NG240",
+        "published": "2024-03-19",
+        "updated": null,
+        "checked": "2026-12-26"
+       },
+       {
+        "ref_id": "NG240",
+        "locator": "1.8.5",
+        "version": "NG240",
+        "published": "2024-03-19",
+        "updated": null,
+        "checked": "2026-12-26"
+       }
+      ],
+      "review_status": "needs-review",
+      "id": "bacterial-meningitis:34",
+      "evidence": [
+       {
+        "url": "https://www.nice.org.uk/guidance/ng240/chapter/recommendations",
+        "supporting_sentences": [
+         "For people over 3 months with strongly suspected or confirmed bacterial meningitis, give intravenous dexamethasone.",
+         "For babies between 28 days and 3 months old with strongly suspected or confirmed bacterial meningitis, get infection specialist advice on using dexamethasone.",
+         "continue dexamethasone if it is pneumococcus or Haemophilus influenzae type b",
+         "stop dexamethasone for all other organisms.",
+         "If no causative organism is found, get advice from an infection specialist on whether or not to continue dexamethasone.",
+         "give the first dose with or before the first dose of antibiotics if possible",
+         "however, do not delay antibiotics to wait for dexamethasone to be started"
+        ]
+       }
+      ]
+     },
+     {
+      "name": "No routine aciclovir",
+      "explanation": "Do not give intravenous aciclovir routinely; give it only when herpes simplex encephalitis is strongly suspected.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "NG240",
+        "locator": "1.6.7",
+        "version": "NG240",
+        "published": "2024-03-19",
+        "updated": null,
+        "checked": "2026-12-25"
+       }
+      ],
+      "review_status": "needs-review",
+      "id": "bacterial-meningitis:35",
+      "evidence": [
+       {
+        "url": "https://www.nice.org.uk/guidance/ng240/chapter/recommendations",
+        "supporting_sentences": [
+         "Do not routinely give intravenous aciclovir unless herpes simplex encephalitis is strongly suspected."
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Pre-hospital antibiotic only if transfer is delayed",
+      "explanation": "Do not delay transfer to give antibiotics. If a clinically significant delay is likely in strongly suspected disease, give ceftriaxone or benzylpenicillin outside hospital.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "NG240",
+        "locator": "1.2.3",
+        "version": "NG240",
+        "published": "2024-03-19",
+        "updated": null,
+        "checked": "2026-12-26"
+       },
+       {
+        "ref_id": "NG240",
+        "locator": "1.2.4",
+        "version": "NG240",
+        "published": "2024-03-19",
+        "updated": null,
+        "checked": "2026-12-26"
+       }
+      ],
+      "review_status": "needs-review",
+      "id": "bacterial-meningitis:36",
+      "evidence": [
+       {
+        "url": "https://www.nice.org.uk/guidance/ng240/chapter/recommendations",
+        "supporting_sentences": [
+         "Do not delay transfer to hospital to give antibiotics to people with suspected or strongly suspected bacterial meningitis or meningococcal disease.",
+         "If there is likely to be a clinically significant delay in transfer to hospital for people with strongly suspected bacterial meningitis, give intravenous or intramuscular ceftriaxone or benzylpenicillin outside of hospital."
+        ]
+       }
+      ]
+     },
+     {
+      "name": "CSF suggests bacterial meningitis but cultures and PCR are negative",
+      "explanation": "Continue antibiotics for 10 days, then stop if the person has recovered or get advice from an infection specialist if they have not.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "NG240",
+        "locator": "1.6.9",
+        "version": "NG240",
+        "published": "2024-03-19",
+        "updated": null,
+        "checked": "2026-12-26"
+       }
+      ],
+      "review_status": "needs-review",
+      "id": "bacterial-meningitis:46",
+      "evidence": [
+       {
+        "url": "https://www.nice.org.uk/guidance/ng240/chapter/recommendations",
+        "supporting_sentences": [
+         "If the cerebrospinal fluid results suggest bacterial meningitis, but the blood culture and whole-blood diagnostic polymerase chain reaction are negative:",
+         "continue antibiotics for 10 days",
+         "after 10 days, stop antibiotics if the person has recovered, or get advice from an infection specialist if they have not."
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Risk factors for Listeria",
+      "explanation": "Give intravenous amoxicillin in addition to ceftriaxone or cefotaxime to people with risk factors for Listeria monocytogenes.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "NG240",
+        "locator": "1.6.6",
+        "version": "NG240",
+        "published": "2024-03-19",
+        "updated": null,
+        "checked": "2026-12-26"
+       }
+      ],
+      "review_status": "needs-review",
+      "id": "bacterial-meningitis:47",
+      "evidence": [
+       {
+        "url": "https://www.nice.org.uk/guidance/ng240/chapter/recommendations",
+        "supporting_sentences": [
+         "Give intravenous amoxicillin in addition to ceftriaxone or cefotaxime for people with risk factors for Listeria monocytogenes."
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Pneumococcal meningitis",
+      "explanation": "Ceftriaxone, or consider cefotaxime if ceftriaxone is contraindicated. Stop after 10 days if recovered; otherwise get infection specialist advice.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "NG240",
+        "locator": "1.6.10",
+        "version": "NG240",
+        "published": "2024-03-19",
+        "updated": null,
+        "checked": "2026-12-26"
+       }
+      ],
+      "review_status": "needs-review",
+      "id": "bacterial-meningitis:48",
+      "evidence": [
+       {
+        "url": "https://www.nice.org.uk/guidance/ng240/chapter/recommendations",
+        "supporting_sentences": [
+         "For Streptococcus pneumoniae meningitis:",
+         "give ceftriaxone (use the highest doses recommended by the BNF or BNFC or refer to local antimicrobial guidance)",
+         "if ceftriaxone is contraindicated, consider cefotaxime (see the BNFC for contraindications to ceftriaxone for pre-term babies under 41 weeks corrected gestational age)",
+         "after 10 days, stop antibiotics if the person has recovered, or get advice from an infection specialist if they have not."
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Haemophilus influenzae type b meningitis",
+      "explanation": "Ceftriaxone, or consider cefotaxime if contraindicated, with specialist advice at the start. Stop after 7 days if recovered, otherwise continue to 10 days; still not recovered then, get advice.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "NG240",
+        "locator": "1.6.11",
+        "version": "NG240",
+        "published": "2024-03-19",
+        "updated": null,
+        "checked": "2026-12-26"
+       }
+      ],
+      "review_status": "needs-review",
+      "id": "bacterial-meningitis:49",
+      "evidence": [
+       {
+        "url": "https://www.nice.org.uk/guidance/ng240/chapter/recommendations",
+        "supporting_sentences": [
+         "For Haemophilus influenzae type b meningitis:",
+         "give ceftriaxone (use the highest doses recommended by the BNF or BNFC or refer to local antimicrobial guidance)",
+         "if ceftriaxone is contraindicated, consider cefotaxime (see the BNFC for contraindications to ceftriaxone for pre-term babies under 41 weeks corrected gestational age)",
+         "get advice from an infection specialist when starting treatment",
+         "after 7 days, stop antibiotics if the person has recovered, or continue for a total of 10 days if they have not",
+         "get further advice from an infection specialist if the person has not recovered after 10 days."
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Group B streptococcal meningitis",
+      "explanation": "Ceftriaxone, or consider cefotaxime if contraindicated, with infection specialist advice at the start. Stop after 14 days if recovered; otherwise get further advice.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "NG240",
+        "locator": "1.6.12",
+        "version": "NG240",
+        "published": "2024-03-19",
+        "updated": null,
+        "checked": "2026-12-26"
+       }
+      ],
+      "review_status": "needs-review",
+      "id": "bacterial-meningitis:50",
+      "evidence": [
+       {
+        "url": "https://www.nice.org.uk/guidance/ng240/chapter/recommendations",
+        "supporting_sentences": [
+         "For group B streptococcal meningitis:",
+         "give ceftriaxone (use the highest doses recommended by the BNF or BNFC or refer to local antimicrobial guidance)",
+         "if ceftriaxone is contraindicated, consider cefotaxime (see the BNFC for contraindications to ceftriaxone for pre-term babies under 41 weeks corrected gestational age)",
+         "get advice from an infection specialist when starting treatment",
+         "after 14 days, stop antibiotics if the person has recovered, or get further advice from an infection specialist if they have not."
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Enterobacterales (coliform) meningitis",
+      "explanation": "Ceftriaxone, or consider cefotaxime if contraindicated; get specialist advice on meropenem while awaiting sensitivities and review on results. Stop after 21 days if recovered.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "NG240",
+        "locator": "1.6.13",
+        "version": "NG240",
+        "published": "2024-03-19",
+        "updated": null,
+        "checked": "2026-12-26"
+       }
+      ],
+      "review_status": "needs-review",
+      "id": "bacterial-meningitis:51",
+      "evidence": [
+       {
+        "url": "https://www.nice.org.uk/guidance/ng240/chapter/recommendations",
+        "supporting_sentences": [
+         "For meningitis caused by Enterobacterales (coliforms):",
+         "give ceftriaxone (use the highest doses recommended by the BNF or BNFC or refer to local antimicrobial guidance)",
+         "if ceftriaxone is contraindicated, consider cefotaxime (see the BNFC for contraindications to ceftriaxone for pre-term babies under 41 weeks corrected gestational age)",
+         "get advice from an infection specialist on using meropenem as an alternative to ceftriaxone and cefotaxime, while awaiting antibiotic sensitivities",
+         "review treatment once antibiotic sensitivities are available",
+         "after 21 days, stop antibiotics if the person has recovered, or get further advice from an infection specialist if they have not."
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Listeria meningitis",
+      "explanation": "Intravenous amoxicillin or ampicillin for 21 days, with specialist advice on adding intravenous co-trimoxazole for the first 7 days. Stop after 21 days if recovered; otherwise get advice.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "NG240",
+        "locator": "1.6.14",
+        "version": "NG240",
+        "published": "2024-03-19",
+        "updated": null,
+        "checked": "2026-12-26"
+       }
+      ],
+      "review_status": "needs-review",
+      "id": "bacterial-meningitis:52",
+      "evidence": [
+       {
+        "url": "https://www.nice.org.uk/guidance/ng240/chapter/recommendations",
+        "supporting_sentences": [
+         "For meningitis caused by Listeria monocytogenes:",
+         "give intravenous amoxicillin or ampicillin for 21 days",
+         "get advice from an infection specialist on adding intravenous co-trimoxazole for the first 7 days",
+         "after 21 days, stop antibiotics if the person has recovered, or get advice from an infection specialist if they have not."
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Meningococcal meningitis",
+      "explanation": "Ceftriaxone, or consider cefotaxime if ceftriaxone is contraindicated. Stop after 5 days if recovered; otherwise get infection specialist advice.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "NG240",
+        "locator": "1.6.15",
+        "version": "NG240",
+        "published": "2024-03-19",
+        "updated": null,
+        "checked": "2026-12-26"
+       }
+      ],
+      "review_status": "needs-review",
+      "id": "bacterial-meningitis:53",
+      "evidence": [
+       {
+        "url": "https://www.nice.org.uk/guidance/ng240/chapter/recommendations",
+        "supporting_sentences": [
+         "For Neisseria meningitidis:",
+         "give ceftriaxone (use the highest doses recommended by the BNF or BNFC or refer to local antimicrobial guidance)",
+         "if ceftriaxone is contraindicated, consider cefotaxime (see the BNFC for contraindications to ceftriaxone for pre-term babies under 41 weeks corrected gestational age)",
+         "after 5 days, stop antibiotics if the person has recovered, or get advice from an infection specialist if they have not."
+        ]
+       }
+      ]
+     }
+    ],
+    "procedures": [
+     {
+      "name": "Lumbar puncture, safety first",
+      "explanation": "Before lumbar puncture, treat and stabilise any unprotected airway, respiratory compromise, shock, uncontrolled seizures or bleeding risk.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "NG240",
+        "locator": "1.4.11",
+        "version": "NG240",
+        "published": "2024-03-19",
+        "updated": null,
+        "checked": "2026-12-25"
+       }
+      ],
+      "review_status": "needs-review",
+      "id": "bacterial-meningitis:37",
+      "evidence": [
+       {
+        "url": "https://www.nice.org.uk/guidance/ng240/chapter/recommendations",
+        "supporting_sentences": [
+         "Treat and stabilise any of the following before performing a lumbar puncture:"
+        ]
+       },
+       {
+        "url": "https://www.nice.org.uk/guidance/ng240/chapter/recommendations",
+        "supporting_sentences": [
+         "- unprotected airway"
+        ]
+       },
+       {
+        "url": "https://www.nice.org.uk/guidance/ng240/chapter/recommendations",
+        "supporting_sentences": [
+         "- respiratory compromise"
+        ]
+       },
+       {
+        "url": "https://www.nice.org.uk/guidance/ng240/chapter/recommendations",
+        "supporting_sentences": [
+         "- shock"
+        ]
+       },
+       {
+        "url": "https://www.nice.org.uk/guidance/ng240/chapter/recommendations",
+        "supporting_sentences": [
+         "- uncontrolled seizures"
+        ]
+       },
+       {
+        "url": "https://www.nice.org.uk/guidance/ng240/chapter/recommendations",
+        "supporting_sentences": [
+         "- bleeding risk."
+        ]
+       }
+      ]
+     }
+    ],
+    "supportive": [
+     {
+      "name": "Emergency transfer",
+      "explanation": "Transfer as an emergency and warn the hospital that senior assessment is needed.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "NG240",
+        "locator": "1.2.1",
+        "version": "NG240",
+        "published": "2024-03-19",
+        "updated": null,
+        "checked": "2026-12-26"
+       },
+       {
+        "ref_id": "NG240",
+        "locator": "1.2.2",
+        "version": "NG240",
+        "published": "2024-03-19",
+        "updated": null,
+        "checked": "2026-12-26"
+       }
+      ],
+      "review_status": "needs-review",
+      "id": "bacterial-meningitis:38",
+      "evidence": [
+       {
+        "url": "https://www.nice.org.uk/guidance/ng240/chapter/recommendations",
+        "supporting_sentences": [
+         "Transfer people with suspected bacterial meningitis or meningococcal disease to hospital as an emergency.",
+         "Tell the hospital that a person with suspected bacterial meningitis or meningococcal disease is being transferred and that they will need assessment by a senior clinical decision maker."
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Infection specialist advice",
+      "explanation": "Get infection specialist advice for all cases of bacterial meningitis, and if it is still suspected despite normal test results.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "NG240",
+        "locator": "1.6.4",
+        "version": "NG240",
+        "published": "2024-03-19",
+        "updated": null,
+        "checked": "2026-12-25"
+       },
+       {
+        "ref_id": "NG240",
+        "locator": "1.6.8",
+        "version": "NG240",
+        "published": "2024-03-19",
+        "updated": null,
+        "checked": "2026-12-25"
+       }
+      ],
+      "review_status": "needs-review",
+      "id": "bacterial-meningitis:39",
+      "evidence": [
+       {
+        "url": "https://www.nice.org.uk/guidance/ng240/chapter/recommendations",
+        "supporting_sentences": [
+         "Get infection specialist advice for all cases of bacterial meningitis."
+        ]
+       },
+       {
+        "url": "https://www.nice.org.uk/guidance/ng240/chapter/recommendations",
+        "supporting_sentences": [
+         "If test results are normal, but bacterial meningitis is still suspected, get advice from an infection specialist."
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Fluids",
+      "explanation": "Do not routinely restrict fluid to below routine maintenance needs; give maintenance fluids by mouth or enteral tube if tolerated.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "NG240",
+        "locator": "1.9.1",
+        "version": "NG240",
+        "published": "2024-03-19",
+        "updated": null,
+        "checked": "2026-12-26"
+       },
+       {
+        "ref_id": "NG240",
+        "locator": "1.9.2",
+        "version": "NG240",
+        "published": "2024-03-19",
+        "updated": null,
+        "checked": "2026-12-26"
+       }
+      ],
+      "review_status": "needs-review",
+      "id": "bacterial-meningitis:54",
+      "evidence": [
+       {
+        "url": "https://www.nice.org.uk/guidance/ng240/chapter/recommendations",
+        "supporting_sentences": [
+         "Do not routinely restrict fluid intake to below routine maintenance needs in people with bacterial meningitis.",
+         "Give maintenance fluids orally or by enteral tube, if tolerated."
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "complications": [
+    {
+     "name": "Hearing loss",
+     "explanation": "NG240 asks for an audiological assessment within 4 weeks of being well enough (preferably before discharge); children, young people and adults with severe or profound deafness need urgent cochlear implant assessment.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "NG240",
+       "locator": "1.12.7",
+       "version": "NG240",
+       "published": "2024-03-19",
+       "updated": null,
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "NG240",
+       "locator": "1.12.8",
+       "version": "NG240",
+       "published": "2024-03-19",
+       "updated": null,
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "bacterial-meningitis:25",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng240/chapter/recommendations",
+       "supporting_sentences": [
+        "Offer an audiological assessment within 4 weeks of the person being well enough for testing (and preferably before discharge).",
+        "Offer children, young people and adults with severe or profound deafness an urgent assessment for cochlear implants."
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Seizures, cognitive, movement, speech, learning and vision problems",
+     "explanation": "Long-term effects can include seizures; memory, concentration, movement, balance and speech problems; learning difficulties; and vision or hearing loss.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "spMEN",
+       "locator": "Complications",
+       "version": "last update 2023-08-08",
+       "published": null,
+       "updated": "2023-08-08",
+       "checked": "2026-12-25"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "bacterial-meningitis:26",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK470351/",
+       "supporting_sentences": [
+        "Other long-term complications include"
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK470351/",
+       "supporting_sentences": [
+        "problems with memory and concentration"
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK470351/",
+       "supporting_sentences": [
+        "problems with movement, balance and co-ordination"
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK470351/",
+       "supporting_sentences": [
+        "learning difficulties"
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK470351/",
+       "supporting_sentences": [
+        "speech problems"
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK470351/",
+       "supporting_sentences": [
+        "vision loss"
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK470351/",
+       "supporting_sentences": [
+        "hearing loss"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Orthopaedic, skin, renal, psychosocial and developmental problems",
+     "explanation": "NG240 asks for follow-up needs to be identified, including orthopaedic, skin, renal, psychosocial and developmental complications.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "NG240",
+       "locator": "1.12.1",
+       "version": "NG240",
+       "published": "2024-03-19",
+       "updated": null,
+       "checked": "2026-12-25"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "bacterial-meningitis:27",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng240/chapter/recommendations",
+       "supporting_sentences": [
+        "Identify follow-up needs for people who have had bacterial meningitis or meningococcal disease, taking into account potential cognitive, neurological, developmental, orthopaedic, skin, hearing, psychosocial, education, and renal complications."
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Cerebral infarction",
+     "explanation": "Delayed treatment can lead to inflammation of the blood vessels and, through it, cerebral infarction.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "spMEN",
+       "locator": "Complications",
+       "version": "last update 2023-08-08",
+       "published": null,
+       "updated": "2023-08-08",
+       "checked": "2026-12-25"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "bacterial-meningitis:28",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK470351/",
+       "supporting_sentences": [
+        "Delayed therapy can result in vascular inflammation with cerebral infarction."
+       ]
+      }
+     ]
+    }
+   ],
+   "prognosis_follow_up": [
+    {
+     "name": "Mortality",
+     "explanation": "Mortality is reported as 10 to 15%, and delays of 3 to 6 hours in giving treatment are associated with higher mortality.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "spMEN",
+       "locator": "Prognosis",
+       "version": "last update 2023-08-08",
+       "published": null,
+       "updated": "2023-08-08",
+       "checked": "2026-12-25"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "bacterial-meningitis:29",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK470351/",
+       "supporting_sentences": [
+        "The mortality for bacterial meningitis varies from 10-15%."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK470351/",
+       "supporting_sentences": [
+        "Delays in the administration of 3 to 6 hours are associated with increased mortality."
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Paediatric review",
+     "explanation": "Children and young people: paediatrician at 4 to 6 weeks after discharge, covering hearing, bones and joints, skin, psychosocial and neurodevelopment.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "NG240",
+       "locator": "1.13.1",
+       "version": "NG240",
+       "published": "2024-03-19",
+       "updated": null,
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "bacterial-meningitis:30",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng240/chapter/recommendations",
+       "supporting_sentences": [
+        "For babies, children and young people who have had bacterial meningitis or meningococcal disease, arrange for a review with a paediatrician at 4 to 6 weeks after discharge from hospital. As part of this review, cover:",
+        "the results of their audiological assessment, and whether cochlear implants are needed",
+        "damage to bones and joints",
+        "skin complications (including scarring from necrosis)",
+        "psychosocial problems (if relevant, see the NICE guideline on post-traumatic stress disorder)",
+        "neurological and developmental problems, in liaison with community child development services."
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Neurodevelopmental and psychology referral",
+     "explanation": "Refer babies, children and young people for community neurodevelopmental follow-up; refer children, young people and adults to psychological services if follow-up needs are identified.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "NG240",
+       "locator": "1.12.2",
+       "version": "NG240",
+       "published": "2024-03-19",
+       "updated": null,
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "NG240",
+       "locator": "1.12.3",
+       "version": "NG240",
+       "published": "2024-03-19",
+       "updated": null,
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "bacterial-meningitis:31",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng240/chapter/recommendations",
+       "supporting_sentences": [
+        "Refer babies, children and young people for community neurodevelopmental follow-up.",
+        "Refer children, young people and adults to psychological services for cognitive and psychological support if follow-up needs have been identified."
+       ]
+      }
+     ]
+    }
+   ],
+   "gaps": [
+    "Organism-specific courses are now itemised from NG240; doses are left to the BNF, BNFC or local guidance.",
+    "The NG240 symptom table (table 2) is not itemised: the table was not read as structured text. Risk factors and fluids are now itemised.",
+    "CSF differential statements draw on the linked 6A CSF entry, whose source is a laboratory page.",
+    "Three app records match (neuro26, CNS27, INF5); which is canonical is an app decision, no source settles it.",
+    "StatPearls lists further causes of altered mental state (\"among others\") beyond those given separate entries here; they are not itemised."
+   ]
+  }
+ ]
+}

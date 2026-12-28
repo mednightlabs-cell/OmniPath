@@ -1,0 +1,1043 @@
+{
+ "schema_version": 1,
+ "graph_schema": "6B-pilot-1",
+ "review_status": "needs-review",
+ "entries": [
+  {
+   "id": "COND:pulmonary-tuberculosis",
+   "name": "Pulmonary tuberculosis",
+   "specialty": "Respiratory / infectious disease",
+   "population": "All ages (NICE NG33 separates adults, young people and children)",
+   "scope": "Recognition and diagnosis of active pulmonary TB with early care. Drug regimens are not itemised; latent, extrapulmonary and drug-resistant TB are not covered.",
+   "app_condition_ids": [
+    "V46-pulmonary-tuberculosis",
+    "V46-pulmonary-tuberculosis-PAEDS",
+    "Resp36",
+    "INF6"
+   ],
+   "review_status": "needs-review",
+   "references": [
+    {
+     "ref_id": "NG33",
+     "title": "Tuberculosis",
+     "publisher": "NICE",
+     "version": "NG33",
+     "published": "2016-01-13",
+     "updated": "2024-02-16",
+     "url": "https://www.nice.org.uk/guidance/ng33/chapter/Recommendations",
+     "accessed": "2026-12-26"
+    },
+    {
+     "ref_id": "PMC11687454",
+     "title": "Pulmonary Tuberculosis (review by Lyon and Rossman)",
+     "publisher": "Review article (PubMed Central)",
+     "version": "published 2017-02-10",
+     "published": "2017-02-10",
+     "updated": null,
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11687454/",
+     "accessed": "2026-12-26"
+    },
+    {
+     "ref_id": "SP-NBK441916",
+     "title": "Tuberculosis Overview",
+     "publisher": "StatPearls (NCBI Bookshelf)",
+     "version": "last update 2024-12-22",
+     "published": null,
+     "updated": "2024-12-22",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK441916/",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "causes": [
+    {
+     "name": "Mycobacterium tuberculosis complex",
+     "explanation": "Mycobacterium tuberculosis is the main human pathogen; M bovis, M africanum and M canetii can also infect people.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "SP-NBK441916",
+       "locator": "Etiology",
+       "version": "last update 2024-12-22",
+       "published": null,
+       "updated": "2024-12-22",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK441916/",
+       "supporting_sentences": [
+        "M tuberculosis is the predominant human pathogen worldwide, although M bovis, M africanum, and M canetii can also infect humans."
+       ]
+      }
+     ],
+     "organism": true,
+     "id": "pulmonary-tuberculosis:01"
+    },
+    {
+     "name": "Risk history",
+     "explanation": "Ask about previous TB, contacts, country of origin, travel, family, work and housing exposure and immunosuppression.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "SP-NBK441916",
+       "locator": "History and Physical",
+       "version": "last update 2024-12-22",
+       "published": null,
+       "updated": "2024-12-22",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK441916/",
+       "supporting_sentences": [
+        "Routine exploration of risk factors, such as a prior TB history, known contacts with exposure, country of origin, foreign travel, family history, occupational and residential exposures, immunosuppression, and immunocompromised status, are key components of the history."
+       ]
+      }
+     ],
+     "id": "pulmonary-tuberculosis:02"
+    },
+    {
+     "name": "HIV and other illness",
+     "explanation": "HIV gives more disseminated disease; older age, diabetes and kidney disease also raise the risk.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "PMC11687454",
+       "locator": "TUBERCULOSIS AND AIDS",
+       "version": "published 2017-02-10",
+       "published": "2017-02-10",
+       "updated": null,
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "PMC11687454",
+       "locator": "TUBERCULOSIS IN THE ELDERLY",
+       "version": "published 2017-02-10",
+       "published": "2017-02-10",
+       "updated": null,
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11687454/",
+       "supporting_sentences": [
+        "As previously mentioned, patients with HIV infection are more likely to present with disseminated disease."
+       ]
+      },
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11687454/",
+       "supporting_sentences": [
+        "Age is a risk factor for tuberculosis disease, and elderly patients are also at increased risk of other comorbidities such as diabetes mellitus and renal disease, which increases the risk of tuberculosis."
+       ]
+      }
+     ],
+     "id": "pulmonary-tuberculosis:03"
+    }
+   ],
+   "presentation": [
+    {
+     "name": "Constitutional symptoms",
+     "explanation": "Cough, fever, weight loss, night sweats and malaise are common, but none of these is specific to tuberculosis.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "SP-NBK441916",
+       "locator": "History and Physical",
+       "version": "last update 2024-12-22",
+       "published": null,
+       "updated": "2024-12-22",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK441916/",
+       "supporting_sentences": [
+        "Constitutional symptoms of TB are nonspecific and often include cough, fever, weight loss, night sweats, and malaise."
+       ]
+      }
+     ],
+     "id": "pulmonary-tuberculosis:04"
+    },
+    {
+     "name": "Progressive respiratory symptoms",
+     "explanation": "Early disease is often silent; cough, fever, sweats, weight loss and coughing blood then come on gradually.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "SP-NBK441916",
+       "locator": "History and Physical",
+       "version": "last update 2024-12-22",
+       "published": null,
+       "updated": "2024-12-22",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK441916/",
+       "supporting_sentences": [
+        "Patients with early active TB are also often asymptomatic, with no specific physical findings."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK441916/",
+       "supporting_sentences": [
+        "As early active TB progresses, patients may experience the insidious onset of cough, fever, night sweats, weight loss, and hemoptysis before seeking medical evaluation."
+       ]
+      }
+     ],
+     "id": "pulmonary-tuberculosis:05"
+    },
+    {
+     "name": "Chest findings",
+     "explanation": "Examination may be normal or show consolidation, airway inflammation or cavities.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "SP-NBK441916",
+       "locator": "History and Physical",
+       "version": "last update 2024-12-22",
+       "published": null,
+       "updated": "2024-12-22",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK441916/",
+       "supporting_sentences": [
+        "Depending on the extent of the disease, the physical findings on lung examination may be normal or demonstrate areas of consolidation, airway inflammation, or cavities."
+       ]
+      }
+     ],
+     "id": "pulmonary-tuberculosis:06"
+    },
+    {
+     "name": "Atypical picture in older people",
+     "explanation": "Older people are less likely to have fever, sweats, coughing blood or cavities and more likely to be breathless.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "PMC11687454",
+       "locator": "TUBERCULOSIS IN THE ELDERLY",
+       "version": "published 2017-02-10",
+       "published": "2017-02-10",
+       "updated": null,
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11687454/",
+       "supporting_sentences": [
+        "One recent meta-analysis of 12 studies of tuberculosis found that the elderly were less likely to have symptoms such as fever, sweating, hemoptysis, and cavitary lung disease."
+       ]
+      },
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11687454/",
+       "supporting_sentences": [
+        "They were more likely to have dyspnea and significant comorbidities (31)."
+       ]
+      }
+     ],
+     "id": "pulmonary-tuberculosis:07"
+    }
+   ],
+   "differentials": [
+    {
+     "name": "Lung cancer",
+     "features_of_alternative": "A major alternative, especially in older people; the two can occur together.",
+     "distinguishing": "Anterior segment or isolated lower lobe disease or irregular cavities suggest carcinoma, even with acid-fast bacilli in sputum.",
+     "basis": "synthesis",
+     "sources": [
+      {
+       "ref_id": "PMC11687454",
+       "locator": "Differential Diagnosis",
+       "version": "published 2017-02-10",
+       "published": "2017-02-10",
+       "updated": null,
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11687454/",
+       "supporting_sentences": [
+        "Since tuberculosis today is a disease frequently present in older individuals, as well as immigrants, one major differential diagnosis is usually between tuberculosis and carcinoma of the lung."
+       ]
+      },
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11687454/",
+       "supporting_sentences": [
+        "Isolated involvement of the anterior segment of the upper lobe, isolated lower lobe involvement, or the presence of irregular cavities would suggest carcinoma, and further diagnostic workup may be indicated despite acid-fast bacilli in the sputum smear."
+       ]
+      },
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11687454/",
+       "supporting_sentences": [
+        "An important concept to remember is that carcinoma may cause a focus of tuberculosis to spread; thus, carcinoma of the lung and tuberculosis may be present simultaneously."
+       ]
+      }
+     ],
+     "id": "pulmonary-tuberculosis:08"
+    },
+    {
+     "name": "Bacterial pneumonia",
+     "features_of_alternative": "Localised alveolar shadowing that responds promptly to antibiotics.",
+     "distinguishing": "Sources differ: a 2017 review treats as pneumonia first when in doubt, but NICE says start TB treatment without waiting for culture if signs fit TB.",
+     "basis": "synthesis",
+     "sources": [
+      {
+       "ref_id": "NG33",
+       "locator": "1.3.1.2",
+       "version": "NG33",
+       "published": "2016-01-13",
+       "updated": "2024-02-16",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "PMC11687454",
+       "locator": "Differential Diagnosis",
+       "version": "published 2017-02-10",
+       "published": "2017-02-10",
+       "updated": null,
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng33/chapter/Recommendations",
+       "supporting_sentences": [
+        "If there are clinical signs and symptoms consistent with a diagnosis of TB, start treatment without waiting for culture results."
+       ]
+      },
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11687454/",
+       "supporting_sentences": [
+        "The localized alveolar infiltrate on the chest radiograph and the prompt response to antibiotic therapy usually differentiate bacterial pneumonia from tuberculosis."
+       ]
+      },
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11687454/",
+       "supporting_sentences": [
+        "When in doubt, treatment for a bacterial pneumonia should be given first and tuberculosis therapy withheld until adequate sputum samples have been obtained and the response to antibiotics determined."
+       ]
+      }
+     ],
+     "id": "pulmonary-tuberculosis:09"
+    },
+    {
+     "name": "Fungal infection or non-tuberculous mycobacteria",
+     "features_of_alternative": "Can look identical on radiographs.",
+     "distinguishing": "Sputum culture of the organism is the best way to tell them apart.",
+     "basis": "synthesis",
+     "sources": [
+      {
+       "ref_id": "PMC11687454",
+       "locator": "Differential Diagnosis",
+       "version": "published 2017-02-10",
+       "published": "2017-02-10",
+       "updated": null,
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11687454/",
+       "supporting_sentences": [
+        "Any type of infectious or granulomatous disease may be radiographically identical to tuberculosis."
+       ]
+      },
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11687454/",
+       "supporting_sentences": [
+        "Three broad categories of infectious disease must be distinguished: those involving fungi (histoplasmosis, coccidioidomycosis, and blastomycosis), bacteria (Pseudomonas pseudomallei), and atypical mycobacteria (mainly Mycobacterium kansasii and Mycobacterium intracellulare)."
+       ]
+      },
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11687454/",
+       "supporting_sentences": [
+        "Culture of the organism from the patient’s sputum is the best way to differentiate these diseases, although titers of serum antibody to fungi are also valuable."
+       ]
+      }
+     ],
+     "id": "pulmonary-tuberculosis:10"
+    },
+    {
+     "name": "Lung abscess",
+     "features_of_alternative": "A cavity with a prominent air-fluid level, more often in the lower lobe.",
+     "distinguishing": "Air-fluid level, lower lobe site and clinical setting such as seizures, alcohol or dental disease.",
+     "basis": "synthesis",
+     "sources": [
+      {
+       "ref_id": "PMC11687454",
+       "locator": "Differential Diagnosis",
+       "version": "published 2017-02-10",
+       "published": "2017-02-10",
+       "updated": null,
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11687454/",
+       "supporting_sentences": [
+        "Lung abscesses can usually be differentiated from tuberculous cavities by (i) prominent air-fluid level, (ii) more common lower lobe distribution, and (iii) clinical findings (i.e., associated with seizures, alcoholism, dental caries, etc.)."
+       ]
+      }
+     ],
+     "id": "pulmonary-tuberculosis:11"
+    },
+    {
+     "name": "Sarcoidosis",
+     "features_of_alternative": "Noninfectious granulomatous disease with similar radiographs, not typically cavitating.",
+     "distinguishing": "Noncaseating granulomas with no acid-fast bacilli and negative culture.",
+     "basis": "synthesis",
+     "sources": [
+      {
+       "ref_id": "PMC11687454",
+       "locator": "Differential Diagnosis",
+       "version": "published 2017-02-10",
+       "published": "2017-02-10",
+       "updated": null,
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11687454/",
+       "supporting_sentences": [
+        "While sarcoidosis is a noninfectious granulomatous disease which can present with radiographic similarities to tuberculosis, it does not typically cause cavitary disease and is distinguished from tuberculosis on histopathology by the presence of noncaseating granulomas and the absence of acid-fast bacilli and negative culture results."
+       ]
+      }
+     ],
+     "id": "pulmonary-tuberculosis:12"
+    }
+   ],
+   "investigations": [
+    {
+     "name": "TB tests (smear, culture, rapid molecular)",
+     "link": {
+      "index_6a": 105,
+      "inv_id": null,
+      "condition_match_6a": [
+       "Pulmonary tuberculosis"
+      ]
+     },
+     "role": "Sputum microscopy, culture and nucleic acid test",
+     "diagnosis_basis": "Diagnosis basis: send several respiratory samples for microscopy and culture, preferably before treatment; a culture or molecular assay is needed to confirm it.",
+     "status": "linked",
+     "gap_reason": null,
+     "findings_6a": [
+      {
+       "condition": "Pulmonary tuberculosis",
+       "findings": [
+        "3 deep cough sputum samples, preferably one early morning; rapid NAAT when suspected",
+        "Start treatment on clinical signs without waiting for culture; negative culture does not necessarily end it",
+        "Why it happens: inhaled droplet nuclei may or may not establish infection when they reach the airway and alveoli [SPPTB]",
+        "Distinguish: people with latent tuberculosis have no symptoms, unlike those with symptomatic active disease [SPPTB]",
+        "Diagnosis basis: without a confirmatory culture or molecular assay, TB is presumptive and based on clinical suspicion with surrogate markers of infection [SPPTB]",
+        "Diagnosis basis: offer rapid nucleic acid amplification tests to children aged 15 or younger with suspected pulmonary TB [TS9]"
+       ],
+       "criteria_variants": [
+        {
+         "group": "No sputum",
+         "criterion": "Induced sputum, bronchoscopy or gastric lavage"
+        },
+        {
+         "group": "Children 15 and under",
+         "criterion": "Offer rapid NAAT"
+        }
+       ],
+       "sources_6a": [
+        {
+         "ref": "TS9",
+         "title": "Batch 10 source S9 (www.nice.org.uk)",
+         "url": "https://www.nice.org.uk/guidance/ng33/chapter/recommendations",
+         "accessed": "2026-12-25",
+         "published": "2016-01-13",
+         "updated": "2024-02-16",
+         "date_basis": "page text"
+        },
+        {
+         "ref": "SPPTB",
+         "title": "StatPearls, Tuberculosis Overview",
+         "url": "https://www.ncbi.nlm.nih.gov/books/NBK441916/",
+         "version": "last update 2024-12-22",
+         "published": null,
+         "updated": "2024-12-22",
+         "accessed": "2026-12-25"
+        }
+       ],
+       "evidence_6a": [
+        {
+         "line": "Why it happens: inhaled droplet nuclei may or may not establish infection when they reach the airway and alveoli [SPPTB]",
+         "url": "https://www.ncbi.nlm.nih.gov/books/NBK441916/",
+         "supporting_sentences": [
+          "Inhaled droplet nuclei may or may not establish infection.",
+          "When inhaled, droplet nuclei can land on upper airway mucosa, where the infection is unlikely to be established or reach the alveoli, where pathophysiological processes may begin (see Image."
+         ]
+        },
+        {
+         "line": "Diagnosis basis: offer rapid nucleic acid amplification tests to children aged 15 or younger with suspected pulmonary TB [TS9]",
+         "url": "https://www.nice.org.uk/guidance/ng33/chapter/recommendations",
+         "supporting_sentences": [
+          "In children aged 15 years or younger with suspected pulmonary TB, offer rapid diagnostic nucleic acid amplification tests for the M. tuberculosis complex (M. tuberculosis, M. bovis, M. africanum)."
+         ]
+        },
+        {
+         "line": "Distinguish: people with latent tuberculosis have no symptoms, unlike those with symptomatic active disease [SPPTB]",
+         "url": "https://www.ncbi.nlm.nih.gov/books/NBK441916/",
+         "supporting_sentences": [
+          "Patients with latent TB are asymptomatic."
+         ]
+        },
+        {
+         "line": "Diagnosis basis: without a confirmatory culture or molecular assay, TB is presumptive and based on clinical suspicion with surrogate markers of infection [SPPTB]",
+         "url": "https://www.ncbi.nlm.nih.gov/books/NBK441916/",
+         "supporting_sentences": [
+          "Without a confirmatory culture or molecular assay, TB is presumptive and based on the degree of clinical suspicion concurrent with surrogate markers of infection."
+         ]
+        }
+       ]
+      }
+     ],
+     "sources": [
+      {
+       "ref_id": "NG33",
+       "locator": "1.3.2.2",
+       "version": "NG33",
+       "published": "2016-01-13",
+       "updated": "2024-02-16",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "SP-NBK441916",
+       "locator": "Evaluation",
+       "version": "last update 2024-12-22",
+       "published": null,
+       "updated": "2024-12-22",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng33/chapter/Recommendations",
+       "supporting_sentences": [
+        "Send multiple respiratory samples (3 deep cough sputum samples, preferably including 1 early morning sample) for TB microscopy and culture."
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng33/chapter/Recommendations",
+       "supporting_sentences": [
+        "This should be before starting treatment if possible or, failing that, within 7 days of starting treatment in people with life‑threatening disease."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK441916/",
+       "supporting_sentences": [
+        "Without a confirmatory culture or molecular assay, TB is presumptive and based on the degree of clinical suspicion concurrent with surrogate markers of infection."
+       ]
+      }
+     ],
+     "id": "pulmonary-tuberculosis:13"
+    },
+    {
+     "name": "Chest X-ray",
+     "link": {
+      "index_6a": 131,
+      "inv_id": "INV:chest-x-ray",
+      "condition_match_6a": []
+     },
+     "role": "First imaging step",
+     "diagnosis_basis": "Take a chest X-ray and investigate further if the appearances suggest TB.",
+     "status": "gap",
+     "gap_reason": "The 6A entry has no findings for this condition.",
+     "findings_6a": [],
+     "sources": [
+      {
+       "ref_id": "NG33",
+       "locator": "1.3.2.1",
+       "version": "NG33",
+       "published": "2016-01-13",
+       "updated": "2024-02-16",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng33/chapter/Recommendations",
+       "supporting_sentences": [
+        "Take a chest X‑ray; do further diagnostic investigations (as detailed below and summarised in table 1) if chest X‑ray appearances suggest TB."
+       ]
+      }
+     ],
+     "id": "pulmonary-tuberculosis:14"
+    },
+    {
+     "name": "Latent TB tests (IGRA, tuberculin)",
+     "link": {
+      "index_6a": 106,
+      "inv_id": null,
+      "condition_match_6a": []
+     },
+     "role": "Expert-requested adjunct in children",
+     "diagnosis_basis": "A paediatric TB expert may request interferon-gamma release assay or tuberculin test, read with other findings; neither predicts progression of latent infection.",
+     "status": "gap",
+     "gap_reason": "The 6A entry has no findings for this condition. 6A entries for this test are about latent infection.",
+     "findings_6a": [],
+     "sources": [
+      {
+       "ref_id": "NG33",
+       "locator": "1.3.4.4",
+       "version": "NG33",
+       "published": "2016-01-13",
+       "updated": "2024-02-16",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "SP-NBK441916",
+       "locator": "Treatment / Management",
+       "version": "last update 2024-12-22",
+       "published": null,
+       "updated": "2024-12-22",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng33/chapter/Recommendations",
+       "supporting_sentences": [
+        "An expert in paediatric TB may request interferon‑gamma release assays and tuberculin skin tests."
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng33/chapter/Recommendations",
+       "supporting_sentences": [
+        "Interpret these together with other diagnostic tools (such as history taking, clinical examination and imaging)."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK441916/",
+       "supporting_sentences": [
+        "TSTs and IGRAs cannot predict the progression from latent infection to active disease."
+       ]
+      }
+     ],
+     "id": "pulmonary-tuberculosis:15"
+    },
+    {
+     "name": "HIV antigen/antibody and viral load",
+     "link": {
+      "index_6a": 82,
+      "inv_id": null,
+      "condition_match_6a": []
+     },
+     "role": "HIV status",
+     "diagnosis_basis": "HIV changes the presentation and is one reason to request a rapid nucleic acid test in adults.",
+     "status": "gap",
+     "gap_reason": "The 6A entry has no findings for this condition.",
+     "findings_6a": [],
+     "sources": [
+      {
+       "ref_id": "NG33",
+       "locator": "1.3.3.1",
+       "version": "NG33",
+       "published": "2016-01-13",
+       "updated": "2024-02-16",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "PMC11687454",
+       "locator": "TUBERCULOSIS AND AIDS",
+       "version": "published 2017-02-10",
+       "published": "2017-02-10",
+       "updated": null,
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng33/chapter/Recommendations",
+       "supporting_sentences": [
+        "Request rapid diagnostic nucleic acid amplification tests for the M. tuberculosis complex (M. tuberculosis, M. bovis, M. africanum) on primary specimens (listed in table 1) if there is clinical suspicion of TB disease, and:"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng33/chapter/Recommendations",
+       "supporting_sentences": [
+        "the person has HIV or"
+       ]
+      },
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11687454/",
+       "supporting_sentences": [
+        "As previously mentioned, patients with HIV infection are more likely to present with disseminated disease."
+       ]
+      }
+     ],
+     "id": "pulmonary-tuberculosis:16"
+    }
+   ],
+   "clinical_scores": [],
+   "treatment": {
+    "drugs": [],
+    "procedures": [
+     {
+      "name": "Specialist TB care",
+      "explanation": "Refer to a clinician trained in TB care with specialist nurses; children should be managed by a TB specialist.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "NG33",
+        "locator": "1.3.7.1",
+        "version": "NG33",
+        "published": "2016-01-13",
+        "updated": "2024-02-16",
+        "checked": "2026-12-26"
+       }
+      ],
+      "review_status": "needs-review",
+      "evidence": [
+       {
+        "url": "https://www.nice.org.uk/guidance/ng33/chapter/Recommendations",
+        "supporting_sentences": [
+         "the clinician responsible for care should refer the person with TB to a clinician with training in, and experience of, the specialised care of people with TB"
+        ]
+       },
+       {
+        "url": "https://www.nice.org.uk/guidance/ng33/chapter/Recommendations",
+        "supporting_sentences": [
+         "active TB in children should be managed by a TB specialist (see recommendation 1.3.4.3 in the section on diagnosing pulmonary (including laryngeal) TB in children and young people), and by paediatric trained nursing staff, where possible."
+        ]
+       }
+      ],
+      "id": "pulmonary-tuberculosis:24"
+     }
+    ],
+    "supportive": [
+     {
+      "name": "Do not wait for culture",
+      "explanation": "If the clinical picture fits TB, start treatment without waiting for culture results.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "NG33",
+        "locator": "1.3.1.2",
+        "version": "NG33",
+        "published": "2016-01-13",
+        "updated": "2024-02-16",
+        "checked": "2026-12-26"
+       }
+      ],
+      "review_status": "needs-review",
+      "evidence": [
+       {
+        "url": "https://www.nice.org.uk/guidance/ng33/chapter/Recommendations",
+        "supporting_sentences": [
+         "If there are clinical signs and symptoms consistent with a diagnosis of TB, start treatment without waiting for culture results."
+        ]
+       }
+      ],
+      "id": "pulmonary-tuberculosis:25"
+     },
+     {
+      "name": "Intensive then continuation phase",
+      "explanation": "Standard treatment is multi-drug, with an initial intensive phase followed by a continuation phase, adjusted to drug susceptibility.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "SP-NBK441916",
+        "locator": "Treatment / Management",
+        "version": "last update 2024-12-22",
+        "published": null,
+        "updated": "2024-12-22",
+        "checked": "2026-12-26"
+       },
+       {
+        "ref_id": "NG33",
+        "locator": "1.3.7.2",
+        "version": "NG33",
+        "published": "2016-01-13",
+        "updated": "2024-02-16",
+        "checked": "2026-12-26"
+       }
+      ],
+      "review_status": "needs-review",
+      "evidence": [
+       {
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK441916/",
+        "supporting_sentences": [
+         "Current TB treatment has 2 phases."
+        ]
+       },
+       {
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK441916/",
+        "supporting_sentences": [
+         "The long-held standard regimen uses 4 drugs: INH, rifampin, ethambutol, and pyrazinamide."
+        ]
+       },
+       {
+        "url": "https://www.nice.org.uk/guidance/ng33/chapter/Recommendations",
+        "supporting_sentences": [
+         "Modify the treatment regimen according to drug susceptibility testing."
+        ]
+       }
+      ],
+      "id": "pulmonary-tuberculosis:26"
+     }
+    ]
+   },
+   "complications": [
+    {
+     "name": "Pneumothorax",
+     "explanation": "Uncommon but needs rapid attention; a ruptured cavity can also create a bronchopleural fistula.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "PMC11687454",
+       "locator": "COMPLICATIONS",
+       "version": "published 2017-02-10",
+       "published": "2017-02-10",
+       "updated": null,
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11687454/",
+       "supporting_sentences": [
+        "Although a relatively uncommon complication of tuberculous infection, the development of a pneumothorax requires rapid attention."
+       ]
+      },
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11687454/",
+       "supporting_sentences": [
+        "One of the postulated theories of etiology is the rupture of a cavity that then connects the tracheobronchial tree with the pleural space, creating a bronchopleural fistula."
+       ]
+      }
+     ],
+     "id": "pulmonary-tuberculosis:17"
+    },
+    {
+     "name": "Bronchiectasis",
+     "explanation": "Destruction of the bronchial wall, often in the upper lobes, and may show as low-grade haemoptysis.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "PMC11687454",
+       "locator": "COMPLICATIONS",
+       "version": "published 2017-02-10",
+       "published": "2017-02-10",
+       "updated": null,
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11687454/",
+       "supporting_sentences": [
+        "The same endobronchial processes may result in bronchiectasis due to destruction of the bronchial wall."
+       ]
+      },
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11687454/",
+       "supporting_sentences": [
+        "The so-called “dry” bronchiectasis (without sputum) often is the result of prior pulmonary tuberculosis and may manifest itself chiefly as low-grade hemoptysis."
+       ]
+      }
+     ],
+     "id": "pulmonary-tuberculosis:18"
+    },
+    {
+     "name": "Empyema",
+     "explanation": "An uncommon pleural infection, more often late in the disease, usually needing surgical drainage with anti-TB treatment.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "PMC11687454",
+       "locator": "COMPLICATIONS",
+       "version": "published 2017-02-10",
+       "published": "2017-02-10",
+       "updated": null,
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "PMC11687454",
+       "locator": "PLEURAL EFFUSIONS DUE TO TUBERCULOSIS",
+       "version": "published 2017-02-10",
+       "published": "2017-02-10",
+       "updated": null,
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11687454/",
+       "supporting_sentences": [
+        "Empyema due to tuberculosis may result uncommonly from a primary infection with an associated tuberculous pleural effusion."
+       ]
+      },
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11687454/",
+       "supporting_sentences": [
+        "However, in contrast to tuberculous pleurisy, which does not require surgery, tuberculous empyema is usually accompanied by a thick pleural peal and requires surgical drainage or decortication (Fig."
+       ]
+      }
+     ],
+     "id": "pulmonary-tuberculosis:19"
+    },
+    {
+     "name": "Massive haemorrhage",
+     "explanation": "Occurs in advanced disease and is frequently fatal; mild haemoptysis is much commoner.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "PMC11687454",
+       "locator": "COMPLICATIONS",
+       "version": "published 2017-02-10",
+       "published": "2017-02-10",
+       "updated": null,
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11687454/",
+       "supporting_sentences": [
+        "Massive hemorrhage, a dramatic event occurring in advanced cases of tuberculosis, is frequently terminal."
+       ]
+      },
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11687454/",
+       "supporting_sentences": [
+        "Mild hemoptysis itself is very common in acute infection and not infrequently calls the attention of an otherwise unconcerned patient to the presence of serious disease."
+       ]
+      }
+     ],
+     "id": "pulmonary-tuberculosis:20"
+    },
+    {
+     "name": "Aspergilloma in healed cavities",
+     "explanation": "Damaged cavities can be colonised by Aspergillus, which may cause severe bleeding.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "PMC11687454",
+       "locator": "COMPLICATIONS",
+       "version": "published 2017-02-10",
+       "published": "2017-02-10",
+       "updated": null,
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11687454/",
+       "supporting_sentences": [
+        "Aspergillus species are common in badly damaged lung areas, especially those that are cavitary."
+       ]
+      },
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11687454/",
+       "supporting_sentences": [
+        "Rupture of a mycotic aneurysm of a branch of the pulmonary artery (Rasmussen’s aneurysm) has been well publicized as a cause of death; an aspergilloma may be associated with severe and fatal hemorrhage."
+       ]
+      }
+     ],
+     "id": "pulmonary-tuberculosis:21"
+    },
+    {
+     "name": "Low sodium",
+     "explanation": "Inappropriate antidiuretic hormone secretion or a reset osmostat can occur in active disease and resolve with control of infection.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "PMC11687454",
+       "locator": "COMPLICATIONS",
+       "version": "published 2017-02-10",
+       "published": "2017-02-10",
+       "updated": null,
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11687454/",
+       "supporting_sentences": [
+        "During the acute infectious phase of the disease, two interesting complications have been reported, the syndrome of inappropriate antidiuretic hormone excretion (SIADH) and a reset osmostat (49)."
+       ]
+      },
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11687454/",
+       "supporting_sentences": [
+        "Both conditions disappear with control of the infection; however, they should be differentiated from each other since SIADH requires metabolic control."
+       ]
+      }
+     ],
+     "id": "pulmonary-tuberculosis:22"
+    }
+   ],
+   "prognosis_follow_up": [
+    {
+     "name": "Outlook with treatment",
+     "explanation": "Standard regimens cure most patients with drug-susceptible pulmonary TB if the course is completed.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "SP-NBK441916",
+       "locator": "Treatment / Management",
+       "version": "last update 2024-12-22",
+       "published": null,
+       "updated": "2024-12-22",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK441916/",
+       "supporting_sentences": [
+        "Standard anti-TB regimens cure most patients with drug-susceptible pulmonary TB, provided therapy can be completed."
+       ]
+      }
+     ],
+     "id": "pulmonary-tuberculosis:23"
+    }
+   ],
+   "gaps": [
+    "Drug regimens and doses are not itemised: use NICE NG33 or the national TB programme.",
+    "NICE NG33 is a UK guideline; local programmes (including Sudan and Algeria) were not checked.",
+    "Differentials and complications rest on StatPearls and a 2017 review article (PMC11687454), which predates newer molecular tests.",
+    "Which of the app records V46, Resp36 and INF6 is canonical is not decided.",
+    "No 6A findings for this condition on chest X-ray or HIV tests unless shown as linked."
+   ]
+  }
+ ]
+}

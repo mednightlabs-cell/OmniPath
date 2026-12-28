@@ -1,0 +1,77 @@
+# Synthesis comparisons for clinician check
+
+None of these has been checked by a clinician. All stay needs-review. The saved sentences support features; the comparison is our synthesis.
+
+## Next five (27)
+- [ ] acute-coronary-syndrome:09 Pulmonary embolism: Pleuritic pain, haemoptysis or a swollen calf favour embolism; unilateral leg swelling should prompt a work-up for it.
+- [ ] acute-coronary-syndrome:10 Aortic dissection: Instant tearing pain that moves, or unequal pulses, favours dissection, which can be mistaken for acute coronary syndrome.
+- [ ] acute-coronary-syndrome:11 Acute pericarditis: Positional, pleuritic pain and a rub favour pericarditis; it can also follow infarction.
+- [ ] acute-coronary-syndrome:12 Gastro-oesophageal reflux disease: A burning pain tied to meals and lying flat with regurgitation favours reflux, but only after cardiac causes have been excluded.
+- [ ] acute-coronary-syndrome:13 Costochondritis: Pain brought on by movement favours a chest wall cause, but it can mimic acute coronary syndrome, which must be ruled out first.
+- [ ] acute-coronary-syndrome:14 Spontaneous pneumothorax: One-sided reduced breath sounds with hyperresonance favour pneumothorax, and a chest X-ray helps find it.
+- [ ] acute-pancreatitis:07 Acute cholecystitis: Murphy sign and ultrasound findings favour cholecystitis; a lipase or amylase at 3 times the upper limit favours pancreatitis.
+- [ ] acute-pancreatitis:08 Perforated peptic ulcer: A rigid abdomen and free air favour perforation; the film can be normal, since free air is seen in about three quarters.
+- [ ] acute-pancreatitis:09 Acute mesenteric ischaemia: Pain far worse than the findings, with vascular risk, favours ischaemia; CT angiography is needed.
+- [ ] acute-pancreatitis:10 Small bowel obstruction: Distension with no passage of stool or gas favours obstruction rather than pancreatitis.
+- [ ] acute-pancreatitis:11 Ruptured abdominal aortic aneurysm: Sudden shock with a pulsatile mass points to rupture.
+- [ ] acute-pancreatitis:12 Acute coronary syndrome: An ECG and troponin separate it; upper abdominal pain with sweating in an older or diabetic person needs both.
+- [ ] asthma-children:08 Bronchiolitis or viral wheeze: A first wheezy illness in an infant after a cold points to bronchiolitis; recurrence and atopy make asthma more likely.
+- [ ] asthma-children:09 Foreign body aspiration: A sudden start with choking and one-sided findings suggests a foreign body rather than variable, recurrent asthma.
+- [ ] asthma-children:10 Cystic fibrosis: Poor weight gain or recurrent infections are not expected from asthma alone; a sweat chloride test is the first step.
+- [ ] asthma-children:11 Inducible laryngeal obstruction (vocal cord dysfunction): Inspiratory noise at peak exercise that settles quickly and ignores bronchodilators favours a laryngeal cause over asthma.
+- [ ] asthma-children:12 Gastro-oesophageal reflux: Visible regurgitation or feed-related symptoms suggest reflux, which can also cause pulmonary aspiration.
+- [ ] malaria:08 Enteric (typhoid) fever: A stepwise, slowly rising fever favours enteric fever; films or an antigen test and blood cultures are needed, as they look alike.
+- [ ] malaria:09 Dengue: Flushing, joint pain and a low white count favour dengue; both lower platelets, so test for malaria parasites.
+- [ ] malaria:10 Leptospirosis: Exposure to contaminated water or animal urine favours leptospirosis; fever and rigors alone do not separate it from malaria.
+- [ ] malaria:11 Influenza: Prominent sore throat and runny nose during an outbreak favour influenza, but any fever after exposure still needs a malaria test.
+- [ ] malaria:12 Bacterial or viral meningitis and meningoencephalitis: Drowsiness or seizures can be cerebral malaria or meningitis; keep both in view and consider lumbar puncture.
+- [ ] pre-eclampsia:08 Chronic hypertension: Hypertension already present before 20 weeks points to chronic hypertension; pre-eclampsia can still be superimposed on it.
+- [ ] pre-eclampsia:09 Gestational hypertension: Without proteinuria or organ or placental dysfunction it is gestational hypertension rather than pre-eclampsia.
+- [ ] pre-eclampsia:10 Acute fatty liver of pregnancy: Jaundice, low glucose and coagulopathy favour fatty liver, though hypertension and proteinuria can coexist.
+- [ ] pre-eclampsia:11 Thrombotic thrombocytopenic purpura: Prominent neurological features with haemolysis and low ADAMTS13 activity point to TTP rather than pre-eclampsia or HELLP.
+- [ ] pre-eclampsia:12 Lupus nephritis: Lupus features and red cell casts favour a flare; lupus also raises the risk of pre-eclampsia, so both can be present.
+
+## Pilot (43)
+- [ ] acute-appendicitis:10 Mesenteric adenitis: A recent viral illness and milder tenderness favour adenitis; ultrasound showing enlarged nodes with a normal appendix supports it. Appendicitis pain typically migrates and tenderness is more marked.
+- [ ] acute-appendicitis:11 Gastroenteritis: Diarrhoea and vomiting dominate and pain is usually mild. Localised right iliac fossa tenderness is against it. Diarrhoea can mislead in young children with appendicitis.
+- [ ] acute-appendicitis:12 Ureteric colic: Colicky flank-to-groin pain in a restless patient favours a stone over appendicitis.
+- [ ] acute-appendicitis:13 Ectopic pregnancy: A pregnancy test is the separating step. A positive test with an empty uterus or adnexal mass points to ectopic pregnancy.
+- [ ] acute-appendicitis:14 Ovarian torsion: Pelvic pain with vomiting and an adnexal mass on Doppler ultrasound favours torsion; it is a surgical emergency in its own right.
+- [ ] acute-appendicitis:15 Pelvic inflammatory disease: Bilateral pain, discharge and cervical motion tenderness favour pelvic infection over appendicitis.
+- [ ] acute-appendicitis:16 Crohn ileitis: A history of Crohn disease, or ileal inflammation seen at operation, raises it; acute Crohn disease can otherwise look like appendicitis.
+- [ ] acute-appendicitis:41 Caecal diverticulitis: Little nausea, vomiting or anorexia and a variable tender point favour right-sided diverticulitis; CT can help tell them apart but can still mistake one for the other.
+- [ ] bacterial-meningitis:10 Viral meningitis: Cannot be told apart reliably at the bedside. CSF analysis is the separating step: viral meningitis characteristically shows mononuclear cells, though neutrophils can predominate early.
+- [ ] bacterial-meningitis:11 Encephalitis: Prominent behaviour change or focal brain features suggest encephalitis; NG240 adds aciclovir only when herpes simplex encephalitis is strongly suspected.
+- [ ] bacterial-meningitis:12 Subarachnoid haemorrhage: Instant maximal headache without an infective picture suggests bleeding; head CT first, and lumbar puncture if CT is negative and suspicion remains.
+- [ ] bacterial-meningitis:13 Brain abscess: Focal signs and a slower course suggest a space-occupying lesion: image before any lumbar puncture.
+- [ ] bacterial-meningitis:14 Stroke: Sudden focal neurological deficit favours stroke; fever with neck stiffness favours meningitis. Brain imaging and, where safe, CSF separate them.
+- [ ] bacterial-meningitis:40 Subdural empyema: A recent sinus, ear or head infection, trauma or surgery with focal signs points to empyema; MRI with contrast shows the collection.
+- [ ] bacterial-meningitis:41 Central nervous system vasculitis: Persistent headache with focal deficits or cognitive decline, without an infective picture, raises vasculitis; symptoms alone do not separate it from infection.
+- [ ] bacterial-meningitis:42 Drug-induced meningitis: A recent culprit drug and a usually milder course suggest it, but history alone cannot make the diagnosis, so CSF testing and exclusion of infection are needed.
+- [ ] bacterial-meningitis:43 Malignant meningitis: Known cancer with deficits at several levels of the nervous system raises it; MRI of brain and spine with CSF studies separates it from infection.
+- [ ] bacterial-meningitis:44 Delirium tremens: Onset within days of stopping or cutting down alcohol favours withdrawal delirium; fever and confusion also occur in meningitis, so do not assume one excludes the other.
+- [ ] bronchiolitis:11 Pneumonia: Fever over 39 C or persistently focal crackles favour pneumonia; fever in bronchiolitis is usually under 39 C, and the illness follows a coryzal prodrome.
+- [ ] bronchiolitis:12 Viral-induced wheeze or early-onset asthma: A first illness in an infant under 1 year with crackles favours bronchiolitis; recurrence, atopy and wheeze without crackles favour wheeze or asthma.
+- [ ] bronchiolitis:13 Pertussis: Paroxysms with whoop or post-tussive vomiting over weeks suggest pertussis, not wheeze and crackles with recession. Apnoea in a young infant fits both.
+- [ ] bronchiolitis:14 Foreign body aspiration: A sudden start with choking and one-sided signs, without a coryzal prodrome, suggests a foreign body.
+- [ ] bronchiolitis:15 Vascular ring or other congenital airway compression: Symptoms present from early infancy, stridor or trouble swallowing are not what one short viral illness would explain.
+- [ ] bronchiolitis:16 Gastro-oesophageal reflux: Effortless regurgitation of feeds in a well infant points to reflux, whereas bronchiolitis is a respiratory illness; reflux disease can also cause pulmonary aspiration.
+- [ ] bronchiolitis:37 Aspiration pneumonia: A history of aspiration, swallowing difficulty or coughing during feeds favours aspiration pneumonia. The source describes this mainly in adults, not infants.
+- [ ] bronchiolitis:38 Anaphylaxis: Sudden onset after an exposure, with urticaria, flushing or stridor, favours anaphylaxis over a viral illness; skin signs can appear after the breathing symptoms.
+- [ ] chronic-heart-failure:11 COPD: Sputum-producing cough and airflow obstruction on spirometry point to COPD. A raised NT-proBNP does not settle it, because COPD itself can raise natriuretic peptides.
+- [ ] chronic-heart-failure:12 Nephrotic syndrome: Heavy proteinuria with hypoalbuminaemia points to nephrotic syndrome as the cause of the oedema, rather than heart failure.
+- [ ] chronic-heart-failure:13 Cirrhosis: Liver stigmata, abnormal liver tests and ascites out of proportion to lung signs suggest liver disease. Cirrhosis can raise natriuretic peptides, so a raised level does not by itself point to heart failure.
+- [ ] chronic-heart-failure:14 Pulmonary embolism: Pleuritic pain, haemoptysis, a swollen calf, or recent immobility, surgery or cancer point to embolism rather than heart failure congestion alone.
+- [ ] chronic-heart-failure:15 Renal failure: Reduced eGFR with kidney damage lasting 3 months or more identifies kidney disease; both cause swelling and breathlessness, so check renal function and the heart.
+- [ ] chronic-heart-failure:53 Pericardial disease: A thickened or calcified pericardium on echocardiography or other imaging points to constriction; its symptoms and raised venous pressure overlap with heart failure.
+- [ ] chronic-heart-failure:54 Pulmonary fibrosis: Fine basal "velcro" crackles and a usual interstitial pneumonia pattern on high-resolution CT point to fibrosis rather than congestion from heart failure.
+- [ ] chronic-heart-failure:55 Isolated valve disease: Echocardiography and the murmur identify the valve lesion; valve disease can itself lead to heart failure, so finding it does not exclude heart failure.
+- [ ] ectopic-pregnancy:09 Threatened miscarriage: Ultrasound showing a viable pregnancy inside the uterus separates it. With no visible intrauterine pregnancy the location is unknown and ectopic must be assumed possible.
+- [ ] ectopic-pregnancy:10 Incomplete or complete miscarriage: Without an earlier scan proving an intrauterine pregnancy, an empty uterus may be an ectopic; follow hCG and scans until settled.
+- [ ] ectopic-pregnancy:11 Ruptured or haemorrhagic ovarian (corpus luteum) cyst: A negative pregnancy test favours a cyst; a positive one keeps ectopic in play. Cyst and ectopic can otherwise look alike.
+- [ ] ectopic-pregnancy:12 Appendicitis: Migration, anorexia and a negative pregnancy test favour appendicitis; bleeding and a missed period favour ectopic.
+- [ ] ectopic-pregnancy:13 Ovarian torsion: Ectopic masses move separately from the ovary on transvaginal scan, whereas torsion is a problem of the ovary itself.
+- [ ] ectopic-pregnancy:14 Pelvic inflammatory disease or tubo-ovarian abscess: Discharge, fever and bilateral pain favour infection. Cervical motion tenderness occurs in both, so test for pregnancy.
+- [ ] ectopic-pregnancy:15 Urinary infection: Frequency and dysuria favour cystitis, but ectopic pregnancy can cause urinary symptoms too, so offer a pregnancy test before accepting it.
+- [ ] ectopic-pregnancy:36 Ureteric stone: Restless colicky flank-to-groin pain favours a stone; still offer a pregnancy test, as ectopic pregnancy can resemble urinary conditions.
+- [ ] ectopic-pregnancy:37 Gastrointestinal illness: Diarrhoea and ill contacts favour gastroenteritis, but ectopic pregnancy can cause gastrointestinal symptoms, so offer a pregnancy test before accepting it.

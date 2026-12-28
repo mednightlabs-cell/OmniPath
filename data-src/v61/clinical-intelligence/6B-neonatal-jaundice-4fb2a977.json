@@ -1,0 +1,1364 @@
+{
+ "schema_version": 1,
+ "graph_schema": "6B-pilot-1",
+ "review_status": "needs-review",
+ "entries": [
+  {
+   "id": "COND:neonatal-jaundice",
+   "name": "Neonatal jaundice",
+   "specialty": "Paediatrics",
+   "population": "Newborn babies under 28 days",
+   "scope": "Jaundice in babies under 28 days (NICE CG98 with StatPearls). Treatment threshold tables and graphs are not reproduced; management of conjugated jaundice is not covered.",
+   "app_condition_ids": [
+    "V44-neonatal-jaundice",
+    "V44-neonatal-jaundice-PAEDS"
+   ],
+   "review_status": "needs-review",
+   "references": [
+    {
+     "ref_id": "CG98",
+     "title": "Jaundice in newborn babies under 28 days",
+     "publisher": "NICE",
+     "version": "CG98",
+     "published": "2010-05-19",
+     "updated": "2023-10-31",
+     "url": "https://www.nice.org.uk/guidance/cg98/chapter/Recommendations",
+     "accessed": "2026-12-26"
+    },
+    {
+     "ref_id": "SP-NBK532930",
+     "title": "Neonatal Jaundice",
+     "publisher": "StatPearls (NCBI Bookshelf)",
+     "version": "last update 2024-02-12",
+     "published": null,
+     "updated": "2024-02-12",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK532930/",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "causes": [
+    {
+     "name": "Physiological jaundice",
+     "explanation": "Normal newborn bilirubin handling causes about three quarters of cases; it appears after 24 hours, peaks around 48 to 96 hours and resolves by 2 to 3 weeks.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "SP-NBK532930",
+       "locator": "Etiology",
+       "version": "last update 2024-02-12",
+       "published": null,
+       "updated": "2024-02-12",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK532930/",
+       "supporting_sentences": [
+        "Physiologic jaundice accounts for 75% of neonatal hyperbilirubinemia and results from a physiologic alteration in neonatal bilirubin metabolism."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK532930/",
+       "supporting_sentences": [
+        "Physiologic jaundice typically appears in full-term infants 24 hours after birth, peaks at around 48 to 96 hours, and resolves by 2 to 3 weeks.[2] Conversely, pathologic unconjugated hyperbilirubinemia occurs within the first 24 hours after birth when the TSB level is >95% on age-specific bilirubin nomograms or increases ≥5 mg/dL/day or >0.2 mg/dL/hour.[8] Based on the mechanism of bilirubin elevation, the etiology of unconjugated hyperbilirubinemia can be subdivided into the following 3 categories: increased bilirubin production, decreased bilirubin clearance, and miscellaneous."
+       ]
+      }
+     ],
+     "id": "neonatal-jaundice:01"
+    },
+    {
+     "name": "Haemolysis",
+     "explanation": "Exaggerated haemolysis is the most common cause of pathological jaundice: ABO or Rh incompatibility, red cell membrane or enzyme defects.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "SP-NBK532930",
+       "locator": "Etiology",
+       "version": "last update 2024-02-12",
+       "published": null,
+       "updated": "2024-02-12",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK532930/",
+       "supporting_sentences": [
+        "Exaggerated immune or nonimmune mediated hemolysis is the most common cause of pathologic hyperbilirubinemia."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK532930/",
+       "supporting_sentences": [
+        "The production of bilirubin can increase secondary to immune-mediated hemolysis caused by blood group incompatibilities (eg, such as ABO and Rhesus (Rh) incompatibility) and nonimmune mediated hemolysis, which is caused by RBC membrane defects (eg, hereditary spherocytosis and elliptocytosis), RBC enzyme defects (eg, glucose-6-phosphate dehydrogenase [G6PD], pyruvate kinase deficiencies), sequestration-like cephalohematoma, subgaleal hemorrhage, intracranial hemorrhage, polycythemia, and sepsis."
+       ]
+      }
+     ],
+     "id": "neonatal-jaundice:02"
+    },
+    {
+     "name": "Sepsis and other causes of raised load",
+     "explanation": "Sepsis can predispose to unconjugated jaundice; bruising, cephalhaematoma and polycythaemia also raise the bilirubin load.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "SP-NBK532930",
+       "locator": "Etiology",
+       "version": "last update 2024-02-12",
+       "published": null,
+       "updated": "2024-02-12",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK532930/",
+       "supporting_sentences": [
+        "When prescribed in the neonatal period, certain medications may worsen UHB by displacing bilirubin from albumin, affecting albumin binding.[28] Sepsis can also predispose a newborn to UHB by causing oxidative damage to RBCs and increasing bilirubin load.[29]"
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK532930/",
+       "supporting_sentences": [
+        "The production of bilirubin can increase secondary to immune-mediated hemolysis caused by blood group incompatibilities (eg, such as ABO and Rhesus (Rh) incompatibility) and nonimmune mediated hemolysis, which is caused by RBC membrane defects (eg, hereditary spherocytosis and elliptocytosis), RBC enzyme defects (eg, glucose-6-phosphate dehydrogenase [G6PD], pyruvate kinase deficiencies), sequestration-like cephalohematoma, subgaleal hemorrhage, intracranial hemorrhage, polycythemia, and sepsis."
+       ]
+      }
+     ],
+     "id": "neonatal-jaundice:03"
+    },
+    {
+     "name": "Feeding-related jaundice",
+     "explanation": "Poor milk intake can cause jaundice in the first week; breast milk jaundice starts late in that week, peaks in the second and is rarely pathological.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "SP-NBK532930",
+       "locator": "Etiology",
+       "version": "last update 2024-02-12",
+       "published": null,
+       "updated": "2024-02-12",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK532930/",
+       "supporting_sentences": [
+        "Breastfeeding jaundice, known as suboptimal intake hyperbilirubinemia, occurs in the first week of life due to inadequate breast milk consumption, leading to dehydration and occasionally hypernatremia.[7] Poor intake decreases intestinal motility and elimination of bilirubin in the stool."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK532930/",
+       "supporting_sentences": [
+        "Conversely, breast milk jaundice occurs late in the first week after birth, peaks in the second week, and usually resolves by 2 weeks of age, though the condition may persist for up to 3 months."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK532930/",
+       "supporting_sentences": [
+        "Breast milk jaundice is rarely pathologic and is associated with adequate intake and good weight gain.[24] Inhibition of the UGT enzyme by pregnanediol and the deconjugation of conjugated bilirubin in the intestines by beta-glucuronidase present in breast milk is thought to be the primary underlying pathophysiology.[25][26]"
+       ]
+      }
+     ],
+     "id": "neonatal-jaundice:04"
+    },
+    {
+     "name": "Factors that raise the risk of significant jaundice",
+     "explanation": "Gestation under 38 weeks, a sibling who needed phototherapy, intended exclusive breastfeeding and visible jaundice in the first 24 hours.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "CG98",
+       "locator": "1.2.1",
+       "version": "CG98",
+       "published": "2010-05-19",
+       "updated": "2023-10-31",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/cg98/chapter/Recommendations",
+       "supporting_sentences": [
+        "gestational age under 38 weeks"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/cg98/chapter/Recommendations",
+       "supporting_sentences": [
+        "a previous sibling with neonatal jaundice requiring phototherapy"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/cg98/chapter/Recommendations",
+       "supporting_sentences": [
+        "mother's intention to breastfeed exclusively"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/cg98/chapter/Recommendations",
+       "supporting_sentences": [
+        "visible jaundice in the first 24 hours of life."
+       ]
+      }
+     ],
+     "id": "neonatal-jaundice:05"
+    }
+   ],
+   "presentation": [
+    {
+     "name": "Yellow skin and sclerae",
+     "explanation": "Check the naked baby in bright, preferably natural light, including sclerae, gums and blanched skin; it may be harder to see in darker skin.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "CG98",
+       "locator": "1.2.5",
+       "version": "CG98",
+       "published": "2010-05-19",
+       "updated": "2023-10-31",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/cg98/chapter/Recommendations",
+       "supporting_sentences": [
+        "check the naked baby in bright and preferably natural light"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/cg98/chapter/Recommendations",
+       "supporting_sentences": [
+        "examine the sclerae and gums, and press lightly on the skin to check for signs of jaundice in 'blanched' skin"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/cg98/chapter/Recommendations",
+       "supporting_sentences": [
+        "be aware that changes to skin pigmentation because of hyperbilirubinaemia may be harder to see in darker skin."
+       ]
+      }
+     ],
+     "id": "neonatal-jaundice:06"
+    },
+    {
+     "name": "Jaundice in the first 24 hours",
+     "explanation": "Jaundice in the first day needs urgent bilirubin measurement and medical review to exclude a pathological cause.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "CG98",
+       "locator": "1.2.10",
+       "version": "CG98",
+       "published": "2010-05-19",
+       "updated": "2023-10-31",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "CG98",
+       "locator": "1.2.12",
+       "version": "CG98",
+       "published": "2010-05-19",
+       "updated": "2023-10-31",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/cg98/chapter/Recommendations",
+       "supporting_sentences": [
+        "In all babies with suspected or obvious jaundice in the first 24 hours of life, measure and record the serum bilirubin level urgently (within 2 hours)."
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/cg98/chapter/Recommendations",
+       "supporting_sentences": [
+        "Arrange a referral to ensure that an urgent medical review is conducted (as soon as possible and within 6 hours) for babies with suspected or obvious jaundice in the first 24 hours of life to exclude pathological causes of jaundice."
+       ]
+      }
+     ],
+     "id": "neonatal-jaundice:07"
+    },
+    {
+     "name": "Pale stools or dark urine",
+     "explanation": "Parents should be told to check nappies for dark urine or pale chalky stools, as stool and urine colour give a clue to the type of jaundice.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "CG98",
+       "locator": "1.1.1",
+       "version": "CG98",
+       "published": "2010-05-19",
+       "updated": "2023-10-31",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "SP-NBK532930",
+       "locator": "History and Physical",
+       "version": "last update 2024-02-12",
+       "published": null,
+       "updated": "2024-02-12",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/cg98/chapter/Recommendations",
+       "supporting_sentences": [
+        "the importance of checking the baby's nappies for dark urine or pale chalky stools"
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK532930/",
+       "supporting_sentences": [
+        "Stool and urine color may provide a clue about the type of jaundice."
+       ]
+      }
+     ],
+     "id": "neonatal-jaundice:08"
+    },
+    {
+     "name": "Signs of bilirubin encephalopathy",
+     "explanation": "Early signs are poor feeding, lethargy, floppiness, irritability or seizures; progression brings increased extensor tone and arching.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "SP-NBK532930",
+       "locator": "Staging",
+       "version": "last update 2024-02-12",
+       "published": null,
+       "updated": "2024-02-12",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK532930/",
+       "supporting_sentences": [
+        "Phase 1: The symptoms of phase 1 appear during the first 1 to 2 days of illness and are notable for poor feeding, lethargy, hypotonia, irritability, or frank seizures."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK532930/",
+       "supporting_sentences": [
+        "Phase 2: If infants continue to deteriorate, they progress to phase 2, characterized by increased extensor muscle tone, exhibiting opisthotonus and retrocollis."
+       ]
+      }
+     ],
+     "id": "neonatal-jaundice:09"
+    }
+   ],
+   "differentials": [
+    {
+     "name": "Physiological jaundice (as the cause)",
+     "features_of_alternative": "Appears after 24 hours in a term baby, peaks around 48 to 96 hours and resolves by 2 to 3 weeks.",
+     "distinguishing": "Onset within 24 hours points away from a physiological cause; NICE investigates jaundice lasting more than 14 days (21 days below 37 weeks).",
+     "basis": "synthesis",
+     "sources": [
+      {
+       "ref_id": "CG98",
+       "locator": "1.7.1",
+       "version": "CG98",
+       "published": "2010-05-19",
+       "updated": "2023-10-31",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "SP-NBK532930",
+       "locator": "Etiology",
+       "version": "last update 2024-02-12",
+       "published": null,
+       "updated": "2024-02-12",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/cg98/chapter/Recommendations",
+       "supporting_sentences": [
+        "In babies with a gestational age of 37 weeks or more with jaundice lasting more than 14 days, and in babies with a gestational age of less than 37 weeks and jaundice lasting more than 21 days:"
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK532930/",
+       "supporting_sentences": [
+        "Physiologic jaundice typically appears in full-term infants 24 hours after birth, peaks at around 48 to 96 hours, and resolves by 2 to 3 weeks.[2] Conversely, pathologic unconjugated hyperbilirubinemia occurs within the first 24 hours after birth when the TSB level is >95% on age-specific bilirubin nomograms or increases ≥5 mg/dL/day or >0.2 mg/dL/hour.[8] Based on the mechanism of bilirubin elevation, the etiology of unconjugated hyperbilirubinemia can be subdivided into the following 3 categories: increased bilirubin production, decreased bilirubin clearance, and miscellaneous."
+       ]
+      }
+     ],
+     "id": "neonatal-jaundice:10"
+    },
+    {
+     "name": "Haemolytic disease from blood group incompatibility",
+     "features_of_alternative": "Antibodies from the mother cross the placenta and break down the baby's red cells, causing unconjugated jaundice.",
+     "distinguishing": "Maternal and baby blood groups and a direct antiglobulin test help, although the test has low sensitivity for severe jaundice.",
+     "basis": "synthesis",
+     "sources": [
+      {
+       "ref_id": "SP-NBK532930",
+       "locator": "Etiology",
+       "version": "last update 2024-02-12",
+       "published": null,
+       "updated": "2024-02-12",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "SP-NBK532930",
+       "locator": "Evaluation",
+       "version": "last update 2024-02-12",
+       "published": null,
+       "updated": "2024-02-12",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK532930/",
+       "supporting_sentences": [
+        "In HDN from ABO incompatibility, preformed maternal anti-A and anti-B antibodies of the immunoglobulin G (IgG) subclass cross the placenta and cause hemolysis and UHB in newborns with blood types A, B, or AB."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK532930/",
+       "supporting_sentences": [
+        "Although the direct antiglobulin test (DAT) aids diagnosis, the sensitivity and positive predictive value for severe UHB are low.[9] ABO incompatibility between mother and fetus exists in about 15% of pregnancies, but HDN occurs in only about 4% of newborns with ABO incompatibility.[10]"
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK532930/",
+       "supporting_sentences": [
+        "Recommended studies to identify a hemolytic disease etiology of unconjugated hyperbilirubinemia include maternal and neonatal blood types, a direct antibody test (DAT), complete blood cell (CBC), reticulocyte count, blood smear, and G6PD testing."
+       ]
+      }
+     ],
+     "id": "neonatal-jaundice:11"
+    },
+    {
+     "name": "G6PD deficiency",
+     "features_of_alternative": "An X-linked red cell enzyme defect; oxidant stress such as illness, drugs or fava beans causes haemolysis and jaundice.",
+     "distinguishing": "Haemolysis after an oxidant exposure suggests it; G6PD testing is among the recommended studies.",
+     "basis": "synthesis",
+     "sources": [
+      {
+       "ref_id": "SP-NBK532930",
+       "locator": "Etiology",
+       "version": "last update 2024-02-12",
+       "published": null,
+       "updated": "2024-02-12",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "SP-NBK532930",
+       "locator": "Evaluation",
+       "version": "last update 2024-02-12",
+       "published": null,
+       "updated": "2024-02-12",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK532930/",
+       "supporting_sentences": [
+        "Glucose-6 phosphatase dehydrogenase (G6PD) deficiency is the most common RBC enzyme defect, transmitted as an X-linked recessive trait."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK532930/",
+       "supporting_sentences": [
+        "When exposed to oxidant stressors like illness, certain medications, dyes, and foods such as fava beans, G6PD deficient RBCs are hemolyzed, causing anemia and hyperbilirubinemia."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK532930/",
+       "supporting_sentences": [
+        "Recommended studies to identify a hemolytic disease etiology of unconjugated hyperbilirubinemia include maternal and neonatal blood types, a direct antibody test (DAT), complete blood cell (CBC), reticulocyte count, blood smear, and G6PD testing."
+       ]
+      }
+     ],
+     "id": "neonatal-jaundice:12"
+    },
+    {
+     "name": "Biliary atresia and other cholestasis",
+     "features_of_alternative": "Conjugated jaundice, much less common; biliary atresia is the most frequently identified cause.",
+     "distinguishing": "A raised conjugated bilirubin, or pale stools and dark urine, separates cholestasis from the common unconjugated types.",
+     "basis": "synthesis",
+     "sources": [
+      {
+       "ref_id": "SP-NBK532930",
+       "locator": "Epidemiology",
+       "version": "last update 2024-02-12",
+       "published": null,
+       "updated": "2024-02-12",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "SP-NBK532930",
+       "locator": "History and Physical",
+       "version": "last update 2024-02-12",
+       "published": null,
+       "updated": "2024-02-12",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "CG98",
+       "locator": "1.1.1",
+       "version": "CG98",
+       "published": "2010-05-19",
+       "updated": "2023-10-31",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK532930/",
+       "supporting_sentences": [
+        "Conjugated hyperbilirubinemia is much less common than UHB, with an incidence of around 1 in 2500 term infants.[72] The most frequently identified cause of cholestatic jaundice in the neonatal period is biliary atresia, accounting for an estimated 25% to 40% of all cases, followed by infections and PN-induced cholestasis.[35][73] Approximately 60% to 70% of patients with BA will require liver transplantation in childhood, remaining the most common indication for a pediatric liver transplant.[74]"
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK532930/",
+       "supporting_sentences": [
+        "Stool and urine color may provide a clue about the type of jaundice."
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/cg98/chapter/Recommendations",
+       "supporting_sentences": [
+        "the importance of checking the baby's nappies for dark urine or pale chalky stools"
+       ]
+      }
+     ],
+     "id": "neonatal-jaundice:13"
+    },
+    {
+     "name": "Carotenaemia",
+     "features_of_alternative": "Yellow skin from high carotene intake in older infants and children, without yellow sclerae or mucosa; not present at birth.",
+     "distinguishing": "White sclerae and mucosa point to carotene rather than bilirubin.",
+     "basis": "synthesis",
+     "sources": [
+      {
+       "ref_id": "SP-NBK532930",
+       "locator": "Differential Diagnosis",
+       "version": "last update 2024-02-12",
+       "published": null,
+       "updated": "2024-02-12",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK532930/",
+       "supporting_sentences": [
+        "High carotene levels may cause yellowish skin that mimics jaundice in older infants and children who are ingesting diets of breast milk or foods high in beta-carotene.[112][38] However, with carotenemia, the sclera or mucosa are not involved, and neonates are not born with this benign condition."
+       ]
+      }
+     ],
+     "id": "neonatal-jaundice:14"
+    }
+   ],
+   "investigations": [
+    {
+     "name": "G6PD assay",
+     "link": {
+      "index_6a": 10,
+      "inv_id": "INV:g6pd-assay",
+      "condition_match_6a": [
+       "Neonatal jaundice"
+      ]
+     },
+     "role": "G6PD testing",
+     "diagnosis_basis": "Diagnosis basis: G6PD testing is among the studies recommended to find a haemolytic cause of unconjugated jaundice.",
+     "status": "linked",
+     "gap_reason": null,
+     "findings_6a": [
+      {
+       "condition": "Neonatal jaundice",
+       "findings": [
+        "Well established risk factor; severe cases can cause kernicterus",
+        "What it means: in newborns, G6PD deficiency increases the risk of severe hyperbilirubinaemia and kernicterus [G6SP]",
+        "Diagnosis basis: management follows hour-specific bilirubin thresholds [G6SP]",
+        "Why it happens: common polymorphic G6PD variants (class B) all carry a risk of severe neonatal jaundice and of acute haemolysis triggered by fava beans or drugs [WG6]"
+       ],
+       "criteria_variants": [
+        {
+         "group": "No criterion found",
+         "criterion": "No numeric or formal criterion taken from the passages read. This does not show that none exists; needs a further source."
+        }
+       ],
+       "sources_6a": [
+        {
+         "ref": "G6SP",
+         "title": "StatPearls, G6PD deficiency",
+         "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK470315/",
+         "accessed": "2026-12-25",
+         "published": null,
+         "updated": "2025-11-30",
+         "date_basis": "page text"
+        },
+        {
+         "ref": "SCV",
+         "title": "Safer Care Victoria, G6PD deficiency in neonates",
+         "url": "https://www.safercare.vic.gov.au/best-practice-improvement/clinical-guidance/neonatal/glucose-6-phosphate-dehydrogenase-g6pd-deficiency-in-neonates",
+         "accessed": "2026-12-25",
+         "published": "2013-10",
+         "updated": null,
+         "date_basis": "page text"
+        },
+        {
+         "ref": "WG6",
+         "title": "Luzzatto et al, New WHO classification of G6PD variants, Bull WHO 102:615 (2024)",
+         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11276151/",
+         "accessed": "2026-12-25",
+         "published": "2024-06-10",
+         "updated": null,
+         "date_basis": "page text"
+        }
+       ],
+       "evidence_6a": [
+        {
+         "line": "Diagnosis basis: management follows hour-specific bilirubin thresholds [G6SP]",
+         "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK470315/",
+         "supporting_sentences": [
+          "Management should follow hour-specific thresholds outlined in the American Academy of Pediatrics (AAP) hyperbilirubinemia guideline."
+         ]
+        },
+        {
+         "line": "Why it happens: common polymorphic G6PD variants (class B) all carry a risk of severe neonatal jaundice and of acute haemolysis triggered by fava beans or drugs [WG6]",
+         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11276151/",
+         "supporting_sentences": [
+          "The main modification is the merger of variants formerly in class II and in class III into a single class B that comprises all the common polymorphic G6PD variants, all of which entail the risk of severe neonatal jaundice and of acute haemolytic anaemia triggered by fava beans or drugs."
+         ]
+        },
+        {
+         "line": "What it means: in newborns, G6PD deficiency increases the risk of severe hyperbilirubinaemia and kernicterus [G6SP]",
+         "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK470315/",
+         "supporting_sentences": [
+          "In newborns, G6PD deficiency increases the risk of severe hyperbilirubinemia and kernicterus, while older patients may experience episodic hemolysis with symptoms including jaundice, fatigue, and dark urine."
+         ]
+        }
+       ]
+      }
+     ],
+     "sources": [
+      {
+       "ref_id": "SP-NBK532930",
+       "locator": "Evaluation",
+       "version": "last update 2024-02-12",
+       "published": null,
+       "updated": "2024-02-12",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK532930/",
+       "supporting_sentences": [
+        "Recommended studies to identify a hemolytic disease etiology of unconjugated hyperbilirubinemia include maternal and neonatal blood types, a direct antibody test (DAT), complete blood cell (CBC), reticulocyte count, blood smear, and G6PD testing."
+       ]
+      }
+     ],
+     "id": "neonatal-jaundice:15"
+    },
+    {
+     "name": "Bilirubin (serum or transcutaneous)",
+     "link": {
+      "index_6a": 24,
+      "inv_id": null,
+      "condition_match_6a": []
+     },
+     "role": "Bilirubin measurement",
+     "diagnosis_basis": "Diagnosis basis: do not rely on looking alone; use serum bilirubin in the first 24 hours or below 35 weeks, and otherwise a transcutaneous meter, confirming high readings in serum.",
+     "status": "gap",
+     "gap_reason": "The 6A entry has no findings for this condition. It has liver disease entries only.",
+     "findings_6a": [],
+     "sources": [
+      {
+       "ref_id": "CG98",
+       "locator": "1.2.6",
+       "version": "CG98",
+       "published": "2010-05-19",
+       "updated": "2023-10-31",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "CG98",
+       "locator": "1.2.15",
+       "version": "CG98",
+       "published": "2010-05-19",
+       "updated": "2023-10-31",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "CG98",
+       "locator": "1.2.16",
+       "version": "CG98",
+       "published": "2010-05-19",
+       "updated": "2023-10-31",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/cg98/chapter/Recommendations",
+       "supporting_sentences": [
+        "Do not rely on visual inspection alone to estimate the bilirubin level in a baby with suspected jaundice."
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/cg98/chapter/Recommendations",
+       "supporting_sentences": [
+        "Use serum bilirubin measurement for babies:"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/cg98/chapter/Recommendations",
+       "supporting_sentences": [
+        "in the first 24 hours of life or"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/cg98/chapter/Recommendations",
+       "supporting_sentences": [
+        "who have a gestational age of less than 35 weeks."
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/cg98/chapter/Recommendations",
+       "supporting_sentences": [
+        "use a transcutaneous bilirubinometer to measure the bilirubin level"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/cg98/chapter/Recommendations",
+       "supporting_sentences": [
+        "if a transcutaneous bilirubinometer measurement indicates a bilirubin level greater than 250 micromol/litre, measure the serum bilirubin to check the result"
+       ]
+      }
+     ],
+     "id": "neonatal-jaundice:16"
+    },
+    {
+     "name": "Direct and indirect antiglobulin (Coombs) tests",
+     "link": {
+      "index_6a": 8,
+      "inv_id": null,
+      "condition_match_6a": []
+     },
+     "role": "Immune haemolysis",
+     "diagnosis_basis": "A direct antiglobulin test aids the diagnosis of blood group incompatibility; do not use cord blood testing to predict significant jaundice.",
+     "status": "gap",
+     "gap_reason": "The 6A entry has no findings for this condition. It has anaemia entries only.",
+     "findings_6a": [],
+     "sources": [
+      {
+       "ref_id": "SP-NBK532930",
+       "locator": "Etiology",
+       "version": "last update 2024-02-12",
+       "published": null,
+       "updated": "2024-02-12",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "CG98",
+       "locator": "1.2.8",
+       "version": "CG98",
+       "published": "2010-05-19",
+       "updated": "2023-10-31",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK532930/",
+       "supporting_sentences": [
+        "Although the direct antiglobulin test (DAT) aids diagnosis, the sensitivity and positive predictive value for severe UHB are low.[9] ABO incompatibility between mother and fetus exists in about 15% of pregnancies, but HDN occurs in only about 4% of newborns with ABO incompatibility.[10]"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/cg98/chapter/Recommendations",
+       "supporting_sentences": [
+        "umbilical cord blood direct antiglobulin test (DAT) (Coombs' test)."
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/cg98/chapter/Recommendations",
+       "supporting_sentences": [
+        "Do not use any of the following to predict significant hyperbilirubinaemia:"
+       ]
+      }
+     ],
+     "id": "neonatal-jaundice:17"
+    },
+    {
+     "name": "Full blood count with differential",
+     "link": {
+      "index_6a": 1,
+      "inv_id": null,
+      "condition_match_6a": []
+     },
+     "role": "Blood count and film",
+     "diagnosis_basis": "A full blood count, reticulocyte count and blood film are among the studies recommended to identify haemolysis.",
+     "status": "gap",
+     "gap_reason": "The 6A entry has no findings for this condition.",
+     "findings_6a": [],
+     "sources": [
+      {
+       "ref_id": "SP-NBK532930",
+       "locator": "Evaluation",
+       "version": "last update 2024-02-12",
+       "published": null,
+       "updated": "2024-02-12",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK532930/",
+       "supporting_sentences": [
+        "Recommended studies to identify a hemolytic disease etiology of unconjugated hyperbilirubinemia include maternal and neonatal blood types, a direct antibody test (DAT), complete blood cell (CBC), reticulocyte count, blood smear, and G6PD testing."
+       ]
+      }
+     ],
+     "id": "neonatal-jaundice:18"
+    }
+   ],
+   "clinical_scores": [],
+   "treatment": {
+    "drugs": [],
+    "procedures": [
+     {
+      "name": "Phototherapy",
+      "explanation": "Use phototherapy (LED, fibreoptic or fluorescent light) for significant jaundice according to the threshold table and graphs; do not use sunlight as treatment.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "CG98",
+        "locator": "1.4.8",
+        "version": "CG98",
+        "published": "2010-05-19",
+        "updated": "2023-10-31",
+        "checked": "2026-12-26"
+       },
+       {
+        "ref_id": "CG98",
+        "locator": "1.4.7",
+        "version": "CG98",
+        "published": "2010-05-19",
+        "updated": "2023-10-31",
+        "checked": "2026-12-26"
+       }
+      ],
+      "review_status": "needs-review",
+      "evidence": [
+       {
+        "url": "https://www.nice.org.uk/guidance/cg98/chapter/Recommendations",
+        "supporting_sentences": [
+         "This can be delivered using light-emitting diode [LED], fibreoptic or fluorescent lamps, tubes or bulbs) to treat significant hyperbilirubinaemia (see the threshold table and the treatment threshold graphs) in babies."
+        ]
+       },
+       {
+        "url": "https://www.nice.org.uk/guidance/cg98/chapter/Recommendations",
+        "supporting_sentences": [
+         "Do not use sunlight as treatment for hyperbilirubinaemia."
+        ]
+       }
+      ],
+      "id": "neonatal-jaundice:25"
+     },
+     {
+      "name": "Intensified phototherapy",
+      "explanation": "Consider it when bilirubin is rising fast, is close to the exchange transfusion threshold after 72 hours, or does not fall within 6 hours of starting.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "CG98",
+        "locator": "1.4.9",
+        "version": "CG98",
+        "published": "2010-05-19",
+        "updated": "2023-10-31",
+        "checked": "2026-12-26"
+       }
+      ],
+      "review_status": "needs-review",
+      "evidence": [
+       {
+        "url": "https://www.nice.org.uk/guidance/cg98/chapter/Recommendations",
+        "supporting_sentences": [
+         "Consider intensified phototherapy (phototherapy that is given with an increased level of irradiance with an appropriate spectrum."
+        ]
+       },
+       {
+        "url": "https://www.nice.org.uk/guidance/cg98/chapter/Recommendations",
+        "supporting_sentences": [
+         "the serum bilirubin level is rising rapidly (more than 8.5 micromol/litre per hour)"
+        ]
+       },
+       {
+        "url": "https://www.nice.org.uk/guidance/cg98/chapter/Recommendations",
+        "supporting_sentences": [
+         "the serum bilirubin is at a level within 50 micromol/litre below the threshold for which exchange transfusion is indicated after 72 hours or more since birth (see threshold table and the treatment threshold graphs)"
+        ]
+       },
+       {
+        "url": "https://www.nice.org.uk/guidance/cg98/chapter/Recommendations",
+        "supporting_sentences": [
+         "the bilirubin level fails to respond to initial phototherapy (that is, the level of serum bilirubin continues to rise, or does not fall, within 6 hours of starting phototherapy)."
+        ]
+       }
+      ],
+      "id": "neonatal-jaundice:26"
+     }
+    ],
+    "supportive": [
+     {
+      "name": "Measure urgently by age",
+      "explanation": "Measure serum bilirubin within 2 hours if jaundice appears in the first 24 hours, and within 6 hours for older babies; read the level against age in hours.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "CG98",
+        "locator": "1.2.10",
+        "version": "CG98",
+        "published": "2010-05-19",
+        "updated": "2023-10-31",
+        "checked": "2026-12-26"
+       },
+       {
+        "ref_id": "CG98",
+        "locator": "1.2.14",
+        "version": "CG98",
+        "published": "2010-05-19",
+        "updated": "2023-10-31",
+        "checked": "2026-12-26"
+       },
+       {
+        "ref_id": "CG98",
+        "locator": "1.2.13",
+        "version": "CG98",
+        "published": "2010-05-19",
+        "updated": "2023-10-31",
+        "checked": "2026-12-26"
+       }
+      ],
+      "review_status": "needs-review",
+      "evidence": [
+       {
+        "url": "https://www.nice.org.uk/guidance/cg98/chapter/Recommendations",
+        "supporting_sentences": [
+         "In all babies with suspected or obvious jaundice in the first 24 hours of life, measure and record the serum bilirubin level urgently (within 2 hours)."
+        ]
+       },
+       {
+        "url": "https://www.nice.org.uk/guidance/cg98/chapter/Recommendations",
+        "supporting_sentences": [
+         "Measure and record the bilirubin level urgently (within 6 hours) in all babies more than 24 hours old with suspected or obvious jaundice."
+        ]
+       },
+       {
+        "url": "https://www.nice.org.uk/guidance/cg98/chapter/Recommendations",
+        "supporting_sentences": [
+         "Interpret bilirubin levels according to the baby's postnatal age in hours and manage hyperbilirubinaemia according to the threshold table and the treatment threshold graphs."
+        ]
+       }
+      ],
+      "id": "neonatal-jaundice:27"
+     },
+     {
+      "name": "Care during phototherapy",
+      "explanation": "Nurse the baby supine with maximum skin exposure, protect the eyes, watch temperature and hydration, and allow short feeding breaks unless therapy is intensified.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "CG98",
+        "locator": "1.4.12",
+        "version": "CG98",
+        "published": "2010-05-19",
+        "updated": "2023-10-31",
+        "checked": "2026-12-26"
+       },
+       {
+        "ref_id": "CG98",
+        "locator": "1.4.13",
+        "version": "CG98",
+        "published": "2010-05-19",
+        "updated": "2023-10-31",
+        "checked": "2026-12-26"
+       },
+       {
+        "ref_id": "CG98",
+        "locator": "1.4.15",
+        "version": "CG98",
+        "published": "2010-05-19",
+        "updated": "2023-10-31",
+        "checked": "2026-12-26"
+       }
+      ],
+      "review_status": "needs-review",
+      "evidence": [
+       {
+        "url": "https://www.nice.org.uk/guidance/cg98/chapter/Recommendations",
+        "supporting_sentences": [
+         "place the baby in a supine position unless other clinical conditions prevent this"
+        ]
+       },
+       {
+        "url": "https://www.nice.org.uk/guidance/cg98/chapter/Recommendations",
+        "supporting_sentences": [
+         "ensure treatment is applied to the maximum area of skin"
+        ]
+       },
+       {
+        "url": "https://www.nice.org.uk/guidance/cg98/chapter/Recommendations",
+        "supporting_sentences": [
+         "monitor hydration by daily weighing of the baby and assessing wet nappies"
+        ]
+       },
+       {
+        "url": "https://www.nice.org.uk/guidance/cg98/chapter/Recommendations",
+        "supporting_sentences": [
+         "Give the baby eye protection and routine eye care during phototherapy."
+        ]
+       },
+       {
+        "url": "https://www.nice.org.uk/guidance/cg98/chapter/Recommendations",
+        "supporting_sentences": [
+         "using clinical judgement, encourage short breaks (of up to 30 minutes) for breastfeeding, nappy changing and cuddles"
+        ]
+       }
+      ],
+      "id": "neonatal-jaundice:28"
+     },
+     {
+      "name": "Feeding support",
+      "explanation": "Encourage frequent breastfeeding, waking the baby if needed, and give lactation support; on phototherapy give no extra fluids to breastfed babies, though additional feeds may be indicated, using expressed milk first.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "CG98",
+        "locator": "1.3.2",
+        "version": "CG98",
+        "published": "2010-05-19",
+        "updated": "2023-10-31",
+        "checked": "2026-12-26"
+       },
+       {
+        "ref_id": "CG98",
+        "locator": "1.3.3",
+        "version": "CG98",
+        "published": "2010-05-19",
+        "updated": "2023-10-31",
+        "checked": "2026-12-26"
+       },
+       {
+        "ref_id": "CG98",
+        "locator": "1.4.15",
+        "version": "CG98",
+        "published": "2010-05-19",
+        "updated": "2023-10-31",
+        "checked": "2026-12-26"
+       }
+      ],
+      "review_status": "needs-review",
+      "evidence": [
+       {
+        "url": "https://www.nice.org.uk/guidance/cg98/chapter/Recommendations",
+        "supporting_sentences": [
+         "Encourage mothers of breastfed babies with jaundice to breastfeed frequently, and to wake the baby for feeds if necessary."
+        ]
+       },
+       {
+        "url": "https://www.nice.org.uk/guidance/cg98/chapter/Recommendations",
+        "supporting_sentences": [
+         "Provide lactation/feeding support to breastfeeding mothers whose baby is visibly jaundiced."
+        ]
+       },
+       {
+        "url": "https://www.nice.org.uk/guidance/cg98/chapter/Recommendations",
+        "supporting_sentences": [
+         "do not give additional fluids to babies who are breastfed."
+        ]
+       },
+       {
+        "url": "https://www.nice.org.uk/guidance/cg98/chapter/Recommendations",
+        "supporting_sentences": [
+         "Maternal expressed milk is the additional feed of choice if available, and when additional feeds are indicated."
+        ]
+       }
+      ],
+      "id": "neonatal-jaundice:29"
+     }
+    ]
+   },
+   "complications": [
+    {
+     "name": "Acute and chronic bilirubin encephalopathy",
+     "explanation": "Severe unconjugated jaundice can cause acute encephalopathy and lasting kernicterus; kernicterus has been reported without markedly raised levels.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "SP-NBK532930",
+       "locator": "Epidemiology",
+       "version": "last update 2024-02-12",
+       "published": null,
+       "updated": "2024-02-12",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "SP-NBK532930",
+       "locator": "Staging",
+       "version": "last update 2024-02-12",
+       "published": null,
+       "updated": "2024-02-12",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK532930/",
+       "supporting_sentences": [
+        "Acute bilirubin encephalopathy occurs at a rate of approximately 1 in 10,000 live births, and the incidence of chronic bilirubin encephalopathy is comparitively lower, estimated at 1 in 50,000 to 100,000 live births.[70] However, developing nations report higher rates of kernicterus, a permanent neurologic condition.[71]"
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK532930/",
+       "supporting_sentences": [
+        "The level at which unconjugated bilirubin becomes neurotoxic is unclear, and kernicterus has been reported in infants without markedly elevated bilirubin levels on autopsy."
+       ]
+      }
+     ],
+     "id": "neonatal-jaundice:19"
+    }
+   ],
+   "prognosis_follow_up": [
+    {
+     "name": "After stopping phototherapy",
+     "explanation": "Stop once bilirubin is well below the threshold, then repeat serum bilirubin 12 to 18 hours later to check for rebound.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "CG98",
+       "locator": "1.4.5",
+       "version": "CG98",
+       "published": "2010-05-19",
+       "updated": "2023-10-31",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "CG98",
+       "locator": "1.4.6",
+       "version": "CG98",
+       "published": "2010-05-19",
+       "updated": "2023-10-31",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/cg98/chapter/Recommendations",
+       "supporting_sentences": [
+        "Stop phototherapy once serum bilirubin has fallen to a level at least 50 micromol/litre below the phototherapy threshold (see threshold table and the treatment threshold graphs)."
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/cg98/chapter/Recommendations",
+       "supporting_sentences": [
+        "Check for rebound of significant hyperbilirubinaemia with a repeat serum bilirubin measurement 12–18 hours after stopping phototherapy."
+       ]
+      }
+     ],
+     "id": "neonatal-jaundice:20"
+    },
+    {
+     "name": "Repeat measurement below threshold",
+     "explanation": "In a well baby of 38 weeks or more, over 24 hours old and near but below the threshold, repeat within 18 hours with risk factors and 24 hours without.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "CG98",
+       "locator": "1.4.1",
+       "version": "CG98",
+       "published": "2010-05-19",
+       "updated": "2023-10-31",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/cg98/chapter/Recommendations",
+       "supporting_sentences": [
+        "In babies who are clinically well, have a gestational age of 38 weeks or more and are more than 24 hours old, and who have a bilirubin level that is below the phototherapy threshold but within 50 micromol/litre of the threshold (see the threshold table and the treatment threshold graphs), repeat bilirubin measurement as follows:"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/cg98/chapter/Recommendations",
+       "supporting_sentences": [
+        "within 18 hours for babies with risk factors for neonatal jaundice (those with a sibling who had neonatal jaundice that needed phototherapy or a mother who intends to exclusively breastfeed)"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/cg98/chapter/Recommendations",
+       "supporting_sentences": [
+        "within 24 hours for babies without risk factors."
+       ]
+      }
+     ],
+     "id": "neonatal-jaundice:21"
+    },
+    {
+     "name": "Information for parents",
+     "explanation": "Tell parents that neonatal jaundice is common and usually harmless, how to check for it, and to seek urgent advice for jaundice in the first 24 hours.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "CG98",
+       "locator": "1.1.1",
+       "version": "CG98",
+       "published": "2010-05-19",
+       "updated": "2023-10-31",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/cg98/chapter/Recommendations",
+       "supporting_sentences": [
+        "the fact that neonatal jaundice is common, and reassurance that it is usually transient and harmless"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/cg98/chapter/Recommendations",
+       "supporting_sentences": [
+        "how to check the baby for jaundice"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/cg98/chapter/Recommendations",
+       "supporting_sentences": [
+        "the importance of recognising jaundice in the first 24 hours and of seeking urgent medical advice"
+       ]
+      }
+     ],
+     "id": "neonatal-jaundice:22"
+    },
+    {
+     "name": "Prolonged jaundice",
+     "explanation": "Investigate jaundice lasting more than 14 days from 37 weeks of gestation, or more than 21 days below 37 weeks: stool and urine colour, conjugated bilirubin, blood count, groups and antiglobulin test, and metabolic screening.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "CG98",
+       "locator": "1.7.1",
+       "version": "CG98",
+       "published": "2010-05-19",
+       "updated": "2023-10-31",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/cg98/chapter/Recommendations",
+       "supporting_sentences": [
+        "In babies with a gestational age of 37 weeks or more with jaundice lasting more than 14 days, and in babies with a gestational age of less than 37 weeks and jaundice lasting more than 21 days:"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/cg98/chapter/Recommendations",
+       "supporting_sentences": [
+        "look for pale chalky stools and/or dark urine that stains the nappy"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/cg98/chapter/Recommendations",
+       "supporting_sentences": [
+        "measure the conjugated bilirubin"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/cg98/chapter/Recommendations",
+       "supporting_sentences": [
+        "carry out a full blood count"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/cg98/chapter/Recommendations",
+       "supporting_sentences": [
+        "carry out a blood group determination (mother and baby) and DAT (Coombs' test)."
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/cg98/chapter/Recommendations",
+       "supporting_sentences": [
+        "consider a urine culture if there is clinical suspicion of a urinary tract infection"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/cg98/chapter/Recommendations",
+       "supporting_sentences": [
+        "ensure that routine metabolic screening (including screening for congenital hypothyroidism) has been performed."
+       ]
+      }
+     ],
+     "id": "neonatal-jaundice:23"
+    },
+    {
+     "name": "Raised conjugated bilirubin",
+     "explanation": "A conjugated bilirubin above the NICE limit may indicate serious liver disease and needs expert advice.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "CG98",
+       "locator": "1.7.2",
+       "version": "CG98",
+       "published": "2010-05-19",
+       "updated": "2023-10-31",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/cg98/chapter/Recommendations",
+       "supporting_sentences": [
+        "Follow expert advice about care for babies with a conjugated bilirubin level greater than 25 micromol/litre because this may indicate serious liver disease."
+       ]
+      }
+     ],
+     "id": "neonatal-jaundice:24"
+    }
+   ],
+   "gaps": [
+    "CG98 threshold table and treatment graphs are not itemised: use the guideline for any treatment decision.",
+    "No 6A findings for this condition on bilirubin, full blood count, antiglobulin test or blood culture.",
+    "Exchange transfusion and intravenous immunoglobulin recommendations are not itemised.",
+    "Conjugated jaundice work-up and treatment are only partly covered (StatPearls); no dedicated guideline was read.",
+    "EXP6 neonatal hyperbilirubinaemia app record was not mapped; which record is canonical is not decided."
+   ]
+  }
+ ]
+}

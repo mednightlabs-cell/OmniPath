@@ -1,0 +1,1945 @@
+{
+ "schema_version": 1,
+ "graph_schema": "6B-pilot-1",
+ "review_status": "needs-review",
+ "entries": [
+  {
+   "id": "COND:ectopic-pregnancy",
+   "name": "Ectopic pregnancy",
+   "specialty": "Obstetrics and Gynaecology",
+   "population": "Women and people who can be pregnant, early pregnancy",
+   "scope": "Mainly tubal ectopic pregnancy, as covered by NICE NG126. Non-tubal sites are not covered.",
+   "app_condition_ids": [
+    "Gyn31"
+   ],
+   "review_status": "needs-review",
+   "references": [
+    {
+     "ref_id": "CKS-ECT",
+     "title": "Ectopic pregnancy: what is the prognosis?",
+     "publisher": "NICE CKS",
+     "version": "revision of June 2026",
+     "published": null,
+     "updated": "2026-06",
+     "url": "https://cks.nice.org.uk/topics/ectopic-pregnancy/background-information/prognosis/",
+     "accessed": "2026-12-25"
+    },
+    {
+     "ref_id": "NG126",
+     "title": "Ectopic pregnancy and miscarriage: diagnosis and initial management",
+     "publisher": "NICE",
+     "version": "NG126",
+     "published": "2019-04-17",
+     "updated": "2026-06-17",
+     "url": "https://www.nice.org.uk/guidance/ng126/resources/ectopic-pregnancy-and-miscarriage-diagnosis-and-initial-management-pdf-66141662244037",
+     "accessed": "2026-12-25"
+    },
+    {
+     "ref_id": "pmcHCL",
+     "title": "Hemorrhagic corpus luteum: Clinical management update",
+     "publisher": "Turkish Journal of Obstetrics and Gynecology (PMC7731611)",
+     "version": "17(4):300-309",
+     "published": "2020-12-10",
+     "updated": null,
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7731611/",
+     "accessed": "2026-12-26"
+    },
+    {
+     "ref_id": "spAPP",
+     "title": "Appendicitis",
+     "publisher": "StatPearls (NCBI Bookshelf)",
+     "version": "last update 2024-02-12",
+     "published": null,
+     "updated": "2024-02-12",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK493193/",
+     "accessed": "2026-12-25"
+    },
+    {
+     "ref_id": "spCYS",
+     "title": "Acute Cystitis",
+     "publisher": "StatPearls (NCBI Bookshelf)",
+     "version": "last update 2025-11-28",
+     "published": null,
+     "updated": "2025-11-28",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK459322/",
+     "accessed": "2026-12-26"
+    },
+    {
+     "ref_id": "spECT",
+     "title": "Ectopic Pregnancy",
+     "publisher": "StatPearls (NCBI Bookshelf)",
+     "version": "last update 2025-03-27",
+     "published": null,
+     "updated": "2025-03-27",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK539860/",
+     "accessed": "2026-12-25"
+    },
+    {
+     "ref_id": "spINC",
+     "title": "Incomplete Miscarriage",
+     "publisher": "StatPearls (NCBI Bookshelf)",
+     "version": "last update 2024-02-12",
+     "published": null,
+     "updated": "2024-02-12",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK559071/",
+     "accessed": "2026-12-26"
+    },
+    {
+     "ref_id": "spMISC",
+     "title": "Threatened Miscarriage",
+     "publisher": "StatPearls (NCBI Bookshelf)",
+     "version": "last update 2024-02-12",
+     "published": null,
+     "updated": "2024-02-12",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK430747/",
+     "accessed": "2026-12-25"
+    },
+    {
+     "ref_id": "spOC",
+     "title": "Ovarian Cyst",
+     "publisher": "StatPearls (NCBI Bookshelf)",
+     "version": "last update 2023-06-05",
+     "published": null,
+     "updated": "2023-06-05",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK560541/",
+     "accessed": "2026-12-26"
+    },
+    {
+     "ref_id": "spPAPP",
+     "title": "Pediatric Appendicitis",
+     "publisher": "StatPearls (NCBI Bookshelf)",
+     "version": "last update 2025-06-17",
+     "published": null,
+     "updated": "2025-06-17",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK441864/",
+     "accessed": "2026-12-25"
+    },
+    {
+     "ref_id": "spPID",
+     "title": "Pelvic Inflammatory Disease",
+     "publisher": "StatPearls (NCBI Bookshelf)",
+     "version": "last update 2025-06-02",
+     "published": null,
+     "updated": "2025-06-02",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK499959/",
+     "accessed": "2026-12-25"
+    },
+    {
+     "ref_id": "spRENAL",
+     "title": "Ureterolithiasis",
+     "publisher": "StatPearls (NCBI Bookshelf)",
+     "version": "last update 2024-04-20",
+     "published": null,
+     "updated": "2024-04-20",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK560674/",
+     "accessed": "2026-12-25"
+    },
+    {
+     "ref_id": "spTORS",
+     "title": "Ovarian Torsion",
+     "publisher": "StatPearls (NCBI Bookshelf)",
+     "version": "last update 2023-07-17",
+     "published": null,
+     "updated": "2023-07-17",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK560675/",
+     "accessed": "2026-12-25"
+    },
+    {
+     "ref_id": "spVGE",
+     "title": "Viral Gastroenteritis",
+     "publisher": "StatPearls (NCBI Bookshelf)",
+     "version": "last update 2025-05-04",
+     "published": null,
+     "updated": "2025-05-04",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK518995/",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "causes": [
+    {
+     "name": "Previous ectopic pregnancy",
+     "explanation": "Risk rises with the number of previous ectopic pregnancies: 10% after one and more than 25% after two or more.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "spECT",
+       "locator": "Risk Factors",
+       "version": "last update 2025-03-27",
+       "published": null,
+       "updated": "2025-03-27",
+       "checked": "2026-12-25"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "ectopic-pregnancy:01",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK539860/",
+       "supporting_sentences": [
+        "- Prior ectopic pregnancy: Risk increases with previous ectopic pregnancies (10% after 1, >25% after 2 or more)"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Tubal damage",
+     "explanation": "Fallopian tube damage from infection (gonorrhoea, chlamydia), prior pelvic or tubal surgery including sterilisation, or endometriosis. Most ectopic pregnancies are tubal and commonly linked to underlying tubal abnormalities.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "spECT",
+       "locator": "Etiology",
+       "version": "last update 2025-03-27",
+       "published": null,
+       "updated": "2025-03-27",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "spECT",
+       "locator": "Introduction",
+       "version": "last update 2025-03-27",
+       "published": null,
+       "updated": "2025-03-27",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "ectopic-pregnancy:02",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK539860/",
+       "supporting_sentences": [
+        "Fallopian tube damage: Due to infections (gonorrhea, chlamydia), prior pelvic or tubal surgery, or endometriosis",
+        "[1] Most ectopic pregnancies (approximately 97%) occur within the fallopian tube, commonly linked to underlying fallopian tube abnormalities."
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Infertility and assisted reproduction",
+     "explanation": "Risk is higher with more embryos transferred, with fresh rather than frozen transfers, and with day 3 (cleavage-stage) transfers.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "spECT",
+       "locator": "Risk Factors",
+       "version": "last update 2025-03-27",
+       "published": null,
+       "updated": "2025-03-27",
+       "checked": "2026-12-25"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "ectopic-pregnancy:03",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK539860/",
+       "supporting_sentences": [
+        "- Infertility and assisted reproductive technology: Higher risk with increased embryo transfers, fresh (versus frozen) transfers, and cleavage-stage (Day 3) transfers"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "No risk factor",
+     "explanation": "About a third of women with ectopic pregnancy have none, so absence of risk factors never excludes it.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "NG126",
+       "locator": "1.4.8",
+       "version": "NG126",
+       "published": "2019-04-17",
+       "updated": "2026-06-17",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "ectopic-pregnancy:04",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng126/resources/ectopic-pregnancy-and-miscarriage-diagnosis-and-initial-management-pdf-66141662244037",
+       "supporting_sentences": [
+        "Exclude the possibility of ectopic pregnancy, even in the absence of risk factors (such as previous ectopic pregnancy), because about a third of women with an ectopic pregnancy will have no known risk factors. [2012]"
+       ]
+      }
+     ]
+    }
+   ],
+   "presentation": [
+    {
+     "name": "Common symptoms",
+     "explanation": "Abdominal or pelvic pain, missed period, vaginal bleeding with or without clots.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "NG126",
+       "locator": "1.4.3",
+       "version": "NG126",
+       "published": "2019-04-17",
+       "updated": "2026-06-17",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "ectopic-pregnancy:05",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng126/resources/ectopic-pregnancy-and-miscarriage-diagnosis-and-initial-management-pdf-66141662244037",
+       "supporting_sentences": [
+        "－ abdominal or pelvic pain",
+        "－ amenorrhoea or missed period",
+        "－ vaginal bleeding with or without clots"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Other symptoms",
+     "explanation": "Breast tenderness, gastrointestinal or urinary symptoms, dizziness or fainting, shoulder tip pain, passage of tissue, rectal pressure or pain on defecation. Atypical presentation is common.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "NG126",
+       "locator": "1.4.3",
+       "version": "NG126",
+       "published": "2019-04-17",
+       "updated": "2026-06-17",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "NG126",
+       "locator": "1.4.2",
+       "version": "NG126",
+       "published": "2019-04-17",
+       "updated": "2026-06-17",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "ectopic-pregnancy:06",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng126/resources/ectopic-pregnancy-and-miscarriage-diagnosis-and-initial-management-pdf-66141662244037",
+       "supporting_sentences": [
+        "－ breast tenderness",
+        "－ gastrointestinal symptoms",
+        "－ dizziness, fainting or syncope",
+        "－ shoulder tip pain",
+        "－ urinary symptoms",
+        "－ passage of tissue",
+        "－ rectal pressure or pain on defecation. [2012]",
+        "Be aware that atypical presentation for ectopic pregnancy is common. [2012]"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Common signs",
+     "explanation": "The more common signs on examination are pelvic tenderness, adnexal tenderness and abdominal tenderness.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "NG126",
+       "locator": "1.4.4",
+       "version": "NG126",
+       "published": "2019-04-17",
+       "updated": "2026-06-17",
+       "checked": "2026-12-25"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "ectopic-pregnancy:07",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng126/resources/ectopic-pregnancy-and-miscarriage-diagnosis-and-initial-management-pdf-66141662244037",
+       "supporting_sentences": [
+        "Signs of ectopic pregnancy include:"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng126/resources/ectopic-pregnancy-and-miscarriage-diagnosis-and-initial-management-pdf-66141662244037",
+       "supporting_sentences": [
+        "• more common signs:"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng126/resources/ectopic-pregnancy-and-miscarriage-diagnosis-and-initial-management-pdf-66141662244037",
+       "supporting_sentences": [
+        "－ pelvic tenderness"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng126/resources/ectopic-pregnancy-and-miscarriage-diagnosis-and-initial-management-pdf-66141662244037",
+       "supporting_sentences": [
+        "－ adnexal tenderness"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng126/resources/ectopic-pregnancy-and-miscarriage-diagnosis-and-initial-management-pdf-66141662244037",
+       "supporting_sentences": [
+        "－ abdominal tenderness"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Signs, including haemodynamic instability",
+     "explanation": "Peritonism, distension, pallor, heart rate over 100, blood pressure under 100/60, orthostatic hypotension, shock. Refer directly to A&E if haemodynamically unstable or there is significant concern about pain or bleeding.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "NG126",
+       "locator": "1.4.4",
+       "version": "NG126",
+       "published": "2019-04-17",
+       "updated": "2026-06-17",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "NG126",
+       "locator": "1.4.1",
+       "version": "NG126",
+       "published": "2019-04-17",
+       "updated": "2026-06-17",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "ectopic-pregnancy:08",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng126/resources/ectopic-pregnancy-and-miscarriage-diagnosis-and-initial-management-pdf-66141662244037",
+       "supporting_sentences": [
+        "－ rebound tenderness or peritoneal signs",
+        "－ pallor",
+        "－ abdominal distension",
+        "－ tachycardia (more than 100 beats per minute) or hypotension (less than 100/60 mmHg)",
+        "－ shock or collapse",
+        "－ orthostatic hypotension. [2012]",
+        "Refer women who are haemodynamically unstable, or in whom there is significant concern about the degree of pain or bleeding, directly to A&E. [2012]"
+       ]
+      }
+     ]
+    }
+   ],
+   "differentials": [
+    {
+     "name": "Threatened miscarriage",
+     "features_of_alternative": "Bleeding and cramping in a viable intrauterine pregnancy with a closed cervical os.",
+     "distinguishing": "Ultrasound showing a viable pregnancy inside the uterus separates it. With no visible intrauterine pregnancy the location is unknown and ectopic must be assumed possible.",
+     "basis": "synthesis",
+     "sources": [
+      {
+       "ref_id": "spMISC",
+       "locator": "Introduction",
+       "version": "last update 2024-02-12",
+       "published": null,
+       "updated": "2024-02-12",
+       "checked": "2026-12-25"
+      },
+      {
+       "ref_id": "NG126",
+       "locator": "1.8.1",
+       "version": "NG126",
+       "published": "2019-04-17",
+       "updated": "2026-06-17",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "ectopic-pregnancy:09",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK430747/",
+       "supporting_sentences": [
+        "A threatened miscarriage also called a \"threatened abortion\" or \"threatened early pregnancy loss,\" typically refers to vaginal bleeding and uterine cramping in an otherwise viable pregnancy before 20 weeks of gestation, though more commonly occurring in the first trimester."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK430747/",
+       "supporting_sentences": [
+        "In a threatened miscarriage, the cervical os is closed, and an ultrasound demonstrates evidence of a viable pregnancy."
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng126/resources/ectopic-pregnancy-and-miscarriage-diagnosis-and-initial-management-pdf-66141662244037",
+       "supporting_sentences": [
+        "Be aware that women with a pregnancy of unknown location could have an ectopic pregnancy until the location is determined. [2012]"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Incomplete or complete miscarriage",
+     "features_of_alternative": "Bleeding, pain and passage of tissue.",
+     "distinguishing": "Without an earlier scan proving an intrauterine pregnancy, an empty uterus may be an ectopic; follow hCG and scans until settled.",
+     "basis": "synthesis",
+     "sources": [
+      {
+       "ref_id": "NG126",
+       "locator": "1.6.13",
+       "version": "NG126",
+       "published": "2019-04-17",
+       "updated": "2026-06-17",
+       "checked": "2026-12-25"
+      },
+      {
+       "ref_id": "spINC",
+       "locator": "History and Physical",
+       "version": "last update 2024-02-12",
+       "published": null,
+       "updated": "2024-02-12",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "ectopic-pregnancy:10",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK559071/",
+       "supporting_sentences": [
+        "Incomplete miscarriage presents with moderate to severe vaginal bleeding, sometimes with the noticeable passage of tissue, that is typically associated with lower abdominal and pelvic pain."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK559071/",
+       "supporting_sentences": [
+        "In an incomplete pregnancy loss, though the cervical os is also open and vaginal bleeding and cramping are also present, there is partial, but not yet complete, expulsion of the POC."
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng126/resources/ectopic-pregnancy-and-miscarriage-diagnosis-and-initial-management-pdf-66141662244037",
+       "supporting_sentences": [
+        "When diagnosing complete miscarriage on an ultrasound scan, in the absence of a previous scan confirming an intrauterine pregnancy, always be aware of the possibility of a pregnancy of unknown location."
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng126/resources/ectopic-pregnancy-and-miscarriage-diagnosis-and-initial-management-pdf-66141662244037",
+       "supporting_sentences": [
+        "Advise these women to return for follow‑up (for example, hCG levels, ultrasound scans) until a definitive diagnosis is obtained."
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Ruptured or haemorrhagic ovarian (corpus luteum) cyst",
+     "features_of_alternative": "Sudden lower abdominal pain, sometimes during exercise or intercourse, possibly with free fluid.",
+     "distinguishing": "A negative pregnancy test favours a cyst; a positive one keeps ectopic in play. Cyst and ectopic can otherwise look alike.",
+     "basis": "synthesis",
+     "sources": [
+      {
+       "ref_id": "spOC",
+       "locator": "History and Physical",
+       "version": "last update 2023-06-05",
+       "published": null,
+       "updated": "2023-06-05",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "pmcHCL",
+       "locator": "text",
+       "version": "17(4):300-309",
+       "published": "2020-12-10",
+       "updated": null,
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "spECT",
+       "locator": "Differential Diagnosis",
+       "version": "last update 2025-03-27",
+       "published": null,
+       "updated": "2025-03-27",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "NG126",
+       "locator": "1.4.5",
+       "version": "NG126",
+       "published": "2019-04-17",
+       "updated": "2026-06-17",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "ectopic-pregnancy:11",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK560541/",
+       "supporting_sentences": [
+        "If one may experience a sudden onset of unilateral moderate to severe sharp lower abdominal pain, associated with or without nausea and vomiting and strenuous activity such as sexual intercourse or exercise, prompt evaluation is mandatory."
+       ]
+      },
+      {
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7731611/",
+       "supporting_sentences": [
+        "When HCL rupture happens, a hemoperitoneum results."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK539860/",
+       "supporting_sentences": [
+        "Ovarian cyst rupture"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng126/resources/ectopic-pregnancy-and-miscarriage-diagnosis-and-initial-management-pdf-66141662244037",
+       "supporting_sentences": [
+        "• they may be pregnant, and think about offering a pregnancy test even when symptoms are non-specific and"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Appendicitis",
+     "features_of_alternative": "Pain migrating to the right iliac fossa with anorexia and fever.",
+     "distinguishing": "Migration, anorexia and a negative pregnancy test favour appendicitis; bleeding and a missed period favour ectopic.",
+     "basis": "synthesis",
+     "sources": [
+      {
+       "ref_id": "spAPP",
+       "locator": "History and Physical",
+       "version": "last update 2024-02-12",
+       "published": null,
+       "updated": "2024-02-12",
+       "checked": "2026-12-25"
+      },
+      {
+       "ref_id": "spPAPP",
+       "locator": "History and Physical",
+       "version": "last update 2025-06-17",
+       "published": null,
+       "updated": "2025-06-17",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "NG126",
+       "locator": "1.4.3",
+       "version": "NG126",
+       "published": "2019-04-17",
+       "updated": "2026-06-17",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "ectopic-pregnancy:12",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK493193/",
+       "supporting_sentences": [
+        "- 1 point each: migratory right lower quadrant pain, rebound tenderness in the right lower quadrant, fever, nausea or vomiting, and anorexia"
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK441864/",
+       "supporting_sentences": [
+        "The classic presentation of appendicitis begins with vague, colicky periumbilical or epigastric pain that migrates to the right lower quadrant within 24 hours of symptom onset."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK441864/",
+       "supporting_sentences": [
+        "Abdominal pain often precedes vomiting and may be accompanied by anorexia and fever."
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng126/resources/ectopic-pregnancy-and-miscarriage-diagnosis-and-initial-management-pdf-66141662244037",
+       "supporting_sentences": [
+        "－ amenorrhoea or missed period",
+        "－ vaginal bleeding with or without clots"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Ovarian torsion",
+     "features_of_alternative": "Constant or intermittent lower abdominal or pelvic pain, often with nausea and vomiting; there may or may not be a known adnexal mass.",
+     "distinguishing": "Ectopic masses move separately from the ovary on transvaginal scan, whereas torsion is a problem of the ovary itself.",
+     "basis": "synthesis",
+     "sources": [
+      {
+       "ref_id": "spTORS",
+       "locator": "History and Physical",
+       "version": "last update 2023-07-17",
+       "published": null,
+       "updated": "2023-07-17",
+       "checked": "2026-12-25"
+      },
+      {
+       "ref_id": "NG126",
+       "locator": "1.7.1",
+       "version": "NG126",
+       "published": "2019-04-17",
+       "updated": "2026-06-17",
+       "checked": "2026-12-25"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "ectopic-pregnancy:13",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK560675/",
+       "supporting_sentences": [
+        "The patient most commonly will present with lower abdominal pain or pelvic pain."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK560675/",
+       "supporting_sentences": [
+        "Pain can be sharp, dull, constant, or intermittent."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK560675/",
+       "supporting_sentences": [
+        "The patient may also have associated nausea and vomiting."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK560675/",
+       "supporting_sentences": [
+        "[6] The patient may or may not already have a known adnexal mass, which predisposes them to torsion."
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng126/resources/ectopic-pregnancy-and-miscarriage-diagnosis-and-initial-management-pdf-66141662244037",
+       "supporting_sentences": [
+        "• an adnexal mass, moving separate to the ovary (sometimes called the 'sliding sign'), comprising a gestational sac containing a yolk sac or"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Pelvic inflammatory disease or tubo-ovarian abscess",
+     "features_of_alternative": "Bilateral pain, discharge, cervical motion tenderness, often fever.",
+     "distinguishing": "Discharge, fever and bilateral pain favour infection. Cervical motion tenderness occurs in both, so test for pregnancy.",
+     "basis": "synthesis",
+     "sources": [
+      {
+       "ref_id": "spPID",
+       "locator": "History and Physical",
+       "version": "last update 2025-06-02",
+       "published": null,
+       "updated": "2025-06-02",
+       "checked": "2026-12-25"
+      },
+      {
+       "ref_id": "NG126",
+       "locator": "1.4.4",
+       "version": "NG126",
+       "published": "2019-04-17",
+       "updated": "2026-06-17",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "NG126",
+       "locator": "1.4.5",
+       "version": "NG126",
+       "published": "2019-04-17",
+       "updated": "2026-06-17",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "ectopic-pregnancy:14",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK499959/",
+       "supporting_sentences": [
+        "With pelvic inflammatory disease, the pain is often bilateral and can range from mild to severe.[1] However, patients may also be entirely asymptomatic or have only subtle symptoms, such as pain only during intercourse or menses."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK499959/",
+       "supporting_sentences": [
+        "Purulent vaginal discharge, cervical friability, and fever are also common findings.[1][3] An adnexal mass in pelvic inflammatory disease suggests a tubo-ovarian abscess."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK499959/",
+       "supporting_sentences": [
+        "Patients with suspected pelvic inflammatory disease should undergo a comprehensive evaluation, including abdominal, speculum, and bimanual pelvic examination.[1][3] Pelvic inflammatory disease is classically characterized by cervical motion, uterine, and adnexal tenderness on bimanual examination."
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng126/resources/ectopic-pregnancy-and-miscarriage-diagnosis-and-initial-management-pdf-66141662244037",
+       "supporting_sentences": [
+        "－ cervical motion tenderness",
+        "• they may be pregnant, and think about offering a pregnancy test even when symptoms are non-specific and"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Urinary infection",
+     "features_of_alternative": "Urinary frequency, pain on passing urine, urgency, suprapubic discomfort, cloudy urine and blood in the urine.",
+     "distinguishing": "Frequency and dysuria favour cystitis, but ectopic pregnancy can cause urinary symptoms too, so offer a pregnancy test before accepting it.",
+     "basis": "synthesis",
+     "sources": [
+      {
+       "ref_id": "NG126",
+       "locator": "1.4.5",
+       "version": "NG126",
+       "published": "2019-04-17",
+       "updated": "2026-06-17",
+       "checked": "2026-12-25"
+      },
+      {
+       "ref_id": "spCYS",
+       "locator": "History and Physical",
+       "version": "last update 2025-11-28",
+       "published": null,
+       "updated": "2025-11-28",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "ectopic-pregnancy:15",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK459322/",
+       "supporting_sentences": [
+        "Common clinical features of cystitis include urinary frequency, dysuria, urgency, suprapubic discomfort, cloudy urine, and hematuria."
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng126/resources/ectopic-pregnancy-and-miscarriage-diagnosis-and-initial-management-pdf-66141662244037",
+       "supporting_sentences": [
+        "• they may be pregnant, and think about offering a pregnancy test even when symptoms are non-specific and",
+        "• the symptoms and signs of ectopic pregnancy can resemble the common symptoms and signs of other conditions – for example, gastrointestinal conditions or urinary tract infection. [2012]"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Ureteric stone",
+     "features_of_alternative": "Severe colicky flank pain radiating to the groin, with restlessness, usually blood in the urine, and often nausea and vomiting.",
+     "distinguishing": "Restless colicky flank-to-groin pain favours a stone; still offer a pregnancy test, as ectopic pregnancy can resemble urinary conditions.",
+     "basis": "synthesis",
+     "sources": [
+      {
+       "ref_id": "NG126",
+       "locator": "1.4.5",
+       "version": "NG126",
+       "published": "2019-04-17",
+       "updated": "2026-06-17",
+       "checked": "2026-12-25"
+      },
+      {
+       "ref_id": "spRENAL",
+       "locator": "History and Physical",
+       "version": "last update 2024-04-20",
+       "published": null,
+       "updated": "2024-04-20",
+       "checked": "2026-12-25"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "ectopic-pregnancy:36",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK560674/",
+       "supporting_sentences": [
+        "The condition often manifests with exceedingly painful flank pain radiating toward the groin."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK560674/",
+       "supporting_sentences": [
+        "Unlike patients with an acute abdomen who wish to remain still, patients with ureterolithiasis typically want to move constantly, which is characteristic of colicky pain."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK560674/",
+       "supporting_sentences": [
+        "This unique clinical presentation, usually accompanied by hematuria (85%), makes it a relatively easy presumptive diagnosis to make in the emergency department."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK560674/",
+       "supporting_sentences": [
+        "[36] [37] [38] Nausea and vomiting are seen in at least half of those patients presenting with acute renal colic from a ureteral calculus."
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng126/resources/ectopic-pregnancy-and-miscarriage-diagnosis-and-initial-management-pdf-66141662244037",
+       "supporting_sentences": [
+        "• they may be pregnant, and think about offering a pregnancy test even when symptoms are non-specific and",
+        "• the symptoms and signs of ectopic pregnancy can resemble the common symptoms and signs of other conditions – for example, gastrointestinal conditions or urinary tract infection. [2012]"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Gastrointestinal illness",
+     "features_of_alternative": "For example, acute gastroenteritis: loose or watery diarrhoea three or more times a day, sometimes with nausea, vomiting, fever or abdominal pain.",
+     "distinguishing": "Diarrhoea and ill contacts favour gastroenteritis, but ectopic pregnancy can cause gastrointestinal symptoms, so offer a pregnancy test before accepting it.",
+     "basis": "synthesis",
+     "sources": [
+      {
+       "ref_id": "NG126",
+       "locator": "1.4.5",
+       "version": "NG126",
+       "published": "2019-04-17",
+       "updated": "2026-06-17",
+       "checked": "2026-12-25"
+      },
+      {
+       "ref_id": "spVGE",
+       "locator": "History and Physical",
+       "version": "last update 2025-05-04",
+       "published": null,
+       "updated": "2025-05-04",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "ectopic-pregnancy:37",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK518995/",
+       "supporting_sentences": [
+        "Acute gastroenteritis is defined by loose or watery diarrhea that consists of 3 or more bowel movements in a day."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK518995/",
+       "supporting_sentences": [
+        "Other symptoms may include nausea, vomiting, fever, or abdominal pain.[3] Symptoms usually last for less than a week, often improving after 1 to 3 days."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK518995/",
+       "supporting_sentences": [
+        "Other people in the family or close contacts may have similar complaints."
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng126/resources/ectopic-pregnancy-and-miscarriage-diagnosis-and-initial-management-pdf-66141662244037",
+       "supporting_sentences": [
+        "• they may be pregnant, and think about offering a pregnancy test even when symptoms are non-specific and",
+        "• the symptoms and signs of ectopic pregnancy can resemble the common symptoms and signs of other conditions – for example, gastrointestinal conditions or urinary tract infection. [2012]"
+       ]
+      }
+     ]
+    }
+   ],
+   "investigations": [
+    {
+     "name": "Pregnancy test (hCG, urine or serum)",
+     "link": {
+      "index_6a": 69,
+      "inv_id": null,
+      "condition_match_6a": [
+       "Developing intrauterine pregnancy (pregnancy of unknown location)",
+       "Possible ectopic pregnancy (indeterminate change)"
+      ]
+     },
+     "role": "Establish pregnancy; follow pregnancy of unknown location",
+     "diagnosis_basis": "Diagnosis basis: serum hCG is not used to locate the pregnancy. In pregnancy of unknown location, two serum hCG levels about 48 hours apart guide further management, and clinical symptoms count for more than the hCG results.",
+     "status": "linked",
+     "gap_reason": null,
+     "findings_6a": [
+      {
+       "condition": "Developing intrauterine pregnancy (pregnancy of unknown location)",
+       "findings": [
+        "Serial serum hCG; ectopic not excluded",
+        "What it means: when neither an intrauterine nor an ectopic pregnancy is identified, the pregnancy is classed as a pregnancy of unknown location [SPECTOP]",
+        "Distinguish: a developing intrauterine pregnancy is likely, but ectopic pregnancy cannot be excluded [NG126]",
+        "Diagnosis basis: when the pregnancy's location is not confirmed on transvaginal scan, hCG tracking should be started [P1-032]"
+       ],
+       "criteria_variants": [
+        {
+         "group": "Rise over 63% in 48 h",
+         "criterion": "Scan in 7 to 14 days"
+        }
+       ],
+       "sources_6a": [
+        {
+         "ref": "NG126",
+         "title": "NICE NG126, ectopic pregnancy and miscarriage",
+         "url": "https://www.nice.org.uk/guidance/ng126/resources/ectopic-pregnancy-and-miscarriage-diagnosis-and-initial-management-pdf-66141662244037",
+         "accessed": "2026-12-25",
+         "published": "2019-04-17",
+         "updated": "2026-06-17",
+         "date_basis": "page text"
+        },
+        {
+         "ref": "SPECTOP",
+         "title": "StatPearls, Ectopic Pregnancy",
+         "url": "https://www.ncbi.nlm.nih.gov/books/NBK539860/",
+         "version": "last update 2025-03-27",
+         "published": null,
+         "updated": "2025-03-27",
+         "accessed": "2026-12-25"
+        },
+        {
+         "ref": "SPPREG",
+         "title": "StatPearls, Human Chorionic Gonadotropin",
+         "url": "https://www.ncbi.nlm.nih.gov/books/NBK532950/",
+         "version": "last update 2025-04-27",
+         "published": null,
+         "updated": "2025-04-27",
+         "accessed": "2026-12-25"
+        },
+        {
+         "ref": "P1-032",
+         "title": "CLINICAL GUIDELINE",
+         "url": "https://www.rightdecisions.scot.nhs.uk/media/ypbnbqqt/hcg-tracking-for-pregnancy-of-unknown-location-pul.pdf",
+         "accessed": "2026-12-26",
+         "version": null,
+         "published": null,
+         "updated": null,
+         "date_basis": "not found"
+        }
+       ],
+       "evidence_6a": [
+        {
+         "line": "What it means: when neither an intrauterine nor an ectopic pregnancy is identified, the pregnancy is classed as a pregnancy of unknown location [SPECTOP]",
+         "url": "https://www.ncbi.nlm.nih.gov/books/NBK539860/",
+         "supporting_sentences": [
+          "In cases where neither an IUP nor an ectopic pregnancy is identified, the pregnancy is categorized as a pregnancy of unknown location (PUL)."
+         ]
+        },
+        {
+         "line": "Distinguish: a developing intrauterine pregnancy is likely, but ectopic pregnancy cannot be excluded [NG126]",
+         "url": "https://www.nice.org.uk/guidance/ng126/resources/ectopic-pregnancy-and-miscarriage-diagnosis-and-initial-management-pdf-66141662244037",
+         "supporting_sentences": [
+          "• Inform her that she is likely to have a developing intrauterine pregnancy (although the possibility of an ectopic pregnancy cannot be excluded)."
+         ]
+        },
+        {
+         "line": "Diagnosis basis: when the pregnancy's location is not confirmed on transvaginal scan, hCG tracking should be started [P1-032]",
+         "url": "https://www.rightdecisions.scot.nhs.uk/media/ypbnbqqt/hcg-tracking-for-pregnancy-of-unknown-location-pul.pdf",
+         "supporting_sentences": [
+          "When the location of the pregnancy is not confirmed on transvaginal scan HCG tracking should be commenced."
+         ]
+        }
+       ]
+      },
+      {
+       "condition": "Possible ectopic pregnancy (indeterminate change)",
+       "findings": [
+        "Needs early assessment",
+        "Why it happens: implantation outside the cavity, mostly tubal [SPECTOP]",
+        "What it means: ectopic pregnancy often presents with lower abdominal pain, typically on one side, and vaginal bleeding [SPECTOP]",
+        "Diagnosis basis: when imaging identifies neither an intrauterine nor an ectopic pregnancy (pregnancy of unknown location), serial beta-hCG and sometimes manual vacuum aspiration can help distinguish a failing intrauterine pregnancy from an ectopic pregnancy [SPECTOP]",
+        "Distinguish: in pregnancy of unknown location with serial hCG, serum progesterone should not be used as an adjunct to diagnose viable intrauterine or ectopic pregnancy [NG126]"
+       ],
+       "criteria_variants": [
+        {
+         "group": "Between a 50% fall and a 63% rise",
+         "criterion": "Early pregnancy unit within 24 h"
+        }
+       ],
+       "sources_6a": [
+        {
+         "ref": "NG126",
+         "title": "NICE NG126, ectopic pregnancy and miscarriage",
+         "url": "https://www.nice.org.uk/guidance/ng126/resources/ectopic-pregnancy-and-miscarriage-diagnosis-and-initial-management-pdf-66141662244037",
+         "accessed": "2026-12-25",
+         "published": "2019-04-17",
+         "updated": "2026-06-17",
+         "date_basis": "page text"
+        },
+        {
+         "ref": "SPECTOP",
+         "title": "StatPearls, Ectopic Pregnancy",
+         "url": "https://www.ncbi.nlm.nih.gov/books/NBK539860/",
+         "version": "last update 2025-03-27",
+         "published": null,
+         "updated": "2025-03-27",
+         "accessed": "2026-12-25"
+        }
+       ],
+       "evidence_6a": [
+        {
+         "line": "Why it happens: implantation outside the cavity, mostly tubal [SPECTOP]",
+         "url": "https://www.ncbi.nlm.nih.gov/books/NBK539860/",
+         "supporting_sentences": [
+          "Ectopic pregnancy occurs when a fertilized egg implants outside the uterus, most commonly in the fallopian tube."
+         ]
+        },
+        {
+         "line": "Distinguish: in pregnancy of unknown location with serial hCG, serum progesterone should not be used as an adjunct to diagnose viable intrauterine or ectopic pregnancy [NG126]",
+         "url": "https://www.nice.org.uk/guidance/ng126/resources/ectopic-pregnancy-and-miscarriage-diagnosis-and-initial-management-pdf-66141662244037",
+         "supporting_sentences": [
+          "1.8.10 For women with a pregnancy of unknown location, when using serial serum hCG measurements, do not use serum progesterone measurements as an adjunct to diagnose either viable intrauterine pregnancy or ectopic pregnancy. [2012]"
+         ]
+        },
+        {
+         "line": "What it means: ectopic pregnancy often presents with lower abdominal pain, typically on one side, and vaginal bleeding [SPECTOP]",
+         "url": "https://www.ncbi.nlm.nih.gov/books/NBK539860/",
+         "supporting_sentences": [
+          "Ectopic pregnancy often causes lower abdominal pain, typically on one side, along with vaginal bleeding."
+         ]
+        },
+        {
+         "line": "Diagnosis basis: when imaging identifies neither an intrauterine nor an ectopic pregnancy (pregnancy of unknown location), serial beta-hCG and sometimes manual vacuum aspiration can help distinguish a failing intrauterine pregnancy from an ectopic pregnancy [SPECTOP]",
+         "url": "https://www.ncbi.nlm.nih.gov/books/NBK539860/",
+         "supporting_sentences": [
+          "In cases where neither an IUP nor an ectopic pregnancy is identified, the pregnancy is categorized as a pregnancy of unknown location (PUL).",
+          "In such cases, serial β-hCG monitoring and, in some instances, manual vacuum aspiration can help differentiate between a failing IUP and an ectopic pregnancy."
+         ]
+        }
+       ]
+      }
+     ],
+     "sources": [
+      {
+       "ref_id": "NG126",
+       "locator": "1.8.2",
+       "version": "NG126",
+       "published": "2019-04-17",
+       "updated": "2026-06-17",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "NG126",
+       "locator": "1.8.3",
+       "version": "NG126",
+       "published": "2019-04-17",
+       "updated": "2026-06-17",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "NG126",
+       "locator": "1.8.5",
+       "version": "NG126",
+       "published": "2019-04-17",
+       "updated": "2026-06-17",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "NG126",
+       "locator": "1.4.5",
+       "version": "NG126",
+       "published": "2019-04-17",
+       "updated": "2026-06-17",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "ectopic-pregnancy:16",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng126/resources/ectopic-pregnancy-and-miscarriage-diagnosis-and-initial-management-pdf-66141662244037",
+       "supporting_sentences": [
+        "Do not use serum hCG measurements to determine the location of the pregnancy. [2012]",
+        "In a woman with a pregnancy of unknown location, place more importance on clinical symptoms than on serum hCG results, and review the woman's condition if any of her symptoms change, regardless of previous results and assessments. [2012]",
+        "Take 2 serum hCG measurements as near as possible to 48 hours apart (but no earlier) to determine subsequent management of a pregnancy of unknown location. Take further measurements only after review by a senior healthcare professional. [2012]",
+        "• they may be pregnant, and think about offering a pregnancy test even when symptoms are non-specific and"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Ultrasound: obstetric",
+     "link": {
+      "index_6a": 137,
+      "inv_id": null,
+      "condition_match_6a": []
+     },
+     "role": "Locates the pregnancy",
+     "diagnosis_basis": "Diagnosis basis: transvaginal scan. Diagnostic sign: adnexal mass moving separately from the ovary with a gestational sac containing a yolk sac or fetal pole. High probability: such a mass with an empty sac, or a complex adnexal mass. Possible: empty uterus or intrauterine fluid collection. Moderate to large free fluid suggests haemoperitoneum. Look for heterotopic pregnancy.",
+     "status": "gap",
+     "gap_reason": "6A test 137 has an ectopic pregnancy row with no scan findings. The current package says transvaginal ultrasound is the diagnostic technique of choice for tubal ectopic, but not what the scan shows. The NG126 1.7.1-1.7.4 signs in diagnosis_basis are missing from 6A.",
+     "findings_6a": [],
+     "sources": [
+      {
+       "ref_id": "NG126",
+       "locator": "1.5.1",
+       "version": "NG126",
+       "published": "2019-04-17",
+       "updated": "2026-06-17",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "NG126",
+       "locator": "1.7.1",
+       "version": "NG126",
+       "published": "2019-04-17",
+       "updated": "2026-06-17",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "NG126",
+       "locator": "1.7.2",
+       "version": "NG126",
+       "published": "2019-04-17",
+       "updated": "2026-06-17",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "NG126",
+       "locator": "1.7.3",
+       "version": "NG126",
+       "published": "2019-04-17",
+       "updated": "2026-06-17",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "NG126",
+       "locator": "1.7.4",
+       "version": "NG126",
+       "published": "2019-04-17",
+       "updated": "2026-06-17",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "NG126",
+       "locator": "1.7.5",
+       "version": "NG126",
+       "published": "2019-04-17",
+       "updated": "2026-06-17",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "ectopic-pregnancy:17",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng126/resources/ectopic-pregnancy-and-miscarriage-diagnosis-and-initial-management-pdf-66141662244037",
+       "supporting_sentences": [
+        "Offer women who attend an early pregnancy assessment service (or out-of-hours gynaecology service if the early pregnancy assessment service is not available) a transvaginal ultrasound scan to identify the location of the pregnancy and whether there is a fetal pole and heartbeat. [2012]",
+        "When carrying out a transvaginal ultrasound scan in early pregnancy, look for these signs indicating there is a tubal ectopic pregnancy:",
+        "• an adnexal mass, moving separate to the ovary (sometimes called the 'sliding sign'), comprising a gestational sac containing a yolk sac or",
+        "• an adnexal mass, moving separately to the ovary, comprising a gestational sac and fetal pole (with or without fetal heartbeat). [2019]",
+        "When carrying out a transvaginal ultrasound scan in early pregnancy, look for these signs indicating a high probability of a tubal ectopic pregnancy:",
+        "• an adnexal mass, moving separately to the ovary (sometimes called the 'sliding sign'), with an empty gestational sac (sometimes described as a 'tubal ring' or 'bagel sign') or",
+        "• a complex, inhomogeneous adnexal mass, moving separate to the ovary. If these features are present, take into account other intrauterine and adnexal features on the scan, the woman's clinical presentation and serum hCG levels before making a diagnosis. [2019]",
+        "• an empty uterus or",
+        "• a collection of fluid within the uterine cavity (sometimes described as a pseudo-sac; this collection of fluid must be differentiated from an early intrauterine sac, which is identified by the presence of an eccentrically located hypoechoic structure with a double decidual sign [gestational sac surrounded by 2 concentric echogenic rings] in the endometrium). If these features are present, take into account other intrauterine and adnexal features on the scan, the woman's clinical presentation and serum hCG levels before making a diagnosis. (See also recommendations on human chorionic gonadotrophin measurements in women with pregnancy of unknown location.) [2019]",
+        "When carrying out a transabdominal or transvaginal ultrasound scan in early pregnancy, look for a moderate to large amount of free fluid in the peritoneal cavity or Pouch of Douglas, which might represent haemoperitoneum. If this is present, take into account other intrauterine and adnexal features on the scan, the woman's clinical presentation and hCG levels before making a diagnosis. [2019]",
+        "When carrying out a transabdominal or transvaginal ultrasound scan during early pregnancy, scan the uterus and adnexae to see if there is a heterotopic"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Laparoscopy (diagnostic)",
+     "link": {
+      "index_6a": 162,
+      "inv_id": null,
+      "condition_match_6a": [
+       "Ectopic pregnancy"
+      ]
+     },
+     "role": "Route for surgical treatment",
+     "diagnosis_basis": "When surgery is indicated, it should be performed laparoscopically whenever possible, taking account of the woman's condition and the complexity of the procedure.",
+     "status": "linked",
+     "gap_reason": null,
+     "findings_6a": [
+      {
+       "condition": "Ectopic pregnancy",
+       "findings": [
+        "Listed use",
+        "Distended fallopian tube, may be with blood in the abdomen or signs of rupture",
+        "What it means: a fertilised egg implants outside the uterus, most commonly in the fallopian tube [SPECTOP]",
+        "Why it happens: in tubal ectopic pregnancy, tube damage, usually from inflammation, causes dysfunction that can retain the oocyte or embryo in the tube [SPECTOP]",
+        "Distinguish: signs can mimic an early normal intrauterine pregnancy, miscarriage, ovarian cyst rupture or appendicitis [SPECTOP]",
+        "Diagnosis basis: evaluation primarily relies on serum beta-hCG levels together with transvaginal and transabdominal ultrasound [SPECTOP]",
+        "Distinguish: although laparoscopy or laparotomy is thought to be the gold standard, not all ectopic pregnancies are diagnosed at surgery [KIRKEP]"
+       ],
+       "criteria_variants": [
+        {
+         "group": "No criterion found",
+         "criterion": "No numeric or formal criterion taken from the passages read. This does not show that none exists; needs a further source."
+        }
+       ],
+       "sources_6a": [
+        {
+         "ref": "JS3",
+         "title": "Batch 16 source S3 (pmc.ncbi.nlm.nih.gov)",
+         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4613419/",
+         "accessed": "2026-12-25",
+         "published": null,
+         "updated": null,
+         "date_basis": "not found"
+        },
+        {
+         "ref": "KIRKEP",
+         "title": "Kirk, Tubal ectopic pregnancy (Cambridge chapter)",
+         "url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/5C9CB79393B5EF9D5ED3E6210FC712B0/9781009532501c18_179-188.pdf/tubal-ectopic-pregnancy-and-pregnancy-of-unknown-location.pdf",
+         "accessed": "2026-12-25",
+         "published": null,
+         "updated": null,
+         "date_basis": "not found"
+        },
+        {
+         "ref": "SPECTOP",
+         "title": "StatPearls, Ectopic Pregnancy",
+         "url": "https://www.ncbi.nlm.nih.gov/books/NBK539860/",
+         "version": "last update 2025-03-27",
+         "published": null,
+         "updated": "2025-03-27",
+         "accessed": "2026-12-25"
+        }
+       ],
+       "evidence_6a": [
+        {
+         "line": "What it means: a fertilised egg implants outside the uterus, most commonly in the fallopian tube [SPECTOP]",
+         "url": "https://www.ncbi.nlm.nih.gov/books/NBK539860/",
+         "supporting_sentences": [
+          "Ectopic pregnancy occurs when a fertilized egg implants outside the uterus, most commonly in the fallopian tube."
+         ]
+        },
+        {
+         "line": "Distinguish: although laparoscopy or laparotomy is thought to be the gold standard, not all ectopic pregnancies are diagnosed at surgery [KIRKEP]",
+         "url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/5C9CB79393B5EF9D5ED3E6210FC712B0/9781009532501c18_179-188.pdf/tubal-ectopic-pregnancy-and-pregnancy-of-unknown-location.pdf",
+         "supporting_sentences": [
+          "However, although laparoscopy or laparotomy is thought to be the gold standard for diagnosis, not all ectopic pregnancies will be diag nosed at the time of surgery."
+         ]
+        },
+        {
+         "line": "Why it happens: in tubal ectopic pregnancy, tube damage, usually from inflammation, causes dysfunction that can retain the oocyte or embryo in the tube [SPECTOP]",
+         "url": "https://www.ncbi.nlm.nih.gov/books/NBK539860/",
+         "supporting_sentences": [
+          "For a tubal ectopic pregnancy, damage to the fallopian tubes, usually secondary to inflammation, induces tubal dysfunction, which can result in the retention of an oocyte or embryo within the tube."
+         ]
+        },
+        {
+         "line": "Distinguish: signs can mimic an early normal intrauterine pregnancy, miscarriage, ovarian cyst rupture or appendicitis [SPECTOP]",
+         "url": "https://www.ncbi.nlm.nih.gov/books/NBK539860/",
+         "supporting_sentences": [
+          "However, these signs can mimic other conditions, eg, early normal intrauterine pregnancy, miscarriage, ovarian cyst rupture, or appendicitis. [1] Therefore, differentiating ectopic pregnancy from conditions with similar clinical features can be difficult, making prompt medical evaluation crucial for accurate diagnosis and treatment. [1] [4]"
+         ]
+        },
+        {
+         "line": "Diagnosis basis: evaluation primarily relies on serum beta-hCG levels together with transvaginal and transabdominal ultrasound [SPECTOP]",
+         "url": "https://www.ncbi.nlm.nih.gov/books/NBK539860/",
+         "supporting_sentences": [
+          "The diagnostic evaluation of ectopic pregnancy primarily relies on the assessment of serum beta-human chorionic gonadotropin (β-hCG) levels in conjunction with imaging modalities such as transvaginal ultrasonography (TVUS) and transabdominal ultrasonography (TAUS)."
+         ]
+        }
+       ]
+      }
+     ],
+     "sources": [
+      {
+       "ref_id": "NG126",
+       "locator": "1.16.1",
+       "version": "NG126",
+       "published": "2019-04-17",
+       "updated": "2026-06-17",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "ectopic-pregnancy:18",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng126/resources/ectopic-pregnancy-and-miscarriage-diagnosis-and-initial-management-pdf-66141662244037",
+       "supporting_sentences": [
+        "When surgical treatment is indicated for women with an ectopic pregnancy, it should be performed laparoscopically whenever possible, taking into account the condition of the woman and the complexity of the surgical procedure. [2012]"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Ultrasound: pelvis",
+     "link": {
+      "index_6a": 136,
+      "inv_id": "INV:ultrasound-pelvis",
+      "condition_match_6a": []
+     },
+     "role": "Pelvic ultrasound entry",
+     "diagnosis_basis": "Relevant when transabdominal scanning is used for an enlarged uterus or pelvic pathology.",
+     "status": "gap",
+     "gap_reason": "The 6A entry has no findings for this condition. Obstetric ultrasound, index 137, has no ectopic scan findings either.",
+     "findings_6a": [],
+     "sources": [
+      {
+       "ref_id": "NG126",
+       "locator": "1.5.2",
+       "version": "NG126",
+       "published": "2019-04-17",
+       "updated": "2026-06-17",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "ectopic-pregnancy:19",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng126/resources/ectopic-pregnancy-and-miscarriage-diagnosis-and-initial-management-pdf-66141662244037",
+       "supporting_sentences": [
+        "Consider a transabdominal ultrasound scan for women with an enlarged uterus or other pelvic pathology, such as fibroids or an ovarian cyst. [2012]"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Blood group and antibody screen",
+     "link": {
+      "index_6a": 18,
+      "inv_id": null,
+      "condition_match_6a": []
+     },
+     "role": "Blood group (RhD status)",
+     "diagnosis_basis": "Needed to decide on anti-D at 12+0 to 12+6 weeks when medical or surgical management is used.",
+     "status": "gap",
+     "gap_reason": "The 6A entry has no findings for this condition.",
+     "findings_6a": [],
+     "sources": [
+      {
+       "ref_id": "NG126",
+       "locator": "1.18.1",
+       "version": "NG126",
+       "published": "2019-04-17",
+       "updated": "2026-06-17",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "NG126",
+       "locator": "1.18.2",
+       "version": "NG126",
+       "published": "2019-04-17",
+       "updated": "2026-06-17",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "ectopic-pregnancy:20",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng126/resources/ectopic-pregnancy-and-miscarriage-diagnosis-and-initial-management-pdf-66141662244037",
+       "supporting_sentences": [
+        "Do not offer anti-D immunoglobulin prophylaxis as a treatment for ectopic pregnancy or miscarriage to women, trans men and non-binary people for an ectopic pregnancy, miscarriage or threatened miscarriage up to and including 11+6 weeks' gestation. If there is a discrepancy between length of gestation as measured from ultrasound and that calculated from last menstrual period, use the findings from ultrasound to guide management. [2026]",
+        "Offer anti-D immunoglobulin prophylaxis at a dose of at least 250 IU (50 micrograms) to women, trans men and non-binary people who are RhDnegative and are at 12+0 to 12+6 completed weeks of pregnancy and having medical management or a surgical procedure to manage ectopic pregnancy or miscarriage. [2026]"
+       ]
+      }
+     ]
+    }
+   ],
+   "clinical_scores": [],
+   "treatment": {
+    "drugs": [
+     {
+      "name": "Methotrexate as first option",
+      "explanation": "Offer when there is no significant pain, the mass is unruptured and under 35 mm with no heartbeat, hCG is under 1,500 IU per litre, there is no intrauterine pregnancy and follow-up is possible. Only after a definite diagnosis. Off-label at the time of the 2019 recommendation.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "NG126",
+        "locator": "1.15.1",
+        "version": "NG126",
+        "published": "2019-04-17",
+        "updated": "2026-06-17",
+        "checked": "2026-12-26"
+       },
+       {
+        "ref_id": "NG126",
+        "locator": "1.15 (prescribing note)",
+        "version": "NG126",
+        "published": "2019-04-17",
+        "updated": "2026-06-17",
+        "checked": "2026-12-26"
+       }
+      ],
+      "review_status": "needs-review",
+      "id": "ectopic-pregnancy:28",
+      "evidence": [
+       {
+        "url": "https://www.nice.org.uk/guidance/ng126/resources/ectopic-pregnancy-and-miscarriage-diagnosis-and-initial-management-pdf-66141662244037",
+        "supporting_sentences": [
+         "Offer systemic methotrexate to women who:",
+         "• have no significant pain and",
+         "• have an unruptured tubal ectopic pregnancy with an adnexal mass smaller than 35 mm with no visible heartbeat and",
+         "• have a serum hCG level less than 1,500 IU/litre and",
+         "• do not have an intrauterine pregnancy (as confirmed on an ultrasound scan) and",
+         "• are able to return for follow-up. Methotrexate should only be offered on a first visit when there is a definitive diagnosis of an ectopic pregnancy, and a viable intrauterine pregnancy has been excluded. Offer surgery where treatment with methotrexate is not acceptable to the woman. [2012, amended 2019]",
+         "1.15 Medical and surgical management In April 2019, the use of methotrexate in recommendations 1.15.1 to 1.15.4 was off label. See NICE's information on prescribing medicines."
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Choice of methotrexate or surgery",
+      "explanation": "For hCG 1,500 to under 5,000 IU per litre when the other suitability criteria are met.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "NG126",
+        "locator": "1.15.3",
+        "version": "NG126",
+        "published": "2019-04-17",
+        "updated": "2026-06-17",
+        "checked": "2026-12-26"
+       }
+      ],
+      "review_status": "needs-review",
+      "id": "ectopic-pregnancy:29",
+      "evidence": [
+       {
+        "url": "https://www.nice.org.uk/guidance/ng126/resources/ectopic-pregnancy-and-miscarriage-diagnosis-and-initial-management-pdf-66141662244037",
+        "supporting_sentences": [
+         "Offer the choice of either methotrexate or surgical management to women with an ectopic pregnancy who have a serum hCG level of at least 1,500 IU/litre and less than 5,000 IU/litre, who are able to return for follow‑up and who meet all of the following criteria:"
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Anti-D prophylaxis",
+      "explanation": "Not up to 11+6 weeks. Offer to RhD-negative patients at 12+0 to 12+6 weeks having medical or surgical management. Take the dose from NG126.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "NG126",
+        "locator": "1.18.1",
+        "version": "NG126",
+        "published": "2019-04-17",
+        "updated": "2026-06-17",
+        "checked": "2026-12-26"
+       },
+       {
+        "ref_id": "NG126",
+        "locator": "1.18.2",
+        "version": "NG126",
+        "published": "2019-04-17",
+        "updated": "2026-06-17",
+        "checked": "2026-12-26"
+       }
+      ],
+      "review_status": "needs-review",
+      "id": "ectopic-pregnancy:30",
+      "evidence": [
+       {
+        "url": "https://www.nice.org.uk/guidance/ng126/resources/ectopic-pregnancy-and-miscarriage-diagnosis-and-initial-management-pdf-66141662244037",
+        "supporting_sentences": [
+         "Do not offer anti-D immunoglobulin prophylaxis as a treatment for ectopic pregnancy or miscarriage to women, trans men and non-binary people for an ectopic pregnancy, miscarriage or threatened miscarriage up to and including 11+6 weeks' gestation. If there is a discrepancy between length of gestation as measured from ultrasound and that calculated from last menstrual period, use the findings from ultrasound to guide management. [2026]",
+         "Offer anti-D immunoglobulin prophylaxis at a dose of at least 250 IU (50 micrograms) to women, trans men and non-binary people who are RhDnegative and are at 12+0 to 12+6 completed weeks of pregnancy and having medical management or a surgical procedure to manage ectopic pregnancy or miscarriage. [2026]"
+        ]
+       }
+      ]
+     }
+    ],
+    "procedures": [
+     {
+      "name": "Surgery first line",
+      "explanation": "For inability to attend follow-up, significant pain, adnexal mass of 35 mm or more, fetal heartbeat, or hCG of 5,000 IU per litre or more.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "NG126",
+        "locator": "1.15.2",
+        "version": "NG126",
+        "published": "2019-04-17",
+        "updated": "2026-06-17",
+        "checked": "2026-12-26"
+       }
+      ],
+      "review_status": "needs-review",
+      "id": "ectopic-pregnancy:31",
+      "evidence": [
+       {
+        "url": "https://www.nice.org.uk/guidance/ng126/resources/ectopic-pregnancy-and-miscarriage-diagnosis-and-initial-management-pdf-66141662244037",
+        "supporting_sentences": [
+         "Offer surgery as a first-line treatment to women who are unable to return for follow-up after methotrexate treatment or who have any of the following:",
+         "• an ectopic pregnancy and significant pain",
+         "• an ectopic pregnancy with an adnexal mass of 35 mm or larger",
+         "• an ectopic pregnancy with a fetal heartbeat visible on an ultrasound scan",
+         "• an ectopic pregnancy and a serum hCG level of 5,000 IU/litre or more. [2012]"
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Laparoscopic approach",
+      "explanation": "When surgery is indicated, perform it laparoscopically whenever possible, considering her condition and how complex the procedure is.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "NG126",
+        "locator": "1.16.1",
+        "version": "NG126",
+        "published": "2019-04-17",
+        "updated": "2026-06-17",
+        "checked": "2026-12-25"
+       }
+      ],
+      "review_status": "needs-review",
+      "id": "ectopic-pregnancy:32",
+      "evidence": [
+       {
+        "url": "https://www.nice.org.uk/guidance/ng126/resources/ectopic-pregnancy-and-miscarriage-diagnosis-and-initial-management-pdf-66141662244037",
+        "supporting_sentences": [
+         "When surgical treatment is indicated for women with an ectopic pregnancy, it should be performed laparoscopically whenever possible, taking into account the condition of the woman and the complexity of the surgical procedure."
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Salpingectomy or salpingotomy",
+      "explanation": "Salpingectomy unless other infertility risk factors exist; consider salpingotomy then, warning that up to 1 in 5 need further treatment.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "NG126",
+        "locator": "1.17.1",
+        "version": "NG126",
+        "published": "2019-04-17",
+        "updated": "2026-06-17",
+        "checked": "2026-12-26"
+       },
+       {
+        "ref_id": "NG126",
+        "locator": "1.17.2",
+        "version": "NG126",
+        "published": "2019-04-17",
+        "updated": "2026-06-17",
+        "checked": "2026-12-26"
+       },
+       {
+        "ref_id": "NG126",
+        "locator": "1.17.3",
+        "version": "NG126",
+        "published": "2019-04-17",
+        "updated": "2026-06-17",
+        "checked": "2026-12-26"
+       }
+      ],
+      "review_status": "needs-review",
+      "id": "ectopic-pregnancy:33",
+      "evidence": [
+       {
+        "url": "https://www.nice.org.uk/guidance/ng126/resources/ectopic-pregnancy-and-miscarriage-diagnosis-and-initial-management-pdf-66141662244037",
+        "supporting_sentences": [
+         "Offer a salpingectomy to women undergoing surgery for an ectopic pregnancy unless they have other risk factors for infertility. [2012]",
+         "Consider salpingotomy as an alternative to salpingectomy for women with risk factors for infertility such as contralateral tube damage. [2012]",
+         "Inform women having a salpingotomy that up to 1 in 5 women may need further treatment. This treatment may include methotrexate and/or a salpingectomy. [2012]"
+        ]
+       }
+      ]
+     }
+    ],
+    "supportive": [
+     {
+      "name": "Expectant management",
+      "explanation": "Offer when stable and pain free, mass under 35 mm with no heartbeat, hCG 1,000 IU per litre or less and able to return; consider above 1,000 and below 1,500.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "NG126",
+        "locator": "1.14.1",
+        "version": "NG126",
+        "published": "2019-04-17",
+        "updated": "2026-06-17",
+        "checked": "2026-12-26"
+       },
+       {
+        "ref_id": "NG126",
+        "locator": "1.14.2",
+        "version": "NG126",
+        "published": "2019-04-17",
+        "updated": "2026-06-17",
+        "checked": "2026-12-26"
+       }
+      ],
+      "review_status": "needs-review",
+      "id": "ectopic-pregnancy:34",
+      "evidence": [
+       {
+        "url": "https://www.nice.org.uk/guidance/ng126/resources/ectopic-pregnancy-and-miscarriage-diagnosis-and-initial-management-pdf-66141662244037",
+        "supporting_sentences": [
+         "Offer expectant management as an option to women who:",
+         "• are clinically stable and pain free and",
+         "• have a tubal ectopic pregnancy measuring less than 35 mm with no visible heartbeat on transvaginal ultrasound scan and",
+         "• have serum hCG levels of 1,000 IU/L or less and",
+         "• have serum hCG levels above 1,000 IU/L and below 1,500 IU/L and",
+         "• are able to return for follow-up. [2019]"
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Information and emergency access",
+      "explanation": "Give oral and written information on options, contacts and when to seek emergency help.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "NG126",
+        "locator": "1.13.1",
+        "version": "NG126",
+        "published": "2019-04-17",
+        "updated": "2026-06-17",
+        "checked": "2026-12-26"
+       }
+      ],
+      "review_status": "needs-review",
+      "id": "ectopic-pregnancy:35",
+      "evidence": [
+       {
+        "url": "https://www.nice.org.uk/guidance/ng126/resources/ectopic-pregnancy-and-miscarriage-diagnosis-and-initial-management-pdf-66141662244037",
+        "supporting_sentences": [
+         "Give all women with an ectopic pregnancy oral and written information about:",
+         "• the treatment options and what to expect during and after treatment",
+         "• how they can contact a healthcare professional for advice after treatment if needed, and who this will be",
+         "• where and when to get help in an emergency. See also recommendation 1.2.1 for details of further information that should be provided. [2012, amended 2019]"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "complications": [
+    {
+     "name": "Tubal rupture, haemorrhage and shock",
+     "explanation": "Tubal rupture, severe haemorrhage and shock with multiorgan failure are listed complications; transfusion may be needed, as may urgent surgery.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "spECT",
+       "locator": "Complications",
+       "version": "last update 2025-03-27",
+       "published": null,
+       "updated": "2025-03-27",
+       "checked": "2026-12-25"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "ectopic-pregnancy:21",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK539860/",
+       "supporting_sentences": [
+        "- Tubal rupture"
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK539860/",
+       "supporting_sentences": [
+        "- Severe hemorrhage"
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK539860/",
+       "supporting_sentences": [
+        "- Blood transfusion"
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK539860/",
+       "supporting_sentences": [
+        "- Hemodynamic shock leading to multiorgan failure"
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK539860/",
+       "supporting_sentences": [
+        "Any patient exhibiting signs of a ruptured ectopic pregnancy should be urgently transferred for surgical intervention."
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Reduced fertility and recurrence",
+     "explanation": "Fertility impairment and recurrent ectopic pregnancy are listed complications; recurrence risk increases with previous ectopic pregnancies.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "spECT",
+       "locator": "Complications",
+       "version": "last update 2025-03-27",
+       "published": null,
+       "updated": "2025-03-27",
+       "checked": "2026-12-25"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "ectopic-pregnancy:22",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK539860/",
+       "supporting_sentences": [
+        "- Fertility impairment"
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK539860/",
+       "supporting_sentences": [
+        "- Recurrent ectopic pregnancy"
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK539860/",
+       "supporting_sentences": [
+        "- Prior ectopic pregnancy: Risk increases with previous ectopic pregnancies (10% after 1, >25% after 2 or more)"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Adhesions and psychological distress",
+     "explanation": "Adhesion formation and emotional and psychological distress are listed complications of ectopic pregnancy.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "spECT",
+       "locator": "Complications",
+       "version": "last update 2025-03-27",
+       "published": null,
+       "updated": "2025-03-27",
+       "checked": "2026-12-25"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "ectopic-pregnancy:23",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK539860/",
+       "supporting_sentences": [
+        "Complications of ectopic pregnancy include:"
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK539860/",
+       "supporting_sentences": [
+        "- Adhesion formation"
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK539860/",
+       "supporting_sentences": [
+        "- Emotional and psychological distress [4] [6] [1] [15]"
+       ]
+      }
+     ]
+    }
+   ],
+   "prognosis_follow_up": [
+    {
+     "name": "Follow-up in expectant management",
+     "explanation": "hCG on days 2, 4 and 7; if it falls 15% or more each time, weekly until under 20 IU per litre; otherwise review with senior advice.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "NG126",
+       "locator": "1.14.3",
+       "version": "NG126",
+       "published": "2019-04-17",
+       "updated": "2026-06-17",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "ectopic-pregnancy:24",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng126/resources/ectopic-pregnancy-and-miscarriage-diagnosis-and-initial-management-pdf-66141662244037",
+       "supporting_sentences": [
+        "For women with a tubal ectopic pregnancy being managed expectantly, repeat hCG levels on days 2, 4 and 7 after the original test and:",
+        "• if hCG levels drop by 15% or more from the previous value on days 2, 4 and 7, then repeat weekly until a negative result (less than 20 IU/L) is obtained or",
+        "• if hCG levels do not fall by 15%, stay the same or rise from the previous value, review the woman's clinical condition and seek senior advice to help decide further management. [2019]"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Follow-up after methotrexate",
+     "explanation": "hCG on days 4 and 7, then weekly until negative; reassess if it plateaus or rises.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "NG126",
+       "locator": "1.15.4",
+       "version": "NG126",
+       "published": "2019-04-17",
+       "updated": "2026-06-17",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "ectopic-pregnancy:25",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng126/resources/ectopic-pregnancy-and-miscarriage-diagnosis-and-initial-management-pdf-66141662244037",
+       "supporting_sentences": [
+        "For women with ectopic pregnancy who have had methotrexate, take 2 serum hCG measurements in the first week (days 4 and 7) after treatment and then 1 serum hCG measurement per week until a negative result is obtained. If hCG levels plateau or rise, reassess the woman's condition for further treatment. [2012]"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Follow-up after surgery",
+     "explanation": "After salpingotomy, hCG at 7 days then weekly until negative. After salpingectomy, urine pregnancy test at 3 weeks.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "NG126",
+       "locator": "1.17.4",
+       "version": "NG126",
+       "published": "2019-04-17",
+       "updated": "2026-06-17",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "NG126",
+       "locator": "1.17.5",
+       "version": "NG126",
+       "published": "2019-04-17",
+       "updated": "2026-06-17",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "ectopic-pregnancy:26",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng126/resources/ectopic-pregnancy-and-miscarriage-diagnosis-and-initial-management-pdf-66141662244037",
+       "supporting_sentences": [
+        "For women who have had a salpingotomy, take 1 serum hCG measurement at 7 days after surgery, then 1 serum hCG measurement per week until a negative result is obtained. [2012]",
+        "Advise women who have had a salpingectomy that they should take a urine pregnancy test after 3 weeks. Advise women to return for further assessment if the test is positive. [2012]"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Future pregnancy",
+     "explanation": "CKS quotes recurrence about 18.5% and subsequent spontaneous intrauterine pregnancy in about 64 to 76%. Patients can self-refer early in a later pregnancy.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "CKS-ECT",
+       "locator": "Prognosis",
+       "version": "revision of June 2026",
+       "published": null,
+       "updated": "2026-06",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "NG126",
+       "locator": "1.13.2",
+       "version": "NG126",
+       "published": "2019-04-17",
+       "updated": "2026-06-17",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "id": "ectopic-pregnancy:27",
+     "evidence": [
+      {
+       "url": "https://cks.nice.org.uk/topics/ectopic-pregnancy/background-information/prognosis/",
+       "supporting_sentences": [
+        "The rate of recurrence is about 18.5% [Elson, 2016].",
+        "About 64–76% of women are able to have a subsequent spontaneous intrauterine pregnancy [de Bennetot, 2012; Fernandez, 2013]."
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng126/resources/ectopic-pregnancy-and-miscarriage-diagnosis-and-initial-management-pdf-66141662244037",
+       "supporting_sentences": [
+        "Inform women who have had an ectopic pregnancy that they can self-refer to an early pregnancy assessment service in future pregnancies if they have any early concerns. [2012]"
+       ]
+      }
+     ]
+    }
+   ],
+   "gaps": [
+    "The NG126 recommendations read give no diagnostic clinical score, so clinical_scores is empty.",
+    "Non-tubal ectopic pregnancy management is not covered: the NG126 recommendations used are for tubal ectopic pregnancy.",
+    "6A gap: the 6A obstetric ultrasound entry (137) has no ectopic scan findings; the NG126 1.7 scan signs are carried here only. 6A is closed and was not changed."
+   ]
+  }
+ ]
+}

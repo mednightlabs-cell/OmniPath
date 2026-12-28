@@ -1,0 +1,1295 @@
+{
+ "schema_version": 1,
+ "graph_schema": "6B-pilot-1",
+ "review_status": "needs-review",
+ "entries": [
+  {
+   "id": "COND:diabetic-ketoacidosis",
+   "name": "Diabetic ketoacidosis",
+   "specialty": "Endocrinology",
+   "population": "Adults, and children and young people (NICE NG18 covers under 18s)",
+   "scope": "Recognition, diagnosis and early care of DKA. Fluid volumes, insulin and potassium regimens are not reproduced.",
+   "app_condition_ids": [
+    "V44-diabetic-ketoacidosis",
+    "V44-diabetic-ketoacidosis-PAEDS"
+   ],
+   "review_status": "needs-review",
+   "references": [
+    {
+     "ref_id": "NG18",
+     "title": "Diabetes (type 1 and type 2) in children and young people: diagnosis and management",
+     "publisher": "NICE",
+     "version": "NG18",
+     "published": "2015-08-01",
+     "updated": "2023-05-11",
+     "url": "https://www.nice.org.uk/guidance/ng18/chapter/Recommendations",
+     "accessed": "2026-12-26"
+    },
+    {
+     "ref_id": "SP-NBK560723",
+     "title": "Adult Diabetic Ketoacidosis",
+     "publisher": "StatPearls (NCBI Bookshelf)",
+     "version": "last update 2025-11-30",
+     "published": null,
+     "updated": "2025-11-30",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK560723/",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "causes": [
+    {
+     "name": "Common precipitants",
+     "explanation": "New-onset diabetes, acute illness and not taking treatment are common triggers, in type 1 diabetes more than type 2.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "SP-NBK560723",
+       "locator": "Etiology",
+       "version": "last update 2025-11-30",
+       "published": null,
+       "updated": "2025-11-30",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK560723/",
+       "supporting_sentences": [
+        "DKA develops more frequently in patients with type 1 diabetes, although patients with type 2 diabetes also face a significant risk."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK560723/",
+       "supporting_sentences": [
+        "Common precipitating factors include new-onset diabetes, acute medical conditions, and nonadherence to therapy."
+       ]
+      }
+     ],
+     "id": "diabetic-ketoacidosis:01"
+    },
+    {
+     "name": "Acute illness and infection",
+     "explanation": "Infections, trauma, pulmonary embolism and myocardial infarction often contribute; pneumonia and urinary infection are the commonest infective triggers.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "SP-NBK560723",
+       "locator": "Etiology",
+       "version": "last update 2025-11-30",
+       "published": null,
+       "updated": "2025-11-30",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "SP-NBK560723",
+       "locator": "Pathophysiology",
+       "version": "last update 2025-11-30",
+       "published": null,
+       "updated": "2025-11-30",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK560723/",
+       "supporting_sentences": [
+        "Catabolic stress from acute illnesses or injuries, eg, infections, urinary tract infections, pneumonia, trauma, pulmonary embolism, and myocardial infarction, often contributes to the onset of DKA."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK560723/",
+       "supporting_sentences": [
+        "Pneumonia and urinary tract infections are the most common infectious catalysts of DKA."
+       ]
+      }
+     ],
+     "id": "diabetic-ketoacidosis:02"
+    },
+    {
+     "name": "Drugs",
+     "explanation": "Corticosteroids, sympathomimetics, thiazides, pentamidine and some antipsychotics can trigger DKA.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "SP-NBK560723",
+       "locator": "Etiology",
+       "version": "last update 2025-11-30",
+       "published": null,
+       "updated": "2025-11-30",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK560723/",
+       "supporting_sentences": [
+        "Several drugs that interfere with carbohydrate metabolism, including corticosteroids, sympathomimetic agents, thiazides, and pentamidine, can also trigger DKA."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK560723/",
+       "supporting_sentences": [
+        "[1] Conventional and atypical antipsychotics may cause hyperglycemia and, in rare cases, lead to DKA."
+       ]
+      }
+     ],
+     "id": "diabetic-ketoacidosis:03"
+    },
+    {
+     "name": "SGLT2 inhibitors and other causes of euglycaemic DKA",
+     "explanation": "SGLT2 inhibitors and GLP-1 agonists are important contributors to DKA with near-normal glucose, which can also occur in pregnancy.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "SP-NBK560723",
+       "locator": "Etiology",
+       "version": "last update 2025-11-30",
+       "published": null,
+       "updated": "2025-11-30",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK560723/",
+       "supporting_sentences": [
+        "Sodium-glucose cotransporter 2 (SGLT2) inhibitors and GLP-1 agonists represent important contributors to euglycemic DKA."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK560723/",
+       "supporting_sentences": [
+        "[6] [7] Euglycemic DKA may also occur in pregnancy."
+       ]
+      }
+     ],
+     "id": "diabetic-ketoacidosis:04"
+    }
+   ],
+   "presentation": [
+    {
+     "name": "Symptoms in adults",
+     "explanation": "Thirst, passing much urine, hunger, then dry mouth, nausea, vomiting, abdominal pain and weight loss.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "SP-NBK560723",
+       "locator": "Pathophysiology",
+       "version": "last update 2025-11-30",
+       "published": null,
+       "updated": "2025-11-30",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK560723/",
+       "supporting_sentences": [
+        "Patients may have symptoms of hyperglycemia, eg, polyphagia, polyuria, or polydipsia."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK560723/",
+       "supporting_sentences": [
+        "Additionally, patients may report various other symptoms, including anorexia, nausea, vomiting, abdominal pain, and weight loss."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK560723/",
+       "supporting_sentences": [
+        "As patients become more volume-depleted, they may experience decreased urine output, a dry mouth, or decreased sweating, all of which are indicative of dehydration."
+       ]
+      }
+     ],
+     "id": "diabetic-ketoacidosis:05"
+    },
+    {
+     "name": "Signs in adults",
+     "explanation": "Fast heart rate and breathing, deep Kussmaul breathing, fruity breath and signs of dehydration.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "SP-NBK560723",
+       "locator": "Pathophysiology",
+       "version": "last update 2025-11-30",
+       "published": null,
+       "updated": "2025-11-30",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK560723/",
+       "supporting_sentences": [
+        "On physical examination, vital signs frequently reveal tachycardia and tachypnea."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK560723/",
+       "supporting_sentences": [
+        "Kussmaul breathing, characterized by labored, deep, and tachypneic respirations, may occur."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK560723/",
+       "supporting_sentences": [
+        "Clinicians may sometimes appreciate a fruity scent to the patient's breath, indicative of the presence of acetone."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK560723/",
+       "supporting_sentences": [
+        "Patients may have signs of dehydration, including poor capillary refill, skin turgor, and dry mucous membranes."
+       ]
+      }
+     ],
+     "id": "diabetic-ketoacidosis:06"
+    },
+    {
+     "name": "Children without known diabetes",
+     "explanation": "Check capillary glucose if there is thirst, polyuria, weight loss or tiredness together with vomiting, abdominal pain, hyperventilation, dehydration or reduced consciousness.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "NG18",
+       "locator": "1.4.1",
+       "version": "NG18",
+       "published": "2015-08-01",
+       "updated": "2023-05-11",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng18/chapter/Recommendations",
+       "supporting_sentences": [
+        "Measure capillary blood glucose at presentation in children and young people without known diabetes who have:"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng18/chapter/Recommendations",
+       "supporting_sentences": [
+        "increased thirst, polyuria, recent unexplained weight loss or excessive tiredness and any of"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng18/chapter/Recommendations",
+       "supporting_sentences": [
+        "nausea, vomiting, abdominal pain, hyperventilation, dehydration or reduced level of consciousness."
+       ]
+      }
+     ],
+     "id": "diabetic-ketoacidosis:07"
+    },
+    {
+     "name": "Children with diabetes and normal glucose",
+     "explanation": "Suspect DKA even with a normal glucose in a child with known diabetes who has nausea, vomiting, abdominal pain, hyperventilation, dehydration or reduced consciousness.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "NG18",
+       "locator": "1.4.4",
+       "version": "NG18",
+       "published": "2015-08-01",
+       "updated": "2023-05-11",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "NG18",
+       "locator": "1.4.3",
+       "version": "NG18",
+       "published": "2015-08-01",
+       "updated": "2023-05-11",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng18/chapter/Recommendations",
+       "supporting_sentences": [
+        "Suspect DKA even if the blood glucose is normal in a child or young person with known diabetes and any of the following:"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng18/chapter/Recommendations",
+       "supporting_sentences": [
+        "Be aware that children and young people taking insulin for diabetes may develop DKA with normal blood glucose levels."
+       ]
+      }
+     ],
+     "id": "diabetic-ketoacidosis:08"
+    }
+   ],
+   "differentials": [
+    {
+     "name": "Hyperosmolar hyperglycaemic state",
+     "features_of_alternative": "Listed by the source among conditions that may mimic DKA.",
+     "distinguishing": "The cited source only lists it; no distinguishing features are stated here, and mixed DKA with this state is not covered.",
+     "basis": "synthesis",
+     "sources": [
+      {
+       "ref_id": "SP-NBK560723",
+       "locator": "Differential Diagnosis",
+       "version": "last update 2025-11-30",
+       "published": null,
+       "updated": "2025-11-30",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK560723/",
+       "supporting_sentences": [
+        "- Hyperosmolar hyperglycemic nonketotic syndrome"
+       ]
+      }
+     ],
+     "id": "diabetic-ketoacidosis:09"
+    },
+    {
+     "name": "Starvation or alcoholic ketoacidosis",
+     "features_of_alternative": "Listed by the source among conditions that may mimic DKA.",
+     "distinguishing": "The cited source only lists them; no distinguishing features or thresholds are stated here.",
+     "basis": "synthesis",
+     "sources": [
+      {
+       "ref_id": "SP-NBK560723",
+       "locator": "Differential Diagnosis",
+       "version": "last update 2025-11-30",
+       "published": null,
+       "updated": "2025-11-30",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK560723/",
+       "supporting_sentences": [
+        "- Starvation ketosis"
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK560723/",
+       "supporting_sentences": [
+        "- Alcoholic ketoacidosis"
+       ]
+      }
+     ],
+     "id": "diabetic-ketoacidosis:10"
+    },
+    {
+     "name": "Acute pancreatitis",
+     "features_of_alternative": "Abdominal pain with raised pancreatic enzymes can occur in DKA without pancreatitis.",
+     "distinguishing": "Do not diagnose pancreatitis on enzymes alone; imaging can help when uncertain.",
+     "basis": "synthesis",
+     "sources": [
+      {
+       "ref_id": "SP-NBK560723",
+       "locator": "Differential Diagnosis",
+       "version": "last update 2025-11-30",
+       "published": null,
+       "updated": "2025-11-30",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "SP-NBK560723",
+       "locator": "Pathophysiology",
+       "version": "last update 2025-11-30",
+       "published": null,
+       "updated": "2025-11-30",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK560723/",
+       "supporting_sentences": [
+        "- Pancreatitis"
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK560723/",
+       "supporting_sentences": [
+        "[30] Therefore, in DKA cases, patients presenting with abdominal pain and elevated pancreatic enzymes should not be immediately diagnosed with acute pancreatitis."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK560723/",
+       "supporting_sentences": [
+        "[31] With such diagnostic uncertainty, imaging, eg, computed tomography (CT) scan, can help distinguish between mild to moderate elevation of enzymes due to DKA and acute pancreatitis."
+       ]
+      }
+     ],
+     "id": "diabetic-ketoacidosis:11"
+    },
+    {
+     "name": "Sepsis",
+     "features_of_alternative": "May mimic or trigger DKA.",
+     "distinguishing": "In children think about sepsis with fever or hypothermia, hypotension, refractory or lactic acidosis.",
+     "basis": "synthesis",
+     "sources": [
+      {
+       "ref_id": "SP-NBK560723",
+       "locator": "Differential Diagnosis",
+       "version": "last update 2025-11-30",
+       "published": null,
+       "updated": "2025-11-30",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "NG18",
+       "locator": "1.4.20",
+       "version": "NG18",
+       "published": "2015-08-01",
+       "updated": "2023-05-11",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK560723/",
+       "supporting_sentences": [
+        "- Sepsis"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng18/chapter/Recommendations",
+       "supporting_sentences": [
+        "Think about sepsis in a child or young person with DKA who has any of the following:"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng18/chapter/Recommendations",
+       "supporting_sentences": [
+        "fever or hypothermia"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng18/chapter/Recommendations",
+       "supporting_sentences": [
+        "hypotension"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng18/chapter/Recommendations",
+       "supporting_sentences": [
+        "refractory acidosis"
+       ]
+      }
+     ],
+     "id": "diabetic-ketoacidosis:12"
+    },
+    {
+     "name": "Toxic ingestion",
+     "features_of_alternative": "Ethylene glycol, methanol, paraldehyde or salicylate poisoning can cause a similar acidosis.",
+     "distinguishing": "The cited source only lists these exposures; no distinguishing features are stated here.",
+     "basis": "synthesis",
+     "sources": [
+      {
+       "ref_id": "SP-NBK560723",
+       "locator": "Differential Diagnosis",
+       "version": "last update 2025-11-30",
+       "published": null,
+       "updated": "2025-11-30",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK560723/",
+       "supporting_sentences": [
+        "- Toxicologic exposure (eg, ethylene glycol, methanol, paraldehyde, and salicylate)"
+       ]
+      }
+     ],
+     "id": "diabetic-ketoacidosis:13"
+    }
+   ],
+   "investigations": [
+    {
+     "name": "Ketones (blood)",
+     "link": {
+      "index_6a": 30,
+      "inv_id": "INV:blood-ketones",
+      "condition_match_6a": [
+       "Diabetic ketoacidosis"
+      ]
+     },
+     "role": "Ketone measurement",
+     "diagnosis_basis": "Diagnosis basis: in children, blood beta-hydroxybutyrate (or urine ketones if unavailable) is one of the three diagnostic elements.",
+     "status": "linked",
+     "gap_reason": null,
+     "findings_6a": [
+      {
+       "condition": "Diabetic ketoacidosis",
+       "findings": [
+        "Same-day emergency care; treatment can cause potassium disturbance, low glucose and hyperchloraemic acidosis",
+        "What it means: a serious, potentially life-threatening complication of diabetes with hyperglycaemia, acidosis and ketonaemia [SPDKA]",
+        "Distinguish: alcoholic and starvation ketoacidosis must be excluded; normal glucose is the key difference in the alcoholic type [DKA]",
+        "Diagnosis basis: hyperglycaemia is typical, but some patients have euglycaemic ketoacidosis: high anion gap acidosis with positive serum and urine ketones despite glucose below 250 mg/dL [SPDKA]"
+       ],
+       "criteria_variants": [
+        {
+         "group": "Diagnosis, all three",
+         "criterion": "Glucose above 11 or known diabetes; ketones above 3.0 or urine 2+; venous pH below 7.3 and/or bicarbonate below 15"
+        },
+        {
+         "group": "Severe markers",
+         "criterion": "Ketones above 6, pH below 7.0, GCS under 12, systolic BP below 90, anion gap above 16"
+        },
+        {
+         "group": "Criteria",
+         "criterion": "Glucose above 250 mg/dL, pH below 7.3, bicarbonate below 15 mEq/L, ketones present [SPDKA]"
+        }
+       ],
+       "sources_6a": [
+        {
+         "ref": "DKA",
+         "title": "JBDS 02, management of DKA in adults (Mar 2023)",
+         "url": "https://abcd.care/sites/default/files/site_uploads/JBDS_Guidelines_Current/JBDS_02_DKA_Guideline_with_QR_code_March_2023.pdf",
+         "accessed": "2026-12-25",
+         "published": null,
+         "updated": "2023-03",
+         "date_basis": "page text"
+        },
+        {
+         "ref": "DKABMJ",
+         "title": "BMJ 365:l1114, diabetic ketoacidosis review",
+         "url": "https://www.bmj.com/content/365/bmj.l1114",
+         "accessed": "2026-12-25",
+         "published": "2019-05-29",
+         "updated": null,
+         "date_basis": "page text"
+        },
+        {
+         "ref": "SPDKA",
+         "title": "StatPearls, Adult Diabetic Ketoacidosis",
+         "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK560723/",
+         "version": "last update 2025-11-30",
+         "published": null,
+         "updated": "2025-11-30",
+         "accessed": "2026-12-25"
+        }
+       ],
+       "evidence_6a": [
+        {
+         "line": "Distinguish: alcoholic and starvation ketoacidosis must be excluded; normal glucose is the key difference in the alcoholic type [DKA]",
+         "url": "https://abcd.care/sites/default/files/site_uploads/JBDS_Guidelines_Current/JBDS_02_DKA_Guideline_with_QR_code_March_2023.pdf",
+         "supporting_sentences": [
+          "It is important to exclude other cause of ketoacidosis, such as alcoholic ketoacidosis and starvation ketosis.",
+          "In alcoholic ketoacidosis, the normal glucose concentration glucose is the key difference"
+         ]
+        },
+        {
+         "line": "What it means: a serious, potentially life-threatening complication of diabetes with hyperglycaemia, acidosis and ketonaemia [SPDKA]",
+         "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK560723/",
+         "supporting_sentences": [
+          "Diabetic ketoacidosis (DKA) represents a serious, potentially life-threatening complication of diabetes characterized by hyperglycemia, acidosis, and ketonemia."
+         ]
+        },
+        {
+         "line": "Diagnosis basis: hyperglycaemia is typical, but some patients have euglycaemic ketoacidosis: high anion gap acidosis with positive serum and urine ketones despite glucose below 250 mg/dL [SPDKA]",
+         "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK560723/",
+         "supporting_sentences": [
+          "While hyperglycemia typically serves as the hallmark of DKA, a subset of patients may develop euglycemic DKA, characterized by high anion gap metabolic acidosis with positive serum and urine ketones, despite glucose levels below 250 mg/dL."
+         ]
+        }
+       ]
+      }
+     ],
+     "sources": [
+      {
+       "ref_id": "NG18",
+       "locator": "1.4.7",
+       "version": "NG18",
+       "published": "2015-08-01",
+       "updated": "2023-05-11",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "NG18",
+       "locator": "1.4.8",
+       "version": "NG18",
+       "published": "2015-08-01",
+       "updated": "2023-05-11",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng18/chapter/Recommendations",
+       "supporting_sentences": [
+        "capillary blood ketones (beta‑hydroxybutyrate) if near‑patient testing is available, or urine ketones if it is not"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng18/chapter/Recommendations",
+       "supporting_sentences": [
+        "ketonaemia (indicated by blood beta‑hydroxybutyrate above 3 mmol/litre) or ketonuria (++ and above on the standard strip marking scale)."
+       ]
+      }
+     ],
+     "id": "diabetic-ketoacidosis:14"
+    },
+    {
+     "name": "Glucose (fasting, random)",
+     "link": {
+      "index_6a": 27,
+      "inv_id": null,
+      "condition_match_6a": []
+     },
+     "role": "Glucose",
+     "diagnosis_basis": "Diagnosis basis: hyperglycaemia is usual, but glucose may be normal or only slightly raised, so a normal value does not exclude DKA.",
+     "status": "gap",
+     "gap_reason": "The 6A entry has no findings for this condition.",
+     "findings_6a": [],
+     "sources": [
+      {
+       "ref_id": "NG18",
+       "locator": "1.4.8",
+       "version": "NG18",
+       "published": "2015-08-01",
+       "updated": "2023-05-11",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "SP-NBK560723",
+       "locator": "Pathophysiology",
+       "version": "last update 2025-11-30",
+       "published": null,
+       "updated": "2025-11-30",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng18/chapter/Recommendations",
+       "supporting_sentences": [
+        "hyperglycaemia (plasma glucose more than 11 mmol/litre) and"
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK560723/",
+       "supporting_sentences": [
+        "[26] Blood glucose may be normal or minimally elevated in patients with DKA (<300 mg/dL), where the underlying risk of hypoglycemia preexists, eg, in patients with alcohol use disorder or patients receiving insulin or SGLT2 inhibitors."
+       ]
+      }
+     ],
+     "id": "diabetic-ketoacidosis:15"
+    },
+    {
+     "name": "Arterial / venous blood gas",
+     "link": {
+      "index_6a": 35,
+      "inv_id": "INV:blood-gas",
+      "condition_match_6a": []
+     },
+     "role": "Acidosis",
+     "diagnosis_basis": "Diagnosis basis: acidosis on capillary or venous pH or bicarbonate; in children severity is graded by the same two values.",
+     "status": "gap",
+     "gap_reason": "The 6A entry has no findings for this condition.",
+     "findings_6a": [],
+     "sources": [
+      {
+       "ref_id": "NG18",
+       "locator": "1.4.8",
+       "version": "NG18",
+       "published": "2015-08-01",
+       "updated": "2023-05-11",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "NG18",
+       "locator": "1.4.9",
+       "version": "NG18",
+       "published": "2015-08-01",
+       "updated": "2023-05-11",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng18/chapter/Recommendations",
+       "supporting_sentences": [
+        "acidosis (indicated by blood pH below 7.3 or plasma bicarbonate below 15 mmol/litre) and"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng18/chapter/Recommendations",
+       "supporting_sentences": [
+        "Diagnose DKA severity as follows:"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng18/chapter/Recommendations",
+       "supporting_sentences": [
+        "severe DKA if blood pH is below 7.1 or plasma bicarbonate is below 5 mmol/litre."
+       ]
+      }
+     ],
+     "id": "diabetic-ketoacidosis:16"
+    },
+    {
+     "name": "Urea and electrolytes with creatinine and eGFR",
+     "link": {
+      "index_6a": 22,
+      "inv_id": null,
+      "condition_match_6a": []
+     },
+     "role": "Electrolytes and kidney function",
+     "diagnosis_basis": "Monitor potassium, sodium and urea; serum potassium may look high although body potassium is depleted.",
+     "status": "gap",
+     "gap_reason": "The 6A entry has no findings for this condition.",
+     "findings_6a": [],
+     "sources": [
+      {
+       "ref_id": "NG18",
+       "locator": "1.4.13",
+       "version": "NG18",
+       "published": "2015-08-01",
+       "updated": "2023-05-11",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "SP-NBK560723",
+       "locator": "Pathophysiology",
+       "version": "last update 2025-11-30",
+       "published": null,
+       "updated": "2025-11-30",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng18/chapter/Recommendations",
+       "supporting_sentences": [
+        "plasma sodium, potassium, urea and creatinine"
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK560723/",
+       "supporting_sentences": [
+        "Serum potassium is usually elevated because of a shift of potassium from the intracellular to the extracellular space caused by acidosis and insulin deficiency."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK560723/",
+       "supporting_sentences": [
+        "However, total body potassium may be depleted or become depleted quickly with insulin administration."
+       ]
+      }
+     ],
+     "id": "diabetic-ketoacidosis:17"
+    }
+   ],
+   "clinical_scores": [],
+   "treatment": {
+    "drugs": [],
+    "procedures": [
+     {
+      "name": "Urgent hospital care",
+      "explanation": "Send a child with suspected DKA to a hospital with acute paediatric facilities at once and tell the family it is serious.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "NG18",
+        "locator": "1.4.5",
+        "version": "NG18",
+        "published": "2015-08-01",
+        "updated": "2023-05-11",
+        "checked": "2026-12-26"
+       },
+       {
+        "ref_id": "NG18",
+        "locator": "1.4.6",
+        "version": "NG18",
+        "published": "2015-08-01",
+        "updated": "2023-05-11",
+        "checked": "2026-12-26"
+       }
+      ],
+      "review_status": "needs-review",
+      "evidence": [
+       {
+        "url": "https://www.nice.org.uk/guidance/ng18/chapter/Recommendations",
+        "supporting_sentences": [
+         "Immediately send them to a hospital with acute paediatric facilities if:"
+        ]
+       },
+       {
+        "url": "https://www.nice.org.uk/guidance/ng18/chapter/Recommendations",
+        "supporting_sentences": [
+         "If DKA is suspected or confirmed in a child or young person, explain to them and to their families or carers that DKA is serious and that they need urgent hospital assessment."
+        ]
+       }
+      ],
+      "id": "diabetic-ketoacidosis:24"
+     },
+     {
+      "name": "Intravenous fluid and insulin",
+      "explanation": "The main treatments are fluid replacement, insulin, electrolyte replacement and supportive care; NICE gives intravenous therapy to children who are not alert, vomiting or dehydrated.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "SP-NBK560723",
+        "locator": "Pathophysiology",
+        "version": "last update 2025-11-30",
+        "published": null,
+        "updated": "2025-11-30",
+        "checked": "2026-12-26"
+       },
+       {
+        "ref_id": "NG18",
+        "locator": "1.4.21",
+        "version": "NG18",
+        "published": "2015-08-01",
+        "updated": "2023-05-11",
+        "checked": "2026-12-26"
+       }
+      ],
+      "review_status": "needs-review",
+      "evidence": [
+       {
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK560723/",
+        "supporting_sentences": [
+         "The primary management approach to DKA management includes fluid resuscitation and maintenance, insulin therapy, electrolyte replacement, and supportive care."
+        ]
+       },
+       {
+        "url": "https://www.nice.org.uk/guidance/ng18/chapter/Recommendations",
+        "supporting_sentences": [
+         "Treat DKA with intravenous fluids and intravenous insulin if the child or young person is not alert, is nauseated or vomiting, or is clinically dehydrated."
+        ]
+       }
+      ],
+      "id": "diabetic-ketoacidosis:25"
+     },
+     {
+      "name": "Level of care for high-risk children",
+      "explanation": "Children under 2 years, or with severe DKA, need one-to-one nursing on a high-dependency unit or paediatric ward.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "NG18",
+        "locator": "1.4.16",
+        "version": "NG18",
+        "published": "2015-08-01",
+        "updated": "2023-05-11",
+        "checked": "2026-12-26"
+       },
+       {
+        "ref_id": "NG18",
+        "locator": "1.4.51",
+        "version": "NG18",
+        "published": "2015-08-01",
+        "updated": "2023-05-11",
+        "checked": "2026-12-26"
+       }
+      ],
+      "review_status": "needs-review",
+      "evidence": [
+       {
+        "url": "https://www.nice.org.uk/guidance/ng18/chapter/Recommendations",
+        "supporting_sentences": [
+         "Children and young people with DKA should be cared for with one‑to‑one nursing either on a high‑dependency unit (preferably a paediatric unit) or on a general paediatric ward, if:"
+        ]
+       },
+       {
+        "url": "https://www.nice.org.uk/guidance/ng18/chapter/Recommendations",
+        "supporting_sentences": [
+         "they are younger than 2 years or"
+        ]
+       },
+       {
+        "url": "https://www.nice.org.uk/guidance/ng18/chapter/Recommendations",
+        "supporting_sentences": [
+         "they have severe DKA (blood pH below 7.1)"
+        ]
+       }
+      ],
+      "id": "diabetic-ketoacidosis:26"
+     }
+    ],
+    "supportive": [
+     {
+      "name": "Check potassium before insulin",
+      "explanation": "In adults, start insulin only once serum potassium is high enough, because insulin drives potassium into cells and can cause arrhythmia.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "SP-NBK560723",
+        "locator": "Pathophysiology",
+        "version": "last update 2025-11-30",
+        "published": null,
+        "updated": "2025-11-30",
+        "checked": "2026-12-26"
+       }
+      ],
+      "review_status": "needs-review",
+      "evidence": [
+       {
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK560723/",
+        "supporting_sentences": [
+         "Insulin therapy should only be initiated when the serum potassium level is 3.5 mmol/L or higher."
+        ]
+       },
+       {
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK560723/",
+        "supporting_sentences": [
+         "If serum potassium is below this limit, initiating insulin will worsen hypokalemia by shifting potassium into the intracellular space."
+        ]
+       }
+      ],
+      "id": "diabetic-ketoacidosis:27"
+     },
+     {
+      "name": "Children: order and timing of insulin",
+      "explanation": "Start the insulin infusion after intravenous fluids have begun and do not give intravenous insulin boluses; disconnect any insulin pump.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "NG18",
+        "locator": "1.4.36",
+        "version": "NG18",
+        "published": "2015-08-01",
+        "updated": "2023-05-11",
+        "checked": "2026-12-26"
+       },
+       {
+        "ref_id": "NG18",
+        "locator": "1.4.37",
+        "version": "NG18",
+        "published": "2015-08-01",
+        "updated": "2023-05-11",
+        "checked": "2026-12-26"
+       }
+      ],
+      "review_status": "needs-review",
+      "evidence": [
+       {
+        "url": "https://www.nice.org.uk/guidance/ng18/chapter/Recommendations",
+        "supporting_sentences": [
+         "Start an intravenous insulin infusion 1 to 2 hours after beginning intravenous fluid therapy in children and young people with DKA."
+        ]
+       },
+       {
+        "url": "https://www.nice.org.uk/guidance/ng18/chapter/Recommendations",
+        "supporting_sentences": [
+         "Do not give bolus doses of intravenous insulin."
+        ]
+       },
+       {
+        "url": "https://www.nice.org.uk/guidance/ng18/chapter/Recommendations",
+        "supporting_sentences": [
+         "If a child or young person with DKA is using an insulin pump, disconnect the pump when starting intravenous insulin therapy."
+        ]
+       }
+      ],
+      "id": "diabetic-ketoacidosis:28"
+     },
+     {
+      "name": "Bicarbonate",
+      "explanation": "Do not give intravenous bicarbonate to children unless life-threatening hyperkalaemia or severe acidosis is affecting the heart and a paediatric intensivist has been consulted.",
+      "basis": "source",
+      "sources": [
+       {
+        "ref_id": "NG18",
+        "locator": "1.4.34",
+        "version": "NG18",
+        "published": "2015-08-01",
+        "updated": "2023-05-11",
+        "checked": "2026-12-26"
+       }
+      ],
+      "review_status": "needs-review",
+      "evidence": [
+       {
+        "url": "https://www.nice.org.uk/guidance/ng18/chapter/Recommendations",
+        "supporting_sentences": [
+         "Do not give intravenous sodium bicarbonate to children and young people with DKA unless:"
+        ]
+       },
+       {
+        "url": "https://www.nice.org.uk/guidance/ng18/chapter/Recommendations",
+        "supporting_sentences": [
+         "they have compromised cardiac contractility, caused by life-threatening hyperkalaemia or severe acidosis and"
+        ]
+       },
+       {
+        "url": "https://www.nice.org.uk/guidance/ng18/chapter/Recommendations",
+        "supporting_sentences": [
+         "you have discussed with the paediatric intensivist."
+        ]
+       }
+      ],
+      "id": "diabetic-ketoacidosis:29"
+     }
+    ]
+   },
+   "complications": [
+    {
+     "name": "Cerebral oedema",
+     "explanation": "The most important cause of death, mainly in younger patients; headache or confusion may signal it and it needs immediate treatment.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "SP-NBK560723",
+       "locator": "Prognosis",
+       "version": "last update 2025-11-30",
+       "published": null,
+       "updated": "2025-11-30",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "SP-NBK560723",
+       "locator": "Pathophysiology",
+       "version": "last update 2025-11-30",
+       "published": null,
+       "updated": "2025-11-30",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK560723/",
+       "supporting_sentences": [
+        "The most important cause of mortality is cerebral edema, usually seen in younger patients."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK560723/",
+       "supporting_sentences": [
+        "In patients who may be developing cerebral edema, headache, or confusion may be present."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK560723/",
+       "supporting_sentences": [
+        "If found, this needs to be treated immediately."
+       ]
+      }
+     ],
+     "id": "diabetic-ketoacidosis:18"
+    },
+    {
+     "name": "Hypoglycaemia and low potassium",
+     "explanation": "Hypoglycaemia is the commonest treatment complication; low potassium can cause weakness, arrhythmia and arrest.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "SP-NBK560723",
+       "locator": "Complications",
+       "version": "last update 2025-11-30",
+       "published": null,
+       "updated": "2025-11-30",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK560723/",
+       "supporting_sentences": [
+        "Hypoglycemia represents the most common complication during the treatment of DKA, affecting an estimated 5% to 25% of patients."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK560723/",
+       "supporting_sentences": [
+        "Severe hypokalemia can lead to muscle weakness, cardiac arrhythmias, and cardiac arrest."
+       ]
+      }
+     ],
+     "id": "diabetic-ketoacidosis:19"
+    },
+    {
+     "name": "Kidney injury and lung complications",
+     "explanation": "Rhabdomyolysis with acute kidney injury and acute respiratory failure are recognised complications.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "SP-NBK560723",
+       "locator": "Complications",
+       "version": "last update 2025-11-30",
+       "published": null,
+       "updated": "2025-11-30",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK560723/",
+       "supporting_sentences": [
+        "Rhabdomyolysis may occur in patients with DKA, particularly in cases of severe hypophosphatemia, and can result in acute kidney injury."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK560723/",
+       "supporting_sentences": [
+        "[56] Acute respiratory failure may develop secondary to pneumonia, acute respiratory distress syndrome (ARDS), or pulmonary edema."
+       ]
+      }
+     ],
+     "id": "diabetic-ketoacidosis:20"
+    }
+   ],
+   "prognosis_follow_up": [
+    {
+     "name": "Monitoring during treatment",
+     "explanation": "In children, record glucose, vital signs, fluid balance and consciousness at least hourly, with repeat bloods from 2 hours and then at least 4-hourly.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "NG18",
+       "locator": "1.4.46",
+       "version": "NG18",
+       "published": "2015-08-01",
+       "updated": "2023-05-11",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "NG18",
+       "locator": "1.4.7",
+       "version": "NG18",
+       "published": "2015-08-01",
+       "updated": "2023-05-11",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "NG18",
+       "locator": "1.4.50",
+       "version": "NG18",
+       "published": "2015-08-01",
+       "updated": "2023-05-11",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng18/chapter/Recommendations",
+       "supporting_sentences": [
+        "Monitor and record the following at least hourly in children and young people with DKA:"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng18/chapter/Recommendations",
+       "supporting_sentences": [
+        "capillary blood glucose"
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng18/chapter/Recommendations",
+       "supporting_sentences": [
+        "level of consciousness (using the modified Glasgow Coma Scale)."
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng18/chapter/Recommendations",
+       "supporting_sentences": [
+        "At 2 hours after starting treatment, and then at least every 4 hours, carry out and record the results of the following blood tests in children and young people with DKA:"
+       ]
+      }
+     ],
+     "id": "diabetic-ketoacidosis:21"
+    },
+    {
+     "name": "Changing to subcutaneous insulin",
+     "explanation": "Change from intravenous insulin only when ketosis is resolving and the child is alert and drinking without nausea, overlapping before the infusion stops.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "NG18",
+       "locator": "1.4.43",
+       "version": "NG18",
+       "published": "2015-08-01",
+       "updated": "2023-05-11",
+       "checked": "2026-12-26"
+      },
+      {
+       "ref_id": "NG18",
+       "locator": "1.4.44",
+       "version": "NG18",
+       "published": "2015-08-01",
+       "updated": "2023-05-11",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng18/chapter/Recommendations",
+       "supporting_sentences": [
+        "Do not change from intravenous insulin to subcutaneous insulin in a child or young person with DKA until ketosis is resolving, they are alert, and they can take oral fluids without nausea or vomiting."
+       ]
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng18/chapter/Recommendations",
+       "supporting_sentences": [
+        "Start subcutaneous insulin in a child or young person with DKA at least 30 minutes before stopping intravenous insulin."
+       ]
+      }
+     ],
+     "id": "diabetic-ketoacidosis:22"
+    },
+    {
+     "name": "Outlook",
+     "explanation": "Outcomes are good for most people treated promptly; coma, hypothermia and low urine output predict worse outcomes.",
+     "basis": "source",
+     "sources": [
+      {
+       "ref_id": "SP-NBK560723",
+       "locator": "Prognosis",
+       "version": "last update 2025-11-30",
+       "published": null,
+       "updated": "2025-11-30",
+       "checked": "2026-12-26"
+      }
+     ],
+     "review_status": "needs-review",
+     "evidence": [
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK560723/",
+       "supporting_sentences": [
+        "For most patients treated promptly, the outcomes are good, especially if the trigger is not an infection."
+       ]
+      },
+      {
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK560723/",
+       "supporting_sentences": [
+        "Patients who present in a comatose state, hypothermia, and oliguria tend to have the worst outcomes."
+       ]
+      }
+     ],
+     "id": "diabetic-ketoacidosis:23"
+    }
+   ],
+   "gaps": [
+    "Fluid, insulin, potassium and glucose regimens are not itemised: use the source guideline or local protocol.",
+    "Adult items rest on StatPearls (NBK560723) only; no adult national guideline was read.",
+    "Adult and child diagnostic criteria differ and are kept as separate items; they are not reconciled.",
+    "No 6A findings for this condition on urea and electrolytes, glucose or blood gas tests unless shown as linked.",
+    "Hyperosmolar hyperglycaemic state management is not covered."
+   ]
+  }
+ ]
+}
