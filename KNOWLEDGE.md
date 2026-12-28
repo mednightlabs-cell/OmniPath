@@ -10,17 +10,17 @@ python3 tools/verify_release.py
 python3 -m unittest discover -s tests
 ```
 
-## Contents (verified on main `3e8b1335`, 2026-12-23)
+## Contents (verified 2026-12-28)
 
 | Entity | Count |
 |---|---:|
-| Conditions (CON) | 4,622 |
+| Conditions (CON) | 4,632 |
 | Drugs (DRG) | 2,000 |
 | Organisms (ORG) | 405 |
 | Drug classes (CLS) | 1,179 |
-| **Total linked entities** | **8,206** |
+| **Total linked entities** | **8,216** |
 
-Also verified: 71,270 stored edges (142,540 link rows), 82,825 inline hot links, 64,748 sections, 11,888 aliases, 8,270 perspectives, 1,122 adult/paediatric twin pairs, and 4,567 of 4,622 conditions graded (55 ungraded). `verify_release.py` passes 13 gates. App version 9.23.0 (versionCode 123). These counts are guarded by `tests/test_docs_catalogue.py` against the committed build reports; regenerate the reports from the release commit before shipping.
+Also verified: 71,524 stored edges (143,048 link rows), 83,240 inline hot links, 64,818 sections, 11,898 aliases, 8,280 perspectives, 1,122 adult/paediatric twin pairs, and 4,577 of 4,632 conditions graded (55 ungraded). `verify_release.py` passes 13 gates. App version 9.23.0 (versionCode 123). These counts are guarded by `tests/test_docs_catalogue.py` against the committed build reports; regenerate the reports from the release commit before shipping.
 
 ## Schema and search
 

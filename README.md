@@ -2,7 +2,7 @@
 
 OmniPath is a native Kotlin Android app that brings conditions, drugs, organisms and bedside clinical tools together in one fast, fully offline knowledge graph.
 
-**Current catalogue:** 4,622 conditions · 2,000 drugs · 405 organisms · 1,179 drug classes · 8,206 linked entities.
+**Current catalogue:** 4,632 conditions · 2,000 drugs · 405 organisms · 1,179 drug classes · 8,216 linked entities.
 
 Counts are catalogue entries by type (the four type counts sum to the linked-entity total). The shipped database's raw entity total is higher: the paediatric split stores adult and paediatric twins of a condition as separate entities, so database entity counts and catalogue counts are not directly comparable.
 

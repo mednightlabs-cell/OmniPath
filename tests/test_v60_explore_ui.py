@@ -63,7 +63,7 @@ EXPECTED_TO_BUILD = {
 # On the paediatric-emergency branch build (4,622 conditions) the branch is
 # live at 176 = 165 + 11 new part-b entries, and the other 7 keep these counts.
 SPLIT_TO_BUILD_COUNTS = {
-    'oncology': 145, 'clinical-genetics': 37, 'paediatric-nephrology': 62,  # 61 + haematuria at the 2026-12-28 live flip
+    'oncology': 145, 'clinical-genetics': 37, 'paediatric-nephrology': 72,  # 61 + haematuria at the live flip + 10 Branch 3 entries (PR #25)
     'paediatric-neurology': 114, 'paediatric-emergency': 165,
     'general-surgery': 53, 'cardiothoracic-surgery': 37,
     'child-psychiatry': 62,
@@ -200,10 +200,12 @@ class TestExploreQueries(unittest.TestCase):
         # The Phase 1 build wires 488 v60 entries (3,489 conditions); the v59 asset has 3,001.
         # The split build has 4,611 conditions (1,122 twin pairs, no shared age group).
         # The paediatric-emergency branch build has 4,622 (4,611 + 11 new entries).
+        # The Branch 3 build (PR #25) has 4,632 (4,622 + 10 paediatric-nephrology entries).
         cls.phase1 = cls.con_total == 3489
         cls.split = cls.con_total == 4611
-        cls.branch = cls.con_total == 4622
-        assert cls.con_total in (3001, 3489, 4611, 4622), 'unexpected condition total %d' % cls.con_total
+        cls.branch3 = cls.con_total == 4632
+        cls.branch = cls.con_total in (4622, 4632)
+        assert cls.con_total in (3001, 3489, 4611, 4622, 4632), 'unexpected condition total %d' % cls.con_total
 
     @classmethod
     def tearDownClass(cls):
@@ -233,7 +235,9 @@ class TestExploreQueries(unittest.TestCase):
             # Branch build (4,622 conditions): the 11 new entries are all
             # paediatric, so adult-only stays 2,939 and paediatric-only grows
             # 1,672 -> 1,683. No shared group post-split.
-            self.assertEqual(counts, {'adult-only': 2939, 'paediatric-only': 1683,
+            # Branch 3 build: 10 more paediatric-only entries (1,683 -> 1,693).
+            self.assertEqual(counts, {'adult-only': 2939,
+                                      'paediatric-only': 1693 if self.branch3 else 1683,
                                       'shared': 0})
         elif self.split:
             # No shared group post-split: 2,939 adult-only + 1,672 paediatric-only.
@@ -281,7 +285,9 @@ class TestExploreQueries(unittest.TestCase):
             # new entries (all paediatric-only, O3 tag); every other
             # specialty is unchanged from the split build.
             self.assertEqual(dict(rows), {'cross-cutting': 682, 'internal-medicine': 2715,
-                                          'obstetrics-gynaecology': 321, 'paediatrics': 1702,
+                                          'obstetrics-gynaecology': 321,
+                                          # Branch 3 build: +10 paediatric entries (1,702 -> 1,712).
+                                          'paediatrics': 1712 if self.branch3 else 1702,
                                           'surgery': 1201})
         elif self.split:
             # Split build (4,611 conditions): twins inherit their system's
