@@ -6,7 +6,6 @@ import com.omnipath.app.clinical_tools.*
 import com.omnipath.app.features.*
 import com.omnipath.app.ui.*
 
-import androidx.test.core.app.ActivityScenario
 import androidx.test.espresso.Espresso.onView
 import androidx.test.espresso.Espresso.pressBack
 import androidx.test.espresso.action.ViewActions.click
@@ -33,7 +32,7 @@ import org.junit.runner.RunWith
 class SearchSmokeTest {
 
     @Test fun malaria_opens_and_has_mind_tree() {
-        ActivityScenario.launch(MainActivity::class.java).use {
+        UiTestSupport.launchMain().use {
             UiTestSupport.awaitMainUi()
             UiTestSupport.openTab("Search")
             UiTestSupport.waitFor(

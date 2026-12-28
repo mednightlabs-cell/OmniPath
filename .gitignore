@@ -2,6 +2,9 @@
 # intermediate v7 database written by tools/build_knowledge.py
 /data-build/
 
+# packaged v11 asset written by tools/build_v11.py; CI rebuilds it, never commit it
+/app/src/main/assets/knowledge.db
+
 # production signing: never commit the release keystore or its passwords
 /keystore.properties
 *.keystore
