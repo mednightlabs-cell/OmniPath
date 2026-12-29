@@ -42,7 +42,9 @@ internal data class SharedClass(val classId: String, val className: String)
 
 /** A sentence in one drug's own text that names the other drug, its alias or its class. */
 internal data class TextMatch(
+    val fromId: String,
     val fromName: String,
+    val toId: String,
     val toName: String,
     val heading: String,
     val matchedTerm: String,
@@ -51,7 +53,9 @@ internal data class TextMatch(
 
 /** Everything found for one ordered pair, in the order the UI renders it. */
 internal data class PairFindings(
+    val aId: String,
     val aName: String,
+    val bId: String,
     val bName: String,
     val sharedClasses: List<SharedClass>,
     val textMatches: List<TextMatch>,
@@ -118,7 +122,7 @@ internal fun findTextMatches(source: InteractionDrug, target: InteractionDrug): 
             splitClinicalSentences(text).forEach { sentence ->
                 val lower = sentence.lowercase(Locale.ROOT)
                 val hit = terms.firstOrNull { containsTerm(lower, it) } ?: return@forEach
-                out.add(TextMatch(source.name, target.name, heading, hit, sentence))
+                out.add(TextMatch(source.id, source.name, target.id, target.name, heading, hit, sentence))
             }
         }
     return out.distinctBy { it.heading + "|" + it.sentence }
@@ -135,7 +139,9 @@ internal fun sharedClassesOf(a: InteractionDrug, b: InteractionDrug): List<Share
 
 /** Everything the UI shows for one pair, both directions of text searched. */
 internal fun analysePair(a: InteractionDrug, b: InteractionDrug): PairFindings = PairFindings(
+    aId = a.id,
     aName = a.name,
+    bId = b.id,
     bName = b.name,
     sharedClasses = sharedClassesOf(a, b),
     textMatches = findTextMatches(a, b) + findTextMatches(b, a),
