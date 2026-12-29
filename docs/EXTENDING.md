@@ -148,3 +148,13 @@ Only when no tier above can express the change. Then: edit this one file, append
 `meta.schema`, extend the builder, keep every §8 view column-stable, revalidate.
 Never re-introduce a second DDL copy in Kotlin or Python — the on-device overlay
 (paths.db) is created from §6 of this same file.
+
+---
+
+## M5.2 — Incremental migration standing rule
+
+1. Migrate in small steps: one coherent slice per step, never a big-bang rewrite.
+2. Compile and test after each step; a step is not done until its build and tests pass on its exact head.
+3. Each step lands as a separate, documented branch/commit before merge, so any step can be reviewed, QA'd and reverted on its own.
+4. No merge before QA PASS and green CI on the exact head; merges/pushes route through Yamamoto.
+5. If a step fails, stop at that step, report the exact failure, and do not stack further steps on a red base.
