@@ -347,7 +347,7 @@ internal fun MainActivity.renderSearchBody() {
     })
     // Compare has its own picker; the shared search box is only for the first two modes.
     (searchInput?.parent as? View)?.visibility = if (searchMode == 2) View.GONE else View.VISIBLE
-    searchInput?.hint = if (searchMode == 0) "Search conditions, organisms and drugs..." else "Enter symptoms, e.g. fever + rash"
+    searchInput?.hint = if (searchMode == 0) "Search conditions, organisms, drugs and drug classes..." else "Enter symptoms, e.g. fever + rash"
     searchJob?.cancel()
     searchList = null
     searchAdapter = null
@@ -469,6 +469,16 @@ internal fun MainActivity.runSearchFor(text: String) {
     renderSearchBody()
 }
 
+/**
+ * Entity types a search scope covers. ALL includes drug classes (CLS) so a
+ * class name typed into plain search finds the class entity (M8 task 15);
+ * member drugs are NOT expanded into plain results -- that would flood them
+ * (e.g. every macrolide for "macrolide"). Members stay one tap away on the
+ * class page / class browsing. Narrow scopes stay single-type.
+ */
+internal fun searchScopeTypes(scope: String): List<String> =
+    if (scope == "ALL") listOf("ORG", "CON", "DRG", "CLS") else listOf(scope)
+
 internal fun MainActivity.runSearch(debounce: Boolean) {
     val results = searchResults ?: return
     searchJob?.cancel()
@@ -483,7 +493,7 @@ internal fun MainActivity.runSearch(debounce: Boolean) {
         return
     }
     val db = knowledge() ?: return
-    val types = if (searchScope == "ALL") listOf("ORG", "CON", "DRG") else listOf(searchScope)
+    val types = searchScopeTypes(searchScope)
     val spec = KnowledgeDb.BrowseSpec(types, text, deep = searchScope == "ORG")
     searchJob = lifecycleScope.launch {
         if (debounce) delay(SEARCH_DEBOUNCE)
