@@ -200,7 +200,7 @@ class TestCrossLinkResolution(unittest.TestCase):
                     rec += 1
         self.assertEqual(total, 1407)
         self.assertEqual(to_pb, 970)
-        self.assertEqual(to_old, 7)
+        self.assertEqual(to_old, 10)
         self.assertEqual(rec, 427)
 
 
