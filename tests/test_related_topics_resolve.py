@@ -5,6 +5,7 @@ toasts, so a renamed/typo'd topic in ClinicalTools.kt would be a dead chip.
 """
 import json
 import re
+import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -30,9 +31,14 @@ def condition_names():
     return names
 
 
-def test_every_hard_coded_related_topic_resolves():
-    topics = hard_coded_topics()
-    assert topics, "no hard-coded related topics found in ClinicalTools.kt"
-    names = condition_names()
-    missing = sorted(t for t in topics if t.lower() not in names)
-    assert not missing, f"related topics not in catalogue: {missing}"
+class TestRelatedTopicsResolve(unittest.TestCase):
+    def test_every_hard_coded_related_topic_resolves(self):
+        topics = hard_coded_topics()
+        self.assertTrue(topics, "no hard-coded related topics found in ClinicalTools.kt")
+        names = condition_names()
+        missing = sorted(t for t in topics if t.lower() not in names)
+        self.assertEqual(missing, [], f"related topics not in catalogue: {missing}")
+
+
+if __name__ == "__main__":
+    unittest.main()
