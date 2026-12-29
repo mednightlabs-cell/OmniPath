@@ -224,7 +224,7 @@ internal fun MainActivity.addCalcCard(parent: LinearLayout, def: CalcDef) = addT
                 }
             }
         }
-        addRelatedTopics(body, def.name, def.category)
+        addRelatedTopics(body, def.name, def.category, TopicToolKind.CALCULATOR)
     },
     calculate = { values, panel ->
         val missing = def.inputs.indices.any { i -> val inp = def.inputs[i]; inp is CIn && !inp.optional && values[i].isNaN() }
