@@ -274,20 +274,44 @@ internal fun MainActivity.openRelatedTopic(topic: String) {
     lifecycleScope.launch {
         val row = withContext(Dispatchers.IO) {
             val rows = knowledge()?.browse(KnowledgeDb.BrowseSpec(listOf("CON"), topic), 12, 0).orEmpty()
+            // Exact catalogue name only (M8.4): never silently open a fuzzy first hit.
             rows.firstOrNull { it.name.substringBefore(" (").equals(topic, ignoreCase = true) }
                 ?: rows.firstOrNull { it.name.equals(topic, ignoreCase = true) }
-                ?: rows.firstOrNull()
         }
         if (row == null) toast("Topic not found in the catalogue: $topic") else openEntity(row.id)
     }
 }
 
+/** Related topics plus whether they came from the labelled fallback table, not the primary mapping. */
+internal data class RelatedTopicChips(val topics: List<String>, val needsReviewFallback: Boolean)
+
+/**
+ * M8.4: the shared topicToolLinks table (via topicToolLinksForTool) is primary — hard-coded
+ * catalogue topics matching its keywords for this exact tool come first. Only when the primary
+ * table yields none do the relatedTopicsForTool suggestions show, labelled needs-review.
+ */
+internal fun relatedTopicChipsForTool(kind: TopicToolKind?, toolName: String, group: String): RelatedTopicChips {
+    val fallback = relatedTopicsForTool(toolName, group)
+    if (fallback.isEmpty() || kind == null) return RelatedTopicChips(fallback, fallback.isNotEmpty())
+    val keywords = topicToolLinksForTool(kind, toolName).flatMap { it.topicKeywords }
+    if (keywords.isEmpty()) return RelatedTopicChips(fallback, true)
+    fun norm(raw: String) = " " + raw.lowercase(Locale.ROOT).replace(Regex("[^a-z0-9]+"), " ").trim() + " "
+    val primary = fallback.filter { topic ->
+        val haystack = norm(topic)
+        keywords.any { kw -> val needle = norm(kw); haystack.contains(needle) || haystack.contains(needle.trimEnd() + "s ") }
+    }
+    return if (primary.isNotEmpty()) RelatedTopicChips(primary, false) else RelatedTopicChips(fallback, true)
+}
+
 /** "RELATED TOPICS" label plus one chip per related condition; hidden when there are none. */
-internal fun MainActivity.addRelatedTopics(parent: LinearLayout, toolName: String, group: String) {
-    val topics = relatedTopicsForTool(toolName, group)
+internal fun MainActivity.addRelatedTopics(
+    parent: LinearLayout, toolName: String, group: String, kind: TopicToolKind? = null
+) {
+    val chips = relatedTopicChipsForTool(kind, toolName, group)
+    val topics = chips.topics
     if (topics.isEmpty()) return
     parent.addView(TextView(this).apply {
-        text = "RELATED TOPICS"
+        text = if (chips.needsReviewFallback) "RELATED TOPICS · NEEDS REVIEW" else "RELATED TOPICS"
         textSize = ts(TypeScale.SP_LABEL)
         setTypeface(typeface, Typeface.BOLD)
         letterSpacing = 0.09f
@@ -297,6 +321,14 @@ internal fun MainActivity.addRelatedTopics(parent: LinearLayout, toolName: Strin
     parent.addView(chipFlow(topics.map { topic ->
         categoryChip(topic, false) { openRelatedTopic(topic) }
     }))
+    if (chips.needsReviewFallback) {
+        parent.addView(TextView(this).apply {
+            text = "Suggested links (needs review) — check the topic fits this patient."
+            textSize = ts(TypeScale.SP_CAPTION)
+            setTextColor(muted())
+            setPadding(0, dp(6), 0, dp(4))
+        })
+    }
 }
 
 /** Related-topic chips for an explicit topic list (Bedside quick-reference cards). */

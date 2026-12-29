@@ -53,6 +53,19 @@ class TopicToolLinksTest {
         assertTrue(topicToolsFor("CLS", "Anticoagulants", "warfarin").isEmpty())
     }
 
+    @Test fun primaryTableDrivesRelatedTopicsBeforeFallback() {
+        // CURB-65 is in topicToolLinks (pneumonia): primary chips, no needs-review fallback.
+        val primary = relatedTopicChipsForTool(TopicToolKind.SCORE, "CURB-65", "Respiratory")
+        assertTrue(primary.topics.any { it.contains("pneumonia", ignoreCase = true) })
+        assertTrue(!primary.needsReviewFallback)
+        // A tool absent from the primary table falls back, labelled needs-review.
+        val fallback = relatedTopicChipsForTool(TopicToolKind.SCORE, "MEOWS", "Obstetrics")
+        assertTrue(fallback.topics.isNotEmpty())
+        assertTrue(fallback.needsReviewFallback)
+        // Unit converters still link nowhere.
+        assertTrue(relatedTopicChipsForTool(TopicToolKind.CALCULATOR, "mg to g", "Unit converters").topics.isEmpty())
+    }
+
     @Test fun reverseLookupForToolScreens() {
         val links = topicToolLinksForTool(TopicToolKind.SCORE, "CURB-65")
         assertEquals(1, links.size)
