@@ -204,8 +204,9 @@ class TestExploreQueries(unittest.TestCase):
         cls.phase1 = cls.con_total == 3489
         cls.split = cls.con_total == 4611
         cls.branch3 = cls.con_total == 4632
-        cls.branch = cls.con_total in (4622, 4632)
-        assert cls.con_total in (3001, 3489, 4611, 4622, 4632), 'unexpected condition total %d' % cls.con_total
+        cls.branch7 = cls.con_total == 4643
+        cls.branch = cls.con_total in (4622, 4632, 4643)
+        assert cls.con_total in (3001, 3489, 4611, 4622, 4632, 4643), 'unexpected condition total %d' % cls.con_total
 
     @classmethod
     def tearDownClass(cls):
@@ -237,7 +238,7 @@ class TestExploreQueries(unittest.TestCase):
             # 1,672 -> 1,683. No shared group post-split.
             # Branch 3 build: 10 more paediatric-only entries (1,683 -> 1,693).
             self.assertEqual(counts, {'adult-only': 2939,
-                                      'paediatric-only': 1693 if self.branch3 else 1683,
+                                      'paediatric-only': 1704 if self.branch7 else 1693 if self.branch3 else 1683,
                                       'shared': 0})
         elif self.split:
             # No shared group post-split: 2,939 adult-only + 1,672 paediatric-only.
@@ -287,7 +288,7 @@ class TestExploreQueries(unittest.TestCase):
             self.assertEqual(dict(rows), {'cross-cutting': 682, 'internal-medicine': 2715,
                                           'obstetrics-gynaecology': 321,
                                           # Branch 3 build: +10 paediatric entries (1,702 -> 1,712).
-                                          'paediatrics': 1712 if self.branch3 else 1702,
+                                          'paediatrics': 1723 if self.branch7 else 1712 if self.branch3 else 1702,
                                           'surgery': 1201})
         elif self.split:
             # Split build (4,611 conditions): twins inherit their system's
