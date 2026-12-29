@@ -51,12 +51,64 @@ internal class CalcDef(
     val inputs: List<CalcInput>,
     val formula: String,
     val positiveOnly: Boolean = true,
+    val context: String = "",
     val compute: (List<Double>) -> CalcResult
 ) : ClinicalToolDef {
     override val toolGroup: String get() = category
     override val toolName: String get() = name
     override val toolPurpose: String get() = purpose
+
+    /**
+     * Clinical context shown on the card and appended to the result (M8 task 14).
+     * Explicit [context] wins; high-use calculators are populated in
+     * [calculatorContextOverrides]; anything else falls back to a default derived
+     * from purpose + category so no calculator regresses to a blank context.
+     * All context text is needs-review until clinically verified.
+     */
+    val clinicalContext: String
+        get() = context.ifBlank {
+            calculatorContextOverrides[name]
+                ?: "$purpose ($category). Arithmetic only: confirm the inputs, units and result against your local protocol before acting."
+        }
 }
+
+/**
+ * High-use calculator context (renal, acid-base, QTc, fluids), populated first for
+ * M8 task 14. Each line restates only what the calculator's existing in-app formula
+ * and result detail already say (its source), with no new population or do-not-use
+ * claims added; rendered under a needs-review label until clinically verified.
+ */
+internal val calculatorContextOverrides: Map<String, String> = mapOf(
+    // Renal
+    "CKD-EPI eGFR (2021)" to "Race-free estimated GFR from age, sex and serum creatinine (CKD-EPI 2021 equation shown in the formula). An estimate, not a measured clearance.",
+    "Cockcroft-Gault creatinine clearance" to "Estimates creatinine clearance for drug dosing from age, selected weight, sex and serum creatinine; the weight choice used is stated in the result.",
+    "Creatinine clearance (timed urine)" to "Measured clearance from a timed urine collection; the result detail notes it overestimates GFR because creatinine is also secreted, and that collection completeness should be checked.",
+    "Bedside Schwartz eGFR (children)" to "Kidney function estimate in children; the result detail states its validated age range and that it is not valid in acute kidney injury.",
+    "Fractional excretion of sodium (FENa)" to "Used to distinguish pre-renal from intrinsic acute kidney injury; the result detail notes it is unreliable on diuretics or in chronic kidney disease.",
+    "Fractional excretion of urea (FEUrea)" to "Used to distinguish pre-renal from intrinsic acute kidney injury, including when diuretics make FENa unreliable.",
+    // Fluids
+    "Fluid / electrolyte planner" to "Plans maintenance plus deficit replacement plus ongoing losses; the result detail prompts checking sodium/glucose, cardiac/renal status, shock and local fluid guidance.",
+    "Holliday-Segar maintenance fluids" to "Maintenance fluid volume by weight (4-2-1 hourly / 100-50-20 daily); maintenance only, adjusted for losses and the clinical state as the result detail states.",
+    "Parkland burn formula" to "Fluid resuscitation estimate in burns from weight and %TBSA burned, split over the first 8 h and next 16 h from the time of injury; titrated as the result detail states.",
+    "Dehydration fluid deficit (children)" to "Fluid deficit and maintenance from percent dehydration in children, replaced in addition to maintenance and ongoing losses as the result detail states.",
+    "IV drip rate" to "Drops per minute and mL per hour for a gravity infusion; arithmetic for the prescribed volume and time only.",
+    // Acid-base & electrolytes
+    "ABG / VBG interpreter" to "Primary disorder, expected compensation and anion gap from a blood gas; the result detail prompts interpreting with the patient, oxygenation, lactate and trend.",
+    "Anion gap (with albumin correction)" to "Classifies metabolic acidosis by anion gap, with optional albumin correction; a normal gap does not exclude acidosis, as the result detail states.",
+    "Winter's formula and delta ratio" to "Expected respiratory compensation and mixed disorders in metabolic acidosis, from bicarbonate with optional PaCO2 and anion gap.",
+    "Urine anion gap" to "Distinguishes gastrointestinal bicarbonate loss from renal tubular acidosis in a normal anion-gap metabolic acidosis, with the reliability limits stated in the result detail.",
+    "Bicarbonate deficit" to "Estimated bicarbonate needed to reach a target; the result detail prompts treating the cause first and reserving bicarbonate for severe acidaemia.",
+    "Henderson-Hasselbalch pH" to "pH calculated from bicarbonate and pCO2; a large mismatch with the measured pH suggests a sampling or transcription error, as the result detail states.",
+    "Corrected calcium" to "Calcium adjusted for albumin; the result detail notes it is unreliable in critical illness, acid-base disorders and extremes of albumin, where ionised calcium should be measured.",
+    "Corrected sodium (hyperglycaemia)" to "Sodium adjusted for glucose, with the Katz or Hillier correction factor selectable; hyperglycaemia dilutes sodium as the result detail states.",
+    "Sodium correction / deficit" to "Planned sodium rise with a correction-rate ceiling (8 mmol/L/24 h, or 6 if high risk) as stated in the formula; the planned rise is capped, not just calculated.",
+    "Sodium deficit (hyponatraemia)" to "Sodium needed to reach a target concentration; the result detail states the 24 h correction ceiling and recheck interval.",
+    "Sodium change per litre (Adrogué-Madias)" to "Predicts the sodium response to one litre of a chosen infusate; the estimate ignores ongoing losses, as the result detail states.",
+    "Free water deficit" to "Hypernatraemia replacement volume from weight, serum sodium and total body water fraction, replaced over the period and rate stated in the result detail.",
+    "Serum osmolality and osmolar gap" to "Calculated osmolality and, with a measured value, the osmolar gap used when unmeasured osmoles such as toxic alcohols are considered.",
+    // QTc
+    "Corrected QT interval (QTc)" to "QT interval corrected for heart rate (Bazett and Fridericia shown); correction formulae differ at high heart rates, so compare both values in the result."
+)
 
 internal fun u(label: String, factor: Double = 1.0, offset: Double = 0.0) = CalcUnit(label, factor, offset)
 internal fun r(x: Double, d: Int = 1): String = String.format(Locale.US, "%.${d}f", x)
@@ -133,6 +185,14 @@ internal val clinicalCalcCategories = listOf(
 internal fun MainActivity.addCalcCard(parent: LinearLayout, def: CalcDef) = addToolCard(
     parent, def.name, def.purpose,
     inputs = { body, readers, resetters ->
+        body.addView(sectionLabel("Clinical context · needs review"))
+        body.addView(TextView(this).apply {
+            text = def.clinicalContext
+            textSize = ts(TypeScale.SP_BODY_SM)
+            setTextColor(muted())
+            setLineSpacing(0f, 1.25f)
+            setPadding(0, 0, 0, dp(4))
+        })
         def.inputs.forEach { input ->
             when (input) {
                 is CIn -> {
@@ -174,7 +234,7 @@ internal fun MainActivity.addCalcCard(parent: LinearLayout, def: CalcDef) = addT
             invalid -> panel.show("Values must be greater than zero", "", "", def.formula)
             else -> {
                 val res = def.compute(values)
-                panel.show(res.headline, res.detail, "Reference support only; confirm against your local protocol.", def.formula)
+                panel.show(res.headline, res.detail + "\n\nClinical context (needs review): " + def.clinicalContext, "Reference support only; confirm against your local protocol.", def.formula)
             }
         }
     }

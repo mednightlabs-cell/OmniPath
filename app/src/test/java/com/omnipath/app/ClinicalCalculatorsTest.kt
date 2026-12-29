@@ -123,4 +123,24 @@ class ClinicalCalculatorsTest {
             assertTrue("no related topics for ${def.name}", relatedTopicsForTool(def.name, def.group).isNotEmpty())
         }
     }
+
+    @Test fun `every non-converter calculator has clinical context`() {
+        // M8 task 14: explicit/override context for high-use calculators, derived
+        // purpose+category default for the rest; never blank.
+        for (def in clinicalCalcDefs) {
+            if (def.category == "Unit converters") continue
+            assertTrue("blank clinical context for ${def.name}", def.clinicalContext.isNotBlank())
+        }
+        // High-use renal / acid-base / QTc / fluids calculators are populated
+        // explicitly, not left on the derived default.
+        for (name in listOf(
+            "CKD-EPI eGFR (2021)", "Cockcroft-Gault creatinine clearance",
+            "ABG / VBG interpreter", "Anion gap (with albumin correction)",
+            "Corrected QT interval (QTc)", "Fluid / electrolyte planner",
+            "Holliday-Segar maintenance fluids", "Parkland burn formula"
+        )) {
+            assertTrue("no explicit context for $name", name in calculatorContextOverrides)
+            assertTrue(calc(name).clinicalContext == calculatorContextOverrides[name])
+        }
+    }
 }
