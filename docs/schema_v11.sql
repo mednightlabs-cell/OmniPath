@@ -5,7 +5,9 @@
 --   * section text is packed per entity (§4 section_pack + text_dict): one zlib stream per
 --     entity with a corpus dictionary, ~45% smaller than one zlib blob per section;
 --   * path_node_source keeps source + locator only (the verbatim quote duplicated the text
---     of the step and of its source section); path summaries are derived by the app;
+--     of the step and of its source section), interned as (source_id, locator) pairs in
+--     source_locator_pair (M6.2) so each distinct pair is stored once and provenance rows
+--     carry only the integer pair_id; path summaries are derived by the app;
 --   * the `entity` view exposes `attrs` (condition severity/timing profile lives there).
 --
 -- v10 keeps the entire v9 physical model and the v7 reader surface FROZEN (§0–§8 are
@@ -427,11 +429,25 @@ CREATE INDEX idx_dose_node  ON path_node_dose(node_id);
 CREATE INDEX idx_dose_agent ON path_node_dose(agent_ref);
 CREATE UNIQUE INDEX idx_dose_key ON path_node_dose(dose_key);
 
+-- M6.2 pair interning: each distinct (source_id, locator) provenance pair is
+-- stored once here; path_node_source rows reference it by integer pair_id.
+-- Every node stays traceable to the same source + locator through the join
+-- (and the path_source compat view below); no provenance is dropped.
+CREATE TABLE source_locator_pair(
+  pair_id   INTEGER PRIMARY KEY,
+  source_id TEXT NOT NULL REFERENCES source(source_id),
+  locator   TEXT
+);
+-- NULL locator is a distinct pair from '' locator, hence the char(0) sentinel
+-- (a locator never contains NUL) instead of a plain UNIQUE(source_id, locator),
+-- which SQLite would treat as distinct for every NULL row.
+CREATE UNIQUE INDEX idx_source_locator_pair
+  ON source_locator_pair(source_id, COALESCE(locator, char(0)));
+
 CREATE TABLE path_node_source(
   node_id   INTEGER NOT NULL REFERENCES path_node(node_id) ON DELETE CASCADE,
   ord       INTEGER NOT NULL DEFAULT 0,
-  source_id TEXT NOT NULL REFERENCES source(source_id),
-  locator   TEXT,
+  pair_id   INTEGER NOT NULL REFERENCES source_locator_pair(pair_id),
   PRIMARY KEY(node_id, ord)
 ) WITHOUT ROWID;
 
@@ -541,8 +557,10 @@ CREATE VIEW path_step_dose AS
   FROM path_node_dose;
 
 CREATE VIEW path_source AS
-  SELECT ps.node_id AS step_id, so.tag AS source, ps.locator, NULL AS quote, ps.ord
-  FROM path_node_source ps JOIN source so ON so.source_id = ps.source_id;
+  SELECT ps.node_id AS step_id, so.tag AS source, pr.locator, NULL AS quote, ps.ord
+  FROM path_node_source ps
+  JOIN source_locator_pair pr ON pr.pair_id = ps.pair_id
+  JOIN source so ON so.source_id = pr.source_id;
 
 CREATE VIEW path_attr AS
   SELECT node_id AS step_id, key, value FROM path_node_attr;
