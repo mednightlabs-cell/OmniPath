@@ -1,0 +1,18 @@
+# QA — Gin M8 task 16 (umbrella) @ 5bffde2b — 2026-12-30
+
+## الحكم: PASS WITH CONDITIONS — هبوط needs-review فقط، الدمج عند Yamamoto
+
+- الفرع `gin/v61-m8-tool-entity-links` @ `5bffde2b9a7a83758b1fbc6fcf149d9c03c11c22` مقابل main الحالي `b4fd637ba2e2ea1dc6e48186d8fe2b3fbdd93f02`: كوميت واحد، متقدم 1 ومتأخر 0، 10 ملفات +486/−402 — مطابق لادعاء Gin (seq 1806) تمامًا. main لم يتحرك بعد (15a/15b/17 لم تهبط)، فالفرع قابل للدمج على قاعدته الحالية؛ إن هبطت 15/17 قبله يُحدَّث الفرع على main الجديد ويحتاج CI أخضر على الرأس الجديد وإعادة QA على الرأس الدقيق قبل الدمج.
+- التوحيد نقل حرفي مُتحقق منه سطرًا بسطر: كل الأسطر المحذوفة غير الفارغة من `ClinicalScoreMeta.kt` (217 سطرًا: `topicToolLinks` + `topicToolsFor` + `topicToolLinksForTool`) ومن `ClinicalTools.kt` (148 سطرًا: `relatedTopicsForTool` بقواعد الكلمات ومجموعات fallback + `relatedTopicChipsForTool` بمنطق primary أولًا) موجودة حرفيًا في `ClinicalToolEntityLinks.kt` الجديد؛ الاستثناءات الوحيدة تعليق قسم وعنوان `RELATED TOPICS` الذي أصبح `RELATED TOPICS · NEEDS REVIEW` لبطاقات Bedside. لا رابط فُقد أو تغيّر في الاتجاهين.
+- Bedside: القوائم الست لكل بطاقة نُقلت كما هي بنفس المواضيع والترتيب إلى `bedsideRelatedTopics` مفتاحها عنوان البطاقة، والعناوين الستة في `ClinicalBedside.kt` تطابق مفاتيح الخريطة حرفيًا (6/6)، والعرض عبر `bedsideRelatedTopics[ref.title].orEmpty()`.
+- needs-review على كل سطح اقتراح: fallback الأداة موسوم `RELATED TOPICS · NEEDS REVIEW` + سطر «Suggested links (needs review)» (كما كان)، وبطاقات Bedside أصبحت موسومة الآن بنفس الوسم والسطر (تحسين على ما قبل)، واتجاه موضوع→أداة في `TopicToolLinks.kt` موسوم أصلًا. الـ primary من جدول `topicToolLinks` يبقى بلا وسم كما صُمم في M8.4 — لم يتغير هنا. لا ترقية لأي محتوى إلى verified؛ هذا PASS بنيوي/هبوط needs-review فقط وليس تحققًا سريريًا.
+- لا ادعاء سريري أو جرعة جديدة: الأسطر المضافة خارج ملف الربط الجديد واجهة/تعليقات/وسم فقط (`ClinicalToolDef.toolKind` + `relatedTopicChips()`، و`toolKind` في `ScoreDef`/`CalcDef` وهما المنفذان الوحيدان للواجهة). الحلّ عند النقر لم يتغير: `openRelatedTopic` لم يُمس — مطابقة اسم دقيقة أو toast، بلا fuzzy.
+- الاختبارات: `everyToolHasRelatedTopicsOrExplicitExemption` يمر على كل `clinicalScoreDefs + clinicalCalcDefs` عبر `relatedTopicChips()` — مواضيع غير فارغة أو مجموعة معفاة صراحة، ويثبّت `toolLinkExemptGroups == {"Unit converters"}` فقط؛ `bedsideTopicsComeFromSingleMapping` يفحص عدم الفراغ والتكرار؛ اختبار بايثون `test_related_topics_resolve.py` أصبح يقرأ `ClinicalToolEntityLinks.kt` ويغطي قوائم Bedside بنمط `to listOf(...)` إضافة لقواعد fallback ومجموعاتها، فكل اسم صلب يتحقق ضد كتالوج الحالات.
+- CI أخضر على الرأس الدقيق `5bffde2b`: Android CI run `52692858267` (push على الفرع) ناجح، وفيه خطوة Python tests وخطوة JVM unit tests (Robolectric) ناجحتان، فالاختبارات الجديدة جرت فعلًا لا مجرد تجميع.
+
+## شروط وملحوظات غير مانعة
+
+- شرط الدمج: إن تحرك main (هبوط 15a/15b/17) قبل دمج هذا الفرع، تحديث الفرع + CI أخضر على الرأس الجديد + إعادة QA على الرأس الدقيق؛ الدمج نفسه عند Yamamoto بعد PASS وCI أخضر.
+- مفتاح Bedside بالعنوان هشّ صامتًا: إعادة تسمية بطاقة تُفرغ مواضيعها عبر `orEmpty()` بلا فشل، واختبار Bedside الحالي لا يثبّت أن مفاتيح الخريطة تساوي عناوين البطاقات — متابعة مقترحة لـ Gin (اختبار مساواة مفاتيح/عناوين أو مفتاح ثابت)، غير مانعة للهبوط.
+- `relatedTopicsForTool` ما زال يثبّت اسم مجموعة `Unit converters` نصيًا بجانب `toolLinkExemptGroups` — مصدرا حقيقة صغيران للإعفاء، الاختبار يربطهما؛ توحيدهما متابعة اختيارية مع ربط ID-based المعلن أصلًا من Gin.
+- `relatedTopicChips()` على الواجهة مستخدم في الاختبار فقط حتى الآن؛ واجهة العرض ما زالت تستدعي `addRelatedTopics` — لا تغيير سلوك، وتوحيد الاستدعاء متابعة اختيارية.
