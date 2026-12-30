@@ -63,6 +63,7 @@ HASHED_TABLES = [
     ('organism_doc', 'entity_id'), ('rel_inverse', 'rel'), ('k_edge', 'src, rel, dst'),
     ('care_path', 'path_id'), ('path_node', 'node_id'),
     ('path_node_finding', 'finding_id'), ('path_node_dose', 'dose_id'),
+    ('source_locator_pair', 'pair_id'),
     ('path_node_source', 'node_id, ord'), ('path_node_attr', 'node_id, key'),
     ('path_node_link', 'src_node_id, rel, dst_node_id'), ('k_system', 'system_id'),
     ('k_layer', 'layer_id'), ('o_entity', 'entity_id, layer_id'),
@@ -477,6 +478,10 @@ def import_base(s, d, pack_id, pack_seq, v7_built, prev_path=None):
         n_dose += 1
     # provenance keeps source + locator; the verbatim quote repeated the step text and its source
     # section (both already in the database), and the locator drops the step's own entity id.
+    # M6.2: (source_id, locator) pairs are interned in source_locator_pair — pair_id is
+    # assigned in first-appearance order (ORDER BY step_id, ord) so builds stay deterministic,
+    # and each provenance row carries only the integer key. Traceability is unchanged.
+    pair_ids = {}
     for r in s.execute('SELECT step_id, source, locator, ord FROM path_source ORDER BY step_id, ord'):
         loc, own = r['locator'], node_entity[r['step_id']] + ' '
         if loc and loc.startswith(own):
@@ -484,8 +489,15 @@ def import_base(s, d, pack_id, pack_seq, v7_built, prev_path=None):
             loc_rel[0] += 1
         else:
             loc_rel[1] += 1
-        d.execute('INSERT INTO path_node_source VALUES (?,?,?,?)',
-                  (r['step_id'], r['ord'], tag_of[r['source']], loc))
+        pair = (tag_of[r['source']], loc)
+        pair_id = pair_ids.get(pair)
+        if pair_id is None:
+            pair_id = len(pair_ids) + 1
+            pair_ids[pair] = pair_id
+            d.execute('INSERT INTO source_locator_pair VALUES (?,?,?)',
+                      (pair_id, pair[0], pair[1]))
+        d.execute('INSERT INTO path_node_source VALUES (?,?,?)',
+                  (r['step_id'], r['ord'], pair_id))
         n_psrc += 1
     # v38: counts reflect the gap-filled tables (base import + enrichment)
     n_node = d.execute('SELECT COUNT(*) FROM path_node').fetchone()[0]
@@ -556,7 +568,9 @@ def import_base(s, d, pack_id, pack_seq, v7_built, prev_path=None):
     enrich_paths.enrich(d, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'data-src', 'condition_timeline.json'), REPORT)
     REPORT['counts'].update(path_nodes=d.execute('SELECT COUNT(*) FROM path_node').fetchone()[0],
                             path_doses=d.execute('SELECT COUNT(*) FROM path_node_dose').fetchone()[0],
-                            path_sources=d.execute('SELECT COUNT(*) FROM path_node_source').fetchone()[0])
+                            path_sources=d.execute('SELECT COUNT(*) FROM path_node_source').fetchone()[0],
+                            source_locator_pairs=d.execute(
+                                'SELECT COUNT(*) FROM source_locator_pair').fetchone()[0])
     REPORT['counts']['field_registry'] = q(d, 'SELECT COUNT(*) FROM k_field_registry')[0][0]
     return disclaimer
 

@@ -23,7 +23,8 @@ KNOWN_TABLES = [
     "k_entity", "k_identity", "k_entity_alias", "source", "assertion",
     "term", "k_entity_facet", "content_blob", "text_dict", "section_pack",
     "k_section", "perspective", "organism_doc", "k_edge", "care_path",
-    "path_node", "path_node_finding", "path_node_dose", "path_node_source",
+    "path_node", "path_node_finding", "path_node_dose", "source_locator_pair",
+    "path_node_source",
     "path_node_attr", "path_node_link", "path_meta", "clinical_review",
     "clinical_review_event", "dose_validation",
 ]
@@ -78,10 +79,17 @@ def _provenance_detail(con, tables):
     deletes or collapses provenance.
     """
     cols = {r[1] for r in con.execute('PRAGMA table_info("path_node_source")')}
-    rows = con.execute(
-        "SELECT node_id, source_id, locator FROM path_node_source").fetchall() \
-        if "node_id" in cols else [
-        (None, r[0], r[1]) for r in con.execute(
+    if "pair_id" in cols:
+        # M6.2 interned layout: resolve (source_id, locator) through the pair
+        # dictionary so every figure below stays comparable with pre-M6.2 DBs.
+        rows = con.execute(
+            "SELECT ps.node_id, pr.source_id, pr.locator FROM path_node_source ps "
+            "JOIN source_locator_pair pr ON pr.pair_id = ps.pair_id").fetchall()
+    elif "node_id" in cols:
+        rows = con.execute(
+            "SELECT node_id, source_id, locator FROM path_node_source").fetchall()
+    else:
+        rows = [(None, r[0], r[1]) for r in con.execute(
             "SELECT source_id, locator FROM path_node_source")]
     loc = _dup_stats(r[2] for r in rows if r[2] is not None)
     pair = _dup_stats("%s\x00%s" % (r[1], r[2] or "") for r in rows)
@@ -170,17 +178,23 @@ def audit(db_path):
         report["duplicates"]["k_entity_facet.value"] = col("k_entity_facet", "value")
         report["duplicates"]["source.title"] = col("source", "title")
         if "path_node_source" in tables:
+            pns_cols = {r[1] for r in con.execute(
+                'PRAGMA table_info("path_node_source")')}
+            if "pair_id" in pns_cols:
+                pair_sql = ("SELECT pr.source_id, pr.locator FROM path_node_source ps "
+                            "JOIN source_locator_pair pr ON pr.pair_id = ps.pair_id")
+            else:
+                pair_sql = "SELECT source_id, locator FROM path_node_source"
             report["duplicates"]["path_node_source.locator"] = _dup_stats(
-                r[0] for r in con.execute(
-                    "SELECT locator FROM path_node_source WHERE locator IS NOT NULL"))
+                r[1] for r in con.execute(pair_sql) if r[1] is not None)
             report["duplicates"]["path_node_source.(source_id,locator)"] = _dup_stats(
-                "%s\x00%s" % (r[0], r[1] or "") for r in con.execute(
-                    "SELECT source_id, locator FROM path_node_source"))
+                "%s\x00%s" % (r[0], r[1] or "") for r in con.execute(pair_sql))
             report["provenance"] = {
                 "path_node_source_rows": report["row_counts"].get("path_node_source"),
-                "distinct_source_ids_used": con.execute(
-                    "SELECT COUNT(DISTINCT source_id) FROM path_node_source"
-                ).fetchone()[0],
+                "source_locator_pair_rows": report["row_counts"].get(
+                    "source_locator_pair"),
+                "distinct_source_ids_used": len(
+                    {r[0] for r in con.execute(pair_sql)}),
                 "source_rows": report["row_counts"].get("source"),
                 "note": ("Provenance rows are traceability, not waste. Any "
                          "reduction needs a spec that keeps every node "

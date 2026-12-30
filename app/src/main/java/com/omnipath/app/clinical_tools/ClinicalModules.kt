@@ -13,8 +13,14 @@ import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
 
-/** Builds the Tools tab: Scores, Calculators, Dosing, Interactions and Bedside (v43). */
-internal fun MainActivity.buildClinicalModules(): View {
+/**
+ * Builds the Tools tab (v43) by rendering [ClinicalModulesCatalog]: the
+ * clinical layer decides which modules exist and which one opens first,
+ * this UI code only draws the shell, tab grid and selected panel.
+ * P1.2: plain function taking the activity explicitly, not a
+ * MainActivity extension.
+ */
+internal fun buildClinicalModules(activity: MainActivity): View = with(activity) {
     // No hideKeyboard() here: selectTab already hides it, and the idle pre-warm
     // (Tabs.prewarmTabPanels) builds this panel while the user may be typing.
     val shell = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setBackgroundColor(bg()) }
@@ -72,21 +78,22 @@ internal fun MainActivity.buildClinicalModules(): View {
     fun showInteractions() { body.removeAllViews(); fillInteractionsTool(body) }
     fun showBedside() { body.removeAllViews(); fillBedsideTool(body) }
 
-    tab("Scores") { showScores() }
-    tab("Calculators") { showCalculators() }
-    tab("Dosing") { showDosing() }
-    tab("Interactions") { showInteractions() }
-    tab("Bedside") { showBedside() }
+    val show: Map<ClinicalModule, () -> Unit> = mapOf(
+        ClinicalModule.SCORES to { showScores() },
+        ClinicalModule.CALCULATORS to { showCalculators() },
+        ClinicalModule.DOSING to { showDosing() },
+        ClinicalModule.INTERACTIONS to { showInteractions() },
+        ClinicalModule.BEDSIDE to { showBedside() },
+    )
+    ClinicalModulesCatalog.modules.forEachIndexed { index, module ->
+        tab(module.label) { paint(index); show.getValue(module)() }
+    }
 
     // v59: opened from a condition's care path — land on Dosing with the drug
     // and condition pre-selected (pendingDoseDrugId/ConditionId are consumed
-    // by fillDoseTool when it builds).
-    if (pendingDoseDrugId != null || pendingDoseConditionId != null) {
-        paint(2)
-        showDosing()
-    } else {
-        paint(0)
-        showScores()
-    }
-    return shell
+    // by fillDoseTool when it builds). The rule lives in the clinical layer.
+    val initial = ClinicalModulesCatalog.initialModule(pendingDoseDrugId, pendingDoseConditionId)
+    paint(ClinicalModulesCatalog.modules.indexOf(initial))
+    show.getValue(initial)()
+    shell
 }
