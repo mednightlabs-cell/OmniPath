@@ -85,7 +85,7 @@ class TestPartBData(unittest.TestCase):
     def test_500_files_all_validate(self):
         docs = part_b_docs()
         # 500 + Branch 3's 10 paediatric-nephrology entries (PR #25).
-        self.assertEqual(len(docs), 521)
+        self.assertEqual(len(docs), 532)
         problems = st.validate_blocks({eid: doc.get('blocks', [])
                                        for eid, doc in docs.items()})
         self.assertEqual(problems, [])
@@ -198,8 +198,8 @@ class TestCrossLinkResolution(unittest.TestCase):
                         to_old += 1
                 else:
                     rec += 1
-        self.assertEqual(total, 1407)
-        self.assertEqual(to_pb, 970)
+        self.assertEqual(total, 1409)
+        self.assertEqual(to_pb, 972)
         self.assertEqual(to_old, 10)
         self.assertEqual(rec, 427)
 
@@ -409,8 +409,8 @@ class TestAttrsStorage(unittest.TestCase):
             d.execute('INSERT INTO k_entity VALUES (?, ?, ?)',
                       (eid, system, '{}'))
         rep = st.import_v60_blocks(d, 1, TAXONOMY)
-        # 521 part-b - 1 collision
-        self.assertEqual(rep['entities_with_blocks'], 520)
+        # 532 part-b - 1 collision
+        self.assertEqual(rep['entities_with_blocks'], 531)
         self.assertEqual(len(rep['skipped']), 1)
         self.assertEqual(rep['skipped'][0]['id'], COLLISION_ID)
         self.assertEqual(rep['problems'], [])
@@ -426,12 +426,12 @@ class TestAttrsStorage(unittest.TestCase):
         row2 = d.execute("SELECT attrs FROM k_entity WHERE entity_id = "
                          "'CON:antenatal-care'").fetchone()[0]
         self.assertEqual(row, row2)
-        self.assertEqual(rep2['entities_with_blocks'], 520)
+        self.assertEqual(rep2['entities_with_blocks'], 531)
         # validate_blocks_in_db gates the stored blocks.
         d.execute('CREATE TABLE k_field_registry(a TEXT, b TEXT, c TEXT, '
                   'd TEXT, e INT)')
         blocks = st.validate_blocks_in_db(d)
-        self.assertEqual(blocks['entities_with_blocks'], 520)
+        self.assertEqual(blocks['entities_with_blocks'], 531)
         self.assertEqual(blocks['problems'], [])
 
     def test_obstetrics_gate_counts_v60(self):
@@ -486,14 +486,15 @@ class TestPhase3CrossLinkRewrite(unittest.TestCase):
         slugs = sorted({t for doc in docs.values()
                         for t in doc.get('cross_links') or []
                         if t.startswith('CON:') and t not in docs})
-        # Branch 7 adds 3 held targets not in part-b: Loeys-Dietz (pending
-        # Branch 8 landing) and the two myasthenia-gravis links from thymoma.
+        # Branch 7 added held myasthenia-gravis targets; Branch 8 lands
+        # Loeys-Dietz (closing that held target) and links it to the old
+        # catalogue CON:thoracic-aortic-aneurysm.
         self.assertEqual(slugs, ['CON:abdominal-aortic-aneurysm',
                                  'CON:aortic-dissection',
                                  'CON:juvenile-myasthenia-gravis',
-                                 'CON:loeys-dietz-syndrome',
                                  'CON:myasthenia-gravis',
-                                 'CON:patent-ductus-arteriosus'])
+                                 'CON:patent-ductus-arteriosus',
+                                 'CON:thoracic-aortic-aneurysm'])
 
     def test_female_infertility_rewritten_to_record_id(self):
         docs = part_b_docs()
