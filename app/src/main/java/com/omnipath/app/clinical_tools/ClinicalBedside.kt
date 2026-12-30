@@ -18,14 +18,16 @@ import android.widget.TextView
 // No drug doses are stated here — doses live on the drug pages and in the Dosing tab.
 
 private class QuickRef(
+    val id: String,
     val title: String,
     val subtitle: String,
-    val rows: List<Pair<String, String>>,
-    val topics: List<String>
+    val rows: List<Pair<String, String>>
+    // Related topics live in bedsideRelatedTopics (ClinicalToolEntityLinks.kt, M8.16).
 )
 
 private val BEDSIDE_QUICK_REFS = listOf(
     QuickRef(
+        "abcde-assessment",
         "ABCDE assessment",
         "Work through in order; treat each life-threatening problem before moving on, then reassess.",
         listOf(
@@ -34,10 +36,10 @@ private val BEDSIDE_QUICK_REFS = listOf(
             "C — Circulation" to "Pulse, BP, capillary refill, temperature of peripheries, bleeding. IV/IO access, bloods, ECG monitoring, treat shock cause.",
             "D — Disability" to "AVPU/GCS, pupils, glucose, temperature. Treat hypoglycaemia; consider reversible causes (drugs, seizures, sepsis).",
             "E — Exposure" to "Full exposure with dignity: rash, bleeding, abdomen, legs, lines/drains, environment. Keep warm; review charts and history."
-        ),
-        listOf("Sepsis", "Hypovolaemic shock", "Anaphylaxis")
+        )
     ),
     QuickRef(
+        "adult-vital-sign-ranges",
         "Adult vital-sign ranges",
         "Typical resting ranges. A single value matters less than the trend and the patient.",
         listOf(
@@ -49,10 +51,10 @@ private val BEDSIDE_QUICK_REFS = listOf(
             "Capillary refill" to "< 2 seconds",
             "Blood glucose" to "4–7 mmol/L fasting; treat < 4 mmol/L as hypoglycaemia",
             "Consciousness" to "Alert; new confusion/agitation is a red flag"
-        ),
-        listOf("Sepsis", "Heart failure", "Chronic obstructive pulmonary disease")
+        )
     ),
     QuickRef(
+        "paediatric-vital-sign-ranges",
         "Paediatric vital-sign ranges",
         "Approximate ranges by age; use your local paediatric observation chart for scoring.",
         listOf(
@@ -62,10 +64,10 @@ private val BEDSIDE_QUICK_REFS = listOf(
             "School age (6–12 y)" to "HR 70–120 · RR 18–30 · systolic BP 90–110",
             "Adolescent (>12 y)" to "HR 60–100 · RR 12–20 · systolic BP 100–120",
             "Any age" to "SpO₂ 94–98% on air · capillary refill < 2 s · glucose ≥ 4 mmol/L"
-        ),
-        listOf("Bronchiolitis", "Croup", "Acute gastroenteritis with dehydration")
+        )
     ),
     QuickRef(
+        "escalate-now-red-flags",
         "Escalate now — red flags",
         "Any one of these warrants urgent senior / critical-care review, whatever the score says.",
         listOf(
@@ -74,10 +76,10 @@ private val BEDSIDE_QUICK_REFS = listOf(
             "Circulation" to "Systolic BP < 90 mmHg, HR > 130 or < 40, chest pain with instability, uncontrolled bleeding",
             "Disability" to "GCS drop ≥ 2, new focal neurology, prolonged seizure, glucose < 4 mmol/L not correcting",
             "Other" to "Anuria, severe pain out of proportion, rapidly spreading rash/purpura, clinician or family concern"
-        ),
-        listOf("Sepsis", "Myocardial infarction", "Focal cerebral ischemia")
+        )
     ),
     QuickRef(
+        "sepsis-first-hour",
         "Sepsis — first hour",
         "Suspect sepsis with infection plus organ dysfunction; do not wait for a score to act.",
         listOf(
@@ -85,10 +87,10 @@ private val BEDSIDE_QUICK_REFS = listOf(
             "Measure" to "Lactate, blood cultures before antibiotics if no delay, urine output, full observations",
             "Treat" to "Oxygen to target, IV antibiotics and fluids per local sepsis policy and the drug pages — doses are not stated here",
             "Reassess" to "Repeat lactate and observations; escalate if not improving or if source control is needed"
-        ),
-        listOf("Sepsis", "Acute kidney injury", "Community-acquired bacterial pneumonia")
+        )
     ),
     QuickRef(
+        "sbar-handover",
         "SBAR handover",
         "Structure every escalation and referral the same way.",
         listOf(
@@ -96,8 +98,7 @@ private val BEDSIDE_QUICK_REFS = listOf(
             "B — Background" to "Admission reason, relevant history, treatment so far",
             "A — Assessment" to "Current ABCDE, observations and trend, what you think is happening",
             "R — Recommendation" to "Exactly what you need: review now, advice, transfer, or a specific decision"
-        ),
-        listOf("Sepsis", "Heart failure")
+        )
     )
 )
 
@@ -180,6 +181,6 @@ private fun MainActivity.addQuickRefCard(parent: LinearLayout, ref: QuickRef) {
         }, LinearLayout.LayoutParams(0, -2, 1.6f))
         card.addView(row)
     }
-    addRelatedTopicChips(card, ref.topics)
+    addRelatedTopicChips(card, bedsideRelatedTopics[ref.id].orEmpty())
     parent.addView(card, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(12) })
 }

@@ -66,6 +66,29 @@ class TopicToolLinksTest {
         assertTrue(relatedTopicChipsForTool(TopicToolKind.CALCULATOR, "mg to g", "Unit converters").topics.isEmpty())
     }
 
+    @Test fun everyToolHasRelatedTopicsOrExplicitExemption() {
+        // M8.16 both directions: no score/calculator silently links nowhere — either the
+        // single mapping yields related topics, or its group is explicitly exempt.
+        for (def in clinicalScoreDefs + clinicalCalcDefs) {
+            val chips = def.relatedTopicChips()
+            if (isToolLinkExempt(def.toolGroup)) {
+                assertTrue("exempt tool still links: ${def.toolName}", chips.topics.isEmpty())
+            } else {
+                assertTrue("no related topics: ${def.toolKind} ${def.toolName} (${def.toolGroup})",
+                    chips.topics.isNotEmpty())
+            }
+        }
+        assertEquals(setOf("Unit converters"), toolLinkExemptGroups)
+    }
+
+    @Test fun bedsideTopicsComeFromSingleMapping() {
+        assertTrue(bedsideRelatedTopics.isNotEmpty())
+        for ((id, topics) in bedsideRelatedTopics) {
+            assertTrue("no bedside topics: $id", topics.isNotEmpty())
+            assertEquals("duplicate bedside topics: $id", topics.size, topics.distinct().size)
+        }
+    }
+
     @Test fun reverseLookupForToolScreens() {
         val links = topicToolLinksForTool(TopicToolKind.SCORE, "CURB-65")
         assertEquals(1, links.size)

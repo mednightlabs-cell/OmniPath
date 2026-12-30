@@ -42,6 +42,7 @@ internal class ScoreDef(
     override val toolGroup: String get() = group
     override val toolName: String get() = name
     override val toolPurpose: String get() = purpose
+    override val toolKind: TopicToolKind get() = TopicToolKind.SCORE
 }
 
 internal fun fmtScore(v: Double): String =
