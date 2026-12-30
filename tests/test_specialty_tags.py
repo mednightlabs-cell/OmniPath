@@ -34,6 +34,7 @@ V60_SYSTEMS = V59_SYSTEMS | {
     'paediatric-surgery', 'obstetrics', 'urogynaecology', 'fetal-medicine',
     'reproductive-endocrinology', 'gynae-oncology', 'family-planning',
     'cardiothoracic-surgery',  # Branch 7 flip 2026-12-29 (Yamamoto seq 1754)
+    'clinical-genetics',  # Branch 8 flip 2026-12-30 (Yamamoto)
     # Paediatric-emergency branch flip (2026-12-20): the branch's own
     # system id, like every other v60 branch above.
     'paediatric-emergency',
@@ -281,7 +282,8 @@ class TaxonomyValidationTests(unittest.TestCase):
             self.assertEqual(spec_id, parent)
             self.assertEqual(entry.get('status', 'live'), 'live')
             self.assertEqual(entry.get('systems'),
-                             [bid] if bid in ('paediatric-nephrology', 'cardiothoracic-surgery') else [])
+                             [bid] if bid in ('paediatric-nephrology', 'cardiothoracic-surgery',
+                                  'clinical-genetics') else [])
         self.assertEqual(
             set(live['paediatric-neurology'][1].get('entities', [])),
             st.APPENDIX_B_EXCEPTIONS['paediatric-neurology'])
