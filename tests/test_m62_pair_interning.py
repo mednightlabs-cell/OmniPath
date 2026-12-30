@@ -33,8 +33,10 @@ class M62SchemaTest(unittest.TestCase):
             r"CREATE TABLE path_node_source\((.*?)\n\) WITHOUT ROWID;",
             schema, re.S).group(1)
         self.assertIn("pair_id", block)
-        self.assertNotIn("source_id", block)
-        self.assertNotIn("locator", block)
+        # Column-anchored: REFERENCES source_locator_pair(pair_id) is
+        # expected and must not trip a bare "locator" substring check.
+        self.assertNotRegex(block, r"(?m)^\s*source_id\s")
+        self.assertNotRegex(block, r"(?m)^\s*locator\s")
 
     def test_compat_view_resolves_source_and_locator(self):
         schema = _read("docs", "schema_v11.sql")
