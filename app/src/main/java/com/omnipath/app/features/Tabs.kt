@@ -213,7 +213,7 @@ private fun MainActivity.panelFor(tab: String): View = when (tab) {
         val panel = if (tabPanelAction(toolsPanel != null, dirty = false) == TabPanelAction.REUSE) {
             toolsPanel!!
         } else {
-            buildClinicalModules().also { toolsPanel = it }
+            buildClinicalModules(this).also { toolsPanel = it }
         }
         if (panel.parent !== panelHolder) (panel.parent as? ViewGroup)?.removeView(panel)
         panel
@@ -239,7 +239,7 @@ internal fun MainActivity.prewarmTabPanels() {
     val queue = android.os.Looper.myQueue()
     queue.addIdleHandler {
         if (toolsPanel == null) {
-            toolsPanel = buildClinicalModules()
+            toolsPanel = buildClinicalModules(this)
             prewarmTabPanels()
         } else if (optionsPanel == null) {
             // First build only: a dirty (stale-counts) panel rebuilds lazily on
