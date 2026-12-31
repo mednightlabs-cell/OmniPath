@@ -530,7 +530,12 @@ private fun MainActivity.loadEntityPageData(k: KnowledgeRepository, id: String):
     val crumbNames = navStack.dropLast(1).map { sid -> k.entity(sid)?.name ?: sid }
     val persps = k.perspectives(id)
     val chosen = perspChoice[id]?.takeIf { c -> persps.any { it.key == c } } ?: persps.firstOrNull()?.key ?: "main"
-    val sections = k.sections(id, chosen)
+    // Krabbe vaccine warning: suppressed in the condition page's section
+    // text (incl. the collapsible Red flags card) while unsigned
+    // (HumanSignOffGate.kt); stored section text is untouched.
+    val sections = k.sections(id, chosen).map {
+        it.copy(body = suppressUnsignedKrabbeVaccineWarning(id, it.body))
+    }
     val counts = k.relationCounts(id)
     val related = HashMap<String, List<KnowledgeDb.Related>>()
     relGroups(e.type).forEach { (rel, _) ->
@@ -1076,11 +1081,16 @@ internal fun MainActivity.entityPlainText(k: KnowledgeRepository, e: KnowledgeDb
     // Conditions lead with their care-path outline (titles, timing and each step's summary line —
     // the same per-step summaries the page's Summary view shows; the full tree stays in the app).
     if (e.type == "CON") {
-        val shipped = k.pathSteps(e.id)
+        // Krabbe vaccine warning gate (HumanSignOffGate.kt): this outline
+        // reads steps/attrs directly instead of via loadPathModel, so gate
+        // titles and summary attrs here too — a step's summary is the lead
+        // sentence of its detail and would otherwise re-show the unsigned
+        // caution in export/share/print. Stored rows are untouched.
+        val shipped = gateKrabbeShippedSteps(e.id, k.pathSteps(e.id))
         if (shipped.isNotEmpty()) {
             append("== CARE PATH ==\n\n")
             val byParent = shipped.filter { it.parentId != null }.groupBy { it.parentId!! }
-            val attrs = k.pathAttrs(shipped.map { it.id })
+            val attrs = gateKrabbeAttrs(e.id, k.pathAttrs(shipped.map { it.id }))
             fun summaryOf(s: PathStep): String =
                 attrs[s.id]?.firstOrNull { it.key == "summary" }?.value ?: ""
             shipped.filter { it.parentId == null }
@@ -1117,7 +1127,8 @@ internal fun MainActivity.entityPlainText(k: KnowledgeRepository, e: KnowledgeDb
             append((shown[s.heading] ?: s.heading).uppercase(Locale.US)).append('\n')
             // v61 R-D6: export/share/print carries the category label with
             // stored dosing text, and never raw needs-review markers.
-            append(doseDisplayText(stripLinks(s.body)).trim()).append('\n')
+            append(doseDisplayText(stripLinks(
+                suppressUnsignedKrabbeVaccineWarning(e.id, s.body))).trim()).append('\n')
             if (s.heading.startsWith("Dosing", ignoreCase = true)) {
                 append(DoseValidationCategory.UNVERIFIED.label).append('\n')
             }

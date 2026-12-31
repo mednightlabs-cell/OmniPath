@@ -165,8 +165,11 @@ internal fun MtBuildCtx.cleanBranches(
     val parentNorm = mtNorm(parentLabel + " " + parentBody)
     val conditionNorm = mtNorm(model.e.name)
     val cleaned = branches.mapNotNull { b ->
-        val label = mtClean(b.label)
-        val body = cleanDisplayText(b.body)
+        // Krabbe vaccine warning gate (HumanSignOffGate.kt): the mind map's
+        // Red flags lane must not show the unsigned caution, whatever model
+        // the caller built. Display only; stored step text is untouched.
+        val label = suppressUnsignedKrabbeVaccineWarning(model.e.id, mtClean(b.label))
+        val body = suppressUnsignedKrabbeVaccineWarning(model.e.id, cleanDisplayText(b.body))
         if (label.isBlank() && body.isBlank()) return@mapNotNull null
         if (mtNorm(label) in FILLER_LABELS && b.subs.isEmpty()) return@mapNotNull null
         if (mtNorm(label) == conditionNorm && body.isBlank() && b.subs.isEmpty()) return@mapNotNull null
