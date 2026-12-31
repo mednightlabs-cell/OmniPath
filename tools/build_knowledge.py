@@ -283,7 +283,8 @@ def v60_derive_name(eid):
     lower-case mid-title, acronym tokens from V60_ACRONYMS. 'me-cfs' renders
     ME/CFS, 'bia-alcl' renders BIA-ALCL. Verified: no duplicate derived
     names within part-b, and the only old-catalogue name collision is
-    CON:premature-ovarian-insufficiency (excluded, see load_v60_part_b)."""
+    CON:premature-ovarian-insufficiency (folded into the old entity,
+    see load_v60_part_b)."""
     toks = eid[4:].split('-')
     out = []
     for i, t in enumerate(toks):
@@ -363,8 +364,8 @@ def _retarget_link(target, linker_age):
     return None
 
 def load_v60_part_b():
-    """Create the 489 part-b entities (minus the one id collision, which is
-    excluded, never merged). Called from load_conditions() after the
+    """Create the part-b entities (the one id collision, POI, folds
+    into its existing entity). Called from load_conditions() after the
     paediatric pass and BEFORE the age/system_label facet derivation, so
     v60 entities get age facets + system_label from the same code.
     Cross-links resolve in a second pass, after every part-b entity exists:
@@ -403,15 +404,29 @@ def load_v60_part_b():
         probs = st.validate_blocks({d['id']: d.get('blocks', [])})
         if probs: rep['validation_problems'].extend(probs)
         if d['id'] in ENT:
-            # One entity per disease (§4.1): the id already exists in the old
-            # catalogue, so this draft is NOT merged into it and NOT renamed
-            # here — that is Soi Fon's duplicate-matching decision (due
-            # 2026-12-20) / Ahmed's. The build continues with the rest.
-            rep['id_collisions'].append({'id': d['id'],
-                                         'existing_name': ENT[d['id']]['name'],
-                                         'part_b_name': v60_derive_name(d['id']),
-                                         'subspecialty': d.get('subspecialty'),
-                                         'age_group': d.get('age_group')})
+            # POI fold (Ahmed's decision via Yamamoto, 2026-12-31; Soi Fon
+            # duplicate matching seq 1381): the one id collision folds into
+            # the existing entity — old id, system and links kept, CON
+            # blocks as base (sections + care-path sidecar + cross-links
+            # below), V45-only detail (pathogenesis, morphology, prognosis,
+            # differentials, bone) already on the entity as its sections,
+            # V45 two-FSH wording dropped in Female.json for FSH >25 IU/L.
+            # Everything needs-review; no new entity is created.
+            e = ENT[d['id']]
+            e['_v60'] = True
+            e['_v60_blocks'] = []
+            for b in d.get('blocks', []):
+                heading = V60_BLOCK_HEADINGS[b['type']]
+                body = (b.get('body') or '').strip()
+                e['_v60_blocks'].append({'heading': heading, 'body': body,
+                                         'sources': list(b.get('sources') or [])})
+                add_section(d['id'], 'adult', heading, body)
+                rep['blocks'] += 1
+            rep.setdefault('folded', []).append(
+                {'id': d['id'], 'existing_name': e['name'],
+                 'subspecialty': d.get('subspecialty'),
+                 'blocks': len(d.get('blocks', []))})
+            rep['wired'] += 1
             continue
         name = v60_derive_name(d['id'])
         sub = d.get('subspecialty')

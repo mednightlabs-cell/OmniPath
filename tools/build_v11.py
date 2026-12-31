@@ -754,11 +754,10 @@ def validate(d, out_path, src):
     rep['specialty_block_problems'] = len(blocks['problems'])
     rep['specialty_block_detail'] = blocks['problems'][:20]
     rep['specialty_entities_with_blocks'] = blocks['entities_with_blocks']
-    # Phase 1 (v60): exactly one part-b draft is expected to be skipped —
-    # the CON:premature-ovarian-insufficiency id collision (old entity, old
-    # system). Any other skip means a draft failed to wire; zero skips would
-    # mean the collision was silently merged. Update the expected count in
-    # main() only when the collision is resolved by a Soi Fon / Ahmed decision.
+    # Phase 1 (v60): zero part-b skips expected — the POI id collision was
+    # resolved by Ahmed's fold decision (2026-12-31, via Yamamoto; Soi Fon
+    # seq 1381), so its CON blocks wire onto the old entity. Any skip means
+    # a draft failed to wire.
     rep['v60_blocks_skipped'] = len((st_rep.get('v60_blocks') or {}).get('skipped') or [])
     rep['v60_blocks_skipped_detail'] = (st_rep.get('v60_blocks') or {}).get('skipped') or []
     rep['v60_blocks_stored'] = (st_rep.get('v60_blocks') or {}).get('blocks_stored', 0)
@@ -1104,7 +1103,7 @@ def run_build(src_path, out_path, prev, demos, seq=1):
     # k_entity.attrs. Runs before compute_content_hash, so attrs are covered
     # by the content hash (k_entity is in HASHED_TABLES) and by
     # determinism_check; validate_blocks_in_db below then gates the stored
-    # blocks. The id-collision draft is skipped here (see import_v60_blocks).
+    # blocks. The POI fold wires here too (see import_v60_blocks).
     st_report['v60_blocks'] = st.import_v60_blocks(d, seq, TAXONOMY_PATH)
     # Phase 3 (v60): store the scoped blocks on existing catalogue entities
     # (must-write-34, duplicate-handling, pathway-fold-11-12, canonical-pair
@@ -1225,7 +1224,7 @@ def main():
         # Phase 1/1b (v60): every one of these must be 0 for the build to ship
         'specialty_gate_problems': v['specialty_gate_problems'],
         'specialty_block_problems': v['specialty_block_problems'],
-        'v60_blocks_unexpected_skips': abs(v['v60_blocks_skipped'] - 1),
+        'v60_blocks_unexpected_skips': v['v60_blocks_skipped'],
         'v60_scoped_blocks_unexpected_skips': v['v60_scoped_blocks_skipped'],
         'specialty_layer_missing': v['specialty_layer_missing'],
         'specialty_bad_facet_kinds': v['specialty_bad_facet_kinds'],
