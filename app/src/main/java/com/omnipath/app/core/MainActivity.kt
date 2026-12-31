@@ -183,6 +183,7 @@ class MainActivity : AppCompatActivity() {
     internal val selectedFilters = mutableMapOf<String, MutableSet<String>>()
     internal val selectedCompare = linkedSetOf<String>()
     internal val history = mutableListOf<String>()
+    internal var historyExpanded = false  // 6C.2: show all search history vs first 12
     internal val bookmarks = linkedSetOf<String>()
     internal val recent = ArrayDeque<String>()
 
