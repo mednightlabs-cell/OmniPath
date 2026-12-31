@@ -85,7 +85,7 @@ class TestPartBData(unittest.TestCase):
     def test_500_files_all_validate(self):
         docs = part_b_docs()
         # 500 + Branch 3's 10 paediatric-nephrology entries (PR #25).
-        self.assertEqual(len(docs), 542)
+        self.assertEqual(len(docs), 554)  # + Branch 4 (PR #26) 10
         problems = st.validate_blocks({eid: doc.get('blocks', [])
                                        for eid, doc in docs.items()})
         self.assertEqual(problems, [])
@@ -170,7 +170,7 @@ class TestCrossLinkResolution(unittest.TestCase):
             for t in doc.get('cross_links') or []:
                 if not t.startswith('CON:'):
                     targets.add(t)
-        self.assertEqual(len(targets), 198)
+        self.assertEqual(len(targets), 199)  # + neuro15 stroke cross-link (Branch 2)
         for t in sorted(targets):
             self.assertEqual(len(record_ids.get(t, [])), 1, t)
             self.assertEqual(len({p for p, _f in record_ids[t]}), 1, t)
@@ -198,10 +198,10 @@ class TestCrossLinkResolution(unittest.TestCase):
                         to_old += 1
                 else:
                     rec += 1
-        self.assertEqual(total, 1409)
+        self.assertEqual(total, 1410)
         self.assertEqual(to_pb, 972)
         self.assertEqual(to_old, 10)
-        self.assertEqual(rec, 427)
+        self.assertEqual(rec, 428)
 
 
 class TestCarepathConversion(unittest.TestCase):
@@ -409,8 +409,8 @@ class TestAttrsStorage(unittest.TestCase):
             d.execute('INSERT INTO k_entity VALUES (?, ?, ?)',
                       (eid, system, '{}'))
         rep = st.import_v60_blocks(d, 1, TAXONOMY)
-        # 542 part-b - 1 collision
-        self.assertEqual(rep['entities_with_blocks'], 541)
+        # 554 part-b - 1 collision
+        self.assertEqual(rep['entities_with_blocks'], 553)
         self.assertEqual(len(rep['skipped']), 1)
         self.assertEqual(rep['skipped'][0]['id'], COLLISION_ID)
         self.assertEqual(rep['problems'], [])
@@ -426,12 +426,12 @@ class TestAttrsStorage(unittest.TestCase):
         row2 = d.execute("SELECT attrs FROM k_entity WHERE entity_id = "
                          "'CON:antenatal-care'").fetchone()[0]
         self.assertEqual(row, row2)
-        self.assertEqual(rep2['entities_with_blocks'], 541)
+        self.assertEqual(rep2['entities_with_blocks'], 553)
         # validate_blocks_in_db gates the stored blocks.
         d.execute('CREATE TABLE k_field_registry(a TEXT, b TEXT, c TEXT, '
                   'd TEXT, e INT)')
         blocks = st.validate_blocks_in_db(d)
-        self.assertEqual(blocks['entities_with_blocks'], 541)
+        self.assertEqual(blocks['entities_with_blocks'], 553)
         self.assertEqual(blocks['problems'], [])
 
     def test_obstetrics_gate_counts_v60(self):

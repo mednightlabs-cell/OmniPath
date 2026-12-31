@@ -680,9 +680,11 @@ class TestM7_10RelevanceOrder(SearchDbTestCase):
                          ['CON:migraine', 'CON:migraine-paediatric'])  # tier 0
         # Tier 2 word-prefix matches follow; the CLS substring/prefix hits
         # (antimigraine, tier 3) rank below every condition above.
+        # Branch 2: hemiplegic-migraine (new) displaces the contraception
+        # counselling pathway from the top 5 (CI d1567f62).
         self.assertEqual(set(self.ids(rows)[2:]),
                          {'CON:abdominal-migraine', 'CON:vestibular-migraine',
-                          'CON:contraception-and-migraine-counselling-pathway'})
+                          'CON:hemiplegic-migraine'})
 
     def test_m7_10_cholera_exact_twins_before_vaccine_and_organism(self):
         self.assertEqual(
