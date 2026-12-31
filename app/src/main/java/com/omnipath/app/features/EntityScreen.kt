@@ -530,7 +530,12 @@ private fun MainActivity.loadEntityPageData(k: KnowledgeRepository, id: String):
     val crumbNames = navStack.dropLast(1).map { sid -> k.entity(sid)?.name ?: sid }
     val persps = k.perspectives(id)
     val chosen = perspChoice[id]?.takeIf { c -> persps.any { it.key == c } } ?: persps.firstOrNull()?.key ?: "main"
-    val sections = k.sections(id, chosen)
+    // Krabbe vaccine warning: suppressed in the condition page's section
+    // text (incl. the collapsible Red flags card) while unsigned
+    // (HumanSignOffGate.kt); stored section text is untouched.
+    val sections = k.sections(id, chosen).map {
+        it.copy(body = suppressUnsignedKrabbeVaccineWarning(id, it.body))
+    }
     val counts = k.relationCounts(id)
     val related = HashMap<String, List<KnowledgeDb.Related>>()
     relGroups(e.type).forEach { (rel, _) ->
@@ -1117,7 +1122,8 @@ internal fun MainActivity.entityPlainText(k: KnowledgeRepository, e: KnowledgeDb
             append((shown[s.heading] ?: s.heading).uppercase(Locale.US)).append('\n')
             // v61 R-D6: export/share/print carries the category label with
             // stored dosing text, and never raw needs-review markers.
-            append(doseDisplayText(stripLinks(s.body)).trim()).append('\n')
+            append(doseDisplayText(stripLinks(
+                suppressUnsignedKrabbeVaccineWarning(e.id, s.body))).trim()).append('\n')
             if (s.heading.startsWith("Dosing", ignoreCase = true)) {
                 append(DoseValidationCategory.UNVERIFIED.label).append('\n')
             }

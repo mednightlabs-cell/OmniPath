@@ -444,7 +444,10 @@ internal fun MainActivity.showEntityComparison() {
                     val ps = k.perspectives(e.id)
                     return ps.firstOrNull { it.key.startsWith(cmpAge) }?.key ?: ps.firstOrNull()?.key ?: "main"
                 }
-                val secs = ents.map { e -> k.sections(e.id, perspKey(e)).associate { it.heading to it.body } }
+                // Krabbe vaccine warning gate (HumanSignOffGate.kt): compare
+                // columns must not show the unsigned caution either.
+                val secs = ents.map { e -> k.sections(e.id, perspKey(e)).associate {
+                    it.heading to suppressUnsignedKrabbeVaccineWarning(e.id, it.body) } }
                 val linked = relGroups(type).filter { it.first != "MENTIONS" && it.first != "MENTIONED_IN" }.take(3).map { (rel, label) ->
                     label to ents.map { e -> k.related(e.id, rel, 10).joinToString(", ") { it.name } }
                 }
