@@ -60,6 +60,21 @@ import kotlin.math.max
 import kotlin.math.min
 
 // Saved lists for the Search tab (history, bookmarks, recently viewed) and the compare bar.
+
+/** How many history entries show before the user expands the list (6C.2). */
+internal const val HISTORY_COLLAPSED_COUNT = 12
+
+/** History entries visible in the Search tab: first [HISTORY_COLLAPSED_COUNT], or all when expanded. */
+internal fun visibleHistory(history: List<String>, expanded: Boolean): List<String> =
+    if (expanded) history.toList() else history.take(HISTORY_COLLAPSED_COUNT)
+
+/** True when expanding would reveal more history than the collapsed view shows. */
+internal fun historyHasMore(history: List<String>): Boolean = history.size > HISTORY_COLLAPSED_COUNT
+
+/** Removes one entry (case-insensitive, matching how history is deduped on write). Returns true if removed. */
+internal fun removeHistoryEntry(history: MutableList<String>, item: String): Boolean =
+    history.removeAll { it.equals(item, ignoreCase = true) }
+
 // Screens are extension functions on MainActivity: state lives in the activity, behaviour is grouped by screen.
 
 /** The three saved lists shown in the Search tab while the search box is empty. */
@@ -88,8 +103,15 @@ internal fun MainActivity.refreshSavedLists() {
     val bookmarkList = findViewWithTag<LinearLayout>(root, "bookmarkList")
     val recentList = findViewWithTag<LinearLayout>(root, "recentList")
     historyList.removeAllViews()
-    history.take(12).forEach { item ->
-        historyList.addView(savedRow("⌕", item, "Search", primary()) { runSearchFor(item) })
+    visibleHistory(history, historyExpanded).forEach { item ->
+        historyList.addView(savedRow("⌕", item, "Search", primary(), trailing = savedDeleteAction {
+            removeHistoryEntry(history, item); persist(); refreshSavedLists()
+        }) { runSearchFor(item) })
+    }
+    if (historyHasMore(history)) {
+        historyList.addView(textButton(if (historyExpanded) "Show fewer searches" else "Show all ${history.size} searches") {
+            historyExpanded = !historyExpanded; refreshSavedLists()
+        })
     }
     if (historyList.childCount == 0) historyList.addView(emptySaved("⌕", "No searches yet", "Your recent searches will appear here."))
     bookmarkList?.removeAllViews()
@@ -117,12 +139,16 @@ internal fun MainActivity.refreshSavedLists() {
     recent.toList().take(10).forEach { id ->
         if (id.contains(':')) {
             knowledge()?.entity(id)?.let { e ->
-                recentList?.addView(savedRow("◷", e.name, typeLabel(e.type), muted()) { openEntity(e.id) })
+                recentList?.addView(savedRow("◷", e.name, typeLabel(e.type), muted(), trailing = savedDeleteAction {
+                    recent.remove(id); persist(); refreshSavedLists()
+                }) { openEntity(e.id) })
             }
             return@forEach
         }
         organism(id)?.let { o ->
-            recentList?.addView(savedRow("◷", o.optString("name"), typeLabels[o.optString("pathogenType")] ?: prettyType(o.optString("pathogenType")), muted()) {
+            recentList?.addView(savedRow("◷", o.optString("name"), typeLabels[o.optString("pathogenType")] ?: prettyType(o.optString("pathogenType")), muted(), trailing = savedDeleteAction {
+                recent.remove(id); persist(); refreshSavedLists()
+            }) {
                 openEntity("ORG:" + id)
             })
         }
