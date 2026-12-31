@@ -399,6 +399,118 @@ internal fun carePathCategoryLabel(category: String): String = when (category) {
     else -> category
 }
 
+/** One stored investigation/differential step surfaced on the condition page (M8 task 17). */
+internal data class InvestigationItem(
+    val title: String,
+    val detail: String,
+    val findings: List<String>,
+    val refEntityId: String?,
+    val needsReview: Boolean
+)
+
+/** A labelled lane (Gold standard, Laboratory & blood, Differentials, …) of [InvestigationItem]s. */
+internal data class InvestigationLane(val name: String, val items: List<InvestigationItem>)
+
+/** Headings whose prose is surfaced in the Investigations & differential block instead of Reference details. */
+internal fun isDiagnosisHeading(heading: String): Boolean =
+    heading.trim().lowercase(Locale.US).replace(Regex("\\s+"), " ") in setOf(
+        "diagnosis", "diagnostic approach", "laboratory diagnosis", "investigations"
+    )
+
+/**
+ * M8 task 17 (UI slice only): group the Diagnose phase's already-loaded care-path steps into the
+ * same investigation lanes the mind map uses ([investigationGroup]), attaching each step's stored
+ * expected findings. Presentation only — no registry (6A/6B) data is read, no clinical claim is
+ * added or rewritten, conflicts are shown as stored rather than resolved, and dose rows are
+ * never surfaced here. Steps the mind map moves into Definition are excluded, as there.
+ */
+internal fun investigationDifferentialLanes(model: PathModel?): List<InvestigationLane> {
+    if (model == null) return emptyList()
+    val ctx = MtBuildCtx(model)
+    val phase = ctx.phase("diagnose") ?: return emptyList()
+    val steps = ctx.descendants(phase).filter {
+        it.kind == "step" && it.id !in ctx.definitionMovedIds
+    }
+    if (steps.isEmpty()) return emptyList()
+    val groups = linkedMapOf<String, MutableList<InvestigationItem>>()
+    steps.forEach { step ->
+        val group = investigationGroup(step.title, step.category)
+        groups.getOrPut(group) { mutableListOf() }.add(
+            InvestigationItem(
+                title = cleanDisplayText(step.title),
+                detail = cleanDisplayText(step.detail),
+                findings = model.findings[step.id].orEmpty()
+                    .map { cleanDisplayText(it.text) }.filter { it.isNotBlank() },
+                refEntityId = step.refEntityId,
+                needsReview = (step.shipped && step.reviewStatus == 0) ||
+                    ctx.attr(step, "added") == "1"
+            )
+        )
+    }
+    val order = listOf(
+        "Gold standard", "Immediate / serial", "Laboratory & blood", "Urine",
+        "Imaging", "Targeted tests", "Criteria and scores", "Differentials"
+    )
+    return order.mapNotNull { name ->
+        groups[name]?.takeIf { it.isNotEmpty() }?.let { InvestigationLane(name, it.take(24)) }
+    }
+}
+
+/**
+ * The labelled "Investigations & differential" block on a condition page: the stored Diagnosis
+ * prose, then the investigation lanes with expected findings. Everything shown is existing
+ * needs-review content, labelled as such; nothing is promoted or newly claimed.
+ */
+private fun MainActivity.addInvestigationsDifferential(
+    body: LinearLayout,
+    data: EntityPageData
+): View? {
+    val diagnosis = data.sections.filter { isDiagnosisHeading(it.heading) && it.body.isNotBlank() }
+    val lanes = investigationDifferentialLanes(data.pathModel)
+    if (diagnosis.isEmpty() && lanes.isEmpty()) return null
+    val card = detailCardContainer("Investigations & differential")
+    (card as View).tag = "anchor:investigations-differential"
+    card.content.addView(TextView(this).apply {
+        text = "Needs review — stored reference content, confirm against local protocols before clinical use."
+        textSize = ts(TypeScale.SP_CAPTION_LG)
+        setTextColor(muted())
+        setPadding(0, 0, 0, dp(6))
+    })
+    diagnosis.forEach { section ->
+        card.content.addView(linkedBody(section.body))
+    }
+    lanes.forEach { lane ->
+        card.content.addView(TextView(this).apply {
+            text = lane.name.uppercase(Locale.US)
+            textSize = ts(TypeScale.SP_CAPTION)
+            setTypeface(typeface, Typeface.BOLD)
+            setTextColor(primary())
+            setPadding(0, dp(12), 0, dp(4))
+        })
+        lane.items.forEach { item ->
+            val label = item.title +
+                (if (item.needsReview) " · needs review" else "") +
+                (if (item.detail.isNotBlank() && item.detail != item.title) "\n" + item.detail else "") +
+                (if (item.findings.isNotEmpty())
+                    "\nExpected findings\n" + item.findings.joinToString("\n") { "• $it" } else "")
+            val ref = item.refEntityId
+            card.content.addView(TextView(this).apply {
+                text = label
+                textSize = ts(TypeScale.SP_BODY_SM)
+                setTextColor(fg())
+                setLineSpacing(0f, 1.2f)
+                setPadding(0, dp(3), 0, dp(3))
+                if (ref != null) {
+                    isClickable = true
+                    setOnClickListener { openEntity(ref) }
+                }
+            })
+        }
+    }
+    body.addView(card, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(10) })
+    return card
+}
+
 internal fun MainActivity.renderEntity(keepScroll: Boolean) {
     val k = knowledge() ?: return
     val id = navStack.lastOrNull() ?: return
@@ -698,6 +810,9 @@ private fun MainActivity.buildEntityPage(id: String, data: EntityPageData, keepY
         body.addView(divider(), LinearLayout.LayoutParams(-1, dp(1)).apply { topMargin = dp(12); bottomMargin = dp(0) })
     }
 
+    // M8 task 17: Investigations & differential, surfaced from data already loaded above.
+    val investigationsAnchor = if (e.type == "CON") addInvestigationsDifferential(body, data) else null
+
     val persps = data.persps
     val chosen = data.chosen
     // Perspectives switch which prose sections are shown (adult vs paediatric, one view per
@@ -722,7 +837,10 @@ private fun MainActivity.buildEntityPage(id: String, data: EntityPageData, keepY
             LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(12); bottomMargin = dp(4) })
     }
     body.addView(View(this), LinearLayout.LayoutParams(-1, dp(4)))
-    val sourceSections = data.sections
+    // Diagnosis prose moved into the Investigations & differential block above (CON only);
+    // every other section keeps its Reference details card exactly as before.
+    val sourceSections = if (e.type == "CON" && investigationsAnchor != null)
+        data.sections.filterNot { isDiagnosisHeading(it.heading) } else data.sections
     val shownHeading = displayHeadings(e.type, sourceSections.map { it.heading })
     // v32: conditions carry their prose sections again — the main text with the inline hot links
     // (all 17,671 of them live in these bodies) that v31 removed together with the preview card.
@@ -844,7 +962,7 @@ private fun MainActivity.buildEntityPage(id: String, data: EntityPageData, keepY
     // "Care path" chip jumps to the unboxed block, the rest mirror the prose sections
     // (pathogenesis, diagnosis, …) exactly like the section navigator on organism/drug pages.
     // They live in sectionNavHolder under the title, inside the scroll, not above the title.
-    if (navLabels.any { it.isNotBlank() } || carePathAnchor != null) {
+    if (navLabels.any { it.isNotBlank() } || carePathAnchor != null || investigationsAnchor != null) {
         val nav = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             setPadding(dp(10), dp(8), dp(10), dp(8))
@@ -857,6 +975,12 @@ private fun MainActivity.buildEntityPage(id: String, data: EntityPageData, keepY
             }, LinearLayout.LayoutParams(-2, -2).apply { marginEnd = dp(6) })
         }
         if (e.type == "CON") {
+            investigationsAnchor?.let { anchor ->
+                nav.addView(categoryChip("Investigations & differential", false) {
+                    val y = anchor.top - dp(12)
+                    scroll.post { scroll.smoothScrollTo(0, y.coerceAtLeast(0)) }
+                }, LinearLayout.LayoutParams(-2, -2).apply { marginEnd = dp(6) })
+            }
             referenceDetailsAnchor?.let { anchor ->
                 nav.addView(categoryChip("Reference details", false) {
                     referenceDetailsOpen.add(id)
