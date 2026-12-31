@@ -80,7 +80,8 @@ internal fun loadPathModel(k: KnowledgeRepository, store: PathStore?, e: Knowled
     return PathModel(
         e, shipped, local, names, store?.draftCount(e.id) ?: 0,
         gateKrabbeFindings(e.id, k.pathFindings(shippedIds)), k.pathDoses(shippedIds),
-        k.pathSources(shippedIds), gateKrabbeAttrs(e.id, k.pathAttrs(shippedIds)),
+        gateKrabbeSources(e.id, k.pathSources(shippedIds)),
+        gateKrabbeAttrs(e.id, k.pathAttrs(shippedIds)),
         k.classLabels(drugIds),
         drugIds.associateWith { parseDrugFormulations(formulationSections[it].orEmpty()) }
     )

@@ -69,30 +69,56 @@ internal fun suppressUnsignedKrabbeVaccineWarning(
  */
 internal fun gateKrabbeShippedSteps(
     entityId: String,
-    steps: List<com.omnipath.app.data.PathStep>
+    steps: List<com.omnipath.app.data.PathStep>,
+    signedOff: Boolean = krabbeVaccineWarningSignedOff
 ): List<com.omnipath.app.data.PathStep> =
-    if (entityId != KRABBE_ENTITY_ID || krabbeVaccineWarningSignedOff) steps
+    if (entityId != KRABBE_ENTITY_ID || signedOff) steps
     else steps.map {
         it.copy(
-            title = suppressUnsignedKrabbeVaccineWarning(entityId, it.title),
-            detail = suppressUnsignedKrabbeVaccineWarning(entityId, it.detail)
+            title = suppressUnsignedKrabbeVaccineWarning(entityId, it.title, signedOff),
+            detail = suppressUnsignedKrabbeVaccineWarning(entityId, it.detail, signedOff)
         )
     }
 
 internal fun gateKrabbeFindings(
     entityId: String,
-    findings: Map<Long, List<com.omnipath.app.data.KnowledgeDb.PathFinding>>
+    findings: Map<Long, List<com.omnipath.app.data.KnowledgeDb.PathFinding>>,
+    signedOff: Boolean = krabbeVaccineWarningSignedOff
 ): Map<Long, List<com.omnipath.app.data.KnowledgeDb.PathFinding>> =
-    if (entityId != KRABBE_ENTITY_ID || krabbeVaccineWarningSignedOff) findings
+    if (entityId != KRABBE_ENTITY_ID || signedOff) findings
     else findings.mapValues { (_, xs) ->
-        xs.map { it.copy(text = suppressUnsignedKrabbeVaccineWarning(entityId, it.text)) }
+        xs.map { it.copy(text = suppressUnsignedKrabbeVaccineWarning(entityId, it.text, signedOff)) }
     }
 
 internal fun gateKrabbeAttrs(
     entityId: String,
-    attrs: Map<Long, List<com.omnipath.app.data.KnowledgeDb.PathAttr>>
+    attrs: Map<Long, List<com.omnipath.app.data.KnowledgeDb.PathAttr>>,
+    signedOff: Boolean = krabbeVaccineWarningSignedOff
 ): Map<Long, List<com.omnipath.app.data.KnowledgeDb.PathAttr>> =
-    if (entityId != KRABBE_ENTITY_ID || krabbeVaccineWarningSignedOff) attrs
+    if (entityId != KRABBE_ENTITY_ID || signedOff) attrs
     else attrs.mapValues { (_, xs) ->
-        xs.map { it.copy(value = suppressUnsignedKrabbeVaccineWarning(entityId, it.value)) }
+        xs.map { it.copy(value = suppressUnsignedKrabbeVaccineWarning(entityId, it.value, signedOff)) }
+    }
+
+/**
+ * Provenance source quotes for the care-path model. The Red flags step's
+ * verbatim quote is the full stored sentence, so without this it would
+ * re-show the unsigned caution in the full-tree/compare full-detail cell
+ * and in care-path export even though the step text itself is gated.
+ * Source name and locator are kept; only the quote text is suppressed
+ * (a quote that was only the caution becomes blank, and renderers omit
+ * blank quotes). Stored rows are untouched.
+ */
+internal fun gateKrabbeSources(
+    entityId: String,
+    sources: Map<Long, List<com.omnipath.app.data.KnowledgeDb.PathSource>>,
+    signedOff: Boolean = krabbeVaccineWarningSignedOff
+): Map<Long, List<com.omnipath.app.data.KnowledgeDb.PathSource>> =
+    if (entityId != KRABBE_ENTITY_ID || signedOff) sources
+    else sources.mapValues { (_, xs) ->
+        xs.map {
+            it.copy(quote = it.quote?.let { q ->
+                suppressUnsignedKrabbeVaccineWarning(entityId, q, signedOff)
+            })
+        }
     }

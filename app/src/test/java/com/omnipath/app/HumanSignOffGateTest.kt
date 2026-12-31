@@ -121,4 +121,81 @@ class HumanSignOffGateTest {
         // Stored step data in the ungated model still holds the warning.
         assertTrue(model.shipped[1].detail.contains("routine vaccines"))
     }
+
+    @Test fun `unsigned warning suppressed from entity export outline summary`() {
+        // Leak 1 (Soi Fon re-QA seq 1970): entityPlainText's care-path
+        // outline reads pathSteps/pathAttrs directly, and a step's summary
+        // attr is the lead sentence of its detail — here the full stored
+        // sentence. entityPlainText now runs both through the gate.
+        val steps = listOf(
+            step(1, null, "phase", "Clinical assessment"),
+            step(2, 1, "step", "Red flags", storedRedFlags)
+        )
+        val attrs = mapOf(
+            2L to listOf(
+                KnowledgeDb.PathAttr(2L, "summary", storedRedFlags),
+                KnowledgeDb.PathAttr(2L, "group", "Red flags")
+            )
+        )
+        val gatedSteps = gateKrabbeShippedSteps(KRABBE_ENTITY_ID, steps)
+        val gatedAttrs = gateKrabbeAttrs(KRABBE_ENTITY_ID, attrs)
+        // The outline prints step titles plus each summary attr.
+        val outline = (gatedSteps.map { it.title } +
+            gatedAttrs.values.flatten().map { it.value }).joinToString("\n")
+        assertFalse(outline.contains("vaccine", ignoreCase = true))
+        assertFalse(outline.contains("progression", ignoreCase = true))
+        // The lane title and the rest of the red-flags text remain.
+        assertTrue(outline.contains("Red flags"))
+        assertTrue(outline.contains("oversedate"))
+        // Stored rows are retained untouched.
+        assertTrue(attrs.getValue(2L)[0].value.contains("routine vaccines"))
+        // Signed off, the outline text shows verbatim; other entities are
+        // never gated.
+        assertEquals(
+            storedRedFlags,
+            gateKrabbeAttrs(KRABBE_ENTITY_ID, attrs, signedOff = true)
+                .getValue(2L)[0].value
+        )
+        assertEquals(attrs, gateKrabbeAttrs("CON:other-condition", attrs))
+        assertEquals(steps, gateKrabbeShippedSteps("CON:other-condition", steps))
+    }
+
+    @Test fun `unsigned warning suppressed from source quotes`() {
+        // Leak 2 (Soi Fon re-QA seq 1970): loadPathModel gated steps,
+        // findings and attrs but not pathSources, whose verbatim quote for
+        // the Red flags step is the full stored sentence — shown in the
+        // full-tree/compare full-detail cell (quote.take(160)) and in
+        // care-path export (full quote). Quotes are now gated at load.
+        val sources = mapOf(
+            2L to listOf(
+                KnowledgeDb.PathSource(2L, "GeneReviews", "red-flags", storedRedFlags),
+                KnowledgeDb.PathSource(
+                    2L, "GeneReviews", "red-flags",
+                    "The source also warns routine vaccines can speed progression."
+                ),
+                KnowledgeDb.PathSource(2L, "GeneReviews", null, null)
+            )
+        )
+        val gated = gateKrabbeSources(KRABBE_ENTITY_ID, sources).getValue(2L)
+        // Both renderings of the quote: full export text and the 160-char
+        // full-detail cell prefix.
+        val rendered = gated.mapNotNull { it.quote }.joinToString("\n") { q ->
+            q + "\n" + q.take(160)
+        }
+        assertFalse(rendered.contains("vaccine", ignoreCase = true))
+        assertFalse(rendered.contains("progression", ignoreCase = true))
+        // The rest of the caution text, source name and locator remain; a
+        // quote that was only the caution becomes blank (renderers omit
+        // blank quotes) and a null quote stays null.
+        assertTrue(gated[0].quote.orEmpty().contains("oversedate"))
+        assertEquals("GeneReviews", gated[0].source)
+        assertEquals("red-flags", gated[0].locator)
+        assertEquals("", gated[1].quote)
+        assertEquals(null, gated[2].quote)
+        // Stored rows are retained untouched.
+        assertTrue(sources.getValue(2L)[0].quote.orEmpty().contains("routine vaccines"))
+        // Signed off, quotes show verbatim; other entities are never gated.
+        assertEquals(sources, gateKrabbeSources(KRABBE_ENTITY_ID, sources, signedOff = true))
+        assertEquals(sources, gateKrabbeSources("CON:other-condition", sources))
+    }
 }

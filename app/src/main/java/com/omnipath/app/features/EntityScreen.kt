@@ -1081,11 +1081,16 @@ internal fun MainActivity.entityPlainText(k: KnowledgeRepository, e: KnowledgeDb
     // Conditions lead with their care-path outline (titles, timing and each step's summary line —
     // the same per-step summaries the page's Summary view shows; the full tree stays in the app).
     if (e.type == "CON") {
-        val shipped = k.pathSteps(e.id)
+        // Krabbe vaccine warning gate (HumanSignOffGate.kt): this outline
+        // reads steps/attrs directly instead of via loadPathModel, so gate
+        // titles and summary attrs here too — a step's summary is the lead
+        // sentence of its detail and would otherwise re-show the unsigned
+        // caution in export/share/print. Stored rows are untouched.
+        val shipped = gateKrabbeShippedSteps(e.id, k.pathSteps(e.id))
         if (shipped.isNotEmpty()) {
             append("== CARE PATH ==\n\n")
             val byParent = shipped.filter { it.parentId != null }.groupBy { it.parentId!! }
-            val attrs = k.pathAttrs(shipped.map { it.id })
+            val attrs = gateKrabbeAttrs(e.id, k.pathAttrs(shipped.map { it.id }))
             fun summaryOf(s: PathStep): String =
                 attrs[s.id]?.firstOrNull { it.key == "summary" }?.value ?: ""
             shipped.filter { it.parentId == null }
