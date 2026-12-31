@@ -85,7 +85,7 @@ class TestPartBData(unittest.TestCase):
     def test_500_files_all_validate(self):
         docs = part_b_docs()
         # 500 + Branch 3's 10 paediatric-nephrology entries (PR #25).
-        self.assertEqual(len(docs), 532)
+        self.assertEqual(len(docs), 544)
         problems = st.validate_blocks({eid: doc.get('blocks', [])
                                        for eid, doc in docs.items()})
         self.assertEqual(problems, [])
@@ -198,10 +198,10 @@ class TestCrossLinkResolution(unittest.TestCase):
                         to_old += 1
                 else:
                     rec += 1
-        self.assertEqual(total, 1409)
+        self.assertEqual(total, 1410)
         self.assertEqual(to_pb, 972)
         self.assertEqual(to_old, 10)
-        self.assertEqual(rec, 427)
+        self.assertEqual(rec, 428)
 
 
 class TestCarepathConversion(unittest.TestCase):
@@ -409,8 +409,8 @@ class TestAttrsStorage(unittest.TestCase):
             d.execute('INSERT INTO k_entity VALUES (?, ?, ?)',
                       (eid, system, '{}'))
         rep = st.import_v60_blocks(d, 1, TAXONOMY)
-        # 532 part-b - 1 collision
-        self.assertEqual(rep['entities_with_blocks'], 531)
+        # 544 part-b - 1 collision
+        self.assertEqual(rep['entities_with_blocks'], 543)
         self.assertEqual(len(rep['skipped']), 1)
         self.assertEqual(rep['skipped'][0]['id'], COLLISION_ID)
         self.assertEqual(rep['problems'], [])
@@ -426,12 +426,12 @@ class TestAttrsStorage(unittest.TestCase):
         row2 = d.execute("SELECT attrs FROM k_entity WHERE entity_id = "
                          "'CON:antenatal-care'").fetchone()[0]
         self.assertEqual(row, row2)
-        self.assertEqual(rep2['entities_with_blocks'], 531)
+        self.assertEqual(rep2['entities_with_blocks'], 543)
         # validate_blocks_in_db gates the stored blocks.
         d.execute('CREATE TABLE k_field_registry(a TEXT, b TEXT, c TEXT, '
                   'd TEXT, e INT)')
         blocks = st.validate_blocks_in_db(d)
-        self.assertEqual(blocks['entities_with_blocks'], 531)
+        self.assertEqual(blocks['entities_with_blocks'], 543)
         self.assertEqual(blocks['problems'], [])
 
     def test_obstetrics_gate_counts_v60(self):

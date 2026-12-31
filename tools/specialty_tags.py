@@ -380,8 +380,10 @@ APPENDIX_B_EXCEPTIONS = {
 # seq 1578): haematuria, already in part-b with that primary branch, joins
 # the facet count once the branch is live (see apply_tagging); 62 -> 72
 # when Branch 3's 10 new part-b entries land (PR #25).
+# paediatric-neurology 114 -> 126 when Branch 2's 12 new part-b entries
+# land (PR #22, flip 2026-12-31).
 RULE_BRANCH_EXPECTED_SIZES = {'paediatric-emergency': 176,
-                              'paediatric-neurology': 114,
+                              'paediatric-neurology': 126,
                               'paediatric-nephrology': 72,
                               'child-psychiatry': 62}
 
