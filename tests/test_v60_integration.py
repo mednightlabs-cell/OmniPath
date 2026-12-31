@@ -10,6 +10,7 @@ import os
 import re
 import sqlite3
 import sys
+import tempfile
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -79,6 +80,53 @@ class TestDeriveName(unittest.TestCase):
         # so no wired block is ever invisible on the condition page.
         for btype in st.BLOCK_TYPES:
             self.assertIn(btype, bk.V60_BLOCK_HEADINGS)
+
+
+class TestPartBCollisionHandling(unittest.TestCase):
+    def test_only_poi_folds_other_collisions_are_reported(self):
+        # Soi Fon PR #41 re-QA condition (seq 1963): the loader fold is
+        # restricted to CON:premature-ovarian-insufficiency; any other
+        # part-b id collision is reported in id_collisions and skipped,
+        # never folded silently into the existing entity.
+        other = 'CON:synthetic-collision'
+        with tempfile.TemporaryDirectory() as td:
+            pdir = os.path.join(td, 'v60', 'part-b')
+            os.makedirs(pdir)
+            with open(os.path.join(td, 'specialty_taxonomy.json'), 'w',
+                      encoding='utf-8') as f:
+                json.dump({'specialties': []}, f)
+            for doc in ({'id': COLLISION_ID, 'subspecialty': 'repro',
+                         'age_group': 'adult', 'blocks': [],
+                         'cross_links': []},
+                        {'id': other, 'subspecialty': 'repro',
+                         'age_group': 'adult', 'blocks': [],
+                         'cross_links': [COLLISION_ID]}):
+                name = doc['id'].split(':', 1)[1] + '.json'
+                with open(os.path.join(pdir, name), 'w',
+                          encoding='utf-8') as f:
+                    json.dump(doc, f)
+            saved_src, saved_ent = bk.SRC, bk.ENT
+            bk.SRC = td
+            bk.ENT = {COLLISION_ID: {'id': COLLISION_ID,
+                                     'name': 'Premature ovarian insufficiency'},
+                      other: {'id': other, 'name': 'Existing entry'}}
+            try:
+                bk.load_v60_part_b()
+                rep = bk.REPORT['v60']
+                self.assertEqual([f['id'] for f in rep['folded']],
+                                 [COLLISION_ID])
+                self.assertTrue(bk.ENT[COLLISION_ID]['_v60'])
+                self.assertEqual([c['id'] for c in rep['id_collisions']],
+                                 [other])
+                self.assertEqual(rep['id_collisions'][0]['existing_name'],
+                                 'Existing entry')
+                self.assertNotIn('_v60', bk.ENT[other])
+                self.assertNotIn('_v60_blocks', bk.ENT[other])
+                self.assertEqual(rep['wired'], 1)
+                # The colliding draft's cross-links stay unwired.
+                self.assertEqual(rep['cross_links']['total'], 0)
+            finally:
+                bk.SRC, bk.ENT = saved_src, saved_ent
 
 
 class TestPartBData(unittest.TestCase):
