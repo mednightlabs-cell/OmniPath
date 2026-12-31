@@ -382,10 +382,12 @@ APPENDIX_B_EXCEPTIONS = {
 # when Branch 3's 10 new part-b entries land (PR #25).
 # paediatric-neurology 114 -> 126 when Branch 2's 12 new part-b entries
 # land (PR #22, flip 2026-12-31).
+# child-psychiatry 62 -> 72 when Branch 4's 10 new part-b entries land
+# (PR #26, flip 2026-12-31).
 RULE_BRANCH_EXPECTED_SIZES = {'paediatric-emergency': 176,
                               'paediatric-neurology': 126,
                               'paediatric-nephrology': 72,
-                              'child-psychiatry': 62}
+                              'child-psychiatry': 72}
 
 
 def compute_tags(tax, db):
