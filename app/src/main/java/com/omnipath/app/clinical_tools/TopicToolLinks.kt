@@ -16,9 +16,10 @@ import android.widget.ScrollView
 import android.widget.TextView
 
 // Iteration problem 2: related scores/calculators inside a condition/drug topic detail.
-// The topic → tool mapping itself lives in ClinicalScoreMeta.kt (topicToolLinks) so problem 11
-// (tool → related topics, in the Tools files) can reuse the same table in reverse via
-// topicToolLinksForTool(). This file only renders the quick-link chips and opens the tool.
+// The topic → tool mapping itself lives in ClinicalToolEntityLinks.kt (topicToolLinks, the
+// single M8.16 source for both directions) so problem 11 (tool → related topics) reuses the
+// same table in reverse via topicToolLinksForTool(). This file only renders the quick-link
+// chips and opens the tool.
 //
 // Navigation note: the Tools tab (ClinicalModules.buildClinicalModules) has no deep-link entry
 // point for one named score/calculator — selectTab(TAB_TOOLS) always lands on the Scores list —

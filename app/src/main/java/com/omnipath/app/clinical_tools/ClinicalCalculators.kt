@@ -57,6 +57,7 @@ internal class CalcDef(
     override val toolGroup: String get() = category
     override val toolName: String get() = name
     override val toolPurpose: String get() = purpose
+    override val toolKind: TopicToolKind get() = TopicToolKind.CALCULATOR
 
     /**
      * Clinical context shown on the card and appended to the result (M8 task 14).

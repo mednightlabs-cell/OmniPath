@@ -19,6 +19,17 @@ internal interface ClinicalToolDef {
     val toolGroup: String
     val toolName: String
     val toolPurpose: String
+
+    /** Which side of the single tool ↔ entity mapping this tool sits on (M8 task 16). */
+    val toolKind: TopicToolKind
+
+    /**
+     * Related catalogue topics for this tool from the single mapping source
+     * (ClinicalToolEntityLinks.kt): primary table first, labelled needs-review
+     * fallback second, empty only for explicitly exempt groups.
+     */
+    fun relatedTopicChips(): RelatedTopicChips =
+        relatedTopicChipsForTool(toolKind, toolName, toolGroup)
 }
 
 /** A grouped catalogue of tool definitions (scores or calculators). */

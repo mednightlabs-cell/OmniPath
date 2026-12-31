@@ -1,7 +1,9 @@
-"""M8.4: every hard-coded related-topic name must resolve to a catalogue condition.
+"""M8.4/M8.16: every hard-coded related-topic name must resolve to a catalogue condition.
 
 openRelatedTopic opens an exact name match (or the name before " (") and otherwise
-toasts, so a renamed/typo'd topic in ClinicalTools.kt would be a dead chip.
+toasts, so a renamed/typo'd topic in the single mapping source
+(ClinicalToolEntityLinks.kt: fallback rules, group defaults and bedside topics)
+would be a dead chip.
 """
 import json
 import re
@@ -9,13 +11,14 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-TOOLS = ROOT / "app/src/main/java/com/omnipath/app/clinical_tools/ClinicalTools.kt"
+TOOLS = ROOT / "app/src/main/java/com/omnipath/app/clinical_tools/ClinicalToolEntityLinks.kt"
 
 
 def hard_coded_topics():
     src = TOOLS.read_text(encoding="utf-8")
     topics = set()
-    for pattern in (r"related = listOf\(([^)]*)\)", r"-> listOf\(([^)]*)\)"):
+    for pattern in (r"related = listOf\(([^)]*)\)", r"-> listOf\(([^)]*)\)",
+                    r'"[^"]+" to listOf\(([^)]*)\)'):
         for match in re.finditer(pattern, src):
             topics.update(re.findall(r'"([^"]+)"', match.group(1)))
     return topics
@@ -34,7 +37,7 @@ def condition_names():
 class TestRelatedTopicsResolve(unittest.TestCase):
     def test_every_hard_coded_related_topic_resolves(self):
         topics = hard_coded_topics()
-        self.assertTrue(topics, "no hard-coded related topics found in ClinicalTools.kt")
+        self.assertTrue(topics, "no hard-coded related topics found in ClinicalToolEntityLinks.kt")
         names = condition_names()
         missing = sorted(t for t in topics if t.lower() not in names)
         self.assertEqual(missing, [], f"related topics not in catalogue: {missing}")
