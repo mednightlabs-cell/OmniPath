@@ -836,9 +836,10 @@ def import_v60_blocks(d, pack_seq, taxonomy_path=TAXONOMY_PATH):
     ValueError), and writes canonical JSON {"blocks": [...]} (sort_keys,
     compact separators, ensure_ascii=False) — deterministic, so the content
     hash is stable across runs. An entity counts as wired only when its
-    k_entity.system_code equals the part-b file's subspecialty: the
-    id-collision draft (old entity, old system) is therefore never given the
-    draft's blocks, and a part-b id missing from k_entity is skipped with a
+    k_entity.system_code equals the part-b file's subspecialty — except the
+    POI fold (old entity, old system 'female'), which Ahmed's fold decision
+    (2026-12-31) wires with its CON blocks as base. A part-b id missing
+    from k_entity is skipped with a
     reason recorded. Idempotent: re-running a build rewrites identical attrs
     (existing attrs keys are preserved; only 'blocks' is set)."""
     pdir = v60_part_b_dir(taxonomy_path)
@@ -863,7 +864,9 @@ def import_v60_blocks(d, pack_seq, taxonomy_path=TAXONOMY_PATH):
         if row is None:
             skipped.append({'id': eid, 'reason': 'not in k_entity'})
             continue
-        if row[0] != doc.get('subspecialty'):
+        if row[0] != doc.get('subspecialty') and not (
+                eid == 'CON:premature-ovarian-insufficiency'
+                and row[0] == 'female'):
             skipped.append({'id': eid,
                             'reason': 'k_entity.system_code %r != part-b '
                                       'subspecialty %r (id collision: draft '

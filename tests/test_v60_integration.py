@@ -21,7 +21,7 @@ import specialty_tags as st  # noqa: E402
 PART_B = os.path.join(ROOT, 'data-src', 'v60', 'part-b')
 TAXONOMY = os.path.join(ROOT, 'data-src', 'specialty_taxonomy.json')
 
-# The one id collision: the part-b draft is excluded, never merged.
+# The one id collision: POI folds into the old entity (Ahmed, 2026-12-31).
 COLLISION_ID = 'CON:premature-ovarian-insufficiency'
 
 # Dose-shaped numbers that are NOT drug doses (diagnostic thresholds),
@@ -398,8 +398,8 @@ class TestSplitSentences(unittest.TestCase):
 class TestAttrsStorage(unittest.TestCase):
     def test_import_v60_blocks_writes_canonical_attrs(self):
         # Synthetic v11-shaped DB with every part-b entity present: wired
-        # ones carry system_code == subspecialty; the collision entity
-        # keeps its old system and must be skipped.
+        # ones carry system_code == subspecialty; the POI fold entity
+        # keeps its old system 'female' and still wires (fold decision).
         docs = part_b_docs()
         d = sqlite3.connect(':memory:')
         d.execute('CREATE TABLE k_entity(entity_id TEXT PRIMARY KEY, '
@@ -409,10 +409,9 @@ class TestAttrsStorage(unittest.TestCase):
             d.execute('INSERT INTO k_entity VALUES (?, ?, ?)',
                       (eid, system, '{}'))
         rep = st.import_v60_blocks(d, 1, TAXONOMY)
-        # 554 part-b - 1 collision
-        self.assertEqual(rep['entities_with_blocks'], 553)
-        self.assertEqual(len(rep['skipped']), 1)
-        self.assertEqual(rep['skipped'][0]['id'], COLLISION_ID)
+        # All 554 part-b wire, POI fold included; zero skips.
+        self.assertEqual(rep['entities_with_blocks'], 554)
+        self.assertEqual(rep['skipped'], [])
         self.assertEqual(rep['problems'], [])
         row = d.execute("SELECT attrs FROM k_entity WHERE entity_id = "
                         "'CON:antenatal-care'").fetchone()[0]
@@ -426,12 +425,12 @@ class TestAttrsStorage(unittest.TestCase):
         row2 = d.execute("SELECT attrs FROM k_entity WHERE entity_id = "
                          "'CON:antenatal-care'").fetchone()[0]
         self.assertEqual(row, row2)
-        self.assertEqual(rep2['entities_with_blocks'], 553)
+        self.assertEqual(rep2['entities_with_blocks'], 554)
         # validate_blocks_in_db gates the stored blocks.
         d.execute('CREATE TABLE k_field_registry(a TEXT, b TEXT, c TEXT, '
                   'd TEXT, e INT)')
         blocks = st.validate_blocks_in_db(d)
-        self.assertEqual(blocks['entities_with_blocks'], 553)
+        self.assertEqual(blocks['entities_with_blocks'], 554)
         self.assertEqual(blocks['problems'], [])
 
     def test_obstetrics_gate_counts_v60(self):
