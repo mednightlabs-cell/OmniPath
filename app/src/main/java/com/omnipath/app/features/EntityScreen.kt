@@ -652,6 +652,15 @@ private fun MainActivity.buildEntityPage(id: String, data: EntityPageData, keepY
     // Title, badges and summary first; every link button follows below them (problem 3).
     body.addView(belowTitleLinks, LinearLayout.LayoutParams(-1, -2))
 
+    // M8 task 11: drug page entry into the dosing calculator, pre-loaded with
+    // this drug (mirrors the care-path Calculate button in PathScreen).
+    if (e.type == "DRG") {
+        body.addView(detailAction("Calculate dose") {
+            closeEntities()
+            openDosingFor(e.id)
+        }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(10) })
+    }
+
     if (data.profile.isNotEmpty()) {
         body.addView(profileCard(data.profile), LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(10); bottomMargin = dp(0) })
     }

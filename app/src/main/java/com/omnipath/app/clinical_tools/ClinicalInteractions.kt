@@ -127,6 +127,15 @@ internal fun MainActivity.fillInteractionsTool(body: LinearLayout) {
         })
     }
 
+    /** Tappable name chip that opens the entity profile (drug or class). */
+    fun profileChips(parent: LinearLayout, chips: List<Pair<String, String>>) {
+        val flow = FlowLayout(this).apply { horizontalGap = dp(6); verticalGap = dp(6) }
+        chips.forEach { (id, name) ->
+            flow.addView(smallButton(name) { openEntity(id) })
+        }
+        parent.addView(flow, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(4) })
+    }
+
     fun bodyLine(parent: LinearLayout, text: String) {
         parent.addView(TextView(this).apply {
             this.text = text
@@ -176,6 +185,7 @@ internal fun MainActivity.fillInteractionsTool(body: LinearLayout) {
                 head.text = "${drug.name}: own interaction text  " + if (open) "▾" else "▸"
             }
             addView(head)
+            addView(smallButton("Open profile") { openEntity(drug.id) })
             addView(panel)
         }
     }
@@ -202,6 +212,7 @@ internal fun MainActivity.fillInteractionsTool(body: LinearLayout) {
                 if (hasFinding) blend(lineColor(), accent(), 0.5f) else lineColor()
             ) {
                 headLine(this, "${f.aName} + ${f.bName}", if (hasFinding) fg() else muted())
+                profileChips(this, listOf(f.aId to f.aName, f.bId to f.bName))
 
                 if (f.sharedClasses.isNotEmpty()) {
                     labelLine(this, "SAME CLASS · DUPLICATE THERAPY")
@@ -211,6 +222,7 @@ internal fun MainActivity.fillInteractionsTool(body: LinearLayout) {
                             f.sharedClasses.joinToString(", ") { it.className } +
                             ". Check for duplicate therapy and additive effects."
                     )
+                    profileChips(this, f.sharedClasses.map { it.classId to it.className })
                 }
 
                 if (f.textMatches.isNotEmpty()) {

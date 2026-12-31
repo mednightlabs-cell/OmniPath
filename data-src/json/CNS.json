@@ -2892,7 +2892,7 @@
  {
   "id": "CNS6",
   "name": "Neonatal Seizures",
-  "etiology": "Seizures occurring in neonates (â¤28 days of age) with diverse etiologies including hypoxic-ischemic encephalopathy, intracranial hemorrhage, infections, metabolic disorders, stroke, genetic conditions, and developmental abnormalities. In some cases, no specific cause is identified.",
+  "etiology": "Seizures occurring in neonates (≤28 days of age) with diverse etiologies including hypoxic-ischemic encephalopathy, intracranial hemorrhage, infections, metabolic disorders, stroke, genetic conditions, and developmental abnormalities. In some cases, no specific cause is identified.",
   "pathogenesis": "The immature neonatal brain has increased susceptibility to seizures due to imbalance between excitatory and inhibitory neurotransmitters, increased neuronal density, and incomplete myelination. Seizures in neonates often have subtle clinical manifestations and may not be associated with EEG changes in the same way as in older infants and children.",
   "clinicalFeatures": "Subtle, fragmentary, or focal clinical manifestations including eye deviations, staring, apnea, oral-buccal-lingual movements, limb jerking, or tonic posturing. Generalized tonic-clonic seizures are rare in neonates. Seizures may be difficult to distinguish from normal neonatal movements. Onset is typically in the first week of life, especially the first 48 hours.",
   "diagnosis": "Clinical diagnosis confirmed with amplitude-integrated EEG (aEEG) or conventional EEG. Neuroimaging (ultrasound, CT, or MRI) is important to identify structural causes. Laboratory evaluation should include glucose, electrolytes, calcium, magnesium, blood gas, and infection screening. Metabolic and genetic testing may be indicated. Differential diagnosis includes normal neonatal movements, jitteriness, and apnea of prematurity.",
@@ -4095,7 +4095,7 @@
     {
      "drug": "Risperidone",
      "lineOfTreatment": "symptomatic",
-     "indication": "Management of irritability and aggression in children with autism spectrum disorder",
+     "indication": "Short-term treatment of severe aggression in autism, under expert supervision",
      "formulations": [
       {
        "Formula": "Oral Solution (1mg/mL)",
@@ -4104,26 +4104,37 @@
        ],
        "dosingByWeight": [
         {
-         "weightRange": "<20 kg",
+         "weightRange": "5–17 years, 15–<20 kg",
          "dose": {
           "mgPerDose": 0.25,
-          "interval": "once daily, increasing gradually to 0.5mg daily",
+          "interval": "once daily; after 4 days or more may go up to 0.5mg daily, with any further 0.25mg steps 2 weeks apart",
           "quickCalculation": "0.25",
-          "description": "0.25mg once daily, may increase to 0.5mg daily"
+          "description": "Start 0.25mg daily; check benefit and adverse effects at 3–4 weeks; discontinue at 6 weeks without response"
          },
-         "maxDose": "Max 0.5mg daily",
-         "reference": "BNFC 2023"
+         "maxDose": "1mg daily",
+         "reference": "BNFC online, https://bnfc.nice.org.uk/drugs/risperidone/, accessed 28 December 2026"
         },
         {
-         "weightRange": "≥20 kg",
+         "weightRange": "5–17 years, 20–45 kg",
          "dose": {
           "mgPerDose": 0.5,
-          "interval": "once daily, increasing gradually to 1mg daily",
+          "interval": "once daily; after 4 days or more may go up to 1mg daily, with any further 0.5mg steps 2 weeks apart",
           "quickCalculation": "0.5",
-          "description": "0.5mg once daily, may increase to 1mg daily"
+          "description": "Start 0.5mg daily; check benefit and adverse effects at 3–4 weeks; discontinue at 6 weeks without response"
          },
-         "maxDose": "Max 1mg daily",
-         "reference": "BNFC 2023"
+         "maxDose": "2.5mg daily",
+         "reference": "BNFC online, https://bnfc.nice.org.uk/drugs/risperidone/, accessed 28 December 2026"
+        },
+        {
+         "weightRange": "5–17 years, >45 kg",
+         "dose": {
+          "mgPerDose": 0.5,
+          "interval": "once daily; after 4 days or more may go up to 1mg daily, with any further 0.5mg steps 2 weeks apart",
+          "quickCalculation": "0.5",
+          "description": "Start 0.5mg daily; check benefit and adverse effects at 3–4 weeks; discontinue at 6 weeks without response"
+         },
+         "maxDose": "3mg daily",
+         "reference": "BNFC online, https://bnfc.nice.org.uk/drugs/risperidone/, accessed 28 December 2026"
         }
        ],
        "monitoringParameters": [
@@ -4136,7 +4147,8 @@
        "contraindications": [
         "Hypersensitivity to risperidone",
         "Severe CNS depression"
-       ]
+       ],
+       "note": "The BNFC weight ranges (15–20 kg, 20–45 kg, 45 kg and above) share their limits: at exactly 20 kg or 45 kg two ranges apply, and BNFC does not say which to use. Bands made exclusive here: 20 kg sits in the 20–45 kg band and 45 kg in the 20–45 kg band (seq 1562)."
       }
      ]
     },
@@ -4150,39 +4162,17 @@
        "routes": [
         "Oral"
        ],
-       "dosingByWeight": [
+       "dosingByAge": [
         {
-         "weightRange": "<15 kg",
-         "dose": {
-          "mgPerDose": 1,
-          "interval": "once daily, may increase to 2mg daily",
-          "quickCalculation": "1",
-          "description": "1mg once daily, may increase to 2mg daily"
-         },
-         "maxDose": "2mg daily",
-         "reference": "BNFC 2023"
-        },
-        {
-         "weightRange": "15-20 kg",
+         "ageRange": "6–17 years",
          "dose": {
           "mgPerDose": 2,
-          "interval": "once daily, may increase to 3mg daily",
+          "interval": "once daily; increase to 5mg daily, then to 10mg or 15mg daily if needed, raising by no more than 5mg at a time, at least 1 week apart",
           "quickCalculation": "2",
-          "description": "2mg once daily, may increase to 3mg daily"
+          "description": "Start 2mg daily; recommended range 5–15mg daily (target 5–10mg); review continued need from time to time"
          },
-         "maxDose": "3mg daily",
-         "reference": "BNFC 2023"
-        },
-        {
-         "weightRange": ">20 kg",
-         "dose": {
-          "mgPerDose": 2,
-          "interval": "once daily, may increase to 5mg daily",
-          "quickCalculation": "2",
-          "description": "2mg once daily, may increase to 5mg daily"
-         },
-         "maxDose": "5mg daily",
-         "reference": "BNFC 2023"
+         "maxDose": "15mg daily",
+         "reference": "US FDA prescribing information, Abilify (aripiprazole), sections 2.1 and 2.4; BNFC lists no autism indication"
         }
        ],
        "monitoringParameters": [
@@ -4248,21 +4238,21 @@
      "indication": "Treatment of attention-deficit/hyperactivity disorder",
      "formulations": [
       {
-       "Formula": "Tablet (5mg)",
+       "Formula": "Tablet (5mg, immediate release)",
        "routes": [
         "Oral"
        ],
        "dosingByAge": [
         {
-         "ageRange": "≥6 years",
+         "ageRange": "6–17 years",
          "dose": {
           "mgPerDose": 5,
-          "interval": "once or twice daily, increasing gradually as needed",
+          "interval": "once or twice daily; weekly increments of 5–10mg in the daily total as needed, split into 2–3 doses",
           "quickCalculation": "5",
-          "description": "5mg once or twice daily, may increase by 5-10mg weekly"
+          "description": "Immediate release: start 5mg once or twice daily"
          },
-         "maxDose": "Max 60mg daily",
-         "reference": "BNFC 2023"
+         "maxDose": "60mg daily in 2–3 divided doses (licensed maximum); specialist only: up to 2.1mg/kg daily in 2–3 divided doses, not above 90mg daily",
+         "reference": "BNFC online, https://bnfc.nice.org.uk/drugs/methylphenidate-hydrochloride/, accessed 28 December 2026"
         }
        ],
        "monitoringParameters": [
@@ -4295,26 +4285,26 @@
        ],
        "dosingByWeight": [
         {
-         "weightRange": "<70 kg",
+         "weightRange": "6–17 years, up to 70 kg (≤70 kg)",
          "dose": {
-          "mgPerKgPerDose": 0.5,
-          "interval": "once daily, increasing after 3 days to 1.2mg/kg once daily",
+          "mgPerKgPerDay": 0.5,
+          "interval": "daily, held for 7 days or more, then titrated to response; usual maintenance 1.2mg/kg daily; single morning dose or 2 divided doses",
           "quickCalculation": "wt * 0.5",
-          "description": "Total mg per dose = weight in kg Ã 0.5"
+          "description": "Total daily starting dose in mg = weight in kg × 0.5"
          },
-         "maxDose": "Max 1.2mg/kg per day, not to exceed 100mg daily",
-         "reference": "BNFC 2023"
+         "maxDose": "1.8mg/kg daily and not above 120mg daily; high doses under specialist direction; above 100mg daily is unlicensed",
+         "reference": "BNFC online, https://bnfc.nice.org.uk/drugs/atomoxetine/, accessed 28 December 2026; atomoxetine SmPC section 4.2 (emc product 11124)"
         },
         {
-         "weightRange": "≥70 kg",
+         "weightRange": "6–17 years, over 70 kg (>70 kg)",
          "dose": {
-          "mgPerDose": 40,
-          "interval": "once daily, increasing after 3 days to 80mg once daily",
+          "mgPerDay": 40,
+          "interval": "daily, held for 7 days or more, then titrated to response; usual maintenance 80mg daily; single morning dose or 2 divided doses",
           "quickCalculation": "40",
-          "description": "40mg once daily, may increase to 80mg once daily"
+          "description": "Total daily starting dose 40mg"
          },
-         "maxDose": "100mg daily",
-         "reference": "BNFC 2023"
+         "maxDose": "120mg daily under specialist direction (SmPC maximum 100mg; above 100mg daily is unlicensed)",
+         "reference": "BNFC online, https://bnfc.nice.org.uk/drugs/atomoxetine/, accessed 28 December 2026; atomoxetine SmPC section 4.2 (emc product 11124)"
         }
        ],
        "monitoringParameters": [
@@ -4330,7 +4320,8 @@
         "Narrow-angle glaucoma",
         "Severe cardiovascular disease",
         "Concurrent use of MAO inhibitors"
-       ]
+       ],
+       "note": "The BNFC weight ranges (up to 70 kg; 70 kg and above) overlap at exactly 70 kg, and BNFC does not say which to use. Bands made exclusive here: exactly 70 kg sits in the up-to-70 kg band (seq 1562)."
       }
      ]
     }
@@ -4478,26 +4469,26 @@
        ],
        "dosingByWeight": [
         {
-         "weightRange": "<50 kg",
+         "weightRange": "6–18 years, <50 kg",
          "dose": {
           "mgPerDose": 2,
-          "interval": "once daily, may increase gradually to 5mg daily",
+          "interval": "once daily; 5mg daily after 2 days (target); if tics are not controlled, may increase to 10mg daily, with changes at least 1 week apart",
           "quickCalculation": "2",
-          "description": "2mg once daily, may increase to 5mg daily"
-         },
-         "maxDose": "5mg daily",
-         "reference": "BNFC 2023"
-        },
-        {
-         "weightRange": "≥50 kg",
-         "dose": {
-          "mgPerDose": 2,
-          "interval": "once daily, may increase gradually to 10mg daily",
-          "quickCalculation": "2",
-          "description": "2mg once daily, may increase to 10mg daily"
+          "description": "Start 2mg daily; target 5mg daily"
          },
          "maxDose": "10mg daily",
-         "reference": "BNFC 2023"
+         "reference": "US FDA prescribing information, Abilify (aripiprazole), sections 2.1 and 2.5; BNFC lists no tic indication"
+        },
+        {
+         "weightRange": "6–18 years, ≥50 kg",
+         "dose": {
+          "mgPerDose": 2,
+          "interval": "once daily for 2 days, then 5mg daily for 5 days, then 10mg daily from day 8 (target); if tics are not controlled, raise in 5mg steps at least 1 week apart",
+          "quickCalculation": "2",
+          "description": "Start 2mg daily; target 10mg daily"
+         },
+         "maxDose": "20mg daily",
+         "reference": "US FDA prescribing information, Abilify (aripiprazole), sections 2.1 and 2.5; BNFC lists no tic indication"
         }
        ],
        "monitoringParameters": [
@@ -4514,11 +4505,11 @@
     },
     {
      "drug": "Clonidine",
-     "lineOfTreatment": "first-line",
+     "lineOfTreatment": "alpha-2 agonist best supported with co-existing ADHD",
      "indication": "Treatment of tics in Tourette syndrome",
      "formulations": [
       {
-       "Formula": "Tablet (25mcg)",
+       "Formula": "Tablet (25mcg, immediate release)",
        "routes": [
         "Oral"
        ],
@@ -4526,13 +4517,13 @@
         {
          "weightRange": "any",
          "dose": {
-          "mcgPerKgPerDose": 3,
-          "interval": "twice daily, increasing gradually to a maximum of 10mcg/kg/day in 3-4 divided doses",
-          "quickCalculation": "wt * 3",
-          "description": "Total mcg per dose = weight in kg Ã 3"
+          "mcgPerDay": 25,
+          "interval": "once daily at night, then increase in 25 microgram steps every 1–2 weeks according to response, blood pressure and heart rate; usually given in 2–3 divided doses",
+          "quickCalculation": "25",
+          "description": "Off-label for tics. Total daily range 25–300 micrograms; above 200–300 micrograms daily can be sedating"
          },
-         "maxDose": "Max 10mcg/kg per day, not to exceed 300mcg daily",
-         "reference": "BNFC 2023"
+         "maxDose": "300 micrograms daily (top of guideline range)",
+         "reference": "ESSTS European guideline 2.0, part III (2021), table 2 (PMC8940878); Nottinghamshire APC, Clonidine in Tic Disorders v2.0 (2025). Off-label; BNFC gives no tic dose"
         }
        ],
        "monitoringParameters": [
@@ -4596,11 +4587,11 @@
    "pharmacological": [
     {
      "drug": "Clonidine",
-     "lineOfTreatment": "first-line",
+     "lineOfTreatment": "alpha-2 agonist best supported with co-existing ADHD",
      "indication": "Treatment of tics in chronic tic disorders",
      "formulations": [
       {
-       "Formula": "Tablet (25mcg)",
+       "Formula": "Tablet (25mcg, immediate release)",
        "routes": [
         "Oral"
        ],
@@ -4608,13 +4599,13 @@
         {
          "weightRange": "any",
          "dose": {
-          "mcgPerKgPerDose": 3,
-          "interval": "twice daily, increasing gradually to a maximum of 10mcg/kg/day in 3-4 divided doses",
-          "quickCalculation": "wt * 3",
-          "description": "Total mcg per dose = weight in kg Ã 3"
+          "mcgPerDay": 25,
+          "interval": "once daily at night, then increase in 25 microgram steps every 1–2 weeks according to response, blood pressure and heart rate; usually given in 2–3 divided doses",
+          "quickCalculation": "25",
+          "description": "Off-label for tics. Total daily range 25–300 micrograms; above 200–300 micrograms daily can be sedating"
          },
-         "maxDose": "Max 10mcg/kg per day, not to exceed 300mcg daily",
-         "reference": "BNFC 2023"
+         "maxDose": "300 micrograms daily (top of guideline range)",
+         "reference": "ESSTS European guideline 2.0, part III (2021), table 2 (PMC8940878); Nottinghamshire APC, Clonidine in Tic Disorders v2.0 (2025). Off-label; BNFC gives no tic dose"
         }
        ],
        "monitoringParameters": [
@@ -4634,11 +4625,11 @@
     },
     {
      "drug": "Guanfacine",
-     "lineOfTreatment": "first-line",
+     "lineOfTreatment": "alpha-2 agonist best supported with co-existing ADHD",
      "indication": "Treatment of tics in chronic tic disorders",
      "formulations": [
       {
-       "Formula": "Tablet (1mg)",
+       "Formula": "Tablet",
        "routes": [
         "Oral"
        ],
@@ -4646,13 +4637,9 @@
         {
          "weightRange": "any",
          "dose": {
-          "mgPerKgPerDose": 0.05,
-          "interval": "once daily at bedtime, increasing gradually to a maximum of 0.12mg/kg/day",
-          "quickCalculation": "wt * 0.05",
-          "description": "Total mg per dose = weight in kg Ã 0.05"
+          "description": "No tic dose listed. Off-label for tics, best supported where ADHD co-exists; a small placebo-controlled trial of extended-release guanfacine showed no benefit over placebo for tics. BNFC guanfacine dosing is for ADHD only and must not be used as a tic schedule"
          },
-         "maxDose": "Max 0.12mg/kg per day, not to exceed 4mg daily",
-         "reference": "BNFC 2023"
+         "reference": "ESSTS European guideline 2.0, part III (2021) (PMC8940878)"
         }
        ],
        "monitoringParameters": [
@@ -7619,7 +7606,7 @@
        ],
        "dosingByWeight": [
         {
-         "weightRange": "â¤20 kg",
+         "weightRange": "≤20 kg",
          "dose": {
           "mgPerKgPerDose": 25,
           "interval": "twice daily",

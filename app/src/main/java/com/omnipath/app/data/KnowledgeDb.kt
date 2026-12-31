@@ -185,9 +185,10 @@ class KnowledgeDb private constructor(private val db: SQLiteDatabase) : Knowledg
         val refs = LinkedHashSet<String>()
         runCatching {
             query(
-                "SELECT DISTINCT s.tag, s.title, s.edition, pns.locator FROM path_node_source pns " +
+                "SELECT DISTINCT s.tag, s.title, s.edition, pr.locator FROM path_node_source pns " +
+                    "JOIN source_locator_pair pr ON pr.pair_id = pns.pair_id " +
                     "JOIN path_node n ON n.node_id = pns.node_id JOIN care_path cp ON cp.path_id = n.path_id " +
-                    "JOIN source s ON s.source_id = pns.source_id WHERE cp.condition_id = ? ORDER BY s.tag, pns.locator",
+                    "JOIN source s ON s.source_id = pr.source_id WHERE cp.condition_id = ? ORDER BY s.tag, pr.locator",
                 listOf(id)
             ) { c -> listOf(str(c, 0), str(c, 1), str(c, 2), str(c, 3)) }
         }.getOrDefault(emptyList()).forEach { parts ->

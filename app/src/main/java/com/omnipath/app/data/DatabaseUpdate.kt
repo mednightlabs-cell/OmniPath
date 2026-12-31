@@ -108,7 +108,7 @@ object DatabaseUpdatePackage {
         "external_identity", "source", "assertion", "term", "term_alias", "k_entity_facet",
         "content_blob", "section_pack", "k_section", "perspective", "organism_doc",
         "rel_inverse", "k_edge", "care_path", "path_node", "path_node_finding",
-        "path_node_dose", "path_node_source", "path_node_attr", "path_node_link",
+        "path_node_dose", "source_locator_pair", "path_node_source", "path_node_attr", "path_node_link",
         "k_system", "k_layer", "o_entity", "o_section", "o_facet", "o_edge", "o_path_node",
         "o_organism_doc", "k_document", "k_order_system", "k_entity_order", "k_field_registry", "text_dict"
     )

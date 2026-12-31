@@ -298,11 +298,19 @@ class TestM7_1AbbreviationsAndAliases(SearchDbTestCase):
             with self.subTest(brand=brand):
                 self.assertEqual(self.ids(self.browse(brand)), [drug])
 
-    @unittest.expectedFailure
     def test_m7_1_american_name_acetaminophen_finds_paracetamol(self):
-        # KNOWN GAP: 'acetaminophen' (and 'tylenol') have no alias row and no
-        # name token, so browse returns [] for the US name of paracetamol.
+        # M8 task 15: curated search aliases (data-src/search_aliases.json)
+        # carry the US name and brand for paracetamol.
         self.assertIn('DRG:paracetamol', self.ids(self.browse('acetaminophen')))
+        self.assertIn('DRG:paracetamol', self.ids(self.browse('tylenol')))
+
+    def test_m7_1_us_uk_spelling_aliases_find_generic_drugs(self):
+        # M8 task 15: US/UK name pairs resolve to the catalogue generic.
+        for alias, drug in [('albuterol', 'DRG:salbutamol'),
+                            ('frusemide', 'DRG:furosemide'),
+                            ('amoxycillin', 'DRG:amoxicillin')]:
+            with self.subTest(alias=alias):
+                self.assertIn(drug, self.ids(self.browse(alias)))
 
 
 class TestM7_2MisspelledNames(SearchDbTestCase):

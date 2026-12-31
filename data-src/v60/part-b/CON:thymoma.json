@@ -1,0 +1,96 @@
+{
+  "id": "CON:thymoma",
+  "version": 1,
+  "specialties": [
+    "surgery"
+  ],
+  "subspecialty": "cardiothoracic-surgery",
+  "age_group": "paediatric",
+  "blocks": [
+    {
+      "block_id": "definition",
+      "type": "definition",
+      "scope": "core",
+      "body": "Thymoma is a slow-growing malignant tumour of thymic epithelium in the front compartment of the mediastinum, very rare in children.",
+      "sources": [
+        "Paediatric thymoma, review (PMC9497562) — https://pmc.ncbi.nlm.nih.gov/articles/PMC9497562/"
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-28"
+    },
+    {
+      "block_id": "aetiology",
+      "type": "aetiology",
+      "scope": "core",
+      "body": "It arises from the epithelial cells of the thymus.\nThe sources read do not give a cause.",
+      "sources": [
+        "Paediatric thymoma, review (PMC9497562) — https://pmc.ncbi.nlm.nih.gov/articles/PMC9497562/"
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-28"
+    },
+    {
+      "block_id": "clinical-features",
+      "type": "clinical-features",
+      "scope": "core",
+      "body": "About a third cause no symptoms and are found on imaging; about another third cause pressure effects from the mass (figures across all ages).\nMyasthenia gravis is the commonest associated autoimmune disorder, less frequent in children than adults (15% against 38%).",
+      "sources": [
+        "Paediatric thymoma, review (PMC9497562) — https://pmc.ncbi.nlm.nih.gov/articles/PMC9497562/"
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-28"
+    },
+    {
+      "block_id": "investigations",
+      "type": "investigations",
+      "scope": "core",
+      "body": "Before opening the chest for a possible thymoma, establish whether the child is myasthenic.\nThe imaging and biopsy pathway was not extracted from the sources read.",
+      "sources": [
+        "Childhood thymoma and thymic carcinoma treatment, NCI PDQ — https://www.ncbi.nlm.nih.gov/books/NBK547392/"
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-28"
+    },
+    {
+      "block_id": "treatment",
+      "type": "treatment",
+      "scope": "core",
+      "body": "Complete surgical removal is the main treatment in early-stage disease.\nRadiotherapy after surgery is weighed by tumour stage and whether margins are clear; chemotherapy is not advised after a resectable tumour.\nMost detailed guidelines are written for adults.",
+      "sources": [
+        "Paediatric thymoma, review (PMC9497562) — https://pmc.ncbi.nlm.nih.gov/articles/PMC9497562/",
+        "Thymomas in children (PMC8794414) — https://pmc.ncbi.nlm.nih.gov/articles/PMC8794414/"
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-28"
+    },
+    {
+      "block_id": "red-flags",
+      "type": "red-flags",
+      "scope": "core",
+      "body": "Advanced stage and incomplete removal are the features that most often go with relapse or dying of the disease.",
+      "sources": [
+        "Paediatric thymoma, review (PMC9497562) — https://pmc.ncbi.nlm.nih.gov/articles/PMC9497562/"
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-28"
+    },
+    {
+      "block_id": "follow-up",
+      "type": "follow-up",
+      "scope": "core",
+      "body": "No paediatric surveillance schedule was found in the sources read.\nRecurrence is the main concern after incomplete removal.",
+      "sources": [
+        "Paediatric thymoma, review (PMC9497562) — https://pmc.ncbi.nlm.nih.gov/articles/PMC9497562/"
+      ],
+      "review": "needs-review",
+      "updated": "2026-12-28"
+    }
+  ],
+  "cross_links": [
+    "CON:myasthenia-gravis",
+    "CON:juvenile-myasthenia-gravis"
+  ],
+  "draft_notes": [
+    "Also oncology. Cross-link to myasthenia gravis records; reciprocal entries on those existing records are proposed, not edited."
+  ]
+}
