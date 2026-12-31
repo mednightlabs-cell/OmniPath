@@ -120,6 +120,8 @@ class ClinicalInteractionLogicTest {
         assertEquals("amiodarone", matches[0].matchedTerm)
         assertEquals("Warfarin", matches[0].fromName)
         assertEquals("Amiodarone", matches[0].toName)
+        assertEquals("DRG:warfarin", matches[0].fromId)
+        assertEquals("DRG:amiodarone", matches[0].toId)
     }
 
     @Test
@@ -140,6 +142,14 @@ class ClinicalInteractionLogicTest {
     @Test
     fun unrelatedDrugsShareNoClass() {
         assertTrue(sharedClassesOf(warfarin, amiodarone).isEmpty())
+    }
+
+    @Test
+    fun pairCarriesProfileIds() {
+        val f = analysePair(warfarin, apixaban)
+        assertEquals("DRG:warfarin", f.aId)
+        assertEquals("DRG:apixaban", f.bId)
+        assertEquals("CLS:anticoagulant", f.sharedClasses[0].classId)
     }
 
     @Test

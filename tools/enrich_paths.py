@@ -71,7 +71,17 @@ class W:
         for k, v in (attrs or {}).items():
             d.execute('INSERT OR REPLACE INTO path_node_attr VALUES (?,?,?)', (nid, k, clean_text(str(v))))
         sid = SRC if prov[0] == 'omni-fill' else prov[0]
-        d.execute('INSERT INTO path_node_source VALUES (?,?,?,?)', (nid, 0, sid, prov[1]))
+        # M6.2 pair interning: reuse the (source_id, locator) dictionary row
+        # when it already exists (base import or an earlier gap-fill node),
+        # otherwise append it. `locator IS ?` matches both NULL and a value.
+        row = d.execute('SELECT pair_id FROM source_locator_pair '
+                        'WHERE source_id = ? AND locator IS ?', (sid, prov[1])).fetchone()
+        if row is None:
+            pair_id = d.execute('INSERT INTO source_locator_pair(source_id, locator) '
+                                'VALUES (?,?)', (sid, prov[1])).lastrowid
+        else:
+            pair_id = row[0]
+        d.execute('INSERT INTO path_node_source VALUES (?,?,?)', (nid, 0, pair_id))
         self.new += 1
         return nid
 

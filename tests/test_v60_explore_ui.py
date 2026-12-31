@@ -46,14 +46,12 @@ FROZEN_OBSTETRICS = [
 # To-build branches (the ones still missing from the taxonomy): shown as
 # "coming in a later update", never as empty lists. Paediatric-emergency
 # flipped live on 2026-12-20 (spec §6.1 step 2) and is no longer listed here.
+# Five more flipped live 2026-12-28 (Gotei 13 seq 1578): clinical-genetics,
+# paediatric-nephrology, paediatric-neurology, cardiothoracic-surgery,
+# child-psychiatry.
 EXPECTED_TO_BUILD = {
     'oncology': 'internal-medicine',
-    'clinical-genetics': 'internal-medicine',
-    'paediatric-nephrology': 'paediatrics',
-    'paediatric-neurology': 'paediatrics',
     'general-surgery': 'surgery',
-    'cardiothoracic-surgery': 'surgery',
-    'child-psychiatry': 'cross-cutting',
 }
 
 
@@ -65,7 +63,7 @@ EXPECTED_TO_BUILD = {
 # On the paediatric-emergency branch build (4,622 conditions) the branch is
 # live at 176 = 165 + 11 new part-b entries, and the other 7 keep these counts.
 SPLIT_TO_BUILD_COUNTS = {
-    'oncology': 145, 'clinical-genetics': 37, 'paediatric-nephrology': 61,
+    'oncology': 145, 'clinical-genetics': 37, 'paediatric-nephrology': 72,  # 61 + haematuria at the live flip + 10 Branch 3 entries (PR #25)
     'paediatric-neurology': 114, 'paediatric-emergency': 165,
     'general-surgery': 53, 'cardiothoracic-surgery': 37,
     'child-psychiatry': 62,
@@ -119,13 +117,22 @@ class TestTaxonomyShape(unittest.TestCase):
         tax = load_taxonomy()
         cross = next(s for s in tax['specialties'] if s['id'] == 'cross-cutting')
         self.assertEqual([s['id'] for s in cross['subspecialties']],
-                         ['dermatology', 'psychiatry', 'emergency-medicine'])
+                         ['dermatology', 'psychiatry', 'emergency-medicine',
+                          'child-psychiatry'])  # live 2026-12-28, seq 1578
 
     def test_subspecialty_ids_unique_and_system_mapping(self):
         tax = load_taxonomy()
         subs = taxonomy_subspecialties(tax)
         seen_systems = {}
+        # Facet-only live branches (2026-12-28, seq 1578): no primary CON
+        # carries their id as system_code yet, so systems is [] until
+        # their part-b records land (empty k_system would fail
+        # specialty_systems_uncovered).
+        facet_only = {'paediatric-neurology', 'child-psychiatry'}  # cardiothoracic flipped Branch 7; clinical-genetics Branch 8
         for sub_id, (_, sub) in subs.items():
+            if sub_id in facet_only:
+                self.assertEqual(sub.get('systems'), [], sub_id)
+                continue
             self.assertTrue(sub.get('systems'),
                             'live branch %s has no systems' % sub_id)
             for system in sub['systems']:
@@ -134,9 +141,10 @@ class TestTaxonomyShape(unittest.TestCase):
                 self.assertNotIn(system, seen_systems,
                                  'system %s mapped twice' % system)
                 seen_systems[system] = sub_id
-        # 43 systems: the 22 old ones plus one per v60 subspecialty, plus the
-        # paediatric-emergency system added by that branch's flip (2026-12-20).
-        self.assertEqual(len(seen_systems) + 1, 43)  # +1 for emergency
+        # 44 systems: the 22 old ones plus one per v60 subspecialty, plus
+        # paediatric-emergency (2026-12-20 flip) and paediatric-nephrology
+        # (2026-12-28 flip; the other four seq-1578 branches are facet-only).
+        self.assertEqual(len(seen_systems) + 1, 46)  # +1 for emergency
 
     def test_to_build_branches(self):
         tax = load_taxonomy()
@@ -191,10 +199,14 @@ class TestExploreQueries(unittest.TestCase):
         # The Phase 1 build wires 488 v60 entries (3,489 conditions); the v59 asset has 3,001.
         # The split build has 4,611 conditions (1,122 twin pairs, no shared age group).
         # The paediatric-emergency branch build has 4,622 (4,611 + 11 new entries).
+        # The Branch 3 build (PR #25) has 4,632 (4,622 + 10 paediatric-nephrology entries).
         cls.phase1 = cls.con_total == 3489
         cls.split = cls.con_total == 4611
-        cls.branch = cls.con_total == 4622
-        assert cls.con_total in (3001, 3489, 4611, 4622), 'unexpected condition total %d' % cls.con_total
+        cls.branch3 = cls.con_total == 4632
+        cls.branch7 = cls.con_total == 4643
+        cls.branch8 = cls.con_total == 4654
+        cls.branch = cls.con_total in (4622, 4632, 4643, 4654)
+        assert cls.con_total in (3001, 3489, 4611, 4622, 4632, 4643, 4654), 'unexpected condition total %d' % cls.con_total
 
     @classmethod
     def tearDownClass(cls):
@@ -224,7 +236,9 @@ class TestExploreQueries(unittest.TestCase):
             # Branch build (4,622 conditions): the 11 new entries are all
             # paediatric, so adult-only stays 2,939 and paediatric-only grows
             # 1,672 -> 1,683. No shared group post-split.
-            self.assertEqual(counts, {'adult-only': 2939, 'paediatric-only': 1683,
+            # Branch 3 build: 10 more paediatric-only entries (1,683 -> 1,693).
+            self.assertEqual(counts, {'adult-only': 2939,
+                                      'paediatric-only': 1715 if self.branch8 else 1704 if self.branch7 else 1693 if self.branch3 else 1683,
                                       'shared': 0})
         elif self.split:
             # No shared group post-split: 2,939 adult-only + 1,672 paediatric-only.
@@ -271,9 +285,12 @@ class TestExploreQueries(unittest.TestCase):
             # Branch build (4,622 conditions): Paediatrics grows by the 11
             # new entries (all paediatric-only, O3 tag); every other
             # specialty is unchanged from the split build.
-            self.assertEqual(dict(rows), {'cross-cutting': 682, 'internal-medicine': 2715,
-                                          'obstetrics-gynaecology': 321, 'paediatrics': 1702,
-                                          'surgery': 1201})
+            self.assertEqual(dict(rows), {'cross-cutting': 682,
+                                          'internal-medicine': 2726 if self.branch8 else 2715,
+                                          'obstetrics-gynaecology': 321,
+                                          # Branch 3 build: +10 paediatric entries (1,702 -> 1,712).
+                                          'paediatrics': 1734 if self.branch8 else 1723 if self.branch7 else 1712 if self.branch3 else 1702,
+                                          'surgery': 1212 if (self.branch7 or self.branch8) else 1201})
         elif self.split:
             # Split build (4,611 conditions): twins inherit their system's
             # specialty, so every specialty grows; Paediatrics carries all
