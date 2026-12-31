@@ -364,8 +364,9 @@ def _retarget_link(target, linker_age):
     return None
 
 def load_v60_part_b():
-    """Create the part-b entities (the one id collision, POI, folds
-    into its existing entity). Called from load_conditions() after the
+    """Create the part-b entities (the one folded id collision, POI,
+    folds into its existing entity; any other collision is reported
+    in id_collisions and skipped, never folded). Called from load_conditions() after the
     paediatric pass and BEFORE the age/system_label facet derivation, so
     v60 entities get age facets + system_label from the same code.
     Cross-links resolve in a second pass, after every part-b entity exists:
@@ -403,6 +404,19 @@ def load_v60_part_b():
         docs.append(d)
         probs = st.validate_blocks({d['id']: d.get('blocks', [])})
         if probs: rep['validation_problems'].extend(probs)
+        if d['id'] in ENT and d['id'] != 'CON:premature-ovarian-insufficiency':
+            # Any other id collision is reported, never folded (Soi Fon
+            # PR #41 re-QA condition, seq 1963): the draft is NOT merged
+            # into the existing entity and NOT renamed here — that is a
+            # duplicate-matching decision for Soi Fon / Ahmed. The build
+            # continues with the rest; cross-links from the colliding
+            # draft stay unwired (no _v60 flag on the existing entity).
+            rep['id_collisions'].append({'id': d['id'],
+                                         'existing_name': ENT[d['id']]['name'],
+                                         'part_b_name': v60_derive_name(d['id']),
+                                         'subspecialty': d.get('subspecialty'),
+                                         'age_group': d.get('age_group')})
+            continue
         if d['id'] in ENT:
             # POI fold (Ahmed's decision via Yamamoto, 2026-12-31; Soi Fon
             # duplicate matching seq 1381): the one id collision folds into
