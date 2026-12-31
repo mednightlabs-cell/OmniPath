@@ -170,7 +170,7 @@ class TestCrossLinkResolution(unittest.TestCase):
             for t in doc.get('cross_links') or []:
                 if not t.startswith('CON:'):
                     targets.add(t)
-        self.assertEqual(len(targets), 198)
+        self.assertEqual(len(targets), 199)  # + neuro15 stroke cross-link (Branch 2)
         for t in sorted(targets):
             self.assertEqual(len(record_ids.get(t, [])), 1, t)
             self.assertEqual(len({p for p, _f in record_ids[t]}), 1, t)
