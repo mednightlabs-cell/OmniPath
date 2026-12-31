@@ -954,11 +954,12 @@ internal fun MainActivity.showPathMenu(anchor: View, model: PathModel) {
     val popup = PopupMenu(this, anchor)
     popup.menu.add(0, 1, 0, "Print / save as PDF")
     popup.menu.add(0, 2, 1, "Save as TXT")
-    popup.menu.add(0, 4, 2, "Share text")
+    popup.menu.add(0, 3, 2, "Save as DOCX")
+    popup.menu.add(0, 4, 3, "Share text")
     // Mind-map formats (problem 9); the image format lives on the map toolbar,
     // where the canvas view it renders is available.
-    popup.menu.add(0, 5, 3, "Share map (interactive HTML)")
-    popup.menu.add(0, 6, 4, "Share map outline")
+    popup.menu.add(0, 5, 4, "Share map (interactive HTML)")
+    popup.menu.add(0, 6, 5, "Share map outline")
     popup.setOnMenuItemClickListener { item ->
         exportCarePath(model, item.itemId)
         true
@@ -983,12 +984,23 @@ internal fun MainActivity.exportCarePath(model: PathModel, action: Int) {
         when (action) {
             1 -> printPdf("Care path — ${model.e.name}", text)
             2 -> createFile("text/plain", "$safe-care-path.txt", text)
+            // DOCX parity with the entity page / comparison exports: same
+            // gated pathPlainText as PDF/TXT/Share, wrapped by docxBytes.
+            3 -> createBinaryFile(
+                DOCX_MIME, "$safe-care-path.docx",
+                withContext(Dispatchers.IO) { docxBytes(text) }
+            )
             4 -> share("Omni Path — care path ${model.e.name}", text)
         }
     }
 }
 
-private fun MainActivity.pathPlainText(model: PathModel): String = buildString {
+/**
+ * The single care-path export text behind PDF/TXT/DOCX/Share. It reads only
+ * [model], which loadPathModel already Krabbe-gated (steps, findings,
+ * sources, attrs), so every format carries the same gated text.
+ */
+internal fun pathPlainText(model: PathModel): String = buildString {
     append("Care path — ").append(model.e.name).append('\n')
     append("Sequenced steps with timing. Bundled steps are automatic derivations that quote the bundled sources and are not a reviewed guideline.\n\n")
     fun emit(steps: List<PathStep>) {
