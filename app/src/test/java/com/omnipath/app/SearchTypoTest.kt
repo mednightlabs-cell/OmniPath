@@ -95,6 +95,37 @@ class SearchTypoTest {
         assertTrue(fuzzy("zzzzzzzz").isEmpty())
     }
 
+    @Test fun countsFollowTypoFallbackOnlyOnExactMiss() {
+        // facetCounts/classCounts follow-up (Soi Fon condition on the typo
+        // slice): under a typo query the counts describe the fuzzy set
+        // browse() shows, not zero.
+        assertEquals(
+            listOf("CON:asthma"),
+            typoCountsFallbackIds(listOf("asthama"), exactCount = 0, deep = false, index)
+        )
+        assertEquals(
+            listOf("DRG:paracetamol"),
+            typoCountsFallbackIds(listOf("paracetemol"), exactCount = 0, deep = false, index)
+        )
+        // Exact hits keep the counts exact: no fuzzy ids are mixed in.
+        assertTrue(
+            typoCountsFallbackIds(listOf("asthama"), exactCount = 3, deep = false, index)
+                .isEmpty()
+        )
+        // Deep (organism-profile) search never falls back, as in count().
+        assertTrue(
+            typoCountsFallbackIds(listOf("asthama"), exactCount = 0, deep = true, index)
+                .isEmpty()
+        )
+        // An exact-vocabulary word is not a typo even when filters hide
+        // the hit, so its counts stay zero rather than surfacing the
+        // look-alike drug's facets/classes.
+        assertTrue(
+            typoCountsFallbackIds(listOf("prednisone"), exactCount = 0, deep = false, index)
+                .isEmpty()
+        )
+    }
+
     @Test fun resultsAreCappedAndDeterministic() {
         val many = buildSearchTokenIndex(
             (1..80).map { "DRG:drug$it" to "paracetamol$it" }
