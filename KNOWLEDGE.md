@@ -20,7 +20,7 @@ python3 -m unittest discover -s tests
 | Drug classes (CLS) | 1,179 |
 | **Total linked entities** | **8,272** |
 
-Also verified: 71,761 stored edges (143,522 link rows), 83,525 inline hot links, 65,217 sections, 11,959 aliases, 8,336 perspectives, 1,122 adult/paediatric twin pairs, and 4,633 of 4,688 conditions graded (55 ungraded). `verify_release.py` passes 13 gates. App version 9.23.0 (versionCode 123). These counts are guarded by `tests/test_docs_catalogue.py` against the committed build reports; regenerate the reports from the release commit before shipping.
+Also verified: 71,560 stored edges (143,120 link rows), 83,298 inline hot links, 64,979 sections, 11,921 aliases, 8,303 perspectives, 1,122 adult/paediatric twin pairs, and 4,633 of 4,688 conditions graded (55 ungraded). `verify_release.py` passes 13 gates. App version 9.23.0 (versionCode 123). These counts are guarded by `tests/test_docs_catalogue.py` against the committed build reports; regenerate the reports from the release commit before shipping.
 
 ## Schema and search
 

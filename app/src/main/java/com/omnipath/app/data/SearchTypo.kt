@@ -124,3 +124,22 @@ internal fun fuzzySearchIds(
         .take(cap)
         .map { it.key }
 }
+
+/**
+ * Typo-fallback ids for the contextual counts ([KnowledgeDb.facetCounts] /
+ * [KnowledgeDb.classCounts]), mirroring [KnowledgeDb.count]: the counts
+ * route through the fuzzy spec only when the exact search they describe
+ * found nothing, so under a typo query they describe the same fuzzy
+ * result set browse() shows instead of reading zero (which hid filter
+ * kinds). Deep (organism-profile) search never falls back, exactly as
+ * in browse()/count(). [exactCount] is the exact count of the counts'
+ * own relaxed spec (same-kind filter / classId already removed).
+ */
+internal fun typoCountsFallbackIds(
+    words: List<String>,
+    exactCount: Int,
+    deep: Boolean,
+    tokenIndex: Map<String, Set<String>>
+): List<String> =
+    if (deep || exactCount > 0) emptyList()
+    else fuzzySearchIds(words, tokenIndex)

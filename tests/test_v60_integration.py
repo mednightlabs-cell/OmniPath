@@ -42,11 +42,6 @@ DOSE_PATTERN_ALLOWLIST = {
     # drafts: Soi Fon verifies the rates at branch QA.
     'urine output',
     'crystalloid',
-    # Branch 6 (2027-01-01): enterocutaneous-fistula output thresholds
-    # (under 200 mL/day low, above 500 mL/day high) are fistula-output
-    # monitoring thresholds from the cited sources, not drug doses.
-    # Needs-review draft: Soi Fon verifies the thresholds at branch QA.
-    'measure the output',
 }
 
 
