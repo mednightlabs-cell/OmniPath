@@ -258,7 +258,11 @@ private fun MainActivity.detailSectionControls(id: String, cards: List<DetailCar
 }
 
 internal fun MainActivity.addConnections(body: LinearLayout, e: KnowledgeDb.Entity, data: EntityPageData) {
-    val groups = relGroups(e.type).filter { (data.counts[it.first] ?: 0) > 0 }
+    // Mention relations (MENTIONS / MENTIONED_IN) live in the See-also hub
+    // (addSeeAlsoHub, v61 6C task 22); Connections keeps the structured links.
+    val groups = relGroups(e.type).filter {
+        it.first != "MENTIONS" && it.first != "MENTIONED_IN" && (data.counts[it.first] ?: 0) > 0
+    }
     if (groups.isEmpty()) return
     // Phase 4 fix (1): Show all/fewer rebuilds only this card from loaded data,
     // instead of renderEntity(true) reloading the whole page.
@@ -297,6 +301,84 @@ internal fun MainActivity.addConnections(body: LinearLayout, e: KnowledgeDb.Enti
     holder.addView(card)
     }
     build()
+}
+
+/**
+ * See-also hub (v61 6C task 22): one deduped card for every mention-linked
+ * related topic, grouped by topic type, for all entity types — replacing the
+ * scattered "See also" / "Mentions" / "Mentioned in" groups (drug classes
+ * previously loaded no MENTIONS at all). The twin counterpart and specialty
+ * siblings are excluded: they already have their own links on this page.
+ * Existing stored links only, labelled needs-review; no new clinical claim.
+ */
+internal fun MainActivity.addSeeAlsoHub(body: LinearLayout, e: KnowledgeDb.Entity, data: EntityPageData) {
+    val mentions = data.related["MENTIONS"].orEmpty()
+    val mentionedIn = data.related["MENTIONED_IN"].orEmpty()
+    if (mentions.isEmpty() && mentionedIn.isEmpty()) return
+    val exclude = buildSet {
+        data.counterpart?.let { add(it.id) }
+        data.siblingGroups.forEach { group -> group.topics.forEach { add(it.id) } }
+    }
+    val expanded = expandedRel.contains(e.id + "|MENTIONS") ||
+        expandedRel.contains(e.id + "|MENTIONED_IN")
+    val groups = seeAlsoHubGroups(
+        selfId = e.id,
+        excludeIds = exclude,
+        mentions = mentions,
+        mentionedIn = mentionedIn,
+        capPerGroup = if (expanded) 500 else SEE_ALSO_PER_GROUP
+    )
+    if (groups.isEmpty()) return
+    val shown = groups.sumOf { it.topics.size }
+    val unique = groups.sumOf { it.total }
+    val card = detailCardContainer("See also")
+    card.content.addView(TextView(this).apply {
+        text = "Related topics linked from or mentioning this page · $unique · needs review"
+        textSize = ts(TypeScale.SP_CAPTION_LG)
+        setTextColor(muted())
+        setPadding(0, 0, 0, dp(2))
+    })
+    groups.forEach { group ->
+        card.content.addView(TextView(this).apply {
+            text = "${group.label} · ${group.total}"
+            textSize = ts(TypeScale.SP_BODY_SM)
+            setTypeface(typeface, Typeface.BOLD)
+            setTextColor(fg())
+            maxLines = Int.MAX_VALUE
+            setPadding(0, dp(12), 0, dp(6))
+        })
+        val flow = FlowLayout(this).apply { horizontalGap = dp(7); verticalGap = dp(7) }
+        group.topics.forEach { topic ->
+            val chip = relChip(topic.related)
+            chip.contentDescription =
+                topic.related.name + " — " + topic.relations.joinToString(", ")
+            flow.addView(chip)
+        }
+        card.content.addView(flow, LinearLayout.LayoutParams(-1, -2))
+    }
+    // More mention links exist than were loaded (per-relation cap at load time):
+    // expanding reloads the page with the full lists, keeping scroll position.
+    val stored = (data.counts["MENTIONS"] ?: 0) + (data.counts["MENTIONED_IN"] ?: 0)
+    val loaded = mentions.size + mentionedIn.size
+    if (expanded || shown < unique || loaded < stored) {
+        card.content.addView(textButton(if (expanded) "Show fewer" else "Show all linked topics") {
+            if (expanded) {
+                expandedRel.remove(e.id + "|MENTIONS")
+                expandedRel.remove(e.id + "|MENTIONED_IN")
+            } else {
+                expandedRel.add(e.id + "|MENTIONS")
+                expandedRel.add(e.id + "|MENTIONED_IN")
+            }
+            renderEntity(true)
+        })
+    }
+    card.content.addView(TextView(this).apply {
+        text = "Solid outline: documented link. Light outline: mentioned in the text."
+        textSize = ts(TypeScale.SP_CAPTION)
+        setTextColor(muted())
+        setPadding(0, dp(12), 0, 0)
+    })
+    body.addView(card)
 }
 
 /**
@@ -604,6 +686,14 @@ private fun MainActivity.loadEntityPageData(k: KnowledgeRepository, id: String):
     relGroups(e.type).forEach { (rel, _) ->
         val n = counts[rel] ?: 0
         if (n > 0) related[rel] = k.related(id, rel, if (expandedRel.contains(e.id + "|" + rel)) 500 else 24)
+    }
+    // See-also hub (v61 6C task 22): mention links load for every type, including
+    // drug classes whose relGroups carry no MENTIONS entry.
+    listOf("MENTIONS", "MENTIONED_IN").forEach { rel ->
+        val n = counts[rel] ?: 0
+        if (n > 0 && rel !in related) {
+            related[rel] = k.related(id, rel, if (expandedRel.contains(e.id + "|" + rel)) 500 else 24)
+        }
     }
     val wantsFooter = e.type == "DRG" || e.type == "CON" || e.type == "ORG"
     // Care path (schema v7): conditions carry a derived, timed step tree in the shipped database.
@@ -1036,6 +1126,7 @@ private fun MainActivity.buildEntityPage(id: String, data: EntityPageData, keepY
         sectionCards.forEach { body.addView(it) }
     }
     addSiblingTopics(body, data)
+    addSeeAlsoHub(body, e, data)
     addConnections(body, e, data)
     val referencesAnchor = addReferences(body, data)
     if (e.type == "DRG" || e.type == "CON" || e.type == "ORG") {
