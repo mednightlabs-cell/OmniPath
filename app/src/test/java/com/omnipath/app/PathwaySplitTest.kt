@@ -32,11 +32,12 @@ class PathwaySplitTest {
     private fun step(
         id: Long, parent: Long?, kind: String, title: String,
         sort: Double = id.toDouble(), domain: String = "", category: String = "",
-        ref: String? = null, shipped: Boolean = true
+        ref: String? = null, shipped: Boolean = true, hidden: Boolean = false
     ) = PathStep(
         id = id, entityId = "CON:test", parentId = parent, kind = kind, title = title,
         detail = "", refEntityId = ref, refRelation = "", timingLabel = "", timingSort = sort,
-        line = "", reviewStatus = 1, shipped = shipped, domain = domain, category = category,
+        line = "", reviewStatus = if (hidden) 2 else 1, shipped = shipped,
+        domain = domain, category = category,
         population = "any", onsetMin = null, onsetMax = null, timeUnit = "", severity = ""
     )
 
@@ -201,6 +202,80 @@ class PathwaySplitTest {
             listOf(PathwayGeometry.LINEAR, PathwayGeometry.TREE, PathwayGeometry.CIRCULAR),
             PathwayPresentationEngine.presentations.map { it.geometry }
         )
+    }
+
+    @Test fun `hidden nodes stay in graph but out of mind map structure`() {
+        val m = model(
+            steps = listOf(
+                step(1, null, "phase", "Assessment"),
+                step(2, 1, "step", "Visible child"),
+                step(3, 1, "step", "Hidden child", hidden = true),
+                step(4, null, "phase", "Hidden phase", hidden = true)
+            ),
+            local = listOf(
+                step(1, null, "phase", "My plan", shipped = false),
+                step(2, 1, "step", "Hidden local", shipped = false, hidden = true)
+            )
+        )
+        val graph = PathwayEngine.build(m)
+        // Graph keeps full data, flagged hidden, in both layers.
+        assertEquals(
+            setOf("shipped:3", "shipped:4", "local:2"),
+            graph.nodes.filter { it.hidden }.map { it.key }.toSet()
+        )
+        // Mind-map structure filters them out.
+        val ctx = MtBuildCtx(m, graph)
+        assertEquals(listOf(1L, 2L), ctx.all.map { it.id })
+        assertEquals(listOf(1L), ctx.roots.map { it.id })
+        assertEquals(listOf(2L), ctx.kids[1L]?.map { it.id })
+        assertEquals(listOf(1L), ctx.localAll.map { it.id })
+        assertEquals(listOf(1L), ctx.localRoots.map { it.id })
+        assertTrue(ctx.localKids.isEmpty())
+    }
+
+    @Test fun `mind map structure separates shipped and local id collisions`() {
+        val m = model(
+            steps = listOf(
+                step(1, null, "phase", "Shipped phase"),
+                step(2, 1, "step", "Shipped child")
+            ),
+            local = listOf(
+                step(1, null, "phase", "Local phase", shipped = false),
+                step(2, 1, "step", "Local child", shipped = false)
+            )
+        )
+        val ctx = MtBuildCtx(m)
+        assertEquals(listOf("Shipped phase"), ctx.roots.map { it.title })
+        assertEquals(listOf("Shipped child"), ctx.kids[1L]?.map { it.title })
+        assertEquals(listOf("Local phase"), ctx.localRoots.map { it.title })
+        assertEquals(listOf("Local child"), ctx.localKids[1L]?.map { it.title })
+        assertTrue(ctx.all.all { it.shipped })
+        assertTrue(ctx.localAll.none { it.shipped })
+    }
+
+    @Test fun `cross layer parent stays out of the other layer tree`() {
+        // Local child whose parent exists only as a shipped step, and shipped
+        // child whose parent exists only as a local step.
+        val m = model(
+            steps = listOf(
+                step(1, null, "phase", "Shipped phase"),
+                step(5, 9, "step", "Shipped child of local")
+            ),
+            local = listOf(
+                step(9, null, "phase", "Local phase", shipped = false),
+                step(6, 1, "step", "Local child of shipped", shipped = false)
+            )
+        )
+        val ctx = MtBuildCtx(m)
+        // Neither cross-layer child becomes a root or a kid in either tree,
+        // matching the pre-slice derivation from the raw model.
+        assertEquals(listOf(1L), ctx.roots.map { it.id })
+        assertTrue(ctx.kids.isEmpty())
+        assertEquals(listOf(9L), ctx.localRoots.map { it.id })
+        assertTrue(ctx.localKids.isEmpty())
+        // Both steps are still visible members of their own layer.
+        assertEquals(setOf(1L, 5L), ctx.all.map { it.id }.toSet())
+        assertEquals(setOf(9L, 6L), ctx.localAll.map { it.id }.toSet())
     }
 
     @Test fun `relation ranking is rarity weighted, first line counts more, sparse stays sparse`() {

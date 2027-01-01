@@ -4,6 +4,8 @@ import com.omnipath.app.core.*
 import com.omnipath.app.data.*
 import com.omnipath.app.clinical_tools.*
 import com.omnipath.app.ui.*
+import com.omnipath.app.features.pathway.PathwayEngine
+import com.omnipath.app.features.pathway.PathwayGraph
 
 /**
  * AKI-style mind-tree derivation (v51).
@@ -34,14 +36,54 @@ import com.omnipath.app.ui.*
  * the Management Cautions lane. The evidence sentence is kept so no clinical information is
  * silently deleted.
  */
-internal class MtBuildCtx(val model: PathModel) {
-    val all: List<PathStep> = model.shipped.filter { !it.isHidden }
+/**
+ * Stage derivation context (slice 2 of the three-layer split): the mind map's
+ * structure — which steps are visible, their parents, roots and children, in
+ * both layers — comes from the pathway layer's [PathwayGraph], the same data
+ * chain and graph will consume, instead of being re-derived from [PathModel].
+ * The graph keeps hidden steps; this presentation filters them out. Graph
+ * nodes are already in (timingSort, id) order within each layer, so kids and
+ * roots keep their previous order; [all] keeps model order, which the
+ * wrong-context evidence scan reads. Clinical routing below is unchanged.
+ */
+internal class MtBuildCtx(
+    val model: PathModel,
+    val graph: PathwayGraph = PathwayEngine.build(model)
+) {
+    private val shippedById: Map<Long, PathStep> = model.shipped.associateBy { it.id }
+    private val localById: Map<Long, PathStep> = model.local.associateBy { it.id }
+    private val shippedOrder: Map<Long, Int> =
+        model.shipped.mapIndexed { index, step -> step.id to index }.toMap()
+
+    /** Visible shipped steps, in model order. */
+    val all: List<PathStep> = graph.nodes
+        .filter { it.shipped && !it.hidden }
+        .mapNotNull { shippedById[it.stepId] }
+        .sortedBy { shippedOrder[it.id] ?: Int.MAX_VALUE }
     val byId: Map<Long, PathStep> = all.associateBy { it.id }
-    val kids: Map<Long, List<PathStep>> = all.filter { it.parentId != null }
-        .groupBy { it.parentId!! }
-        .mapValues { (_, v) -> v.sortedWith(compareBy<PathStep> { it.timingSort }.thenBy { it.id }) }
-    val roots: List<PathStep> = all.filter { it.parentId == null }
-        .sortedWith(compareBy<PathStep> { it.timingSort }.thenBy { it.id })
+
+    // Children keyed by shipped parent id. A child whose parent resolves to
+    // the local layer (cross-layer parent, no shipped step with that id) is
+    // not part of the shipped tree, exactly as before.
+    val kids: Map<Long, List<PathStep>> = graph.nodes
+        .filter { it.shipped && !it.hidden && it.parentKey?.startsWith("shipped:") == true }
+        .groupBy { it.parentKey!!.removePrefix("shipped:").toLong() }
+        .mapValues { (_, v) -> v.mapNotNull { shippedById[it.stepId] } }
+    val roots: List<PathStep> = graph.nodes
+        .filter { it.shipped && !it.hidden && it.parentKey == null }
+        .mapNotNull { shippedById[it.stepId] }
+
+    /** Visible local steps and their structure, for the "Your path" stage. */
+    val localAll: List<PathStep> = graph.nodes
+        .filter { !it.shipped && !it.hidden }
+        .mapNotNull { localById[it.stepId] }
+    val localKids: Map<Long, List<PathStep>> = graph.nodes
+        .filter { !it.shipped && !it.hidden && it.parentKey?.startsWith("local:") == true }
+        .groupBy { it.parentKey!!.removePrefix("local:").toLong() }
+        .mapValues { (_, v) -> v.mapNotNull { localById[it.stepId] } }
+    val localRoots: List<PathStep> = graph.nodes
+        .filter { !it.shipped && !it.hidden && it.parentKey == null }
+        .mapNotNull { localById[it.stepId] }
 
     fun attr(s: PathStep, k: String): String =
         model.attrs[s.id]?.firstOrNull { it.key == k }?.value ?: ""
@@ -1197,15 +1239,9 @@ internal fun MtBuildCtx.stageRecovery(out: MutableList<MtStage>) {
 // id space, so they are never merged into the shipped tree or its id-keyed maps;
 // they keep their own stage, built only from each step's own fields.
 internal fun MtBuildCtx.stageLocal(out: MutableList<MtStage>) {
-    val local = model.local.filter { !it.isHidden }
-    if (local.isEmpty()) return
-    val kidsByParent = local.filter { it.parentId != null }
-        .groupBy { it.parentId!! }
-        .mapValues { (_, v) -> v.sortedWith(compareBy<PathStep> { it.timingSort }.thenBy { it.id }) }
-    val roots = local.filter { it.parentId == null }
-        .sortedWith(compareBy<PathStep> { it.timingSort }.thenBy { it.id })
-    val branches = roots.map { r -> localBranch(r, kidsByParent) }
-    val time = roots.firstOrNull()?.timingLabel.orEmpty()
+    if (localAll.isEmpty()) return
+    val branches = localRoots.map { r -> localBranch(r, localKids) }
+    val time = localRoots.firstOrNull()?.timingLabel.orEmpty()
     out.add(MtStage("exp", "Your path", "Your path", time, branches))
 }
 

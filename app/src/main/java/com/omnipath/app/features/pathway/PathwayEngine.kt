@@ -54,6 +54,8 @@ internal data class PathwayNode(
     val domain: String,
     val category: String,
     val timingSort: Double,
+    /** Hidden steps stay in the graph; presentations filter them out. */
+    val hidden: Boolean,
     val refEntityId: String?,
     val refRelation: String
 )
@@ -145,6 +147,7 @@ internal object PathwayEngine {
                 domain = step.domain,
                 category = step.category,
                 timingSort = step.timingSort,
+                hidden = step.isHidden,
                 refEntityId = step.refEntityId,
                 refRelation = step.refRelation
             )

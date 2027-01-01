@@ -1,4 +1,4 @@
-# Mind-map three-layer split — first slice (Byakuya)
+# Mind-map three-layer split — slices 1–2 (Byakuya)
 
 Continuation batch item (1): split the mind map into pathway / presentation /
 theme layers, built so chain, mind map and graph all plug in on the same data.
@@ -45,14 +45,28 @@ reference (a shared finding stays FINDING, not CONDITION from its `CON:`
 prefix); a cross-layer parent resolves to the layer that actually holds it
 instead of dangling. Tests cover all three.
 
+## Slice 2 — mind map consumes `PathwayGraph` (this branch)
+
+Stage derivation now takes its structure from the pathway layer:
+`MtBuildCtx` builds (or is handed) the `PathwayGraph` and derives visible
+steps, roots and children for both the shipped tree and the local "Your
+path" stage from graph nodes, instead of re-deriving them from `PathModel`.
+`PathwayNode` gained `hidden` (from `step.isHidden`): the graph keeps full
+data and the presentation filters hidden steps out, as before. Graph nodes
+are already in (timingSort, id) order, so roots/children keep their order;
+`all` keeps model order for the wrong-context evidence scan. The graph is
+built only on a `buildMindStagesCached` cache miss (same LruCache(3)).
+Clinical routing (the `stage*` functions), theme, and the chain/graph
+timing gate are untouched; `MindStagesTest` output is the equivalence gate.
+New `PathwaySplitTest` cases cover hidden shipped/local nodes, shipped/local
+id collision in the derived structure, and cross-layer parents.
+
 ## Next slices (not in this branch)
 
-1. Move stage derivation (`buildMindStages`) behind the pathway layer so the
-   mind map consumes `PathwayGraph` instead of re-deriving from `PathModel`.
-2. Migrate the mind tree's colour call sites onto `PathwayTheme`.
-3. Chain and graph renderers implementing `PathwayRenderer`, once the
+1. Migrate the mind tree's colour call sites onto `PathwayTheme`.
+2. Chain and graph renderers implementing `PathwayRenderer`, once the
    investigation data is complete (timing gate).
-4. Batch items (2) reference test cases, (5) branch-only rebuild, (6) memory
+3. Batch items (2) reference test cases, (5) branch-only rebuild, (6) memory
    measurement, (8) rendering reductions, (9) large mind-map handling,
    (10) SavedStateHandle restore, (11) rendering test on PR #14's — separate
    slices/branches for Soi Fon QA, per Yamamoto's order.
