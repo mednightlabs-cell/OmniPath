@@ -605,8 +605,8 @@ class TestPhase3ScopedBlocks(unittest.TestCase):
         rep = st.import_v60_scoped_blocks(d, 1, TAXONOMY)
         self.assertEqual(rep['problems'], [])
         self.assertEqual(rep['skipped'], [])
-        self.assertEqual(rep['entities_with_blocks'], 51)
-        self.assertEqual(rep['blocks_stored'], 108)
+        self.assertEqual(rep['entities_with_blocks'], 53)
+        self.assertEqual(rep['blocks_stored'], 110)
 
         def attrs(eid):
             return json.loads(d.execute(
@@ -649,6 +649,15 @@ class TestPhase3ScopedBlocks(unittest.TestCase):
                             and b['fields']['subspecialty'] == 'family-planning'
                             and b['review'] == 'needs-review'
                             for b in vaso))
+        # Reciprocal cross-refs: both myasthenia hosts carry one
+        # needs-review pointer block to CON:thymoma (Branch 7 held link).
+        for eid in ('CON:myasthenia-gravis',
+                    'CON:juvenile-myasthenia-gravis'):
+            blocks = attrs(eid)['blocks']
+            self.assertEqual(len(blocks), 1, eid)
+            self.assertEqual(blocks[0]['type'], 'cross-ref', eid)
+            self.assertEqual(blocks[0]['fields']['ref'], 'CON:thymoma', eid)
+            self.assertEqual(blocks[0]['review'], 'needs-review', eid)
         # Pathway-fold host: 4 blocks, reproductive-endocrinology branch.
         feminf = attrs(next(iter(rmap['V45-female-infertility'])))
         self.assertEqual(len(feminf['blocks']), 4)
@@ -669,8 +678,8 @@ class TestPhase3ScopedBlocks(unittest.TestCase):
         after = d.execute('SELECT attrs FROM k_entity WHERE entity_id = ?',
                           ('CON:thromboangiitis-obliterans',)).fetchone()[0]
         self.assertEqual(before, after)
-        self.assertEqual(rep2['entities_with_blocks'], 51)
-        self.assertEqual(rep2['blocks_stored'], 108)
+        self.assertEqual(rep2['entities_with_blocks'], 53)
+        self.assertEqual(rep2['blocks_stored'], 110)
         # validate_blocks_in_db gates the stored blocks.
         d.execute('CREATE TABLE k_field_registry(a TEXT, b TEXT, c TEXT, '
                   'd TEXT, e INT)')

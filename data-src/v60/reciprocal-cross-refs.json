@@ -1,0 +1,37 @@
+{
+  "note": "Branch 7 held reciprocal cross-links (2027-01-01, Yamamoto lane): CON:thymoma already cross-links to CON:myasthenia-gravis and CON:juvenile-myasthenia-gravis; these structural pointer blocks wire the reciprocal direction on the two existing catalogue records, which carry no cross_links field. Needs-review only, sourceless by design like the canonical-pairs cross-refs: they link entities, they assert no clinical claim. No entry created, merged or deleted; counts unchanged.",
+  "blocks": [
+    {
+      "entity_id": "CON:myasthenia-gravis",
+      "block": {
+        "block_id": "cross-ref-thymoma",
+        "body": "Thymoma is cross-linked from this entry; see the Thymoma entry.",
+        "fields": {
+          "ref": "CON:thymoma",
+          "relation": "associated condition — thymoma entry"
+        },
+        "review": "needs-review",
+        "scope": "core",
+        "sources": [],
+        "type": "cross-ref",
+        "updated": "2027-01-01"
+      }
+    },
+    {
+      "entity_id": "CON:juvenile-myasthenia-gravis",
+      "block": {
+        "block_id": "cross-ref-thymoma",
+        "body": "Thymoma is cross-linked from this entry; see the Thymoma entry.",
+        "fields": {
+          "ref": "CON:thymoma",
+          "relation": "associated condition — thymoma entry"
+        },
+        "review": "needs-review",
+        "scope": "core",
+        "sources": [],
+        "type": "cross-ref",
+        "updated": "2027-01-01"
+      }
+    }
+  ]
+}
