@@ -16,6 +16,8 @@
 
 ## Notes (non-blocking)
 
+- Merge mechanics (Pachat seq 2057/2067): PASS was posted at seq 2054, but no PR exists for this branch and Gin's token cannot create one (403, no Pull requests write); Yamamoto to open the PR and merge. QA verdict is unaffected.
+
 - Candidate rows are fetched per membership before the 4-group cap, and cross-group dedupe can leave a later group below cap when its first 13 rows overlap an earlier group; "Browse all" still reaches the full branch. Cosmetic only.
 - The sibling total subtracts self from the browse count; that holds while the build guarantee of exactly one age facet per condition stands (a both-ages data bug would undercount by one, floored at the shown count).
 - Device check of chip wrap and the Explore landing remains part of Ahmed's pre-release device pass; CI + unit tests cover the resolver/grouping contract only.
