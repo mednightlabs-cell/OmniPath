@@ -37,6 +37,8 @@ interface KnowledgeRepository {
     fun relationCounts(id: String): Map<String, Int>
     fun related(id: String, rel: String, limit: Int): List<KnowledgeDb.Related>
     fun ageFacetValues(id: String): List<String>
+    /** Stored specialty membership of one entity as (specialty ids, subspecialty ids). */
+    fun specialtyFacets(id: String): Pair<List<String>, List<String>>
     fun counterpart(id: String): KnowledgeDb.Related?
     fun expandTwins(ids: Set<String>): Set<String>
     fun emergencyIds(age: String, systemIds: Set<String>, subsystem: String?): Set<String>

@@ -202,4 +202,112 @@ class SpecialtyExploreTest {
         val split = splitRowsByAgeGroup(rows)
         assertEquals(listOf("CON:z", "CON:a", "CON:m"), split.getValue(AgeGroup.ADULT_ONLY).map { it.id })
     }
+
+    // ── v61 6C task 20: specialty membership / sibling jump ──
+
+    @Test fun `branch facet resolves under its taxonomy parent`() {
+        val memberships = resolveSpecialtyMemberships(
+            taxonomy(), listOf("internal-medicine"), listOf("cardiology")
+        )
+        assertEquals(1, memberships.size)
+        assertEquals("internal-medicine", memberships[0].specialtyId)
+        assertEquals("cardiology", memberships[0].subspecialtyId)
+        assertEquals("Internal Medicine › Cardiology", memberships[0].chipLabel)
+        assertEquals("Cardiology", memberships[0].siblingLabel)
+        assertFalse(memberships[0].toBuild)
+    }
+
+    @Test fun `cross-specialty memberships keep taxonomy order and dedupe`() {
+        val memberships = resolveSpecialtyMemberships(
+            taxonomy(),
+            listOf("surgery", "internal-medicine", "internal-medicine"),
+            listOf("ent", "respiratory", "cardiology", "cardiology")
+        )
+        assertEquals(
+            listOf("cardiology", "respiratory", "ent"),
+            memberships.map { it.subspecialtyId }
+        )
+    }
+
+    @Test fun `standalone branch chip stands alone`() {
+        val memberships = resolveSpecialtyMemberships(
+            taxonomy(), listOf("cross-cutting"), listOf("dermatology")
+        )
+        assertEquals(1, memberships.size)
+        assertEquals("cross-cutting", memberships[0].specialtyId)
+        assertEquals("Dermatology", memberships[0].chipLabel)
+    }
+
+    @Test fun `specialty facet without a branch stays specialty-only`() {
+        val memberships = resolveSpecialtyMemberships(
+            taxonomy(), listOf("paediatrics", "internal-medicine"), listOf("cardiology")
+        )
+        assertEquals(2, memberships.size)
+        val paeds = memberships.first { it.specialtyId == "paediatrics" }
+        assertNull(paeds.subspecialtyId)
+        assertEquals("Paediatrics", paeds.chipLabel)
+    }
+
+    @Test fun `to-build branch resolves with its parent and flag`() {
+        val memberships = resolveSpecialtyMemberships(
+            taxonomy(), listOf("internal-medicine"), listOf("oncology")
+        )
+        assertEquals(1, memberships.size)
+        assertTrue(memberships[0].toBuild)
+        assertEquals("Internal Medicine › Oncology / Haem-oncology", memberships[0].chipLabel)
+    }
+
+    @Test fun `unknown facet values are shown as stored, never dropped`() {
+        val memberships = resolveSpecialtyMemberships(
+            taxonomy(), listOf("future-specialty"), listOf("future-branch")
+        )
+        assertEquals(2, memberships.size)
+        val branch = memberships.first { it.subspecialtyId == "future-branch" }
+        assertNull(branch.specialtyId)
+        assertEquals("Future branch", branch.chipLabel)
+        assertEquals("Future specialty", memberships.first { it.subspecialtyId == null }.chipLabel)
+    }
+
+    @Test fun `no facets means no membership`() {
+        assertTrue(resolveSpecialtyMemberships(taxonomy(), emptyList(), emptyList()).isEmpty())
+        assertTrue(resolveSpecialtyMemberships(taxonomy(), listOf(" ", ""), listOf("")).isEmpty())
+    }
+
+    private fun membership(subId: String) = SpecialtyMembership(
+        specialtyId = "internal-medicine", specialtyLabel = "Internal Medicine",
+        subspecialtyId = subId, subspecialtyLabel = subId
+    )
+
+    @Test fun `siblings exclude self, keep browse order and report the full total`() {
+        val rows = listOf(row("CON:a", "Adult"), row("CON:self", "Adult"), row("CON:b", "Adult"))
+        val groups = siblingGroups("CON:self", listOf(membership("cardiology") to (rows to 40)))
+        assertEquals(1, groups.size)
+        assertEquals(listOf("CON:a", "CON:b"), groups[0].topics.map { it.id })
+        assertEquals(39, groups[0].total)
+    }
+
+    @Test fun `siblings are capped per group and deduped across groups`() {
+        val shared = row("CON:shared", "Adult")
+        val many = (1..20).map { row("CON:t$it", "Adult") }
+        val groups = siblingGroups(
+            "CON:self",
+            listOf(
+                membership("cardiology") to (listOf(shared) + many to 22),
+                membership("respiratory") to (listOf(shared, row("CON:other", "Adult")) to 3)
+            )
+        )
+        assertEquals(SIBLING_TOPICS_PER_GROUP, groups[0].topics.size)
+        assertEquals(listOf("CON:other"), groups[1].topics.map { it.id })
+    }
+
+    @Test fun `empty sibling groups are dropped and group count is capped`() {
+        val candidates = (1..6).map { i ->
+            membership("branch$i") to (listOf(row("CON:self", "Adult")) to 1)
+        } + (1..6).map { i ->
+            membership("live$i") to (listOf(row("CON:x$i", "Adult")) to 2)
+        }
+        val groups = siblingGroups("CON:self", candidates)
+        assertEquals(SIBLING_GROUPS_MAX, groups.size)
+        assertTrue(groups.all { it.topics.isNotEmpty() })
+    }
 }

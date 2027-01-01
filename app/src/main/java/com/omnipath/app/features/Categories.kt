@@ -776,7 +776,7 @@ private fun MainActivity.clearStaleAgeFilter() {
     kbFilters["CON"]?.remove("age")
 }
 
-private fun MainActivity.selectSpecialtyBranch(specialtyId: String, subspecialtyId: String) {
+internal fun MainActivity.selectSpecialtyBranch(specialtyId: String, subspecialtyId: String) {
     // Emergency is one set of topics with two doors (demo note): both the Emergency
     // Medicine card and the Emergency & Trauma Surgery branch open the merged field.
     if (subspecialtyId == SpecialtyTaxonomy.EMERGENCY_MEDICINE_ID ||
@@ -789,6 +789,30 @@ private fun MainActivity.selectSpecialtyBranch(specialtyId: String, subspecialty
     kbSubspecialty = subspecialtyId
     clearStaleAgeFilter()
     renderHome(false)
+}
+
+/**
+ * Cross-specialty jump from a topic page (v61 6C task 20): close the topic, land on
+ * Explore's Conditions tree at the membership's branch (or specialty level when the
+ * topic carries no branch facet), reusing the same branch selection as the Explore
+ * cards — including the merged emergency field for the two emergency branches.
+ * Membership is stored data only; nothing about the topic is reclassified here.
+ */
+internal fun MainActivity.openSpecialtyMembership(membership: SpecialtyMembership) {
+    closeEntities()
+    mainCat = "CON"
+    emergencyMode = false
+    emergencySystem = null
+    selectTab(TAB_EXPLORE)
+    val subspecialtyId = membership.subspecialtyId
+    if (subspecialtyId != null) {
+        selectSpecialtyBranch(membership.specialtyId ?: SpecialtyTaxonomy.CROSS_CUTTING_ID, subspecialtyId)
+    } else {
+        kbSpecialty = membership.specialtyId
+        kbSubspecialty = null
+        clearStaleAgeFilter()
+        renderHome(false)
+    }
 }
 
 private fun MainActivity.enterEmergencyField() {
