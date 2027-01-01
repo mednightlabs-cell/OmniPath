@@ -486,7 +486,33 @@ class KnowledgeDb private constructor(private val db: SQLiteDatabase) : Knowledg
                 " FROM entity e WHERE ${where.sql()} ORDER BY $order LIMIT $limit OFFSET $offset",
             args
         ) { c -> if (withTotal) total = c.getInt(7); row(c) }
-        return rows to total
+        if (rows.isNotEmpty() || phrase.isEmpty() || spec.deep) return rows to total
+        // Typo fallback: exact prefix/alias search found nothing (an empty
+        // page past the end is not a miss, so later pages check the exact
+        // count first). Fuzzy ids re-enter through the same spec with the
+        // text cleared, so every type/system/facet filter still applies
+        // and plain search ordering is never touched.
+        if (offset > 0 && countExact(spec) > 0) return rows to total
+        val fuzzy = fuzzySpec(spec, words) ?: return rows to total
+        return browsePage(fuzzy, limit, offset, withTotal)
+    }
+
+    /** Name/alias token index for the typo fallback, built once per database. */
+    private val searchTokenIndex: Map<String, Set<String>> by lazy {
+        buildSearchTokenIndex(
+            query("SELECT entity_id, alias_norm FROM alias") { c -> str(c, 0) to str(c, 1) } +
+                query("SELECT id, name_norm FROM entity") { c -> str(c, 0) to str(c, 1) }
+        )
+    }
+
+    /** [spec] narrowed to its typo-fallback ids, or null when there are none. */
+    private fun fuzzySpec(spec: BrowseSpec, words: List<String>): BrowseSpec? {
+        val ids = fuzzySearchIds(words, searchTokenIndex)
+        if (ids.isEmpty()) return null
+        val narrowed = if (spec.entityIds.isEmpty()) ids.toSet()
+            else ids.filter { it in spec.entityIds }.toSet()
+        if (narrowed.isEmpty()) return null
+        return spec.copy(text = "", entityIds = narrowed, sortIds = ids)
     }
 
     /**
@@ -506,6 +532,18 @@ class KnowledgeDb private constructor(private val db: SQLiteDatabase) : Knowledg
 
     /** Total number of results for [spec], for the result counter. */
     override fun count(spec: BrowseSpec): Int {
+        val exact = countExact(spec)
+        if (exact > 0 || spec.deep) return exact
+        // Keep the counter in step with browse()'s typo fallback.
+        val words = normalize(spec.text).split(' ').filter { it.isNotEmpty() }
+            .take(MAX_QUERY_WORDS)
+        if (words.isEmpty()) return 0
+        val fuzzy = fuzzySpec(spec, words) ?: return 0
+        return countExact(fuzzy)
+    }
+
+    /** Exact-search count only; the typo fallback never feeds back into it. */
+    private fun countExact(spec: BrowseSpec): Int {
         if (spec.isEmptyQuery()) return 0
         val where = Where().also { addFilters(it, spec) }
         return query("SELECT COUNT(*) FROM entity e WHERE ${where.sql()}", where.args) { c -> c.getInt(0) }.first()

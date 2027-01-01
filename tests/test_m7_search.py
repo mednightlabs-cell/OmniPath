@@ -34,8 +34,8 @@ python tools/build_v11.py). Quick Check runs the Python suite WITHOUT
 building it, so every database test here skips cleanly when the asset is
 absent; only the pure normalisation tests always run.
 
-Where current search genuinely cannot do what a task asks (typo tolerance,
-condition search by causative organism, drug search by class name, the
+Where current search genuinely cannot do what a task asks (condition
+search by causative organism, drug search by class name, the
 beta-blocker class hierarchy), the test is unittest.expectedFailure with the
 precise gap in its reason, so the gap is documented and the test starts
 failing loudly (unexpected success) the day the gap is fixed. Assertions are
@@ -55,6 +55,76 @@ SKIP_REASON = ('knowledge.db asset not built (Quick Check does not build it); '
 
 MAX_QUERY_WORDS = 12        # KnowledgeDb.MAX_QUERY_WORDS
 MIN_SUBSTRING_WORD = 3      # KnowledgeDb.MIN_SUBSTRING_WORD
+MAX_FUZZY_WORDS = 4         # SearchTypo.MAX_FUZZY_WORDS
+MAX_FUZZY_RESULTS = 50      # SearchTypo.MAX_FUZZY_RESULTS
+
+
+def typo_threshold(word_length):
+    """Mirror of SearchTypo.typoThreshold: 0 = exact token only."""
+    if word_length < 4:
+        return 0
+    return 1 if word_length <= 6 else 2
+
+
+def bounded_edit_distance(a, b, max_distance):
+    """Mirror of SearchTypo.boundedEditDistance (Damerau, bounded)."""
+    if abs(len(a) - len(b)) > max_distance:
+        return None
+    if a == b:
+        return 0
+    prev_prev = None
+    prev = list(range(len(b) + 1))
+    for i in range(1, len(a) + 1):
+        cur = [i] + [0] * len(b)
+        for j in range(1, len(b) + 1):
+            cost = 0 if a[i - 1] == b[j - 1] else 1
+            best = min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + cost)
+            if (i > 1 and j > 1 and a[i - 1] == b[j - 2]
+                    and a[i - 2] == b[j - 1]):
+                best = min(best, prev_prev[j - 2] + 1)
+            cur[j] = best
+        if min(cur) > max_distance:
+            return None
+        prev_prev, prev = prev, cur
+    return prev[len(b)] if prev[len(b)] <= max_distance else None
+
+
+def fuzzy_search_ids(words, token_index, cap=MAX_FUZZY_RESULTS):
+    """Mirror of SearchTypo.fuzzySearchIds."""
+    if not words or len(words) > MAX_FUZZY_WORDS:
+        return []
+    combined = None
+    for word in words:
+        threshold = typo_threshold(len(word))
+        per_word = {}
+        if threshold == 0:
+            for entity_id in token_index.get(word, ()):
+                per_word[entity_id] = 0
+        else:
+            for token, ids in token_index.items():
+                if abs(len(token) - len(word)) > threshold:
+                    continue
+                distance = bounded_edit_distance(word, token, threshold)
+                if distance is None:
+                    continue
+                for entity_id in ids:
+                    if entity_id not in per_word or distance < per_word[entity_id]:
+                        per_word[entity_id] = distance
+        if not per_word:
+            return []
+        if combined is None:
+            combined = {i: (d, d) for i, d in per_word.items()}
+        else:
+            combined = {
+                i: (combined[i][0] + d, max(combined[i][1], d))
+                for i, d in per_word.items() if i in combined
+            }
+            if not combined:
+                return []
+    ranked = sorted(
+        ((total, worst, entity_id)
+         for entity_id, (total, worst) in combined.items() if total > 0))
+    return [entity_id for _, _, entity_id in ranked[:cap]]
 
 
 def normalize_search_text(s):
@@ -89,6 +159,7 @@ class SearchDbTestCase(unittest.TestCase):
         cls.db = sqlite3.connect('file:%s?mode=ro' % ASSET_DB, uri=True)
         cls._class_closure_cache = {}
         cls._symptom_docs = None
+        cls._token_index = None
 
     @classmethod
     def tearDownClass(cls):
@@ -97,7 +168,7 @@ class SearchDbTestCase(unittest.TestCase):
     # -- KnowledgeDb.browse replica -------------------------------------
     def browse(self, text='', types=(), system=None, class_id=None,
                filters=None, specialty=None, subspecialty=None, age_group=None,
-               deep=False, limit=500):
+               deep=False, limit=500, _fuzzy_ids=None):
         """Returns [(id, name, type), ...] in app order.
 
         Faithful to KnowledgeDb.browsePage/addFilters/addTextFilter/
@@ -109,6 +180,10 @@ class SearchDbTestCase(unittest.TestCase):
         if types:
             clauses.append('e.type IN (%s)' % ','.join('?' * len(types)))
             args.extend(types)
+        if _fuzzy_ids is not None:
+            # KnowledgeDb.fuzzySpec: text cleared, ids narrowed, sortIds order.
+            clauses.append('e.id IN (%s)' % ','.join('?' * len(_fuzzy_ids)))
+            args.extend(_fuzzy_ids)
         words = normalize_search_text(text).split()[:MAX_QUERY_WORDS]
         phrase = ' '.join(words)
         fts_table = 'organism_fts' if deep else 'entity_fts'
@@ -177,7 +252,12 @@ class SearchDbTestCase(unittest.TestCase):
             args.append(kind)
             args.extend(values)
         where = ' AND '.join(clauses) if clauses else '1 = 1'
-        if not phrase:
+        if not phrase and _fuzzy_ids:
+            order = ('CASE e.id ' + ' '.join(
+                'WHEN ? THEN %d' % i for i in range(len(_fuzzy_ids)))
+                + ' ELSE %d END, e.name_norm, e.id' % len(_fuzzy_ids))
+            args.extend(_fuzzy_ids)
+        elif not phrase:
             order = 'e.name_norm, e.id'
         else:
             rank = ('CASE WHEN e.name_norm = ? OR EXISTS (SELECT 1 FROM alias a '
@@ -194,7 +274,32 @@ class SearchDbTestCase(unittest.TestCase):
                 order = '%s, length(e.name), e.name_norm, e.id' % rank
         sql = ('SELECT e.id, e.name, e.type FROM entity e WHERE %s '
                'ORDER BY %s LIMIT %d' % (where, order, limit))
-        return self.db.execute(sql, args).fetchall()
+        rows = self.db.execute(sql, args).fetchall()
+        if rows or not phrase or deep or _fuzzy_ids is not None:
+            return rows
+        # KnowledgeDb typo fallback: only on an exact-search miss, re-entering
+        # with the same filters so nothing plain search found is reordered.
+        fuzzy_ids = fuzzy_search_ids(words, self.token_index())
+        if not fuzzy_ids:
+            return rows
+        return self.browse(
+            '', types=types, system=system, class_id=class_id,
+            filters=filters, specialty=specialty, subspecialty=subspecialty,
+            age_group=age_group, deep=deep, limit=limit, _fuzzy_ids=fuzzy_ids)
+
+    def token_index(self):
+        """Mirror of KnowledgeDb.searchTokenIndex (alias + name tokens)."""
+        if self._token_index is None:
+            index = {}
+            pairs = list(self.db.execute(
+                'SELECT entity_id, alias_norm FROM alias'))
+            pairs += list(self.db.execute('SELECT id, name_norm FROM entity'))
+            for entity_id, normalised in pairs:
+                for token in (normalised or '').split(' '):
+                    if token:
+                        index.setdefault(token, set()).add(entity_id)
+            self._token_index = index
+        return self._token_index
 
     def ids(self, rows):
         return [r[0] for r in rows]
@@ -316,35 +421,38 @@ class TestM7_1AbbreviationsAndAliases(SearchDbTestCase):
 class TestM7_2MisspelledNames(SearchDbTestCase):
     """M7-2: misspelled names.
 
-    Search has no typo tolerance: entity_fts is word-prefix only and the
-    alias fallback is a substring LIKE, so a transposed/extra letter inside
-    a word matches nothing. The misspelling tests are therefore
-    expectedFailure documenting the gap; what does work today (typing a
-    correct prefix, diacritic folding, mid-word substring) is asserted as
-    passing coverage so the boundary is pinned from both sides.
+    Typo tolerance is a bounded fallback (SearchTypo.kt): it runs only
+    when exact prefix/alias search returns nothing, with edit-distance
+    budget by word length, so plain results are never flooded or
+    reordered and look-alike names do not cross-match. Correct prefix,
+    diacritic folding and mid-word substring remain plain-search coverage.
     """
 
-    @unittest.expectedFailure
     def test_m7_2_misspelling_asthama_finds_asthma(self):
-        # KNOWN GAP: extra letter; no fuzzy/edit-distance matching exists.
+        # Extra letter, within the distance-1 budget for a 7-char word.
         self.assertIn('CON:asthma', self.ids(self.browse('asthama')))
 
-    @unittest.expectedFailure
     def test_m7_2_misspelling_pnuemonia_finds_pneumonia(self):
-        # KNOWN GAP: transposed letters; prefix FTS cannot match.
+        # Transposed letters cost 1 under Damerau distance.
         rows = self.browse('pnuemonia', types=['CON'])
         self.assertTrue(any('pneumonia' in r[0] for r in rows))
 
-    @unittest.expectedFailure
     def test_m7_2_misspelling_hypertention_finds_hypertension(self):
-        # KNOWN GAP: missing letter mid-word; substring LIKE needs the exact
-        # (misspelled) substring inside an alias, which does not exist.
+        # Missing letter mid-word.
         self.assertIn('CON:hypertension', self.ids(self.browse('hypertention')))
 
-    @unittest.expectedFailure
     def test_m7_2_misspelling_paracetemol_finds_paracetamol(self):
-        # KNOWN GAP: vowel substitution in a drug name finds nothing.
+        # Vowel substitution in a drug name.
         self.assertIn('DRG:paracetamol', self.ids(self.browse('paracetemol')))
+
+    def test_m7_2_misspelling_does_not_cross_match_look_alikes(self):
+        # One letter short of prednisolone; prednisone is out of budget,
+        # and an exact look-alike query never reaches the fallback.
+        rows = self.browse('prednisolon')
+        self.assertEqual(rows[0][0], 'DRG:prednisolone')
+        self.assertNotIn('DRG:prednisone', self.ids(rows))
+        self.assertEqual(self.ids(self.browse('hydralazin')),
+                         ['DRG:hydralazine'])
 
     def test_m7_2_correct_prefix_still_finds_entity(self):
         # The supported near-miss: an unfinished but correct word.
