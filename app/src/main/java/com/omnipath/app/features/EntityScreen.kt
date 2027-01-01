@@ -300,6 +300,62 @@ internal fun MainActivity.addConnections(body: LinearLayout, e: KnowledgeDb.Enti
 }
 
 /**
+ * Specialty membership chips below the title (v61 6C task 20): every specialty/branch
+ * this topic is filed under, from its stored facets. Tapping a chip jumps across to
+ * that branch in Explore ([openSpecialtyMembership]) — the same flat category chips
+ * the related-tool links use, no new colours or motion.
+ */
+internal fun MainActivity.addSpecialtyMembershipLinks(body: LinearLayout, data: EntityPageData) {
+    if (data.specialties.isEmpty()) return
+    body.addView(sectionHeading("Specialties"))
+    val flow = FlowLayout(this).apply { horizontalGap = dp(7); verticalGap = dp(7) }
+    data.specialties.forEach { membership ->
+        val chip = categoryChip(membership.chipLabel + " ›", false) {
+            openSpecialtyMembership(membership)
+        }
+        // Wrap content: a long membership label wraps inside its chip, never clips.
+        chip.layoutParams = ViewGroup.MarginLayoutParams(
+            ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT
+        )
+        (chip as? TextView)?.maxLines = Int.MAX_VALUE
+        flow.addView(chip)
+    }
+    body.addView(flow, LinearLayout.LayoutParams(-1, -2))
+}
+
+/**
+ * Sibling topics (v61 6C task 20): other topics filed under the same specialty
+ * branch, grouped by membership and capped, each chip jumping straight to that
+ * topic; "Browse all" jumps to the full branch list in Explore. Membership-derived
+ * navigation only — no relatedness or clinical claim is made about the siblings.
+ */
+internal fun MainActivity.addSiblingTopics(body: LinearLayout, data: EntityPageData) {
+    if (data.siblingGroups.isEmpty()) return
+    val card = detailCardContainer("More in this specialty")
+    data.siblingGroups.forEach { group ->
+        card.content.addView(TextView(this).apply {
+            text = "${group.membership.chipLabel} · ${group.total}"
+            textSize = ts(TypeScale.SP_BODY_SM)
+            setTypeface(typeface, Typeface.BOLD)
+            setTextColor(fg())
+            maxLines = Int.MAX_VALUE
+            setPadding(0, dp(12), 0, dp(6))
+        })
+        val flow = FlowLayout(this).apply { horizontalGap = dp(7); verticalGap = dp(7) }
+        group.topics.forEach { row ->
+            flow.addView(relChip(KnowledgeDb.Related(row.id, row.name, row.type, "structured")))
+        }
+        card.content.addView(flow, LinearLayout.LayoutParams(-1, -2))
+        if (group.total > group.topics.size) {
+            card.content.addView(textButton("Browse all ${group.total} in ${group.membership.siblingLabel}") {
+                openSpecialtyMembership(group.membership)
+            })
+        }
+    }
+    body.addView(card)
+}
+
+/**
  * Clinical-first ordering of existing, explicitly labelled source sections.
  * This changes presentation only; it does not infer, rewrite or manufacture clinical advice.
  */
@@ -367,7 +423,14 @@ internal class EntityPageData(
      */
     val counterpart: KnowledgeDb.Related? = null,
     /** True when [counterpart] is the paediatric twin (this entity is the adult twin). */
-    val counterpartIsPaediatric: Boolean = false
+    val counterpartIsPaediatric: Boolean = false,
+    /**
+     * Stored specialty membership (v61 6C task 20), resolved against the taxonomy.
+     * Conditions only — the specialty facets file conditions; other types stay empty.
+     */
+    val specialties: List<SpecialtyMembership> = emptyList(),
+    /** Sibling topics per membership (same branch, self excluded, capped). */
+    val siblingGroups: List<SiblingGroup> = emptyList()
 )
 
 /** Chip label for a care-path step category; the one vocabulary shared by the entity page and the path timeline. */
@@ -567,6 +630,35 @@ private fun MainActivity.loadEntityPageData(k: KnowledgeRepository, id: String):
     val counterpartIsPaediatric = counterpart?.let { twin ->
         k.ageFacetValues(twin.id).any { it.equals("Paediatric", ignoreCase = true) }
     } ?: false
+    // Specialty membership + sibling jump (v61 6C task 20): membership is the stored
+    // specialty/subspecialty facets resolved against the taxonomy; siblings are the
+    // other topics filed under the same branch, browsed A–Z in this topic's own age
+    // group (the branch lists' split, so twins never duplicate) and capped per group.
+    // Derived from existing membership data only — no new clinical content or claim.
+    val membershipList: List<SpecialtyMembership>
+    val siblingList: List<SiblingGroup>
+    if (e.type == "CON") {
+        val (specialtyIds, subspecialtyIds) = k.specialtyFacets(id)
+        membershipList = resolveSpecialtyMemberships(specialtyTaxonomy(), specialtyIds, subspecialtyIds)
+        val ageGroup = ageGroupFromAgeValues(k.ageFacetValues(id))
+        siblingList = siblingGroups(
+            selfId = id,
+            candidates = membershipList.map { membership ->
+                // The branch facet is authoritative for siblings; the specialty filter
+                // is only for branch-less membership. One extra row covers self.
+                val spec = KnowledgeDb.BrowseSpec(
+                    types = listOf("CON"),
+                    specialty = if (membership.subspecialtyId == null) membership.specialtyId else null,
+                    subspecialty = membership.subspecialtyId,
+                    ageGroup = ageGroup
+                )
+                membership to k.browseWithCount(spec, SIBLING_TOPICS_PER_GROUP + 1, 0)
+            }
+        )
+    } else {
+        membershipList = emptyList()
+        siblingList = emptyList()
+    }
     return EntityPageData(
         e = e,
         crumbNames = crumbNames,
@@ -582,7 +674,9 @@ private fun MainActivity.loadEntityPageData(k: KnowledgeRepository, id: String):
         profile = if (e.type == "CON") k.profile(id) else emptyMap(),
         references = references.toList(),
         counterpart = counterpart,
-        counterpartIsPaediatric = counterpartIsPaediatric
+        counterpartIsPaediatric = counterpartIsPaediatric,
+        specialties = membershipList,
+        siblingGroups = siblingList
     )
 }
 
@@ -754,6 +848,7 @@ private fun MainActivity.buildEntityPage(id: String, data: EntityPageData, keepY
     // Section navigation chips are appended here once their anchors are known (below).
     val sectionNavHolder = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
     belowTitleLinks.addView(sectionNavHolder, LinearLayout.LayoutParams(-1, -2))
+    addSpecialtyMembershipLinks(belowTitleLinks, data)
     addRelatedToolLinks(belowTitleLinks, e)
 
     if (e.summary.isNotBlank()) {
@@ -940,6 +1035,7 @@ private fun MainActivity.buildEntityPage(id: String, data: EntityPageData, keepY
         body.addView(detailSectionControls(id, sectionCards), LinearLayout.LayoutParams(-1, -2))
         sectionCards.forEach { body.addView(it) }
     }
+    addSiblingTopics(body, data)
     addConnections(body, e, data)
     val referencesAnchor = addReferences(body, data)
     if (e.type == "DRG" || e.type == "CON" || e.type == "ORG") {

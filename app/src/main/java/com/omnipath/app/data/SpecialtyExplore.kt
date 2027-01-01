@@ -265,3 +265,160 @@ internal fun splitRowsByAgeGroup(rows: List<KnowledgeDb.Row>): Map<AgeGroup, Lis
     }
     return out
 }
+
+/**
+ * One specialty a topic belongs to (v61 6C task 20): a branch (subspecialty) resolved
+ * against the taxonomy, or a specialty with no branch facet. Ids are the facet values
+ * stored in the database; labels come from the taxonomy, never invented. A facet value
+ * the taxonomy does not know keeps a prettified form of its own id as the label and a
+ * null specialty, so membership is shown as stored instead of silently dropped; the
+ * build validates facet values against the taxonomy, so that path is a data-bug guard.
+ */
+data class SpecialtyMembership(
+    val specialtyId: String?,
+    val specialtyLabel: String?,
+    val subspecialtyId: String?,
+    val subspecialtyLabel: String?,
+    /** True when the branch is to-build (no topics yet): browsing it shows the coming-soon list. */
+    val toBuild: Boolean = false
+) {
+    /** Chip text: "Internal Medicine › Cardiology"; a standalone branch stands alone. */
+    val chipLabel: String
+        get() = when {
+            subspecialtyLabel == null -> specialtyLabel.orEmpty()
+            specialtyId == null || specialtyId == SpecialtyTaxonomy.CROSS_CUTTING_ID ->
+                subspecialtyLabel
+            else -> "$specialtyLabel › $subspecialtyLabel"
+        }
+
+    /** Heading for this membership's sibling topics. */
+    val siblingLabel: String
+        get() = subspecialtyLabel ?: specialtyLabel.orEmpty()
+}
+
+/** Sibling topics of one membership: same branch/specialty, self excluded, capped. */
+data class SiblingGroup(
+    val membership: SpecialtyMembership,
+    val topics: List<KnowledgeDb.Row>,
+    /** Total sibling topics in the branch (before the cap), for the browse-all label. */
+    val total: Int
+)
+
+/** Topics shown per sibling group before the browse-all jump takes over. */
+internal const val SIBLING_TOPICS_PER_GROUP = 12
+
+/** Sibling groups shown on one detail page (a topic in more branches keeps its chips). */
+internal const val SIBLING_GROUPS_MAX = 4
+
+private fun prettifyFacetId(id: String): String =
+    id.replace('-', ' ').replaceFirstChar { it.uppercase() }
+
+/**
+ * Resolves an entity's stored specialty/subspecialty facet values into displayable
+ * memberships, in taxonomy order (specialty order, then branch order; values the
+ * taxonomy does not know sort last, alphabetically). Each branch facet becomes one
+ * membership under its taxonomy parent (to-build branches included); a specialty facet
+ * with no branch under it becomes a specialty-only membership. Duplicates collapse.
+ * Pure presentation of stored membership — no clinical content is derived or claimed.
+ */
+internal fun resolveSpecialtyMemberships(
+    taxonomy: SpecialtyTaxonomy,
+    specialtyIds: Collection<String>,
+    subspecialtyIds: Collection<String>
+): List<SpecialtyMembership> {
+    val specialtyOrd = taxonomy.specialties.associate { it.id to it.ord }
+    val branchOrd = taxonomy.specialties.flatMap { it.subspecialties }
+        .associate { it.id to it.ord }
+    val toBuildParent = HashMap<String, String>()
+    taxonomy.toBuildBySpecialty.forEach { (parent, subs) ->
+        subs.forEach { toBuildParent[it.id] = parent }
+    }
+    val out = ArrayList<SpecialtyMembership>()
+    val coveredSpecialties = HashSet<String>()
+    for (subId in subspecialtyIds.map { it.trim() }.filter { it.isNotEmpty() }.distinct()) {
+        val live = taxonomy.subspecialty(subId)
+        val parent = taxonomy.parentSpecialtyOf(subId)
+        val toBuildSpecialtyId = toBuildParent[subId]
+        when {
+            live != null && parent != null -> {
+                coveredSpecialties.add(parent.id)
+                out.add(
+                    SpecialtyMembership(
+                        specialtyId = parent.id,
+                        specialtyLabel = parent.label,
+                        subspecialtyId = live.id,
+                        subspecialtyLabel = live.label
+                    )
+                )
+            }
+            toBuildSpecialtyId != null -> {
+                coveredSpecialties.add(toBuildSpecialtyId)
+                val label = taxonomy.toBuildBySpecialty[toBuildSpecialtyId]
+                    ?.firstOrNull { it.id == subId }?.label ?: prettifyFacetId(subId)
+                out.add(
+                    SpecialtyMembership(
+                        specialtyId = toBuildSpecialtyId,
+                        specialtyLabel = taxonomy.specialty(toBuildSpecialtyId)?.label
+                            ?: prettifyFacetId(toBuildSpecialtyId),
+                        subspecialtyId = subId,
+                        subspecialtyLabel = label,
+                        toBuild = true
+                    )
+                )
+            }
+            else -> out.add(
+                SpecialtyMembership(
+                    specialtyId = null,
+                    specialtyLabel = null,
+                    subspecialtyId = subId,
+                    subspecialtyLabel = prettifyFacetId(subId)
+                )
+            )
+        }
+    }
+    for (specId in specialtyIds.map { it.trim() }.filter { it.isNotEmpty() }.distinct()) {
+        if (specId in coveredSpecialties) continue
+        out.add(
+            SpecialtyMembership(
+                specialtyId = specId,
+                specialtyLabel = taxonomy.specialty(specId)?.label ?: prettifyFacetId(specId),
+                subspecialtyId = null,
+                subspecialtyLabel = null
+            )
+        )
+    }
+    return out.distinct().sortedWith(
+        compareBy<SpecialtyMembership> { specialtyOrd[it.specialtyId] ?: Int.MAX_VALUE }
+            .thenBy { branchOrd[it.subspecialtyId] ?: Int.MAX_VALUE }
+            .thenBy { it.chipLabel.lowercase() }
+    )
+}
+
+/**
+ * Turns per-membership browse results into sibling groups: the topic itself is
+ * excluded, a topic already shown under an earlier membership is not repeated, and
+ * each group is capped at [capPerGroup]. Input order is kept (callers browse A–Z),
+ * so the result is deterministic. Groups left empty are dropped; [SiblingGroup.total]
+ * keeps the branch's full sibling count for the browse-all label.
+ */
+internal fun siblingGroups(
+    selfId: String,
+    candidates: List<Pair<SpecialtyMembership, Pair<List<KnowledgeDb.Row>, Int>>>,
+    capPerGroup: Int = SIBLING_TOPICS_PER_GROUP,
+    maxGroups: Int = SIBLING_GROUPS_MAX
+): List<SiblingGroup> {
+    val seen = HashSet<String>()
+    seen.add(selfId)
+    val out = ArrayList<SiblingGroup>()
+    for ((membership, rowsAndTotal) in candidates) {
+        if (out.size >= maxGroups) break
+        val (rows, totalWithSelf) = rowsAndTotal
+        val topics = rows.filter { seen.add(it.id) }.take(capPerGroup)
+        if (topics.isEmpty()) continue
+        // Candidates are browsed by the topic's own membership, so the browse total
+        // counts the topic itself; siblings are everyone else in the branch.
+        val total = (totalWithSelf - 1).coerceAtLeast(topics.size)
+        out.add(SiblingGroup(membership, topics, total))
+    }
+    return out
+}

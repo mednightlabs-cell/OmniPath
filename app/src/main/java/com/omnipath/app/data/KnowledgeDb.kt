@@ -259,6 +259,26 @@ class KnowledgeDb private constructor(private val db: SQLiteDatabase) : Knowledg
     ) { c -> str(c, 0) }
 
     /**
+     * The stored specialty membership of one entity (v61 6C task 20) as
+     * (specialty ids, subspecialty ids), read through `v_facet_resolved` like the
+     * Explore branch browse — those facets live in the `specialty-v60` overlay layer.
+     * Values are taxonomy ids; labels are resolved against the taxonomy by
+     * [resolveSpecialtyMemberships]. A database without the resolved view yields no
+     * membership rather than failing the detail page (same guard as entityReferences).
+     */
+    override fun specialtyFacets(id: String): Pair<List<String>, List<String>> {
+        val rows = runCatching {
+            query(
+                "SELECT kind, value FROM v_facet_resolved WHERE entity_id = ? " +
+                    "AND kind IN ('specialty', 'subspecialty')",
+                listOf(id)
+            ) { c -> str(c, 0) to str(c, 1) }
+        }.getOrDefault(emptyList())
+        return rows.filter { it.first == "specialty" }.map { it.second }.distinct() to
+            rows.filter { it.first == "subspecialty" }.map { it.second }.distinct()
+    }
+
+    /**
      * The adult/paediatric twin counterpart of a condition, read through the systematic
      * bidirectional twin MENTIONS edges the loader adds for every split pair (SPEC §2.3).
      * The twin is the MENTIONS-linked condition with the same name whose single age facet
