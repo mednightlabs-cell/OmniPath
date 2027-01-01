@@ -165,6 +165,26 @@ internal fun MainActivity.fillDoseTool(body: LinearLayout) {
     val weightUnit = accentSpinnerOf(listOf("kg", "g"))
     val age = numField("Age (optional)")
     val ageUnit = accentSpinnerOf(listOf("years", "months"))
+    // Weight dial (Ahmed note): turning moves the standard weight number in
+    // 0.1 kg steps at a steady controlled rate, no flicker at 0.0. The typed
+    // field above stays the source of truth and the two stay in sync.
+    val weightDial = weightDialView { tenths ->
+        if (weightUnit.selectedItem?.toString() != "kg") weightUnit.setSelection(0)
+        val text = weightDialText(tenths)
+        if (weight.text.toString() != text) {
+            weight.setText(text)
+            weight.setSelection(text.length)
+        }
+    }
+    weight.addTextChangedListener(SimpleTextWatcher { text ->
+        val typed = text.toString()
+        when {
+            typed.isBlank() -> weightDial.setTenths(0)
+            weightUnit.selectedItem?.toString() == "kg" &&
+                typed != weightDialText(weightDial.tenths) ->
+                typed.toDoubleOrNull()?.let { weightDial.setTenths(weightDialTenthsFromKg(it)) }
+        }
+    })
     body.addView(compactBox("PATIENT — WEIGHT AND/OR AGE") {
         addView(
             twoColumns(
@@ -172,6 +192,18 @@ internal fun MainActivity.fillDoseTool(body: LinearLayout) {
                 measuredInputBar(age, ageUnit, unitWidthDp = 92)
             )
         )
+        addView(weightDial, LinearLayout.LayoutParams(dp(132), dp(132)).apply {
+            gravity = Gravity.CENTER_HORIZONTAL
+            topMargin = dp(8)
+        })
+        addView(TextView(this@fillDoseTool).apply {
+            text = "Turn the dial — weight changes in 0.1 kg steps at a steady rate. " +
+                "You can also type the weight."
+            textSize = ts(TypeScale.SP_CAPTION_LG)
+            setTextColor(muted())
+            gravity = Gravity.CENTER
+            setPadding(0, dp(4), 0, 0)
+        })
         addView(TextView(this@fillDoseTool).apply {
             text = "Weight is preferred. Age alone uses a stored age-band dose when the drug " +
                 "has one; otherwise a per-kg dose uses an estimated weight range, labelled needs-review."
