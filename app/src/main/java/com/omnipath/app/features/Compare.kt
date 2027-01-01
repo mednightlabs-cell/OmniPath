@@ -429,6 +429,29 @@ internal fun MainActivity.comparisonCell(text: String): String {
     return if (t.length > 900) t.take(899).trimEnd() + "…" else t
 }
 
+/**
+ * The single entity-comparison export text behind Print/PDF, TXT, DOCX and
+ * Share (6C task 18 export parity with the organism and care-path
+ * comparisons). Pure, so the parity is unit-testable: every format consumes
+ * this exact string, built from rows whose section bodies were already
+ * Krabbe-gated at load in [showEntityComparison]. Needs-review only.
+ */
+internal fun entityComparisonText(
+    plural: String,
+    names: List<String>,
+    rows: List<Pair<String, List<String>>>
+): String = buildString {
+    append("Omni Path — comparison of ").append(plural).append("\n\n")
+    rows.forEach { (title, cells) ->
+        append(title.uppercase(Locale.US)).append('\n')
+        names.forEachIndexed { i, name ->
+            append("  ").append(name).append(": ").append(cells.getOrNull(i) ?: "—").append('\n')
+        }
+        append('\n')
+    }
+    append("Needs-review content — verify before clinical use.")
+}
+
 internal fun MainActivity.showEntityComparison() {
     val k = knowledgeOrToast() ?: return
     val ids = selectedCompare.toList()
@@ -465,14 +488,10 @@ internal fun MainActivity.showEntityComparison() {
         linked.forEach { (label, cells) ->
             if (cells.any { it.isNotBlank() }) rows.add(("Linked: $label") to cells.map { it.ifBlank { "—" } })
         }
-    val shareText = buildString {
-        append("Omni Path — comparison of ").append(categoryPlural(type)).append("\n\n")
-        rows.forEach { (title, cells) ->
-            append(title.uppercase(Locale.US)).append('\n')
-            ents.forEachIndexed { i, e -> append("  ").append(e.name).append(": ").append(cells[i]).append('\n') }
-            append('\n')
-        }
-    }
+    // One shared export text for every format (task 18 parity); rows are
+    // built from the Krabbe-gated section bodies loaded above.
+    val shareText = entityComparisonText(categoryPlural(type), ents.map { it.name }, rows)
+    val exportBase = "omni-path-" + categoryPlural(type).replace(' ', '-') + "-comparison"
     val columns = ents.mapIndexed { i, e ->
         CmpColumn(e.id, e.name, e.subtitle.substringBefore(" — "), cmpColor(i)) { openEntity(e.id) }
     }
@@ -485,7 +504,16 @@ internal fun MainActivity.showEntityComparison() {
         "Compare ${ents.size} ${categoryPlural(type)}",
         "Same-category comparison. Long text is shortened here; tap a name to open the full page.",
         columns, rows,
-        listOf<Pair<String, () -> Unit>>("Share" to { share("Omni Path — Comparison", shareText) }),
+        // Same four flat detail-action chips, in the same order, as the
+        // organism and care-path comparisons (shared palette, no gradients,
+        // no new animation): Print/PDF, TXT, DOCX, Share — all consuming
+        // the one shareText above.
+        listOf<Pair<String, () -> Unit>>(
+            "Print / PDF" to { printPdf("Comparison of " + categoryPlural(type), shareText) },
+            "TXT" to { createFile("text/plain", "$exportBase.txt", shareText) },
+            "DOCX" to { createBinaryFile(DOCX_MIME, "$exportBase.docx", docxBytes(shareText)) },
+            "Share" to { share("Omni Path — Comparison", shareText) }
+        ),
         if (type == "CON") ::ageToggle else null
     )
     }
