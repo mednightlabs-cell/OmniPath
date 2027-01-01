@@ -506,8 +506,28 @@ class KnowledgeDb private constructor(private val db: SQLiteDatabase) : Knowledg
     }
 
     /** [spec] narrowed to its typo-fallback ids, or null when there are none. */
-    private fun fuzzySpec(spec: BrowseSpec, words: List<String>): BrowseSpec? {
-        val ids = fuzzySearchIds(words, searchTokenIndex)
+    private fun fuzzySpec(spec: BrowseSpec, words: List<String>): BrowseSpec? =
+        narrowToFuzzyIds(spec, fuzzySearchIds(words, searchTokenIndex))
+
+    /**
+     * [spec] narrowed to the typo-fallback ids its contextual counts
+     * (facetCounts/classCounts) should describe, or null when the counts
+     * stay exact: they fall back only when their own relaxed exact
+     * search found nothing, mirroring count() (see
+     * [typoCountsFallbackIds]).
+     */
+    private fun fuzzyCountsSpec(spec: BrowseSpec): BrowseSpec? {
+        if (spec.deep) return null
+        val words = normalize(spec.text).split(' ').filter { it.isNotEmpty() }
+            .take(MAX_QUERY_WORDS)
+        if (words.isEmpty()) return null
+        return narrowToFuzzyIds(
+            spec, typoCountsFallbackIds(words, countExact(spec), spec.deep, searchTokenIndex)
+        )
+    }
+
+    /** [spec] with its text replaced by the fuzzy [ids], or null when none survive. */
+    private fun narrowToFuzzyIds(spec: BrowseSpec, ids: List<String>): BrowseSpec? {
         if (ids.isEmpty()) return null
         val narrowed = if (spec.entityIds.isEmpty()) ids.toSet()
             else ids.filter { it in spec.entityIds }.toSet()
@@ -521,7 +541,20 @@ class KnowledgeDb private constructor(private val db: SQLiteDatabase) : Knowledg
      * Specialty/subspecialty counts read `v_facet_resolved`: those facets live in the overlay layer.
      */
     override fun facetCounts(spec: BrowseSpec, kind: String): Map<String, Int> {
-        val where = Where().also { addFilters(it, spec.copy(filters = spec.filters - kind)) }
+        val relaxed = spec.copy(filters = spec.filters - kind)
+        val exact = facetCountsExact(relaxed, kind)
+        if (exact.isNotEmpty()) return exact
+        // Typo query: the exact text matches nothing, so the counts would
+        // read zero and hide this filter kind even though browse() shows
+        // fuzzy results. Describe that fuzzy set instead (same relaxed
+        // spec, text replaced by the fallback ids).
+        val fuzzy = fuzzyCountsSpec(relaxed) ?: return exact
+        return facetCountsExact(fuzzy, kind)
+    }
+
+    /** [facetCounts] for one already-relaxed spec, exact text only. */
+    private fun facetCountsExact(spec: BrowseSpec, kind: String): Map<String, Int> {
+        val where = Where().also { addFilters(it, spec) }
         val facetTable = if (kind == "specialty" || kind == "subspecialty") "v_facet_resolved" else "facet"
         return query(
             "SELECT f.value, COUNT(DISTINCT e.id) FROM entity e JOIN $facetTable f ON f.entity_id = e.id AND f.kind = ? " +
@@ -770,7 +803,18 @@ class KnowledgeDb private constructor(private val db: SQLiteDatabase) : Knowledg
      * count query per class.
      */
     override fun classCounts(spec: BrowseSpec): Map<String, Int> {
-        val where = Where().also { addFilters(it, spec.copy(classId = null)) }
+        val relaxed = spec.copy(classId = null)
+        val exact = classCountsExact(relaxed)
+        if (exact.isNotEmpty()) return exact
+        // Typo query, as in facetCounts: describe browse()'s fuzzy
+        // result set instead of reading zero under the misspelling.
+        val fuzzy = fuzzyCountsSpec(relaxed) ?: return exact
+        return classCountsExact(fuzzy)
+    }
+
+    /** [classCounts] for one already-relaxed spec, exact text only. */
+    private fun classCountsExact(spec: BrowseSpec): Map<String, Int> {
+        val where = Where().also { addFilters(it, spec) }
         val counts = HashMap<String, Int>()
         query("SELECT e.id FROM entity e WHERE ${where.sql()}", where.args) { c -> str(c, 0) }
             .forEach { drugId ->
