@@ -103,6 +103,52 @@ class WeightDialTest {
     }
 
     @Test
+    fun typedGramsSeedTheDial() {
+        // 3500 g is 3.5 kg on the dial, so the first step moves from there
+        // instead of overwriting the typed weight with 0.1.
+        assertEquals(35, weightDialTenthsFromGrams(3500.0))
+        assertEquals(1, weightDialTenthsFromGrams(140.0))
+        assertEquals(0, weightDialTenthsFromGrams(null))
+        assertEquals(0, weightDialTenthsFromGrams(-500.0))
+        assertEquals(WEIGHT_DIAL_MAX_TENTHS, weightDialTenthsFromGrams(999000.0))
+
+        val up = WeightDialController(weightDialTenthsFromGrams(3500.0))
+        assertEquals(
+            36,
+            up.onRotation(WEIGHT_DIAL_DEGREES_PER_STEP, WEIGHT_DIAL_STEP_INTERVAL_MS)
+        )
+        val down = WeightDialController(weightDialTenthsFromGrams(3500.0))
+        assertEquals(
+            34,
+            down.onRotation(-WEIGHT_DIAL_DEGREES_PER_STEP, WEIGHT_DIAL_STEP_INTERVAL_MS)
+        )
+    }
+
+    @Test
+    fun dialForcedKgIsNotReconvertedByUnitListener() {
+        // The dial forced g -> kg with its own value already in the field:
+        // no conversion, or 3.6 kg would be treated as 3.6 g.
+        assertEquals(null, convertedWeightOnUnitChange(3.6, "g", "kg", dialForcedKg = true))
+        // A manual switch still re-expresses the typed number.
+        assertEquals(3.5, convertedWeightOnUnitChange(3500.0, "g", "kg", dialForcedKg = false))
+        assertEquals(3500.0, convertedWeightOnUnitChange(3.5, "kg", "g", dialForcedKg = false))
+        assertEquals(null, convertedWeightOnUnitChange(null, "g", "kg", dialForcedKg = false))
+    }
+
+    @Test
+    fun syncingSameTenthDropsPendingDrain() {
+        val dial = WeightDialController(initialTenths = 35)
+        // One step releases to 3.6, another whole step is still waiting.
+        assertEquals(36, dial.onRotation(2 * WEIGHT_DIAL_DEGREES_PER_STEP, 0L))
+        assertTrue(dial.hasPendingStep)
+        // Typing the same 3.6 syncs the dial and must drop the waiting
+        // step, not let the drain overwrite the typed value afterwards.
+        dial.setTenths(36)
+        assertFalse(dial.hasPendingStep)
+        assertEquals(36, dial.poll(10_000L))
+    }
+
+    @Test
     fun standardNumberText() {
         assertEquals("0.0", weightDialText(0))
         assertEquals("0.9", weightDialText(9))

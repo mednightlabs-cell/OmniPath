@@ -168,20 +168,37 @@ internal fun MainActivity.fillDoseTool(body: LinearLayout) {
     // Weight dial (Ahmed note): turning moves the standard weight number in
     // 0.1 kg steps at a steady controlled rate, no flicker at 0.0. The typed
     // field above stays the source of truth and the two stay in sync.
+    // Guards for the dial/field/unit sync: the dial forcing the selector
+    // back to kg must not make the unit listener re-convert the dial value,
+    // and text the dial itself writes must not be treated as typing (which
+    // would drop the dial's waiting rotation mid-drain).
+    var dialForcingKg = false
+    var settingWeightFromDial = false
     val weightDial = weightDialView { tenths ->
-        if (weightUnit.selectedItem?.toString() != "kg") weightUnit.setSelection(0)
+        if (weightUnit.selectedItem?.toString() != "kg") {
+            dialForcingKg = true
+            weightUnit.setSelection(0)
+        }
         val text = weightDialText(tenths)
         if (weight.text.toString() != text) {
+            settingWeightFromDial = true
             weight.setText(text)
+            settingWeightFromDial = false
             weight.setSelection(text.length)
         }
     }
     weight.addTextChangedListener(SimpleTextWatcher { text ->
+        if (settingWeightFromDial) return@SimpleTextWatcher
         val typed = text.toString()
         when {
             typed.isBlank() -> weightDial.setTenths(0)
-            weightUnit.selectedItem?.toString() == "kg" &&
-                typed != weightDialText(weightDial.tenths) ->
+            // Seed from either unit, so the first dial step moves from the
+            // typed weight (3500 g -> 3.5 kg) instead of overwriting it.
+            // Sync even when the typed value matches the dial, so typing
+            // drops any pending drain rather than being overwritten by it.
+            weightUnit.selectedItem?.toString() == "g" ->
+                typed.toDoubleOrNull()?.let { weightDial.setTenths(weightDialTenthsFromGrams(it)) }
+            else ->
                 typed.toDoubleOrNull()?.let { weightDial.setTenths(weightDialTenthsFromKg(it)) }
         }
     })
@@ -1055,9 +1072,16 @@ internal fun MainActivity.fillDoseTool(body: LinearLayout) {
     weightUnit.onItemSelectedListener = object : android.widget.AdapterView.OnItemSelectedListener {
         override fun onItemSelected(parent: android.widget.AdapterView<*>?, view: View?, position: Int, id: Long) {
             val sel = weightUnit.selectedItem?.toString() ?: return
-            if (sel == lastWeightUnit) return
+            if (sel == lastWeightUnit) {
+                dialForcingKg = false
+                return
+            }
             val v = weight.text.toString().toDoubleOrNull()
-            val converted = v?.let { convertMeasuredUnit(it, lastWeightUnit, sel) }
+            // If the dial forced this switch to kg, the field already holds
+            // the dial's kilogram value; converting it as grams would
+            // corrupt it, so leave the text and only track the unit.
+            val converted = convertedWeightOnUnitChange(v, lastWeightUnit, sel, dialForcingKg)
+            dialForcingKg = false
             lastWeightUnit = sel
             if (converted != null) {
                 settingText = true

@@ -51,6 +51,30 @@ internal fun weightDialTenthsFromKg(kg: Double?): Int =
     else (kg * 10).roundToInt().coerceIn(0, WEIGHT_DIAL_MAX_TENTHS)
 
 /**
+ * Dial value for a typed gram weight, snapped to the nearest 0.1 kg, so a
+ * weight typed in grams (e.g. 3500 g) seeds the dial at 3.5 kg and the first
+ * dial step moves from there instead of overwriting it.
+ */
+internal fun weightDialTenthsFromGrams(grams: Double?): Int =
+    if (grams == null || grams.isNaN() || grams.isInfinite()) 0
+    else (grams / 100).roundToInt().coerceIn(0, WEIGHT_DIAL_MAX_TENTHS)
+
+/**
+ * Weight text to show after the kg/g selector changes, or null to leave the
+ * field as it is. When the dial itself forced the selector back to kg, the
+ * field already holds the dial's kilogram value, so converting it again
+ * (treating it as grams) would corrupt it — that change is not converted.
+ * A manual unit switch still re-expresses the typed number.
+ */
+internal fun convertedWeightOnUnitChange(
+    value: Double?,
+    fromUnit: String,
+    toUnit: String,
+    dialForcedKg: Boolean
+): Double? =
+    if (dialForcedKg) null else value?.let { convertMeasuredUnit(it, fromUnit, toUnit) }
+
+/**
  * Pure turn-to-value logic for the weight dial, kept free of Android views so
  * the step sequence and the rate behaviour are unit-testable.
  *
@@ -181,10 +205,15 @@ internal class WeightDialView(
 
     /** Sync from the typed field without firing the change callback. */
     fun setTenths(value: Int) {
-        if (controller.tenths == value) return
+        // Always reach the controller, even for the same value: a typed
+        // weight must drop any waiting rotation, or a pending drain could
+        // overwrite the value just typed. Only the redraw is skipped.
+        val changed = controller.tenths != value
         controller.setTenths(value)
-        updateDescription()
-        invalidate()
+        if (changed) {
+            updateDescription()
+            invalidate()
+        }
     }
 
     override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
