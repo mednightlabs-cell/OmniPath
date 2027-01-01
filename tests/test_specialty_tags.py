@@ -44,6 +44,7 @@ V60_SYSTEMS = V59_SYSTEMS | {
     # system (haematuria primary). The other four are facet-only live
     # branches with systems [] until their part-b records land.
     'paediatric-nephrology',
+    'oncology',  # Branch 5 flip 2027-01-02 (Yamamoto)
 }
 
 
@@ -180,7 +181,8 @@ class TaxonomyValidationTests(unittest.TestCase):
         # 5 more promoted 2026-12-28 (Gotei 13 seq 1578): paediatric-
         # neurology, paediatric-nephrology, child-psychiatry,
         # cardiothoracic-surgery, clinical-genetics.
-        self.assertEqual(len(tax['missing_subspecialties']), 2)
+        # 1 more promoted by Branch 5 (2027-01-02): oncology.
+        self.assertEqual(len(tax['missing_subspecialties']), 1)
         for m in tax['missing_subspecialties']:
             self.assertEqual(m['status'], 'to-build')
 

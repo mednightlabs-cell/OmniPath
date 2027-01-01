@@ -138,7 +138,7 @@ class TestPartBData(unittest.TestCase):
     def test_500_files_all_validate(self):
         docs = part_b_docs()
         # 500 + Branch 3's 10 paediatric-nephrology entries (PR #25).
-        self.assertEqual(len(docs), 566)  # + Branch 6 12
+        self.assertEqual(len(docs), 577)  # + Branch 5 11
         problems = st.validate_blocks({eid: doc.get('blocks', [])
                                        for eid, doc in docs.items()})
         self.assertEqual(problems, [])
@@ -223,7 +223,7 @@ class TestCrossLinkResolution(unittest.TestCase):
             for t in doc.get('cross_links') or []:
                 if not t.startswith('CON:'):
                     targets.add(t)
-        self.assertEqual(len(targets), 199)  # + neuro15 stroke cross-link (Branch 2)
+        self.assertEqual(len(targets), 204)  # + 5 new record-id targets from Branch 5 retargets (CNS35 already targeted)
         for t in sorted(targets):
             self.assertEqual(len(record_ids.get(t, [])), 1, t)
             self.assertEqual(len({p for p, _f in record_ids[t]}), 1, t)
@@ -251,10 +251,10 @@ class TestCrossLinkResolution(unittest.TestCase):
                         to_old += 1
                 else:
                     rec += 1
-        self.assertEqual(total, 1410)
-        self.assertEqual(to_pb, 972)
-        self.assertEqual(to_old, 10)
-        self.assertEqual(rec, 428)
+        self.assertEqual(total, 1430)
+        self.assertEqual(to_pb, 977)
+        self.assertEqual(to_old, 19)
+        self.assertEqual(rec, 434)
 
 
 class TestCarepathConversion(unittest.TestCase):
@@ -462,8 +462,8 @@ class TestAttrsStorage(unittest.TestCase):
             d.execute('INSERT INTO k_entity VALUES (?, ?, ?)',
                       (eid, system, '{}'))
         rep = st.import_v60_blocks(d, 1, TAXONOMY)
-        # All 566 part-b wire, POI fold included; zero skips.
-        self.assertEqual(rep['entities_with_blocks'], 566)
+        # All 577 part-b wire, POI fold included; zero skips.
+        self.assertEqual(rep['entities_with_blocks'], 577)
         self.assertEqual(rep['skipped'], [])
         self.assertEqual(rep['problems'], [])
         row = d.execute("SELECT attrs FROM k_entity WHERE entity_id = "
@@ -478,12 +478,12 @@ class TestAttrsStorage(unittest.TestCase):
         row2 = d.execute("SELECT attrs FROM k_entity WHERE entity_id = "
                          "'CON:antenatal-care'").fetchone()[0]
         self.assertEqual(row, row2)
-        self.assertEqual(rep2['entities_with_blocks'], 566)
+        self.assertEqual(rep2['entities_with_blocks'], 577)
         # validate_blocks_in_db gates the stored blocks.
         d.execute('CREATE TABLE k_field_registry(a TEXT, b TEXT, c TEXT, '
                   'd TEXT, e INT)')
         blocks = st.validate_blocks_in_db(d)
-        self.assertEqual(blocks['entities_with_blocks'], 566)
+        self.assertEqual(blocks['entities_with_blocks'], 577)
         self.assertEqual(blocks['problems'], [])
 
     def test_obstetrics_gate_counts_v60(self):
@@ -541,9 +541,18 @@ class TestPhase3CrossLinkRewrite(unittest.TestCase):
         # Branch 7 added held myasthenia-gravis targets; Branch 8 lands
         # Loeys-Dietz (closing that held target) and links it to the old
         # catalogue CON:thoracic-aortic-aneurysm.
+        # Branch 5 adds 6 held oncology staged targets: the new records link
+        # them in CON: form, which resolves directly to catalogue entities
+        # (their part-b records are not built yet).
         self.assertEqual(slugs, ['CON:abdominal-aortic-aneurysm',
+                                 'CON:anaplastic-large-cell-lymphoma',
                                  'CON:aortic-dissection',
+                                 'CON:carcinoid-tumor',
+                                 'CON:diffuse-large-b-cell-lymphoma',
+                                 'CON:glioblastoma',
                                  'CON:juvenile-myasthenia-gravis',
+                                 'CON:malignant-spinal-cord-compression',
+                                 'CON:metastatic-carcinoma',
                                  'CON:myasthenia-gravis',
                                  'CON:patent-ductus-arteriosus',
                                  'CON:thoracic-aortic-aneurysm'])

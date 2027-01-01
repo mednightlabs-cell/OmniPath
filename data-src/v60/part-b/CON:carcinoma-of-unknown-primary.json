@@ -1,0 +1,97 @@
+{
+  "id": "CON:carcinoma-of-unknown-primary",
+  "version": 1,
+  "specialties": [
+    "internal-medicine"
+  ],
+  "subspecialty": "oncology",
+  "age_group": "adult",
+  "blocks": [
+    {
+      "block_id": "definition",
+      "type": "definition",
+      "scope": "core",
+      "body": "A biopsy-proven cancer whose site of origin stays unidentified after pathology and imaging work-up.",
+      "sources": [
+        "NCI PDQ, Cancer of unknown primary treatment (health professional) — https://www.cancer.gov/types/unknown-primary/hp/unknown-primary-treatment-pdq"
+      ],
+      "review": "needs-review",
+      "updated": "2027-01-01"
+    },
+    {
+      "block_id": "aetiology",
+      "type": "aetiology",
+      "scope": "core",
+      "body": "Histology is usually adenocarcinoma, or else poorly differentiated; the origin is not always found even after death.",
+      "sources": [
+        "NCI PDQ, Cancer of unknown primary treatment (health professional) — https://www.cancer.gov/types/unknown-primary/hp/unknown-primary-treatment-pdq"
+      ],
+      "review": "needs-review",
+      "updated": "2027-01-01"
+    },
+    {
+      "block_id": "clinical-features",
+      "type": "clinical-features",
+      "scope": "core",
+      "body": "It shows itself through metastases, so features depend on where they are.",
+      "sources": [
+        "NCI PDQ, Cancer of unknown primary treatment (health professional) — https://www.cancer.gov/types/unknown-primary/hp/unknown-primary-treatment-pdq",
+        "NICE CG104, Metastatic malignant disease of unknown primary origin in adults — https://www.nice.org.uk/guidance/cg104/chapter/recommendations"
+      ],
+      "review": "needs-review",
+      "updated": "2027-01-01"
+    },
+    {
+      "block_id": "investigations",
+      "type": "investigations",
+      "scope": "core",
+      "body": "Guided by symptoms: full examination, blood and urine tests, chest X-ray, CT from chest through pelvis, and biopsy with immunohistochemistry.\nUse myeloma screen, tumour markers and endoscopy selectively, not routinely.",
+      "sources": [
+        "NICE CG104, Metastatic malignant disease of unknown primary origin in adults — https://www.nice.org.uk/guidance/cg104/chapter/recommendations"
+      ],
+      "review": "needs-review",
+      "updated": "2027-01-01"
+    },
+    {
+      "block_id": "treatment",
+      "type": "treatment",
+      "scope": "core",
+      "body": "A dedicated CUP team should manage care. Favourable patterns, such as limited disease or squamous neck nodes, are treated like the likely primary.\nFor others, options are treatment directed by molecular findings, immunotherapy or chemotherapy.",
+      "sources": [
+        "NICE CG104, Metastatic malignant disease of unknown primary origin in adults — https://www.nice.org.uk/guidance/cg104/chapter/recommendations",
+        "NCI PDQ, Cancer of unknown primary treatment (health professional) — https://www.cancer.gov/types/unknown-primary/hp/unknown-primary-treatment-pdq"
+      ],
+      "review": "needs-review",
+      "updated": "2027-01-01"
+    },
+    {
+      "block_id": "red-flags",
+      "type": "red-flags",
+      "scope": "core",
+      "body": "Refer outpatients by the rapid cancer pathway at once; inpatients need CUP team assessment no later than the following working day.",
+      "sources": [
+        "NICE CG104, Metastatic malignant disease of unknown primary origin in adults — https://www.nice.org.uk/guidance/cg104/chapter/recommendations"
+      ],
+      "review": "needs-review",
+      "updated": "2027-01-01"
+    },
+    {
+      "block_id": "follow-up",
+      "type": "follow-up",
+      "scope": "core",
+      "body": "A key worker or CUP nurse should be assigned to every patient. No surveillance schedule has been tested in trials.",
+      "sources": [
+        "NICE CG104, Metastatic malignant disease of unknown primary origin in adults — https://www.nice.org.uk/guidance/cg104/chapter/recommendations",
+        "NCI PDQ, Cancer of unknown primary treatment (health professional) — https://www.cancer.gov/types/unknown-primary/hp/unknown-primary-treatment-pdq"
+      ],
+      "review": "needs-review",
+      "updated": "2027-01-01"
+    }
+  ],
+  "cross_links": [
+    "CON:metastatic-carcinoma"
+  ],
+  "draft_notes": [
+    "CG104 was published in 2010; check for later local guidance."
+  ]
+}

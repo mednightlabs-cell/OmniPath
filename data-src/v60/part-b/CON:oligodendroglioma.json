@@ -1,0 +1,99 @@
+{
+  "id": "CON:oligodendroglioma",
+  "version": 1,
+  "specialties": [
+    "internal-medicine"
+  ],
+  "subspecialty": "oncology",
+  "age_group": "adult",
+  "blocks": [
+    {
+      "block_id": "definition",
+      "type": "definition",
+      "scope": "core",
+      "body": "A primary glioma that infiltrates diffusely, favouring the frontal lobes, and classified today by genes plus microscopy.",
+      "sources": [
+        "StatPearls, Oligodendroglioma — https://www.ncbi.nlm.nih.gov/books/NBK559184/"
+      ],
+      "review": "needs-review",
+      "updated": "2027-01-01"
+    },
+    {
+      "block_id": "aetiology",
+      "type": "aetiology",
+      "scope": "core",
+      "body": "Its molecular signature is an IDH1 or 2 mutation together with codeletion of 1p and 19q.\nNo environmental cause is firmly established.",
+      "sources": [
+        "StatPearls, Oligodendroglioma — https://www.ncbi.nlm.nih.gov/books/NBK559184/",
+        "NICE NG99, Brain tumours (primary) and brain metastases in over 16s — https://www.nice.org.uk/guidance/ng99/chapter/recommendations"
+      ],
+      "review": "needs-review",
+      "updated": "2027-01-01"
+    },
+    {
+      "block_id": "clinical-features",
+      "type": "clinical-features",
+      "scope": "core",
+      "body": "Seizures are a hallmark; headache and focal neurological deficits also occur.",
+      "sources": [
+        "StatPearls, Oligodendroglioma — https://www.ncbi.nlm.nih.gov/books/NBK559184/"
+      ],
+      "review": "needs-review",
+      "updated": "2027-01-01"
+    },
+    {
+      "block_id": "investigations",
+      "type": "investigations",
+      "scope": "core",
+      "body": "MRI defines the extent; testing tumour tissue for IDH and the 1p/19q loss separates it from astrocytoma.",
+      "sources": [
+        "StatPearls, Oligodendroglioma — https://www.ncbi.nlm.nih.gov/books/NBK559184/",
+        "NICE NG99, Brain tumours (primary) and brain metastases in over 16s — https://www.nice.org.uk/guidance/ng99/chapter/recommendations"
+      ],
+      "review": "needs-review",
+      "updated": "2027-01-01"
+    },
+    {
+      "block_id": "treatment",
+      "type": "treatment",
+      "scope": "core",
+      "body": "Maximal safe removal is the first treatment, sparing eloquent cortex.\nRadiotherapy and chemotherapy are the other treatments; for grade 3 codeleted tumours NICE has the patient agree the order of radiotherapy and PCV chemotherapy.",
+      "sources": [
+        "StatPearls, Oligodendroglioma — https://www.ncbi.nlm.nih.gov/books/NBK559184/",
+        "NICE NG99, Brain tumours (primary) and brain metastases in over 16s — https://www.nice.org.uk/guidance/ng99/chapter/recommendations"
+      ],
+      "review": "needs-review",
+      "updated": "2027-01-01"
+    },
+    {
+      "block_id": "red-flags",
+      "type": "red-flags",
+      "scope": "core",
+      "body": "For partly removed low-grade tumours under observation, growth or suspected higher-grade change is a reason for further surgery.",
+      "sources": [
+        "StatPearls, Oligodendroglioma — https://www.ncbi.nlm.nih.gov/books/NBK559184/"
+      ],
+      "review": "needs-review",
+      "updated": "2027-01-01"
+    },
+    {
+      "block_id": "follow-up",
+      "type": "follow-up",
+      "scope": "core",
+      "body": "Follow-up is regular, with clinical review and imaging; how often depends on individual factors set out in NICE guidance.\nLate treatment effects include cognitive problems, gait disturbance and radiation necrosis.",
+      "sources": [
+        "StatPearls, Oligodendroglioma — https://www.ncbi.nlm.nih.gov/books/NBK559184/",
+        "NICE NG99, Brain tumours (primary) and brain metastases in over 16s — https://www.nice.org.uk/guidance/ng99/chapter/recommendations"
+      ],
+      "review": "needs-review",
+      "updated": "2027-01-01"
+    }
+  ],
+  "cross_links": [
+    "CNS35",
+    "CON:glioblastoma"
+  ],
+  "draft_notes": [
+    "WHO grading language in StatPearls predates the 2021 classification (no \"anaplastic\" term there); reviewer to check."
+  ]
+}

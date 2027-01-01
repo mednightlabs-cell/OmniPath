@@ -50,7 +50,6 @@ FROZEN_OBSTETRICS = [
 # paediatric-nephrology, paediatric-neurology, cardiothoracic-surgery,
 # child-psychiatry.
 EXPECTED_TO_BUILD = {
-    'oncology': 'internal-medicine',
     'general-surgery': 'surgery',
 }
 
@@ -63,7 +62,7 @@ EXPECTED_TO_BUILD = {
 # On the paediatric-emergency branch build (4,622 conditions) the branch is
 # live at 176 = 165 + 11 new part-b entries, and the other 7 keep these counts.
 SPLIT_TO_BUILD_COUNTS = {
-    'oncology': 145, 'clinical-genetics': 37, 'paediatric-nephrology': 72,  # 61 + haematuria at the live flip + 10 Branch 3 entries (PR #25)
+    'clinical-genetics': 37, 'paediatric-nephrology': 72,  # 61 + haematuria at the live flip + 10 Branch 3 entries (PR #25)
     'paediatric-neurology': 114, 'paediatric-emergency': 165,
     'general-surgery': 53, 'cardiothoracic-surgery': 37,
     'child-psychiatry': 62,
@@ -72,6 +71,19 @@ SPLIT_TO_BUILD_COUNTS = {
 # The paediatric-emergency branch build (4,622 conditions): the live branch
 # carries 176 topics and the 11 new part-b entry ids below (10 primary +
 # haematuria, primary paediatric-nephrology, second paediatric-emergency).
+# The Branch 5 build (4,699 conditions): the live oncology branch carries
+# 156 topics = 145 staged entities carried over from missing_subspecialties
+# + the 11 new part-b entries below.
+ONCOLOGY_LIVE_COUNT = 156
+ONCOLOGY_NEW_IDS = [
+    'CON:acute-promyelocytic-leukaemia', 'CON:anal-cancer',
+    'CON:bone-metastases', 'CON:brain-metastases',
+    'CON:carcinoma-of-unknown-primary', 'CON:liver-metastases',
+    'CON:neuroendocrine-tumours', 'CON:oligodendroglioma',
+    'CON:peripheral-t-cell-lymphoma', 'CON:primary-cns-lymphoma',
+    'CON:salivary-gland-tumours',
+]
+
 PAEDIATRIC_EMERGENCY_LIVE_COUNT = 176
 PAEDIATRIC_EMERGENCY_NEW_IDS = [
     'CON:foreign-body-ingestion', 'CON:clonidine-poisoning',
@@ -141,10 +153,11 @@ class TestTaxonomyShape(unittest.TestCase):
                 self.assertNotIn(system, seen_systems,
                                  'system %s mapped twice' % system)
                 seen_systems[system] = sub_id
-        # 44 systems: the 22 old ones plus one per v60 subspecialty, plus
-        # paediatric-emergency (2026-12-20 flip) and paediatric-nephrology
-        # (2026-12-28 flip; the other four seq-1578 branches are facet-only).
-        self.assertEqual(len(seen_systems) + 1, 48)  # +1 for emergency
+        # 45 systems: the 22 old ones plus one per v60 subspecialty, plus
+        # paediatric-emergency (2026-12-20 flip), paediatric-nephrology
+        # (2026-12-28 flip; the other four seq-1578 branches are facet-only)
+        # and oncology (Branch 5 flip 2027-01-02).
+        self.assertEqual(len(seen_systems) + 1, 49)  # +1 for emergency
 
     def test_to_build_branches(self):
         tax = load_taxonomy()
@@ -210,8 +223,10 @@ class TestExploreQueries(unittest.TestCase):
         cls.branch24 = cls.con_total == 4676  # Branch 2 on Branch 4 main (PR #22 update)
         # The Branch 6 build has 4,688 (4,676 + 12 general-surgery entries).
         cls.branch6 = cls.con_total == 4688
-        cls.branch = cls.con_total in (4622, 4632, 4643, 4654, 4664, 4666, 4676, 4688)
-        assert cls.con_total in (3001, 3489, 4611, 4622, 4632, 4643, 4654, 4664, 4666, 4676, 4688), 'unexpected condition total %d' % cls.con_total
+        # The Branch 5 build has 4,699 (4,688 + 11 oncology entries).
+        cls.branch5 = cls.con_total == 4699
+        cls.branch = cls.con_total in (4622, 4632, 4643, 4654, 4664, 4666, 4676, 4688, 4699)
+        assert cls.con_total in (3001, 3489, 4611, 4622, 4632, 4643, 4654, 4664, 4666, 4676, 4688, 4699), 'unexpected condition total %d' % cls.con_total
 
     @classmethod
     def tearDownClass(cls):
@@ -243,8 +258,10 @@ class TestExploreQueries(unittest.TestCase):
             # 1,672 -> 1,683. No shared group post-split.
             # Branch 3 build: 10 more paediatric-only entries (1,683 -> 1,693).
             # Branch 6 build: 12 more paediatric-only entries (1,737 -> 1,749).
-            self.assertEqual(counts, {'adult-only': 2939,
-                                      'paediatric-only': 1749 if self.branch6 else 1737 if self.branch24 else 1727 if self.branch2 else 1725 if self.branch4 else 1715 if self.branch8 else 1704 if self.branch7 else 1693 if self.branch3 else 1683,
+            # Branch 5 build: 11 more adult-only entries (2,939 -> 2,950);
+            # paediatric-only unchanged at 1,749.
+            self.assertEqual(counts, {'adult-only': 2950 if self.branch5 else 2939,
+                                      'paediatric-only': 1749 if (self.branch6 or self.branch5) else 1737 if self.branch24 else 1727 if self.branch2 else 1725 if self.branch4 else 1715 if self.branch8 else 1704 if self.branch7 else 1693 if self.branch3 else 1683,
                                       'shared': 0})
         elif self.split:
             # No shared group post-split: 2,939 adult-only + 1,672 paediatric-only.
@@ -291,13 +308,15 @@ class TestExploreQueries(unittest.TestCase):
             # Branch build (4,622 conditions): Paediatrics grows by the 11
             # new entries (all paediatric-only, O3 tag); every other
             # specialty is unchanged from the split build.
-            self.assertEqual(dict(rows), {'cross-cutting': 692 if (self.branch4 or self.branch24 or self.branch6) else 682,
-                                          'internal-medicine': 2726 if (self.branch8 or self.branch2 or self.branch4 or self.branch24 or self.branch6) else 2715,
+            # Branch 5 build: +11 internal-medicine entries (2,726 -> 2,737);
+            # every other specialty unchanged from the Branch 6 build.
+            self.assertEqual(dict(rows), {'cross-cutting': 692 if (self.branch4 or self.branch24 or self.branch6 or self.branch5) else 682,
+                                          'internal-medicine': 2737 if self.branch5 else 2726 if (self.branch8 or self.branch2 or self.branch4 or self.branch24 or self.branch6) else 2715,
                                           'obstetrics-gynaecology': 321,
                                           # Branch 3 build: +10 paediatric entries (1,702 -> 1,712).
                                           # Branch 6 build: +12 paediatric entries (1,756 -> 1,768) and +12 surgery entries (1,212 -> 1,224).
-                                          'paediatrics': 1768 if self.branch6 else 1756 if self.branch24 else 1746 if self.branch2 else 1744 if self.branch4 else 1734 if self.branch8 else 1723 if self.branch7 else 1712 if self.branch3 else 1702,
-                                          'surgery': 1224 if self.branch6 else 1212 if (self.branch7 or self.branch8 or self.branch2 or self.branch4 or self.branch24) else 1201})
+                                          'paediatrics': 1768 if (self.branch6 or self.branch5) else 1756 if self.branch24 else 1746 if self.branch2 else 1744 if self.branch4 else 1734 if self.branch8 else 1723 if self.branch7 else 1712 if self.branch3 else 1702,
+                                          'surgery': 1224 if (self.branch6 or self.branch5) else 1212 if (self.branch7 or self.branch8 or self.branch2 or self.branch4 or self.branch24) else 1201})
         elif self.split:
             # Split build (4,611 conditions): twins inherit their system's
             # specialty, so every specialty grows; Paediatrics carries all
@@ -388,6 +407,20 @@ class TestExploreQueries(unittest.TestCase):
                              'live paediatric-emergency has %d topics, expected %d'
                              % (live_n, PAEDIATRIC_EMERGENCY_LIVE_COUNT))
             for eid in PAEDIATRIC_EMERGENCY_NEW_IDS:
+                row = db.execute(
+                    "SELECT COUNT(*) FROM entity WHERE type = 'CON' AND id = ?",
+                    (eid,)).fetchone()[0]
+                self.assertEqual(row, 1, 'new entry %s missing from the DB' % eid)
+        if self.branch5:
+            # Branch 5 (2027-01-02): oncology is live at 156 topics (145
+            # staged + 11 new part-b entries), all 11 new entries present.
+            oncology_n = db.execute(
+                "SELECT COUNT(*) FROM v_facet_resolved "
+                "WHERE kind = 'subspecialty' AND value = 'oncology'").fetchone()[0]
+            self.assertEqual(oncology_n, ONCOLOGY_LIVE_COUNT,
+                             'live oncology has %d topics, expected %d'
+                             % (oncology_n, ONCOLOGY_LIVE_COUNT))
+            for eid in ONCOLOGY_NEW_IDS:
                 row = db.execute(
                     "SELECT COUNT(*) FROM entity WHERE type = 'CON' AND id = ?",
                     (eid,)).fetchone()[0]
