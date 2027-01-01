@@ -88,3 +88,55 @@ none of the 11 is in the 145 staged oncology entities.
    the branch, the new head needs a fresh CI run and a re-check of
    the exact head; the 11 records are unaffected either way. This
    does not block the records, taxonomy, or counts above.
+
+## Addendum 2027-01-02 — cross-link count condition CLEARED (seq 2217 explanation verified)
+
+Yamamoto's reconciliation (Gotei 13 seq 2217) is proven against the
+build/test counting code and the data on the exact head
+`73b4b5aff018f2935ee5546134a83902f2743683` (main still
+`8789c129a83830a3660e4b040e3ff9f70da0d9b9` at this check). Condition 6
+is cleared; no file change on the Branch 5 branch is needed, so no new
+head, CI run, or re-check is triggered by this condition. Merge remains
+Yamamoto's, on this exact head, needs-review only.
+
+- Test basis (raw entries): `tests/test_v60_integration.py`
+  `test_con_targets_count` (line 231) iterates each part-b doc once and
+  counts raw `cross_links` array entries: 1,430 = 977 to part-b ids +
+  19 to old-catalogue CON ids + 434 record ids (assertions lines
+  254-257). Independently recounted from all 577 part-b docs at
+  `73b4b5af`: exactly 1,430 / 977 / 19 / 434.
+- Build basis (wired MENTIONS edges): `tools/build_knowledge.py`
+  `load_v60_part_b` second pass (lines 508-537, unchanged by this
+  branch) links a shared doc from BOTH twins (`linkers` lines 515-517)
+  and increments `cross_links.total` per wired edge (line 520),
+  `resolved_con` when the target is in ENT (line 528), else
+  `resolved_record` (line 530), wiring each as a MENTIONS edge
+  (line 527).
+- The +22: exactly 11 part-b docs have `age_group: shared` at this
+  head; 8 of them carry cross_links, totalling 22 links, all CON
+  targets, all resolving to part-b docs, 0 record ids. The second-twin
+  wiring therefore adds exactly 22 CON edges and no record edges:
+  1,452 = 1,430 + 22; resolved CON 1,018 = 996 raw CON (977 + 19) + 22;
+  resolved record 434 on both bases. This matches the map doc exactly.
+- Pre-existing, not Branch 5: the same 11 shared docs (identical
+  age_group/cross_links) exist on main `8789c129`, where the same
+  recount gives raw 1,410 = 972 + 10 + 428 and build basis
+  1,432 = 1,004 CON + 428 record. Branch 5's 11 new adult docs add
+  exactly 20 links (5 part-b CON + 9 staged-catalogue CON + 6 record),
+  taking 1,432 to 1,452. No shared doc was added or modified by the
+  branch (19-file diff).
+- Zero unresolved on both bases: the 22 extra edges target part-b
+  docs, so they resolve exactly as their raw entries do; the 6 new
+  staged-catalogue CON targets are in the taxonomy's 145-entity
+  oncology list and the other held CON slugs resolve directly to
+  catalogue entities (`test_only_held_slugs_remain`); record-id
+  targets each map to exactly one source record
+  (`test_record_id_targets_resolve_to_single_entities`). Map totals
+  reconcile as resolved 1,018 + 434 = 1,452 total, i.e. 0 unresolved,
+  and CI `verify` (run 53217570651) is green on the exact head,
+  running build_knowledge, build_v11, verify_release, and the unit
+  tests.
+
+Remaining conditions 1-5 stand unchanged (needs-review only, merge
+through Yamamoto on this exact head, HEME60/CNS35 accepted at
+needs-review, thin blocks as-is, thymoma cross-link only).
