@@ -84,6 +84,10 @@ internal fun fuzzySearchIds(
     cap: Int = MAX_FUZZY_RESULTS
 ): List<String> {
     if (words.isEmpty() || words.size > MAX_FUZZY_WORDS) return emptyList()
+    // A single word that is already a name/alias token is an exact query,
+    // never a typo: "prednisone" must not fuzzy-surface prednisolone
+    // (distance 2) if filters happened to hide the exact hit.
+    if (words.size == 1 && words[0] in tokenIndex) return emptyList()
     // Per word: entity id -> best distance for that word.
     var combined: Map<String, Pair<Int, Int>>? = null // id -> (total, worst)
     for (word in words) {

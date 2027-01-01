@@ -93,6 +93,10 @@ def fuzzy_search_ids(words, token_index, cap=MAX_FUZZY_RESULTS):
     """Mirror of SearchTypo.fuzzySearchIds."""
     if not words or len(words) > MAX_FUZZY_WORDS:
         return []
+    # Single exact-vocabulary word is an exact query, never a typo
+    # ("prednisone" must not fuzzy-surface prednisolone, distance 2).
+    if len(words) == 1 and words[0] in token_index:
+        return []
     combined = None
     for word in words:
         threshold = typo_threshold(len(word))
