@@ -4,7 +4,7 @@
 - Head: `49850d04d7f242349300ffaad067c061b829065b` (1 commit ahead of main `ec5e8844`, 0 behind)
 - Files: `data-src/v60/reciprocal-cross-refs.json` (new, +37), `data-src/v60/part-b/CON:thymoma.json` (draft note only, +1/−1), `tools/specialty_tags.py` (+14/−8), `tests/test_v60_integration.py` (+13/−4)
 - CI on exact head: Android CI push `verify` completed / success (run 53120361966), Quick Check success (53120370963); the duplicate PR-triggered Android CI run 53120370958 was still in progress at QA time
-- Verdict: **PASS** — merge cleared for Yamamoto once the PR CI run on the same head is green, needs-review landing only. This is not a clinical PASS; no content was verified or promoted.
+- Verdict: **PASS on QA, merge HOLD** — draft branch only until Ahmed confirms this lane (Yamamoto seq 2064, Unohana seq 2065); after that confirmation, merge through Yamamoto once the PR CI run on the same head is green, needs-review landing only. This is not a clinical PASS; no content was verified or promoted.
 
 ## Checked
 
