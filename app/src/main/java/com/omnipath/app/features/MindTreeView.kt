@@ -7,6 +7,7 @@ import com.omnipath.app.ui.*
 import com.omnipath.app.features.presentation.PathwayLayout
 import com.omnipath.app.features.presentation.PathwayPresentationEngine
 
+import android.app.AlertDialog
 import android.content.Context
 import android.graphics.Canvas
 import android.graphics.Color
@@ -23,6 +24,7 @@ import android.graphics.RectF
 import android.graphics.Typeface
 import android.graphics.drawable.Drawable
 import android.graphics.drawable.GradientDrawable
+import android.text.InputType
 import android.text.method.LinkMovementMethod
 import android.view.Gravity
 import android.view.MotionEvent
@@ -30,6 +32,7 @@ import android.view.ScaleGestureDetector
 import android.view.View
 import android.view.ViewGroup
 import android.view.ViewTreeObserver
+import android.widget.EditText
 import android.widget.FrameLayout
 import android.widget.PopupMenu
 import android.widget.ProgressBar
@@ -793,6 +796,12 @@ internal fun MainActivity.renderMindTree(
     // Signature covers the stage's open keys plus density/theme inputs that
     // change cell size or colour; geometry (MtBlock) is cached with the view.
     val stageCache = HashMap<Int, Triple<String, View, MtBlock>>()
+    // Task 23 find-in-map: highlighted node key + last-built cell view per key.
+    // The registry is not cleared on rebuild: cached stages keep their views,
+    // and a jump forces its stage to rebuild (highlight is in the signature),
+    // so the target view registered here is the attached one.
+    var highlightKey: String? = null
+    val cellViews = HashMap<String, View>()
     var rootCache: Pair<String, Triple<View, View, View>>? = null
     fun subtreeKeys(ref: MtNodeRef): List<String> =
         listOf(ref.key) + ref.daughters.flatMap { subtreeKeys(it) }
@@ -826,7 +835,7 @@ internal fun MainActivity.renderMindTree(
 
         // Root condition cell, top centre, +/− circle below it (never over the text).
         val rootFlags = mtFlagsOf(open, rootRef.key)
-        val rootSig = "${rootFlags.detail}|${rootFlags.daughters}|$dark|$treeCell"
+        val rootSig = "${rootFlags.detail}|${rootFlags.daughters}|$dark|$treeCell|${highlightKey == rootRef.key}"
         lateinit var root: View
         lateinit var rootPm: View
         val cachedRoot = rootCache?.takeIf { it.first == rootSig }
@@ -840,7 +849,7 @@ internal fun MainActivity.renderMindTree(
             })
         } else {
         val rootInd = mtIndicator(rootFlags, rootRef.hasDaughters)
-        val rootFill = primary()
+        val rootFill = if (highlightKey == rootRef.key) blend(primary(), fg(), 0.22f) else primary()
         val rootWrap = noClip(LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }) as LinearLayout
         root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
@@ -893,10 +902,11 @@ internal fun MainActivity.renderMindTree(
         rootCache = rootSig to Triple(rootWrap, root, rootPm)
         }
 
+        cellViews[rootRef.key] = root
         if (rootFlags.daughters) stages.forEachIndexed { i, s ->
             val c = treeColor(s.kind)
             val blockRef = rootRef.daughters[i]
-            val stageSig = "$dens|$dark|$treeCell|" +
+            val stageSig = "$dens|$dark|$treeCell|$highlightKey|" +
                 subtreeKeys(blockRef).filter { open.contains(it) }.joinToString(",")
             val cachedStage = stageCache[i]?.takeIf { it.first == stageSig }
             if (cachedStage != null) {
@@ -918,7 +928,9 @@ internal fun MainActivity.renderMindTree(
                 orientation = LinearLayout.VERTICAL
                 gravity = Gravity.CENTER_HORIZONTAL
                 setPadding(dp(cellPadH(16)), dp(if (treeCell == 4) 20 else 12), dp(cellPadH(16)), dp(if (treeCell == 4) 20 else 12))
-                background = cellShape(blend(cardBg(), c, if (dark) 0.20f else 0.12f), blend(lineColor(), c, 0.82f), 20)
+                background = if (highlightKey == blockRef.key)
+                    cellShape(blend(cardBg(), primary(), 0.28f), primary(), 20)
+                else cellShape(blend(cardBg(), c, if (dark) 0.20f else 0.12f), blend(lineColor(), c, 0.82f), 20)
                 elevation = dp(2).toFloat()
                 isClickable = true
                 contentDescription = (if (blockInd == "+") "Expand " else "Collapse ") + s.title
@@ -950,6 +962,7 @@ internal fun MainActivity.renderMindTree(
                 setPadding(dp(11), dp(3), dp(11), dp(3))
                 background = GradientDrawable().apply { cornerRadius = dp(99).toFloat(); setColor(blend(cardBg(), c, 0.10f)); setStroke(dp(1), blend(lineColor(), c, 0.55f)) }
             }, LinearLayout.LayoutParams(-2, -2).apply { topMargin = dp(7) })
+            cellViews[blockRef.key] = node
             wrap.addView(node, LinearLayout.LayoutParams(dp(MT_BLOCK_W), -2).apply { gravity = Gravity.CENTER_HORIZONTAL })
 
             val toggle = TextView(this).apply {
@@ -988,8 +1001,10 @@ internal fun MainActivity.renderMindTree(
                     val card = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
                     buildCell(
                         card, b, c, flags.detail, depth > 0,
-                        labSp - depth * 0.5f, bodySp - depth * 0.3f, ind
+                        labSp - depth * 0.5f, bodySp - depth * 0.3f, ind,
+                        highlighted = highlightKey == ref.key
                     ) { tapNode(ref, i) }
+                    cellViews[ref.key] = card
                     card.isClickable = true
                     card.setOnClickListener { tapNode(ref, i) }
                     cardBox.addView(
@@ -1092,8 +1107,98 @@ internal fun MainActivity.renderMindTree(
     scroll.addView(frame, FrameLayout.LayoutParams(-2, -2))
     rebuild()
 
+    // Task 23: find a node inside this map and jump to it — reveal its
+    // ancestors, highlight the cell, then scroll both axes so it is on screen.
+    fun jumpToHit(hit: MtSearchHit) {
+        mtRevealHit(mtOpen, hit)
+        highlightKey = hit.key
+        rebuild()
+        val target = cellViews[hit.key] ?: return
+        target.post {
+            val tLoc = IntArray(2); target.getLocationOnScreen(tLoc)
+            val sLoc = IntArray(2); scroll.getLocationOnScreen(sLoc)
+            scroll.smoothScrollTo(
+                Math.max(0, scroll.scrollX + (tLoc[0] - sLoc[0]) - scroll.width / 3), 0
+            )
+            val page = scroll.pageScroll()
+            if (page != null) {
+                val pLoc = IntArray(2); page.getLocationOnScreen(pLoc)
+                page.smoothScrollTo(
+                    page.scrollX,
+                    Math.max(0, page.scrollY + (tLoc[1] - pLoc[1]) - page.height / 3)
+                )
+            }
+        }
+    }
+
+    fun showFindInMap() {
+        val box = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(20), dp(8), dp(20), dp(4))
+        }
+        val input = EditText(this).apply {
+            isSingleLine = true
+            hint = "Search this map\u2026"
+            contentDescription = "Search this map"
+            inputType = InputType.TYPE_CLASS_TEXT
+            textSize = ts(TypeScale.SP_UI)
+            setTextColor(fg())
+            setHintTextColor(muted())
+        }
+        box.addView(input, LinearLayout.LayoutParams(-1, -2))
+        val status = TextView(this).apply {
+            textSize = ts(TypeScale.SP_CAPTION_LG)
+            setTextColor(muted())
+            setPadding(0, dp(8), 0, dp(4))
+        }
+        box.addView(status, LinearLayout.LayoutParams(-1, -2))
+        val results = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        val resultsScroll = ScrollView(this).apply { addView(results) }
+        box.addView(resultsScroll, LinearLayout.LayoutParams(-1, dp(320)))
+        lateinit var dialog: AlertDialog
+        fun update() {
+            val q = input.text.toString()
+            results.removeAllViews()
+            if (q.trim().length < 2) {
+                status.text = "Type at least 2 characters to search this map."
+                return
+            }
+            val hits = mtSearchStages(model.e.id, stages, q)
+            status.text = when {
+                hits.isEmpty() -> "No matches in this map."
+                hits.size >= MT_SEARCH_MAX_HITS ->
+                    "Showing first ${MT_SEARCH_MAX_HITS} matches \u2014 refine the search."
+                hits.size == 1 -> "1 match"
+                else -> "${hits.size} matches"
+            }
+            for (hit in hits) {
+                results.addView(TextView(this).apply {
+                    text = if (hit.path.isEmpty()) hit.label
+                        else hit.label + "\n" + hit.path.joinToString(" \u203a ")
+                    textSize = ts(TypeScale.SP_BODY)
+                    setTextColor(fg())
+                    setLineSpacing(0f, 1.2f)
+                    setPadding(dp(10), dp(10), dp(10), dp(10))
+                    isClickable = true
+                    contentDescription = "Jump to " + hit.label
+                    setOnClickListener { dialog.dismiss(); jumpToHit(hit) }
+                }, LinearLayout.LayoutParams(-1, -2))
+            }
+        }
+        input.addTextChangedListener(SimpleTextWatcher { update() })
+        update()
+        dialog = AlertDialog.Builder(this)
+            .setTitle("Find in this map")
+            .setView(box)
+            .setNegativeButton("Close", null)
+            .create()
+        dialog.show()
+        input.requestFocus()
+    }
+
     // toolbar
     val bar = FlowLayout(this).apply { horizontalGap = dp(7); verticalGap = dp(7) }
+    bar.addView(detailAction("Find in map") { showFindInMap() })
     // Multiplicative steps: an absolute 0.1 step doubles a fit-zoomed map but barely
     // moves a zoomed-in one.
     bar.addView(detailAction("\u2212 Zoom") { applyZoom((if (mtZoom <= 0f) 1f else mtZoom) / 1.25f) })
@@ -1129,7 +1234,7 @@ internal fun MainActivity.renderMindTree(
     })
     (toolbarHost ?: container).addView(bar, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(7) })
     (toolbarHost ?: container).addView(TextView(this).apply {
-        text = "Tap a cell or its +/\u2212 circle: daughters open in detail, again hides daughters, again closes the detail. Pinch to zoom, drag to move."
+        text = "Tap a cell or its +/\u2212 circle: daughters open in detail, again hides daughters, again closes the detail. Pinch to zoom, drag to move. Find in map searches this map and jumps to a node."
         textSize = ts(TypeScale.SP_CAPTION_LG)
         setTextColor(muted())
         setLineSpacing(0f, 1.22f)
@@ -1140,17 +1245,23 @@ internal fun MainActivity.renderMindTree(
 /** Builds one cell (header label + detail card when [detail]) into [card]. */
 private fun MainActivity.buildCell(
     card: LinearLayout, b: MtBranch, c: Int, detail: Boolean, sub: Boolean,
-    labSp: Float, bodySp: Float, indicator: String, onLabel: () -> Unit
+    labSp: Float, bodySp: Float, indicator: String, highlighted: Boolean = false,
+    onLabel: () -> Unit
 ) {
     val warnLine = warningColor()
     val tone = if (b.warn) warnLine else c
     val fill = when {
+        highlighted -> blend(cardBg(), primary(), 0.28f)
         b.warn -> blend(cardBg(), warnLine, if (dark) 0.20f else 0.14f)
         detail -> blend(cardBg(), tone, if (dark) 0.18f else 0.10f)
         sub -> blend(cardBg(), c, 0.07f)
         else -> cardBg()
     }
-    val stroke = if (detail) tone else blend(lineColor(), tone, 0.65f)
+    val stroke = when {
+        highlighted -> primary()
+        detail -> tone
+        else -> blend(lineColor(), tone, 0.65f)
+    }
     card.background = cellShape(fill, stroke)
     card.elevation = dp(1).toFloat()
     val padH = dp(cellPadH(12))
