@@ -10,8 +10,10 @@ itself QA-cleared at `74dd248a`).
 ## Verdict
 
 PASS WITH CONDITIONS — needs-review only. No clinical PASS, no
-promotion. Merge cleared through Yamamoto on this exact head (no PR
-opened by QA, no merge by QA).
+promotion. Merge cleared through Yamamoto on this exact head,
+subject to condition 6 (map cross-link count corrected or its
+counting basis stated before merge). No PR opened by QA, no merge
+by QA.
 
 ## Verified live on the exact head
 
@@ -74,3 +76,15 @@ none of the 11 is in the 145 staged oncology entities.
    the map; no clinical text was invented at integration. They stay
    single-sentence and needs-review for a later enrichment pass.
 5. Thymoma stays cross-link only, no cross_tag — as integrated.
+6. Cross-link count discrepancy (Aizen re-check, seq 2212): the map
+   doc states "cross_links total 1452, resolved 1018 CON + 434
+   record, 0 unresolved", while the updated test
+   (`test_con_targets_count`, part-b docs) asserts 1,430 total =
+   977 to part-b + 19 to old catalogue + 434 record-id. The 434
+   record-id count agrees; the 22-instance CON difference has no
+   stated counting basis in the branch. Before merge, Yamamoto to
+   correct the map number or state its basis (e.g. a wider build
+   scope than part-b docs). If that lands as a docs-only commit on
+   the branch, the new head needs a fresh CI run and a re-check of
+   the exact head; the 11 records are unaffected either way. This
+   does not block the records, taxonomy, or counts above.
