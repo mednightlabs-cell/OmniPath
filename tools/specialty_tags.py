@@ -1076,13 +1076,19 @@ def import_v60_scoped_blocks(d, pack_seq, taxonomy_path=TAXONOMY_PATH):
                 nb['fields'] = fields
                 normed.append(nb)
             jobs.append((eid, normed, '%s/%s' % (sub, os.path.basename(p))))
-    # 2. authored canonical-pair cross-ref blocks: host identified by CON: id.
-    pairs_path = os.path.join(v60_dir, 'canonical-pairs-cross-refs.json')
-    if not os.path.isfile(pairs_path):
-        return {'entities_with_blocks': 0, 'blocks_stored': 0, 'skipped': [],
-                'problems': ['canonical-pairs-cross-refs.json missing']}
-    with open(pairs_path, encoding='utf-8') as f:
-        pairs = json.load(f)
+    # 2. authored cross-ref blocks (canonical pairs and reciprocal
+    # cross-links held from a part-b entry): host identified by CON: id.
+    pairs = {'blocks': []}
+    for fname in ('canonical-pairs-cross-refs.json',
+                  'reciprocal-cross-refs.json'):
+        pairs_path = os.path.join(v60_dir, fname)
+        if not os.path.isfile(pairs_path):
+            return {'entities_with_blocks': 0, 'blocks_stored': 0,
+                    'skipped': [], 'problems': [fname + ' missing']}
+        with open(pairs_path, encoding='utf-8') as f:
+            pairs['blocks'].extend(
+                dict(item, _file=fname)
+                for item in json.load(f).get('blocks', []))
     for item in pairs.get('blocks', []):
         eid = item['entity_id']
         row = d.execute('SELECT entity_id FROM k_entity WHERE entity_id = ?',
@@ -1096,7 +1102,7 @@ def import_v60_scoped_blocks(d, pack_seq, taxonomy_path=TAXONOMY_PATH):
                 (ref,)).fetchone() is None:
             skipped.append({'id': eid, 'reason': 'ref %s not in k_entity' % ref})
             continue
-        jobs.append((eid, [dict(item['block'])], 'canonical-pairs-cross-refs.json'))
+        jobs.append((eid, [dict(item['block'])], item.get('_file')))
     # validate the normalized blocks before writing anything
     by_entity = {}
     for eid, blocks, _prov in jobs:
