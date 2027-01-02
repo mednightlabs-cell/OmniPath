@@ -45,11 +45,12 @@ class PathwaySplitTest {
         steps: List<PathStep>,
         local: List<PathStep> = emptyList(),
         findings: Map<Long, List<KnowledgeDb.PathFinding>> = emptyMap(),
-        doses: Map<Long, List<KnowledgeDb.PathDose>> = emptyMap()
+        doses: Map<Long, List<KnowledgeDb.PathDose>> = emptyMap(),
+        attrs: Map<Long, List<KnowledgeDb.PathAttr>> = emptyMap()
     ): PathModel = PathModel(
         e = KnowledgeDb.Entity("CON:test", "CON", "Test condition", "", "", "Summary."),
         shipped = steps, local = local, names = emptyMap(), draftN = 0,
-        findings = findings, doses = doses
+        findings = findings, doses = doses, attrs = attrs
     )
 
     @Test fun `pathway graph carries containment, chain order and shared references`() {
@@ -327,5 +328,35 @@ class PathwaySplitTest {
             RelationRanking.chainOrder("CON:centre", corpus).map { it.conditionId }
         )
         assertEquals(ranked.first().conditionId, ranked.maxByOrNull { it.score }?.conditionId)
+    }
+
+    @Test fun `confidence is own-step stored only, invalid or absent is null`() {
+        fun attr(id: Long, v: String) = KnowledgeDb.PathAttr(id, "confidence", v)
+        val graph = PathwayEngine.build(model(
+            steps = listOf(
+                step(1, null, "phase", "Assessment"),
+                step(2, 1, "step", "Scored"),
+                step(3, 1, "step", "Unscored"),
+                step(4, 1, "step", "Bad text"),
+                step(5, 1, "step", "Out of range"),
+                step(6, 1, "step", "Not a number")
+            ),
+            local = listOf(step(2, null, "step", "Local twin", shipped = false)),
+            attrs = mapOf(
+                2L to listOf(attr(2, "0.9")), 4L to listOf(attr(4, "high")),
+                5L to listOf(attr(5, "1.5")), 6L to listOf(attr(6, "NaN"))
+            )
+        ))
+        val byKey = graph.nodes.associateBy { it.key }
+        assertEquals(0.9, byKey.getValue("shipped:2").confidence!!, 0.0)
+        assertEquals(null, byKey.getValue("shipped:1").confidence)
+        assertEquals(null, byKey.getValue("shipped:3").confidence)
+        assertEquals(null, byKey.getValue("shipped:4").confidence)
+        assertEquals(null, byKey.getValue("shipped:5").confidence)
+        assertEquals(null, byKey.getValue("shipped:6").confidence)
+        // Local id collision never inherits the shipped score.
+        assertEquals(null, byKey.getValue("local:2").confidence)
+        assertEquals("Confidence 90%", mtConfidenceLabel(0.9))
+        assertEquals("Confidence 45%", mtConfidenceLabel(0.45))
     }
 }

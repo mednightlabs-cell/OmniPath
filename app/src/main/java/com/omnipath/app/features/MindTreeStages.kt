@@ -87,6 +87,11 @@ internal class MtBuildCtx(
 
     fun attr(s: PathStep, k: String): String =
         model.attrs[s.id]?.firstOrNull { it.key == k }?.value ?: ""
+
+    /** Own-step confidence from the pathway graph; local steps never inherit a shipped score. */
+    fun confidenceOf(s: PathStep): Double? =
+        if (!s.shipped) null
+        else graph.nodes.firstOrNull { it.shipped && it.stepId == s.id }?.confidence
     fun timeOf(s: PathStep): String = effectiveTiming(s, byId)
     fun phase(prefix: String): PathStep? =
         roots.firstOrNull { it.title.lowercase().startsWith(prefix) }
@@ -225,14 +230,16 @@ internal fun MtBuildCtx.cleanBranches(
             else cleanBranches(label, body, b.subs, depth + 1, maxDepth,
                 if (depth == 0) minOf(cap, 24) else minOf(cap, 12))
         if (label.isBlank() && body.isBlank() && subs.isEmpty()) null
-        else MtBranch(label, body, b.src, subs, b.warn)
+        else MtBranch(label, body, b.src, subs, b.warn, b.confidence)
     }
     // De-duplicate: exact label+body once (merging sub-branches, so a repeated
     // lane never loses its members); same label keeps the longer body.
     fun merged(a: MtBranch, b: MtBranch): MtBranch = a.copy(
         subs = (a.subs + b.subs).distinctBy { mtNorm(it.label) + "|" + mtNorm(it.body) }
             .take(minOf(cap, 24)),
-        warn = a.warn || b.warn
+        warn = a.warn || b.warn,
+        // No invented aggregate: a merged duplicate keeps a score only when both agree.
+        confidence = if (a.confidence == b.confidence) a.confidence else null
     )
     val byKey = linkedMapOf<String, MtBranch>()
     for (b in cleaned) {
@@ -564,7 +571,7 @@ internal fun MtBuildCtx.branchOf(
 ): MtBranch {
     val b = bodyOf(s, withTiming, label)
     val merged = cleanBranches(label, b, subs + detailLayers(s, depth, seen), depth + 1)
-    return MtBranch(label, b, srcOf(s, b), merged, warn = isCaution(s))
+    return MtBranch(label, b, srcOf(s, b), merged, warn = isCaution(s), confidence = confidenceOf(s))
 }
 
 internal fun MtBuildCtx.leafDesc(s: PathStep): String = mtShort(s.detail.ifBlank { mtClean(s.title) }, 30)
@@ -616,7 +623,7 @@ private fun MtBuildCtx.groupBranch(
         return MtBranch(
             name, body, srcOf(s, body),
             cleanBranches(name, body, detailLayers(s, depth = 1), 1, cap = cap),
-            warn = isCaution(s)
+            warn = isCaution(s), confidence = confidenceOf(s)
         )
     }
     val subs = steps.map { branchOf(it, label = labelOf(it), withTiming = withTiming, depth = 1) }
@@ -1167,7 +1174,7 @@ internal fun MtBuildCtx.stageComplications(out: MutableList<MtStage>) {
                 )
             )
         }
-        return MtBranch(mtClean(c.title), body, srcOf(c, body), subs)
+        return MtBranch(mtClean(c.title), body, srcOf(c, body), subs, confidence = confidenceOf(c))
     }
 
     val branches = comps.take(8).map { complicationBranch(it) }.toMutableList()
