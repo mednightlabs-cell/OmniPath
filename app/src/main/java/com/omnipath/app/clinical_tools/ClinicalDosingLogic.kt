@@ -1136,6 +1136,61 @@ internal fun strengthsForFormulation(
         .flatMap { it.strengths }.distinct()
 }
 
+/** Route stated in a formulation label ("Tablet · Oral" / "Tablet (Oral)"); "" when none. */
+internal fun routeOfFormulationLabel(label: String): String {
+    val (_, parenRoute) = splitFormulationRoute(label)
+    if (parenRoute.isNotBlank()) return parenRoute
+    val tail = label.substringAfterLast(" · ", "").trim()
+    return if (tail.isNotBlank() && ROUTE_WORDS.any { tail.lowercase().contains(it) }) tail else ""
+}
+
+/** Routes offered by [labels], in stored order; "Route not stated" only when a label has none. */
+internal fun routesPresentInLabels(labels: List<String>): List<String> {
+    val routes = labels.map { routeOfFormulationLabel(it) }.filter { it.isNotBlank() }.distinct()
+    return if (labels.any { routeOfFormulationLabel(it).isBlank() }) routes + "Route not stated" else routes
+}
+
+/** Formulation labels for one route; null/blank means every label. */
+internal fun formulationLabelsForRoute(labels: List<String>, route: String?): List<String> = when {
+    route.isNullOrBlank() -> labels
+    route == "Route not stated" -> labels.filter { routeOfFormulationLabel(it).isBlank() }
+    else -> labels.filter { routeOfFormulationLabel(it).equals(route, ignoreCase = true) }
+}
+
+/** Daily amount range from a per-dose range and doses/day range; null when either is unknown. */
+internal fun dailyRangeFromPerDose(perDose: AmountRange?, freqLow: Double?, freqHigh: Double?): AmountRange? {
+    if (perDose == null || freqLow == null || freqHigh == null || freqLow <= 0 || freqHigh <= 0) return null
+    val low = perDose.low * freqLow
+    val high = (perDose.high ?: perDose.low) * freqHigh
+    return AmountRange(low, high.takeIf { it != low })
+}
+
+/** Whole-course amount range: daily range × entered course days. Null without a positive length. */
+internal fun courseTotalRange(perDay: AmountRange?, courseDays: Double?): AmountRange? {
+    if (perDay == null || courseDays == null || courseDays <= 0) return null
+    val low = perDay.low * courseDays
+    val high = (perDay.high ?: perDay.low) * courseDays
+    return AmountRange(low, high.takeIf { it != low })
+}
+
+/**
+ * Copyable dosing summary: exactly the shown headline/rows/warnings, with the
+ * needs-review status kept. Nothing is added that the result did not show.
+ */
+internal fun dosingSummaryText(
+    drugName: String,
+    headline: String,
+    rows: List<Pair<String, String>>,
+    warnings: List<String>
+): String = buildString {
+    appendLine("Omni Path — dosing summary (needs-review)")
+    if (drugName.isNotBlank()) appendLine(drugName)
+    appendLine(headline)
+    rows.forEach { (k, v) -> appendLine("$k: $v") }
+    warnings.distinct().forEach { appendLine("⚠ $it") }
+    append("Arithmetic only — confirm indication, age, weight, route, maximum dose and local formulary before prescribing.")
+}.trim()
+
 /** One-line summary of a drug's formulations for the condition detail page. */
 internal fun formulationSummary(formulations: List<DrugFormulation>): String =
     formulations.joinToString(" · ") { f ->

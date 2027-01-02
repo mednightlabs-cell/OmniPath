@@ -5,6 +5,9 @@ import com.omnipath.app.data.*
 import com.omnipath.app.features.*
 import com.omnipath.app.ui.*
 
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.content.Context
 import android.graphics.Color
 import android.graphics.Typeface
 import android.text.InputType
@@ -146,6 +149,9 @@ internal fun MainActivity.fillDoseTool(body: LinearLayout) {
     // ── 3 · Population | formulation ──
     val population = accentSpinnerOf(listOf("Population")).apply { isEnabled = false }
     val formulation = accentSpinnerOf(listOf("Formulation")).apply { isEnabled = false }
+    // Demo lane: route is its own selector; choosing a route narrows the
+    // formulation list to that route's stored forms.
+    val route = accentSpinnerOf(listOf("Route")).apply { isEnabled = false }
     val populationExplainerView = TextView(this).apply {
         text = "Population comes from the drug's stored dosing lines; formulation lists every stored formulation with its strengths."
         textSize = ts(TypeScale.SP_CAPTION_LG)
@@ -153,10 +159,11 @@ internal fun MainActivity.fillDoseTool(body: LinearLayout) {
         setLineSpacing(0f, 1.22f)
         setPadding(0, dp(6), 0, 0)
     }
-    body.addView(compactBox("POPULATION · FORMULATION") {
-        addView(twoColumns(population, formulation))
+    body.addView(compactBox("POPULATION · ROUTE · FORMULATION") {
+        addView(twoColumns(population, route))
         population.layoutParams = LinearLayout.LayoutParams(0, dp(46), 1f)
-        formulation.layoutParams = LinearLayout.LayoutParams(0, dp(46), 1f).apply { marginStart = dp(7) }
+        route.layoutParams = LinearLayout.LayoutParams(0, dp(46), 1f).apply { marginStart = dp(7) }
+        addView(formulation, LinearLayout.LayoutParams(-1, dp(46)).apply { topMargin = dp(6) })
         addView(populationExplainerView)
     }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(7) })
 
@@ -237,6 +244,7 @@ internal fun MainActivity.fillDoseTool(body: LinearLayout) {
     val unit = accentSpinnerOf(listOf("—")).apply { isEnabled = false }
     val basis = accentSpinnerOf(DOSE_TIMES)
     val frequencySpinner = accentSpinnerOf(FREQUENCY_CHOICES.map { it.first })
+    val courseDays = numField("Course length in days (optional)")
     body.addView(compactBox("DOSAGE — LOWER–UPPER (AUTO-FILLED)") {
         addView(doseRangeInputBar(low, high, unit), LinearLayout.LayoutParams(-1, dp(48)))
         val basisRow = LinearLayout(this@fillDoseTool).apply { orientation = LinearLayout.HORIZONTAL }
@@ -245,6 +253,14 @@ internal fun MainActivity.fillDoseTool(body: LinearLayout) {
             marginStart = dp(6)
         })
         addView(basisRow, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(6) })
+        addView(courseDays, LinearLayout.LayoutParams(-1, dp(46)).apply { topMargin = dp(6) })
+        addView(TextView(this@fillDoseTool).apply {
+            text = "Course length is optional: enter days to see the whole-course total. " +
+                "No course length is assumed when blank."
+            textSize = ts(TypeScale.SP_CAPTION_LG)
+            setTextColor(muted())
+            setPadding(0, dp(4), 0, 0)
+        })
     }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(7) })
 
     // ── 6 · Formulation strength in label form ──
@@ -300,6 +316,18 @@ internal fun MainActivity.fillDoseTool(body: LinearLayout) {
 
     val panel = resultPanel()
     body.addView(panel.view, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(10) })
+    var lastDosingSummary: String? = null
+    val copySummaryButton = detailAction("Copy dosing summary") {
+        val summary = lastDosingSummary
+        if (summary.isNullOrBlank()) {
+            toast("Calculate a dose first — there is no summary to copy yet")
+        } else {
+            val clipboard = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+            clipboard.setPrimaryClip(ClipData.newPlainText("Omni Path dosing summary", summary))
+            toast("Dosing summary copied")
+        }
+    }
+    body.addView(copySummaryButton, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8) })
 
     // Special-population stored cautions sit under the result, keeping the inputs one screen.
     val specialBox = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
@@ -315,6 +343,8 @@ internal fun MainActivity.fillDoseTool(body: LinearLayout) {
     var settingText = false
     var lastPopulation: String? = null
     var lastFormulation: String? = null
+    var lastRoute: String? = null
+    var chosenFrequency: DoseFrequency? = null
     var lastIndication: String? = null
     var lastRegimenLabel: String? = null
     var lastUnit: String? = null
@@ -337,6 +367,7 @@ internal fun MainActivity.fillDoseTool(body: LinearLayout) {
 
     fun populationSelection(): String? = population.selectedItem?.toString()
     fun formulationSelection(): String? = formulation.selectedItem?.toString()
+    fun routeSelection(): String? = route.selectedItem?.toString()?.takeIf { it != "Route" }
     fun isSpecialPopulation(sel: String?): Boolean =
         sel != null && (sel.startsWith("Renal impairment") || sel.startsWith("Pregnancy"))
     fun storedPopulation(): String? =
@@ -450,6 +481,19 @@ internal fun MainActivity.fillDoseTool(body: LinearLayout) {
                 FormulationKind.OTHER -> Unit
             }
         }
+        // Demo lane: whole-course total only from an entered course length;
+        // daily range comes from the calc, or per-dose × stored frequency.
+        val days = courseDays.text.toString().toDoubleOrNull()
+        val daily = calc.perDay ?: dailyRangeFromPerDose(
+            calc.perDose, chosenFrequency?.dosesPerDayLow, chosenFrequency?.dosesPerDayHigh
+        )
+        val courseTotal = courseTotalRange(daily, days)
+        if (courseTotal != null && days != null && calc.unit.isNotBlank()) {
+            val at = if (rows.isNotEmpty() && rows.last().first == "Stored") rows.size - 1 else rows.size
+            rows.add(at, "Course total (${fmtVal(days)} days)" to
+                "${rangeText(courseTotal)} ${calc.unit} for the whole course")
+        }
+        lastDosingSummary = dosingSummaryText(chosenDrug?.name.orEmpty(), headline, rows, warnings)
         val note = "Arithmetic only. Confirm indication, age, renal/hepatic function, pregnancy, maximum dose and local formulary before prescribing."
         if (rows.isEmpty()) {
             panel.show(headline, calc.detail, if (warnings.isEmpty()) note else warnings.joinToString("\n"), calc.formula)
@@ -465,6 +509,12 @@ internal fun MainActivity.fillDoseTool(body: LinearLayout) {
             return
         }
         if (!line.computable && low.text.isNullOrBlank()) {
+            lastDosingSummary = dosingSummaryText(
+                chosenDrug?.name.orEmpty(),
+                doseDisplayText(line.label),
+                listOf("Status" to line.category.label),
+                listOf("Stored text only — no calculated dose is shown.")
+            )
             panel.show(
                 "Stored text only",
                 doseDisplayText(line.label) + "\n" + line.category.label,
@@ -474,7 +524,7 @@ internal fun MainActivity.fillDoseTool(body: LinearLayout) {
             return
         }
         val frequencyChoice = FREQUENCY_CHOICES[frequencySpinner.selectedItemPosition.coerceIn(FREQUENCY_CHOICES.indices)]
-        val chosenFrequency = frequencyChoice.second ?: line.parsed.frequency
+        chosenFrequency = frequencyChoice.second ?: line.parsed.frequency
         val manual = manualDoseFromFields(
             low.text.toString().toDoubleOrNull(),
             high.text.toString().toDoubleOrNull(),
@@ -703,11 +753,33 @@ internal fun MainActivity.fillDoseTool(body: LinearLayout) {
         renderSpecial()
     }
 
+    fun refreshRoutes(selectRoute: String? = null) {
+        val labels = allFormulationLabels(doseLines, drugFormulations, storedPopulation())
+        val routes = routesPresentInLabels(labels)
+        if (routes.isEmpty()) {
+            setAccentItems(route, listOf("Route not stated"))
+            route.isEnabled = false
+            lastRoute = "Route not stated"
+            return
+        }
+        val idx = routes.indexOf(selectRoute ?: lastRoute).takeIf { it >= 0 } ?: 0
+        setAccentItems(route, routes, idx)
+        route.isEnabled = routes.size > 1
+        lastRoute = routes[idx]
+    }
+
     fun refreshFormulations(selectFormulation: String? = null) {
         // v59: every stored formulation (formulations[]), not only the ones with
         // a dosing[] line — that is what hid injections, infusions, drops and
-        // creams from this dropdown.
-        val forms = allFormulationLabels(doseLines, drugFormulations, storedPopulation())
+        // creams from this dropdown. Demo lane: the route selector narrows
+        // this list to the chosen route's forms.
+        if (selectFormulation != null) {
+            refreshRoutes(selectRoute = routeOfFormulationLabel(selectFormulation).ifBlank { "Route not stated" })
+        } else if (lastRoute == null) {
+            refreshRoutes()
+        }
+        val allForms = allFormulationLabels(doseLines, drugFormulations, storedPopulation())
+        val forms = formulationLabelsForRoute(allForms, lastRoute).ifEmpty { allForms }
         if (forms.isEmpty()) {
             setAccentItems(formulation, listOf("No formulation stored"))
             formulation.isEnabled = false
@@ -824,6 +896,11 @@ internal fun MainActivity.fillDoseTool(body: LinearLayout) {
         setAccentItems(formulation, listOf("Formulation"))
         formulation.isEnabled = false
         lastFormulation = null
+        setAccentItems(route, listOf("Route"))
+        route.isEnabled = false
+        lastRoute = null
+        courseDays.setText("")
+        lastDosingSummary = null
         populationExplainerView.text =
             "Population comes from the drug's stored dosing lines; formulation lists every stored formulation with its strengths."
         applyAutoFill(clearedDoseAutoFill(), null)
@@ -1010,6 +1087,7 @@ internal fun MainActivity.fillDoseTool(body: LinearLayout) {
             if (sel == lastPopulation || chosenDrug == null) return
             lastPopulation = sel
             populationExplainerView.text = populationExplainer(sel)
+            refreshRoutes()
             refreshFormulations()
             fillForFormulation()
         }
@@ -1020,6 +1098,19 @@ internal fun MainActivity.fillDoseTool(body: LinearLayout) {
             val sel = formulationSelection() ?: return
             if (sel == lastFormulation || chosenDrug == null) return
             lastFormulation = sel
+            // Keep the route selector showing this formulation's route.
+            val formRoute = routeOfFormulationLabel(sel).ifBlank { "Route not stated" }
+            if (formRoute != lastRoute) refreshRoutes(selectRoute = formRoute)
+            fillForFormulation()
+        }
+        override fun onNothingSelected(parent: android.widget.AdapterView<*>?) {}
+    }
+    route.onItemSelectedListener = object : android.widget.AdapterView.OnItemSelectedListener {
+        override fun onItemSelected(parent: android.widget.AdapterView<*>?, view: View?, position: Int, id: Long) {
+            val sel = routeSelection() ?: return
+            if (sel == lastRoute || chosenDrug == null) return
+            lastRoute = sel
+            refreshFormulations()
             fillForFormulation()
         }
         override fun onNothingSelected(parent: android.widget.AdapterView<*>?) {}
@@ -1144,7 +1235,7 @@ internal fun MainActivity.fillDoseTool(body: LinearLayout) {
     }
 
     // Live recalculation. Age alone (no weight) also moves to the stored age-band regimen.
-    listOf(low, high, weight, concentration, concentrationPerVolume, strength).forEach { field ->
+    listOf(low, high, weight, concentration, concentrationPerVolume, strength, courseDays).forEach { field ->
         field.addTextChangedListener(SimpleTextWatcher {
             if (!settingText && picked != null) calculate()
         })

@@ -607,4 +607,44 @@ class ClinicalDosingLogicTest {
         assertTrue(byAge.calc.needsReview)
         assertTrue(byAge.calc.warnings.any { it.contains("Development mode") })
     }
+
+    @Test
+    fun routeSelectorDerivesRoutesFromFormulationLabels() {
+        val labels = listOf("Tablet · Oral", "Solution for infusion · Intravenous", "Cream (Topical)", "Powder")
+        assertEquals("Oral", routeOfFormulationLabel(labels[0]))
+        assertEquals("Intravenous", routeOfFormulationLabel(labels[1]))
+        assertEquals("Topical", routeOfFormulationLabel(labels[2]))
+        assertEquals("", routeOfFormulationLabel(labels[3]))
+        assertEquals(listOf("Oral", "Intravenous", "Topical", "Route not stated"), routesPresentInLabels(labels))
+        assertEquals(listOf("Tablet · Oral"), formulationLabelsForRoute(labels, "Oral"))
+        assertEquals(listOf("Powder"), formulationLabelsForRoute(labels, "Route not stated"))
+        assertEquals(labels, formulationLabelsForRoute(labels, null))
+    }
+
+    @Test
+    fun courseTotalNeedsEnteredDaysAndDailyRange() {
+        assertNull(courseTotalRange(AmountRange(1000.0), null))
+        assertNull(courseTotalRange(AmountRange(1000.0), 0.0))
+        assertNull(courseTotalRange(null, 7.0))
+        val total = courseTotalRange(AmountRange(1000.0, 1500.0), 7.0)!!
+        assertEquals(7000.0, total.low, 0.001)
+        assertEquals(10500.0, total.high!!, 0.001)
+        val daily = dailyRangeFromPerDose(AmountRange(250.0, 500.0), 3.0, 4.0)!!
+        assertEquals(750.0, daily.low, 0.001)
+        assertEquals(2000.0, daily.high!!, 0.001)
+        assertNull(dailyRangeFromPerDose(AmountRange(250.0), null, 4.0))
+    }
+
+    @Test
+    fun dosingSummaryKeepsNeedsReviewAndShownRowsOnly() {
+        val text = dosingSummaryText(
+            "Paracetamol", "500 mg per dose",
+            listOf("Course total (7 days)" to "10,500 mg for the whole course", "Status" to "Needs review"),
+            listOf("Needs review", "Check maximum dose")
+        )
+        assertTrue(text.contains("needs-review"))
+        assertTrue(text.contains("Paracetamol"))
+        assertTrue(text.contains("Course total (7 days): 10,500 mg"))
+        assertTrue(text.contains("Arithmetic only"))
+    }
 }
