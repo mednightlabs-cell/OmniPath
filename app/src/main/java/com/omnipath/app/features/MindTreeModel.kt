@@ -22,8 +22,18 @@ internal data class MtBranch(
     val body: String,
     val src: String,
     val subs: List<MtBranch> = emptyList(),
-    val warn: Boolean = false
+    val warn: Boolean = false,
+    /**
+     * Own-step stored confidence (0..1) when this branch is that step; null for
+     * lanes, synthetic/detail branches and steps with no stored score. Never an
+     * aggregate of sub-branches (Yamamoto ruling, demo lane slice 1).
+     */
+    val confidence: Double? = null
 )
+
+/** Demo-blind chip format pending demo-match check: whole percent, e.g. "Confidence 90%". */
+internal fun mtConfidenceLabel(confidence: Double): String =
+    "Confidence " + kotlin.math.round(confidence * 100).toInt() + "%"
 
 internal data class MtStage(
     val kind: String,            // def | exp | pat | dx | tx | cmp  (colour role)

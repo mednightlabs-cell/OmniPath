@@ -454,4 +454,26 @@ class MindStagesTest {
         assertEquals("Immediate / stabilise", management.branches.first().label)
         assertEquals("Cautions", management.branches.last().label)
     }
+
+    @Test fun `confidence chip value is own-step only and stages otherwise unchanged`() {
+        val steps = listOf(
+            step(1, null, "phase", "Presentation"),
+            step(2, 1, "step", "Fever", "High fever", domain = "clinical"),
+            step(3, 1, "step", "Cough", "Dry cough", domain = "clinical")
+        )
+        val attrs = mapOf(2L to listOf(KnowledgeDb.PathAttr(2L, "confidence", "0.9")))
+        val plain = buildMindStages(model(steps))
+        val scored = buildMindStages(model(steps, attrs = attrs))
+        fun shape(stages: List<MtStage>) = stages.map { st ->
+            st.typeLabel to st.branches.flatMap { allBranches(it) }.map { it.label to it.body }
+        }
+        assertEquals(shape(plain), shape(scored))
+        val branches = scored.flatMap { it.branches }.flatMap { allBranches(it) }
+        assertEquals(0.9, branches.single { it.label == "Fever" }.confidence!!, 0.0)
+        // Branch head / lane with no stored score of its own: no chip value.
+        assertEquals(null, branches.single { it.label == "Cough" }.confidence)
+        assertTrue(scored.flatMap { it.branches }.all { it.confidence == null })
+        // Confidence stays suppressed in attr detail lists.
+        assertTrue(branches.none { it.label == "Confidence" })
+    }
 }

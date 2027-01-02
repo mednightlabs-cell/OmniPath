@@ -57,7 +57,14 @@ internal data class PathwayNode(
     /** Hidden steps stay in the graph; presentations filter them out. */
     val hidden: Boolean,
     val refEntityId: String?,
-    val refRelation: String
+    val refRelation: String,
+    /**
+     * This step's own stored confidence (path_attr 'confidence', 0..1), or null
+     * when absent, unparseable or out of range. Never aggregated from other
+     * steps and never invented; local steps have no stored attrs, so a local
+     * step sharing a shipped id never inherits that shipped step's score.
+     */
+    val confidence: Double? = null
 )
 
 internal data class PathwayRelation(
@@ -117,6 +124,14 @@ internal object PathwayEngine {
             }
         }
 
+    /** Own-step stored confidence only; see [PathwayNode.confidence]. */
+    internal fun storedConfidence(model: PathModel, step: PathStep): Double? {
+        if (!step.shipped) return null
+        val raw = model.attrs[step.id]?.firstOrNull { it.key == "confidence" }?.value ?: return null
+        val value = raw.trim().toDoubleOrNull() ?: return null
+        return value.takeIf { it.isFinite() && it in 0.0..1.0 }
+    }
+
     /** Reference kind from the entity id prefix; unknown prefixes stay OTHER. */
     internal fun refKindOf(refEntityId: String): PathwayRefKind = when {
         refEntityId.startsWith("DRG:") -> PathwayRefKind.TREATMENT
@@ -149,7 +164,8 @@ internal object PathwayEngine {
                 timingSort = step.timingSort,
                 hidden = step.isHidden,
                 refEntityId = step.refEntityId,
-                refRelation = step.refRelation
+                refRelation = step.refRelation,
+                confidence = storedConfidence(model, step)
             )
         }
         val knownKeys = nodes.map { it.key }.toSet()

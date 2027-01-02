@@ -1279,6 +1279,21 @@ private fun MainActivity.buildCell(
         setOnClickListener { onLabel() }
     }
     card.addView(lb, LinearLayout.LayoutParams(-1, -2))
+    // Own-step stored confidence chip (demo lane slice 1); no score, no chip.
+    b.confidence?.let { confidence ->
+        card.addView(TextView(this).apply {
+            text = mtConfidenceLabel(confidence)
+            textSize = ts(TypeScale.SP_NANO_LG)
+            setTextColor(tone)
+            gravity = Gravity.CENTER
+            background = cellShape(blend(cardBg(), tone, if (dark) 0.22f else 0.12f), blend(lineColor(), tone, 0.65f), 999)
+            setPadding(dp(8), dp(2), dp(8), dp(2))
+            contentDescription = mtConfidenceLabel(confidence)
+        }, LinearLayout.LayoutParams(-2, -2).apply {
+            gravity = Gravity.CENTER_HORIZONTAL
+            bottomMargin = dp(7)
+        })
+    }
     if (detail) {
         card.addView(View(this).apply { setBackgroundColor(blend(lineColor(), tone, 0.45f)) }, LinearLayout.LayoutParams(-1, dp(1)))
         if (cleanDisplayText(b.body).isNotBlank()) {
