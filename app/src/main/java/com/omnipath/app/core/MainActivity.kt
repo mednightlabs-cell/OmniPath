@@ -575,6 +575,32 @@ class MainActivity : AppCompatActivity() {
         resultTitle = refBlock.getChildAt(1) as? TextView
         resultHeading.addView(refBlock, LinearLayout.LayoutParams(0, -2, 1f))
         resultHeading.addView(TextView(this).apply { tag = "resultCount"; textSize = ts(TypeScale.SP_BODY_SM); setTextColor(muted()) }, LinearLayout.LayoutParams(-2, -2))
+        // Demo-application slice 1: visible version/build stamp on the home screen.
+        // The Dec 24 and Jan 2 builds both report 9.23.0/123, so the stamp carries
+        // the database build date + build id — the values that tell them apart.
+        // buildUi runs only after the database has loaded, so the meta values are
+        // readable here; blank parts are omitted rather than shown empty.
+        content.addView(TextView(this).apply {
+            tag = "buildStamp"
+            text = buildString {
+                val version = try { packageManager.getPackageInfo(packageName, 0).versionName ?: "" } catch (_: Exception) { "" }
+                val code = try {
+                    val pi = packageManager.getPackageInfo(packageName, 0)
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) pi.longVersionCode else pi.versionCode.toLong()
+                } catch (_: Exception) { 0L }
+                val built = knowledge()?.meta("built").orEmpty()
+                val buildId = knowledge()?.meta("build_id").orEmpty()
+                if (built.isNotBlank()) append("BUILD ").append(built) else append("BUILD")
+                if (version.isNotBlank()) {
+                    append(" · v").append(version)
+                    if (code > 0) append(" (").append(code).append(")")
+                }
+                if (buildId.isNotBlank()) append(" · ").append(buildId.take(14))
+            }
+            textSize = ts(TypeScale.SP_CAPTION)
+            setTextColor(muted())
+            setPadding(dp(18), dp(10), dp(18), 0)
+        }, LinearLayout.LayoutParams(-1, -2))
         content.addView(resultHeading, LinearLayout.LayoutParams(-1, -2).apply {
             topMargin = dp(2)
         })
