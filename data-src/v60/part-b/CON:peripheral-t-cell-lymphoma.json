@@ -1,0 +1,98 @@
+{
+  "id": "CON:peripheral-t-cell-lymphoma",
+  "version": 1,
+  "specialties": [
+    "internal-medicine"
+  ],
+  "subspecialty": "oncology",
+  "age_group": "adult",
+  "blocks": [
+    {
+      "block_id": "definition",
+      "type": "definition",
+      "scope": "core",
+      "body": "A mixed group of lymphomas arising in mature T cells or NK cells, most behaving aggressively. Skin T-cell lymphomas are usually handled separately.",
+      "sources": [
+        "ESMO-EHA Clinical Practice Guideline, peripheral T- and NK-cell lymphomas (PMC12059256) — https://pmc.ncbi.nlm.nih.gov/articles/PMC12059256/",
+        "NCI PDQ, Peripheral T-cell non-Hodgkin lymphoma treatment (health professional) — https://www.cancer.gov/types/lymphoma/hp/peripheral-t-cell-lymphoma-pdq"
+      ],
+      "review": "needs-review",
+      "updated": "2027-01-01"
+    },
+    {
+      "block_id": "aetiology",
+      "type": "aetiology",
+      "scope": "core",
+      "body": "Reported associations include blood cancer in relatives, coeliac disease, eczema, psoriasis, heavy smoking and some occupations.\nMain subtypes: PTCL not otherwise specified, the anaplastic (large cell) form, and nodal tumours of follicular helper T cells.",
+      "sources": [
+        "StatPearls, Peripheral T-cell lymphoma — https://www.ncbi.nlm.nih.gov/books/NBK562301/",
+        "NCI PDQ, Peripheral T-cell non-Hodgkin lymphoma treatment (health professional) — https://www.cancer.gov/types/lymphoma/hp/peripheral-t-cell-lymphoma-pdq"
+      ],
+      "review": "needs-review",
+      "updated": "2027-01-01"
+    },
+    {
+      "block_id": "clinical-features",
+      "type": "clinical-features",
+      "scope": "core",
+      "body": "Presentation varies by subtype. The angioimmunoblastic form typically brings marked lymph node enlargement with rash, fever, drenching sweating at night and loss of weight.",
+      "sources": [
+        "ESMO-EHA Clinical Practice Guideline, peripheral T- and NK-cell lymphomas (PMC12059256) — https://pmc.ncbi.nlm.nih.gov/articles/PMC12059256/",
+        "NCI PDQ, Peripheral T-cell non-Hodgkin lymphoma treatment (health professional) — https://www.cancer.gov/types/lymphoma/hp/peripheral-t-cell-lymphoma-pdq"
+      ],
+      "review": "needs-review",
+      "updated": "2027-01-01"
+    },
+    {
+      "block_id": "investigations",
+      "type": "investigations",
+      "scope": "core",
+      "body": "Use an excision or incision biopsy where possible, reviewed by a haematopathologist experienced in these lymphomas.\nPET-CT is preferred for staging before treatment.",
+      "sources": [
+        "ESMO-EHA Clinical Practice Guideline, peripheral T- and NK-cell lymphomas (PMC12059256) — https://pmc.ncbi.nlm.nih.gov/articles/PMC12059256/"
+      ],
+      "review": "needs-review",
+      "updated": "2027-01-01"
+    },
+    {
+      "block_id": "treatment",
+      "type": "treatment",
+      "scope": "core",
+      "body": "Offer a clinical trial where possible. CHOP remains standard for nodal types other than anaplastic large cell lymphoma.\nFor anaplastic large cell lymphoma, brentuximab vedotin with CHP improved survival over CHOP, mainly in ALK-positive disease.\nNatural killer/T-cell lymphoma is treated differently: CHOP is not used.",
+      "sources": [
+        "ESMO-EHA Clinical Practice Guideline, peripheral T- and NK-cell lymphomas (PMC12059256) — https://pmc.ncbi.nlm.nih.gov/articles/PMC12059256/"
+      ],
+      "review": "needs-review",
+      "updated": "2027-01-01"
+    },
+    {
+      "block_id": "red-flags",
+      "type": "red-flags",
+      "scope": "core",
+      "body": "Outlook is generally poor and depends strongly on subtype, so exact typing matters before treatment.",
+      "sources": [
+        "NCI PDQ, Peripheral T-cell non-Hodgkin lymphoma treatment (health professional) — https://www.cancer.gov/types/lymphoma/hp/peripheral-t-cell-lymphoma-pdq",
+        "ESMO-EHA Clinical Practice Guideline, peripheral T- and NK-cell lymphomas (PMC12059256) — https://pmc.ncbi.nlm.nih.gov/articles/PMC12059256/"
+      ],
+      "review": "needs-review",
+      "updated": "2027-01-01"
+    },
+    {
+      "block_id": "follow-up",
+      "type": "follow-up",
+      "scope": "core",
+      "body": "Long-term survivors have late risks including second cancers, reduced fertility and heart damage.\nThe sources read give no routine surveillance schedule for this group.",
+      "sources": [
+        "NCI PDQ, Peripheral T-cell non-Hodgkin lymphoma treatment (health professional) — https://www.cancer.gov/types/lymphoma/hp/peripheral-t-cell-lymphoma-pdq"
+      ],
+      "review": "needs-review",
+      "updated": "2027-01-01"
+    }
+  ],
+  "cross_links": [
+    "CON:anaplastic-large-cell-lymphoma"
+  ],
+  "draft_notes": [
+    "Late-effect data are from the PDQ section on non-Hodgkin lymphoma generally. Umbrella over CON:anaplastic-large-cell-lymphoma."
+  ]
+}

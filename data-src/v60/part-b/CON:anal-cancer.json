@@ -1,0 +1,98 @@
+{
+  "id": "CON:anal-cancer",
+  "version": 1,
+  "specialties": [
+    "internal-medicine"
+  ],
+  "subspecialty": "oncology",
+  "age_group": "adult",
+  "blocks": [
+    {
+      "block_id": "definition",
+      "type": "definition",
+      "scope": "core",
+      "body": "Cancer arising in the anal canal or perianal skin, mostly squamous cell carcinoma.",
+      "sources": [
+        "StatPearls, Anal carcinoma — https://www.ncbi.nlm.nih.gov/books/NBK441891/",
+        "NCI PDQ, Anal cancer treatment (health professional) — https://www.cancer.gov/types/anal/hp/anal-treatment-pdq"
+      ],
+      "review": "needs-review",
+      "updated": "2027-01-01"
+    },
+    {
+      "block_id": "aetiology",
+      "type": "aetiology",
+      "scope": "core",
+      "body": "Most cases are driven by human papillomavirus (HPV 16 and 18 above all); HIV, immunosuppression, smoking, sexual behaviour and age add risk.",
+      "sources": [
+        "NCI PDQ, Anal cancer treatment (health professional) — https://www.cancer.gov/types/anal/hp/anal-treatment-pdq",
+        "StatPearls, Anal carcinoma — https://www.ncbi.nlm.nih.gov/books/NBK441891/"
+      ],
+      "review": "needs-review",
+      "updated": "2027-01-01"
+    },
+    {
+      "block_id": "clinical-features",
+      "type": "clinical-features",
+      "scope": "core",
+      "body": "Rectal bleeding is the commonest symptom, then pain and a lump; it can be mistaken for fissure or fistula, or be silent.",
+      "sources": [
+        "StatPearls, Anal carcinoma — https://www.ncbi.nlm.nih.gov/books/NBK441891/"
+      ],
+      "review": "needs-review",
+      "updated": "2027-01-01"
+    },
+    {
+      "block_id": "investigations",
+      "type": "investigations",
+      "scope": "core",
+      "body": "Digital rectal and groin node examination, then anoscopy with biopsy.\nStage with MRI for local and nodal extent plus imaging for spread; test for HIV.",
+      "sources": [
+        "StatPearls, Anal carcinoma — https://www.ncbi.nlm.nih.gov/books/NBK441891/"
+      ],
+      "review": "needs-review",
+      "updated": "2027-01-01"
+    },
+    {
+      "block_id": "treatment",
+      "type": "treatment",
+      "scope": "core",
+      "body": "Chemoradiation with fluorouracil and mitomycin is standard for canal tumours without distant spread; radical surgery is kept for persistent or recurrent disease.\nSmall perianal tumours sparing the sphincter may be removed locally; metastatic disease is treated palliatively, including checkpoint inhibitors.",
+      "sources": [
+        "NCI PDQ, Anal cancer treatment (health professional) — https://www.cancer.gov/types/anal/hp/anal-treatment-pdq"
+      ],
+      "review": "needs-review",
+      "updated": "2027-01-01"
+    },
+    {
+      "block_id": "red-flags",
+      "type": "red-flags",
+      "scope": "core",
+      "body": "Some DPYD gene variants make fluoropyrimidine drugs severely or even fatally toxic.\nDisease that grows during or after the response period needs biopsy.",
+      "sources": [
+        "NCI PDQ, Anal cancer treatment (health professional) — https://www.cancer.gov/types/anal/hp/anal-treatment-pdq",
+        "StatPearls, Anal carcinoma — https://www.ncbi.nlm.nih.gov/books/NBK441891/"
+      ],
+      "review": "needs-review",
+      "updated": "2027-01-01"
+    },
+    {
+      "block_id": "follow-up",
+      "type": "follow-up",
+      "scope": "core",
+      "body": "For two years check by rectal exam three-monthly; scope and biopsy if there is a reason.\nTumours shrink slowly after chemoradiation; full response may need as long as 26 weeks.",
+      "sources": [
+        "NCI PDQ, Anal cancer treatment (health professional) — https://www.cancer.gov/types/anal/hp/anal-treatment-pdq",
+        "StatPearls, Anal carcinoma — https://www.ncbi.nlm.nih.gov/books/NBK441891/"
+      ],
+      "review": "needs-review",
+      "updated": "2027-01-01"
+    }
+  ],
+  "cross_links": [
+    "CON:anal-cancer-referral-and-chemoradiotherapy-pathway"
+  ],
+  "draft_notes": [
+    "DPYD testing before treatment: PDQ notes US practice varies; check local requirement."
+  ]
+}
